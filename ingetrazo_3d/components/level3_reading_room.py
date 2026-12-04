@@ -1,18 +1,24 @@
 """
 Layer 4: Level 3 Main Fan Reading Room, Mezzanine Counter, Control Desk & Stacks (`4_Level_3_Reading_Room`).
 
-Constructs Aalto's iconic main reading room at Z = 0.00 m:
-  - C-shaped asymmetric fan mezzanine deck framing the open double-height Reading Well
-  - Control Area semicircular peninsula (R = 22.8 ft) with open 3-rail dark-bronze tubular
-    guardrail (`Angel-090508`) + curved slatted-birch Circulation Control Desk
+Constructs Aalto's iconic main reading room at Z = 0.00 m reconciled against archival drawings
+(`05-a5`, `16-a16`, `24-a24`, `27-a26`, `30-f2`) and November 20, 2026 site photographs:
+  - C-shaped asymmetric fan deck framing the open double-height Reading Well
+  - Lobby 317 dark-brown quarry tile floor & extended Entry Area 318 upper landing (`+1'-4"`)
+    stepping down 3 carpeted risers (`Y = -12.8..-8.8 ft`) into the polycentric Control Counter
+  - Control Area semicircular peninsula (R = 22.0 ft) with open 3-rail dark-bronze tubular
+    guardrail + polycentric asymmetric smooth-birch Control Counter (`27-a26`, `CD-04..14`)
+    with stepped South Nose, matte-black linoleum top, raised dark-bronze handrail on J-brackets,
+    Book Return chute, and NE Dutch Door
+  - West Entry white-brick wall pierced by Aalto's 7-fin birch louver aperture (`24-a24` Det. 41),
+    rounded plaster pier & low vertical-birch patron barrier fence + East throat curved wood-batten wall
   - Continuous curved white plaster parapet + raised birch curb + cantilevered matte-black
-    linoleum workbench (R = 44.1..46.6 ft) on white steel wall T-brackets, equipped with
-    custom parapet-mounted angled-arm white mushroom reading lamps & backless Artek 60 stools
-  - 15 radiating double-faced slatted-birch bookstack ranges with variable lengths & directory stanchions
-  - 20 perimeter study carrel alcoves along North Curtain Wall Bays A-B, B-C, C-D, D-E
-  - Periodical Lounge reading group facing the East Mt. Hood Picture Window
-  - 14-bay glazed partition wall dividing Reading Room from Director's Office 344 & Periodical Room 346
-  - West Squiggle Walls: 28°-canted wood-fin screen wall & serpentine Public Catalogue wall with card catalogs
+    linoleum workbench (R = 44.1..46.6 ft) on white steel wall T-brackets, mushroom lamps & Artek 60 stools
+  - 20 radiating double-faced modular steel bookstack ranges (`30-f2`, `ST-02..04`, `obs_04`)
+    with 7 olive-grey steel shelf tiers & 13-batten OPEN birch end-screens on both ends,
+    plus single-sided modular steel wall units along East Diagonal (Ray E)
+  - 20 perimeter study carrel alcoves, Periodical Lounge, 14-bay glazed Director's Office partition,
+    and serpentine Public Catalogue wall with card-catalog islands
 """
 
 from __future__ import annotations
@@ -180,36 +186,36 @@ def _add_wall_mounted_bookcase_ft(
     z_floor_m: float,
     height_m: float = 2.08,
 ):
-    """Single-faced birch wall bookcase along East Flank wall (`Sheet 30-f2`)."""
+    """Single-faced modular steel wall bookcases (`10" x 3'-0"`) along East Diagonal (`Sheet 30-f2`)."""
     G = AaltoGeometry
     rad_e = math.radians(G.RAY_E_DEG)
     uxe, uye = math.cos(rad_e), math.sin(rad_e)
     nxe, nye = -uye, uxe
-    s_start = 1.50
-    s_end = 15.00
-    length_ft = s_end - s_start  # 13.50 ft
-    s_mid = 0.5 * (s_start + s_end)
-    depth_ft = 1.15
-    # Inset 1.18 ft from wall line so it clears the inner wall face cleanly
-    d_mid = 1.18
-    c_x = G.PT_LOUNGE_JUNC[0] + s_mid * uxe + d_mid * nxe
-    c_y = G.PT_LOUNGE_JUNC[1] + s_mid * uye + d_mid * nye
-
-    add_aalto_bookcase_ft(
-        mesh,
-        center_ft=(c_x, c_y),
-        length_ft=length_ft,
-        depth_ft=depth_ft,
-        angle_deg=G.RAY_E_DEG,
-        z_floor_m=z_floor_m,
-        height_m=height_m,
-        double_sided=False,
-        n_shelf_tiers=6,
-        canopy_style="birch",
-        end_slats="start",
-        populate_books=True,
-        seed=42,
-    )
+    depth_ft = 1.05
+    # Inset 1.15 ft from wall line so single-sided units clear interior brick cleanly
+    d_mid = 1.15
+    # Two clear runs flanking SE Stair #2 (south segment: 4 x 3'-0", north segment: 6 x 3'-0")
+    for seg_idx, (s_start, s_end) in enumerate(((1.50, 13.50), (35.80, 53.80))):
+        length_ft = s_end - s_start
+        s_mid = 0.5 * (s_start + s_end)
+        c_x = G.PT_LOUNGE_JUNC[0] + s_mid * uxe + d_mid * nxe
+        c_y = G.PT_LOUNGE_JUNC[1] + s_mid * uye + d_mid * nye
+        add_aalto_bookcase_ft(
+            mesh,
+            center_ft=(c_x, c_y),
+            length_ft=length_ft,
+            depth_ft=depth_ft,
+            angle_deg=G.RAY_E_DEG,
+            z_floor_m=z_floor_m,
+            height_m=height_m,
+            double_sided=False,
+            n_shelf_tiers=7,
+            construction="steel_modular",
+            end_slats="both",
+            has_light_bar=False,
+            populate_books=True,
+            seed=42 + seg_idx * 100,
+        )
 
 
 def _add_l3_workbench_segment(
@@ -251,35 +257,6 @@ def _add_l3_workbench_segment(
         add_counter_wall_bracket(mesh, G.WP3A, r_room_face, lamp_degs[0], z_l3, seat_sign=1)
 
 
-def _catmull_rom_chain(ctrl_pts: list[tuple[float, float]], n_sub: int = 3) -> list[tuple[float, float]]:
-    """Generate smooth Catmull-Rom spline chain through control points."""
-    pts: list[tuple[float, float]] = []
-    m = len(ctrl_pts)
-    for i in range(m - 1):
-        p0 = ctrl_pts[max(0, i - 1)]
-        p1 = ctrl_pts[i]
-        p2 = ctrl_pts[i + 1]
-        p3 = ctrl_pts[min(m - 1, i + 2)]
-        for s in range(n_sub if i < m - 2 else n_sub + 1):
-            t = s / n_sub
-            t2 = t * t
-            t3 = t2 * t
-            x = 0.5 * (
-                (2.0 * p1[0])
-                + (-p0[0] + p2[0]) * t
-                + (2.0 * p0[0] - 5.0 * p1[0] + 4.0 * p2[0] - p3[0]) * t2
-                + (-p0[0] + 3.0 * p1[0] - 3.0 * p2[0] + p3[0]) * t3
-            )
-            y = 0.5 * (
-                (2.0 * p1[1])
-                + (-p0[1] + p2[1]) * t
-                + (2.0 * p0[1] - 5.0 * p1[1] + 4.0 * p2[1] - p3[1]) * t2
-                + (-p0[1] + 3.0 * p1[1] - 3.0 * p2[1] + p3[1]) * t3
-            )
-            pts.append((round(x, 3), round(y, 3)))
-    return pts
-
-
 def build_level3_reading_room(scene):
     grp = create_scene_group(scene, "4_Level_3_Reading_Room")
     mesh = grp.mesh
@@ -306,15 +283,16 @@ def build_level3_reading_room(scene):
 
     birch_furn = {**MATERIALS["birch_wood"], "furniture": True}
     lino_furn = {**MATERIALS["black_linoleum"], "furniture": True}
-    slat_furn = {**MATERIALS["hemlock_slat"], "furniture": True}
     brass_furn = {**MATERIALS["brass"], "furniture": True}
     plaster_mat = MATERIALS["white_plaster"]
     plaster_conc = as_concrete(MATERIALS["white_plaster"])
     conc_mat = as_concrete(MATERIALS["concrete"])
     glass_mat = MATERIALS["glass_clear"]
-    col_mat = MATERIALS["white_column"]
 
     # 1. Unified Watertight Level 3 Floorplate (`0'-0"`) pierced by the Annular-Sector Reading Well
+    #    Entry Area 318 upper landing (`+1'-4"`) projects north to Y = -12.8 ft between X = -17.5..+18.5
+    #    so the 3 carpeted entry steps descend right at the Control Counter nose (`27-a26`, `CD-01/11..14`).
+    y_step_top = -12.80
     deg_well_e, deg_well_w = 41.8, 161.5
     ext_l3_chain = offset_polyline_right_ft(
         [(x_elev, y_g6), G.PT_A_INNER_JUNC, *get_north_perimeter_with_pockets_ft(level=3), G.PT_LOUNGE_JUNC, (x_lng_e, y_g5)],
@@ -325,7 +303,9 @@ def build_level3_reading_room(scene):
         *ext_l3_chain[1:-1],
         (x_lng_e - 0.52, y_g5),     # Periodical Lounge SE corner (inset inside East brick wall)
         (18.5, y_g5),
-        (18.5, y_g4),               # Extended southward to Grid 4 across Entry Area & Public Catalog
+        (18.5, y_step_top),         # Steps cleanly around Entry Area 318 upper landing
+        (-17.5, y_step_top),
+        (-17.5, y_g4),              # Public Catalogue 320 stays at Level 3 (0'-0") back to Grid 4
         (x_elev_in, y_g4),
         (x_elev_in, y_g6),
     ]
@@ -360,11 +340,13 @@ def build_level3_reading_room(scene):
         steps=36,
     )
 
-    # 2. Upper South Entrance Lobby & West Cataloging Floorplate (Z = +0.41 m / +1'-4" / EL. +129'-10")
+    # 2. Upper South Entrance Lobby, Entry Landing & West Cataloging Floorplate (Z = +0.41 m / +1'-4" / EL. +129'-10")
     y_vest_s = y_g2 - 6.8
     south_upper_poly = [
         (x_elev_in, y_g4),
-        (18.5, y_g4),
+        (-17.5, y_g4),
+        (-17.5, y_step_top),        # Entry Area 318 upper landing projects to top of 3 steps (`Y = -12.8`)
+        (18.5, y_step_top),
         (18.5, y_g5),
         (x_aud_e, y_g5),
         (x_aud_e, y_g1),
@@ -389,39 +371,88 @@ def build_level3_reading_room(scene):
         conc_mat,
     )
 
+    # Dark-brown quarry/clinker tile floor finish across Lobby 317 & Vestibule 316 (`LV-01..09`)
+    lobby_tile_poly = [
+        (-34.2, y_g4 - 0.15),
+        (17.9, y_g4 - 0.15),
+        (17.3, y_g2 + 0.65),
+        (-0.2, y_g2 + 0.65),
+        (-0.2, y_vest_s + 0.25),
+        (-18.3, y_vest_s + 0.25),
+        (-18.3, y_g2 + 0.65),
+        (-34.2, y_g2 + 0.65),
+    ]
+    add_extruded_polygon_ft(
+        mesh,
+        lobby_tile_poly,
+        z_lobby + 0.002,
+        z_lobby + 0.014,
+        MATERIALS["floor_lobby_tile"],
+    )
+
+    # Oatmeal wool carpet finish across Entry Area 318 upper landing north of Grid 4 (`CD-01`, `CD-06`)
+    entry_carpet_poly = [
+        (-17.3, y_g4 + 0.20),
+        (18.1, y_g4 + 0.20),
+        (18.1, y_step_top),
+        (-17.3, y_step_top),
+    ]
+    add_extruded_polygon_ft(
+        mesh,
+        entry_carpet_poly,
+        z_lobby + 0.002,
+        z_lobby + 0.012,
+        MATERIALS["floor_oatmeal"],
+    )
+
     # 0.50 ft Concrete riser apron spanning z_l3 .. z_lobby - 0.32 (+0.086 m) to seal floor step
     add_wall_strip_ft(
         mesh,
-        [(x_elev_in, y_g4), (18.5, y_g4), (18.5, y_g5)],
+        [(x_elev_in, y_g4), (-17.5, y_g4), (-17.5, y_step_top), (18.5, y_step_top), (18.5, y_g5)],
         0.50,
         z_l3,
         z_lobby - 0.32,
         conc_mat,
     )
 
-    # Wide Lobby -> Entry Area threshold steps (`Sheet 13-a13 Detail 15`: 3 risers = 1'-4"!)
+    # Three Carpeted Entry Steps descending 1'-4" (3 risers @ 1'-4" treads = 4'-0", Y = -12.8..-8.8 ft; `27-a26`, `CD-01/03/06/11..14`)
     add_stepped_stair_ft(
         mesh,
-        (-0.25, y_g4),
-        (-0.25, y_g4 + 3.2),
-        width_ft=33.0,
+        (0.35, y_step_top),
+        (0.35, y_step_top + 4.0),
+        width_ft=35.2,
         z_top_m=z_lobby,
         z_bot_m=z_l3,
         n_steps=3,
-        tread_attrs=birch_furn,
+        tread_attrs=MATERIALS["floor_oatmeal"],
         concrete_struct=True,
     )
 
-    # Aalto curved central brass threshold arc band at Entry Area
+    # Curved dark-bronze wall-mounted entry handrails flanking the 3 carpeted steps (`CD-01`, `CD-06`)
+    bronze_rail = MATERIALS["railing_bronze"]
+    for rx_wall, bracket_sign in ((-16.95, -1.0), (17.55, 1.0)):
+        # Upper horizontal return on landing + sloped run over steps + lower return at Level 3
+        add_oriented_box_ft(mesh, (rx_wall, y_step_top - 0.7), 1.4, 0.14, 90.0, z_lobby + 0.84, z_lobby + 0.90, bronze_rail)
+        for s_k in range(8):
+            t0 = s_k / 8.0
+            t1 = (s_k + 1) / 8.0
+            ym = y_step_top + 4.0 * 0.5 * (t0 + t1)
+            zm = z_lobby * (1.0 - 0.5 * (t0 + t1)) + z_l3 * (0.5 * (t0 + t1)) + 0.86
+            add_oriented_box_ft(mesh, (rx_wall, ym), 0.54, 0.14, 90.0, zm - 0.03, zm + 0.03, bronze_rail)
+        add_oriented_box_ft(mesh, (rx_wall, y_step_top + 4.6), 1.2, 0.14, 90.0, z_l3 + 0.84, z_l3 + 0.90, bronze_rail)
+        for by, bz in ((y_step_top - 0.9, z_lobby + 0.84), (y_step_top + 2.0, 0.5 * (z_lobby + z_l3) + 0.84), (y_step_top + 4.7, z_l3 + 0.84)):
+            add_oriented_box_ft(mesh, (rx_wall + bracket_sign * 0.16, by), 0.30, 0.08, 0.0, bz - 0.06, bz, bronze_rail)
+
+    # Aalto curved brass floor inlay strip at Entry Area (`CD-03`)
     add_arc_band_ft(
         mesh,
-        (-0.25, y_g3),
-        9.8,
-        10.2,
-        70.0,
-        110.0,
+        (-1.0, -14.0),
+        10.5,
+        10.75,
+        66.0,
+        114.0,
         z_l3,
-        z_l3 + 0.015,
+        z_l3 + 0.012,
         brass_furn,
         steps=16,
     )
@@ -446,43 +477,109 @@ def build_level3_reading_room(scene):
         post_step_deg=9.15,
     )
 
-    # 6. Curved Slatted-Birch Circulation Control Desk (under the Slatted Wood Ceiling Drum)
-    add_arc_band_ft(
-        mesh,
-        G.WP_DESK,
-        G.R_DESK_INNER,
-        G.R_DESK_OUTER,
-        28.0,
-        162.0,
-        z_l3,
-        z_l3 + 1.02,
-        slat_furn,
-        steps=32,
-    )
-    add_arc_band_ft(
-        mesh,
-        G.WP_DESK,
-        G.R_DESK_INNER - 0.2,
-        G.R_DESK_OUTER + 0.25,
-        28.0,
-        162.0,
-        z_l3 + 1.02,
-        z_l3 + 1.07,
-        lino_furn,
-        steps=32,
-    )
+    # 6. Polycentric Smooth-Birch Circulation Control Counter (`27-a26`, `CD-04..06`, `CD-11..14`)
+    #    - Main North/East Horseshoe Bulb (`3'-0"` = 0.915 m above L3): smooth birch veneer apron + black linoleum top
+    #    - Elevated South-West / South Nose Return (`3'-8"` = 1.12 m above L3): steps +8" up across the 3 entry steps,
+    #      topped with matte-black linoleum + raised 1-5/8" dark-bronze tubular handrail on curved J-brackets,
+    #      plus recessed BOOK RETURN chute (`CD-11`) and NE Dutch Door (`27-a26` Det. 12).
+    r_desk_in = 8.40
+    r_desk_out = 11.20
+    desk_deg_e, desk_deg_w = 5.0, 186.0
+    # Main North Bulb: recessed black kick plinth, smooth natural birch cabinet, black linoleum top & staff work shelf
+    add_arc_band_ft(mesh, G.WP_DESK, r_desk_in + 0.20, r_desk_out - 0.22, desk_deg_e, desk_deg_w, z_l3, z_l3 + 0.10, lino_furn, steps=36)
+    add_arc_band_ft(mesh, G.WP_DESK, r_desk_in, r_desk_out, desk_deg_e, desk_deg_w, z_l3 + 0.10, z_l3 + 0.87, birch_furn, steps=36)
+    add_arc_band_ft(mesh, G.WP_DESK, r_desk_in - 0.20, r_desk_out + 0.22, desk_deg_e, desk_deg_w, z_l3 + 0.87, z_l3 + 0.915, lino_furn, steps=36)
+    add_arc_band_ft(mesh, G.WP_DESK, r_desk_in - 1.15, r_desk_in, desk_deg_e + 4.0, desk_deg_w - 4.0, z_l3 + 0.10, z_l3 + 0.72, birch_furn, steps=28)
+    # Subtle vertical half-round birch veneer joint bead ribs (`27-a26` Det. 6)
+    for b_deg in range(18, 180, 22):
+        b_pt = polar_pt(G.WP_DESK, r_desk_out + 0.03, float(b_deg))
+        add_cylinder_ft(mesh, b_pt, 0.04, z_l3 + 0.10, z_l3 + 0.87, birch_furn, sides=6)
 
-    # 7. 15 Radiating Double-Faced Birch Bookstack Ranges on Level 3 (6 open shelves per `obs_04_bookcase_photo.jpg`)
-    #    Angles synced to vectors.py so every stack cleanly flanks true Rays B (137.0°), C (99.4°), D (64.5°)
-    r_start = 51.5
-    r_ends = [69.0, 70.6, 72.2, 69.5, 71.8, 72.6, 71.2, 69.4, 70.0, 72.2, 72.6, 70.6, 68.8, 71.2, 72.0]
-    stack_angles = [
-        159.0, 153.2, 147.8,
-        132.5, 126.6, 120.8, 115.0, 109.2,
-        93.4, 86.4, 79.4, 72.4,
-        56.5, 50.5, 44.5,
+    # Elevated South-West / South Nose Return built with exact compass arcs (`WP "X"`, Sheet `27-a26`)
+    # Sweeps seamlessly from Main Bulb West end across the 3 carpeted entry steps (`Y = -12.8..-8.8 ft`)!
+    wp_x = (-3.60, -5.80)
+    r_nose_in, r_nose_out = 5.20, 7.80
+    r_nose_mid = 0.5 * (r_nose_in + r_nose_out)  # 6.50 ft -> West tangent at (-10.10, -5.80), South apex at Y = -13.60 ft
+    nose_deg0, nose_deg1 = 180.0, 336.0
+
+    # 1. West connecting cheek (Main Bulb West end -> South Nose West tangent)
+    p_w0 = polar_pt(G.WP_DESK, 0.5 * (r_desk_in + r_desk_out), desk_deg_w)  # (-10.85, +1.33)
+    p_w1 = polar_pt(wp_x, r_nose_mid, nose_deg0)                            # (-10.10, -5.80)
+    wdx, wdy = p_w1[0] - p_w0[0], p_w1[1] - p_w0[1]
+    wlen = math.hypot(wdx, wdy)
+    wang = math.degrees(math.atan2(wdy, wdx))
+    wmid = (0.5 * (p_w0[0] + p_w1[0]), 0.5 * (p_w0[1] + p_w1[1]))
+    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.60, wang, z_l3, z_l3 + 1.07, birch_furn)
+    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.98, wang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
+    add_oriented_box_ft(mesh, wmid, wlen, 0.14, wang, z_l3 + 1.24, z_l3 + 1.29, bronze_rail)
+    for frac in (0.18, 0.55, 0.90):
+        add_cylinder_ft(mesh, (p_w0[0] + frac * wdx, p_w0[1] + frac * wdy), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
+
+    # 2. Semicircular South Nose Arc centered on WP "X" crossing the 3 carpeted entry steps
+    add_arc_band_ft(mesh, wp_x, r_nose_in, r_nose_out, nose_deg0, nose_deg1, z_l3, z_l3 + 1.07, birch_furn, steps=28)
+    add_arc_band_ft(mesh, wp_x, r_nose_in - 0.19, r_nose_out + 0.19, nose_deg0, nose_deg1, z_l3 + 1.07, z_l3 + 1.12, lino_furn, steps=28)
+    add_arc_band_ft(mesh, wp_x, r_nose_mid - 0.07, r_nose_mid + 0.07, nose_deg0, nose_deg1, z_l3 + 1.24, z_l3 + 1.29, bronze_rail, steps=28)
+    for n_deg in (196.0, 224.0, 252.0, 280.0, 308.0, 332.0):
+        add_cylinder_ft(mesh, polar_pt(wp_x, r_nose_mid, n_deg), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
+
+    # 3. East return cheek (South Nose SE tangent -> NE Dutch Door threshold)
+    p_e0 = polar_pt(wp_x, r_nose_mid, nose_deg1)  # (+2.34, -8.44)
+    p_e1 = (7.90, -0.45)
+    edx, edy = p_e1[0] - p_e0[0], p_e1[1] - p_e0[1]
+    elen = math.hypot(edx, edy)
+    eang = math.degrees(math.atan2(edy, edx))
+    emid = (0.5 * (p_e0[0] + p_e1[0]), 0.5 * (p_e0[1] + p_e1[1]))
+    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.60, eang, z_l3, z_l3 + 1.07, birch_furn)
+    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.98, eang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
+    add_oriented_box_ft(mesh, emid, elen, 0.14, eang, z_l3 + 1.24, z_l3 + 1.29, bronze_rail)
+    for frac in (0.20, 0.55, 0.88):
+        add_cylinder_ft(mesh, (p_e0[0] + frac * edx, p_e0[1] + frac * edy), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
+
+    # Recessed BOOK RETURN chute on west cheek of South Nose (`CD-11`)
+    add_oriented_box_ft(mesh, (-11.65, -3.40), 2.15, 0.24, wang, z_l3 + 0.72, z_l3 + 0.96, lino_furn)
+    add_oriented_box_ft(mesh, (-11.75, -3.40), 1.65, 0.06, wang, z_l3 + 0.98, z_l3 + 1.05, MATERIALS["stack_label_white"])
+    # NE Double-Acting Birch Dutch Door closing staff entry (`27-a26` Det. 12)
+    p_dutch0 = p_e1
+    p_dutch1 = polar_pt(G.WP_DESK, 0.5 * (r_desk_in + r_desk_out), desk_deg_e)
+    d_dx, d_dy = p_dutch1[0] - p_dutch0[0], p_dutch1[1] - p_dutch0[1]
+    d_len = math.hypot(d_dx, d_dy)
+    d_ang = math.degrees(math.atan2(d_dy, d_dx))
+    d_mid = (0.5 * (p_dutch0[0] + p_dutch1[0]), 0.5 * (p_dutch0[1] + p_dutch1[1]))
+    add_oriented_box_ft(mesh, d_mid, max(0.5, d_len - 0.15), 0.22, d_ang, z_l3 + 0.04, z_l3 + 0.87, birch_furn)
+    add_oriented_box_ft(mesh, d_mid, max(0.5, d_len - 0.10), 0.36, d_ang, z_l3 + 0.87, z_l3 + 0.915, lino_furn)
+
+    # 7. 20 Radiating Modular Cantilevered Steel Bookstack Ranges on Level 3 (`Sheet 30-f2`, `ST-02..04`, `obs_04`)
+    #    Shared 3'-0" module, 7 olive-grey steel shelf tiers, slim central slotted steel uprights (open front-to-back),
+    #    13-batten OPEN vertical birch end-screens on BOTH ends rising above dark steel top canopy, NO top light bars.
+    #    Angles strictly clear `Pair_B` (137.9°..143.3°), `Pair_C` (98.8°..104.3°), `Pair_D` (62.1°..67.0°, preserving
+    #    the axial Mt. Hood vista to H-Col D), and SE Stair #2!
+    l3_stack_specs = [
+        # Bay A-B (4 ranges, West)
+        (164.5, 50.5, 71.5),
+        (158.5, 50.5, 71.5),
+        (152.5, 50.5, 71.5),
+        (146.8, 50.5, 71.5),
+        # Bay B-C (5 ranges, NW)
+        (133.6, 50.5, 68.5),
+        (127.2, 50.5, 71.5),
+        (120.8, 50.5, 71.5),
+        (114.4, 50.5, 71.5),
+        (108.0, 50.5, 68.5),
+        # Bay C-D (5 ranges, NE — leaves crisp open axial vista along Ray D 64.5° to H-Col D!)
+        (94.8,  50.5, 71.5),
+        (88.8,  50.5, 71.5),
+        (82.8,  50.5, 74.5),
+        (76.8,  50.5, 74.5),
+        (70.8,  50.5, 74.5),
+        # Bay D-E (6 ranges, East — 4 main ranges + 2 outer-prow ranges clearing SE Stair #2)
+        (58.5,  52.5, 76.5),
+        (53.5,  52.5, 76.5),
+        (48.5,  52.5, 76.5),
+        (43.5,  52.5, 73.5),
+        (46.0,  79.5, 91.5),
+        (41.0,  79.5, 91.5),
     ]
-    for idx, (deg, r_end) in enumerate(zip(stack_angles, r_ends)):
+    for idx, (deg, r_start, r_end) in enumerate(l3_stack_specs):
         rad = math.radians(deg)
         ux, uy = math.cos(rad), math.sin(rad)
         l_stack = r_end - r_start
@@ -492,19 +589,20 @@ def build_level3_reading_room(scene):
             mesh,
             center_ft=c_stk,
             length_ft=l_stack,
-            depth_ft=2.70,
+            depth_ft=2.15,
             angle_deg=deg,
             z_floor_m=z_l3,
             height_m=2.08,
             double_sided=True,
-            n_shelf_tiers=6,
-            canopy_style="birch",
-            end_slats="start",
+            n_shelf_tiers=7,
+            construction="steel_modular",
+            end_slats="both",
+            has_light_bar=False,
             populate_books=True,
             seed=idx,
         )
 
-    # East Flank Wall-Mounted Birch Stack Units (`Sheet 30-f2`)
+    # East Diagonal Single-Sided Modular Steel Wall Stack Units (`Sheet 30-f2`)
     _add_wall_mounted_bookcase_ft(mesh, z_l3, height_m=2.08)
 
     # 8. Level 3 Perimeter Study Carrel Partitions & Built-in Birch Desks (tucked cleanly under the +8'-4" clerestory sill!)
@@ -588,21 +686,12 @@ def build_level3_reading_room(scene):
             add_oriented_box_ft(mesh, pt_c, w_open, 0.44, ang_gl, 0.81, 0.86, lino_furn)
             add_oriented_box_ft(mesh, pt_c, w_open, 0.08, ang_gl, 0.86, 2.58, glass_mat)
 
-    # Interior walls of Director's Office 344 and Periodical Room 346
-    add_wall_strip_ft(mesh, [(26.2, 12.6), (39.8, -5.0)], 0.42, 0.00, z_wall_top, plaster_mat)
-    add_wall_strip_ft(
-        mesh,
-        [G.PT_EAST_THROAT, (16.4, 1.4), (17.2, -0.8), (18.2, -2.8), (19.2, -5.0)],
-        0.45,
-        0.00,
-        z_wall_top,
-        plaster_mat,
-    )
-    add_wall_strip_ft(mesh, [(19.2, -5.0), (42.8, -5.0)], 0.45, 0.00, z_wall_top, plaster_mat)
-    add_wall_strip_ft(mesh, [(46.3, -5.0), (x_lng_e - 0.6, -5.0)], 0.45, 0.00, z_wall_top, plaster_mat)
-    add_wall_strip_ft(mesh, [(42.8, -5.0), (46.3, -5.0)], 0.45, 2.15, z_wall_top, plaster_mat)
+    # East Entry white-brick wall along X = +18.2 from Grid 4 to Grid 5 + return pilaster to Grid 4 glass screen
+    brick_w = MATERIALS["white_brick"]
+    add_wall_strip_ft(mesh, [(16.5, y_g4), (18.5, y_g4)], 0.55, z_lobby, z_wall_top, brick_w)
+    add_wall_strip_ft(mesh, [(18.2, y_g4), (18.2, y_g5)], 0.55, z_l3, z_wall_top, brick_w)
 
-    # Executive desk & Artek 69 chairs inside Director's Office 344
+    # Executive desk & Artek 69 chairs inside Circ. Librarian #322 (`05-a5`)
     desk_center = (23.6, 1.2)
     add_oriented_box_ft(mesh, desk_center, 5.5, 3.0, ang_gl, 0.72, 0.76, birch_furn)
     add_oriented_box_ft(mesh, desk_center, 5.1, 2.6, ang_gl, 0.76, 0.765, lino_furn)
@@ -612,56 +701,36 @@ def build_level3_reading_room(scene):
     add_artek_chair_69(mesh, (desk_center[0] - 2.8 * (-uy_gl), desk_center[1] - 2.8 * ux_gl), ang_gl + 90.0, 0.00)
     add_artek_chair_69(mesh, (desk_center[0] + 2.8 * (-uy_gl), desk_center[1] + 2.8 * ux_gl), ang_gl - 90.0, 0.00)
 
-    # 11. West Squiggle Walls: 28-deg Canted Wood-Fin Screen Wall
-    p_sc0 = (-17.6, y_g4 + 3.5)
-    p_sc1 = G.PT_WEST_THROAT
-    dx_sc = p_sc1[0] - p_sc0[0]
-    dy_sc = p_sc1[1] - p_sc0[1]
-    l_sc = math.hypot(dx_sc, dy_sc)
-    ux_sc, uy_sc = dx_sc / l_sc, dy_sc / l_sc
-    wall_ang_sc = math.degrees(math.atan2(dy_sc, dx_sc))
-    c_sc = (0.5 * (p_sc0[0] + p_sc1[0]), 0.5 * (p_sc0[1] + p_sc1[1]))
-
-    add_oriented_box_ft(mesh, c_sc, l_sc, 0.22, wall_ang_sc, 0.00, 2.82, MATERIALS["railing_bronze"])
-    add_oriented_box_ft(mesh, c_sc, l_sc, 0.35, wall_ang_sc, 2.82, z_wall_top, plaster_mat)
-
-    n_fins = 18
-    fin_step = l_sc / n_fins
+    # 11. West Entry Wall with 7-Fin Birch Louver Aperture & Rounded White Plaster Bullnose Pier
+    #     (`24-a24` Det. 41 "41 WOOD FINS AT ENTRY AREA", `CD-01/02/03/09/10`, `RF-01/02`)
+    #     (East–West open vertical-birch barrier fence, wavy plaster wall, ramp & front office
+    #      separations are populated by `front_offices_and_ref.populate_front_offices_and_ref`.)
+    x_we = -17.50
+    y_ap0, y_ap1 = -14.20, -5.80
+    z_ap0, z_ap1 = z_l3 + 0.92, z_l3 + 2.38
+    # Solid white-painted brick wall segments framing the rectangular aperture
+    add_wall_strip_ft(mesh, [(x_we, y_g4), (x_we, y_ap0)], 0.65, z_l3, z_wall_top, brick_w)
+    add_wall_strip_ft(mesh, [(x_we, y_ap0), (x_we, y_ap1)], 0.65, z_l3, z_ap0, brick_w)
+    add_wall_strip_ft(mesh, [(x_we, y_ap0), (x_we, y_ap1)], 0.65, z_ap1, z_wall_top, brick_w)
+    add_wall_strip_ft(mesh, [(x_we, y_ap1), (x_we, -4.60)], 0.65, z_l3, z_wall_top, brick_w)
+    # Birch aperture casing (sill, head & jamb liners)
+    add_oriented_box_ft(mesh, (x_we, 0.5 * (y_ap0 + y_ap1)), y_ap1 - y_ap0, 0.76, 90.0, z_ap0, z_ap0 + 0.06, birch_furn)
+    add_oriented_box_ft(mesh, (x_we, 0.5 * (y_ap0 + y_ap1)), y_ap1 - y_ap0, 0.76, 90.0, z_ap1 - 0.06, z_ap1, birch_furn)
+    add_oriented_box_ft(mesh, (x_we, y_ap0 + 0.04), 0.08, 0.72, 90.0, z_ap0 + 0.06, z_ap1 - 0.06, birch_furn)
+    add_oriented_box_ft(mesh, (x_we, y_ap1 - 0.04), 0.08, 0.72, 90.0, z_ap0 + 0.06, z_ap1 - 0.06, birch_furn)
+    # 7 angled vertical natural-birch louver fins (10" x 1.5", canted ~45° on twin black steel pins)
+    n_fins = 7
     for j in range(n_fins):
-        s_j = (j + 0.5) * fin_step
-        pt_j = (p_sc0[0] + s_j * ux_sc, p_sc0[1] + s_j * uy_sc)
-        add_oriented_box_ft(mesh, pt_j, 0.75, 0.12, wall_ang_sc + 28.0, 0.05, 2.82, slat_furn)
+        fy = y_ap0 + 0.70 + j * ((y_ap1 - y_ap0 - 1.40) / (n_fins - 1))
+        add_oriented_box_ft(mesh, (x_we, fy), 0.85, 0.13, 45.0, z_ap0 + 0.10, z_ap1 - 0.10, birch_furn)
+        add_cylinder_ft(mesh, (x_we, fy), 0.04, z_ap0 + 0.05, z_ap0 + 0.11, bronze_rail, sides=8)
+        add_cylinder_ft(mesh, (x_we, fy), 0.04, z_ap1 - 0.11, z_ap1 - 0.05, bronze_rail, sides=8)
+    # Rounded white plaster bullnose pier at north end (`CD-10`, `RF-01`)
+    add_cylinder_ft(mesh, (x_we, -4.35), 0.92, z_l3, z_wall_top, plaster_mat, sides=18)
 
-    # 12. Serpentine S-Curved Public Catalogue Plaster Wall terminating at Well_W_South
-    ctrl_pts = [
-        (-44.0, y_g4 + 0.4),
-        (-44.0, -11.2),
-        (-42.2, -5.2),
-        (-39.0, -1.2),
-        (-37.2, -0.4),
-        (-33.8, 1.0),
-        G.WELL_COLS_FT["Well_W_South"],
-    ]
-    spline_pts = _catmull_rom_chain(ctrl_pts, n_sub=3)
-    add_wall_strip_ft(mesh, spline_pts, 0.42, 0.00, z_wall_top, plaster_mat)
-
-    # White steel pipe column along serpentine curve
-    add_cylinder_ft(mesh, (-37.2, -0.4), 0.18, 0.00, z_wall_top, col_mat, sides=14)
-
-    # Card-Catalog Cabinets on Tapered Legs inside PUBLIC CATALOGUE 320
-    catalog_islands = [
-        (-34.2, -8.2, 0.0),
-        (-26.5, -8.2, 0.0),
-        (-30.5, -14.8, 0.0),
-    ]
-    for cx_c, cy_c, rot_c in catalog_islands:
-        c_pt = (cx_c, cy_c)
-        for dx_leg in (-2.4, 2.4):
-            for dy_leg in (-0.85, 0.85):
-                add_cylinder_ft(mesh, (cx_c + dx_leg, cy_c + dy_leg), 0.10, 0.00, 0.42, birch_furn, sides=8)
-        add_oriented_box_ft(mesh, c_pt, 5.2, 1.9, rot_c, 0.35, 0.42, birch_furn)
-        add_oriented_box_ft(mesh, c_pt, 5.8, 2.3, rot_c, 0.42, 1.22, birch_furn)
-        add_oriented_box_ft(mesh, c_pt, 6.0, 2.45, rot_c, 1.22, 1.25, birch_furn)
+    # 12. Hook for Reference Area Wavy Wall & Front Office Separations (`front_offices_and_ref.py`)
+    from .front_offices_and_ref import populate_front_offices_and_ref
+    populate_front_offices_and_ref(mesh)
 
     # 13. Hook for south_wing_interiors.py
     try:

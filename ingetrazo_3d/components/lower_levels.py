@@ -1,16 +1,21 @@
 """
 Layers 2 & 3: Lower Hillside Tiers (`2_Level_1_Base` & `3_Level_2_Middle`).
 
-  - Level 1 (-26'-6" / -8.08 m): Downhill fan stack floorplate, 5-sided interior
-    reinforced-concrete core retaining wall, and radial archival bookstacks.
-  - Level 2 (-12'-6" / -3.81 m): Main lower stack floorplate, curved R = 31'-10"
-    interior core wall, perimeter study carrel alcoves, and two concentric rings
-    of slatted-birch radial bookstacks with matte slate-grey steel canopy tops (`IMG_5143`).
-  - Mezzanine / Reading Level (-4'-6" / -1.37 m): Slate-blue carpeted gallery deck,
-    inner-arc 4-shelf curved Birch Reference Bookwall (`Angel-090508`), outer-arc
-    cantilevered matte-black linoleum workbench (`R = 31'-10"`), 11 custom parapet-mounted
-    angled-arm white mushroom lamps, 11 Aalto Artek 69 backrest reading chairs (`IMG_5143`),
-    and West & East radial U-turn switchback stairs (`mezzaninestairsweb`).
+  - Level 1 (-28'-6" / -8.69 m): Downhill fan stack floorplate, 5-sided interior
+    reinforced-concrete core retaining wall, and 2 concentric rings (`Sheet 31-f3`:
+    13 inner + 24 outer) of utilitarian modular cantilevered steel bookstacks
+    (`end_slats="none"`, integrated overhead stack light bars).
+  - Level 2 (-14'-0" / -4.27 m): Main lower stack floorplate, curved R = 31'-10"
+    interior core wall, perimeter study carrel alcoves, and 3 concentric tiers
+    (`Sheet 29-f1`, `ST-10`, `ST-16/17`: 9 inner-well stubs + 12 middle + 22 outer)
+    of modular cantilevered steel bookstacks with 13-batten OPEN birch end-screens
+    on both ends and continuous overhead linear fluorescent light bars.
+  - Mezzanine / Reading Level (-5'-4" / -1.63 m): Slate-blue carpeted gallery deck,
+    inner-arc 3-shelf curved Birch Reference Bookwall + East/West L-corner birch
+    returns with warm concealed overhead linear cove light (`13-a13`, `MZ-11/13/14`),
+    outer-arc cantilevered matte-black linoleum workbench (`R = 31'-10"`), standoff-mounted
+    raised birch parapet lamp rail (`MZ-08`), 11 custom parapet-mounted angled-arm white
+    mushroom lamps, 11 Artek 69 reading chairs, and West & East switchback stairs.
 """
 
 from __future__ import annotations
@@ -23,7 +28,6 @@ from phiarchitect.mountangel.vectors import (
     get_l1_inner_pentagon_ft,
     get_level1_envelope_ft,
     get_level2_envelope_ft,
-    get_radial_bookstacks_ft,
     polar_pt,
 )
 
@@ -34,6 +38,7 @@ from .primitives import (
     add_arc_band_ft,
     add_artek_chair_69,
     add_counter_wall_bracket,
+    add_cylinder_ft,
     add_extruded_polygon_ft,
     add_stepped_stair_ft,
     add_wall_strip_ft,
@@ -44,49 +49,40 @@ from .primitives import (
 )
 
 
-def _lerp2(a: tuple[float, float], b: tuple[float, float], t: float) -> tuple[float, float]:
-    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-
-
-def _add_bookstack_range(
+def _add_radial_steel_ranges(
     mesh,
-    quad_ft: list[tuple[float, float]],
+    specs: list[tuple[float, float, float]],
     z_floor_m: float,
+    *,
     height_m: float = 2.15,
-    idx: int = 0,
-    top_mat_key: str = "birch_wood",
+    end_slats: str = "both",
+    has_light_bar: bool = True,
+    seed_offset: int = 0,
 ):
-    """
-    Build an Aalto slatted-birch double-faced bookstack range with vertical birch end panels,
-    canopy top (`stack_canopy_grey` on Level 2 per `IMG_5143`, `birch_wood` on Level 3), and recessed book tiers.
-    """
-    p0, p1, p2, p3 = quad_ft
-    p_in = ((p0[0] + p3[0]) * 0.5, (p0[1] + p3[1]) * 0.5)
-    p_out = ((p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5)
-    vx = p_out[0] - p_in[0]
-    vy = p_out[1] - p_in[1]
-    length_ft = math.hypot(vx, vy)
-    angle_deg = math.degrees(math.atan2(vy, vx))
-    center_ft = ((p_in[0] + p_out[0]) * 0.5, (p_in[1] + p_out[1]) * 0.5)
-    depth_ft = math.hypot(p3[0] - p0[0], p3[1] - p0[1])
-    canopy_style = "slate_grey" if "grey" in top_mat_key else "birch"
-    end_slats = "inner" if canopy_style == "birch" else "none"
-
-    add_aalto_bookcase_ft(
-        mesh,
-        center_ft=center_ft,
-        length_ft=length_ft,
-        depth_ft=depth_ft,
-        angle_deg=angle_deg,
-        z_floor_m=z_floor_m,
-        height_m=height_m,
-        double_sided=True,
-        n_shelf_tiers=6,
-        canopy_style=canopy_style,
-        end_slats=end_slats,
-        populate_books=True,
-        seed=idx * 19 + 7,
-    )
+    """Emit modular cantilevered steel bookstack ranges from `(deg, r_start_ft, r_end_ft)` tuples."""
+    G = AaltoGeometry
+    for idx, (deg, r_start, r_end) in enumerate(specs):
+        rad = math.radians(deg)
+        ux, uy = math.cos(rad), math.sin(rad)
+        l_stack = r_end - r_start
+        r_mid = 0.5 * (r_start + r_end)
+        c_stk = (G.WP3A[0] + r_mid * ux, G.WP3A[1] + r_mid * uy)
+        add_aalto_bookcase_ft(
+            mesh,
+            center_ft=c_stk,
+            length_ft=l_stack,
+            depth_ft=2.15,
+            angle_deg=deg,
+            z_floor_m=z_floor_m,
+            height_m=height_m,
+            double_sided=True,
+            n_shelf_tiers=7,
+            construction="steel_modular",
+            end_slats=end_slats,
+            has_light_bar=has_light_bar,
+            populate_books=True,
+            seed=seed_offset + idx * 17,
+        )
 
 
 def build_lower_levels(scene):
@@ -129,33 +125,22 @@ def build_lower_levels(scene):
         conc_mat,
     )
 
-    # Level 1 Archival Radial Bookstacks (6 open shelves, canopy_style="slate_grey", end_slats="none")
-    for idx, stk in enumerate(get_radial_bookstacks_ft(38.5, 72.5)):
-        p0, p1, p2, p3 = stk
-        p_in = ((p0[0] + p3[0]) * 0.5, (p0[1] + p3[1]) * 0.5)
-        p_out = ((p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5)
-        vx = p_out[0] - p_in[0]
-        vy = p_out[1] - p_in[1]
-        length_ft = math.hypot(vx, vy)
-        angle_deg = math.degrees(math.atan2(vy, vx))
-        center_ft = ((p_in[0] + p_out[0]) * 0.5, (p_in[1] + p_out[1]) * 0.5)
-        depth_ft = math.hypot(p3[0] - p0[0], p3[1] - p0[1])
-
-        add_aalto_bookcase_ft(
-            m1,
-            center_ft=center_ft,
-            length_ft=length_ft,
-            depth_ft=depth_ft,
-            angle_deg=angle_deg,
-            z_floor_m=z_l1,
-            height_m=2.15,
-            double_sided=True,
-            n_shelf_tiers=6,
-            canopy_style="slate_grey",
-            end_slats="none",
-            populate_books=True,
-            seed=idx * 17 + 101,
-        )
+    # Level 1 Archival Modular Steel Bookstacks (`Sheet 31-f3`: 2 concentric rings — 13 inner + 24 outer)
+    # Clean utilitarian steel end frames (`end_slats="none"`) + continuous overhead stack light bars (`has_light_bar=True`).
+    l1_inner_specs = [(42.0 + k * 10.0, 36.5, 48.5) for k in range(13)]
+    l1_outer_specs = [
+        # Bay A-B (5 ranges)
+        (168.5, 53.5, 71.5), (163.0, 53.5, 71.5), (157.5, 53.5, 71.5), (152.0, 53.5, 71.5), (146.5, 53.5, 71.5),
+        # Bay B-C (6 ranges)
+        (134.7, 53.5, 71.5), (129.2, 53.5, 71.5), (123.7, 53.5, 71.5), (118.2, 53.5, 71.5), (112.7, 53.5, 71.5), (107.2, 53.5, 71.5),
+        # Bay C-D (7 ranges)
+        (96.5, 54.0, 72.0), (92.0, 54.0, 72.0), (87.5, 54.0, 72.0), (83.0, 54.0, 72.0), (78.5, 54.0, 72.0), (74.0, 54.0, 72.0), (69.5, 54.0, 72.0),
+        # Bay D-E (6 ranges: 4 main + 2 outer prow)
+        (59.0, 59.0, 77.0), (53.6, 59.0, 77.0), (48.2, 59.0, 77.0), (42.8, 59.0, 77.0),
+        (46.5, 80.5, 92.5), (41.5, 80.5, 92.5),
+    ]
+    _add_radial_steel_ranges(m1, l1_inner_specs, z_l1, height_m=2.12, end_slats="none", has_light_bar=True, seed_offset=101)
+    _add_radial_steel_ranges(m1, l1_outer_specs, z_l1, height_m=2.12, end_slats="none", has_light_bar=True, seed_offset=140)
 
     # =========================================================================
     # LAYER 3: LEVEL 2 STACKS (-14'-0"), MEZZANINE (-5'-4") & SWITCHBACK STAIRS
@@ -216,62 +201,29 @@ def build_lower_levels(scene):
         ]
         add_extruded_polygon_ft(m2, desk_quad, z_l2 + 0.70, z_l2 + 0.76, {**MATERIALS["birch_wood"], "furniture": True})
 
-    # Level 2 Inner Ring of Radial Bookstacks (R = 34.5..48.0 ft, between well stairs; `Sheet 29-f1` & `IMG_5143`)
-    inner_l2_stacks = get_radial_bookstacks_ft(34.5, 48.0)[2:13]
-    for idx, stk in enumerate(inner_l2_stacks):
-        p0, p1, p2, p3 = stk
-        p_in = ((p0[0] + p3[0]) * 0.5, (p0[1] + p3[1]) * 0.5)
-        p_out = ((p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5)
-        vx = p_out[0] - p_in[0]
-        vy = p_out[1] - p_in[1]
-        length_ft = math.hypot(vx, vy)
-        angle_deg = math.degrees(math.atan2(vy, vx))
-        center_ft = ((p_in[0] + p_out[0]) * 0.5, (p_in[1] + p_out[1]) * 0.5)
-        depth_ft = math.hypot(p3[0] - p0[0], p3[1] - p0[1])
-
-        add_aalto_bookcase_ft(
-            m2,
-            center_ft=center_ft,
-            length_ft=length_ft,
-            depth_ft=depth_ft,
-            angle_deg=angle_deg,
-            z_floor_m=z_l2,
-            height_m=2.15,
-            double_sided=True,
-            n_shelf_tiers=6,
-            canopy_style="slate_grey",
-            end_slats="none",
-            populate_books=True,
-            seed=idx * 19 + 201,
-        )
-
-    # Level 2 Outer Ring of Radial Bookstacks (R = 51.8..70.0 ft; `Sheet 29-f1`)
-    for idx, stk in enumerate(get_radial_bookstacks_ft(51.8, 70.0)):
-        p0, p1, p2, p3 = stk
-        p_in = ((p0[0] + p3[0]) * 0.5, (p0[1] + p3[1]) * 0.5)
-        p_out = ((p1[0] + p2[0]) * 0.5, (p1[1] + p2[1]) * 0.5)
-        vx = p_out[0] - p_in[0]
-        vy = p_out[1] - p_in[1]
-        length_ft = math.hypot(vx, vy)
-        angle_deg = math.degrees(math.atan2(vy, vx))
-        center_ft = ((p_in[0] + p_out[0]) * 0.5, (p_in[1] + p_out[1]) * 0.5)
-        depth_ft = math.hypot(p3[0] - p0[0], p3[1] - p0[1])
-
-        add_aalto_bookcase_ft(
-            m2,
-            center_ft=center_ft,
-            length_ft=length_ft,
-            depth_ft=depth_ft,
-            angle_deg=angle_deg,
-            z_floor_m=z_l2,
-            height_m=2.15,
-            double_sided=True,
-            n_shelf_tiers=6,
-            canopy_style="slate_grey",
-            end_slats="none",
-            populate_books=True,
-            seed=(idx + 2) * 23 + 301,
-        )
+    # Level 2 Modular Cantilevered Steel Bookstacks (`Sheet 29-f1`, `ST-10`, `ST-16/17`)
+    # Three concentric tiers (9 inner-well stubs + 12 middle + 22 outer) with 13-batten OPEN birch end-screens
+    # on BOTH ends + continuous integrated linear fluorescent light bars (`has_light_bar=True`).
+    l2_inner_stubs = [
+        (59.8, 34.2, 40.2),
+        (70.5, 34.2, 40.2), (79.5, 34.2, 40.2), (88.5, 34.2, 40.2), (97.5, 34.2, 40.2),
+        (109.5, 34.2, 40.2), (118.5, 34.2, 40.2), (127.5, 34.2, 40.2), (136.5, 34.2, 40.2),
+    ]
+    l2_mid_specs = [(59.0 + k * 7.8, 44.0, 53.0) for k in range(12)]
+    l2_outer_specs = [
+        # Bay A-B (4 ranges)
+        (163.8, 57.0, 72.0), (158.0, 57.0, 72.0), (152.2, 57.0, 72.0), (146.4, 57.0, 72.0),
+        # Bay B-C (6 ranges)
+        (134.8, 57.0, 72.0), (129.3, 57.0, 72.0), (123.8, 57.0, 72.0), (118.3, 57.0, 72.0), (112.8, 57.0, 72.0), (107.3, 57.0, 72.0),
+        # Bay C-D (6 ranges)
+        (95.6, 57.0, 72.0), (90.5, 57.0, 72.0), (85.4, 57.0, 72.0), (80.3, 57.0, 72.0), (75.2, 57.0, 72.0), (70.1, 57.0, 72.0),
+        # Bay D-E (6 ranges: 4 main + 2 outer prow clearing SE Stair #2)
+        (59.2, 60.0, 78.0), (54.6, 60.0, 78.0), (50.0, 60.0, 78.0), (45.4, 60.0, 78.0),
+        (47.7, 81.0, 93.0), (42.7, 81.0, 93.0),
+    ]
+    _add_radial_steel_ranges(m2, l2_inner_stubs, z_l2, height_m=2.12, end_slats="both", has_light_bar=True, seed_offset=201)
+    _add_radial_steel_ranges(m2, l2_mid_specs, z_l2, height_m=2.12, end_slats="both", has_light_bar=True, seed_offset=230)
+    _add_radial_steel_ranges(m2, l2_outer_specs, z_l2, height_m=2.12, end_slats="both", has_light_bar=True, seed_offset=301)
 
     # =========================================================================
     # MEZZANINE / READING LEVEL (-5'-4" / -1.626 m / EL. +123'-2")
@@ -354,12 +306,15 @@ def build_lower_levels(scene):
             double_sided=False,
             n_shelf_tiers=3,
             canopy_style="birch",
-            end_slats=slat_side,
+            end_slats="none",
+            construction="birch_millwork",
+            has_cove_light=True,
             populate_books=True,
             seed=int(end_deg * 10),
         )
 
-    # 3. Outer (+R) Arc: Mezzanine Parapet (2'-9 1/2" per 46-s15 Det. N2), Matte-Black Workbench, Lamps & Artek 69 Chairs
+    # 3. Outer (+R) Arc: Mezzanine Parapet (2'-9 1/2" per 46-s15 Det. N2), Standoff Birch Lamp Rail (`MZ-08`),
+    #    Matte-Black Workbench, Mushroom Lamps & Artek 69 Chairs
     birch_furn = {**MATERIALS["birch_wood"], "furniture": True}
     mezz_deg0, mezz_deg1 = 55.8, 147.8
     r_mezz_in = G.R_WELL_L2_WALL - 0.18   # 31.65 ft (Mezzanine-facing plaster wall)
@@ -369,6 +324,12 @@ def build_lower_levels(scene):
     add_arc_band_ft(m2, G.WP3A, r_mezz_in, r_mezz_out, mezz_deg0, mezz_deg1, z_gal - mezz_slab_m, z_gal + 0.85, plaster_conc, steps=38)
     add_arc_band_ft(m2, G.WP3A, r_mezz_in - 0.10, r_mezz_in + 0.02, mezz_deg0, mezz_deg1, z_gal, z_gal + 0.09, birch_furn, steps=38)
     add_arc_band_ft(m2, G.WP3A, r_mezz_in - 0.05, r_mezz_out + 0.05, mezz_deg0, mezz_deg1, z_gal + 0.85, z_gal + 0.95, MATERIALS["birch_wood"], steps=38)
+    # Standoff-mounted raised birch parapet rail above cap (`MZ-08`)
+    r_rail_mid = 0.5 * (r_mezz_in + r_mezz_out)
+    add_arc_band_ft(m2, G.WP3A, r_rail_mid - 0.14, r_rail_mid + 0.14, mezz_deg0 + 0.4, mezz_deg1 - 0.4, z_gal + 1.00, z_gal + 1.055, birch_furn, steps=38)
+    for post_i in range(13):
+        p_deg = mezz_deg0 + 1.2 + post_i * ((mezz_deg1 - mezz_deg0 - 2.4) / 12.0)
+        add_cylinder_ft(m2, polar_pt(G.WP3A, r_rail_mid, p_deg), 0.04, z_gal + 0.95, z_gal + 1.005, MATERIALS["railing_bronze"], sides=8)
 
     # Cantilevered Matte-Black Linoleum Workbench + Birch Bullnose (R = 29.40..31.66 ft)
     lino_furn = {**MATERIALS["black_linoleum"], "furniture": True}

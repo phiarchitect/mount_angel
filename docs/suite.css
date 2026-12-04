@@ -1,7 +1,8 @@
 /* ==========================================================================
    Mount Angel Abbey Library — Shared Suite Design System & Header Bar
-   Unifies index.html, library-3d.html, making-of.html, photo-compare.html,
-   drawings.html, and visitor-guide.html.
+   Unifies index.html, library-3d.html, making-of.html, field-survey.html,
+   code.html, furniture.html, photo-compare.html, drawings.html, and
+   visitor-guide.html.
    ========================================================================== */
 
 :root {
@@ -197,13 +198,27 @@
   line-height: 1.2;
 }
 
+@media (max-width: 1320px) {
+  .suite-header {
+    padding: 8px 16px;
+    gap: 10px;
+  }
+  .suite-nav {
+    gap: 4px;
+  }
+  .suite-link {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+  }
+}
+
 @media (max-width: 900px) {
   .suite-header {
     padding: 8px 14px;
   }
   .suite-link {
-    padding: 5px 9px;
-    font-size: 0.74rem;
+    padding: 5px 8px;
+    font-size: 0.73rem;
   }
 }
 

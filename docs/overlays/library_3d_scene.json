@@ -5,24 +5,24 @@
   "origin": "Working Point #3 on Level 3 Finished Floor",
   "palette": [
     [
-      0.14,
-      0.15,
-      0.17
+      0.18,
+      0.19,
+      0.21
     ],
     [
-      0.82,
-      0.63,
-      0.4
+      0.56,
+      0.56,
+      0.5
+    ],
+    [
+      1.0,
+      0.95,
+      0.82
     ],
     [
       0.27,
       0.36,
       0.46
-    ],
-    [
-      0.72,
-      0.56,
-      0.28
     ],
     [
       0.38,
@@ -33,6 +33,21 @@
       0.66,
       0.31,
       0.25
+    ],
+    [
+      0.72,
+      0.56,
+      0.28
+    ],
+    [
+      0.82,
+      0.63,
+      0.4
+    ],
+    [
+      0.95,
+      0.95,
+      0.92
     ]
   ],
   "components": [
@@ -71,12 +86,6 @@
       "file": "scene/components/unit_box.json",
       "tris": 12,
       "bytes": 1956
-    },
-    {
-      "id": "unit_box_slate_top",
-      "file": "scene/components/unit_box_slate_top.json",
-      "tris": 12,
-      "bytes": 2044
     }
   ],
   "layers": [
@@ -109,24 +118,24 @@
       "file": "scene/layers/2_Level_1_Base.json",
       "priority": 2,
       "tris": 148,
-      "instances": 5325,
-      "bytes": 330820
+      "instances": 7171,
+      "bytes": 429285
     },
     {
       "name": "3_Level_2_Middle",
       "file": "scene/layers/3_Level_2_Middle.json",
       "priority": 2,
-      "tris": 6996,
-      "instances": 4734,
-      "bytes": 1681508
+      "tris": 7816,
+      "instances": 8049,
+      "bytes": 2019114
     },
     {
       "name": "4_Level_3_Reading_Room",
       "file": "scene/layers/4_Level_3_Reading_Room.json",
       "priority": 2,
-      "tris": 17280,
-      "instances": 3763,
-      "bytes": 3452307
+      "tris": 37596,
+      "instances": 6723,
+      "bytes": 7496057
     },
     {
       "name": "5_Structural_Frame",
@@ -140,17 +149,17 @@
       "name": "6_Envelope_And_South_Wing",
       "file": "scene/layers/6_Envelope_And_South_Wing.json",
       "priority": 1,
-      "tris": 5952,
+      "tris": 8460,
       "instances": 0,
-      "bytes": 1234825
+      "bytes": 1718095
     },
     {
       "name": "7_Roof_And_Daylight_Scoop",
       "file": "scene/layers/7_Roof_And_Daylight_Scoop.json",
       "priority": 1,
-      "tris": 18908,
+      "tris": 20012,
       "instances": 0,
-      "bytes": 3613368
+      "bytes": 3817762
     },
     {
       "name": "9_Campus_Trees",

@@ -293,9 +293,9 @@ def build_roof_and_skylights(scene):
         b = ox * ux + oy * uy
         c0 = ox * ox + oy * oy
 
-        def _t_at_r(r_ft: float) -> float:
+        def _t_at_r(r_ft: float, _b: float = b, _c0: float = c0) -> float:
             # Distance along the ray from WP3 at which radius from WP3A equals r_ft
-            return -b + math.sqrt(b * b - c0 + r_ft * r_ft)
+            return -_b + math.sqrt(_b * _b - _c0 + r_ft * r_ft)
 
         t0, t1 = _t_at_r(26.8), _t_at_r(r_curb_top + 0.40)
         t_mid = 0.5 * (t0 + t1)
@@ -695,12 +695,19 @@ def build_roof_and_skylights(scene):
         MATERIALS["black_linoleum"],
     )
 
-    # Circular White Plaster Oculus Trim Collars flush with Flared Conical Skylight Throats (Z = +2.92..+3.01 m)
+    # Circular Vertical Wood-Slat Lined Oculus Collars flush with Flared Conical Skylight Throats (`RF-10`)
     for sx, sy in drum_skylights:
         add_arc_band_ft(mesh, (sx, sy), 2.98, 3.36, 0.0, 360.0, z_drum_bot, 3.01, MATERIALS["white_plaster"], steps=20)
+        for k_oc in range(28):
+            o_deg = k_oc * (360.0 / 28.0)
+            o_rad = math.radians(o_deg)
+            ox = sx + 2.94 * math.cos(o_rad)
+            oy = sy + 2.94 * math.sin(o_rad)
+            add_oriented_box_ft(mesh, (ox, oy), 0.08, 0.12, o_deg, z_drum_bot + 0.02, z_drum_top - 0.02, MATERIALS["hemlock_slat"])
 
-    # B. Curving Birch/Hemlock Vertical Fascia Bands (outer & inner, Z = +2.92..z_drum_top)
+    # B. Curving Birch/Hemlock Vertical Fascia Bands + 2-Tier Indirect Uplight Cove (`10-a10` Det. 4, `RF-07..09`)
     add_arc_band_ft(mesh, wp_desk, r_drum_out - 0.05, r_drum_out + 0.25, 26.0, 172.0, z_drum_bot, z_drum_top, MATERIALS["birch_wood"], steps=36)
+    add_arc_band_ft(mesh, wp_desk, r_drum_out + 0.26, r_drum_out + 0.56, 28.0, 170.0, z_drum_bot + 0.10, z_drum_bot + 0.16, {**MATERIALS["lamp_glow"], "emissive": True}, steps=36)
     add_arc_band_ft(mesh, wp_desk, r_drum_in - 0.15, r_drum_in + 0.15, 26.0, 172.0, z_drum_bot, z_drum_top, MATERIALS["birch_wood"], steps=36)
     for a_deg in (26.0, 172.0):
         rad = math.radians(a_deg)

@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.10.0] - 2026-12-04
+
+### Added
+- **Field Survey & Interior Rebuild Site Monograph** (`docs/field-survey.html`, `docs/field-survey/`, `scripts/capture_field_survey_assets.py`, `docs/library-3d.js`):
+  - Published a dedicated 6-chapter monograph matching `making-of.html` showcasing the 109-photo survey archive, **4 full-window screenshots of the interactive `photo_map.html` app** (`photo_map_level3.png`, `photo_map_level2_mezz.png`, `photo_map_exterior.png`, `photo_map_drawing_lightbox.png`), **8 new WebGL2 3D feature renders** (`render_01_canopy_vestibule.png` through `render_08_front_offices_cutaway.png`), a 4-floor modular bookcase comparison table, click-to-zoom lightbox with live 3D deep links, and an embedded WebGL2 sandbox viewport.
+  - Added 8 curated interior/cutaway camera presets (`13`–`20`: `canopy_vestibule`, `lobby_coat_screen`, `auditorium_interior`, `entry_control_counter`, `modular_bookcases_l3`, `level2_stacks_cutaway`, `reference_wavy_wall`, `front_offices_cutaway`) to `docs/library-3d.js`, URL query-param deep links (`?plan=&station=&sheet=&allcones=1`) to `scripts/build_visit_photo_map.py`, and wired `Field Survey` across the shared `suite-nav`, `docs/index.html` (3×3 9-section directory), `docs/making-of.html` continuation banner, and `README.md`.
+- **November 20, 2026 Site-Visit Photography Archive & Camera-Station Plan Maps** (`references/photos/2026-11-20_visit/`, `scripts/build_visit_photo_map.py`):
+  - Cataloged **109 full-resolution JPEGs** (`108` unique, `356.44 MB`) across 8 architectural zone folders (`exterior`, `lobby-vestibule`, `auditorium`, `control-desk-entrance`, `reference-area`, `rare-books`, `mezzanine`, `stacks-lower-rooms`), with EXIF metadata (`INDEX.md`, `PHOTO_GUIDE.md`), `.gitignore` exclusion of raw JPEGs/`.thumbs/`, and off-GitHub Google Drive backup via `studio archive sync` to `gdrive:PHOTON-MEDIA/phiarchitect/mountangel/references/photos/2026-11-20_visit`.
+  - Built deterministic generator `scripts/build_visit_photo_map.py` producing canonical `WP #3` station metadata (`photo_stations.json`), three registered SVG floor-plan key maps (`plans/plan_level3.svg`, `plans/plan_level2_mezz.svg`, `plans/plan_exterior.svg`), and interactive drag-pin/drag-aim/verify workbench `photo_map.html` with clickable **Related Archival Drawing Sheets** lightbox cross-links.
+- **Three Reconciled Archival Drawing & Site-Photo Dossiers** (`references/drawings_dossier/`):
+  - `01_lobby_auditorium_entry.md` (`05-a5`, `10-a10`, `11-a11`, `12-a12`, `16-a16`, `24-a24`, `27-a26`, `28-a27` + `LV`/`AU`/`CD`/`EX` photos).
+  - `02_modular_bookcases_L1_L2_Mezz_L3.md` (`29-f1`, `30-f2`, `31-f3`, `13-a13` + `ST`/`MZ`/`RB` photos).
+  - `03_reference_wavy_wall_front_offices.md` (`05-a5`, `10-a10`, `15-a15`, `16-a16`, `20-a20`, `24-a24` + `RF`/`CD` photos).
+- **Reference Area Wavy Wall & Front Office Separation Module** (`ingetrazo_3d/components/front_offices_and_ref.py`):
+  - Built Aalto's true double-inflected wavy white plaster wall (`PLASTER PTN. TO MICROFILM`) with continuous bent-birch baseboard and wall clock running from Grid 4 (`-46.8, -21.5`) along the accessibility ramp to round column `South_W1` (`-56.17, +6.98`), stepping cleanly from the `+10'-5 1/2"` South ceiling up to the `+11'-4"` Fan ceiling.
+  - Added Grid 4 Reference Area tackboard wall, recessed glazed Staff Door `#323` and carpeted accessibility ramp (`+1'-4"` → `0'-0"`), corrected east–west open vertical-birch patron barrier fence + security gate loops, Reference furniture (4-station Artek computer tables, under-louver worktable, Librarian desk), and 6 drum ceiling lights.
+  - Constructed complete **West/SW Front Office separations** (`#300–#314`): Lobby-to-Corridor `#306` bronze & plate-glass door screen, `Ray A` North wall of Microfilm `#311` with both birch doors and slatted wood Fire Hose Cabinet screen (`24-a24` Det. 16), enclosed Stair `#4` & Elevator core, ramped Corridor `#305`, Secretary `#307` glazed reception wall, Librarian `#308` clerestory transom, Staff `#310`/Rest `#309`/Janitor `#312`, Cataloging `#304` transom wall, Reproduction `#303`, and Dark/Print/Microfilm Labs `#300–#302`.
+  - Upgraded **East Front Office (`CIRC. LIBRARIAN #322` & `STORAGE #323`)** with `24-a24` Det. 20 & 39 curved painted wainscot + clear glass + open standoff vertical wood-slat screen across the throat and Bays 0–2, high clear-glass clerestory transom to Periodicals Lounge `#324`, and enclosed Storage `#323`.
+
+### Changed
+- **Dual-System Parametric Modular Bookcases Across All Four Floors** (`ingetrazo_3d/components/aalto_bookcases.py`, `level3_reading_room.py`, `lower_levels.py`, `primitives.py`):
+  - Added `construction="steel_modular"` (`3'-0"` module, matte-black steel plinth, slim dark central slotted steel T-uprights open front-to-back, 7 cantilevered olive-grey steel shelf tiers, dark steel top canopy, 13-batten OPEN vertical birch end-screens rising `+0.14 m` above canopy with white call-number strip, and optional overhead linear fluorescent light bars).
+  - Rebuilt **Level 3** (`30-f2`: 20 radial steel ranges preserving the Ray D Mt. Hood vista + East Diagonal single-sided steel wall runs, 13-batten open birch ends on both ends, no top light bars), **Mezzanine** (`13-a13`: solid birch curved bookwall + L-returns with concealed warm cove light + standoff raised birch parapet lamp rail), **Level 2** (`29-f1`: 3 concentric tiers — 9 inner stubs + 12 middle + 22 outer = 43 ranges, 13-batten open birch ends + top light bars), and **Level 1** (`31-f3`: 2 concentric rings — 13 inner + 24 outer = 37 ranges, clean steel ends + top light bars).
+- **South Entry Canopy, Vestibule 316, Lobby 317, Entry 318, Control Counter 319 & Auditorium 327** (`envelope_and_south_wing.py`, `south_wing_interiors.py`, `level3_reading_room.py`, `roof_and_skylights.py`):
+  - Recessed white egg-crate coffered Entry Canopy soffit, 9 cruciform steel/timber-stave columns stopping `~10"` above concrete plinths (`28-a27` Det. 3), and 3-single-door + narrow sidelight Vestibule 316 screens.
+  - Lobby 317 dark-brown quarry-tile floor finish, Grid 4 glazed Lobby-to-Entry partition + birch display vitrine, 3×3 tiered concentric-ring ceiling luminaires, and freestanding `~6'-6"` S-curved vertical birch coat-rack screen.
+  - Extended Entry Area 318 carpeted upper landing north to `Y = -12.8 ft` with 3 carpeted entry steps and wall handrails; rebuilt Control Counter 319 as Aalto's compass-arc polycentric smooth-birch keyhole (`27-a26`) stepping `+8"` up across the steps with matte-black linoleum top, raised `1 5/8"` bronze handrail, `BOOK RETURN` chute, and NE Dutch Door; rebuilt West Entry wall with 7 angled birch louver fins (`24-a24` Det. 41) and rounded bullnose pier; added vertical hemlock oculus collars and outer uplight cove on Control Desk drum ceiling.
+  - Rebuilt Auditorium 327 with fluted concrete West/South walls, continuous curved vertical-batten birch North / AV Booth 328 wall (no open glass slot), flared cantilevered horizontal-slat SE stage shell + grand piano, Artek woven-webbing seating, East rear EXIT door, East/South/SW wrapping louvered clerestory ribbons, and free-form floating open slatted-wood acoustic ceiling canopy (`10-a10`) inside white plaster soffit with 9 flat-ring stem pendants.
+- **Rebuilt Watertight 3D Scene** (`ingetrazo_3d/mount_angel_library.{igz,obj,mtl}`, `docs/overlays/library_3d_scene.json`): **265,550 total faces** across 10 layers (**strict `unpaired = 0`** across all 265,312 architectural faces), **21,943 WebGL2 hardware instances** (`19.94 MB` componentized bundle).
+
+### Fixed
+- **Archival F-Series Sheet Labels** in `references/drawings_index.md` (`29-f1` → Level 2 Stack Layout, `30-f2` → Level 3 Stack Layout, `31-f3` → Level 1 Stack Layout).
+
+---
+
 ## [0.9.0] - 2026-11-24
 
 ### Added

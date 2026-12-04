@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" data-plan="level2_mezz">
+  <style>
+    .bg { fill: #0d131d; }
+    .hdr-bg { fill: #111927; stroke: #273549; stroke-width: 1; }
+    .hdr-title { fill: #fef3c7; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; }
+    .hdr-sub { fill: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; }
+    .grid-line { stroke: #94a3b8; stroke-opacity: 0.14; stroke-width: 0.7; }
+    .grid-axis { stroke: #eab308; stroke-opacity: 0.30; stroke-width: 1.0; stroke-dasharray: 4 3; }
+    .grid-lbl { fill: #94a3b8; fill-opacity: 0.70; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500; }
+    .floor-fill { fill: #162030; }
+    .plaza-fill { fill: #1b2433; stroke: #334155; stroke-width: 0.8; }
+    .pergola-box { fill: #d8b384; fill-opacity: 0.09; stroke: #d8b384; stroke-opacity: 0.50; stroke-width: 0.9; stroke-dasharray: 3 2; }
+    .canopy-box { fill: #d8b384; fill-opacity: 0.20; stroke: #d8b384; stroke-width: 1.1; }
+    .zone-public { fill: #38bdf8; fill-opacity: 0.12; stroke: #38bdf8; stroke-opacity: 0.50; stroke-width: 1.0; }
+    .zone-aud { fill: #fb7185; fill-opacity: 0.10; }
+    .zone-well { fill: #0f172a; fill-opacity: 0.65; stroke: #94a3b8; stroke-opacity: 0.35; stroke-width: 0.8; }
+    .zone-mezz { fill: #34d399; fill-opacity: 0.15; }
+    .zone-rare { fill: #fb923c; fill-opacity: 0.15; }
+    .zone-sem { fill: #2dd4bf; fill-opacity: 0.14; }
+    .zone-mech { fill: #64748b; fill-opacity: 0.18; }
+    .reg-ray { stroke: #38bdf8; stroke-opacity: 0.24; stroke-width: 0.8; stroke-dasharray: 4 4; }
+    .scoop-arc { fill: none; stroke: #facc15; stroke-opacity: 0.50; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .bookcase { fill: #d8b384; fill-opacity: 0.26; stroke: #d8b384; stroke-opacity: 0.62; stroke-width: 0.7; }
+    .carrel { fill: none; stroke: #cbd5e1; stroke-opacity: 0.50; stroke-width: 0.9; }
+    .cubicle { fill: #2dd4bf; fill-opacity: 0.12; stroke: #2dd4bf; stroke-opacity: 0.70; stroke-width: 0.95; }
+    .stair { fill: #f8fafc; fill-opacity: 0.14; stroke: #e2e8f0; stroke-opacity: 0.60; stroke-width: 0.9; }
+    .glass-wall { stroke: #38bdf8; stroke-width: 1.8; stroke-dasharray: 5 2; }
+    .wall-int { fill: none; stroke: #94a3b8; stroke-width: 1.3; }
+    .wall-int-poly { fill: none; stroke: #94a3b8; stroke-width: 1.3; }
+    .feature-bold { fill: none; stroke: #f3e5ab; stroke-width: 1.8; }
+    .wall-ext { fill: none; stroke: #e2e8f0; stroke-width: 2.0; }
+    .hpier { fill: #d8b384; stroke: #fef3c7; stroke-width: 0.8; }
+    .col-dot { fill: #f8fafc; stroke: #0f172a; stroke-width: 0.8; }
+    .lawn-fill { fill: #12211c; stroke: #1e3a2f; stroke-width: 1.0; }
+    .bluff-line { fill: none; stroke: #34d399; stroke-opacity: 0.50; stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .walkway { fill: #cbd5e1; fill-opacity: 0.16; stroke: #cbd5e1; stroke-opacity: 0.35; stroke-width: 0.8; }
+    .ctx-bldg { fill: #1e293b; stroke: #64748b; stroke-width: 1.2; }
+    .bell-tower { fill: #7c2d12; stroke: #fb923c; stroke-width: 1.4; }
+    .hero-bldg { fill: #d8b384; fill-opacity: 0.30; stroke: #facc15; stroke-width: 2.2; }
+    .room-lbl { fill: #cbd5e1; fill-opacity: 0.78; font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; }
+    .hero-lbl { fill: #fef08a; font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; }
+    .leader-line { stroke-width: 0.85; stroke-opacity: 0.72; }
+    .pin-badge { stroke-width: 1.1; }
+    .pin-txt { fill: #0b1018; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700; }
+    .legend-txt { fill: #cbd5e1; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; }
+    </style>
+  <rect x="0" y="0" width="1120" height="720" class="bg"/>
+  <rect x="0" y="0" width="1120" height="44" class="hdr-bg"/>
+  <text x="18" y="20" class="hdr-title">Mezzanine (-5&#x27;-4&quot;) &amp; Level 2 (-14&#x27;-0&quot;) — Stacks, Cubicles, Rare Books &amp; Seminars</text>
+  <text x="18" y="35" class="hdr-sub">Sheet 04-a4 Rooms (Rm 220 Rare Books, Seminars 214/216, Cubicles 225–244) · WP #3 Feet</text>
+  <g transform="translate(1086, 22)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#475569" stroke-width="1"/>
+    <polygon points="0,-10 4,5 0,2 -4,5" fill="#facc15"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#facc15" font-size="8" font-family="monospace" font-weight="700">N</text>
+  </g>
+  <g class="plan-grid">
+    <line x1="79.0" y1="48" x2="79.0" y2="696" class="grid-line"/>
+    <text x="79.0" y="711" text-anchor="middle" class="grid-lbl">-120'</text>
+    <line x1="170.0" y1="48" x2="170.0" y2="696" class="grid-line"/>
+    <text x="170.0" y="711" text-anchor="middle" class="grid-lbl">-100'</text>
+    <line x1="261.0" y1="48" x2="261.0" y2="696" class="grid-line"/>
+    <text x="261.0" y="711" text-anchor="middle" class="grid-lbl">-80'</text>
+    <line x1="352.0" y1="48" x2="352.0" y2="696" class="grid-line"/>
+    <text x="352.0" y="711" text-anchor="middle" class="grid-lbl">-60'</text>
+    <line x1="443.0" y1="48" x2="443.0" y2="696" class="grid-line"/>
+    <text x="443.0" y="711" text-anchor="middle" class="grid-lbl">-40'</text>
+    <line x1="534.0" y1="48" x2="534.0" y2="696" class="grid-line"/>
+    <text x="534.0" y="711" text-anchor="middle" class="grid-lbl">-20'</text>
+    <line x1="625.0" y1="48" x2="625.0" y2="696" class="grid-axis"/>
+    <text x="625.0" y="711" text-anchor="middle" class="grid-lbl">+0'</text>
+    <line x1="716.0" y1="48" x2="716.0" y2="696" class="grid-line"/>
+    <text x="716.0" y="711" text-anchor="middle" class="grid-lbl">+20'</text>
+    <line x1="807.0" y1="48" x2="807.0" y2="696" class="grid-line"/>
+    <text x="807.0" y="711" text-anchor="middle" class="grid-lbl">+40'</text>
+    <line x1="898.0" y1="48" x2="898.0" y2="696" class="grid-line"/>
+    <text x="898.0" y="711" text-anchor="middle" class="grid-lbl">+60'</text>
+    <line x1="989.0" y1="48" x2="989.0" y2="696" class="grid-line"/>
+    <text x="989.0" y="711" text-anchor="middle" class="grid-lbl">+80'</text>
+    <line x1="1080.0" y1="48" x2="1080.0" y2="696" class="grid-line"/>
+    <text x="1080.0" y="711" text-anchor="middle" class="grid-lbl">+100'</text>
+    <line x1="36" y1="667.0" x2="1102" y2="667.0" class="grid-line"/>
+    <text x="32" y="670.0" text-anchor="end" class="grid-lbl">-40'</text>
+    <line x1="36" y1="576.0" x2="1102" y2="576.0" class="grid-line"/>
+    <text x="32" y="579.0" text-anchor="end" class="grid-lbl">-20'</text>
+    <line x1="36" y1="485.0" x2="1102" y2="485.0" class="grid-axis"/>
+    <text x="32" y="488.0" text-anchor="end" class="grid-lbl">+0'</text>
+    <line x1="36" y1="394.0" x2="1102" y2="394.0" class="grid-line"/>
+    <text x="32" y="397.0" text-anchor="end" class="grid-lbl">+20'</text>
+    <line x1="36" y1="303.0" x2="1102" y2="303.0" class="grid-line"/>
+    <text x="32" y="306.0" text-anchor="end" class="grid-lbl">+40'</text>
+    <line x1="36" y1="212.0" x2="1102" y2="212.0" class="grid-line"/>
+    <text x="32" y="215.0" text-anchor="end" class="grid-lbl">+60'</text>
+    <line x1="36" y1="121.0" x2="1102" y2="121.0" class="grid-line"/>
+    <text x="32" y="124.0" text-anchor="end" class="grid-lbl">+80'</text>
+  </g>
+  <g class="arch-base">
+    <polygon points="219.9,422.2 325.5,233.2 327.3,230.0 338.1,239.1 361.6,214.0 352.6,204.6 355.8,202.7 537.8,90.5 541.1,88.5 544.4,103.7 579.2,97.9 577.7,83.9 581.3,83.8 795.2,78.7 799.1,78.6 793.6,91.7 825.7,106.9 835.5,88.9 839.1,89.8 1063.3,148.3 862.4,318.6 862.4,525.2 909.0,525.2 909.0,582.8 210.2,582.8 210.2,617.0 36.2,617.0 36.2,485.0 257.2,485.0 257.2,429.9" class="floor-fill"/>
+    <polygon points="740.0,372.7 734.2,366.6 728.1,360.9 721.7,355.6 715.0,350.6 708.0,346.1 700.7,341.9 693.2,338.2 685.6,334.9 677.7,332.0 669.7,329.7 661.6,327.7 653.3,326.3 645.0,325.3 636.7,324.8 628.3,324.8 620.0,325.3 611.7,326.2 603.5,327.7 595.3,329.6 587.3,331.9 579.4,334.8 571.8,338.0 564.3,341.7 557.0,345.9 550.0,350.4 543.3,355.4 536.8,360.7 530.7,366.4 524.9,372.4 519.5,378.8 514.5,385.4 509.8,392.4 505.6,399.6 501.7,407.0 498.3,414.6 495.4,422.4 537.7,437.0 540.0,430.9 542.7,425.0 545.8,419.3 549.2,413.8 553.0,408.5 557.1,403.5 561.6,398.8 566.3,394.3 571.4,390.2 576.6,386.4 582.1,383.0 587.9,379.9 593.8,377.2 599.9,374.9 606.1,373.0 612.4,371.5 618.8,370.4 625.2,369.7 631.7,369.5 638.2,369.7 644.7,370.3 651.1,371.3 657.5,372.7 663.7,374.5 669.8,376.8 675.7,379.4 681.5,382.4 687.0,385.8 692.4,389.5 697.4,393.5 702.2,397.9 706.7,402.6" class="zone-mezz"/>
+    <polygon points="424.8,557.8 545.4,557.8 552.2,448.6 506.7,432.7 424.8,423.6" class="zone-rare"/>
+    <polygon points="761.5,403.1 861.6,403.1 861.6,323.5 797.9,362.1" class="zone-sem"/>
+    <polygon points="709.2,471.4 861.6,471.4 861.6,403.1 761.5,403.1 709.2,448.6" class="zone-sem"/>
+    <polygon points="545.4,582.8 861.6,582.8 861.6,471.4 709.2,471.4 545.4,471.4" class="zone-mech"/>
+    <line x1="637.9" y1="508.9" x2="214.7" y2="421.1" class="reg-ray"/>
+    <line x1="625.0" y1="485.0" x2="309.0" y2="190.1" class="reg-ray"/>
+    <line x1="625.0" y1="485.0" x2="554.6" y2="58.5" class="reg-ray"/>
+    <line x1="625.0" y1="485.0" x2="810.9" y2="94.7" class="reg-ray"/>
+    <line x1="637.9" y1="508.9" x2="967.6" y2="229.4" class="reg-ray"/>
+    <polygon points="503.2,381.0 453.1,349.5 446.6,359.9 496.6,391.4" class="bookcase"/>
+    <polygon points="531.1,350.0 491.2,306.4 482.1,314.7 522.1,358.3" class="bookcase"/>
+    <polygon points="543.9,340.3 508.7,292.8 498.8,300.1 534.1,347.6" class="bookcase"/>
+    <polygon points="557.5,332.0 527.2,281.2 516.6,287.5 546.9,338.3" class="bookcase"/>
+    <polygon points="571.8,325.1 546.8,271.5 535.6,276.7 560.6,330.3" class="bookcase"/>
+    <polygon points="586.7,319.8 567.2,263.9 555.6,267.9 575.1,323.8" class="bookcase"/>
+    <polygon points="629.2,313.0 625.7,253.9 613.4,254.7 616.9,313.7" class="bookcase"/>
+    <polygon points="648.3,313.8 652.0,254.7 639.7,254.0 636.0,313.0" class="bookcase"/>
+    <polygon points="667.2,316.9 678.0,258.7 666.0,256.5 655.1,314.6" class="bookcase"/>
+    <polygon points="685.5,322.3 703.4,265.9 691.7,262.2 673.8,318.5" class="bookcase"/>
+    <polygon points="723.8,342.5 756.5,293.1 746.3,286.4 713.6,335.7" class="bookcase"/>
+    <polygon points="416.2,380.0 343.6,352.2 339.2,363.6 411.8,391.5" class="bookcase"/>
+    <polygon points="426.4,358.7 356.9,323.6 351.4,334.6 420.8,369.6" class="bookcase"/>
+    <polygon points="437.7,339.8 371.9,298.3 365.3,308.7 431.2,350.2" class="bookcase"/>
+    <polygon points="478.9,293.0 426.3,235.7 417.2,244.0 469.8,301.3" class="bookcase"/>
+    <polygon points="497.8,278.2 451.4,215.7 441.6,223.0 488.0,285.5" class="bookcase"/>
+    <polygon points="517.9,265.6 478.0,198.7 467.5,205.0 507.3,271.9" class="bookcase"/>
+    <polygon points="539.1,255.0 506.2,184.5 495.0,189.7 527.9,260.2" class="bookcase"/>
+    <polygon points="561.2,246.7 535.6,173.2 524.0,177.3 549.6,250.8" class="bookcase"/>
+    <polygon points="624.6,235.8 620.0,158.1 607.7,158.8 612.3,236.5" class="bookcase"/>
+    <polygon points="653.2,236.6 658.0,158.9 645.8,158.1 640.9,235.8" class="bookcase"/>
+    <polygon points="681.4,240.8 695.7,164.4 683.6,162.1 669.3,238.6" class="bookcase"/>
+    <polygon points="708.9,248.5 732.4,174.4 720.7,170.7 697.2,244.8" class="bookcase"/>
+    <polygon points="766.5,278.0 809.5,213.1 799.2,206.3 756.3,271.2" class="bookcase"/>
+    <polygon points="785.8,293.0 835.3,233.0 825.8,225.2 776.4,285.2" class="bookcase"/>
+    <polygon points="803.4,310.1 858.9,255.5 850.3,246.8 794.8,301.3" class="bookcase"/>
+    <polygon points="741.1,371.1 778.8,332.9 767.0,321.2 729.3,359.5" class="stair"/>
+    <polygon points="728.7,358.9 764.9,312.2 751.8,302.0 715.6,348.8" class="stair"/>
+    <polygon points="499.5,407.3 449.7,387.2 443.5,402.6 493.3,422.6" class="stair"/>
+    <polygon points="507.8,392.0 455.9,363.6 448.0,378.1 499.8,406.5" class="stair"/>
+    <polygon points="910.7,270.2 978.4,212.8 961.4,192.7 893.7,250.0" class="stair"/>
+    <polygon points="236.3,403.5 252.1,375.3 274.3,387.7 258.5,415.9" class="cubicle"/>
+    <polygon points="254.5,370.9 270.3,342.7 292.5,355.2 276.7,383.4" class="cubicle"/>
+    <polygon points="272.7,338.4 288.5,310.2 310.7,322.6 294.9,350.8" class="cubicle"/>
+    <polygon points="290.9,305.8 306.7,277.7 328.9,290.1 313.1,318.3" class="cubicle"/>
+    <polygon points="309.1,273.3 324.9,245.1 347.1,257.6 331.3,285.7" class="cubicle"/>
+    <polygon points="367.6,201.5 397.0,183.4 410.3,205.1 381.0,223.2" class="cubicle"/>
+    <polygon points="401.2,180.8 430.6,162.7 444.0,184.4 414.6,202.5" class="cubicle"/>
+    <polygon points="434.9,160.1 464.2,142.0 477.6,163.7 448.2,181.8" class="cubicle"/>
+    <polygon points="468.5,139.4 497.8,121.3 511.2,143.0 481.8,161.1" class="cubicle"/>
+    <polygon points="502.1,118.7 531.5,100.6 544.8,122.3 515.5,140.4" class="cubicle"/>
+    <polygon points="592.1,88.8 626.6,88.0 627.2,113.5 592.7,114.3" class="cubicle"/>
+    <polygon points="631.6,87.9 666.1,87.0 666.7,112.5 632.2,113.3" class="cubicle"/>
+    <polygon points="671.1,86.9 705.6,86.1 706.2,111.6 671.7,112.4" class="cubicle"/>
+    <polygon points="710.6,86.0 745.1,85.2 745.7,110.6 711.2,111.4" class="cubicle"/>
+    <polygon points="750.1,85.0 784.6,84.2 785.2,109.7 750.7,110.5" class="cubicle"/>
+    <polygon points="848.1,97.6 880.7,106.1 874.3,130.8 841.7,122.3" class="cubicle"/>
+    <polygon points="885.5,107.4 918.2,115.9 911.7,140.5 879.1,132.0" class="cubicle"/>
+    <polygon points="923.0,117.1 955.6,125.6 949.2,150.3 916.6,141.8" class="cubicle"/>
+    <polygon points="960.5,126.9 993.1,135.4 986.6,160.1 954.0,151.6" class="cubicle"/>
+    <polygon points="997.9,136.7 1030.5,145.2 1024.1,169.8 991.5,161.3" class="cubicle"/>
+    <polyline points="705.5,401.3 701.0,396.8 696.3,392.6 691.2,388.6 685.9,385.1 680.4,381.8 674.7,378.9 668.9,376.4 662.9,374.3 656.7,372.5 650.5,371.2 644.2,370.2 637.8,369.6 631.4,369.5 625.0,369.8 618.7,370.4 612.4,371.5 606.2,373.0 600.1,374.8 594.1,377.1 588.3,379.7 582.6,382.7 577.2,386.1 572.0,389.8 567.0,393.8 562.3,398.1 557.9,402.7 553.8,407.6 550.0,412.7 546.5,418.1 543.4,423.7 540.6,429.4 538.3,435.4" class="feature-bold"/>
+    <polyline points="740.0,372.7 734.2,366.6 728.1,360.9 721.7,355.6 715.0,350.6 708.0,346.1 700.7,341.9 693.2,338.2 685.6,334.9 677.7,332.0 669.7,329.7 661.6,327.7 653.3,326.3 645.0,325.3 636.7,324.8 628.3,324.8 620.0,325.3 611.7,326.2 603.5,327.7 595.3,329.6 587.3,331.9 579.4,334.8 571.8,338.0 564.3,341.7 557.0,345.9 550.0,350.4 543.3,355.4 536.8,360.7 530.7,366.4 524.9,372.4 519.5,378.8 514.5,385.4 509.8,392.4 505.6,399.6 501.7,407.0 498.3,414.6 495.4,422.4" class="wall-int"/>
+    <polygon points="424.8,557.8 545.4,557.8 552.2,448.6 506.7,432.7 424.8,423.6" class="wall-int-poly"/>
+    <polygon points="761.5,403.1 861.6,403.1 861.6,323.5 797.9,362.1" class="wall-int-poly"/>
+    <polygon points="709.2,471.4 861.6,471.4 861.6,403.1 761.5,403.1 709.2,448.6" class="wall-int-poly"/>
+    <polygon points="219.9,422.2 325.5,233.2 327.3,230.0 338.1,239.1 361.6,214.0 352.6,204.6 355.8,202.7 537.8,90.5 541.1,88.5 544.4,103.7 579.2,97.9 577.7,83.9 581.3,83.8 795.2,78.7 799.1,78.6 793.6,91.7 825.7,106.9 835.5,88.9 839.1,89.8 1063.3,148.3 862.4,318.6 862.4,525.2 909.0,525.2 909.0,582.8 210.2,582.8 210.2,617.0 36.2,617.0 36.2,485.0 257.2,485.0 257.2,429.9" class="wall-ext"/>
+    <polygon points="325.5,233.2 327.3,230.0 338.1,239.1 361.6,214.0 352.6,204.6 355.8,202.7 380.6,228.7 377.3,231.9 363.5,217.4 341.7,240.9 356.0,252.9 353.1,256.4" class="hpier"/>
+    <polygon points="537.8,90.5 541.1,88.5 544.4,103.7 579.2,97.9 577.7,83.9 581.3,83.8 585.1,119.3 580.6,119.8 578.7,101.9 546.2,107.2 550.0,124.3 545.5,125.3" class="hpier"/>
+    <polygon points="795.2,78.7 799.1,78.6 793.6,91.7 825.7,106.9 835.5,88.9 839.1,89.8 822.8,119.9 818.8,117.7 823.1,109.9 793.0,95.6 783.8,117.5 779.6,115.8" class="hpier"/>
+    <circle cx="483.3" cy="476.8" r="3.0" class="col-dot"/>
+    <circle cx="515.5" cy="382.8" r="3.0" class="col-dot"/>
+    <circle cx="599.1" cy="327.8" r="3.0" class="col-dot"/>
+    <circle cx="694.9" cy="338.1" r="3.0" class="col-dot"/>
+    <circle cx="776.4" cy="394.3" r="3.0" class="col-dot"/>
+    <circle cx="369.7" cy="453.2" r="3.0" class="col-dot"/>
+    <circle cx="425.2" cy="315.1" r="3.0" class="col-dot"/>
+    <circle cx="442.3" cy="297.9" r="3.0" class="col-dot"/>
+    <circle cx="569.2" cy="221.4" r="3.0" class="col-dot"/>
+    <circle cx="592.7" cy="214.8" r="3.0" class="col-dot"/>
+    <circle cx="741.7" cy="211.7" r="3.0" class="col-dot"/>
+    <circle cx="765.1" cy="219.1" r="3.0" class="col-dot"/>
+    <text x="625.0" y="359.9" text-anchor="middle" class="room-lbl">MEZZANINE (-5&#x27;-4&quot;) &amp; REF BOOKWALL</text>
+    <text x="484.0" y="500.9" text-anchor="middle" class="room-lbl">RARE BOOKS (RM 220)</text>
+    <text x="813.8" y="373.5" text-anchor="middle" class="room-lbl">SEMINAR 214 (MEDIA)</text>
+    <text x="786.5" y="437.2" text-anchor="middle" class="room-lbl">SEMINAR 216 (LATIN-X)</text>
+    <text x="693.2" y="539.6" text-anchor="middle" class="room-lbl">MECHANICAL AREA</text>
+    <text x="151.8" y="548.7" text-anchor="middle" class="room-lbl">BINDERY &amp; RECEIVING</text>
+    <text x="465.8" y="387.2" text-anchor="middle" class="room-lbl">WEST STAIR (16R)</text>
+    <text x="747.9" y="353.1" text-anchor="middle" class="room-lbl">EAST STAIR</text>
+    <text x="625.0" y="230.2" text-anchor="middle" class="room-lbl">LEVEL 2 STACKS (-14&#x27;-0&quot;)</text>
+    <text x="538.5" y="111.9" text-anchor="middle" class="room-lbl">RM 234</text>
+    <text x="333.8" y="202.9" text-anchor="middle" class="room-lbl">H-COL B</text>
+    <text x="556.8" y="68.7" text-anchor="middle" class="room-lbl">H-COL C</text>
+    <text x="820.6" y="68.7" text-anchor="middle" class="room-lbl">H-COL D</text>
+    <text x="679.6" y="98.2" text-anchor="middle" class="room-lbl">ENCLOSED FROSTED-GLASS CUBICLES (225–244)</text>
+  </g>
+  <g class="stations-cones">
+    <path d="M 493.1,503.2 L 484.2,430.9 A 72.8,72.8 0 0,0 420.8,494.4 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 493.1,503.2 L 535.9,444.3 A 72.8,72.8 0 0,0 446.2,447.5 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 493.1,503.2 L 564.8,490.6 A 72.8,72.8 0 0,0 498.1,430.6 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 506.7,485.0 L 479.5,417.5 A 72.8,72.8 0 0,0 434.6,495.2 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 524.9,494.1 L 466.0,451.3 A 72.8,72.8 0 0,0 469.2,540.9 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 484.0,489.6 L 552.3,514.5 A 72.8,72.8 0 0,0 524.6,429.2 Z" fill="#fb923c" fill-opacity="0.11" stroke="#fb923c" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 468.0,369.0 L 457.8,441.1 A 72.8,72.8 0 0,0 535.5,396.2 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 456.6,359.9 L 491.1,424.0 A 72.8,72.8 0 0,0 527.2,377.8 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 445.3,369.0 L 483.0,431.2 A 72.8,72.8 0 0,0 516.7,383.2 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 488.5,403.1 L 561.1,398.1 A 72.8,72.8 0 0,0 501.1,331.4 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 504.4,409.9 L 479.6,341.5 A 72.8,72.8 0 0,0 432.0,417.6 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 499.9,416.8 L 505.0,344.1 A 72.8,72.8 0 0,0 430.6,394.3 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 547.6,378.1 L 616.0,403.0 A 72.8,72.8 0 0,0 588.3,317.7 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 588.6,359.9 L 612.0,290.9 A 72.8,72.8 0 0,0 553.6,296.0 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 711.5,384.9 L 638.8,381.0 A 72.8,72.8 0 0,0 690.2,454.5 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 731.9,384.9 L 661.3,402.5 A 72.8,72.8 0 0,0 732.0,457.7 Z" fill="#34d399" fill-opacity="0.11" stroke="#34d399" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 552.2,202.9 L 577.2,134.5 A 72.8,72.8 0 0,0 491.8,162.2 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 570.4,148.3 L 499.2,133.1 A 72.8,72.8 0 0,0 538.5,213.8 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 556.8,125.6 L 619.8,162.0 A 72.8,72.8 0 0,0 607.3,73.1 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 802.5,380.4 L 870.9,355.5 A 72.8,72.8 0 0,0 794.8,308.0 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 802.5,380.4 L 855.6,430.0 A 72.8,72.8 0 0,0 863.5,340.6 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 811.5,371.2 L 753.4,415.0 A 72.8,72.8 0 0,0 840.1,438.2 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 743.3,293.9 L 671.2,283.7 A 72.8,72.8 0 0,0 716.1,361.4 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 734.2,284.8 L 663.6,302.7 A 72.8,72.8 0 0,0 699.7,348.9 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 766.0,430.4 L 799.0,495.3 A 72.8,72.8 0 0,0 837.0,414.0 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 766.0,430.4 L 838.4,438.1 A 72.8,72.8 0 0,0 790.9,362.0 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+    <path d="M 784.2,434.9 L 775.4,362.7 A 72.8,72.8 0 0,0 712.0,426.1 Z" fill="#2dd4bf" fill-opacity="0.11" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="0.7"/>
+  </g>
+  <g class="stations-pins">
+    <line x1="493.1" y1="503.2" x2="471.4" y2="481.6" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="493.1" y1="503.2" x2="462.5" y2="481.0" stroke="#fb923c" class="leader-line"/>
+    <circle cx="493.1" cy="503.2" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="493.1" y1="503.2" x2="492.0" y2="472.6" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="493.1" y1="503.2" x2="491.5" y2="446.0" stroke="#fb923c" class="leader-line"/>
+    <circle cx="493.1" cy="503.2" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="493.1" y1="503.2" x2="513.5" y2="480.5" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="493.1" y1="503.2" x2="522.0" y2="466.0" stroke="#fb923c" class="leader-line"/>
+    <circle cx="493.1" cy="503.2" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="506.7" y1="485.0" x2="480.2" y2="469.7" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="506.7" y1="485.0" x2="469.3" y2="463.5" stroke="#fb923c" class="leader-line"/>
+    <circle cx="506.7" cy="485.0" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="524.9" y1="494.1" x2="494.3" y2="495.2" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="524.9" y1="494.1" x2="481.7" y2="498.5" stroke="#fb923c" class="leader-line"/>
+    <circle cx="524.9" cy="494.1" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="484.0" y1="489.6" x2="513.0" y2="480.1" stroke="#fb923c" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="484.0" y1="489.6" x2="525.1" y2="483.7" stroke="#fb923c" class="leader-line"/>
+    <circle cx="484.0" cy="489.6" r="3.1" fill="#fb923c" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="468.0" y1="369.0" x2="483.3" y2="395.5" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="468.0" y1="369.0" x2="489.6" y2="425.9" stroke="#34d399" class="leader-line"/>
+    <circle cx="468.0" cy="369.0" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="456.6" y1="359.9" x2="480.7" y2="378.7" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="456.6" y1="359.9" x2="486.5" y2="355.9" stroke="#34d399" class="leader-line"/>
+    <circle cx="456.6" cy="359.9" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="445.3" y1="369.0" x2="470.3" y2="386.5" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="445.3" y1="369.0" x2="480.7" y2="408.4" stroke="#34d399" class="leader-line"/>
+    <circle cx="445.3" cy="369.0" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="488.5" y1="403.1" x2="511.2" y2="382.6" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="488.5" y1="403.1" x2="524.8" y2="374.2" stroke="#34d399" class="leader-line"/>
+    <circle cx="488.5" cy="403.1" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="504.4" y1="409.9" x2="478.5" y2="393.7" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="504.4" y1="409.9" x2="467.8" y2="373.4" stroke="#34d399" class="leader-line"/>
+    <circle cx="504.4" cy="409.9" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="499.9" y1="416.8" x2="482.8" y2="391.4" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="499.9" y1="416.8" x2="475.7" y2="390.9" stroke="#34d399" class="leader-line"/>
+    <circle cx="499.9" cy="416.8" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="547.6" y1="378.1" x2="576.7" y2="368.6" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="547.6" y1="378.1" x2="588.8" y2="364.7" stroke="#34d399" class="leader-line"/>
+    <circle cx="547.6" cy="378.1" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="588.6" y1="359.9" x2="585.9" y2="329.4" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="588.6" y1="359.9" x2="584.8" y2="316.8" stroke="#34d399" class="leader-line"/>
+    <circle cx="588.6" cy="359.9" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="711.5" y1="384.9" x2="686.4" y2="402.4" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="711.5" y1="384.9" x2="676.0" y2="405.4" stroke="#34d399" class="leader-line"/>
+    <circle cx="711.5" cy="384.9" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="731.9" y1="384.9" x2="713.1" y2="409.0" stroke="#34d399" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="731.9" y1="384.9" x2="705.3" y2="423.2" stroke="#34d399" class="leader-line"/>
+    <circle cx="731.9" cy="384.9" r="3.1" fill="#34d399" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="552.2" y1="202.9" x2="542.8" y2="173.8" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="552.2" y1="202.9" x2="538.8" y2="155.5" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="552.2" cy="202.9" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="570.4" y1="148.3" x2="542.9" y2="161.7" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="570.4" y1="148.3" x2="531.5" y2="173.5" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="570.4" cy="148.3" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="556.8" y1="125.6" x2="587.0" y2="121.3" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="556.8" y1="125.6" x2="599.6" y2="119.5" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="556.8" cy="125.6" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="802.5" y1="380.4" x2="818.7" y2="354.4" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="802.5" y1="380.4" x2="825.4" y2="343.7" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="802.5" cy="380.4" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="802.5" y1="380.4" x2="832.9" y2="383.0" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="802.5" y1="380.4" x2="845.5" y2="384.1" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="802.5" cy="380.4" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="811.5" y1="371.2" x2="803.6" y2="400.8" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="811.5" y1="371.2" x2="800.4" y2="419.2" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="811.5" cy="371.2" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="743.3" y1="293.9" x2="716.8" y2="309.2" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="743.3" y1="293.9" x2="705.9" y2="322.5" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="743.3" cy="293.9" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="734.2" y1="284.8" x2="710.1" y2="303.6" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="734.2" y1="284.8" x2="700.1" y2="304.4" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="734.2" cy="284.8" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="766.0" y1="430.4" x2="793.8" y2="443.3" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="766.0" y1="430.4" x2="805.2" y2="448.7" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="766.0" cy="430.4" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="766.0" y1="430.4" x2="792.0" y2="414.2" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="766.0" y1="430.4" x2="802.7" y2="401.3" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="766.0" cy="430.4" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <line x1="784.2" y1="434.9" x2="762.6" y2="413.3" stroke="#2dd4bf" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="784.2" y1="434.9" x2="753.7" y2="404.4" stroke="#2dd4bf" class="leader-line"/>
+    <circle cx="784.2" cy="434.9" r="3.1" fill="#2dd4bf" stroke="#0b1018" stroke-width="1.1"/>
+    <rect x="444.5" y="473.8" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="462.5" y="484.0" text-anchor="middle" class="pin-txt">RB-01</text>
+    <rect x="473.5" y="438.8" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="491.5" y="449.0" text-anchor="middle" class="pin-txt">RB-02</text>
+    <rect x="504.0" y="458.8" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="522.0" y="469.0" text-anchor="middle" class="pin-txt">RB-03</text>
+    <rect x="451.3" y="456.3" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="469.3" y="466.5" text-anchor="middle" class="pin-txt">RB-04</text>
+    <rect x="463.7" y="491.3" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="481.7" y="501.5" text-anchor="middle" class="pin-txt">RB-05</text>
+    <rect x="507.1" y="476.4" width="36.0" height="14.5" rx="4" fill="#fb923c" stroke="#0b1018" class="pin-badge"/>
+    <text x="525.1" y="486.7" text-anchor="middle" class="pin-txt">RB-06</text>
+    <rect x="471.6" y="418.7" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="489.6" y="428.9" text-anchor="middle" class="pin-txt">MZ-05</text>
+    <rect x="468.5" y="348.7" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="486.5" y="358.9" text-anchor="middle" class="pin-txt">MZ-06</text>
+    <rect x="462.7" y="401.2" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="480.7" y="411.4" text-anchor="middle" class="pin-txt">MZ-07</text>
+    <rect x="506.8" y="366.9" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="524.8" y="377.2" text-anchor="middle" class="pin-txt">MZ-08</text>
+    <rect x="449.8" y="366.2" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="467.8" y="376.4" text-anchor="middle" class="pin-txt">MZ-09</text>
+    <rect x="457.7" y="383.7" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="475.7" y="393.9" text-anchor="middle" class="pin-txt">MZ-10</text>
+    <rect x="570.8" y="357.5" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="588.8" y="367.7" text-anchor="middle" class="pin-txt">MZ-11</text>
+    <rect x="566.8" y="309.6" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="584.8" y="319.8" text-anchor="middle" class="pin-txt">MZ-12</text>
+    <rect x="658.0" y="398.2" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="676.0" y="408.4" text-anchor="middle" class="pin-txt">MZ-13</text>
+    <rect x="687.3" y="416.0" width="36.0" height="14.5" rx="4" fill="#34d399" stroke="#0b1018" class="pin-badge"/>
+    <text x="705.3" y="426.2" text-anchor="middle" class="pin-txt">MZ-14</text>
+    <rect x="520.8" y="148.3" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#0b1018" class="pin-badge"/>
+    <text x="538.8" y="158.5" text-anchor="middle" class="pin-txt">ST-10</text>
+    <rect x="513.5" y="166.3" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#0b1018" class="pin-badge"/>
+    <text x="531.5" y="176.5" text-anchor="middle" class="pin-txt">ST-11</text>
+    <rect x="581.6" y="112.3" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#0b1018" class="pin-badge"/>
+    <text x="599.6" y="122.5" text-anchor="middle" class="pin-txt">ST-12</text>
+    <rect x="807.4" y="336.4" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="825.4" y="346.7" text-anchor="middle" class="pin-txt">ST-13</text>
+    <rect x="827.5" y="376.9" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="845.5" y="387.1" text-anchor="middle" class="pin-txt">ST-14</text>
+    <rect x="782.4" y="412.0" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="800.4" y="422.2" text-anchor="middle" class="pin-txt">ST-15</text>
+    <rect x="687.9" y="315.2" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#0b1018" class="pin-badge"/>
+    <text x="705.9" y="325.5" text-anchor="middle" class="pin-txt">ST-16</text>
+    <rect x="682.1" y="297.2" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#0b1018" class="pin-badge"/>
+    <text x="700.1" y="307.4" text-anchor="middle" class="pin-txt">ST-17</text>
+    <rect x="787.2" y="441.4" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="805.2" y="451.7" text-anchor="middle" class="pin-txt">ST-18</text>
+    <rect x="784.7" y="394.0" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="802.7" y="404.3" text-anchor="middle" class="pin-txt">ST-19</text>
+    <rect x="735.7" y="397.1" width="36.0" height="14.5" rx="4" fill="#2dd4bf" stroke="#fef08a" class="pin-badge"/>
+    <text x="753.7" y="407.4" text-anchor="middle" class="pin-txt">ST-20</text>
+  </g>
+  <g class="legend">
+    <rect x="44" y="622" width="215" height="66" rx="6" fill="#0d131d" fill-opacity="0.90" stroke="#334155"/>
+    <circle cx="57" cy="634" r="4.2" fill="#fb923c"/>
+    <text x="67" y="637.5" class="legend-txt">Rare Books Rm 220 (RB) · 6</text>
+    <circle cx="57" cy="650" r="4.2" fill="#34d399"/>
+    <text x="67" y="653.5" class="legend-txt">Mezzanine &amp; Stairs (MZ) · 10</text>
+    <circle cx="57" cy="666" r="4.2" fill="#2dd4bf"/>
+    <text x="67" y="669.5" class="legend-txt">Stacks &amp; Lower Rooms (ST) · 11</text>
+  </g>
+</svg>

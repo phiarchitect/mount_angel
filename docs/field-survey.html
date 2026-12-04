@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Survey &amp; Interior Rebuild — Alvar Aalto's Mount Angel Abbey Library (1970)</title>
+  <meta name="description" content="How 109 November 2026 site-visit photographs, an interactive WP #3 camera-station photo-map app, and archival drawing forensics drove a deep interior rebuild of Alvar Aalto's Mount Angel Abbey Library 3D model." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    :root {
+      --bg-deep: #0b1018;
+      --bg-ink: #101826;
+      --bg-card: rgba(18, 27, 42, 0.82);
+      --bg-elevated: rgba(26, 38, 58, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-brass: rgba(216, 179, 132, 0.34);
+      --birch: #f3e5ab;
+      --buff-brick: #d8b384;
+      --gold: #eab308;
+      --terracotta: #c8523f;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --text-main: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 78% 12%, rgba(216, 179, 132, 0.08), transparent 42%),
+        radial-gradient(circle at 15% 48%, rgba(56, 189, 248, 0.06), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text-main);
+      font-family: var(--sans);
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fde68a;
+    }
+
+    .chapter-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .chapter-pill {
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .chapter-pill:hover {
+      color: var(--text-main);
+      border-color: rgba(216, 179, 132, 0.35);
+      background: rgba(216, 179, 132, 0.1);
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      border-color: var(--buff-brick);
+      background: rgba(216, 179, 132, 0.18);
+    }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(200, 82, 63, 0.26));
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+    }
+    .nav-btn.primary:hover {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.4), rgba(200, 82, 63, 0.38));
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 52px 28px 34px;
+      display: grid;
+      grid-template-columns: 0.96fr 1.34fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.35rem, 4vw, 3.7rem);
+      line-height: 1.08;
+      font-weight: 600;
+      color: #fffbeb;
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--buff-brick);
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: var(--text-body);
+      margin-bottom: 24px;
+      max-width: 58ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .cta-btn.gold {
+      background: linear-gradient(135deg, #eab308, #d97706);
+      color: #0b1018;
+      box-shadow: 0 10px 28px rgba(234, 179, 8, 0.25);
+    }
+    .cta-btn.gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .cta-btn.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-brass);
+      color: #fef3c7;
+    }
+    .cta-btn.ghost:hover { background: rgba(216, 179, 132, 0.16); }
+
+    /* Hero Stage */
+    .hero-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #090e17;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+    .deep-link-float {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(10, 15, 24, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      color: #fef3c7;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: all 0.18s;
+    }
+    .deep-link-float:hover { background: rgba(234, 179, 8, 0.28); }
+    .hero-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(10, 15, 24, 0.92);
+    }
+    .hero-tab {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 10px 10px;
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: left;
+    }
+    .hero-tab:last-child { border-right: none; }
+    .hero-tab small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+    .hero-tab:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-main); }
+    .hero-tab.active {
+      background: rgba(216, 179, 132, 0.14);
+      color: #fef3c7;
+      box-shadow: inset 0 -2px 0 var(--gold);
+    }
+    .hero-tab.active small { color: var(--cyan); }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      max-width: 1440px;
+      margin: 0 auto 32px;
+      padding: 0 28px;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      background: rgba(14, 21, 34, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .metric {
+      border-right: 1px solid var(--border-subtle);
+      padding-right: 12px;
+    }
+    .metric:last-child { border-right: none; padding-right: 0; }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fef3c7;
+    }
+    .metric-val span {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+    .metric-label {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Chapter Layout */
+    .chapter {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 56px 28px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 84px;
+    }
+    .chapter-header {
+      max-width: 920px;
+      margin-bottom: 32px;
+    }
+    .chapter-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--buff-brick);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chapter-num::after {
+      content: "";
+      height: 1px;
+      width: 48px;
+      background: var(--border-brass);
+    }
+    .chapter h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.95rem, 3vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fffbeb;
+      margin-bottom: 12px;
+    }
+    .chapter-sub {
+      font-size: 1rem;
+      color: var(--text-body);
+    }
+
+    /* Pipeline Row */
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .pipe-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pipe-step:hover { border-color: var(--border-brass); transform: translateY(-2px); }
+    .pipe-idx {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .pipe-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #fef3c7;
+      margin-bottom: 6px;
+    }
+    .pipe-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Panels, Showcase & Cards */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-brass);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      background: rgba(10, 15, 24, 0.92);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .toolbar-title {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: #fef3c7;
+      letter-spacing: 0.4px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ui-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-body);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .ui-pill:hover { border-color: var(--buff-brick); color: #fff; }
+    .ui-pill.active {
+      background: rgba(216, 179, 132, 0.22);
+      border-color: var(--gold);
+      color: #fef3c7;
+      font-weight: 600;
+    }
+
+    .showcase-img-wrap {
+      position: relative;
+      background: #070b12;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .showcase-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .showcase-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(10, 15, 24, 0.94);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .showcase-caption-bar p {
+      font-size: 0.86rem;
+      color: var(--text-body);
+      max-width: 82ch;
+    }
+
+    /* Two-Up Feature Plates */
+    .plate-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .plate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-brass);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+    }
+    .plate-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #090e17;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .plate-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .plate-card:hover .plate-img-wrap img { transform: scale(1.02); }
+    .plate-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .plate-kicker {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .plate-body h3 {
+      font-family: var(--serif);
+      font-size: 1.52rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #fffbeb;
+    }
+    .plate-body p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .plate-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+      flex: 1;
+    }
+    .plate-bullets li {
+      font-size: 0.83rem;
+      color: var(--text-body);
+      padding-left: 14px;
+      position: relative;
+    }
+    .plate-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--buff-brick);
+    }
+    .plate-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 6px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stat-badge {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #a7f3d0;
+    }
+    .stat-badge.amber {
+      background: rgba(216, 179, 132, 0.12);
+      border-color: rgba(216, 179, 132, 0.35);
+      color: #fde68a;
+    }
+    .stat-badge.blue {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    /* Split Prose + Cards */
+    .prose-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .prose-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .prose-card h3 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: #fef3c7;
+      margin-bottom: 8px;
+    }
+    .prose-card p {
+      font-size: 0.86rem;
+      color: var(--text-body);
+      margin-bottom: 8px;
+    }
+    .prose-card p:last-child { margin-bottom: 0; }
+
+    /* Data Table */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--buff-brick);
+      padding: 11px 14px;
+      background: rgba(10, 15, 24, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-body);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    .formula-box {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      background: rgba(7, 11, 18, 0.88);
+      border: 1px solid var(--border-brass);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #bae6fd;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    /* Live Embedded WebGL2 Stage */
+    .live-stage-box {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48);
+    }
+    .live-iframe-wrap {
+      position: relative;
+      height: 580px;
+      background: #070b12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .live-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .live-placeholder {
+      text-align: center;
+      max-width: 580px;
+      padding: 28px;
+    }
+    .live-placeholder h3 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      color: #fffbeb;
+      margin-bottom: 10px;
+    }
+    .live-placeholder p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      margin-bottom: 22px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--buff-brick); }
+
+    /* Full-Screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 8, 14, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: #0c121e;
+      border: 1px solid var(--border-brass);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+    .lightbox-inner img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+      background: #070b12;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      background: rgba(10, 15, 24, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-body);
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-brass);
+      color: #fff;
+      font-size: 1.6rem;
+      line-height: 1;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .hero { grid-template-columns: 1fr; }
+      .telemetry-grid { grid-template-columns: repeat(3, 1fr); }
+      .pipeline-row { grid-template-columns: repeat(2, 1fr); }
+      .plate-grid-2 { grid-template-columns: 1fr; }
+      .prose-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-tabs { grid-template-columns: repeat(2, 1fr); }
+      .pipeline-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="suite-header">
+    <a href="index.html" class="suite-brand" title="Mount Angel Abbey Library — Project Overview">
+      <span class="suite-crest">
+        <img src="angel-logo.svg" alt="Mount Angel Abbey Crest" width="24" height="19" />
+      </span>
+      <span class="suite-brand-text">
+        <span class="suite-brand-title">Mount Angel Abbey Library</span>
+        <span class="suite-brand-sub">Alvar Aalto &middot; 1970</span>
+      </span>
+    </a>
+
+    <nav class="suite-nav" aria-label="Project Suite">
+      <a href="index.html" class="suite-link">Overview</a>
+      <a href="journey.html" class="suite-link">Journey</a>
+      <a href="making-of.html" class="suite-link">Making the Model</a>
+      <a href="field-survey.html" class="suite-link is-active">Field Survey</a>
+      <a href="code.html" class="suite-link">Code</a>
+      <a href="furniture.html" class="suite-link">Furniture</a>
+      <a href="photo-compare.html" class="suite-link">Photo vs. Model</a>
+      <a href="drawings.html" class="suite-link">Blueprints <span class="suite-count">47</span></a>
+      <a href="visitor-guide.html" class="suite-link">Visitor Guide</a>
+      <a href="library-3d.html" class="suite-link suite-link-3d">&#9670; 3D Model</a>
+    </nav>
+  </header>
+
+  <div class="suite-subbar" style="justify-content: center;">
+    <div class="chapter-links">
+      <a href="#ch-archive" class="chapter-pill">I. Photo Archive</a>
+      <a href="#ch-photomap" class="chapter-pill">II. Photo-Map App</a>
+      <a href="#ch-lobby" class="chapter-pill">III. Canopy &amp; Lobby</a>
+      <a href="#ch-auditorium" class="chapter-pill">IV. Auditorium &amp; Entry</a>
+      <a href="#ch-bookcases" class="chapter-pill">V. Modular Bookcases</a>
+      <a href="#ch-offices" class="chapter-pill">VI. Wavy Wall &amp; Offices</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="top" class="hero">
+    <div>
+      <div class="eyebrow">&#10022; Field Survey &amp; Interior Rebuild &middot; Nov&ndash;Dec 2026</div>
+      <h1>From 109 Site Photos to a <em>Room-by-Room</em> Interior Rebuild</h1>
+      <p class="hero-lead">
+        After returning to Mount Angel Abbey Library on November 20, 2026 with 109 high-resolution photographs, we built an interactive <code>WP #3</code> camera-station photo mapper linked directly to Aalto&rsquo;s 47 archival sheets&mdash;then reconciled every newly documented detail across the Entry Canopy, Lobby, Auditorium, Control Counter, all four floors of modular steel and birch bookcases, the Reference Area wavy wall, and the Front Offices.
+      </p>
+      <div class="hero-cta-row">
+        <a href="library-3d.html?cam=front_offices_cutaway" class="cta-btn gold">&#9670; Open Level 3 Cutaway in 3D</a>
+        <a href="#ch-photomap" class="cta-btn ghost">&#10022; Inspect the Photo-Map App</a>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-img-wrap" id="heroZoomTrigger">
+        <img id="heroMainImg" src="field-survey/render_08_front_offices_cutaway.png" alt="Level 3 cutaway showing Front Offices, Reference Area wavy wall, Control Counter, Lobby, Auditorium and 20 radial steel bookstacks" />
+        <a id="heroDeepLink" href="library-3d.html?cam=front_offices_cutaway" class="deep-link-float" onclick="event.stopPropagation()">
+          Open Camera in Live 3D &#8599;
+        </a>
+      </div>
+      <div class="hero-tabs">
+        <button class="hero-tab active" data-img="field-survey/render_08_front_offices_cutaway.png" data-cam="front_offices_cutaway" data-cap="Level 3 Terracotta-Poché Cutaway — West Front Offices (#300–#314), Reference Area Wavy Wall, Control Counter 319, Lobby 317, East Circ. Librarian 322, Auditorium 327 &amp; 20 Radial Steel Stacks" type="button">
+          <small>01 &middot; FULL CUTAWAY</small>
+          Offices, Wavy Wall &amp; Fan
+        </button>
+        <button class="hero-tab" data-img="field-survey/photo_map_level3.png" data-cam="" data-cap="Interactive Photo-Map Workbench (photo_map.html) — 109 camera pins plotted in canonical WP #3 feet with drag-pin/drag-aim controls and archival blueprint lightbox cross-links" type="button">
+          <small>02 &middot; PHOTO-MAP APP</small>
+          109 Plotted Stations
+        </button>
+        <button class="hero-tab" data-img="field-survey/render_04_entry_control_counter.png" data-cam="entry_control_counter" data-cap="Entry Area 318 &amp; Polycentric Smooth-Birch Control Counter 319 (Sheet 27-a26) stepping across 3 carpeted entry steps with raised bronze handrail, 7-fin West wall &amp; 2-tier slatted drum ceiling" type="button">
+          <small>03 &middot; ENTRY &amp; DESK</small>
+          Compass-Arc Control Counter
+        </button>
+        <button class="hero-tab" data-img="field-survey/render_03_auditorium_interior.png" data-cam="auditorium_interior" data-cap="Auditorium 327 — Free-form floating open slatted-wood acoustic ceiling canopy (10-a10), 9 flat-ring stem pendants, flared cantilevered SE stage shell, grand piano &amp; louvered clerestories" type="button">
+          <small>04 &middot; AUDITORIUM 327</small>
+          Floating Slatted Canopy
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Telemetry Strip -->
+  <section class="telemetry-strip" aria-label="Field Survey & Rebuild Telemetry">
+    <div class="telemetry-grid">
+      <div class="metric">
+        <div class="metric-val">109 <span>photos</span></div>
+        <div class="metric-label">Nov 20, 2026 Visit &middot; 356 MB Archived on Drive</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">3 <span>key plans</span></div>
+        <div class="metric-label">Canonical WP #3 SVG Maps + Photo-Map App</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">100 <span>ranges</span></div>
+        <div class="metric-label">20 L3 + 43 L2 + 37 L1 Modular Steel Stacks</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">265,550 <span>faces</span></div>
+        <div class="metric-label">10-Layer Parametric IngeTrazo 0.6.0 Model</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">0 <span>unpaired</span></div>
+        <div class="metric-label">Strict 2-Manifold Watertight Architecture</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">21,943 <span>inst.</span></div>
+        <div class="metric-label">19.94 MB WebGL2 Hardware-Instanced Scene</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter I: Photo Organization & Cloud Archive -->
+  <section id="ch-archive" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter I &middot; Field Survey Organization &amp; Media Archive</div>
+      <h2>Cataloging 109 Site-Visit Photos Without Bloating Git</h2>
+      <p class="chapter-sub">
+        Eight albums captured between <code>12:11:48</code> and <code>13:51:15 PST</code> on November 20, 2026 (<code>4000&times;2252</code> originals, <code>108</code> unique frames, <code>356.44 MB</code>) were unpacked into eight architectural zone folders under <code>references/photos/2026-11-20_visit/</code>, EXIF-indexed, excluded from Git via <code>.gitignore</code>, and pushed off-GitHub to Google Drive via <code>photon-platform/studio</code>&rsquo;s no-symlink <code>rclone</code> archive pipeline.
+      </p>
+    </div>
+
+    <div class="pipeline-row">
+      <div class="pipe-step">
+        <div class="pipe-idx">STAGE 01 &middot; UNPACK</div>
+        <div class="pipe-title">8 Architectural Zones</div>
+        <div class="pipe-desc">Organized all 109 originals by walk-through zone with EXIF timestamps, focal length / FOV, orientation, and 480 px preview thumbnails.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-idx">STAGE 02 &middot; ARCHIVE</div>
+        <div class="pipe-title">Off-GitHub Cloud Sync</div>
+        <div class="pipe-desc">Raw JPEGs and <code>.thumbs/</code> stay git-ignored locally and sync directly to <code>gdrive:PHOTON-MEDIA</code> via <code>studio archive sync</code>.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-idx">STAGE 03 &middot; MAP</div>
+        <div class="pipe-title">WP #3 Station Plotting</div>
+        <div class="pipe-desc">Every camera mapped to canonical <code>(x_ft, y_ft, yaw_deg, fov_deg)</code> on three registered SVG key plans and interactive <code>photo_map.html</code>.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-idx">STAGE 04 &middot; FORENSICS</div>
+        <div class="pipe-title">3 Reconciled Dossiers</div>
+        <div class="pipe-desc">Cross-checked photos against high-zoom blueprint crops&mdash;correcting the mislabeled F-series stack layout sheets (<code>29-f1</code>, <code>30-f2</code>, <code>31-f3</code>).</div>
+      </div>
+      <div class="pipe-step">
+        <div class="pipe-idx">STAGE 05 &middot; REBUILD</div>
+        <div class="pipe-title">Watertight 3D Upgrade</div>
+        <div class="pipe-desc">Updated 8 modular Python builders, verified <code>unpaired = 0</code> across 265,312 architectural faces, and refreshed the WebGL2 bundle.</div>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Zone Directory</th>
+            <th>Prefix</th>
+            <th>Photos</th>
+            <th>Capture Span (PST)</th>
+            <th>Key Model Gaps Surfaced &amp; Resolved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>exterior/</code></td>
+            <td><code>EX-01..24</code></td>
+            <td>24</td>
+            <td>13:12:08 &ndash; 13:51:15</td>
+            <td>Recessed white egg-crate Entry Canopy soffit, cruciform steel/timber-stave columns stopping 10&Prime; above concrete plinths, Auditorium East/South/SW louvered clerestory ribbons &amp; East EXIT door.</td>
+          </tr>
+          <tr>
+            <td><code>lobby-vestibule/</code></td>
+            <td><code>LV-01..10</code></td>
+            <td>10</td>
+            <td>12:11:48 &ndash; 12:12:46</td>
+            <td>3 single bronze doors + narrow sidelights in Vestibule 316, dark-brown quarry tile, 3&times;3 Aalto tiered ring fixtures, Grid 4 glazed Lobby&ndash;Entry partition + display case, freestanding 6&prime;-6&Prime; S-curved birch coat-rack screen.</td>
+          </tr>
+          <tr>
+            <td><code>auditorium/</code></td>
+            <td><code>AU-01..11</code></td>
+            <td>11</td>
+            <td>12:13:14 &ndash; 12:14:20</td>
+            <td>Free-form floating open slatted-wood acoustic ceiling canopy + 9 flat-ring stem pendants, flared cantilevered horizontal-slat SE stage shell + piano, continuous curved vertical-batten AV wall, fluted concrete, Artek webbing chairs.</td>
+          </tr>
+          <tr>
+            <td><code>control-desk-entrance/</code></td>
+            <td><code>CD-01..14</code></td>
+            <td>14</td>
+            <td>12:16:54 &ndash; 12:18:24</td>
+            <td>Extended Entry landing + 3 carpeted steps + wall handrails, compass-arc smooth-birch polycentric Control Counter stepping +8&Prime; up with raised bronze handrail, 7-fin West wall, East curved wood-slat glass screen.</td>
+          </tr>
+          <tr>
+            <td><code>reference-area/</code></td>
+            <td><code>RF-01..10</code></td>
+            <td>10</td>
+            <td>12:30:01 &ndash; 12:31:18</td>
+            <td>Double-inflected wavy plaster wall curving west to column <code>South_W1</code>, carpeted accessibility ramp + Staff Door #323, east&ndash;west birch barrier fence, Grid 4 tackboard, 2-tier slatted drum indirect cove &amp; oculus collars.</td>
+          </tr>
+          <tr>
+            <td><code>mezzanine/</code></td>
+            <td><code>MZ-01..14</code></td>
+            <td>14</td>
+            <td>12:16:42 &ndash; 12:41:40</td>
+            <td>Built-in solid birch curved bookwall + straight 90&deg; L-returns (no end slats), warm concealed overhead cove light, standoff-mounted raised birch parapet lamp rail.</td>
+          </tr>
+          <tr>
+            <td><code>stacks-lower-rooms/</code></td>
+            <td><code>ST-01..20</code></td>
+            <td>20</td>
+            <td>12:32:21 &ndash; 12:45:45</td>
+            <td>Open cantilevered olive-grey steel library stacks (7 tiers on slim dark central slotted uprights), 13-batten OPEN birch end-screens rising above canopy, Level 2 overhead fluorescent stack light bars; Rm 234 cubicles &amp; Seminars 214/216 cataloged for next pass.</td>
+          </tr>
+          <tr>
+            <td><code>rare-books/</code></td>
+            <td><code>RB-01..06</code></td>
+            <td>6</td>
+            <td>12:37:56 &ndash; 12:38:41</td>
+            <td>Mapped to Sheet <code>04-a4</code> Room 220 (locked slatted-glass birch cabinetry &amp; double-sided sloped display vitrine) for the upcoming Level 2 interior pass.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chapter II: Full Screenshots of the Interactive Photo-Map App -->
+  <section id="ch-photomap" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter II &middot; Interactive Camera-Station Workbench</div>
+      <h2>Plotting All 109 Photographs on Canonical <code>WP #3</code> Plans</h2>
+      <p class="chapter-sub">
+        To verify that every camera position and sightline matched the actual visit before touching a single line of 3D code, we wrote <code>scripts/build_visit_photo_map.py</code> to generate three vector floor-plan SVG key maps and a standalone interactive workbench (<code>photo_map.html</code>). Every pin sits in exact <code>WP #3</code> architectural feet, supports drag-to-move and drag-to-aim editing, tracks user verification status, exports clean <code>photo_stations.json</code>, and opens Aalto&rsquo;s matching original blueprint sheets directly in a lightbox.
+      </p>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-toolbar">
+        <span class="toolbar-title">&#9670; FULL-WINDOW SCREENSHOTS &mdash; SITE VISIT PHOTO MAPPER (<code>photo_map.html</code>)</span>
+        <div class="pill-group" id="photoMapTabs">
+          <button class="ui-pill active" type="button"
+            data-img="field-survey/photo_map_level3.png"
+            data-cap="Level 3 Plan (58 stations) — Station RF-05 selected in Public Catalogue 315, showing its 76° FOV cone aimed directly at the double-inflected wavy plaster wall, editable WP #3 coordinates (-29, -6, 176°), documented 3D model gaps, and clickable archival sheet chips (05-A5, 10-A10, 13-A13, 24-A24).">
+            1. Level 3 Plan (RF-05)
+          </button>
+          <button class="ui-pill" type="button"
+            data-img="field-survey/photo_map_level2_mezz.png"
+            data-cap="Mezzanine &amp; Level 2 Plan (27 stations) — Station ST-16 selected inside the Level 2 concentric steel stacks looking SW up toward the curved Mezzanine belly, with Rm 220 Rare Books, frosted-glass perimeter cubicles (Rm 234), and Seminars 214/216 mapped onto Sheet 04-a4.">
+            2. Level 2 &amp; Mezzanine (ST-16)
+          </button>
+          <button class="ui-pill" type="button"
+            data-img="field-survey/photo_map_exterior.png"
+            data-cap="Exterior &amp; Campus Plan (24 stations) — Station EX-10 selected beneath the South Entry Canopy looking up-NE at the white egg-crate coffered soffit, mapped against the surveyed Abbey hilltop quad (Anselm Hall, Boiler House, Aquinas Hall, Abbey Church &amp; Bell Tower).">
+            3. Exterior &amp; Campus (EX-10)
+          </button>
+          <button class="ui-pill" type="button"
+            data-img="field-survey/photo_map_drawing_lightbox.png"
+            data-cap="Integrated Archival Blueprint Lightbox — Clicking sheet chip 27-A26 directly from Entry station CD-04 opens Alvar Aalto's original Control Counter working drawing (plan, elevation 9, sections 8 &amp; 10, Dutch Door detail 12) right over the photo mapper for side-by-side verification.">
+            4. Blueprint Lightbox (27-A26)
+          </button>
+        </div>
+      </div>
+
+      <div class="showcase-img-wrap" id="photoMapZoomTrigger">
+        <img id="photoMapMainImg" src="field-survey/photo_map_level3.png" alt="Full screenshot of the Mount Angel Abbey Library interactive Site Visit Photo Mapper showing Level 3 camera stations and RF-05 inspector" />
+      </div>
+      <div class="showcase-caption-bar">
+        <p id="photoMapCaptionText">
+          Level 3 Plan (58 stations) &mdash; Station <strong>RF-05</strong> selected in Public Catalogue 315, showing its 76&deg; FOV cone aimed directly at the double-inflected wavy plaster wall, editable <code>WP #3</code> coordinates (<code>-29, -6, 176&deg;</code>), documented 3D model gaps, and clickable archival sheet chips (<code>05-A5, 10-A10, 13-A13, 24-A24</code>).
+        </p>
+        <button class="nav-btn primary" type="button" id="photoMapZoomBtn">Inspect Full Resolution &#8599;</button>
+      </div>
+    </div>
+
+    <div class="prose-grid-3">
+      <div class="prose-card">
+        <h3>Drag-Pin &amp; Drag-Aim Calibration</h3>
+        <p>
+          Each station renders a live SVG camera marker and field-of-view wedge computed from the Galaxy S25 FE lens focal length (<code>23 mm eq = 76.1&deg;</code>, <code>13 mm = 108&deg;</code>, <code>46 mm = 42&deg;</code>). Dragging the circle updates <code>(x_ft, y_ft)</code> in canonical <code>WP #3</code> feet; dragging the gold arrowhead rotates <code>yaw_deg</code> in real time.
+        </p>
+      </div>
+      <div class="prose-card">
+        <h3>Drawing-to-Photo Cross-Referencing</h3>
+        <p>
+          Every zone and station card surfaces clickable chips for Aalto&rsquo;s matching original working drawings (<code>04-a4</code> through <code>31-f3</code>), opening full sheets inside the same lightbox so discrepancies between built reality and early blockout geometry stand out immediately.
+        </p>
+      </div>
+      <div class="prose-card">
+        <h3>Critical F-Series Title-Block Catch</h3>
+        <p>
+          Zooming into the original title blocks of the F-series furniture sheets corrected an earlier index swap in <code>references/drawings_index.md</code>: <code>29-f1</code> is <strong>Level #2 Stacks</strong>, <code>30-f2</code> is <strong>Level #3 Stacks</strong>, and <code>31-f3</code> is <strong>Level #1 Stacks</strong>&mdash;unlocking exact per-floor bookcase counts across all three levels.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter III: South Entry Canopy, Vestibule 316 & Lobby 317 -->
+  <section id="ch-lobby" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter III &middot; South Entry Threshold &amp; Main Lobby 317</div>
+      <h2>Coffered Canopy, Cruciform Columns, S-Curved Coat Screen &amp; Grid 4 Glass</h2>
+      <p class="chapter-sub">
+        Reconciling exterior shots <code>EX-08..13</code> and Lobby walkthrough <code>LV-01..10</code> against Sheets <code>05-a5</code>, <code>10-a10</code>, <code>12-a12</code>, <code>16-a16</code>, and <code>28-a27</code> transformed the arrival sequence from generic massing into Aalto&rsquo;s crisp material threshold.
+      </p>
+    </div>
+
+    <div class="plate-grid-2">
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_01_canopy_vestibule.png" data-lb-cam="canopy_vestibule" data-lb-cap="South Entry Canopy, Cruciform Timber-Stave Columns &amp; 3-Single-Door Vestibule 316 (Sheet 28-a27, EX-10..13, LV-01)">
+          <img src="field-survey/render_01_canopy_vestibule.png" alt="WebGL2 render of South Entry Canopy egg-crate soffit, cruciform timber-stave columns and 3-door glazed Vestibule" loading="lazy" />
+          <a href="library-3d.html?cam=canopy_vestibule" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 12-A12 &amp; 28-A27 &middot; EX-10..13, LV-01</span>
+          <h3>Coffered Canopy, Cruciform Columns &amp; 3-Door Vestibule</h3>
+          <ul class="plate-bullets">
+            <li><strong>Egg-Crate Coffered Soffit</strong>: Replaced the solid canopy underside with Aalto&rsquo;s recessed white square louver-grid coffer framed inside a dark steel fascia channel with flush round soffit sconces.</li>
+            <li><strong>Cruciform Steel + Timber-Stave Columns</strong>: Rebuilt all 9 canopy &amp; pergola supports as cylindrical steel downspout pipes welded with cruciform webs and clad in 4 beveled timber staves stopping <code>~10&Prime;</code> above square concrete plinths (<code>28-a27</code> Det. 3).</li>
+            <li><strong>3-Single-Door Vestibule 316</strong>: Updated both outer and inner glazed airlock screens from 3 double-door pairs to Aalto&rsquo;s 3 single bronze entry doors separated by narrow fixed sidelights and full-width transoms.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">envelope_and_south_wing.py</span>
+              <span class="stat-badge amber">south_wing_interiors.py</span>
+            </div>
+            <a href="library-3d.html?cam=canopy_vestibule" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_02_lobby_coat_screen.png" data-lb-cam="lobby_coat_screen" data-lb-cap="Main Lobby 317 — Dark Quarry Tile, 3x3 Aalto Ring Luminaires, Freestanding S-Curved Birch Coat Screen, Grid 4 Glazed Partition &amp; Corridor 306 Glass Door">
+          <img src="field-survey/render_02_lobby_coat_screen.png" alt="WebGL2 render of Lobby 317 showing dark quarry tile, S-curved coat-rack screen, 3x3 ring ceiling fixtures and Grid 4 glazed partition" loading="lazy" />
+          <a href="library-3d.html?cam=lobby_coat_screen" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 05-A5, 10-A10 &amp; 16-A16 &middot; LV-01..10</span>
+          <h3>Lobby 317: S-Curved Coat Screen &amp; Grid 4 Glass Wall</h3>
+          <ul class="plate-bullets">
+            <li><strong>Freestanding 6&prime;-6&Prime; S-Curved Coat-Rack Island</strong>: Replaced the floor-to-ceiling straight screen with 56 vertical birch battens sweeping along a gentle S-curve on short black legs with an interior bronze coat rod (<code>LV-02/03/08/09</code>).</li>
+            <li><strong>Grid 4 Glazed Lobby&ndash;Entry Partition</strong>: Added the previously missing 6-bay dark-bronze storefront wall separating Lobby 317 from Entry Area 318 along <code>Y = -21&prime;-6&Prime;</code>, complete with center glazed doors and the sloped birch display vitrine (<code>LV-04..07</code>).</li>
+            <li><strong>Quarry Tile &amp; 3&times;3 Tiered Luminaires</strong>: Finished Lobby &amp; Vestibule floors in dark-brown quarry tile beneath Aalto&rsquo;s 3&times;3 grid of tiered concentric-ring white ceiling luminaires (<code>10-a10</code>), with the Corridor 306 plate-glass staff separation visible at the west end.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">south_wing_interiors.py</span>
+              <span class="stat-badge blue">level3_reading_room.py</span>
+            </div>
+            <a href="library-3d.html?cam=lobby_coat_screen" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter IV: Auditorium 327 & Entry / Polycentric Control Counter 319 -->
+  <section id="ch-auditorium" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter IV &middot; Rare Book Auditorium 327 &amp; Entry Control Counter 319</div>
+      <h2>Floating Acoustic Ceiling Canopy &amp; Compass-Arc Control Counter</h2>
+      <p class="chapter-sub">
+        Auditorium photos <code>AU-01..11</code> and Control Counter walkthrough <code>CD-01..14</code> paired with Sheets <code>10-a10</code>, <code>16-a16</code>, <code>24-a24</code>, and <code>27-a26</code> revealed two of Aalto&rsquo;s finest spatial inventions: the floating open slatted ceiling cloud over Auditorium 327 and the stepped polycentric smooth-birch Control Counter spanning the three entry risers.
+      </p>
+    </div>
+
+    <div class="plate-grid-2">
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_03_auditorium_interior.png" data-lb-cam="auditorium_interior" data-lb-cap="Auditorium 327 — Free-Form Floating Slatted-Wood Acoustic Ceiling Canopy (10-a10), 9 Flat-Ring Stem Pendants, Flared Cantilevered Stage Shell, Grand Piano &amp; Louvered Clerestories">
+          <img src="field-survey/render_03_auditorium_interior.png" alt="WebGL2 render inside Auditorium 327 showing floating slatted wood ceiling canopy, 9 pendants, flared stage shell, grand piano and Artek chairs" loading="lazy" />
+          <a href="library-3d.html?cam=auditorium_interior" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 10-A10, 11-A11 &amp; 16-A16 &middot; AU-01..11, EX-05/08/09</span>
+          <h3>Auditorium 327: Floating Slatted Canopy &amp; Flared Stage</h3>
+          <ul class="plate-bullets">
+            <li><strong>Floating Open Slatted-Wood Ceiling Canopy</strong>: Traced directly from Sheet <code>10-a10</code>&rsquo;s sculpted contour&mdash;parallel dark-hemlock acoustic slats divided by sweeping curved dark ribs inside a white plaster perimeter soffit, hung with 9 Aalto white flat-ring stem pendants.</li>
+            <li><strong>Flared Horizontal-Slat Acoustic Stage Shell</strong>: Quarter-circle SE birch dais backed by Aalto&rsquo;s trumpeted <code>WOOD BAFFLE OVER STAGE</code> flaring 45&deg; overhead, flanked by the birch lectern, black grand piano, and East rear EXIT door.</li>
+            <li><strong>Curved Batten Wall, Fluted Concrete &amp; Clerestories</strong>: Replaced the erroneous open AV projection glass slot with continuous curved vertical-batten birch paneling (<code>16-a16</code>), fluted concrete South/West walls, Artek woven-webbing chairs, and wrapping East/South/SW louvered clerestory ribbons.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">south_wing_interiors.py</span>
+              <span class="stat-badge amber">envelope_and_south_wing.py</span>
+            </div>
+            <a href="library-3d.html?cam=auditorium_interior" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_04_entry_control_counter.png" data-lb-cam="entry_control_counter" data-lb-cap="Entry Area 318 &amp; Polycentric Smooth-Birch Control Counter 319 (Sheet 27-a26, CD-01..14) with 3 Carpeted Entry Steps, Raised Bronze Handrail &amp; 7-Fin West Louver Aperture">
+          <img src="field-survey/render_04_entry_control_counter.png" alt="WebGL2 render of Entry Area 318 and compass-arc smooth-birch Control Counter 319 with raised bronze rail, 7-fin birch louver wall and slatted ceiling" loading="lazy" />
+          <a href="library-3d.html?cam=entry_control_counter" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 10-A10, 24-A24 &amp; 27-A26 &middot; CD-01..14, RF-07..10</span>
+          <h3>Entry Steps, Control Counter &amp; 7-Fin Louver Aperture</h3>
+          <ul class="plate-bullets">
+            <li><strong>Compass-Arc Polycentric Control Counter</strong>: Drafted with Aalto&rsquo;s exact circular arcs (<code>WP_DESK</code> + South Nose <code>WP "X"</code> on <code>27-a26</code>) in smooth natural birch veneer (not slatted battens), stepping <code>+8&Prime;</code> up across the 3 carpeted entry steps (<code>Y = -12.8..-8.8 ft</code>) with matte-black linoleum top, raised <code>1 5/8&Prime;</code> bronze handrail, <code>BOOK RETURN</code> chute &amp; NE Dutch Door.</li>
+            <li><strong>West Entry Wall &amp; 7 Angled Birch Louver Fins</strong>: Solid white-painted brick wall pierced by the birch-cased rectangular aperture holding 7 canted vertical birch fins on steel pins (<code>24-a24</code> Det. 41), ending in a rounded plaster bullnose pier and east&ndash;west slatted barrier fence.</li>
+            <li><strong>2-Tier Slatted Drum Ceiling &amp; Indirect Cove</strong>: Added vertical hemlock slat collars lining both circular skylight oculi plus the warm indirect uplight cove along the outer stepped ceiling ring (<code>RF-07..10</code>).</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">level3_reading_room.py</span>
+              <span class="stat-badge blue">roof_and_skylights.py</span>
+            </div>
+            <a href="library-3d.html?cam=entry_control_counter" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter V: Dual-System Modular Bookcases Across All Four Levels -->
+  <section id="ch-bookcases" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter V &middot; Per-Floor Modular Bookcase Systems</div>
+      <h2>Two Distinct Modular Systems Across Levels 1, 2, Mezzanine &amp; 3</h2>
+      <p class="chapter-sub">
+        Close-up stack detail photos (<code>ST-02/03/10/16</code>, <code>MZ-08/11/13/14</code>) paired with the corrected F-series sheets proved that the radial fan stacks are <strong>not solid wood cabinets</strong>&mdash;they are modular <code>3&prime;-0&Prime;</code> cantilevered olive-grey steel shelving ranges open front-to-back on slim dark central slotted steel T-uprights, customized floor-by-floor with 13-batten OPEN birch end-screens and overhead fluorescent light bars.
+      </p>
+    </div>
+
+    <div class="plate-grid-2">
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_05_modular_bookcases_l3.png" data-lb-cam="modular_bookcases_l3" data-lb-cap="Level 3 Modular Cantilevered Olive-Grey Steel Bookstacks with 13-Batten OPEN Vertical Birch End-Screens, White Call-Number Strip &amp; 7 Shelf Tiers (Sheet 30-f2, ST-02/03)">
+          <img src="field-survey/render_05_modular_bookcases_l3.png" alt="Close-up WebGL2 render of Level 3 modular cantilevered steel bookstacks with 13-batten open birch end-screens and white call-number bars" loading="lazy" />
+          <a href="library-3d.html?cam=modular_bookcases_l3" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheet 30-F2 &middot; ST-02, ST-03, ST-04, obs_04</span>
+          <h3>Level 3: 20 Radial Steel Ranges &amp; 13-Batten OPEN Ends</h3>
+          <ul class="plate-bullets">
+            <li><strong>Open Cantilevered Steel Core</strong>: 7 tiers of warm olive-grey folded sheet-steel shelves cantilevered off narrow dark-charcoal slotted central steel posts every <code>3&prime;-0&Prime;</code> over a recessed black steel plinth&mdash;no solid wood bay dividers or center wood spine.</li>
+            <li><strong>13-Batten OPEN Birch End-Screens (Both Ends)</strong>: 13 slim vertical natural-birch battens spaced openly across the <code>26&Prime;</code> depth with daylight visible between slats, rising <code>+5.5&Prime;</code> above the dark steel canopy and banded with the white call-number directory bar.</li>
+            <li><strong>Exact 4-Bay Fan + Axial Mt. Hood Vista</strong>: <code>4 + 5 + 5 + 6 = 20</code> radial ranges strictly clearing paired twin columns and preserving the axial vista straight along Ray D to H-Column D&rsquo;s square window, plus single-sided steel wall runs along the East Diagonal.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">aalto_bookcases.py</span>
+              <span class="stat-badge amber">20 radial + East Diagonal</span>
+            </div>
+            <a href="library-3d.html?cam=modular_bookcases_l3" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_06_level2_stacks_cutaway.png" data-lb-cam="level2_stacks_cutaway" data-lb-cap="Level 2 Three-Tier Modular Steel Stacks (9 Inner Stubs + 12 Middle + 22 Outer = 43 Ranges with Top Fluorescent Light Bars) &amp; Mezzanine Curved Birch Bookwall + Parapet Lamp Rail">
+          <img src="field-survey/render_06_level2_stacks_cutaway.png" alt="WebGL2 cutaway render of Level 2 three concentric modular steel bookstack rings with glowing top light bars and Mezzanine reference gallery" loading="lazy" />
+          <a href="library-3d.html?cam=level2_stacks_cutaway" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 29-F1, 31-F3 &amp; 13-A13 &middot; ST-10/16/17, MZ-08/11/13</span>
+          <h3>Level 2 (3 Tiers), Mezzanine Cove &amp; Level 1 (2 Rings)</h3>
+          <ul class="plate-bullets">
+            <li><strong>Level 2 Three Concentric Tiers (<code>29-f1</code>)</strong>: <strong>9</strong> inner-well stub ranges hugging the curved <code>R = 31&prime;-10&Prime;</code> core wall + <strong>12</strong> middle ranges + <strong>22</strong> outer ranges (<code>43</code> total), sporting 13-batten open birch ends on both ends <em>and</em> continuous integrated linear fluorescent light bars along every steel canopy.</li>
+            <li><strong>Mezzanine Built-In Birch Millwork (<code>13-a13</code>)</strong>: Curved 3-shelf solid natural-birch Reference Bookwall + straight 90&deg; East/West L-corner returns (no end slats) illuminated by warm concealed under-soffit linear cove light, paired with the standoff-mounted raised birch lamp rail on the outer parapet (<code>MZ-08</code>).</li>
+            <li><strong>Level 1 Two Concentric Archival Rings (<code>31-f3</code>)</strong>: <strong>13</strong> inner ranges outside the 5-sided concrete retaining wall + <strong>24</strong> outer ranges (<code>37</code> total) in utilitarian bare-steel end frames with continuous overhead stack light bars.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">lower_levels.py</span>
+              <span class="stat-badge blue">43 L2 + 37 L1 ranges</span>
+            </div>
+            <a href="library-3d.html?cam=level2_stacks_cutaway" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Level &amp; Elevation</th>
+            <th>Source Sheet</th>
+            <th>Construction System</th>
+            <th>Range Count &amp; Layout</th>
+            <th>End-Screens</th>
+            <th>Integrated Stack Lighting</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Level 3</strong> (<code>0&prime;-0&Prime;</code>)</td>
+            <td><code>30-f2</code></td>
+            <td><code>steel_modular</code> (7 tiers)</td>
+            <td><strong>20</strong> radial (4 / 5 / 5 / 6) + East Diagonal wall runs</td>
+            <td>13-batten OPEN birch on <strong>both ends</strong></td>
+            <td>None (daylight scoop + ceiling)</td>
+          </tr>
+          <tr>
+            <td><strong>Mezzanine</strong> (<code>-5&prime;-4&Prime;</code>)</td>
+            <td><code>13-a13</code>, <code>30-f2</code></td>
+            <td><code>birch_millwork</code> (3 tiers)</td>
+            <td>Curved inner Reference Bookwall + East &amp; West L-returns</td>
+            <td>None (built-in birch millwork)</td>
+            <td>Warm concealed linear overhead cove</td>
+          </tr>
+          <tr>
+            <td><strong>Level 2</strong> (<code>-14&prime;-0&Prime;</code>)</td>
+            <td><code>29-f1</code></td>
+            <td><code>steel_modular</code> (7 tiers)</td>
+            <td><strong>43</strong> ranges in 3 tiers (9 inner stubs + 12 mid + 22 outer)</td>
+            <td>13-batten OPEN birch on <strong>both ends</strong></td>
+            <td>Continuous top linear fluorescent bars</td>
+          </tr>
+          <tr>
+            <td><strong>Level 1</strong> (<code>-28&prime;-6&Prime;</code>)</td>
+            <td><code>31-f3</code></td>
+            <td><code>steel_modular</code> (7 tiers)</td>
+            <td><strong>37</strong> ranges in 2 rings (13 inner + 24 outer)</td>
+            <td>Clean dark-steel frames (<code>none</code>)</td>
+            <td>Continuous top linear fluorescent bars</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chapter VI: Reference Area Wavy Wall & Front Office Separations -->
+  <section id="ch-offices" class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">Chapter VI &middot; Reference Area #315 &amp; Complete Front Office Separations</div>
+      <h2>The Sculptural Wavy Wall &amp; Every West &amp; East Front Office Partition</h2>
+      <p class="chapter-sub">
+        Cross-referencing Reference Area photos <code>RF-01..07</code> with Sheets <code>05-a5</code>, <code>10-a10</code>, <code>15-a15</code>, <code>16-a16</code>, <code>20-a20</code>, and <code>24-a24</code> replaced the old backwards catalog stub with Aalto&rsquo;s true double-inflected wavy plaster wall and filled in every single room partition across the West Administrative/Technical Wing (<code>#300&ndash;#315</code>) and East Circulation Librarian front office (<code>#322&ndash;#324</code>).
+      </p>
+    </div>
+
+    <div class="plate-grid-2">
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_07_reference_wavy_wall.png" data-lb-cam="reference_wavy_wall" data-lb-cap="Reference Area (PUB. CATALOGUE #315) — Double-Inflected Wavy Plaster Wall, Bent Birch Baseboard, Carpeted Accessibility Ramp, Staff Door #323, Grid 4 Tackboard &amp; Artek Computer Tables">
+          <img src="field-survey/render_07_reference_wavy_wall.png" alt="WebGL2 interior render of Reference Area 315 showing double-inflected wavy plaster wall, ramp, Staff Door 323, tackboard and Artek tables" loading="lazy" />
+          <a href="library-3d.html?cam=reference_wavy_wall" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 05-A5, 10-A10 &amp; 15-A15 &middot; RF-01..05, RF-07</span>
+          <h3>Reference Area #315: Wavy Wall, Ramp &amp; Door #323</h3>
+          <ul class="plate-bullets">
+            <li><strong>Double-Inflected Wavy Plaster Wall</strong>: Anchors at Grid 4 immediately west of Staff Door <code>#323</code>, runs straight along the ramp, bows gracefully east, inflects west, sweeps around a bold convex prow stepping cleanly up from the <code>+10&prime;-5 1/2&Prime;</code> South ceiling to the <code>+11&prime;-4&Prime;</code> Fan ceiling, and meets round column <code>South_W1</code> with continuous bent-birch baseboard (<code>RF-04/05</code>).</li>
+            <li><strong>Staff Door #323 &amp; Carpeted Accessibility Ramp</strong>: Recessed birch door with frosted upper vision panel descending smoothly from Corridor <code>#306</code> (<code>+1&prime;-4&Prime;</code>) to Level 3 (<code>0&prime;-0&Prime;</code>) behind an angled birch side curb and birch-capped guard wing beside the Reference Librarian desk.</li>
+            <li><strong>East&ndash;West Birch Barrier Fence &amp; Furnishings</strong>: Re-oriented the open vertical-birch slatted patron fence east&ndash;west from the rounded bullnose pier straight to the security gate loops beside the Control Desk; added the Grid 4 tackboard, 4-station matte-black Artek computer tables, under-louver worktable, and 6 round drum ceiling lights.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">front_offices_and_ref.py</span>
+              <span class="stat-badge amber">PUB. CATALOGUE #315</span>
+            </div>
+            <a href="library-3d.html?cam=reference_wavy_wall" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate-card">
+        <div class="plate-img-wrap" data-lb-img="field-survey/render_08_front_offices_cutaway.png" data-lb-cam="front_offices_cutaway" data-lb-cap="Full Level 3 Front Offices Terracotta-Poché Cutaway — West Wing Rooms #300–#315, Lobby-to-Corridor #306 Glass Separation &amp; East Circ. Librarian #322 Curved Wood-Slat Glass Screen">
+          <img src="field-survey/render_08_front_offices_cutaway.png" alt="WebGL2 terracotta-poche cutaway of Level 3 showing all West Front Offices 300-315, Reference wavy wall, Lobby, Control Counter, East Circ Librarian 322 screen and Auditorium" loading="lazy" />
+          <a href="library-3d.html?cam=front_offices_cutaway" class="deep-link-float" onclick="event.stopPropagation()">Explore in 3D &#8599;</a>
+        </div>
+        <div class="plate-body">
+          <span class="plate-kicker">Sheets 05-A5, 15-A15, 16-A16, 20-A20 &amp; 24-A24 &middot; CD-05, RF-05</span>
+          <h3>Complete West (#300&ndash;#314) &amp; East (#322&ndash;#323) Front Offices</h3>
+          <ul class="plate-bullets">
+            <li><strong>West Staff &amp; Administrative Wing</strong>: Full-height bronze &amp; <code>1/4&Prime;</code> plate-glass door screen separating Lobby 317 from Corridor 306 (<code>15-a15</code>); <code>SECRETARY #307</code> wide wire-glass reception wall; <code>LIBRARIAN #308</code> clerestory transom; <code>STAFF #310</code>, <code>REST #309</code>, <code>JANITOR #312</code>; <code>CATALOGING #304</code> transom corridor wall; <code>REPRODUCTION #303</code>; and stacked <code>DARK / PRINT / MICROFILM LABS #300&ndash;#302</code>.</li>
+            <li><strong>Microfilm #311, Ray-A Wall &amp; Stair #4 Core</strong>: Straight <code>Ray A</code> Reading-Room wall (<code>16-a16 WEST #321A</code>, <code>RF-05</code>) with both birch doors and slatted wood Fire Hose Cabinet screen (<code>24-a24</code> Det. 16), plus enclosed Stair #4 shaft, Elevator core, and ramped Corridor 305.</li>
+            <li><strong>East Front Office (<code>CIRC. LIBRARIAN #322</code> &amp; <code>STORAGE #323</code>)</strong>: Replaced solid plaster around the East throat with Aalto&rsquo;s <code>24-a24</code> Det. 20 &amp; 39 painted wainscot + clear glass + open standoff vertical wood-slat screen continuing across Bays 0&ndash;2, plus a clear-glass clerestory transom dividing Periodicals Lounge 324.</li>
+          </ul>
+          <div class="plate-foot">
+            <div class="badge-row">
+              <span class="stat-badge">front_offices_and_ref.py</span>
+              <span class="stat-badge blue">265,312 arch faces &middot; 0 unpaired</span>
+            </div>
+            <a href="library-3d.html?cam=front_offices_cutaway" class="nav-btn primary">Open View &#8599;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- On-Demand Live WebGL2 Sandbox Stage -->
+    <div class="live-stage-box">
+      <div class="panel-toolbar">
+        <span class="toolbar-title">&#9670; EXPLORE THE NEW FEATURES LIVE IN WEBGL2</span>
+        <div class="pill-group">
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('front_offices_cutaway')">Front Offices Cutaway</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('reference_wavy_wall')">Reference Wavy Wall</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('entry_control_counter')">Control Counter 319</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('lobby_coat_screen')">Lobby &amp; Coat Screen</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('auditorium_interior')">Auditorium Canopy</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('modular_bookcases_l3')">Modular Steel Stacks</button>
+          <button class="ui-pill" type="button" onclick="mountLiveViewer('level2_stacks_cutaway')">Level 2 3-Tier Stacks</button>
+          <a href="library-3d.html?cam=front_offices_cutaway" class="ui-pill" style="text-decoration:none; color:#fef3c7; border-color:var(--gold);">Full-Screen Viewer &#8599;</a>
+        </div>
+      </div>
+      <div class="live-iframe-wrap" id="liveStageHost">
+        <div class="live-placeholder">
+          <h3>Walk Through Every Rebuilt Interior Room Live</h3>
+          <p>
+            Pick any of the new camera presets above to mount the full interactive WebGL2 model right here&mdash;orbit freely around the Reference wavy wall, glide past the 13-batten open bookstacks, or slice clean poché cuts through the Front Offices.
+          </p>
+          <button class="cta-btn gold" type="button" onclick="mountLiveViewer('front_offices_cutaway')" style="border:none; cursor:pointer;">
+            &#9654; Mount Live Level 3 Front Offices Cutaway
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong style="color:#fef3c7;">Alvar Aalto&rsquo;s Mount Angel Abbey Library (1970)</strong> &mdash; November 2026 Field Survey, Photo-Map Workbench &amp; Deep Interior Rebuild
+    </div>
+    <div style="display:flex; gap:18px; flex-wrap:wrap;">
+      <a href="index.html">Overview</a>
+      <a href="making-of.html">Making the Model</a>
+      <a href="code.html">Code</a>
+      <a href="furniture.html">Furniture</a>
+      <a href="drawings.html">Blueprints (47)</a>
+      <a href="library-3d.html">Interactive 3D</a>
+      <a href="#top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="Full-resolution plate" />
+      <div class="lightbox-bar">
+        <span id="lbCaption"></span>
+        <a id="lbDeepLink" href="library-3d.html" class="nav-btn primary">Open Camera in Live 3D &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCaption");
+    const lbLink = document.getElementById("lbDeepLink");
+
+    function openLightbox(src, caption, camKey) {
+      lbImg.src = src;
+      lbCap.textContent = caption || "";
+      if (camKey) {
+        lbLink.href = `library-3d.html?cam=${encodeURIComponent(camKey)}`;
+        lbLink.style.display = "inline-flex";
+      } else {
+        lbLink.style.display = "none";
+      }
+      lb.classList.add("open");
+    }
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // 1. Hero 4-Tab Stage Switcher
+    const heroImg = document.getElementById("heroMainImg");
+    const heroLink = document.getElementById("heroDeepLink");
+    const heroTabs = document.querySelectorAll(".hero-tab");
+    let heroActive = {
+      img: heroTabs[0].dataset.img,
+      cam: heroTabs[0].dataset.cam,
+      cap: heroTabs[0].dataset.cap,
+    };
+
+    heroTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        heroTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        heroActive = { img: tab.dataset.img, cam: tab.dataset.cam, cap: tab.dataset.cap };
+        heroImg.src = heroActive.img;
+        if (heroActive.cam) {
+          heroLink.href = `library-3d.html?cam=${encodeURIComponent(heroActive.cam)}`;
+          heroLink.style.display = "inline-block";
+        } else {
+          heroLink.style.display = "none";
+        }
+      });
+    });
+    document.getElementById("heroZoomTrigger").addEventListener("click", () => {
+      openLightbox(heroActive.img, heroActive.cap, heroActive.cam);
+    });
+
+    // 2. Photo-Map 4-Screenshot Switcher
+    const pmImg = document.getElementById("photoMapMainImg");
+    const pmCap = document.getElementById("photoMapCaptionText");
+    const pmTabs = document.querySelectorAll("#photoMapTabs .ui-pill");
+    let pmActive = { img: pmTabs[0].dataset.img, cap: pmTabs[0].dataset.cap };
+
+    pmTabs.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pmTabs.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        pmActive = { img: pill.dataset.img, cap: pill.dataset.cap };
+        pmImg.src = pmActive.img;
+        pmCap.textContent = pmActive.cap;
+      });
+    });
+    document.getElementById("photoMapZoomTrigger").addEventListener("click", () => {
+      openLightbox(pmActive.img, pmActive.cap, "");
+    });
+    document.getElementById("photoMapZoomBtn").addEventListener("click", () => {
+      openLightbox(pmActive.img, pmActive.cap, "");
+    });
+
+    // 3. Click-to-Zoom Feature Plates
+    document.querySelectorAll(".plate-img-wrap").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.lbImg, el.dataset.lbCap, el.dataset.lbCam);
+      });
+    });
+
+    // 4. On-Demand Embedded Live WebGL2 Viewer
+    function mountLiveViewer(camKey) {
+      const host = document.getElementById("liveStageHost");
+      host.innerHTML = `<iframe src="library-3d.html?cam=${encodeURIComponent(camKey)}" title="Mount Angel Abbey Library Interactive WebGL2 Viewer" allow="fullscreen"></iframe>`;
+    }
+  </script>
+</body>
+</html>

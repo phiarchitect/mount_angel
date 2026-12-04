@@ -3,6 +3,7 @@
 from .aalto_bookcases import add_aalto_bookcase_ft, add_aalto_curved_bookwall_ft
 from .campus_trees import build_campus_trees
 from .envelope_and_south_wing import build_envelope_and_south_wing
+from .front_offices_and_ref import populate_front_offices_and_ref
 from .level3_reading_room import build_level3_reading_room
 from .lower_levels import build_lower_levels
 from .primitives import FT_TO_M, MATERIALS, m_ft, xy_m
@@ -24,6 +25,7 @@ __all__ = [
     "build_roof_and_skylights",
     "build_site_terrain",
     "m_ft",
+    "populate_front_offices_and_ref",
     "populate_south_wing_interiors",
     "xy_m",
 ]

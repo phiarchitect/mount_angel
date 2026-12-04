@@ -137,18 +137,18 @@ This document serves as an index of the drawings, plans, elevations, sections, a
 
 ### 29-f1_gm-1134x700.jpg
 - **Type**: Floor Plan (Furniture/Fixtures)
-- **Title Block**: STACK LAYOUT LEVEL 1
-- **Contents**: Dedicated layout for bookshelf placement on Level 1, detailing double-faced versus single-faced units against walls.
+- **Title Block**: STACK LAYOUT LEVEL #2
+- **Contents**: Dedicated layout for bookshelf placement on Level 2 (three concentric radial stack rings + Benedictina Room 216), including book capacity schedules, spacing dimensions, and overhead stack lighting designations.
 
 ### 30-f2_gm-1135x700.jpg
 - **Type**: Floor Plan (Furniture/Fixtures)
-- **Title Block**: STACK LAYOUT LEVEL 2
-- **Contents**: Dedicated bookshelf layout for Level 2, including book capacity schedules and spacing dimensions.
+- **Title Block**: STACK LAYOUT LEVEL #3
+- **Contents**: Expansive bookshelf arrangements for the main fan-shaped upper floor (Level 3 — 20 radial ranges, 14 East Diagonal wall-mounted units, Mezzanine reference bookwall, and Rare Book Vault 342) with installed vs. future stack shading and exact book capacities.
 
 ### 31-f3_gm-1144x700.jpg
 - **Type**: Floor Plan (Furniture/Fixtures)
-- **Title Block**: STACK LAYOUT LEVEL 3
-- **Contents**: Expansive bookshelf arrangements for the main fan-shaped upper floor (Level 3) with exact book capacities delineated into zones.
+- **Title Block**: LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE)
+- **Contents**: Dedicated two-ring radial bookshelf layout for Level 1 outside the 5-sided concrete retaining wall, detailing double-faced radial ranges and single-faced retaining-wall units.
 
 ## Structural Drawings (S-Series)
 

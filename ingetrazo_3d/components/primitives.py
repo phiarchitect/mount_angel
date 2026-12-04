@@ -41,14 +41,20 @@ MATERIALS: dict[str, dict] = {
 
     # Interior Plaster, Structure & Flooring
     "white_plaster": {"color": (0.95, 0.94, 0.91), "roughness": 0.72, "metallic": 0.02},
+    "white_brick": {"color": (0.91, 0.90, 0.87), "roughness": 0.80, "metallic": 0.02},
+    "concrete_fluted": {"color": (0.83, 0.82, 0.79), "roughness": 0.84, "metallic": 0.03},
     "white_soffit": {"color": (0.92, 0.91, 0.88), "roughness": 0.75, "metallic": 0.02},
     "white_column": {"color": (0.93, 0.92, 0.89), "roughness": 0.58, "metallic": 0.06},
     "steel_pier": {"color": (0.22, 0.23, 0.25), "roughness": 0.46, "metallic": 0.72},
     "floor_oatmeal": {"color": (0.71, 0.67, 0.60), "roughness": 0.80, "metallic": 0.03},
     "floor_lobby": {"color": (0.62, 0.58, 0.53), "roughness": 0.76, "metallic": 0.04},
+    "floor_lobby_tile": {"color": (0.30, 0.25, 0.22), "roughness": 0.62, "metallic": 0.06},
     "floor_lower": {"color": (0.66, 0.64, 0.59), "roughness": 0.82, "metallic": 0.03},
     "carpet_blue": {"color": (0.38, 0.46, 0.54), "roughness": 0.90, "metallic": 0.02},
     "stack_canopy_grey": {"color": (0.41, 0.44, 0.45), "roughness": 0.62, "metallic": 0.18},
+    "steel_shelf_olive": {"color": (0.56, 0.56, 0.50), "roughness": 0.48, "metallic": 0.24},
+    "steel_upright_dark": {"color": (0.18, 0.19, 0.21), "roughness": 0.44, "metallic": 0.48},
+    "stack_label_white": {"color": (0.95, 0.95, 0.92), "roughness": 0.38, "metallic": 0.02},
 
     # Aalto Birch, Hemlock, Black Linoleum, Dark Bronze & White Enamel Millwork
     "birch_wood": {"color": (0.82, 0.63, 0.40), "roughness": 0.54, "metallic": 0.05},

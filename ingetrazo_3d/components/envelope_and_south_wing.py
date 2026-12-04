@@ -644,27 +644,63 @@ def build_envelope_and_south_wing(scene):
         offset_mode="right",
     )
 
-    # Taller SE Auditorium Windowless Concrete Shear Box (rising up to z_aud_par = +5.88 m!)
-    aud_envelope_pts = [
-        (18.5, y_g4),
-        (18.5, -13.8),
-        (36.8, -13.8),
-        (36.8, y_g4),
-        (x_aud_e, y_g4),
-        (x_aud_e, y_g1),
-        (x_aud_sw, y_g1),
-        (x_lob_e, y_g2),
-        (18.5, y_g4),
-    ]
+    # Taller SE Auditorium Buff-Brick Envelope (`z_aud_par = +5.88 m`) WITH Wrapping Louvered Clerestory Windows
+    # & East Rear EXIT Door (`Sheets 11-a11, 12-a12, 16-a16`; `AU-01/06/09/11`, `EX-05/08/09`)!
+    z_aud_bot = z_lobby - 0.55
+    z_cl_bot = z_lobby + 2.68      # Clerestory sill (~+8'-9" above Lobby)
+    z_cl_top = z_lobby + 4.24      # Clerestory head (~+13'-11" above Lobby, below parapet)
+    z_exit_top = z_lobby + 2.13    # 7'-0" East rear EXIT door head
+
+    # North/NW solid brick walls connecting Vault & Auditorium along Grid 4
     add_wall_strip_ft(
         me,
-        aud_envelope_pts,
-        1.35,
-        z_lobby - 0.55,
-        z_aud_par,
-        brick_shear,
-        offset_mode="right",
+        [(18.5, y_g4), (18.5, -13.8), (36.8, -13.8), (36.8, y_g4), (x_aud_e, y_g4)],
+        1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right",
     )
+
+    # EAST AUDITORIUM WALL (`X = x_aud_e`, `Y = y_g4..-61.0`):
+    #   - North clerestory bay (`Y = -22.5..-39.5`), East EXIT door (`Y = -42.5..-46.0`), solid SE stage wall
+    y_ec_n, y_ec_s = y_g4 - 1.0, -39.5
+    y_ex_n, y_ex_s = -42.4, -45.9
+    # Full-height solid piers flanking East clerestory & EXIT door
+    add_wall_strip_ft(me, [(x_aud_e, y_g4), (x_aud_e, y_ec_n)], 1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_e, y_ec_s), (x_aud_e, y_ex_n)], 1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_e, y_ex_s), (x_aud_e, y_g1)], 1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right")
+    # Solid spandrel below & parapet above East clerestory window
+    add_wall_strip_ft(me, [(x_aud_e, y_ec_n), (x_aud_e, y_ec_s)], 1.35, z_aud_bot, z_cl_bot, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_e, y_ec_n), (x_aud_e, y_ec_s)], 1.35, z_cl_top, z_aud_par, brick_shear, offset_mode="right")
+    # East Clerestory glazing, bronze mullions & recessed exterior vertical louvers (`EX-05`, `EX-08`, `AU-06`)
+    add_wall_strip_ft(me, [(x_aud_e - 0.55, y_ec_n), (x_aud_e - 0.55, y_ec_s)], 0.16, z_cl_bot, z_cl_top, MATERIALS["glass_clear"])
+    for k_m in range(6):
+        my = y_ec_n + (y_ec_s - y_ec_n) * (k_m / 5.0)
+        add_oriented_box_ft(me, (x_aud_e - 0.55, my), 0.45, 0.22, 0.0, z_cl_bot, z_cl_top, MATERIALS["mullion_bronze"])
+    add_louver_bank_ft(me, (x_aud_e - 0.08, y_ec_n - 0.3), (x_aud_e - 0.08, y_ec_s + 0.3), z_cl_bot + 0.04, z_cl_top - 0.04, spacing_ft=0.58, blade_depth_ft=0.52)
+    # East Rear EXIT Door (`Y = -42.4..-45.9`, `AU-01/02`, `EX-05/08`) + solid masonry above door
+    add_wall_strip_ft(me, [(x_aud_e, y_ex_n), (x_aud_e, y_ex_s)], 1.35, z_exit_top, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_e, y_ex_n), (x_aud_e, y_ex_s)], 1.35, z_aud_bot, z_lobby, brick_shear, offset_mode="right")
+    add_oriented_box_ft(me, (x_aud_e - 0.45, 0.5 * (y_ex_n + y_ex_s)), 0.24, abs(y_ex_n - y_ex_s) - 0.10, 0.0, z_lobby, z_exit_top, MATERIALS["mullion_bronze"])
+
+    # SOUTH AUDITORIUM WALL (`Y = y_g1`, `X = x_aud_e..x_aud_sw`):
+    #   - Solid SE stage half (`X = x_aud_e..44.0`) + South Clerestory Ribbon (`X = 44.0..x_aud_sw + 0.8`) (`EX-09`, `AU-01/09/11`)
+    x_sc_e, x_sc_w = 44.0, x_aud_sw + 0.8
+    add_wall_strip_ft(me, [(x_aud_e, y_g1), (x_sc_e, y_g1)], 1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_sc_w, y_g1), (x_aud_sw, y_g1)], 1.35, z_aud_bot, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_sc_e, y_g1), (x_sc_w, y_g1)], 1.35, z_aud_bot, z_cl_bot, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_sc_e, y_g1), (x_sc_w, y_g1)], 1.35, z_cl_top, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_sc_e, y_g1 + 0.55), (x_sc_w, y_g1 + 0.55)], 0.16, z_cl_bot, z_cl_top, MATERIALS["glass_clear"])
+    for k_m in range(7):
+        mx = x_sc_e + (x_sc_w - x_sc_e) * (k_m / 6.0)
+        add_oriented_box_ft(me, (mx, y_g1 + 0.55), 0.22, 0.45, 0.0, z_cl_bot, z_cl_top, MATERIALS["mullion_bronze"])
+    add_louver_bank_ft(me, (x_sc_e - 0.3, y_g1 + 0.08), (x_sc_w + 0.3, y_g1 + 0.08), z_cl_bot + 0.04, z_cl_top - 0.04, spacing_ft=0.58, blade_depth_ft=0.52)
+
+    # SW WRAPPING CLERESTORY & SPLAYED WEST AUDITORIUM WALL (`(x_aud_sw, y_g1) -> (x_lob_e, y_g2) -> (18.5, y_g4)`):
+    #   - Wrapping clerestory window spans SW corner (`y_g1..y_g2`) above Lobby roof (`AU-09`, `AU-11`, `16-a16`)
+    add_wall_strip_ft(me, [(x_aud_sw, y_g1), (x_lob_e, y_g2)], 1.35, z_aud_bot, z_cl_bot, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_sw, y_g1), (x_lob_e, y_g2)], 1.35, z_cl_top, z_aud_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_aud_sw + 0.50, y_g1 + 0.50), (x_lob_e + 0.50, y_g2 - 0.40)], 0.16, z_cl_bot, z_cl_top, MATERIALS["glass_clear"])
+    add_louver_bank_ft(me, (x_aud_sw + 0.08, y_g1 + 0.40), (x_lob_e + 0.08, y_g2 - 0.40), z_cl_bot + 0.04, z_cl_top - 0.04, spacing_ft=0.60, blade_depth_ft=0.48)
+    # Upper clerestory wall rising above Lobby roof along splayed West Lobby/Auditorium line
+    add_wall_strip_ft(me, [(x_lob_e, y_g2), (18.5, y_g4)], 1.35, z_s_par - 0.35, z_aud_par, brick_shear, offset_mode="right")
 
     # Main South Entrance Facade: Flanking Buff-Brick Walls & Projecting Glazed Vestibule 316
     x_v0, x_v1 = -18.5, 0.0
@@ -672,18 +708,22 @@ def build_envelope_and_south_wing(scene):
     add_wall_strip_ft(me, [(x_lob_e, y_g2), (x_v1, y_g2)], 1.30, z_lobby - 0.4, z_s_par, MATERIALS["buff_brick"])
     add_wall_strip_ft(me, [(x_v1, y_g2), (x_v0, y_g2)], 1.25, z_canopy - 0.16, z_s_par, MATERIALS["buff_brick"])
 
-    # Projecting Glazed VESTIBULE 316 (X = -18.5..0.0, Y = y_vest_s..y_g2, Z = z_lobby .. z_canopy - 0.16)
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v0, y_vest_s)], 0.20, z_lobby, z_canopy - 0.16, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.20, z_lobby, z_canopy - 0.16, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v1, y_vest_s), (x_v1, y_g2)], 0.20, z_lobby, z_canopy - 0.16, MATERIALS["glass_clear"])
-    add_oriented_box_ft(me, (x_v0, y_vest_s), 0.35, 0.35, 0.0, z_lobby, z_canopy - 0.16, MATERIALS["mullion_bronze"])
-    add_oriented_box_ft(me, (x_v1, y_vest_s), 0.35, 0.35, 0.0, z_lobby, z_canopy - 0.16, MATERIALS["mullion_bronze"])
-    for vx in (-14.5, -12.3, -9.2, -6.2, -4.0):
-        add_oriented_box_ft(me, (vx, y_vest_s), 0.28, 0.55, 0.0, z_lobby, z_canopy - 0.16, MATERIALS["mullion_bronze"])
-    add_wall_strip_ft(me, [(-12.3, y_vest_s), (-6.2, y_vest_s)], 0.28, z_lobby + 2.10, z_lobby + 2.20, MATERIALS["mullion_bronze"])
+    # Projecting Glazed VESTIBULE 316 (X = -18.5..0.0, Y = y_vest_s..y_g2, 3 single glazed doors + sidelights; `LV-01`)
+    z_v_top = z_canopy - 0.16
+    z_vd_top = z_lobby + 2.13
+    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v0, y_vest_s)], 0.18, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
+    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v0, y_vest_s)], 0.24, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v1, y_vest_s), (x_v1, y_g2)], 0.18, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
+    add_wall_strip_ft(me, [(x_v1, y_vest_s), (x_v1, y_g2)], 0.24, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.14, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
+    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.28, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.30, z_vd_top, z_vd_top + 0.08, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.30, z_v_top - 0.06, z_v_top, MATERIALS["mullion_bronze"])
+    for vx in (-18.5, -16.8, -13.6, -10.85, -7.65, -4.9, -1.7, 0.0):
+        add_oriented_box_ft(me, (vx, y_vest_s), 0.24, 0.36, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
     for vy in (y_g2 - 2.3, y_g2 - 4.6):
-        add_oriented_box_ft(me, (x_v0, vy), 0.55, 0.28, 0.0, z_lobby, z_canopy - 0.16, MATERIALS["mullion_bronze"])
-        add_oriented_box_ft(me, (x_v1, vy), 0.55, 0.28, 0.0, z_lobby, z_canopy - 0.16, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (x_v0, vy), 0.42, 0.24, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (x_v1, vy), 0.42, 0.24, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
 
     # South-West Administration & Staff Offices Facade (X = X_SOUTH_STEP..x_v0 along Grid 2, with high window strip)
     add_wall_strip_ft(me, [(x_v0, y_g2), (x_step, y_g2)], 1.25, z_lobby - 0.4, z_lobby + 1.35, MATERIALS["buff_brick"])
@@ -701,52 +741,89 @@ def build_envelope_and_south_wing(scene):
         brick_shear,
     )
 
-    # Central Solid Copper/White-Fascia + Hemlock-Soffit Portico Marquee (X = -19.5..+1.5, Y = y_g2..-67.0)
+    # Helper for Aalto's Cruciform Steel + 4 Beveled Timber Stave Pergola Columns (`28-a27` Det. 3, `EX-12/13`)
+    def _add_cruciform_canopy_column(pt_ft: tuple[float, float], z_bot: float, z_top: float) -> None:
+        cx_p, cy_p = pt_ft
+        steel_c = MATERIALS["steel_pier"]
+        timber_c = MATERIALS["louver_wood"]
+        # Square concrete pier footing pad
+        add_oriented_box_ft(me, (cx_p, cy_p), 0.92, 0.92, 0.0, z_bot, z_bot + 0.14, conc_mat)
+        # Central cylindrical steel downspout pipe + cruciform steel webs
+        add_cylinder_ft(me, (cx_p, cy_p), 0.22, z_bot + 0.14, z_top, steel_c, sides=12)
+        add_oriented_box_ft(me, (cx_p, cy_p), 0.66, 0.14, 0.0, z_bot + 0.14, z_top, steel_c)
+        add_oriented_box_ft(me, (cx_p, cy_p), 0.14, 0.66, 0.0, z_bot + 0.14, z_top, steel_c)
+        # 4 beveled vertical dark-timber cladding staves stopping ~10" (0.26 m) above concrete pier (`EX-13`)
+        z_stave_bot = z_bot + 0.40
+        z_stave_top = z_top - 0.04
+        for dx_s, dy_s, sx_w, sy_w in (
+            (0.0, 0.30, 0.26, 0.14),
+            (0.0, -0.30, 0.26, 0.14),
+            (0.30, 0.0, 0.14, 0.26),
+            (-0.30, 0.0, 0.14, 0.26),
+        ):
+            add_oriented_box_ft(me, (cx_p + dx_s, cy_p + dy_s), sx_w, sy_w, 0.0, z_stave_bot, z_stave_top, timber_c)
+
+    # Central Solid Portico Marquee with Recessed Egg-Crate Coffered Soffit (`28-a27`, `EX-10`)
     y_can_s = y_g2 - 15.3   # -66.97 ft
-    z_col_base = z_lobby - 0.08  # +0.33 m (cleanly embedded in South Entry Plaza at +0.41 m!)
+    z_col_base = z_lobby - 0.08  # +0.33 m
     canopy_poly = [(-19.5, y_g2), (1.5, y_g2), (1.5, y_can_s), (-19.5, y_can_s)]
     add_extruded_polygon_ft(
         me,
         canopy_poly,
-        z_canopy - 0.16,
+        z_canopy - 0.14,
         z_canopy + 0.08,
         as_concrete(MATERIALS["copper_roof"]),
+        MATERIALS["steel_pier"],
         soffit_conc,
-        as_concrete(MATERIALS["hemlock_slat"]),
     )
-    for cx_ft in (-18.0, -9.0, 0.0):
-        add_cylinder_ft(me, (cx_ft, y_can_s + 1.0), 0.38, z_col_base, z_canopy - 0.16, col_conc, sides=14)
+    # Recessed White Egg-Crate Coffered Grid Soffit + Dark Perimeter Steel Fascia (`EX-10`, `28-a27`)
+    z_egg_b = z_canopy - 0.24
+    z_egg_t = z_canopy - 0.145
+    add_wall_strip_ft(me, [(-19.5, y_g2), (1.5, y_g2), (1.5, y_can_s), (-19.5, y_can_s), (-19.5, y_g2)], 0.36, z_egg_b - 0.02, z_canopy + 0.08, MATERIALS["steel_pier"])
+    for k_ex in range(1, 14):
+        ex_ft = -19.2 + k_ex * (20.4 / 14.0)
+        add_oriented_box_ft(me, (ex_ft, 0.5 * (y_g2 + y_can_s)), 0.12, 14.7, 0.0, z_egg_b, z_egg_t, soffit_conc)
+    for k_ey in range(1, 10):
+        ey_ft = y_can_s + k_ey * (14.7 / 10.0)
+        add_oriented_box_ft(me, (-9.0, ey_ft), 20.4, 0.12, 0.0, z_egg_b, z_egg_t, soffit_conc)
+    for sc_x in (-14.0, -4.0):
+        for sc_y in (y_g2 - 4.5, y_g2 - 11.0):
+            add_cylinder_ft(me, (sc_x, sc_y), 0.42, z_egg_b - 0.06, z_egg_b, MATERIALS["steel_pier"], sides=12)
 
-    # Flanking Open White Pergola Trellises (West: X = X_RESTROOM_E..-19.5; East: X = +1.5..X_LOBBY_E_G2; Sheet 12-a12)
-    z_tr_b = z_canopy - 0.14
+    for cx_ft in (-18.0, -9.0, 0.0):
+        _add_cruciform_canopy_column((cx_ft, y_can_s + 1.0), z_col_base, z_egg_b)
+
+    # Flanking Open Grey-Steel Pergola Trellises + Cruciform Timber-Clad Columns (`12-a12`, `28-a27`, `EX-11..13`)
+    z_tr_b = z_canopy - 0.18
     z_tr_t = z_canopy + 0.04
     y_tr_s = y_g2 - 13.8
     y_trellis_lines = [y_g2, y_g2 - 4.6, y_g2 - 9.2, y_tr_s]
+    pergola_steel = MATERIALS["steel_pier"]
 
     # West Pergola Trellis
     x_tw0, x_tw1 = G.X_RESTROOM_E, -19.5
     for y_b in y_trellis_lines:
-        add_oriented_box_ft(me, (0.5 * (x_tw0 + x_tw1), y_b), x_tw1 - x_tw0, 0.36, 0.0, z_tr_b, z_tr_t, col_conc)
+        add_oriented_box_ft(me, (0.5 * (x_tw0 + x_tw1), y_b), x_tw1 - x_tw0, 0.36, 0.0, z_tr_b, z_tr_t, pergola_steel)
     for k_x in range(4):
         x_b = x_tw0 + (x_tw1 - x_tw0) * (k_x / 3.0)
         for k in range(len(y_trellis_lines) - 1):
             y_mid = 0.5 * (y_trellis_lines[k] + y_trellis_lines[k + 1])
             y_span = (y_trellis_lines[k] - 0.18) - (y_trellis_lines[k + 1] + 0.18)
-            add_oriented_box_ft(me, (x_b, y_mid), 0.36, y_span, 0.0, z_tr_b, z_tr_t, col_conc)
+            add_oriented_box_ft(me, (x_b, y_mid), 0.36, y_span, 0.0, z_tr_b, z_tr_t, pergola_steel)
     for c_pt in ((x_tw0, y_tr_s), (x_tw0 + 2.0 * (x_tw1 - x_tw0) / 3.0, y_tr_s), (x_tw0, y_g2 - 6.8)):
-        add_cylinder_ft(me, c_pt, 0.35, z_col_base, z_tr_b, col_conc, sides=14)
+        _add_cruciform_canopy_column(c_pt, z_col_base, z_tr_b)
 
     # East Pergola Trellis
     x_te0, x_te1 = 1.5, x_lob_e
     for y_b in y_trellis_lines:
-        add_oriented_box_ft(me, (0.5 * (x_te0 + x_te1), y_b), x_te1 - x_te0, 0.36, 0.0, z_tr_b, z_tr_t, col_conc)
+        add_oriented_box_ft(me, (0.5 * (x_te0 + x_te1), y_b), x_te1 - x_te0, 0.36, 0.0, z_tr_b, z_tr_t, pergola_steel)
     for k_x in range(4):
         x_b = x_te0 + (x_te1 - x_te0) * (k_x / 3.0)
         for k in range(len(y_trellis_lines) - 1):
             y_mid = 0.5 * (y_trellis_lines[k] + y_trellis_lines[k + 1])
             y_span = (y_trellis_lines[k] - 0.18) - (y_trellis_lines[k + 1] + 0.18)
-            add_oriented_box_ft(me, (x_b, y_mid), 0.36, y_span, 0.0, z_tr_b, z_tr_t, col_conc)
+            add_oriented_box_ft(me, (x_b, y_mid), 0.36, y_span, 0.0, z_tr_b, z_tr_t, pergola_steel)
     for c_pt in ((x_te1, y_tr_s), (x_te0 + (x_te1 - x_te0) / 3.0, y_tr_s), (x_te1, y_g2 - 6.8)):
-        add_cylinder_ft(me, c_pt, 0.35, z_col_base, z_tr_b, col_conc, sides=14)
+        _add_cruciform_canopy_column(c_pt, z_col_base, z_tr_b)
 
     return grp_str, grp_env

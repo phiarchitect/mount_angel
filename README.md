@@ -21,6 +21,7 @@ Nothing needs to be installed. The site works in any modern web browser.
 | **[3D Model](https://phiarchitect.github.io/mount_angel/library-3d.html)** | Walk around and through the library. Cut it open to see the levels and set the sun to any day and hour. Press **F** for full screen and **M** to hide the menus. |
 | **[The Journey](https://phiarchitect.github.io/mount_angel/journey.html)** | Fr. Barnabas's March 1966 trip to meet Aalto: a map, the buildings he saw, and his hopes for the library. |
 | **[Making the Model](https://phiarchitect.github.io/mount_angel/making-of.html)** | How the drawings were read and measured, and what we learned about Aalto's design along the way. |
+| **[Field Survey & Rebuild](https://phiarchitect.github.io/mount_angel/field-survey.html)** | How 109 site-visit photos were cataloged in the interactive photo-map app, archived to Google Drive, and reconciled with Sheets 05–F3 to rebuild the Lobby, Auditorium, modular four-floor stacks, Reference wavy wall, and Front Offices. |
 | **[Building with Code](https://phiarchitect.github.io/mount_angel/code.html)** | How Python functions and IngeTrazo built the 3D forms, with early passes and bugs caught along the way. |
 | **[Furniture & Lamps](https://phiarchitect.github.io/mount_angel/furniture.html)** | Each of Aalto's custom pieces — the parapet-mounted mushroom lamp, cantilevered linoleum workbench, Artek seating, and birch bookcases — observed from photographs and built in code. |
 | **[Photo vs. Model](https://phiarchitect.github.io/mount_angel/photo-compare.html)** | Eight photographs of the library set beside matching views of the model, so you can judge its accuracy for yourself. |
@@ -46,7 +47,7 @@ Corrections are welcome. If you notice anything in the model that doesn't match 
 
 All drawings and photographs remain the property of their owners. They are used here for study and documentation.
 
-Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.7.0.
+Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.10.0.
 
 ---
 
@@ -61,7 +62,7 @@ Everything below is for anyone updating the model or the website.
    - Seven sheets are registered: 03, 04, 05, 06, 07, 13 and S4.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
-   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 181,196 faces (`0` unpaired edges). The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture prototypes (`docs/overlays/scene/components/*.json`) and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
+   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 265,550 faces (`0` unpaired edges across all architectural layers) and 21,943 WebGL2 instances. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture prototypes (`docs/overlays/scene/components/*.json`) and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
 3. **The website**: [`docs/`](docs/)
    - Plain HTML, CSS and WebGL2, with no build step (`library-3d.html`, `library-3d.css`, `library-3d.js`). GitHub Pages serves it directly from `docs/`.
    - All pages share the header in `suite.css`.
@@ -76,7 +77,8 @@ Everything below is for anyone updating the model or the website.
 | `lower_levels.py` | Levels 1 (`-28'-6"`), Level 2 (`-14'-0"`), the `-5'-4"` Mezzanine reference gallery (3-shelf bookwalls), retaining wall, and `10R+16R` flanking stairs |
 | `level3_reading_room.py` | The Level 3 reading room (`0'-0"`), reading well rim, reading counter and lamps, control desk, 3-riser Lobby steps (`+1'-4"`), and periodical lounge |
 | `aalto_bookcases.py` | Parametric Aalto bookcases for every level (3-shelf Mezzanine & stair counters, 6-shelf full-height stacks) |
-| `south_wing_interiors.py` | Lobby, wood screen, restrooms, glazed office wall, rare-book vault and auditorium |
+| `south_wing_interiors.py` | Lobby S-curved 56-batten coat-rack screen & Grid 4 glass partition, restrooms, rare-book vault 342, and Auditorium 327 (floating slatted ceiling canopy, flared stage shell, curved birch batten wall) |
+| `front_offices_and_ref.py` | Reference Area #315 double-inflected wavy plaster wall, carpeted ramp & Staff Door #323, complete West Front Offices (#300–#314) & Lobby-to-Corridor #306 glass screen, and East Circ. Librarian #322 curved wood-slat glass wall |
 | `envelope_and_south_wing.py` | Brick curtain walls, hemlock sun louvers, irregular H-columns (B, C, D), columns and the entry canopy |
 | `roof_and_skylights.py` | The three roof tiers and parapets, the `+21'-4"` north daylight scoop, `18WF50` header beams, wood-slatted ceiling, 14 conical skylights and 3 outer-fan exhaust fans |
 | `primitives.py` | Shared mesh helpers and materials |
