@@ -240,21 +240,22 @@ def _add_reference_area_and_wavy_wall(mesh, z_l3: float, z_lobby: float, z_wall_
         (-54.10, 6.95),
         G.WELL_COLS_FT["South_W1"],
     ]
-    wavy_pts = _catmull_rom_2d(wavy_ctrl, n_sub=4)
+    wavy_pts = _catmull_rom_2d(wavy_ctrl, n_sub=6)
+    plaster_smooth = {**plaster, "smooth": True}
 
     # Lower south portion under South ceiling (`+10'-5 1/2"`) vs north convex prow rising cleanly to Fan ceiling (`+11'-4"`)
     # Split cleanly right where the South roof soffit steps upward (~Y = +5.0 ft)
     split_idx = next((i for i, p in enumerate(wavy_pts) if p[1] >= 4.8), len(wavy_pts) - 1)
-    add_wall_strip_ft(mesh, wavy_pts[: split_idx + 1], 0.56, z_l3, z_wall_top, plaster)
+    add_wall_strip_ft(mesh, wavy_pts[: split_idx + 1], 0.56, z_l3, z_wall_top, plaster_smooth)
     if split_idx < len(wavy_pts) - 1:
-        add_wall_strip_ft(mesh, wavy_pts[split_idx:], 0.56, z_l3, z_fan_top, plaster)
+        add_wall_strip_ft(mesh, wavy_pts[split_idx:], 0.56, z_l3, z_fan_top, plaster_smooth)
 
     # Continuous bent natural-birch baseboard hugging the Reference-facing side of the wavy wall (`RF-04`, `RF-05`)
-    add_wall_strip_ft(mesh, wavy_pts, 0.66, z_l3 + 0.002, z_l3 + 0.115, birch)
+    add_wall_strip_ft(mesh, wavy_pts, 0.66, z_l3 + 0.002, z_l3 + 0.115, {**birch, "smooth": True})
 
-    # Round black-rimmed wall clock mounted on the straight/inflecting zone of the wavy wall (`RF-04`, `RF-05`)
-    add_oriented_box_ft(mesh, (-46.30, -9.80), 0.14, 1.15, 0.0, z_l3 + 2.22, z_l3 + 2.58, lino)
-    add_oriented_box_ft(mesh, (-46.23, -9.80), 0.05, 0.96, 0.0, z_l3 + 2.26, z_l3 + 2.54, MATERIALS["stack_label_white"])
+    # Round black-rimmed wall clock mounted proud on the straight ramp zone of the wavy wall (`RF-04`, `RF-05`)
+    add_oriented_box_ft(mesh, (-46.47, -13.00), 0.14, 1.05, 0.0, z_l3 + 2.24, z_l3 + 2.56, lino)
+    add_oriented_box_ft(mesh, (-46.39, -13.00), 0.04, 0.88, 0.0, z_l3 + 2.28, z_l3 + 2.52, MATERIALS["stack_label_white"])
 
     # 2. Grid 4 South Wall of `PUB. CATALOGUE #315` (`Y = -21'-6"`, `X = -46.8..-17.5`) + Staff Door `#323` & Tackboard
     _add_partition_with_door_ft(

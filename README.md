@@ -47,7 +47,7 @@ Corrections are welcome. If you notice anything in the model that doesn't match 
 
 All drawings and photographs remain the property of their owners. They are used here for study and documentation.
 
-Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.10.0.
+Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.10.1.
 
 ---
 
@@ -62,7 +62,7 @@ Everything below is for anyone updating the model or the website.
    - Seven sheets are registered: 03, 04, 05, 06, 07, 13 and S4.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
-   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 265,550 faces (`0` unpaired edges across all architectural layers) and 21,943 WebGL2 instances. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture prototypes (`docs/overlays/scene/components/*.json`) and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
+   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 267,734 faces (`0` unpaired edges across all architectural layers) and 21,943 WebGL2 instances. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture prototypes (`docs/overlays/scene/components/*.json`) and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
 3. **The website**: [`docs/`](docs/)
    - Plain HTML, CSS and WebGL2, with no build step (`library-3d.html`, `library-3d.css`, `library-3d.js`). GitHub Pages serves it directly from `docs/`.
    - All pages share the header in `suite.css`.

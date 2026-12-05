@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.10.1] - 2026-12-05
+
+### Fixed
+- **North Facade Top vs. Bottom Louvers & Anodized Fascia** (`ingetrazo_3d/components/envelope_and_south_wing.py`, reconciled against Sheets `11-a11`, `12-a12`, `17-a17`, `21-a21` & photos `EX-14/15`, `ST-06/10–12`):
+  - **Level 3 Clerestory (Top Row)**: Replaced the unaligned `2.35 ft` louver comb and upper buff-brick spandrel with Aalto's **dark anodized-aluminum fascia band** (`ANODIZED ALUM FASCIA, TYP.`) beneath the copper parapet coping, screened by **wide-spaced projecting vertical wood fins** aligned 1:1 on every window mullion and both jambs (`12` bays / `13` fins on Bays A–B, B–C, C–D per Window `A`; `13` bays / `14` fins on Bay D–E per Window `B`), hanging `7"` below the brick sill and rising to the copper coping, plus 3-lite operable horizontal vent muntins in the 2nd bay from each end.
+  - **Level 2 Carrels (Bottom Row)**: Replaced the sparse protruding fins with Aalto's **dense fixed vertical wood louver screen (`8" o.c.`, ~66–72 slim `1 3/8" × 5"` slats/bay)** recessed **flush inside the buff-brick opening** within a dark steel L-angle perimeter frame (zero exterior projection past the brick plane).
+- **Reference Area Wavy Wall Smoothing & Wall Clock Mount** (`ingetrazo_3d/components/front_offices_and_ref.py`): Tagged the double-inflected wavy plaster wall and bent birch baseboard with `smooth: True` (`n_sub=6`) and moved the wall clock cleanly proud onto the straight ramp zone (`X = -46.47, Y = -13.00`).
+- **Rebuilt Watertight 3D Scene** (`ingetrazo_3d/mount_angel_library.{igz,obj}`, `docs/overlays/library_3d_scene.json`): `267,734` faces (`0` unpaired edges across all architectural layers, `20.58 MB` WebGL2 bundle).
+
+---
+
 ## [0.10.0] - 2026-12-04
 
 ### Added

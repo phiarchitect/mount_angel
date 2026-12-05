@@ -259,25 +259,37 @@ def _add_faceted_curtain_bay(
     z_parapet_m: float,
     trim_start_ft: float = 0.0,
     trim_end_ft: float = 0.0,
+    bay_idx: int = 0,
 ):
     """
     Build one cantilevered Level 2–3 faceted North bay (A-B, B-C, C-D, or D-E)
     terminating flush against the mitered outer fin tips of H-Columns B, C, D
-    (Sheets 11-a11, 12-a12 & 17-a17 Section 1):
-      - Level 2 carrel ribbon window (`+2'-8"` sill to `+9'-4"` head = `-3.00 .. -0.97 m`)
-      - Monumental solid buff-brick outer wall + white-plaster interior reading-room wall rising
-        to **above head height (`+7'-2"` / `+2.18 m`)** on Level 3 behind perimeter stacks & carrels
-      - High Level 3 clerestory window band (`+2.18 .. +4.56 m`) screened by full-height exterior
-        vertical wood sun-shading louvers (`+2.04 .. +5.34 m`, Detail 9 on Sheet 11-a11).
+    (Sheets 11-a11, 12-a12, 17-a17 Sec. 1, 21-a21 Det. 1–6 & Photos EX-14/15, ST-06/10/11/12):
+      - **Level 2 (Bottom Row)**: Carrel ribbon window (`+3'-1"` sill to `+11'-9"` head) recessed
+        inside the buff-brick opening behind Aalto's **dense fixed vertical wood louver screen**
+        (`8" o.c.`, ~66–72 slim `1 3/8" x 5"` vertical slats framed in dark steel top/bottom/jamb
+        angles, sitting **flush inside the brick reveal** with zero exterior projection).
+      - **Solid Buff-Brick Band**: Monumental outer buff-brick + inner white-plaster reading-room
+        wall rising to **above head height (`+8'-4"` / `+2.55 m`)** on Level 3 behind stacks/carrels.
+      - **Level 3 (Top Row)**: High clerestory window band (`+2.55 .. +4.58 m`, `12` equal bays on
+        A-B/B-C/C-D per Window `A`, `13` equal bays on D-E per Window `B` with 3-lite operable vent
+        sashes in the 2nd bay from each end) topped by a **dark anodized-aluminum fascia band**
+        (`ANODIZED ALUM FASCIA, TYP.`), screened by **wide-spaced projecting vertical wood fins**
+        aligned **1:1 on every window mullion and both jambs** (`13` or `14` fins/bay, projecting
+        proud of the brick/fascia, hanging `7"` below the sill and rising to the copper coping!).
     """
     dx, dy = p1_ft[0] - p0_ft[0], p1_ft[1] - p0_ft[1]
     L = math.hypot(dx, dy)
     ux, uy = dx / L, dy / L
     # Inward normal (Southward into fan: rotate clockwise 90 deg -> (uy, -ux))
     ix, iy = uy, -ux
+    # Outward normal (Northward exterior face)
+    nx, ny = -ix, -iy
 
     q0 = (p0_ft[0] + ux * trim_start_ft, p0_ft[1] + uy * trim_start_ft)
     q1 = (p1_ft[0] - ux * trim_end_ft, p1_ft[1] - uy * trim_end_ft)
+    qdx, qdy = q1[0] - q0[0], q1[1] - q0[1]
+    eff_L = max(8.0, math.hypot(qdx, qdy))
 
     z_l2_sill = z_l2_m + 0.95        # -3.32 m (+3'-1 3/8" above L2 floor; Sheet 17-a17 Sec. 1)
     z_l2_head = z_l2_sill + 2.64     # -0.68 m (8'-8" window opening; 2'-2 5/8" below L3 floor)
@@ -285,13 +297,19 @@ def _add_faceted_curtain_bay(
     z_l3_head = 4.58                 # +4.58 m (just below the +4.62 m upward-sweeping ceiling soffit!)
 
     # Outer Mount Angel buff-brick wythe (`offset_mode="right"`, 0.72 ft thick)
+    # Note: Above Level 3 glass (`z_l3_head .. z_parapet_m`) is the recessed dark anodized-aluminum
+    # fascia panel (`ANODIZED ALUM FASCIA, TYP.`, Sheet 12-a12 & EX-14/15), NOT buff brick!
     brick_bands = [
         (z_l2_m - 0.30, z_l2_sill),
         (z_l2_head, z_l3_sill),
-        (z_l3_head, z_parapet_m),
     ]
     for zb, zt in brick_bands:
         add_wall_strip_ft(mesh, [q0, q1], 0.72, zb, zt, MATERIALS["buff_brick"], offset_mode="right")
+
+    # Recessed dark anodized-aluminum fascia band spanning above Level 3 glass up to the copper coping
+    fa0 = (q0[0] + ix * 0.18, q0[1] + iy * 0.18)
+    fa1 = (q1[0] + ix * 0.18, q1[1] + iy * 0.18)
+    add_wall_strip_ft(mesh, [fa0, fa1], 0.54, z_l3_head, z_parapet_m, MATERIALS["steel_pier"], offset_mode="right")
 
     # Inner crisp white-plaster reading-room backing wythe (inset 0.75 ft, 0.37 ft thick -> total 1.12 ft wall)
     pl0 = (q0[0] + ix * 0.75, q0[1] + iy * 0.75)
@@ -307,25 +325,102 @@ def _add_faceted_curtain_bay(
     # Inner brick parapet band above the +4.93 m outer roof deck
     add_wall_strip_ft(mesh, [pl0, pl1], 0.37, 4.94, z_parapet_m, MATERIALS["buff_brick"], offset_mode="right")
 
-    # Window Glazing, Bronze Mullions & Exterior Vertical Hemlock Sun-Louver Banks
+    # Glazing plane (`+0.48 ft` inward from outer brick face)
     g0 = (q0[0] + ix * 0.48, q0[1] + iy * 0.48)
     g1 = (q1[0] + ix * 0.48, q1[1] + iy * 0.48)
-    win_bands = [
-        (z_l2_sill, z_l2_head, z_l2_sill + 0.06, z_l2_head - 0.06),
-        (z_l3_sill, z_l3_head, z_l3_sill - 0.14, z_parapet_m - 0.10),
-    ]
+    ang_bay_deg = math.degrees(math.atan2(dy, dx))
+    ang_out_deg = math.degrees(math.atan2(ny, nx))
+    mull_mat = MATERIALS["mullion_bronze"]
+    wood_mat = MATERIALS["louver_wood"]
 
-    ang_deg = math.degrees(math.atan2(dy, dx))
-    eff_L = max(8.0, L - trim_start_ft - trim_end_ft)
-    n_mull = max(4, int(eff_L / 5.2))
-    for zb, zt, z_louv_b, z_louv_t in win_bands:
-        add_wall_strip_ft(mesh, [g0, g1], 0.18, zb, zt, MATERIALS["glass_clear"], offset_mode="center")
-        for k in range(n_mull + 1):
-            t = k / n_mull
-            mx = g0[0] + (g1[0] - g0[0]) * t
-            my = g0[1] + (g1[1] - g0[1]) * t
-            add_oriented_box_ft(mesh, (mx, my), 0.24, 0.52, ang_deg, zb, zt, MATERIALS["mullion_bronze"])
-        add_louver_bank_ft(mesh, q0, q1, z_louv_b, z_louv_t, spacing_ft=2.35, blade_depth_ft=0.92, blade_thick_ft=0.19)
+    # -------------------------------------------------------------------------
+    # 1. BOTTOM ROW — LEVEL 2 CARREL WINDOWS & DENSE RECESSED WOOD LOUVER COMB
+    #    Sheets 11-a11 Det. 10, 12-a12 Windows C/D/E/F, 21-a21 Det. 5 & EX-14
+    # -------------------------------------------------------------------------
+    add_wall_strip_ft(mesh, [g0, g1], 0.16, z_l2_sill, z_l2_head, MATERIALS["glass_clear"], offset_mode="center")
+    add_wall_strip_ft(mesh, [g0, g1], 0.42, z_l2_sill, z_l2_sill + 0.07, mull_mat, offset_mode="center")
+    add_wall_strip_ft(mesh, [g0, g1], 0.42, z_l2_head - 0.07, z_l2_head, mull_mat, offset_mode="center")
+
+    n_l2_bays = 11 if bay_idx == 3 else 10
+    for k in range(n_l2_bays + 1):
+        t = k / n_l2_bays
+        mx = g0[0] + (g1[0] - g0[0]) * t
+        my = g0[1] + (g1[1] - g0[1]) * t
+        add_oriented_box_ft(mesh, (mx, my), 0.20, 0.44, ang_bay_deg, z_l2_sill, z_l2_head, mull_mat)
+
+    # Recessed dark steel L-angle frame flush inside the buff-brick opening (`0.02..0.44 ft` inward)
+    f2_0 = (q0[0] + ix * 0.23, q0[1] + iy * 0.23)
+    f2_1 = (q1[0] + ix * 0.23, q1[1] + iy * 0.23)
+    add_wall_strip_ft(mesh, [f2_0, f2_1], 0.40, z_l2_sill, z_l2_sill + 0.045, mull_mat, offset_mode="center")
+    add_wall_strip_ft(mesh, [f2_0, f2_1], 0.40, z_l2_head - 0.045, z_l2_head, mull_mat, offset_mode="center")
+    for end_pt in (
+        (f2_0[0] + ux * 0.05, f2_0[1] + uy * 0.05),
+        (f2_1[0] - ux * 0.05, f2_1[1] - uy * 0.05),
+    ):
+        add_oriented_box_ft(mesh, end_pt, 0.10, 0.40, ang_bay_deg, z_l2_sill, z_l2_head, mull_mat)
+
+    # Dense fixed vertical wood louvers @ 8" o.c. (`0.667 ft`), flush inside the brick opening!
+    l2_spacing_ft = 0.667
+    n_l2_slats = max(12, round((eff_L - 0.24) / l2_spacing_ft))
+    for i in range(1, n_l2_slats):
+        t = (0.12 + (eff_L - 0.24) * (i / n_l2_slats)) / eff_L
+        sx = f2_0[0] + (f2_1[0] - f2_0[0]) * t
+        sy = f2_0[1] + (f2_1[1] - f2_0[1]) * t
+        add_oriented_box_ft(
+            mesh,
+            (sx, sy),
+            0.42,
+            0.115,
+            ang_out_deg,
+            z_l2_sill + 0.045,
+            z_l2_head - 0.045,
+            wood_mat,
+        )
+
+    # -------------------------------------------------------------------------
+    # 2. TOP ROW — LEVEL 3 CLERESTORY & WIDE-SPACED PROJECTING VERTICAL WOOD FINS
+    #    Sheets 11-a11 Det. 9/11, 12-a12 Windows A & B, 21-a21 Det. 1–4 & EX-15
+    # -------------------------------------------------------------------------
+    add_wall_strip_ft(mesh, [g0, g1], 0.16, z_l3_sill, z_l3_head, MATERIALS["glass_clear"], offset_mode="center")
+    add_wall_strip_ft(mesh, [g0, g1], 0.46, z_l3_sill, z_l3_sill + 0.08, mull_mat, offset_mode="center")
+    add_wall_strip_ft(mesh, [g0, g1], 0.46, z_l3_head - 0.08, z_l3_head, mull_mat, offset_mode="center")
+
+    # Window A (Bays A-B, B-C, C-D): 12 equal spaces = 13 projecting vertical wood fins
+    # Window B (Bay D-E):            13 equal spaces = 14 projecting vertical wood fins
+    n_l3_bays = 13 if bay_idx == 3 else 12
+    z_fin_bot = z_l3_sill - 0.18       # ~7" drop below brick sill (Sheet 11-a11 Det. 11 & EX-15)
+    z_fin_top = z_parapet_m - 0.01     # meets underside of continuous copper parapet coping
+    fin_depth_ft = 0.78                # extends from recessed fascia (`+0.16 ft` in) to `0.62 ft` proud!
+    fin_thick_ft = 0.16
+
+    for k in range(n_l3_bays + 1):
+        t = k / n_l3_bays
+        # Bronze structural window mullion at glass plane
+        mx = g0[0] + (g1[0] - g0[0]) * t
+        my = g0[1] + (g1[1] - g0[1]) * t
+        add_oriented_box_ft(mesh, (mx, my), 0.22, 0.46, ang_bay_deg, z_l3_sill, z_l3_head, mull_mat)
+
+        # Projecting exterior vertical wood fin aligned 1:1 on EVERY mullion and both jambs
+        # Inset end fins half-thickness cleanly inside bay boundary so jambs stay flush
+        t_fin = t
+        if k == 0:
+            t_fin = (fin_thick_ft * 0.55) / eff_L
+        elif k == n_l3_bays:
+            t_fin = 1.0 - (fin_thick_ft * 0.55) / eff_L
+        fx = q0[0] + qdx * t_fin + nx * 0.23
+        fy = q0[1] + qdy * t_fin + ny * 0.23
+        add_oriented_box_ft(mesh, (fx, fy), fin_depth_ft, fin_thick_ft, ang_out_deg, z_fin_bot, z_fin_top, wood_mat)
+
+    # 3-lite horizontal operable vent muntins in the 2nd bay from each end (`12-a12` Win A/B & `EX-15`)
+    l3_h = z_l3_head - z_l3_sill
+    for vent_idx in (1, n_l3_bays - 2):
+        ta = vent_idx / n_l3_bays
+        tb = (vent_idx + 1) / n_l3_bays
+        va = (g0[0] + (g1[0] - g0[0]) * ta, g0[1] + (g1[1] - g0[1]) * ta)
+        vb = (g0[0] + (g1[0] - g0[0]) * tb, g0[1] + (g1[1] - g0[1]) * tb)
+        for frac in (0.33, 0.67):
+            zm = z_l3_sill + l3_h * frac
+            add_wall_strip_ft(mesh, [va, vb], 0.26, zm - 0.035, zm + 0.035, mull_mat, offset_mode="center")
 
 
 def _add_stepped_l1_concrete_bay(
@@ -496,7 +591,9 @@ def build_envelope_and_south_wing(scene):
     for b_idx, (bp0, bp1) in enumerate(curtain_bays):
         t_s = west_jamb_trim if b_idx == 0 else 0.0
         t_e = east_jamb_trim if b_idx == len(curtain_bays) - 1 else 0.0
-        _add_faceted_curtain_bay(me, bp0, bp1, z_l2, z_l3, z_par_n + 0.01, trim_start_ft=t_s, trim_end_ft=t_e)
+        _add_faceted_curtain_bay(
+            me, bp0, bp1, z_l2, z_l3, z_par_n + 0.01, trim_start_ft=t_s, trim_end_ft=t_e, bay_idx=b_idx
+        )
 
     # Stepped-Back Level 1 Exposed-Concrete Foundation Wall, Clerestory Windows & Mitered L1 Flank Corners
     l1_perim = get_north_perimeter_with_pockets_ft(level=1)
