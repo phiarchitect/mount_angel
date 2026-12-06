@@ -8,10 +8,12 @@ __pycache__/
 venv/
 ENV/
 
-# CAD & 3D backups
+# CAD & 3D backups and local Blender Cycles renders
 *.FCBak
 *.FCStd1
+*.blend
 *.blend1
+renders_blender/
 
 # OS / Editor
 .DS_Store

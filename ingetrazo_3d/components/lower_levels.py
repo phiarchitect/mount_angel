@@ -40,12 +40,14 @@ from .primitives import (
     add_counter_wall_bracket,
     add_cylinder_ft,
     add_extruded_polygon_ft,
+    add_polytube_m,
     add_stepped_stair_ft,
     add_wall_strip_ft,
     as_concrete,
     create_scene_group,
     m_ft,
     offset_polyline_right_ft,
+    xy_m,
 )
 
 
@@ -313,30 +315,32 @@ def build_lower_levels(scene):
             seed=int(end_deg * 10),
         )
 
-    # 3. Outer (+R) Arc: Mezzanine Parapet (2'-9 1/2" per 46-s15 Det. N2), Standoff Birch Lamp Rail (`MZ-08`),
-    #    Matte-Black Workbench, Mushroom Lamps & Artek 69 Chairs
+    # 3. Outer (+R) Arc: Lowered Mezzanine Parapet (`2'-0 1/2"` per 22-a22 Det. 3), FLOATING Curved Reading Desk
+    #    on White Tubular Steel Pipes, Floating 6"-Tall Birch Lamp/Guard Plank on Standoffs (`MZ-08`),
+    #    Mushroom Lamps & Artek 69 Chairs (`MZ-08`, `MZ-10`, `IMG_5143`)
     birch_furn = {**MATERIALS["birch_wood"], "furniture": True}
     mezz_deg0, mezz_deg1 = 55.8, 147.8
     r_mezz_in = G.R_WELL_L2_WALL - 0.18   # 31.65 ft (Mezzanine-facing plaster wall)
     r_mezz_out = G.R_WELL_L2_WALL + 0.42  # 32.25 ft (Well-facing plaster wall overlooking Level 2 stacks)
 
-    # Structural upturned concrete parapet wall + inner birch baseboard + raised birch book-stop curb
-    add_arc_band_ft(m2, G.WP3A, r_mezz_in, r_mezz_out, mezz_deg0, mezz_deg1, z_gal - mezz_slab_m, z_gal + 0.85, plaster_conc, steps=38)
+    # Lowered structural upturned concrete parapet wall (+0.63 m) + inner birch baseboard + birch cap (+0.63..+0.655 m)
+    add_arc_band_ft(m2, G.WP3A, r_mezz_in, r_mezz_out, mezz_deg0, mezz_deg1, z_gal - mezz_slab_m, z_gal + 0.63, plaster_conc, steps=38)
     add_arc_band_ft(m2, G.WP3A, r_mezz_in - 0.10, r_mezz_in + 0.02, mezz_deg0, mezz_deg1, z_gal, z_gal + 0.09, birch_furn, steps=38)
-    add_arc_band_ft(m2, G.WP3A, r_mezz_in - 0.05, r_mezz_out + 0.05, mezz_deg0, mezz_deg1, z_gal + 0.85, z_gal + 0.95, MATERIALS["birch_wood"], steps=38)
-    # Standoff-mounted raised birch parapet rail above cap (`MZ-08`)
-    r_rail_mid = 0.5 * (r_mezz_in + r_mezz_out)
-    add_arc_band_ft(m2, G.WP3A, r_rail_mid - 0.14, r_rail_mid + 0.14, mezz_deg0 + 0.4, mezz_deg1 - 0.4, z_gal + 1.00, z_gal + 1.055, birch_furn, steps=38)
-    for post_i in range(13):
-        p_deg = mezz_deg0 + 1.2 + post_i * ((mezz_deg1 - mezz_deg0 - 2.4) / 12.0)
-        add_cylinder_ft(m2, polar_pt(G.WP3A, r_rail_mid, p_deg), 0.04, z_gal + 0.95, z_gal + 1.005, MATERIALS["railing_bronze"], sides=8)
+    add_arc_band_ft(m2, G.WP3A, r_mezz_in - 0.04, r_mezz_out + 0.04, mezz_deg0, mezz_deg1, z_gal + 0.63, z_gal + 0.655, birch_furn, steps=38)
 
-    # Cantilevered Matte-Black Linoleum Workbench + Birch Bullnose (R = 29.40..31.66 ft)
+    # FLOATING Curved Matte-Black Linoleum Workbench + Birch Front Bullnose (`+0.72 .. +0.76 m`, open gap above parapet!)
     lino_furn = {**MATERIALS["black_linoleum"], "furniture": True}
-    add_arc_band_ft(m2, G.WP3A, 29.40, r_mezz_in + 0.02, mezz_deg0 + 0.2, mezz_deg1 - 0.2, z_gal + 0.70, z_gal + 0.745, birch_furn, steps=38)
-    add_arc_band_ft(m2, G.WP3A, 29.52, r_mezz_in - 0.03, mezz_deg0 + 0.3, mezz_deg1 - 0.3, z_gal + 0.745, z_gal + 0.758, lino_furn, steps=38)
+    add_arc_band_ft(m2, G.WP3A, 29.40, r_mezz_out - 0.08, mezz_deg0 + 0.2, mezz_deg1 - 0.2, z_gal + 0.72, z_gal + 0.755, birch_furn, steps=38)
+    add_arc_band_ft(m2, G.WP3A, 29.52, r_mezz_out - 0.14, mezz_deg0 + 0.3, mezz_deg1 - 0.3, z_gal + 0.755, z_gal + 0.768, lino_furn, steps=38)
 
-    # 12 White Painted Steel Wall T-Brackets under the Mezzanine Counter (`IMG_5143`)
+    # FLOATING 6"-Tall Solid Curved Birch Outer Lamp/Guard Rail (`+0.84 .. +1.00 m`) on vertical pipe standoffs (`MZ-08`)
+    add_arc_band_ft(m2, G.WP3A, r_mezz_out - 0.14, r_mezz_out + 0.06, mezz_deg0 + 0.2, mezz_deg1 - 0.2, z_gal + 0.84, z_gal + 1.00, birch_furn, steps=38)
+    r_post_out = r_mezz_out - 0.04
+    for post_i in range(15):
+        p_deg = mezz_deg0 + 1.0 + post_i * ((mezz_deg1 - mezz_deg0 - 2.0) / 14.0)
+        add_cylinder_ft(m2, polar_pt(G.WP3A, r_post_out, p_deg), 0.036, z_gal + 0.655, z_gal + 0.845, MATERIALS["lamp_white"], sides=8)
+
+    # 12 White Painted Steel Tubular Pipe Brackets supporting the FLOATING Mezzanine Counter (`22-a22` Det. 3, `IMG_5143`)
     n_mezz_stations = 11
     mezz_step = (144.2 - 59.4) / (n_mezz_stations - 1)
     for b_i in range(n_mezz_stations + 1):
@@ -389,6 +393,38 @@ def build_lower_levels(scene):
             tread_attrs=MATERIALS["carpet_blue"],
             concrete_struct=True,
         )
+
+    # Aalto's Sculptural Bronze Pipe Handrail Wrapping Around Round Column `Well_1_WNW` (`MZ-09`, `MZ-10`, `22-a22`)
+    # Sweeps horizontally off the West switchback stair balustrade (`151.3°`), rides a vertical bronze post
+    # over the birch-capped landing cheek, and hugs ~210° around column `Well_1_WNW` (`(-24.08, 22.47)`)!
+    rail_bronze = {**MATERIALS["railing_bronze"], "furniture": True}
+    z_wr = z_gal + 0.89
+    col_w = G.WELL_COLS_FT["Well_1_WNW"]
+    r_hug = 0.94  # 18"Ø column radius 0.75 ft + ~2.3" standoff clearance (`MZ-09`, `MZ-10`)
+    p_stair_w = polar_pt(G.WP3A, 32.15, 149.2)
+    wrap_pts_ft: list[tuple[float, float]] = [p_stair_w]
+    for k_c in range(15):
+        c_deg = 165.0 + 210.0 * (k_c / 14.0)
+        wrap_pts_ft.append((col_w[0] + r_hug * math.cos(math.radians(c_deg)), col_w[1] + r_hug * math.sin(math.radians(c_deg))))
+    wrap_pts_m = [(*xy_m(pt), z_wr) for pt in wrap_pts_ft]
+    add_polytube_m(m2, wrap_pts_m, 0.021, rail_bronze, sides=8)
+    px_post, py_post = xy_m(p_stair_w)
+    add_polytube_m(m2, [(px_post, py_post, z_gal + 0.58), (px_post, py_post, z_wr)], 0.012, rail_bronze, sides=6)
+    for b_ang in (215.0, 315.0):
+        pa = xy_m((col_w[0] + 0.74 * math.cos(math.radians(b_ang)), col_w[1] + 0.74 * math.sin(math.radians(b_ang))))
+        pb = xy_m((col_w[0] + r_hug * math.cos(math.radians(b_ang)), col_w[1] + r_hug * math.sin(math.radians(b_ang))))
+        add_polytube_m(m2, [(pa[0], pa[1], z_wr - 0.04), (pb[0], pb[1], z_wr - 0.04), (pb[0], pb[1], z_wr)], 0.010, rail_bronze, sides=6)
+
+    # Matching East Mezzanine Switchback Corner Pipe Return wrapping from Stair #2 cheek (`52.0°`) to Desk End (`55.8°`)
+    e_ret_pts_m = [
+        (*xy_m(polar_pt(G.WP3A, 32.15, 53.6)), z_wr),
+        (*xy_m(polar_pt(G.WP3A, 31.85, 54.8)), z_wr),
+        (*xy_m(polar_pt(G.WP3A, 31.65, 55.8)), z_wr),
+        (*xy_m(polar_pt(G.WP3A, 31.65, 55.8)), z_gal + 0.65),
+    ]
+    add_polytube_m(m2, e_ret_pts_m, 0.021, rail_bronze, sides=8)
+    pe_x, pe_y = xy_m(polar_pt(G.WP3A, 32.15, 53.6))
+    add_polytube_m(m2, [(pe_x, pe_y, z_gal + 0.58), (pe_x, pe_y, z_wr)], 0.012, rail_bronze, sides=6)
 
     # SE Stair #2 tucked inside Axis E diagonal brick wall (connecting Level 3 0'-0" -> Level 2 -14'-0")
     dx_e = G.PT_E[0] - G.PT_LOUNGE_JUNC[0]

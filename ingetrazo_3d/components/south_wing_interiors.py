@@ -116,20 +116,42 @@ def _clip_horiz_line_to_poly(y: float, poly: list[tuple[float, float]]) -> list[
 
 def _add_glazed_vestibule_screen(mesh, z_lobby: float, z_head: float) -> None:
     """
-    Inner glazed Vestibule 316 airlock screen along Grid 2 (`Y = -51'-8"`, `X = -18.5..0.0 ft`).
-    Verified from `LV-01` & Sheet `12-a12`: 3 single dark-bronze glazed entry doors (~3'-0" wide)
-    separated by narrow fixed sidelight strips + full-width upper transom glass.
+    Interior glazed Vestibule 316 airlock box projecting **INWARD into Lobby 317**
+    from Grid 2 (`Y = -51'-8"`) to `Y = -44'-2"` (`7'-6"` deep inside the Lobby, `X = -18.5..0.0 ft`),
+    matching `Sheet 05-a5`, `LV-01`, `LV-02`, and `EX-20`:
+      - North inner screen (`Y = y_g2 + 7.5`): 3 single dark-bronze glazed entry doors (~3'-0" wide)
+        separated by narrow fixed sidelights + full-width upper transom glass + curved bronze pull handles.
+      - East (`X = 0.0`) & West (`X = -18.5`) full-height bronze-framed glass side walls enclosing
+        Vestibule 316 cleanly inside Lobby 317, plus 2 dark ceiling downlight cans (`LV-01`).
     """
     bronze = MATERIALS["mullion_bronze"]
     glass = MATERIALS["glass_clear"]
     push_mat = _furn("brass")
+    glow = _furn("lamp_glow", emissive=True)
     z_door_top = z_lobby + 2.13
-    y_c = G.GRID_Y["2"]
+    y_s = G.GRID_Y["2"]
+    y_c = y_s + 7.5  # -44.17 ft — projects INWARD into Lobby 317!
     x_v0, x_v1 = -18.5, 0.0
     span_w = x_v1 - x_v0
     x_mid = 0.5 * (x_v0 + x_v1)
 
-    # Head channel, transom bar, and recessed threshold
+    # 1. East & West Interior Glazed Side Return Walls (`Y = y_s .. y_c`, `LV-01`, `LV-02`)
+    y_side_mid = 0.5 * (y_s + y_c)
+    side_len = y_c - y_s
+    for sx in (x_v0, x_v1):
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.24, side_len, 0.0, z_lobby, z_lobby + 0.34, bronze)
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.26, side_len, 0.0, z_door_top, z_door_top + 0.07, bronze)
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.26, side_len, 0.0, z_head - 0.05, z_head, bronze)
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.05, side_len - 0.36, 0.0, z_lobby + 0.34, z_door_top, glass)
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.05, side_len - 0.36, 0.0, z_door_top + 0.07, z_head - 0.05, glass)
+        add_oriented_box_ft(mesh, (sx, y_side_mid), 0.24, 0.22, 0.0, z_lobby, z_head, bronze)
+
+    # 2 dark cylindrical ceiling downlight cans inside Vestibule 316 (`LV-01`, `LV-02`)
+    for cx_can in (-13.6, -4.9):
+        add_cylinder_ft(mesh, (cx_can, y_c - 1.2), 0.24, z_head - 0.28, z_head, bronze, sides=12)
+        add_cylinder_ft(mesh, (cx_can, y_c - 1.2), 0.18, z_head - 0.29, z_head - 0.26, glow, sides=10)
+
+    # 2. Inner North Vestibule Screen (`Y = y_c`)
     add_oriented_box_ft(mesh, (x_mid, y_c), span_w, 0.34, 0.0, z_head - 0.05, z_head, bronze)
     add_oriented_box_ft(mesh, (x_mid, y_c), span_w, 0.34, 0.0, z_door_top, z_door_top + 0.07, bronze)
     add_oriented_box_ft(mesh, (x_mid, y_c), span_w, 0.34, 0.0, z_lobby, z_lobby + 0.035, bronze)
@@ -242,16 +264,23 @@ def _add_grid4_lobby_entry_screen(mesh, z_lobby: float, z_head: float) -> None:
 # =============================================================================
 
 def _add_lobby_luminaires(mesh, z_s_ceil: float) -> None:
-    """3×3 grid of Aalto white tiered concentric-ring Lobby ceiling fixtures (`10-a10`, `LV-01..03`)."""
+    """Aalto white tiered concentric-ring Lobby ceiling fixtures (`10-a10`, `LV-01..03`), clear of Vestibule 316 & skylights."""
     lamp_w = _furn("lamp_white")
     glow = _furn("lamp_glow", emissive=True)
-    for lx in (-22.0, -9.2, 3.6):
-        for ly in (-45.0, -35.5, -26.5):
-            # Short ceiling stem + 3 stepped concentric white louver rings + glowing diffuser center
-            add_cylinder_ft(mesh, (lx, ly), 0.14, z_s_ceil - 0.24, z_s_ceil - 0.01, lamp_w, sides=10)
-            add_cylinder_ft(mesh, (lx, ly), 1.35, z_s_ceil - 0.28, z_s_ceil - 0.24, lamp_w, sides=18)
-            add_cylinder_ft(mesh, (lx, ly), 0.96, z_s_ceil - 0.34, z_s_ceil - 0.30, lamp_w, sides=16)
-            add_cylinder_ft(mesh, (lx, ly), 0.58, z_s_ceil - 0.39, z_s_ceil - 0.35, glow, sides=14)
+    # 3 West-column fixtures flanking West window/coat screen (`LV-02`), 2 directly north of Vestibule (`LV-01`),
+    # plus central/east Lobby grid clear of the 2 conical Lobby skylights at (-12, -26) and (4, -26)
+    fixture_pts = [
+        (-25.0, -45.2), (-25.0, -37.2), (-25.0, -29.2),
+        (-13.8, -40.5), (-4.6, -40.5),
+        (-13.8, -32.2), (-4.6, -32.2),
+        (7.5, -45.2), (7.5, -36.8), (7.5, -28.5),
+    ]
+    for lx, ly in fixture_pts:
+        # Short ceiling stem + 3 stepped concentric white louver rings + glowing diffuser center
+        add_cylinder_ft(mesh, (lx, ly), 0.14, z_s_ceil - 0.24, z_s_ceil - 0.01, lamp_w, sides=10)
+        add_cylinder_ft(mesh, (lx, ly), 1.35, z_s_ceil - 0.28, z_s_ceil - 0.24, lamp_w, sides=18)
+        add_cylinder_ft(mesh, (lx, ly), 0.96, z_s_ceil - 0.34, z_s_ceil - 0.30, lamp_w, sides=16)
+        add_cylinder_ft(mesh, (lx, ly), 0.58, z_s_ceil - 0.39, z_s_ceil - 0.35, glow, sides=14)
 
 
 # =============================================================================

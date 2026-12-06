@@ -59,6 +59,7 @@ def build_mount_angel_scene(scene):
 def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edges: bool = True) -> dict:
     """Extract WebGL2 triangle & architectural crease-edge arrays from an IngeTrazo Mesh."""
     import math as _math
+
     from formats.meshexport import export_triangles
 
     def r3(v: float) -> float:
@@ -200,10 +201,13 @@ def export_web_scene_json(scene, out_path: Path):
     """
     Export exact IngeTrazo `scene.groups` to a modular componentized WebGL2 JSON suite:
       - `docs/overlays/library_3d_scene.json`: lightweight index manifest (~3 KB)
-      - `docs/overlays/scene/components/<id>.json`: reusable Aalto furniture/lamp/box prototypes
+      - `docs/overlays/scene/components/<id>.json`: reusable Aalto furniture/lamp/box & tree prototypes
       - `docs/overlays/scene/layers/<layer>.json`: per-layer baked geometry + instance lists
+      - `docs/overlays/scene/campus_trees_meta.json`: 52-tree surveyed catalog for Blender Cycles Approach D
     """
+    from ingetrazo_3d.components.campus_trees import build_campus_trees_metadata
     from ingetrazo_3d.components.primitives import build_component_prototypes
+    from ingetrazo_3d.components.tree_prototypes import build_web_tree_components
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     scene_dir = out_path.parent / "scene"
@@ -230,23 +234,29 @@ def export_web_scene_json(scene, out_path: Path):
         used_comp_ids.update(getattr(grp.mesh, "_web_instances", {}).keys())
 
     all_protos = build_component_prototypes()
+    tree_protos = build_web_tree_components()
     components_manifest = []
     written_comp_files: set[str] = set()
     total_bytes = 0
 
     for comp_id in sorted(used_comp_ids):
-        proto_mesh = all_protos[comp_id]
-        bufs = _extract_mesh_buffers(proto_mesh, skip_web_instanced=False, extract_edges=True)
-        comp_payload = {
-            "id": comp_id,
-            "opaque_pos": bufs["opaque_pos"],
-            "opaque_nrm": bufs["opaque_nrm"],
-            "opaque_col": bufs["opaque_col"],
-            "trans_pos": bufs["trans_pos"],
-            "trans_nrm": bufs["trans_nrm"],
-            "trans_col": bufs["trans_col"],
-            "edge_pos": bufs["edge_pos"],
-        }
+        if comp_id in tree_protos:
+            comp_payload = tree_protos[comp_id]
+            tri_cnt = len(comp_payload["opaque_pos"]) // 9
+        else:
+            proto_mesh = all_protos[comp_id]
+            bufs = _extract_mesh_buffers(proto_mesh, skip_web_instanced=False, extract_edges=True)
+            comp_payload = {
+                "id": comp_id,
+                "opaque_pos": bufs["opaque_pos"],
+                "opaque_nrm": bufs["opaque_nrm"],
+                "opaque_col": bufs["opaque_col"],
+                "trans_pos": bufs["trans_pos"],
+                "trans_nrm": bufs["trans_nrm"],
+                "trans_col": bufs["trans_col"],
+                "edge_pos": bufs["edge_pos"],
+            }
+            tri_cnt = len(bufs["opaque_pos"]) // 9
         fname = f"{comp_id}.json"
         written_comp_files.add(fname)
         cpath = comp_dir / fname
@@ -257,7 +267,7 @@ def export_web_scene_json(scene, out_path: Path):
             {
                 "id": comp_id,
                 "file": f"scene/components/{fname}",
-                "tris": len(bufs["opaque_pos"]) // 9,
+                "tris": tri_cnt,
                 "bytes": cbytes,
             }
         )
@@ -265,6 +275,16 @@ def export_web_scene_json(scene, out_path: Path):
     for stale in comp_dir.glob("*.json"):
         if stale.name not in written_comp_files:
             stale.unlink()
+
+    # 2b. Export surveyed 52-tree catalog for Blender 5.2 Cycles Approach D hero instancing
+    trees_meta_path = scene_dir / "campus_trees_meta.json"
+    trees_meta_payload = {
+        "schema": "mount-angel-campus-trees-v1",
+        "units": "metres",
+        "atlas": "textures/foliage_atlas.webp",
+        "trees": build_campus_trees_metadata(),
+    }
+    trees_meta_path.write_text(json.dumps(trees_meta_payload, separators=(",", ":")), encoding="utf-8")
 
     # 3. Export each architectural/landscape layer to its own JSON file
     layers_manifest = []
@@ -375,11 +395,12 @@ import ingetrazo_3d.components.lower_levels as _ll
 import ingetrazo_3d.components.level3_reading_room as _l3
 import ingetrazo_3d.components.envelope_and_south_wing as _ew
 import ingetrazo_3d.components.roof_and_skylights as _rs
+import ingetrazo_3d.components.tree_prototypes as _tp
 import ingetrazo_3d.components.campus_trees as _ct
 import ingetrazo_3d.components as _comp
 import ingetrazo_3d.build_ingetrazo_library as _bld
 
-for _m in (_vec, _pr, _ab, _swi, _rl, _st, _ll, _l3, _ew, _rs, _ct, _comp, _bld):
+for _m in (_vec, _pr, _ab, _swi, _rl, _st, _ll, _l3, _ew, _rs, _tp, _ct, _comp, _bld):
     importlib.reload(_m)
 
 _bld.build_mount_angel_scene(scene)

@@ -503,14 +503,57 @@
   gl.readBuffer(gl.NONE);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
+  // Shared 1024x1024 procedural botanical foliage sprite atlas (TEXTURE1) for Approach C trees
+  const foliageTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, foliageTex);
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    1,
+    1,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    new Uint8Array([255, 255, 255, 255])
+  );
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+
+  let foliageAtlasLoaded = false;
+  const foliageImg = new Image();
+  foliageImg.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, foliageTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, foliageImg);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    foliageAtlasLoaded = true;
+    requestRender();
+  };
+  foliageImg.onerror = () => {
+    foliageAtlasLoaded = true;
+  };
+  foliageImg.src = "overlays/scene/textures/foliage_atlas.webp";
+
   // --- Shaders (4096px Poisson PCF Solar Shadows + Dynamic Sky + Clip Plane + Stencil Poché + Heliodon) ---
   const VS_SHADOW = `#version 300 es
     layout(location=0) in vec3 aPos;
     layout(location=3) in vec4 aInstPosRot;
     layout(location=4) in vec4 aInstScale;
+    layout(location=6) in vec2 aUv;
     uniform mat4 uLightMVP;
     uniform int uInstanced;
     out vec3 vPos;
+    out vec2 vUv;
     void main() {
       vec3 wPos = aPos;
       if (uInstanced == 1) {
@@ -520,6 +563,7 @@
         wPos = vec3(c * sp.x - s * sp.y, s * sp.x + c * sp.y, sp.z) + aInstPosRot.xyz;
       }
       vPos = wPos;
+      vUv = aUv;
       gl_Position = uLightMVP * vec4(wPos, 1.0);
     }
   `;
@@ -527,11 +571,14 @@
   const FS_SHADOW = `#version 300 es
     precision highp float;
     in vec3 vPos;
+    in vec2 vUv;
     uniform int uClipEnabled;
     uniform vec4 uClipPlane;
     uniform int uClip2Enabled;
     uniform vec4 uClip2Plane;
     uniform float uBuildClipZ;
+    uniform sampler2D uFoliageAtlas;
+    uniform int uUseAlphaTest;
     void main() {
       if (uClipEnabled == 1 && dot(vPos, uClipPlane.xyz) > uClipPlane.w) {
         discard;
@@ -541,6 +588,11 @@
       }
       if (vPos.z > uBuildClipZ) {
         discard;
+      }
+      if (uUseAlphaTest == 1 && vUv.x > 0.001) {
+        if (texture(uFoliageAtlas, vUv).a < 0.42) {
+          discard;
+        }
       }
     }
   `;
@@ -552,15 +604,19 @@
     layout(location=3) in vec4 aInstPosRot;
     layout(location=4) in vec4 aInstScale;
     layout(location=5) in vec4 aInstCol;
+    layout(location=6) in vec2 aUv;
     uniform mat4 uMVP;
     uniform int uInstanced;
     out vec3 vPos;
     out vec3 vNrm;
     out vec4 vCol;
+    out vec2 vUv;
+    out float vInstRand;
     void main() {
       vec3 wPos = aPos;
       vec3 wNrm = aNrm;
       vec4 wCol = aCol;
+      float instRand = 0.5;
       if (uInstanced == 1) {
         float c = cos(aInstPosRot.w);
         float s = sin(aInstPosRot.w);
@@ -571,10 +627,13 @@
         if (aInstScale.w > 0.5) {
           wCol = aInstCol;
         }
+        instRand = fract(sin(dot(aInstPosRot.xy, vec2(12.9898, 78.233))) * 43758.5453);
       }
       vPos = wPos;
       vNrm = wNrm;
       vCol = wCol;
+      vUv = aUv;
+      vInstRand = instRand;
       gl_Position = uMVP * vec4(wPos, 1.0);
     }
   `;
@@ -584,6 +643,8 @@
     in vec3 vPos;
     in vec3 vNrm;
     in vec4 vCol;
+    in vec2 vUv;
+    in float vInstRand;
     uniform vec3 uEye;
     uniform int uClipEnabled;
     uniform vec4 uClipPlane;
@@ -599,8 +660,11 @@
     uniform float uShadowTexelWorld;
     uniform float uShadowFilterUV;
     uniform highp sampler2DShadow uShadowMap;
+    uniform sampler2D uFoliageAtlas;
+    uniform int uUseAlphaTest;
     uniform int uStructureMode;
     uniform float uAlphaScale;
+    uniform float uLightsOn;
     out vec4 fragColor;
 
     const vec2 POISSON[16] = vec2[16](
@@ -657,9 +721,24 @@
       }
       vec3 base = vCol.rgb;
       float rawAlpha = vCol.a;
+      bool isFoliageCard = (uUseAlphaTest == 1 && vUv.x > 0.001);
+      if (isFoliageCard) {
+        vec4 tex = texture(uFoliageAtlas, vUv);
+        if (tex.a < 0.42) {
+          discard;
+        }
+        float varScale = 0.90 + 0.18 * vInstRand;
+        vec3 varTint = mix(vec3(0.96, 1.01, 0.98), vec3(1.04, 1.00, 0.96), vInstRand);
+        base = tex.rgb * base * varScale * varTint;
+      }
       if (rawAlpha > 1.5) {
-        fragColor = vec4(base * 1.12, 1.0);
-        return;
+        if (uLightsOn > 0.5) {
+          fragColor = vec4(base * 1.18, 1.0);
+          return;
+        }
+        // Artificial light turned off -> unlit frosted white acrylic/glass fixture
+        base = vec3(0.84, 0.83, 0.80);
+        rawAlpha = 1.0;
       }
       float alpha = rawAlpha * uAlphaScale;
       vec3 N = normalize(vNrm);
@@ -673,16 +752,18 @@
       vec3 V = normalize(uEye - vPos);
       if (!gl_FrontFacing) {
         N = -N;
-        if (alpha >= 0.99) base *= 0.66;
+        if (alpha >= 0.99 && !isFoliageCard) base *= 0.66;
       }
 
       vec3 sunDir = normalize(uSunDir);
       vec3 fillDir = normalize(vec3(-sunDir.x * 0.65, 0.58, 0.58));
       float ndl = max(dot(N, sunDir), 0.0);
+      float ndlEff = isFoliageCard ? max(dot(N, sunDir) * 0.70 + 0.30, 0.0) : ndl;
       float ndf = max(dot(N, fillDir), 0.0);
       float hemi = 0.50 + 0.50 * N.z;
 
-      float shadow = (alpha >= 0.96) ? sampleSolarShadow(vPos, N, ndl) : 1.0;
+      float shadowRaw = (alpha >= 0.96) ? sampleSolarShadow(vPos, N, ndl) : 1.0;
+      float shadow = isFoliageCard ? mix(0.46, 1.0, shadowRaw) : shadowRaw;
 
       vec3 wellPos = vec3(0.45, 10.2, 4.4);
       vec3 toWell = wellPos - vPos;
@@ -690,16 +771,26 @@
       float scoopGlow = (26.0 / (16.0 + wellDist * wellDist)) * (0.45 + 0.55 * max(dot(N, normalize(vec3(0.0, 0.35, -0.65))), 0.25));
 
       float daySky = 0.28 + 0.72 * uSunUp;
-      vec3 ambient = mix(vec3(0.39, 0.41, 0.46), vec3(0.55, 0.61, 0.71), hemi) * daySky;
-      vec3 sunCol = uSunColor * (0.76 * ndl * shadow * uSunUp);
+      // Soft warm interior artificial fill inside the library footprint when Lights are ON (Hotkey L)
+      float inX = smoothstep(-41.0, -34.0, vPos.x) * (1.0 - smoothstep(20.0, 29.0, vPos.x));
+      float inY = smoothstep(-21.0, -15.0, vPos.y) * (1.0 - smoothstep(24.0, 31.0, vPos.y));
+      float inZ = smoothstep(-9.5, -8.5, vPos.z) * (1.0 - smoothstep(4.6, 5.4, vPos.z));
+      float intMask = inX * inY * inZ;
+      vec3 artFill = vec3(1.00, 0.94, 0.82) * (0.20 * uLightsOn * intMask);
+      float ambScale = mix(0.84, 1.0, uLightsOn);
+      vec3 ambient = mix(vec3(0.39, 0.41, 0.46), vec3(0.55, 0.61, 0.71), hemi) * daySky * ambScale;
+      vec3 sunCol = uSunColor * (0.76 * ndlEff * shadow * uSunUp);
       vec3 fillCol = vec3(0.54, 0.65, 0.82) * (0.20 * ndf * daySky);
-      vec3 intBounce = vec3(0.97, 0.95, 0.90) * scoopGlow * (0.14 + 0.28 * daySky);
+      vec3 intBounce = vec3(0.97, 0.95, 0.90) * scoopGlow * (0.14 + 0.28 * daySky) + artFill;
+      vec3 foliageTrans = isFoliageCard
+        ? (uSunColor * base * (0.28 * pow(max(dot(-V, sunDir), 0.0), 2.5) * uSunUp + 0.14 * shadow * uSunUp))
+        : vec3(0.0);
 
       vec3 H = normalize(sunDir + V);
-      float specStrength = (rawAlpha < 0.95) ? 0.55 : ((uAlphaScale < 0.95) ? 0.04 : 0.10);
+      float specStrength = isFoliageCard ? 0.04 : ((rawAlpha < 0.95) ? 0.55 : ((uAlphaScale < 0.95) ? 0.04 : 0.10));
       float spec = pow(max(dot(N, H), 0.0), 36.0) * specStrength * shadow * uSunUp;
 
-      vec3 lit = base * (ambient + sunCol + fillCol + intBounce) + vec3(spec);
+      vec3 lit = base * (ambient + sunCol + fillCol + intBounce) + foliageTrans + vec3(spec);
 
       float camDist = length(uEye - vPos);
       float fog = clamp((camDist - 125.0) / 260.0, 0.0, 0.30) * uFogScale;
@@ -1471,8 +1562,10 @@
   let preStructureSiteVisible = true;
   let preStructureTreeMode = "solid";
   let treeMode = "solid"; // "solid" | "ghost" | "off"
+  let lightsOn = true;    // daytime interior artificial lights ON/OFF (Hotkey: L)
   const structureToggleBtn = document.getElementById("structureToggleBtn");
   const treesToggleBtn = document.getElementById("treesToggleBtn");
+  const lightsToggleBtn = document.getElementById("lightsToggleBtn");
 
   let clad = {
     mode: "off",   // "off" | "x" | "y" | "z" | "radial"
@@ -1816,8 +1909,9 @@
     const pos = comp.opaque_pos || [];
     const nrm = comp.opaque_nrm || [];
     const col = comp.opaque_col || [];
+    const uv = comp.opaque_uv || [];
     const edg = comp.edge_pos || [];
-    let bPos = null, bNrm = null, bCol = null, bEdge = null;
+    let bPos = null, bNrm = null, bCol = null, bUv = null, bEdge = null;
     if (pos.length > 0) {
       bPos = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, bPos);
@@ -1828,6 +1922,11 @@
       bCol = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, bCol);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(col), gl.STATIC_DRAW);
+      if (uv.length > 0) {
+        bUv = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, bUv);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+      }
     }
     if (edg.length > 0) {
       bEdge = gl.createBuffer();
@@ -1839,6 +1938,8 @@
       bPos,
       bNrm,
       bCol,
+      bUv,
+      hasUv: uv.length > 0,
       triCount: pos.length / 3,
       bEdge,
       edgeCount: edg.length / 3,
@@ -1915,6 +2016,11 @@
         gl.enableVertexAttribArray(5);
         gl.vertexAttribPointer(5, 4, gl.FLOAT, false, 0, 0);
         gl.vertexAttribDivisor(5, 1);
+        if (proto.bUv) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, proto.bUv);
+          gl.enableVertexAttribArray(6);
+          gl.vertexAttribPointer(6, 2, gl.FLOAT, false, 0, 0);
+        }
         gl.bindVertexArray(null);
       }
 
@@ -1943,6 +2049,9 @@
         edgeVao,
         edgeCount: proto.edgeCount,
         instCount: n,
+        hasUv: Boolean(proto.hasUv),
+        isTreeCard: compId.startsWith("tree_c_"),
+        isTreeMaquette: compId.startsWith("tree_b_"),
       });
     }
     return batches;
@@ -2046,6 +2155,10 @@
       const label = treeMode === "solid" ? "Trees: Solid" : (treeMode === "ghost" ? "Trees: Ghost" : "Trees: Off");
       treesToggleBtn.innerHTML = `&#127794; ${label} <span class="kbd-badge">T</span>`;
       treesToggleBtn.classList.toggle("active", treeMode !== "off");
+    }
+    if (lightsToggleBtn) {
+      lightsToggleBtn.innerHTML = `&#128161; Lights: ${lightsOn ? "On" : "Off"} <span class="kbd-badge">L</span>`;
+      lightsToggleBtn.classList.toggle("active", lightsOn);
     }
     if (structureToggleBtn) structureToggleBtn.classList.toggle("active", structureOnly);
     orthoBtn.classList.toggle("active", cam.ortho);
@@ -2257,6 +2370,18 @@
     });
   }
 
+  function toggleLights(forceVal) {
+    lightsOn = (forceVal !== undefined) ? Boolean(forceVal) : !lightsOn;
+    syncUiCheckboxes();
+    requestRender();
+  }
+
+  if (lightsToggleBtn) {
+    lightsToggleBtn.addEventListener("click", () => {
+      toggleLights();
+    });
+  }
+
   if (structureToggleBtn) {
     structureToggleBtn.addEventListener("click", () => {
       setStructureOnly(!structureOnly);
@@ -2310,6 +2435,9 @@
     } else if (key === "t") {
       e.preventDefault();
       cycleTreeMode();
+    } else if (key === "l") {
+      e.preventDefault();
+      toggleLights();
     }
   });
 
@@ -2526,21 +2654,27 @@
       gl.clear(gl.DEPTH_BUFFER_BIT);
 
       const shadowClip = ((sun.caster === "cutaway" || structureOnly || cladActive || buildClipZ < 100.0) && clipEnabled) ? 1 : 0;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, foliageTex);
       gl.useProgram(progShadow);
       gl.uniformMatrix4fv(gl.getUniformLocation(progShadow, "uLightMVP"), false, lightMVP);
       gl.uniform1i(gl.getUniformLocation(progShadow, "uClipEnabled"), shadowClip);
       gl.uniform4fv(gl.getUniformLocation(progShadow, "uClipPlane"), clipPlane);
+      gl.uniform1i(gl.getUniformLocation(progShadow, "uFoliageAtlas"), 1);
+      const locShAlphaTest = gl.getUniformLocation(progShadow, "uUseAlphaTest");
       const locShClip2En = gl.getUniformLocation(progShadow, "uClip2Enabled");
       const locShClip2Pl = gl.getUniformLocation(progShadow, "uClip2Plane");
       const locShBuildZ = gl.getUniformLocation(progShadow, "uBuildClipZ");
       const locShInst = gl.getUniformLocation(progShadow, "uInstanced");
+      gl.uniform1i(locShAlphaTest, 0);
 
       for (const lyr of gpuLayers) {
         if (!lyr || !lyr.loaded || lyr.name.startsWith("0_")) continue;
         const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
         if (!lyr.opaque.vao && !hasInst) continue;
         if (lyr.name === "8_PreConstruction_Hill" && !bareHill) continue;
-        if (lyr.name === "9_Campus_Trees" && (!layerVisible[lyr.name] || treeMode !== "solid")) continue;
+        const isTrees = lyr.name === "9_Campus_Trees";
+        if (isTrees && (!layerVisible[lyr.name] || treeMode !== "solid")) continue;
         const isBld = isBuildingLayer(lyr.name);
         if ((sun.caster === "cutaway" || structureOnly || cladActive || bareHill || buildClipZ < 100.0) && !layerVisible[lyr.name]) continue;
         gl.uniform1f(locShBuildZ, isBld ? buildClipZ : 1e6);
@@ -2548,6 +2682,7 @@
           gl.uniform1i(locShClip2En, 1);
           if (lyr.opaque.vao) {
             gl.uniform1i(locShInst, 0);
+            gl.uniform1i(locShAlphaTest, 0);
             gl.bindVertexArray(lyr.opaque.vao);
             gl.uniform4fv(locShClip2Pl, cladPlane);
             gl.drawArrays(gl.TRIANGLES, 0, lyr.opaque.count);
@@ -2561,9 +2696,11 @@
             gl.uniform4fv(locShClip2Pl, cladPlane);
             for (const b of lyr.instBatches) {
               if (!b.triVao) continue;
+              gl.uniform1i(locShAlphaTest, b.hasUv ? 1 : 0);
               gl.bindVertexArray(b.triVao);
               gl.drawArraysInstanced(gl.TRIANGLES, 0, b.triCount, b.instCount);
             }
+            gl.uniform1i(locShAlphaTest, 0);
           }
         } else {
           gl.uniform1i(locShClip2En, 0);
@@ -2571,6 +2708,7 @@
             const cnt = isBld ? (structureOnly ? lyr.concreteVerts : lyr.opaque.count) : siteVertCount(lyr);
             if (cnt > 0) {
               gl.uniform1i(locShInst, 0);
+              gl.uniform1i(locShAlphaTest, 0);
               gl.bindVertexArray(lyr.opaque.vao);
               gl.drawArrays(gl.TRIANGLES, 0, cnt);
             }
@@ -2579,13 +2717,17 @@
             gl.uniform1i(locShInst, 1);
             for (const b of lyr.instBatches) {
               if (!b.triVao) continue;
+              if (isTrees && !b.isTreeCard) continue;
+              gl.uniform1i(locShAlphaTest, b.hasUv ? 1 : 0);
               gl.bindVertexArray(b.triVao);
               gl.drawArraysInstanced(gl.TRIANGLES, 0, b.triCount, b.instCount);
             }
+            gl.uniform1i(locShAlphaTest, 0);
           }
         }
       }
       gl.uniform1i(locShInst, 0);
+      gl.uniform1i(locShAlphaTest, 0);
 
       gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2662,6 +2804,8 @@
     gl.disable(gl.CULL_FACE);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, foliageTex);
 
     const teleFog = Math.min(1.0, Math.tan((cam.fov * Math.PI) / 360.0) / Math.tan((44.0 * Math.PI) / 360.0));
     gl.useProgram(progSolid);
@@ -2678,19 +2822,25 @@
     gl.uniform1f(gl.getUniformLocation(progSolid, "uShadowTexelWorld"), texelWorld);
     gl.uniform1f(gl.getUniformLocation(progSolid, "uShadowFilterUV"), 1.65 / SHADOW_SIZE);
     gl.uniform1i(gl.getUniformLocation(progSolid, "uShadowMap"), 0);
+    gl.uniform1i(gl.getUniformLocation(progSolid, "uFoliageAtlas"), 1);
+    const locSolidAlphaTest = gl.getUniformLocation(progSolid, "uUseAlphaTest");
     const locStructMode = gl.getUniformLocation(progSolid, "uStructureMode");
     const locAlphaScale = gl.getUniformLocation(progSolid, "uAlphaScale");
+    const locLightsOn = gl.getUniformLocation(progSolid, "uLightsOn");
     const locClip2En = gl.getUniformLocation(progSolid, "uClip2Enabled");
     const locClip2Pl = gl.getUniformLocation(progSolid, "uClip2Plane");
     const locBuildZ = gl.getUniformLocation(progSolid, "uBuildClipZ");
     const locSolidInst = gl.getUniformLocation(progSolid, "uInstanced");
+    gl.uniform1i(locSolidAlphaTest, 0);
     gl.uniform1f(locAlphaScale, 1.0);
+    gl.uniform1f(locLightsOn, lightsOn ? 1.0 : 0.0);
     gl.uniform1i(locSolidInst, 0);
 
     for (const lyr of gpuLayers) {
       if (!lyr || !lyr.loaded) continue;
       if (lyr.name === "8_PreConstruction_Hill" && !bareHill) continue;
-      if (lyr.name === "9_Campus_Trees" && treeMode !== "solid") continue;
+      const isTrees = lyr.name === "9_Campus_Trees";
+      if (isTrees && treeMode !== "solid") continue;
       const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
       if (!layerVisible[lyr.name] || (!lyr.opaque.vao && !hasInst)) continue;
       const isBld = isBuildingLayer(lyr.name);
@@ -2700,6 +2850,7 @@
         gl.uniform1i(locClip2En, 1);
         if (lyr.opaque.vao) {
           gl.uniform1i(locSolidInst, 0);
+          gl.uniform1i(locSolidAlphaTest, 0);
           gl.bindVertexArray(lyr.opaque.vao);
           gl.uniform4fv(locClip2Pl, cladPlane);
           gl.uniform1i(locStructMode, 0);
@@ -2716,9 +2867,11 @@
           gl.uniform1i(locStructMode, 0);
           for (const b of lyr.instBatches) {
             if (!b.triVao) continue;
+            gl.uniform1i(locSolidAlphaTest, b.hasUv ? 1 : 0);
             gl.bindVertexArray(b.triVao);
             gl.drawArraysInstanced(gl.TRIANGLES, 0, b.triCount, b.instCount);
           }
+          gl.uniform1i(locSolidAlphaTest, 0);
         }
       } else {
         gl.uniform1i(locClip2En, 0);
@@ -2727,6 +2880,7 @@
           const cnt = isBld ? (useConc ? lyr.concreteVerts : lyr.opaque.count) : siteVertCount(lyr);
           if (cnt > 0) {
             gl.uniform1i(locSolidInst, 0);
+            gl.uniform1i(locSolidAlphaTest, 0);
             gl.uniform1i(locStructMode, useConc ? 1 : 0);
             gl.bindVertexArray(lyr.opaque.vao);
             gl.drawArrays(gl.TRIANGLES, 0, cnt);
@@ -2737,13 +2891,17 @@
           gl.uniform1i(locStructMode, 0);
           for (const b of lyr.instBatches) {
             if (!b.triVao) continue;
+            if (isTrees && !b.isTreeCard) continue;
+            gl.uniform1i(locSolidAlphaTest, b.hasUv ? 1 : 0);
             gl.bindVertexArray(b.triVao);
             gl.drawArraysInstanced(gl.TRIANGLES, 0, b.triCount, b.instCount);
           }
+          gl.uniform1i(locSolidAlphaTest, 0);
         }
       }
     }
     gl.uniform1i(locSolidInst, 0);
+    gl.uniform1i(locSolidAlphaTest, 0);
 
     // 2B. WebGL2 Stencil Section Poché Caps (Earth Subgrade Hatch + Birch Millwork + Structural Poché)
     if (clipEnabled && sec.poche) {
@@ -2782,6 +2940,8 @@
 
     for (const lyr of gpuLayers) {
       if (!lyr || !lyr.loaded || !layerVisible[lyr.name]) continue;
+      const isTrees = lyr.name === "9_Campus_Trees";
+      if (isTrees && treeMode !== "ghost") continue;
       const isBld = isBuildingLayer(lyr.name);
       const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
       gl.uniform1f(locEdBuildZ, isBld ? buildClipZ : 1e6);
@@ -2820,6 +2980,7 @@
           gl.uniform1i(locEdInst, 1);
           for (const b of lyr.instBatches) {
             if (!b.edgeVao) continue;
+            if (isTrees && !b.isTreeMaquette) continue;
             gl.bindVertexArray(b.edgeVao);
             gl.drawArraysInstanced(gl.LINES, 0, b.edgeCount, b.instCount);
           }
@@ -2862,23 +3023,39 @@
         gl.drawArrays(gl.TRIANGLES, 0, lyr.trans.count);
       }
 
-      // 4B. Ghost-Veil Architectural Maquette Trees (front-face culled translucent volume)
+      // 4B. Ghost-Veil Architectural Maquette Trees (Approach B frosted contour-wafer hardware instances)
       if (treeMode === "ghost" && layerVisible["9_Campus_Trees"]) {
         const treeLyr = gpuLayers.find(l => l && l.loaded && l.name === "9_Campus_Trees");
-        if (treeLyr && treeLyr.opaque.vao && treeLyr.opaque.count > 0) {
+        if (treeLyr) {
           gl.enable(gl.CULL_FACE);
           gl.cullFace(gl.BACK);
           gl.uniform1i(locClip2En, 0);
+          gl.uniform1i(locSolidAlphaTest, 0);
           gl.uniform1f(locBuildZ, 1e6);
-          gl.uniform1f(locAlphaScale, 0.34);
-          gl.bindVertexArray(treeLyr.opaque.vao);
-          gl.drawArrays(gl.TRIANGLES, 0, treeLyr.opaque.count);
+          if (treeLyr.instBatches && treeLyr.instBatches.length > 0) {
+            gl.uniform1i(locSolidInst, 1);
+            gl.uniform1f(locAlphaScale, 0.56);
+            for (const b of treeLyr.instBatches) {
+              if (!b.triVao || !b.isTreeMaquette) continue;
+              gl.bindVertexArray(b.triVao);
+              gl.drawArraysInstanced(gl.TRIANGLES, 0, b.triCount, b.instCount);
+            }
+            gl.uniform1i(locSolidInst, 0);
+          } else if (treeLyr.opaque.vao && treeLyr.opaque.count > 0) {
+            gl.uniform1i(locSolidInst, 0);
+            gl.uniform1f(locAlphaScale, 0.34);
+            gl.bindVertexArray(treeLyr.opaque.vao);
+            gl.drawArrays(gl.TRIANGLES, 0, treeLyr.opaque.count);
+          }
           gl.uniform1f(locAlphaScale, 1.0);
           gl.disable(gl.CULL_FACE);
         }
       }
       gl.depthMask(true);
     }
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, null);
   }
 
@@ -2959,6 +3136,7 @@
       dirtySun = true;
     }
     if (params.has("shadows")) { sun.shadows = params.get("shadows") !== "0"; dirtySun = true; }
+    if (params.has("lights"))  { lightsOn = params.get("lights") !== "0"; dirtySun = true; }
     if (params.has("doy"))     { sun.doy = parseInt(params.get("doy"), 10); dirtySun = true; }
     if (params.has("hour"))    { sun.hour = parseFloat(params.get("hour")); dirtySun = true; }
     if (params.has("caster"))  { sun.caster = params.get("caster"); dirtySun = true; }
@@ -3093,7 +3271,7 @@
     reg,
     layerVisible,
     PRESETS,
-    isLoaded: () => expectedLayerCount > 0 && loadedLayerCount >= expectedLayerCount,
+    isLoaded: () => expectedLayerCount > 0 && loadedLayerCount >= expectedLayerCount && foliageAtlasLoaded,
     getStructureOnly: () => structureOnly,
     getTreeMode: () => treeMode,
     setStructureOnly,

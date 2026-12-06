@@ -30,6 +30,7 @@ from phiarchitect.mountangel.vectors import (
 from .primitives import (
     MATERIALS,
     add_arc_band_ft,
+    add_cylinder_ft,
     add_extruded_polygon_ft,
     add_extruded_polygon_with_holes_ft,
     add_frustum_ft,
@@ -801,17 +802,21 @@ def build_roof_and_skylights(scene):
             cap_bottom=True,
         )
 
-        # Watertight Thick-Walled White Plaster Conical Light-Diffusing Throat (for Section A-A & B-B poché!)
-        z_ceil = 2.96 if sy > 4.0 else (z_s_ceil - 0.14)
-        z_throat_top = z_s_ceil + 0.04  # strictly z_ceil < z_throat_top; embeds cleanly into South roof slab!
-        cx_m, cy_m = xy_m((sx, sy))
-        if sx < G.X_SOUTH_STEP and (sy - (sr + 1.14)) < (y_g3 + 0.25):
-            r0_out_ft = max(sr + 0.05, sy - (y_g3 + 0.25))
-            r0_in_ft = r0_out_ft - 0.30
-            r1_in_ft, r1_out_ft = sr - 0.35, sr - 0.05
+        # Watertight Flush & Seamless White-Plaster Conical Light-Diffusing Throat (`10-a10` Det. 2 & 3)
+        # Starts FLUSH with the ceiling (`z_s_ceil` for South Wing, `z_drum_bot` inside slatted drum)
+        # with ZERO downward protrusion below the ceiling, flaring smoothly UP through the roof plenum!
+        plaster_smooth = {**MATERIALS["white_plaster"], "smooth": True}
+        if sy > 4.0:
+            z_ceil = z_drum_bot
+            z_throat_top = z_south_rf + 0.04
+            r0_in_ft, r0_out_ft = 2.98, 3.24
+            r1_in_ft, r1_out_ft = sr - 0.12, sr + 0.16
         else:
-            r0_in_ft, r0_out_ft = sr + 0.78, sr + 1.14
-            r1_in_ft, r1_out_ft = sr - 0.10, sr + 0.26
+            z_ceil = z_s_ceil
+            z_throat_top = z_south_rf + 0.04
+            r0_in_ft, r0_out_ft = sr - 0.10, sr + 0.12
+            r1_in_ft, r1_out_ft = sr - 0.36, sr - 0.10
+        cx_m, cy_m = xy_m((sx, sy))
         r0_in, r0_out = m_ft(r0_in_ft), m_ft(r0_out_ft)
         r1_in, r1_out = m_ft(r1_in_ft), m_ft(r1_out_ft)
         in0, out0, in1, out1 = [], [], [], []
@@ -824,9 +829,43 @@ def build_roof_and_skylights(scene):
             out1.append((cx_m + r1_out * ca, cy_m + r1_out * sa, z_throat_top))
         for s_i in range(sides_sky):
             s_j = (s_i + 1) % sides_sky
-            add_quad(mesh, out0[s_i], out0[s_j], out1[s_j], out1[s_i], MATERIALS["white_plaster"])
-            add_quad(mesh, in0[s_j], in0[s_i], in1[s_i], in1[s_j], MATERIALS["white_plaster"])
+            add_quad(mesh, out0[s_i], out0[s_j], out1[s_j], out1[s_i], plaster_smooth)
+            add_quad(mesh, in0[s_j], in0[s_i], in1[s_i], in1[s_j], plaster_smooth)
             add_quad(mesh, in0[s_j], out0[s_j], out0[s_i], in0[s_i], MATERIALS["white_plaster"])
             add_quad(mesh, in1[s_i], out1[s_i], out1[s_j], in1[s_j], MATERIALS["white_plaster"])
+
+    # =========================================================================
+    # 7. RECESSED CEILING DOWNLIGHTS (`10-a10`, `ST-04/07`, `RF-07`, `MZ-06`)
+    #    Flush warm-white circular cans across Level 3 Fan & Control Desk Drum
+    # =========================================================================
+    can_trim = {**MATERIALS["lamp_white"], "furniture": True}
+    can_glow = {**MATERIALS["lamp_glow"], "emissive": True, "furniture": True}
+
+    def _add_flush_can_light(pt_ft: tuple[float, float], z_ceil_m: float, r_ft: float = 0.42) -> None:
+        add_cylinder_ft(mesh, pt_ft, r_ft + 0.08, z_ceil_m - 0.014, z_ceil_m, can_trim, sides=12)
+        add_cylinder_ft(mesh, pt_ft, r_ft, z_ceil_m - 0.020, z_ceil_m - 0.008, can_glow, sides=12)
+
+    # Control Desk slatted wood drum recessed downlights (`RF-07`, `MZ-06`, `10-a10`)
+    for r_dc, degs_dc in (
+        (11.6, (38.0, 62.0, 86.0, 110.0, 134.0, 158.0)),
+        (18.2, (34.0, 56.0, 78.0, 100.0, 122.0, 144.0, 166.0)),
+    ):
+        for a_dc in degs_dc:
+            pt_dc = (wp_desk[0] + r_dc * math.cos(math.radians(a_dc)), wp_desk[1] + r_dc * math.sin(math.radians(a_dc)))
+            # Keep clear of both circular drum oculi
+            if all(math.hypot(pt_dc[0] - sx, pt_dc[1] - sy) > 4.2 for sx, sy in drum_skylights):
+                _add_flush_can_light(pt_dc, z_drum_bot + 0.006, r_ft=0.34)
+
+    # Main Fan Reading Room concentric radial ceiling downlights (`10-a10`, `ST-04`, `ST-07`)
+    for r_fan, degs_fan in (
+        (49.5, (50.0, 61.5, 67.5, 79.0, 91.0, 103.0, 115.0, 127.0, 139.0, 151.0, 161.0)),
+        (61.5, (48.0, 58.0, 68.0, 78.0, 89.0, 100.0, 111.0, 122.0, 133.0, 144.0, 155.0)),
+    ):
+        for a_fan in degs_fan:
+            _add_flush_can_light(polar_pt(G.WP3, r_fan, a_fan), z_fan_ceil, r_ft=0.40)
+
+    # Entry Area 318 ceiling downlights flanking the two Entry skylights (`10-a10`, `CD-01/06`)
+    for ex_l, ey_l in ((-14.0, -18.0), (-4.0, -18.0), (6.0, -18.0), (14.0, -18.0), (-14.0, -10.5), (14.0, -10.5)):
+        _add_flush_can_light((ex_l, ey_l), z_s_ceil, r_ft=0.36)
 
     return grp

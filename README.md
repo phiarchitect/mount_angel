@@ -47,7 +47,7 @@ Corrections are welcome. If you notice anything in the model that doesn't match 
 
 All drawings and photographs remain the property of their owners. They are used here for study and documentation.
 
-Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.10.1.
+Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.11.0.
 
 ---
 
@@ -62,9 +62,10 @@ Everything below is for anyone updating the model or the website.
    - Seven sheets are registered: 03, 04, 05, 06, 07, 13 and S4.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
-   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 267,734 faces (`0` unpaired edges across all architectural layers) and 21,943 WebGL2 instances. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture prototypes (`docs/overlays/scene/components/*.json`) and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
+   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 315,225 faces (`0` unpaired edges across all architectural layers and `9_Campus_Trees`) and 22,071 WebGL2 hardware instances (`19.77 MB` total). The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
 3. **The website**: [`docs/`](docs/)
    - Plain HTML, CSS and WebGL2, with no build step (`library-3d.html`, `library-3d.css`, `library-3d.js`). GitHub Pages serves it directly from `docs/`.
+   - Interactive controls include **Trees** (`T`: Solid alpha-cutout botanical sprigs → Ghost museum contour wafers → Off), **Lights** (`L`: toggleable interior daytime fixtures), **Structure** (`S`), real-time 4096px solar shadows, and stencil section poché cuts.
    - All pages share the header in `suite.css`.
 
 ### Model components (`ingetrazo_3d/components/`)
@@ -73,7 +74,7 @@ Everything below is for anyone updating the model or the website.
 |---|---|
 | `regulating_lines.py` | Working points (`WP #3`, `WP #2`, `WP #3A`), structural rays A–E and the regulating arcs |
 | `site_terrain.py` | Surveyed Abbey hilltop bluff, formal Quad walkways, mitered Abbey Drive, and all 8 surrounding campus buildings |
-| `campus_trees.py` | 52 surveyed monumental hilltop trees (Cedars of Lebanon, 100-ft Giant Sequoias, Quad Copper Beeches & Oaks) |
+| `campus_trees.py` & `tree_prototypes.py` | Hybrid `C + B + D` isotropic architectural tree pipeline across 52 surveyed hilltop trees (Cedars of Lebanon, 100-ft Giant Sequoias, Quad Copper Beeches & Oaks) |
 | `lower_levels.py` | Levels 1 (`-28'-6"`), Level 2 (`-14'-0"`), the `-5'-4"` Mezzanine reference gallery (3-shelf bookwalls), retaining wall, and `10R+16R` flanking stairs |
 | `level3_reading_room.py` | The Level 3 reading room (`0'-0"`), reading well rim, reading counter and lamps, control desk, 3-riser Lobby steps (`+1'-4"`), and periodical lounge |
 | `aalto_bookcases.py` | Parametric Aalto bookcases for every level (3-shelf Mezzanine & stair counters, 6-shelf full-height stacks) |
@@ -128,3 +129,10 @@ python3 -c "import sys; sys.path.insert(0, 'src'); from phiarchitect.mountangel.
 ```
 
 **Studio renders.** The build script captures them automatically unless you pass `--skip-web`. You can reproduce any view from `library-3d.html` with its camera preset, for example `library-3d.html?cam=hillside_hero&studio=1&hud=0`. Renders are 2560×1440 and saved into `docs/renders/`.
+
+**Blender 5.2 Cycles path-traced stills & video choreography** (outputs write to git-ignored `renders_blender/`):
+
+```bash
+blender-5.2 --background --python scripts/render_blender_cycles.py -- --shots 1,2,3,4,5 --trees hero --lights day_all
+blender-5.2 --background --python scripts/render_blender_video.py -- --clips B,C --trees hero --encode
+```

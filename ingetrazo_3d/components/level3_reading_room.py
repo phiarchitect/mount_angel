@@ -212,7 +212,7 @@ def _add_wall_mounted_bookcase_ft(
             n_shelf_tiers=7,
             construction="steel_modular",
             end_slats="both",
-            has_light_bar=False,
+            has_light_bar=True,
             populate_books=True,
             seed=42 + seg_idx * 100,
         )
@@ -226,23 +226,34 @@ def _add_l3_workbench_segment(
     lamp_degs: list[float],
     steps: int,
 ):
-    """Build a segment of the Level 3 well parapet, birch curb, black linoleum workbench, lamps & stools."""
+    """
+    Build the Level 3 well parapet and Aalto's FLOATING curved reading desk mounted on pipes
+    (`Sheet 22-a22 Det. 3: TYP. COUNTER DET.`, `IMG_5145`, `RF-07`):
+      - Structural concrete/plaster parapet wall stops at `2'-0 1/2"` (`+0.63 m`) with a crisp birch cap
+      - Curved matte-black linoleum & birch reading desk FLOATS `6.5 cm` clear above the parapet cap
+        (`+0.72 .. +0.76 m`) on white-painted tubular steel pipe brackets (`add_counter_wall_bracket`)
+      - Raised curved birch lamp/guard fascia plank (`+0.74 .. +0.97 m`) floats along the well edge
+        on vertical steel pipe standoffs, carrying Aalto's parapet-mounted mushroom lamps.
+    """
     G = AaltoGeometry
     r_well_face = G.R_MEZZ_OPENING - 0.35   # 43.45 ft (well-facing plaster face)
     r_room_face = G.R_MEZZ_OPENING + 0.30   # 44.10 ft (reading-room-facing plaster face)
     birch_furn = {**MATERIALS["birch_wood"], "furniture": True}
     lino_furn = {**MATERIALS["black_linoleum"], "furniture": True}
 
-    # Structural concrete well parapet wall + room-side birch baseboard + raised birch book-stop curb
-    add_arc_band_ft(mesh, G.WP3A, r_well_face, r_room_face, deg0, deg1, z_l3 - 0.28, z_l3 + 0.89, as_concrete(MATERIALS["white_plaster"]), steps=steps)
+    # 1. Lowered structural concrete well parapet (`2'-0 1/2"` = +0.63 m) + birch baseboard + birch wall cap
+    add_arc_band_ft(mesh, G.WP3A, r_well_face, r_room_face, deg0, deg1, z_l3 - 0.28, z_l3 + 0.63, as_concrete(MATERIALS["white_plaster"]), steps=steps)
     add_arc_band_ft(mesh, G.WP3A, r_room_face - 0.02, r_room_face + 0.09, deg0, deg1, z_l3, z_l3 + 0.09, birch_furn, steps=steps)
-    add_arc_band_ft(mesh, G.WP3A, r_well_face - 0.05, r_room_face + 0.06, deg0, deg1, z_l3 + 0.89, z_l3 + 0.99, MATERIALS["birch_wood"], steps=steps)
+    add_arc_band_ft(mesh, G.WP3A, r_well_face - 0.04, r_room_face + 0.04, deg0, deg1, z_l3 + 0.63, z_l3 + 0.655, birch_furn, steps=steps)
 
-    # Cantilevered Matte-Black Linoleum Workbench + Birch Front Bullnose (R = 44.08..46.65 ft)
-    add_arc_band_ft(mesh, G.WP3A, r_room_face - 0.02, G.R_MEZZ_DESK + 0.18, deg0 + 0.15, deg1 - 0.15, z_l3 + 0.70, z_l3 + 0.745, birch_furn, steps=steps)
-    add_arc_band_ft(mesh, G.WP3A, r_room_face + 0.03, G.R_MEZZ_DESK + 0.06, deg0 + 0.25, deg1 - 0.25, z_l3 + 0.745, z_l3 + 0.758, lino_furn, steps=steps)
+    # 2. FLOATING Curved Reading Desk Plane (`+0.72 .. +0.76 m`, open shadow/air gap above parapet cap!)
+    add_arc_band_ft(mesh, G.WP3A, r_well_face + 0.08, G.R_MEZZ_DESK + 0.18, deg0 + 0.15, deg1 - 0.15, z_l3 + 0.72, z_l3 + 0.755, birch_furn, steps=steps)
+    add_arc_band_ft(mesh, G.WP3A, r_well_face + 0.14, G.R_MEZZ_DESK + 0.06, deg0 + 0.25, deg1 - 0.25, z_l3 + 0.755, z_l3 + 0.768, lino_furn, steps=steps)
 
-    # Custom parapet-mounted angled-arm white mushroom lamps + under-counter steel T-brackets + Artek 60 stools
+    # 3. Floating curved birch outer book-stop / lamp guard plank along the well edge (`+0.74 .. +0.97 m`)
+    add_arc_band_ft(mesh, G.WP3A, r_well_face - 0.06, r_well_face + 0.12, deg0 + 0.10, deg1 - 0.10, z_l3 + 0.74, z_l3 + 0.97, birch_furn, steps=steps)
+
+    # 4. Custom parapet-mounted angled-arm white mushroom lamps + tubular pipe brackets + Artek 60 stools
     for idx, l_deg in enumerate(lamp_degs):
         add_aalto_parapet_lamp(mesh, G.WP3A, r_well_face_ft=r_well_face, deg=l_deg, z_floor_m=z_l3, inward_sign=1)
         stool_pt = polar_pt(G.WP3A, G.R_MEZZ_DESK + 1.05, l_deg)
@@ -341,7 +352,7 @@ def build_level3_reading_room(scene):
     )
 
     # 2. Upper South Entrance Lobby, Entry Landing & West Cataloging Floorplate (Z = +0.41 m / +1'-4" / EL. +129'-10")
-    y_vest_s = y_g2 - 6.8
+    #    South facade terminates flush at Grid 2 (`Y = y_g2`): Vestibule 316 sits INSIDE Lobby 317 (`05-a5`, `LV-01/02`).
     south_upper_poly = [
         (x_elev_in, y_g4),
         (-17.5, y_g4),
@@ -352,10 +363,6 @@ def build_level3_reading_room(scene):
         (x_aud_e, y_g1),
         (x_aud_sw, y_g1),
         (x_lob_e, y_g2 + 0.5),
-        (0.0, y_g2 + 0.5),
-        (0.0, y_vest_s),            # South Vestibule 316 projecting pad
-        (-18.5, y_vest_s),
-        (-18.5, y_g2 + 0.5),
         (x_step, y_g2 + 0.5),
         (x_step, y_g3),
         (x_w, y_g3),
@@ -371,15 +378,11 @@ def build_level3_reading_room(scene):
         conc_mat,
     )
 
-    # Dark-brown quarry/clinker tile floor finish across Lobby 317 & Vestibule 316 (`LV-01..09`)
+    # Dark-brown quarry/clinker tile floor finish across Lobby 317 & Interior Vestibule 316 (`LV-01..09`)
     lobby_tile_poly = [
         (-34.2, y_g4 - 0.15),
         (17.9, y_g4 - 0.15),
         (17.3, y_g2 + 0.65),
-        (-0.2, y_g2 + 0.65),
-        (-0.2, y_vest_s + 0.25),
-        (-18.3, y_vest_s + 0.25),
-        (-18.3, y_g2 + 0.65),
         (-34.2, y_g2 + 0.65),
     ]
     add_extruded_polygon_ft(
@@ -585,6 +588,8 @@ def build_level3_reading_room(scene):
         l_stack = r_end - r_start
         r_mid = 0.5 * (r_start + r_end)
         c_stk = (G.WP3A[0] + r_mid * ux, G.WP3A[1] + r_mid * uy)
+        # Outer flank / deep shaded Level 3 bookcases (Bay A-B & Bay D-E) carry integrated top linear lighting
+        l3_has_light = (deg >= 140.0) or (deg <= 58.5)
         add_aalto_bookcase_ft(
             mesh,
             center_ft=c_stk,
@@ -597,13 +602,28 @@ def build_level3_reading_room(scene):
             n_shelf_tiers=7,
             construction="steel_modular",
             end_slats="both",
-            has_light_bar=False,
+            has_light_bar=l3_has_light,
             populate_books=True,
             seed=idx,
         )
 
-    # East Diagonal Single-Sided Modular Steel Wall Stack Units (`Sheet 30-f2`)
+    # East Diagonal Single-Sided Modular Steel Wall Stack Units (`Sheet 30-f2`, with top linear light bars)
     _add_wall_mounted_bookcase_ft(mesh, z_l3, height_m=2.08)
+
+    # Continuous Warm Under-Sill Perimeter Carrel Cove Light along all 4 North Facade Bays (`ST-05`, `ST-06`)
+    cove_glow = {**MATERIALS["lamp_glow"], "emissive": True, "furniture": True}
+    from phiarchitect.mountangel.vectors import get_faceted_curtain_bays_ft
+    for b_idx, (bp0, bp1) in enumerate(get_faceted_curtain_bays_ft()):
+        bdx, bdy = bp1[0] - bp0[0], bp1[1] - bp0[1]
+        blen = math.hypot(bdx, bdy)
+        bux, buy = bdx / blen, bdy / blen
+        bix, biy = buy, -bux  # inward into Reading Room
+        ts = 4.2 if b_idx == 0 else 0.8
+        te = 4.5 if b_idx == 3 else 0.8
+        c0 = (bp0[0] + bux * ts + bix * 1.25, bp0[1] + buy * ts + biy * 1.25)
+        c1 = (bp1[0] - bux * te + bix * 1.25, bp1[1] - buy * te + biy * 1.25)
+        add_wall_strip_ft(mesh, [c0, c1], 0.24, z_l3 + 2.50, z_l3 + 2.56, birch_furn, offset_mode="center")
+        add_wall_strip_ft(mesh, [c0, c1], 0.14, z_l3 + 2.45, z_l3 + 2.50, cove_glow, offset_mode="center")
 
     # 8. Level 3 Perimeter Study Carrel Partitions & Built-in Birch Desks (tucked cleanly under the +8'-4" clerestory sill!)
     for c_box in get_carrel_alcoves_ft():

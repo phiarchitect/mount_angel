@@ -799,34 +799,66 @@ def build_envelope_and_south_wing(scene):
     # Upper clerestory wall rising above Lobby roof along splayed West Lobby/Auditorium line
     add_wall_strip_ft(me, [(x_lob_e, y_g2), (18.5, y_g4)], 1.35, z_s_par - 0.35, z_aud_par, brick_shear, offset_mode="right")
 
-    # Main South Entrance Facade: Flanking Buff-Brick Walls & Projecting Glazed Vestibule 316
+    # Main South Entrance Facade along Grid 2 (`Y = y_g2 = -51'-8"`, `05-a5`, `12-a12`, `LV-01/02`, `EX-20`):
+    #   - Outer 3-single-door Vestibule 316 screen sits **100% FLUSH on Grid 2** (`X = -18.5..0.0`), while
+    #     Vestibule 316 itself projects **INWARD into Lobby 317** (`south_wing_interiors.py`), leaving the area
+    #     under the South Entry Canopy completely open!
+    #   - Both flanking Lobby South bays (`X = -32.2..-18.5` West & `X = 0.0..+15.6` East) are full-height
+    #     dark-bronze South Quad picture windows over low birch-capped window sills (`LV-01`, `LV-02`).
     x_v0, x_v1 = -18.5, 0.0
-    y_vest_s = y_g2 - 6.8   # -58.47 ft
-    add_wall_strip_ft(me, [(x_lob_e, y_g2), (x_v1, y_g2)], 1.30, z_lobby - 0.4, z_s_par, MATERIALS["buff_brick"])
-    add_wall_strip_ft(me, [(x_v1, y_g2), (x_v0, y_g2)], 1.25, z_canopy - 0.16, z_s_par, MATERIALS["buff_brick"])
-
-    # Projecting Glazed VESTIBULE 316 (X = -18.5..0.0, Y = y_vest_s..y_g2, 3 single glazed doors + sidelights; `LV-01`)
-    z_v_top = z_canopy - 0.16
+    x_lw_w, x_lw_e = -32.2, 15.6
+    z_v_top = z_s_ceil - 0.02
     z_vd_top = z_lobby + 2.13
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v0, y_vest_s)], 0.18, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v0, y_vest_s)], 0.24, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
-    add_wall_strip_ft(me, [(x_v1, y_vest_s), (x_v1, y_g2)], 0.18, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v1, y_vest_s), (x_v1, y_g2)], 0.24, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
-    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.14, z_lobby + 0.30, z_v_top, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.28, z_lobby, z_lobby + 0.30, MATERIALS["mullion_bronze"])
-    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.30, z_vd_top, z_vd_top + 0.08, MATERIALS["mullion_bronze"])
-    add_wall_strip_ft(me, [(x_v0, y_vest_s), (x_v1, y_vest_s)], 0.30, z_v_top - 0.06, z_v_top, MATERIALS["mullion_bronze"])
-    for vx in (-18.5, -16.8, -13.6, -10.85, -7.65, -4.9, -1.7, 0.0):
-        add_oriented_box_ft(me, (vx, y_vest_s), 0.24, 0.36, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
-    for vy in (y_g2 - 2.3, y_g2 - 4.6):
-        add_oriented_box_ft(me, (x_v0, vy), 0.42, 0.24, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
-        add_oriented_box_ft(me, (x_v1, vy), 0.42, 0.24, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
+    z_sill_win = z_lobby + 0.50
 
-    # South-West Administration & Staff Offices Facade (X = X_SOUTH_STEP..x_v0 along Grid 2, with high window strip)
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_step, y_g2)], 1.25, z_lobby - 0.4, z_lobby + 1.35, MATERIALS["buff_brick"])
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_step, y_g2)], 0.20, z_lobby + 1.35, z_lobby + 2.65, MATERIALS["glass_clear"])
-    add_wall_strip_ft(me, [(x_v0, y_g2), (x_step, y_g2)], 1.25, z_lobby + 2.65, z_s_par, MATERIALS["buff_brick"])
-    add_louver_bank_ft(me, (x_v0 - 1.0, y_g2 - 0.4), (x_step + 1.5, y_g2 - 0.4), z_lobby + 1.40, z_lobby + 2.60, spacing_ft=2.5, blade_depth_ft=0.85)
+    # End brick piers flanking Lobby South glazing + continuous upper buff-brick fascia above Lobby glazing
+    add_wall_strip_ft(me, [(x_lob_e, y_g2), (x_lw_e, y_g2)], 1.30, z_lobby - 0.4, z_s_par, MATERIALS["buff_brick"])
+    add_wall_strip_ft(me, [(x_lw_w, y_g2), (-34.5, y_g2)], 1.30, z_lobby - 0.4, z_s_par, MATERIALS["buff_brick"])
+    add_wall_strip_ft(me, [(x_lw_e, y_g2), (x_lw_w, y_g2)], 1.25, z_v_top, z_s_par, MATERIALS["buff_brick"])
+
+    # Flanking East & West Lobby South Quad Picture Windows (`LV-01`, `LV-02`)
+    for w_xa, w_xb, m_xs in (
+        (x_lw_w, x_v0, (-32.2, -25.4, -18.5)),
+        (x_v1, x_lw_e, (0.0, 5.2, 10.4, 15.6)),
+    ):
+        add_wall_strip_ft(me, [(w_xb, y_g2), (w_xa, y_g2)], 1.15, z_lobby - 0.4, z_sill_win, MATERIALS["buff_brick"])
+        add_wall_strip_ft(me, [(w_xb, y_g2 + 0.25), (w_xa, y_g2 + 0.25)], 0.72, z_sill_win - 0.04, z_sill_win + 0.02, MATERIALS["birch_wood"])
+        add_wall_strip_ft(me, [(w_xb, y_g2), (w_xa, y_g2)], 0.14, z_sill_win + 0.02, z_v_top, MATERIALS["glass_clear"])
+        add_wall_strip_ft(me, [(w_xb, y_g2), (w_xa, y_g2)], 0.28, z_sill_win, z_sill_win + 0.07, MATERIALS["mullion_bronze"])
+        add_wall_strip_ft(me, [(w_xb, y_g2), (w_xa, y_g2)], 0.28, z_v_top - 0.06, z_v_top, MATERIALS["mullion_bronze"])
+        for mx in m_xs:
+            add_oriented_box_ft(me, (mx, y_g2), 0.24, 0.36, 0.0, z_sill_win, z_v_top, MATERIALS["mullion_bronze"])
+
+    # Flush Outer Vestibule 316 Glazed Entry Screen on Grid 2 (`X = -18.5..0.0`, `Y = y_g2`, 3 single doors + sidelights)
+    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v1, y_g2)], 0.28, z_lobby, z_lobby + 0.04, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v1, y_g2)], 0.30, z_vd_top, z_vd_top + 0.08, MATERIALS["mullion_bronze"])
+    add_wall_strip_ft(me, [(x_v0, y_g2), (x_v1, y_g2)], 0.30, z_v_top - 0.06, z_v_top, MATERIALS["mullion_bronze"])
+    for vx in (-18.5, -16.8, -13.6, -10.85, -7.65, -4.9, -1.7, 0.0):
+        is_maj = vx in (-18.5, -12.22, -6.27, 0.0)
+        add_oriented_box_ft(me, (vx, y_g2), 0.28 if is_maj else 0.22, 0.36, 0.0, z_lobby, z_v_top, MATERIALS["mullion_bronze"])
+    for bx0, bx1 in ((-18.3, -12.35), (-12.1, -6.4), (-6.15, -0.2)):
+        add_oriented_box_ft(me, (0.5 * (bx0 + bx1), y_g2), bx1 - bx0, 0.05, 0.0, z_vd_top + 0.08, z_v_top - 0.06, MATERIALS["glass_clear"])
+    for sx0, sx1 in ((-18.5, -16.8), (-13.6, -10.85), (-7.65, -4.9), (-1.7, 0.0)):
+        w = (sx1 - sx0) - 0.26
+        cx = 0.5 * (sx0 + sx1)
+        if w > 0.2:
+            add_oriented_box_ft(me, (cx, y_g2), w, 0.22, 0.0, z_lobby + 0.04, z_lobby + 0.34, MATERIALS["mullion_bronze"])
+            add_oriented_box_ft(me, (cx, y_g2), w, 0.05, 0.0, z_lobby + 0.34, z_vd_top, MATERIALS["glass_clear"])
+    for dx0, dx1 in ((-16.8, -13.6), (-10.85, -7.65), (-4.9, -1.7)):
+        lw = (dx1 - dx0) - 0.24
+        cx = 0.5 * (dx0 + dx1)
+        add_oriented_box_ft(me, (cx, y_g2), lw, 0.20, 0.0, z_lobby + 0.04, z_lobby + 0.30, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (cx, y_g2), lw, 0.20, 0.0, z_vd_top - 0.12, z_vd_top, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (cx - lw * 0.44, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (cx + lw * 0.44, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (cx, y_g2), lw - 0.38, 0.04, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["glass_clear"])
+        add_oriented_box_ft(me, (cx + lw * 0.34, y_g2 - 0.20), 0.10, 0.22, 0.0, z_lobby + 0.88, z_lobby + 1.24, MATERIALS["brass"])
+
+    # South-West Administration & Staff Offices Facade (X = X_SOUTH_STEP..-34.5 along Grid 2, with high window strip)
+    add_wall_strip_ft(me, [(-34.5, y_g2), (x_step, y_g2)], 1.25, z_lobby - 0.4, z_lobby + 1.35, MATERIALS["buff_brick"])
+    add_wall_strip_ft(me, [(-34.5, y_g2), (x_step, y_g2)], 0.20, z_lobby + 1.35, z_lobby + 2.65, MATERIALS["glass_clear"])
+    add_wall_strip_ft(me, [(-34.5, y_g2), (x_step, y_g2)], 1.25, z_lobby + 2.65, z_s_par, MATERIALS["buff_brick"])
+    add_louver_bank_ft(me, (-35.5, y_g2 - 0.4), (x_step + 1.5, y_g2 - 0.4), z_lobby + 1.40, z_lobby + 2.60, spacing_ft=2.5, blade_depth_ft=0.85)
 
     # West Cataloging & Bindery Wing Concrete Bearing Perimeter (stepping along Grid 3 -> X = X_WEST_WING -> Grid 6)
     add_wall_strip_ft(

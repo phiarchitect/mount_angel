@@ -1,0 +1,1852 @@
+#!/usr/bin/env python3
+"""
+Blender 5.2.2 LTS Cycles Path-Traced Architectural Renderer
+for Alvar Aalto's Mount Angel Abbey Library (1970).
+
+Features:
+  - Fast NumPy import of componentized WebGL2 JSON manifest (`docs/overlays/library_3d_scene.json`)
+  - 61 procedural Cycles materials (IEC sRGB->linear, zero-obstruction architectural glass)
+  - Hybrid Architectural Trees (`--trees hero|cards|maquette|off`, default `hero`):
+      * `hero`     (Approach D): 8 linked-datablock botanical hero variants (2/species)
+        instanced across all 52 surveyed trees from `docs/overlays/scene/campus_trees_meta.json`
+        using `docs/overlays/scene/textures/foliage_atlas.webp` + translucent chlorophyll scatter.
+      * `cards`    (Approach C): 4 WebGL2-parity alpha-cutout botanical sprig prototypes.
+      * `maquette` (Approach B): 4 museum frosted-celadon contour-wafer maquette prototypes.
+      * `off`      : No campus trees.
+  - Blender 5.2 MULTIPLE_SCATTERING Nishita sky with exact 45.068 deg N solar ephemeris
+    and Willamette Valley below-horizon camera mist
+  - Toggleable Daytime Architectural Artificial Lighting organized into 3 Outliner Collections:
+      * Lights_Ceiling_Downlights    (Reflected Ceiling Plan 10-a10 concentric fan, drum, entry, ref, lounge)
+      * Lights_Carrel_And_Bookcase   (North carrel under-sill coves, L3 radial stack aisles, Mezz cove, L2 stacks)
+      * Lights_Mushroom_And_Fixtures (35 parapet mushroom/linear lamps, cove fill, Lobby 3x3 rings, Auditorium pendants)
+
+Usage:
+  /home/phi/.local/bin/blender-5.2 --background --python scripts/render_blender_cycles.py -- \
+      [--shots 1,2,3,4,5] [--samples 64] [--width 1280] [--height 720] \
+      [--lights day_all|on|off] [--light-groups ceiling,carrel,fixtures] \
+      [--trees hero|cards|maquette|off] [--out-dir renders_blender] \
+      [--suffix ""] [--skip-save]
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import mathutils
+import numpy as np
+
+# =============================================================================
+# PATHS & ARCHITECTURAL CONSTANTS
+# =============================================================================
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+for _p in (str(REPO_ROOT), str(REPO_ROOT / "src")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+SCENE_DIR = REPO_ROOT / "docs" / "overlays"
+MANIFEST_PATH = SCENE_DIR / "library_3d_scene.json"
+TREES_META_PATH = SCENE_DIR / "scene" / "campus_trees_meta.json"
+ATLAS_PATH = SCENE_DIR / "scene" / "textures" / "foliage_atlas.webp"
+DEFAULT_OUT_DIR = REPO_ROOT / "renders_blender"
+
+SKIP_LAYERS = {"0_Regulating_Grid", "8_PreConstruction_Hill"}
+
+FT_TO_M = 0.3048
+
+# Mount Angel Abbey latitude (45.068 deg N)
+LAT_RAD = math.radians(45.068)
+SIN_LAT = math.sin(LAT_RAD)
+COS_LAT = math.cos(LAT_RAD)
+
+# Working Points & Elevations (from src/phiarchitect/mountangel/vectors.py, in feet)
+WP3A_FT = (1.6119, 3.3859)      # (+1'-7 3/8", +3'-4 5/8") concentric Reading Well & Fan hub
+WP_DESK_FT = (-1.10, 2.35)      # Control Desk & 2-tier slatted wood drum center
+WP4_FT = (-89.0417, 13.8125)    # West Jamb (Ray A)
+WP5_FT = (-63.5833, 59.3333)    # H-Col B ref (Ray B)
+WP6_FT = (-14.7500, 89.4167)    # H-Col C ref (Ray C)
+WP8_FT = (42.5833, 89.4167)     # H-Col D ref (Ray D)
+WP10_FT = (96.3333, 74.0000)    # East Prow Apex (Ray E)
+
+Z_L3_M = 0.0
+Z_LOBBY_M = 1.3333 * FT_TO_M            # +0.406 m
+Z_MEZZ_M = -5.3333 * FT_TO_M            # -1.626 m
+Z_L2_M = -14.0 * FT_TO_M                # -4.267 m
+Z_SOUTH_CEIL_M = 10.4583 * FT_TO_M      # +3.188 m
+Z_FAN_CEIL_M = 11.3333 * FT_TO_M        # +3.454 m
+Z_DRUM_BOT_M = 2.92                     # Slatted wood drum underside
+
+# Physical sky strength scale (0.20 keeps exposures near -1.6..+1.0 and light Watts intuitive)
+WORLD_SKY_STRENGTH = 0.20
+
+# =============================================================================
+# ALVAR AALTO MATERIAL LIBRARY (from primitives.py + campus/tree colors)
+# =============================================================================
+
+MATERIALS_DB: dict[str, dict] = {
+    # Exterior Masonry & Concrete
+    "buff_brick": {"color": (0.80, 0.68, 0.50), "roughness": 0.84, "metallic": 0.04, "kind": "brick"},
+    "buff_brick_dark": {"color": (0.70, 0.57, 0.40), "roughness": 0.88, "metallic": 0.05, "kind": "brick"},
+    "concrete": {"color": (0.66, 0.65, 0.61), "roughness": 0.86, "metallic": 0.02, "kind": "concrete"},
+    "concrete_dark": {"color": (0.50, 0.50, 0.48), "roughness": 0.90, "metallic": 0.02, "kind": "concrete"},
+    "plaza_paving": {"color": (0.75, 0.72, 0.66), "roughness": 0.80, "metallic": 0.02, "kind": "paving"},
+    "hill_grass": {"color": (0.37, 0.49, 0.31), "roughness": 0.94, "metallic": 0.0, "kind": "grass"},
+    "hill_earth": {"color": (0.43, 0.38, 0.31), "roughness": 0.95, "metallic": 0.0, "kind": "earth"},
+    # Campus Context Buildings
+    "campus_stucco": {"color": (0.85, 0.84, 0.80), "roughness": 0.82, "metallic": 0.0, "kind": "plaster"},
+    "campus_terracotta": {"color": (0.72, 0.36, 0.25), "roughness": 0.80, "metallic": 0.02, "kind": "brick"},
+    "campus_roof_slate": {"color": (0.34, 0.37, 0.41), "roughness": 0.78, "metallic": 0.08, "kind": "roof"},
+    # Interior Plaster, Structure & Flooring
+    "white_plaster": {"color": (0.95, 0.94, 0.91), "roughness": 0.72, "metallic": 0.0, "kind": "plaster"},
+    "white_brick": {"color": (0.91, 0.90, 0.87), "roughness": 0.78, "metallic": 0.0, "kind": "brick"},
+    "concrete_fluted": {"color": (0.83, 0.82, 0.79), "roughness": 0.82, "metallic": 0.02, "kind": "concrete"},
+    "white_soffit": {"color": (0.92, 0.91, 0.88), "roughness": 0.76, "metallic": 0.0, "kind": "plaster"},
+    "white_column": {"color": (0.93, 0.92, 0.89), "roughness": 0.54, "metallic": 0.03, "kind": "plaster"},
+    "steel_pier": {"color": (0.22, 0.23, 0.25), "roughness": 0.44, "metallic": 0.75, "kind": "metal"},
+    "floor_oatmeal": {"color": (0.71, 0.67, 0.60), "roughness": 0.90, "metallic": 0.0, "kind": "carpet"},
+    "floor_lobby": {"color": (0.62, 0.58, 0.53), "roughness": 0.74, "metallic": 0.02, "kind": "paving"},
+    "floor_lobby_tile": {"color": (0.30, 0.25, 0.22), "roughness": 0.30, "metallic": 0.04, "kind": "quarry_tile"},
+    "floor_lower": {"color": (0.66, 0.64, 0.59), "roughness": 0.80, "metallic": 0.02, "kind": "concrete"},
+    "carpet_blue": {"color": (0.38, 0.46, 0.54), "roughness": 0.92, "metallic": 0.0, "kind": "carpet"},
+    "stack_canopy_grey": {"color": (0.41, 0.44, 0.45), "roughness": 0.50, "metallic": 0.30, "kind": "painted_steel"},
+    "steel_shelf_olive": {"color": (0.56, 0.56, 0.50), "roughness": 0.46, "metallic": 0.32, "kind": "painted_steel"},
+    "steel_upright_dark": {"color": (0.18, 0.19, 0.21), "roughness": 0.42, "metallic": 0.55, "kind": "painted_steel"},
+    "stack_label_white": {"color": (0.95, 0.95, 0.92), "roughness": 0.34, "metallic": 0.0, "kind": "enamel"},
+    # Aalto Birch, Hemlock, Black Linoleum, Dark Bronze & White Enamel Millwork
+    "birch_wood": {"color": (0.82, 0.63, 0.40), "roughness": 0.44, "metallic": 0.0, "kind": "birch"},
+    "hemlock_slat": {"color": (0.75, 0.55, 0.33), "roughness": 0.52, "metallic": 0.0, "kind": "wood"},
+    "louver_wood": {"color": (0.67, 0.47, 0.28), "roughness": 0.60, "metallic": 0.0, "kind": "wood"},
+    "black_linoleum": {"color": (0.14, 0.15, 0.17), "roughness": 0.38, "metallic": 0.02, "kind": "linoleum"},
+    "brass": {"color": (0.82, 0.66, 0.31), "roughness": 0.26, "metallic": 0.90, "kind": "metal"},
+    "railing_bronze": {"color": (0.20, 0.19, 0.18), "roughness": 0.34, "metallic": 0.82, "kind": "metal"},
+    "lamp_shade": {"color": (0.98, 0.96, 0.90), "roughness": 0.22, "metallic": 0.05, "kind": "enamel"},
+    "lamp_white": {"color": (0.97, 0.97, 0.95), "roughness": 0.20, "metallic": 0.05, "kind": "enamel"},
+    "lamp_glow": {"color": (1.00, 0.95, 0.82), "emissive": True, "kind": "emissive"},
+    # Roof & Skylights
+    "copper_roof": {"color": (0.45, 0.32, 0.23), "roughness": 0.38, "metallic": 0.84, "kind": "copper"},
+    "copper_patina": {"color": (0.37, 0.47, 0.41), "roughness": 0.48, "metallic": 0.68, "kind": "copper"},
+    "builtup_roof": {"color": (0.76, 0.48, 0.38), "roughness": 0.86, "metallic": 0.02, "kind": "roof"},
+    "auditorium_roof": {"color": (0.33, 0.35, 0.38), "roughness": 0.84, "metallic": 0.04, "kind": "roof"},
+    "mullion_bronze": {"color": (0.28, 0.26, 0.24), "roughness": 0.38, "metallic": 0.80, "kind": "metal"},
+    "mullion_alum": {"color": (0.78, 0.80, 0.82), "roughness": 0.30, "metallic": 0.86, "kind": "metal"},
+    "glass_clear": {"color": (0.56, 0.77, 0.88), "opacity": 0.30, "roughness": 0.03, "kind": "glass"},
+    "glass_skylight": {"color": (0.78, 0.91, 0.98), "opacity": 0.42, "roughness": 0.05, "kind": "glass_skylight"},
+    # Book Collection Accents
+    "book_terracotta": {"color": (0.66, 0.31, 0.25), "roughness": 0.76, "metallic": 0.0, "kind": "book"},
+    "book_slate": {"color": (0.27, 0.36, 0.46), "roughness": 0.76, "metallic": 0.0, "kind": "book"},
+    "book_ochre": {"color": (0.72, 0.56, 0.28), "roughness": 0.76, "metallic": 0.0, "kind": "book"},
+    "book_sage": {"color": (0.38, 0.48, 0.39), "roughness": 0.76, "metallic": 0.0, "kind": "book"},
+}
+
+# Showcase Camera Presets (matching docs/library-3d.js PRESETS)
+SHOWCASE_SHOTS = [
+    {
+        "id": 1,
+        "preset": "mezzanine_pov",
+        "cam_name": "Cam_01_Reading_Well",
+        "filename": "blender_01_reading_well.png",
+        "target": (1.20, 6.80, 0.22),
+        "yaw": 2.95,
+        "pitch": 0.11,
+        "dist": 13.5,
+        "fov": 60.0,
+        "sun_doy": 172,
+        "sun_hour": 8.75,
+        "exposure": 0.55,
+    },
+    {
+        "id": 2,
+        "preset": "hillside_hero",
+        "cam_name": "Cam_02_Hillside_Hero",
+        "filename": "blender_02_hillside_hero.png",
+        "target": (2.0, 7.5, -1.8),
+        "yaw": 0.72,
+        "pitch": 0.25,
+        "dist": 66.0,
+        "fov": 44.0,
+        "sun_doy": 172,
+        "sun_hour": 7.85,
+        "exposure": -1.65,
+    },
+    {
+        "id": 3,
+        "preset": "entry_control_counter",
+        "cam_name": "Cam_03_Control_Counter",
+        "filename": "blender_03_control_counter.png",
+        "target": (-1.4, -1.2, 1.25),
+        "yaw": -0.82,
+        "pitch": 0.11,
+        "dist": 6.3,
+        "fov": 68.0,
+        "sun_doy": 172,
+        "sun_hour": 11.5,
+        "exposure": 0.65,
+    },
+    {
+        "id": 4,
+        "preset": "reference_wavy_wall",
+        "cam_name": "Cam_04_Wavy_Wall",
+        "filename": "blender_04_wavy_wall.png",
+        "target": (-13.6, -3.0, 1.35),
+        "yaw": 0.28,
+        "pitch": 0.045,
+        "dist": 6.5,
+        "fov": 66.0,
+        "sun_doy": 172,
+        "sun_hour": 11.5,
+        "exposure": 0.55,
+    },
+    {
+        "id": 5,
+        "preset": "south_entry",
+        "cam_name": "Cam_05_South_Entry",
+        "filename": "blender_05_south_entry.png",
+        "target": (-3.0, -10.0, 1.8),
+        "yaw": -1.06,
+        "pitch": 0.24,
+        "dist": 49.0,
+        "fov": 44.0,
+        "sun_doy": 172,
+        "sun_hour": 10.25,
+        "exposure": -1.55,
+    },
+]
+
+
+# =============================================================================
+# COLOR, GEOMETRY & SOLAR UTILITIES
+# =============================================================================
+
+
+def polar_ft(center_ft: tuple[float, float], r_ft: float, deg: float) -> tuple[float, float]:
+    rad = math.radians(deg)
+    return (center_ft[0] + r_ft * math.cos(rad), center_ft[1] + r_ft * math.sin(rad))
+
+
+def xy_m(pt_ft: tuple[float, float]) -> tuple[float, float]:
+    return (pt_ft[0] * FT_TO_M, pt_ft[1] * FT_TO_M)
+
+
+def srgb_to_linear_ch(c: float) -> float:
+    """Exact IEC 61966-2-1 sRGB to scene-linear conversion."""
+    c = max(0.0, min(1.0, float(c)))
+    if c <= 0.04045:
+        return c / 12.92
+    return ((c + 0.055) / 1.055) ** 2.4
+
+
+def srgb_to_linear(rgb: tuple[float, float, float], max_luma: float = 0.85) -> tuple[float, float, float]:
+    """Convert sRGB 0..1 tuple to scene-linear RGB, clamping extreme albedos for clean GI."""
+    r = srgb_to_linear_ch(rgb[0])
+    g = srgb_to_linear_ch(rgb[1])
+    b = srgb_to_linear_ch(rgb[2])
+    peak = max(r, g, b)
+    if peak > max_luma and peak > 1e-6:
+        scale = max_luma / peak
+        r, g, b = r * scale, g * scale, b * scale
+    return (r, g, b)
+
+
+def kelvin_to_linear_rgb(kelvin: float) -> tuple[float, float, float]:
+    """Approximate blackbody color temperature (2700K..6500K) in scene-linear RGB."""
+    t = max(2000.0, min(10000.0, float(kelvin))) / 100.0
+    if t <= 66.0:
+        r = 1.0
+        g = max(0.0, min(1.0, (99.4708025861 * math.log(t) - 161.1195681661) / 255.0))
+        if t <= 19.0:
+            b = 0.0
+        else:
+            b = max(0.0, min(1.0, (138.5177312231 * math.log(t - 10.0) - 305.0447927307) / 255.0))
+    else:
+        r = max(0.0, min(1.0, (329.698727446 * ((t - 60.0) ** -0.1332047592)) / 255.0))
+        g = max(0.0, min(1.0, (288.1221695283 * ((t - 60.0) ** -0.0755148492)) / 255.0))
+        b = 1.0
+    return (srgb_to_linear_ch(r), srgb_to_linear_ch(g), srgb_to_linear_ch(b))
+
+
+def solar_angles_at(doy: float, solar_hour: float) -> tuple[float, float]:
+    """
+    Match docs/library-3d.js `solarVectorAt(doy, solarHour)` for 45.068 deg N.
+    Returns (elevation_rad, azimuth_cw_from_north_rad) mapping 1:1 to
+    Blender 5.2 MULTIPLE_SCATTERING ShaderNodeTexSky (sun_elevation, sun_rotation).
+    """
+    decl = math.radians(23.44) * math.sin((2.0 * math.pi * (doy - 81.0)) / 365.0)
+    ha = math.radians((solar_hour - 12.0) * 15.0)
+    sin_d, cos_d = math.sin(decl), math.cos(decl)
+    sin_h, cos_h = math.sin(ha), math.cos(ha)
+    sx = -cos_d * sin_h
+    sy = COS_LAT * sin_d - SIN_LAT * cos_d * cos_h
+    sz = SIN_LAT * sin_d + COS_LAT * cos_d * cos_h
+    elev_rad = math.asin(max(-1.0, min(1.0, sz)))
+    az_rad = math.atan2(sx, sy)
+    if az_rad < 0.0:
+        az_rad += 2.0 * math.pi
+    return elev_rad, az_rad
+
+
+def match_material_spec(rgb: tuple[float, float, float], alpha_mode: str, layer_hint: str = "") -> tuple[str, dict]:
+    """Match quantized (r, g, b) + alpha_mode back to MATERIALS_DB or tree/foliage heuristics."""
+    r, g, b = rgb
+    if alpha_mode == "emissive" or (abs(r - 1.0) <= 0.02 and abs(g - 0.95) <= 0.02 and abs(b - 0.82) <= 0.02):
+        if layer_hint == "stack_bar":
+            return "lamp_glow_stack", {"color": (1.0, 0.95, 0.82), "emissive": True, "kind": "emissive_stack"}
+        return "lamp_glow", MATERIALS_DB["lamp_glow"]
+
+    if alpha_mode == "glass":
+        if abs(r - 0.78) + abs(g - 0.91) + abs(b - 0.98) < 0.12:
+            return "glass_skylight", MATERIALS_DB["glass_skylight"]
+        return "glass_clear", MATERIALS_DB["glass_clear"]
+
+    if "Trees" in layer_hint:
+        if r > g and r > b and (g - b) < 0.09 and r >= 0.26:
+            name = f"tree_bark_{int(r * 100):02d}_{int(g * 100):02d}_{int(b * 100):02d}"
+            return name, {"color": rgb, "roughness": 0.92, "metallic": 0.0, "kind": "bark"}
+        name = f"tree_foliage_{int(r * 100):02d}_{int(g * 100):02d}_{int(b * 100):02d}"
+        return name, {"color": rgb, "roughness": 0.82, "metallic": 0.0, "kind": "foliage"}
+
+    best_name = None
+    best_dist = 1e9
+    for name, spec in MATERIALS_DB.items():
+        if spec.get("emissive") or spec.get("kind", "").startswith("glass"):
+            continue
+        cr, cg, cb = spec["color"]
+        d = max(abs(r - cr), abs(g - cg), abs(b - cb))
+        if d < best_dist:
+            best_dist = d
+            best_name = name
+
+    if best_name is not None and best_dist <= 0.025:
+        return best_name, MATERIALS_DB[best_name]
+
+    name = f"mat_{int(r * 100):02d}_{int(g * 100):02d}_{int(b * 100):02d}"
+    return name, {"color": rgb, "roughness": 0.75, "metallic": 0.0, "kind": "plaster"}
+
+
+# =============================================================================
+# PROCEDURAL CYCLES SHADER BUILDER
+# =============================================================================
+
+_MATERIAL_CACHE: dict[str, bpy.types.Material] = {}
+
+
+def _set_input(node, name: str, value) -> None:
+    if name in node.inputs:
+        node.inputs[name].default_value = value
+
+
+def _add_noise_mix_color(
+    nt,
+    base_lin: tuple[float, float, float],
+    tex_out,
+    scale: float,
+    detail: float,
+    roughness: float,
+    delta: float,
+    distortion: float = 0.0,
+    mapping_scale: tuple[float, float, float] | None = None,
+):
+    """Return (color_socket, noise_fac_socket) with subtle natural tonal variation."""
+    coord_out = tex_out
+    if mapping_scale is not None:
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = mapping_scale
+        nt.links.new(tex_out, mp.inputs["Vector"])
+        coord_out = mp.outputs["Vector"]
+
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = scale
+    noise.inputs["Detail"].default_value = detail
+    noise.inputs["Roughness"].default_value = roughness
+    noise.inputs["Distortion"].default_value = distortion
+    nt.links.new(coord_out, noise.inputs["Vector"])
+
+    c_dark = (
+        max(0.0, base_lin[0] * (1.0 - delta)),
+        max(0.0, base_lin[1] * (1.0 - delta)),
+        max(0.0, base_lin[2] * (1.0 - delta)),
+        1.0,
+    )
+    c_light = (
+        min(0.92, base_lin[0] * (1.0 + delta)),
+        min(0.92, base_lin[1] * (1.0 + delta)),
+        min(0.92, base_lin[2] * (1.0 + delta)),
+        1.0,
+    )
+
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.clamp_factor = True
+    mix.inputs["A"].default_value = c_dark
+    mix.inputs["B"].default_value = c_light
+    nt.links.new(noise.outputs["Fac"], mix.inputs["Factor"])
+    return mix.outputs["Result"], noise.outputs["Fac"]
+
+
+def get_or_create_material(mat_name: str, spec: dict) -> bpy.types.Material:
+    """Create rich procedural Blender 5.2 Cycles materials keyed by architectural name."""
+    if mat_name in _MATERIAL_CACHE:
+        return _MATERIAL_CACHE[mat_name]
+
+    mat = bpy.data.materials.new(name=mat_name)
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (600, 0)
+    kind = spec.get("kind", "plaster")
+
+    # 1. EMISSIVE FIXTURES (toggleable between ON glowing warm 2900K and OFF frosted glass)
+    if kind in ("emissive", "emissive_stack"):
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        lp.location = (-360, 260)
+
+        warm_col = (1.0, 0.76, 0.48, 1.0) if kind == "emissive" else (1.0, 0.84, 0.62, 1.0)
+
+        em_cam = nt.nodes.new("ShaderNodeEmission")
+        em_cam.name = "Emission_Camera"
+        em_cam.location = (-120, 140)
+        em_cam.inputs["Color"].default_value = warm_col
+        em_cam.inputs["Strength"].default_value = 7.5 if kind == "emissive" else 4.5
+
+        em_lit = nt.nodes.new("ShaderNodeEmission")
+        em_lit.name = "Emission_Illum"
+        em_lit.location = (-120, -40)
+        em_lit.inputs["Color"].default_value = warm_col
+        em_lit.inputs["Strength"].default_value = 28.0 if kind == "emissive" else 10.0
+
+        mix_em = nt.nodes.new("ShaderNodeMixShader")
+        mix_em.name = "Mix_Emission"
+        mix_em.location = (120, 80)
+        nt.links.new(lp.outputs["Is Camera Ray"], mix_em.inputs["Fac"])
+        nt.links.new(em_lit.outputs["Emission"], mix_em.inputs[1])
+        nt.links.new(em_cam.outputs["Emission"], mix_em.inputs[2])
+
+        bsdf_off = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        bsdf_off.name = "Diffuser_Off"
+        bsdf_off.location = (-120, -260)
+        _set_input(bsdf_off, "Base Color", (0.76, 0.75, 0.72, 1.0))
+        _set_input(bsdf_off, "Roughness", 0.35)
+
+        mix_power = nt.nodes.new("ShaderNodeMixShader")
+        mix_power.name = "LightPowerSwitch"
+        mix_power.location = (360, 0)
+        mix_power.inputs["Fac"].default_value = 1.0
+        nt.links.new(bsdf_off.outputs["BSDF"], mix_power.inputs[1])
+        nt.links.new(mix_em.outputs["Shader"], mix_power.inputs[2])
+        nt.links.new(mix_power.outputs["Shader"], out.inputs["Surface"])
+
+        if kind == "emissive_stack":
+            with contextlib.suppress(AttributeError, TypeError, ValueError):
+                mat.cycles.emission_sampling = "NONE"
+
+        _MATERIAL_CACHE[mat_name] = mat
+        return mat
+
+    # 2. ARCHITECTURAL GLASS (zero-obstruction daylight + crisp Fresnel reflection)
+    if kind in ("glass", "glass_skylight"):
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        lp.location = (-350, 320)
+
+        bypass = nt.nodes.new("ShaderNodeMath")
+        bypass.operation = "MAXIMUM"
+        bypass.location = (-100, 320)
+        nt.links.new(lp.outputs["Is Shadow Ray"], bypass.inputs[0])
+        nt.links.new(lp.outputs["Is Diffuse Ray"], bypass.inputs[1])
+
+        trans_pass = nt.nodes.new("ShaderNodeBsdfTransparent")
+        trans_pass.location = (100, 220)
+        trans_pass.inputs["Color"].default_value = (0.98, 0.995, 1.0, 1.0)
+
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.location = (-350, 40)
+        lw.inputs["Blend"].default_value = 0.14 if kind == "glass" else 0.18
+
+        fres_map = nt.nodes.new("ShaderNodeMapRange")
+        fres_map.location = (-120, 40)
+        fres_map.clamp = True
+        fres_map.inputs["From Min"].default_value = 0.0
+        fres_map.inputs["From Max"].default_value = 1.0
+        fres_map.inputs["To Min"].default_value = 0.06
+        fres_map.inputs["To Max"].default_value = 0.82
+        nt.links.new(lw.outputs["Fresnel"], fres_map.inputs["Value"])
+
+        trans_vis = nt.nodes.new("ShaderNodeBsdfTransparent")
+        trans_vis.location = (-120, -140)
+        if kind == "glass":
+            trans_vis.inputs["Color"].default_value = (0.86, 0.94, 0.97, 1.0)
+        else:
+            trans_vis.inputs["Color"].default_value = (0.90, 0.96, 0.99, 1.0)
+
+        glossy = nt.nodes.new("ShaderNodeBsdfGlossy")
+        glossy.location = (-120, -280)
+        glossy.inputs["Color"].default_value = (0.95, 0.98, 1.0, 1.0)
+        glossy.inputs["Roughness"].default_value = spec.get("roughness", 0.03)
+
+        glass_vis = nt.nodes.new("ShaderNodeMixShader")
+        glass_vis.location = (120, -80)
+        nt.links.new(fres_map.outputs["Result"], glass_vis.inputs["Fac"])
+        nt.links.new(trans_vis.outputs["BSDF"], glass_vis.inputs[1])
+        nt.links.new(glossy.outputs["BSDF"], glass_vis.inputs[2])
+
+        final_mix = nt.nodes.new("ShaderNodeMixShader")
+        final_mix.location = (360, 40)
+        nt.links.new(bypass.outputs["Value"], final_mix.inputs["Fac"])
+        nt.links.new(glass_vis.outputs["Shader"], final_mix.inputs[1])
+        nt.links.new(trans_pass.outputs["BSDF"], final_mix.inputs[2])
+        nt.links.new(final_mix.outputs["Shader"], out.inputs["Surface"])
+
+        _MATERIAL_CACHE[mat_name] = mat
+        return mat
+
+    # 3. OPAQUE ARCHITECTURAL PRINCIPLED BSDF + PROCEDURAL MICRO-DETAIL
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (260, 0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    geom = nt.nodes.new("ShaderNodeNewGeometry")
+    geom.location = (-700, 0)
+    pos_out = geom.outputs["Position"]
+
+    base_srgb = spec["color"]
+    max_luma = 0.84 if kind in ("plaster", "enamel") else 0.86
+    base_lin = srgb_to_linear(base_srgb, max_luma=max_luma)
+    rough = float(spec.get("roughness", 0.72))
+    metal = float(spec.get("metallic", 0.0))
+
+    _set_input(bsdf, "Base Color", (*base_lin, 1.0))
+    _set_input(bsdf, "Roughness", rough)
+    _set_input(bsdf, "Metallic", metal)
+    _set_input(bsdf, "Specular IOR Level", 0.45)
+
+    def connect_bump(height_socket, strength: float, distance: float):
+        bump_node = nt.nodes.new("ShaderNodeBump")
+        bump_node.location = (60, -240)
+        bump_node.inputs["Strength"].default_value = strength
+        bump_node.inputs["Distance"].default_value = distance
+        nt.links.new(height_socket, bump_node.inputs["Height"])
+        nt.links.new(bump_node.outputs["Normal"], bsdf.inputs["Normal"])
+
+    def connect_roughness_var(fac_socket, r_min: float, r_max: float):
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.clamp = True
+        mr.inputs["From Min"].default_value = 0.25
+        mr.inputs["From Max"].default_value = 0.75
+        mr.inputs["To Min"].default_value = r_min
+        mr.inputs["To Max"].default_value = r_max
+        nt.links.new(fac_socket, mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], bsdf.inputs["Roughness"])
+
+    if kind == "plaster":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=14.0, detail=6.0, roughness=0.65, delta=0.03)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, max(0.45, rough - 0.06), min(0.92, rough + 0.06))
+        connect_bump(fac_out, strength=0.03, distance=0.002)
+
+    elif kind == "brick":
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "Z"
+        wave.wave_profile = "SAW"
+        wave.inputs["Scale"].default_value = 6.5
+        wave.inputs["Distortion"].default_value = 0.35
+        wave.inputs["Detail"].default_value = 2.0
+        nt.links.new(pos_out, wave.inputs["Vector"])
+
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+        ramp.color_ramp.elements[1].position = 0.14
+        ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+        nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+
+        col_brick, n_fac = _add_noise_mix_color(
+            nt,
+            base_lin,
+            pos_out,
+            scale=3.2,
+            detail=6.0,
+            roughness=0.68,
+            delta=0.11,
+            mapping_scale=(1.2, 1.2, 4.5),
+        )
+        mortar_col = (base_lin[0] * 0.78, base_lin[1] * 0.78, base_lin[2] * 0.76, 1.0)
+        mix_mortar = nt.nodes.new("ShaderNodeMix")
+        mix_mortar.data_type = "RGBA"
+        mix_mortar.inputs["A"].default_value = mortar_col
+        nt.links.new(ramp.outputs["Color"], mix_mortar.inputs["Factor"])
+        nt.links.new(col_brick, mix_mortar.inputs["B"])
+        nt.links.new(mix_mortar.outputs["Result"], bsdf.inputs["Base Color"])
+
+        bmix = nt.nodes.new("ShaderNodeMath")
+        bmix.operation = "MULTIPLY_ADD"
+        nt.links.new(n_fac, bmix.inputs[0])
+        bmix.inputs[1].default_value = 0.35
+        nt.links.new(ramp.outputs["Color"], bmix.inputs[2])
+        connect_bump(bmix.outputs["Value"], strength=0.14, distance=0.006)
+        connect_roughness_var(n_fac, max(0.72, rough - 0.08), min(0.96, rough + 0.06))
+
+    elif kind in ("birch", "wood"):
+        grain_stretch = (1.4, 1.4, 7.5) if kind == "wood" else (2.0, 7.0, 2.0)
+        col_out, fac_out = _add_noise_mix_color(
+            nt,
+            base_lin,
+            pos_out,
+            scale=5.5 if kind == "birch" else 6.5,
+            detail=8.0,
+            roughness=0.62,
+            delta=0.10 if kind == "birch" else 0.12,
+            distortion=0.85,
+            mapping_scale=grain_stretch,
+        )
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, max(0.28, rough - 0.08), min(0.72, rough + 0.08))
+        connect_bump(fac_out, strength=0.035 if kind == "birch" else 0.055, distance=0.002)
+        if kind == "birch":
+            _set_input(bsdf, "Coat Weight", 0.22)
+            _set_input(bsdf, "Coat Roughness", 0.24)
+        else:
+            _set_input(bsdf, "Coat Weight", 0.08)
+            _set_input(bsdf, "Coat Roughness", 0.35)
+
+    elif kind == "linoleum":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=55.0, detail=6.0, roughness=0.6, delta=0.10)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, 0.32, 0.44)
+        connect_bump(fac_out, strength=0.015, distance=0.001)
+        _set_input(bsdf, "Coat Weight", 0.12)
+        _set_input(bsdf, "Coat Roughness", 0.32)
+
+    elif kind == "quarry_tile":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=4.5, detail=5.0, roughness=0.55, delta=0.10)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, 0.24, 0.38)
+        connect_bump(fac_out, strength=0.025, distance=0.002)
+        _set_input(bsdf, "Coat Weight", 0.30)
+        _set_input(bsdf, "Coat Roughness", 0.18)
+
+    elif kind == "carpet":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=95.0, detail=8.0, roughness=0.75, delta=0.08)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, 0.88, 0.96)
+        connect_bump(fac_out, strength=0.07, distance=0.003)
+        _set_input(bsdf, "Sheen Weight", 0.35)
+        _set_input(bsdf, "Sheen Roughness", 0.60)
+        _set_input(bsdf, "Specular IOR Level", 0.25)
+
+    elif kind in ("concrete", "paving", "roof"):
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=2.6, detail=8.0, roughness=0.70, delta=0.08)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, max(0.68, rough - 0.08), min(0.96, rough + 0.06))
+        connect_bump(fac_out, strength=0.075, distance=0.004)
+
+    elif kind in ("copper", "metal", "painted_steel"):
+        col_out, fac_out = _add_noise_mix_color(
+            nt,
+            base_lin,
+            pos_out,
+            scale=3.0 if kind == "copper" else 12.0,
+            detail=6.0,
+            roughness=0.60,
+            delta=0.10 if kind == "copper" else 0.05,
+        )
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_roughness_var(fac_out, max(0.16, rough - 0.08), min(0.68, rough + 0.08))
+        connect_bump(fac_out, strength=0.025, distance=0.0015)
+
+    elif kind == "enamel":
+        _set_input(bsdf, "Coat Weight", 0.38)
+        _set_input(bsdf, "Coat Roughness", 0.14)
+
+    elif kind == "book":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=18.0, detail=5.0, roughness=0.65, delta=0.14)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_bump(fac_out, strength=0.03, distance=0.002)
+
+    elif kind in ("grass", "earth"):
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=0.45, detail=8.0, roughness=0.72, delta=0.18)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_bump(fac_out, strength=0.14, distance=0.02)
+        _set_input(bsdf, "Specular IOR Level", 0.20)
+
+    elif kind == "foliage":
+        col_out, fac_out = _add_noise_mix_color(nt, base_lin, pos_out, scale=2.2, detail=7.0, roughness=0.70, delta=0.16)
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_bump(fac_out, strength=0.15, distance=0.015)
+        _set_input(bsdf, "Sheen Weight", 0.25)
+        _set_input(bsdf, "Sheen Roughness", 0.55)
+        _set_input(bsdf, "Specular IOR Level", 0.22)
+
+    elif kind == "bark":
+        col_out, fac_out = _add_noise_mix_color(
+            nt,
+            base_lin,
+            pos_out,
+            scale=5.0,
+            detail=7.0,
+            roughness=0.75,
+            delta=0.16,
+            mapping_scale=(2.0, 2.0, 0.5),
+        )
+        nt.links.new(col_out, bsdf.inputs["Base Color"])
+        connect_bump(fac_out, strength=0.18, distance=0.008)
+
+    _MATERIAL_CACHE[mat_name] = mat
+    return mat
+
+
+# =============================================================================
+# APPROACH D / C / B CYCLES TREE SHADERS & LINKED-DATABLOCK INSTANCING
+# =============================================================================
+
+
+def build_cycles_tree_materials(tree_mode: str = "hero") -> dict[str, bpy.types.Material]:
+    """Create Cycles PBR materials for Hybrid Tree slots (bark, foliage cards, maquette wafers)."""
+    mats: dict[str, bpy.types.Material] = {}
+    is_maq = tree_mode == "maquette"
+
+    # Slot 0: Bark / Architectural Turned Walnut
+    m_bark = bpy.data.materials.new("TreeBark_Hero")
+    if m_bark.node_tree is None:
+        m_bark.use_nodes = True
+    nt = m_bark.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new("ShaderNodeOutputMaterial")
+    n_bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    n_col = nt.nodes.new("ShaderNodeAttribute")
+    n_col.attribute_name = "Col"
+    n_tc = nt.nodes.new("ShaderNodeTexCoord")
+    n_map = nt.nodes.new("ShaderNodeMapping")
+    n_map.inputs["Scale"].default_value = (12.0, 12.0, 2.4)
+    n_noise = nt.nodes.new("ShaderNodeTexNoise")
+    n_noise.inputs["Scale"].default_value = 4.5
+    n_noise.inputs["Detail"].default_value = 7.0
+    n_noise.inputs["Roughness"].default_value = 0.65
+    n_bump = nt.nodes.new("ShaderNodeBump")
+    n_bump.inputs["Strength"].default_value = 0.02 if is_maq else 0.24
+    n_bump.inputs["Distance"].default_value = 0.03
+    _set_input(n_bsdf, "Roughness", 0.56 if is_maq else 0.88)
+    _set_input(n_bsdf, "Specular IOR Level", 0.32 if is_maq else 0.18)
+
+    nt.links.new(n_tc.outputs["Object"], n_map.inputs["Vector"])
+    nt.links.new(n_map.outputs["Vector"], n_noise.inputs["Vector"])
+    nt.links.new(n_noise.outputs["Fac"], n_bump.inputs["Height"])
+    nt.links.new(n_col.outputs["Color"], n_bsdf.inputs["Base Color"])
+    nt.links.new(n_bump.outputs["Normal"], n_bsdf.inputs["Normal"])
+    nt.links.new(n_bsdf.outputs["BSDF"], n_out.inputs["Surface"])
+    mats["tree_0_bark"] = m_bark
+
+    # Slot 1: Fallback Opaque Foliage
+    m_fol = bpy.data.materials.new("TreeFoliage_Opaque")
+    if m_fol.node_tree is None:
+        m_fol.use_nodes = True
+    nt = m_fol.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new("ShaderNodeOutputMaterial")
+    n_bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    n_col = nt.nodes.new("ShaderNodeAttribute")
+    n_col.attribute_name = "Col"
+    _set_input(n_bsdf, "Roughness", 0.74)
+    nt.links.new(n_col.outputs["Color"], n_bsdf.inputs["Base Color"])
+    nt.links.new(n_bsdf.outputs["BSDF"], n_out.inputs["Surface"])
+    mats["tree_1_foliage"] = m_fol
+
+    # Slot 2: Alpha-Cutout Botanical Sprig Cards (Approach C & Approach D)
+    m_card = bpy.data.materials.new("TreeFoliageCard_Hero")
+    if m_card.node_tree is None:
+        m_card.use_nodes = True
+    nt = m_card.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new("ShaderNodeOutputMaterial")
+
+    n_tex = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(str(ATLAS_PATH), check_existing=True)
+    img.colorspace_settings.name = "sRGB"
+    img.alpha_mode = "STRAIGHT"
+    n_tex.image = img
+
+    n_col = nt.nodes.new("ShaderNodeAttribute")
+    n_col.attribute_name = "Col"
+    n_mul = nt.nodes.new("ShaderNodeMix")
+    n_mul.data_type = "RGBA"
+    n_mul.blend_type = "MULTIPLY"
+    n_mul.inputs["Factor"].default_value = 1.0
+
+    # Per-instance organic hue/value variation so 52 linked instances never look cloned
+    n_obj = nt.nodes.new("ShaderNodeObjectInfo")
+    n_hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    n_vmap = nt.nodes.new("ShaderNodeMapRange")
+    n_vmap.inputs["To Min"].default_value = 0.88
+    n_vmap.inputs["To Max"].default_value = 1.14
+    n_hmap = nt.nodes.new("ShaderNodeMapRange")
+    n_hmap.inputs["To Min"].default_value = 0.482
+    n_hmap.inputs["To Max"].default_value = 0.518
+
+    n_bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    _set_input(n_bsdf, "Roughness", 0.58)
+    _set_input(n_bsdf, "Specular IOR Level", 0.30)
+
+    n_trans_lift = nt.nodes.new("ShaderNodeHueSaturation")
+    n_trans_lift.inputs["Value"].default_value = 1.45
+    n_trans_lift.inputs["Saturation"].default_value = 1.10
+    n_trans = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    n_fol_mix = nt.nodes.new("ShaderNodeMixShader")
+    n_fol_mix.inputs["Fac"].default_value = 0.32
+
+    n_alpha_ramp = nt.nodes.new("ShaderNodeValToRGB")
+    n_alpha_ramp.color_ramp.elements[0].position = 0.25
+    n_alpha_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    n_alpha_ramp.color_ramp.elements[1].position = 0.52
+    n_alpha_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    n_transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    n_cut = nt.nodes.new("ShaderNodeMixShader")
+
+    nt.links.new(n_tex.outputs["Color"], n_mul.inputs["A"])
+    nt.links.new(n_col.outputs["Color"], n_mul.inputs["B"])
+    nt.links.new(n_mul.outputs["Result"], n_hsv.inputs["Color"])
+    nt.links.new(n_obj.outputs["Random"], n_vmap.inputs["Value"])
+    nt.links.new(n_obj.outputs["Random"], n_hmap.inputs["Value"])
+    nt.links.new(n_vmap.outputs["Result"], n_hsv.inputs["Value"])
+    nt.links.new(n_hmap.outputs["Result"], n_hsv.inputs["Hue"])
+    nt.links.new(n_hsv.outputs["Color"], n_bsdf.inputs["Base Color"])
+    nt.links.new(n_hsv.outputs["Color"], n_trans_lift.inputs["Color"])
+    nt.links.new(n_trans_lift.outputs["Color"], n_trans.inputs["Color"])
+    nt.links.new(n_bsdf.outputs["BSDF"], n_fol_mix.inputs[1])
+    nt.links.new(n_trans.outputs["BSDF"], n_fol_mix.inputs[2])
+    nt.links.new(n_tex.outputs["Alpha"], n_alpha_ramp.inputs["Fac"])
+    nt.links.new(n_alpha_ramp.outputs["Color"], n_cut.inputs["Fac"])
+    nt.links.new(n_transp.outputs["BSDF"], n_cut.inputs[1])
+    nt.links.new(n_fol_mix.outputs["Shader"], n_cut.inputs[2])
+    nt.links.new(n_cut.outputs["Shader"], n_out.inputs["Surface"])
+    mats["tree_2_card"] = m_card
+
+    # Slot 3: Museum Architectural Maquette Frosted Celadon Wafers (Approach B)
+    m_maq = bpy.data.materials.new("TreeMaquetteFrosted")
+    if m_maq.node_tree is None:
+        m_maq.use_nodes = True
+    nt = m_maq.node_tree
+    nt.nodes.clear()
+    n_out = nt.nodes.new("ShaderNodeOutputMaterial")
+    n_col = nt.nodes.new("ShaderNodeAttribute")
+    n_col.attribute_name = "Col"
+    n_bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    _set_input(n_bsdf, "Roughness", 0.44)
+    _set_input(n_bsdf, "Specular IOR Level", 0.36)
+    n_trans = nt.nodes.new("ShaderNodeBsdfTranslucent")
+    n_mix1 = nt.nodes.new("ShaderNodeMixShader")
+    n_mix1.inputs["Fac"].default_value = 0.24
+    n_transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    n_mix2 = nt.nodes.new("ShaderNodeMixShader")
+    n_mix2.inputs["Fac"].default_value = 0.14
+
+    nt.links.new(n_col.outputs["Color"], n_bsdf.inputs["Base Color"])
+    nt.links.new(n_col.outputs["Color"], n_trans.inputs["Color"])
+    nt.links.new(n_bsdf.outputs["BSDF"], n_mix1.inputs[1])
+    nt.links.new(n_trans.outputs["BSDF"], n_mix1.inputs[2])
+    nt.links.new(n_mix1.outputs["Shader"], n_mix2.inputs[1])
+    nt.links.new(n_transp.outputs["BSDF"], n_mix2.inputs[2])
+    nt.links.new(n_mix2.outputs["Shader"], n_out.inputs["Surface"])
+    mats["tree_3_maquette"] = m_maq
+
+    for k, m in mats.items():
+        _MATERIAL_CACHE[k] = m
+    return mats
+
+
+def _tree_data_to_blender_mesh(td, mats: dict[str, bpy.types.Material]) -> bpy.types.Mesh:
+    """Convert `TreeMeshData` into a Blender Mesh with custom split normals, UVs, and vertex colors."""
+    n_tris = td.tri_count
+    n_verts = n_tris * 3
+    me = bpy.data.meshes.new(td.name)
+
+    pos_arr = np.asarray(td.pos, dtype=np.float32).reshape((n_verts, 3))
+    nrm_arr = np.asarray(td.nrm, dtype=np.float32).reshape((n_verts, 3))
+    col_arr = np.asarray(td.col, dtype=np.float32).reshape((n_verts, 4))
+    uv_arr = np.asarray(td.uv, dtype=np.float32).reshape((n_verts, 2))
+
+    mat_arr = np.repeat(np.asarray(td.mat_ids, dtype=np.int32), 3)
+    rgb = col_arr[:, :3]
+    srgb_lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    lin_rgb = np.where((mat_arr == 2)[:, None], rgb, srgb_lin)
+    col_lin = np.concatenate([lin_rgb, col_arr[:, 3:4]], axis=1).astype(np.float32)
+
+    me.vertices.add(n_verts)
+    me.vertices.foreach_set("co", pos_arr.ravel())
+
+    me.loops.add(n_verts)
+    me.loops.foreach_set("vertex_index", np.arange(n_verts, dtype=np.int32))
+
+    me.polygons.add(n_tris)
+    me.polygons.foreach_set("loop_start", np.arange(0, n_verts, 3, dtype=np.int32))
+    me.polygons.foreach_set("loop_total", np.full(n_tris, 3, dtype=np.int32))
+    me.polygons.foreach_set("material_index", np.asarray(td.mat_ids, dtype=np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(n_tris, dtype=bool))
+    me.update()
+
+    col_attr = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="CORNER")
+    col_attr.data.foreach_set("color", col_lin.ravel())
+
+    uv_layer = me.uv_layers.new(name="UVMap")
+    uv_layer.data.foreach_set("uv", uv_arr.ravel())
+
+    me.normals_split_custom_set(nrm_arr)
+
+    me.materials.append(mats["tree_0_bark"])
+    me.materials.append(mats["tree_1_foliage"])
+    me.materials.append(mats["tree_2_card"])
+    me.materials.append(mats["tree_3_maquette"])
+    return me
+
+
+def populate_cycles_campus_trees(scene: bpy.types.Scene, tree_mode: str = "hero") -> int:
+    """
+    Populate all 52 surveyed Mount Angel campus trees from `docs/overlays/scene/campus_trees_meta.json`
+    using linked-datablock instancing (`hero` Approach D, `cards` Approach C, or `maquette` Approach B).
+    """
+    if tree_mode == "off" or not TREES_META_PATH.is_file():
+        return 0
+
+    from ingetrazo_3d.components.tree_prototypes import (
+        SPECIES_LIST,
+        build_approach_b_prototype,
+        build_approach_c_prototype,
+        build_approach_d_hero_prototype,
+    )
+
+    meta = json.loads(TREES_META_PATH.read_text(encoding="utf-8"))
+    trees = meta.get("trees", [])
+    if not trees:
+        return 0
+
+    col = bpy.data.collections.new(f"9_Campus_Trees_{tree_mode}")
+    scene.collection.children.link(col)
+
+    tree_mats = build_cycles_tree_materials(tree_mode)
+    proto_meshes: dict[tuple[str, int], bpy.types.Mesh] = {}
+    for sp in SPECIES_LIST:
+        if tree_mode == "hero":
+            for var in (0, 1):
+                td = build_approach_d_hero_prototype(sp, variant=var)
+                proto_meshes[(sp, var)] = _tree_data_to_blender_mesh(td, tree_mats)
+        elif tree_mode == "cards":
+            td = build_approach_c_prototype(sp)
+            proto_meshes[(sp, 0)] = _tree_data_to_blender_mesh(td, tree_mats)
+        elif tree_mode == "maquette":
+            td = build_approach_b_prototype(sp)
+            proto_meshes[(sp, 0)] = _tree_data_to_blender_mesh(td, tree_mats)
+
+    for row in trees:
+        sp = row["species"]
+        var = int(row.get("variant", 0)) if tree_mode == "hero" else 0
+        me = proto_meshes[(sp, var)]
+        obj = bpy.data.objects.new(f"Tree_{row['id']:02d}_{sp}", me)
+        obj.location = (float(row["x_m"]), float(row["y_m"]), float(row["z_m"]))
+        obj.rotation_euler = (0.0, 0.0, float(row["rot_rad"]))
+        obj.scale = (float(row["sx"]), float(row["sy"]), float(row["sz"]))
+        col.objects.link(obj)
+
+    return len(trees)
+
+
+# =============================================================================
+# FAST NUMPY MESH IMPORTERS
+# =============================================================================
+
+
+def build_tri_soup_mesh(
+    name: str,
+    pos_flat: list[float],
+    nrm_flat: list[float],
+    col_flat: list[float],
+    alpha_mode_default: str,
+    layer_hint: str = "",
+) -> bpy.types.Mesh | None:
+    n_floats = len(pos_flat)
+    if n_floats == 0:
+        return None
+    n_tris = n_floats // 9
+    n_verts = n_tris * 3
+
+    pos = np.asarray(pos_flat, dtype=np.float32)
+    nrm = np.asarray(nrm_flat, dtype=np.float32).reshape((n_verts, 3))
+    col = np.asarray(col_flat, dtype=np.float32).reshape((n_tris, 3, 4))
+
+    f_rgba = col[:, 0, :]
+    f_r = np.rint(f_rgba[:, 0] * 100.0).astype(np.int32)
+    f_g = np.rint(f_rgba[:, 1] * 100.0).astype(np.int32)
+    f_b = np.rint(f_rgba[:, 2] * 100.0).astype(np.int32)
+    f_a = f_rgba[:, 3]
+
+    if alpha_mode_default == "glass":
+        f_mode = np.ones(n_tris, dtype=np.int32)
+    else:
+        f_mode = np.where(f_a >= 1.5, 2, np.where(f_a < 0.98, 1, 0)).astype(np.int32)
+
+    keys = (f_r << 20) | (f_g << 10) | (f_b << 2) | f_mode
+    uniq_keys, inv_idx = np.unique(keys, return_inverse=True)
+
+    mesh = bpy.data.meshes.new(name)
+    mesh.vertices.add(n_verts)
+    mesh.vertices.foreach_set("co", pos)
+
+    mesh.loops.add(n_verts)
+    mesh.loops.foreach_set("vertex_index", np.arange(n_verts, dtype=np.int32))
+
+    mesh.polygons.add(n_tris)
+    mesh.polygons.foreach_set("loop_start", np.arange(0, n_verts, 3, dtype=np.int32))
+    mesh.polygons.foreach_set("loop_total", np.full(n_tris, 3, dtype=np.int32))
+    mesh.polygons.foreach_set("use_smooth", np.ones(n_tris, dtype=bool))
+
+    slot_for_uniq = np.empty(len(uniq_keys), dtype=np.int32)
+    mat_name_to_slot: dict[str, int] = {}
+    mode_names = {0: "opaque", 1: "glass", 2: "emissive"}
+
+    for ui, k in enumerate(uniq_keys.tolist()):
+        r_i = (k >> 20) & 0x3FF
+        g_i = (k >> 10) & 0x3FF
+        b_i = (k >> 2) & 0xFF
+        m_i = k & 0x3
+        rgb = (r_i / 100.0, g_i / 100.0, b_i / 100.0)
+        mat_name, spec = match_material_spec(rgb, mode_names[m_i], layer_hint=layer_hint)
+        if mat_name not in mat_name_to_slot:
+            mat = get_or_create_material(mat_name, spec)
+            mat_name_to_slot[mat_name] = len(mesh.materials)
+            mesh.materials.append(mat)
+        slot_for_uniq[ui] = mat_name_to_slot[mat_name]
+
+    poly_mat_indices = slot_for_uniq[inv_idx]
+    mesh.polygons.foreach_set("material_index", poly_mat_indices)
+    mesh.update(calc_edges=True)
+
+    lens = np.linalg.norm(nrm, axis=1, keepdims=True)
+    safe_nrm = np.where(lens > 1e-6, nrm / np.maximum(lens, 1e-6), np.array([0.0, 0.0, 1.0], dtype=np.float32))
+    mesh.normals_split_custom_set(safe_nrm.tolist())
+    return mesh
+
+
+_UNIT_BOX_CORNERS = np.array(
+    [
+        [-0.5, -0.5, -0.5],
+        [+0.5, -0.5, -0.5],
+        [+0.5, +0.5, -0.5],
+        [-0.5, +0.5, -0.5],
+        [-0.5, -0.5, +0.5],
+        [+0.5, -0.5, +0.5],
+        [+0.5, +0.5, +0.5],
+        [-0.5, +0.5, +0.5],
+    ],
+    dtype=np.float32,
+)
+_UNIT_BOX_QUADS = np.array(
+    [
+        [0, 3, 2, 1],
+        [4, 5, 6, 7],
+        [0, 1, 5, 4],
+        [1, 2, 6, 5],
+        [2, 3, 7, 6],
+        [3, 0, 4, 7],
+    ],
+    dtype=np.int32,
+)
+
+
+def build_batched_unit_boxes_mesh(
+    name: str,
+    items: list[list],
+    palette: list[list[float]],
+) -> bpy.types.Mesh | None:
+    n = len(items)
+    if n == 0:
+        return None
+
+    arr = np.asarray(items, dtype=np.float32)
+    tx, ty, tz, rot = arr[:, 0], arr[:, 1], arr[:, 2], arr[:, 3]
+    sx = arr[:, 4] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
+    sy = arr[:, 5] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
+    sz = arr[:, 6] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
+    pal_idx = arr[:, 7].astype(np.int32) if arr.shape[1] >= 8 else np.full(n, -1, dtype=np.int32)
+
+    cos_r = np.cos(rot)[:, None]
+    sin_r = np.sin(rot)[:, None]
+    lx = _UNIT_BOX_CORNERS[None, :, 0] * sx[:, None]
+    ly = _UNIT_BOX_CORNERS[None, :, 1] * sy[:, None]
+    lz = _UNIT_BOX_CORNERS[None, :, 2] * sz[:, None]
+
+    wx = cos_r * lx - sin_r * ly + tx[:, None]
+    wy = sin_r * lx + cos_r * ly + ty[:, None]
+    wz = lz + tz[:, None]
+
+    coords = np.stack((wx, wy, wz), axis=-1).reshape((-1,))
+    base_offsets = (np.arange(n, dtype=np.int32) * 8)[:, None, None]
+    loop_verts = (base_offsets + _UNIT_BOX_QUADS[None, :, :]).reshape((-1,))
+
+    n_verts = n * 8
+    n_polys = n * 6
+    n_loops = n * 24
+
+    mesh = bpy.data.meshes.new(name)
+    mesh.vertices.add(n_verts)
+    mesh.vertices.foreach_set("co", coords)
+
+    mesh.loops.add(n_loops)
+    mesh.loops.foreach_set("vertex_index", loop_verts)
+
+    mesh.polygons.add(n_polys)
+    mesh.polygons.foreach_set("loop_start", np.arange(0, n_loops, 4, dtype=np.int32))
+    mesh.polygons.foreach_set("loop_total", np.full(n_polys, 4, dtype=np.int32))
+    mesh.polygons.foreach_set("use_smooth", np.zeros(n_polys, dtype=bool))
+
+    uniq_pals = np.unique(pal_idx)
+    pal_to_slot: dict[int, int] = {}
+    for pi in uniq_pals.tolist():
+        if 0 <= pi < len(palette):
+            rgb = (float(palette[pi][0]), float(palette[pi][1]), float(palette[pi][2]))
+        else:
+            rgb = (0.82, 0.63, 0.40)
+        mat_name, spec = match_material_spec(rgb, "opaque", layer_hint="stack_bar")
+        mat = get_or_create_material(mat_name, spec)
+        pal_to_slot[pi] = len(mesh.materials)
+        mesh.materials.append(mat)
+
+    box_slots = np.array([pal_to_slot[int(p)] for p in pal_idx.tolist()], dtype=np.int32)
+    poly_slots = np.repeat(box_slots, 6)
+    mesh.polygons.foreach_set("material_index", poly_slots)
+    mesh.update(calc_edges=True)
+    return mesh
+
+
+# =============================================================================
+# TOGGLEABLE DAYTIME ARCHITECTURAL LIGHTING SYSTEM
+# =============================================================================
+
+
+def _add_area_light(
+    col: bpy.types.Collection,
+    name: str,
+    location: tuple[float, float, float],
+    energy: float,
+    kelvin: float,
+    *,
+    shape: str = "DISK",
+    size: float = 0.36,
+    size_y: float = 0.20,
+    spread_deg: float = 120.0,
+    rot_euler: tuple[float, float, float] = (0.0, 0.0, 0.0),
+) -> bpy.types.Object:
+    ldata = bpy.data.lights.new(name=name, type="AREA")
+    ldata.shape = shape
+    ldata.size = size
+    if shape == "RECTANGLE":
+        ldata.size_y = size_y
+    ldata.energy = energy
+    ldata.color = kelvin_to_linear_rgb(kelvin)
+    if hasattr(ldata, "spread"):
+        ldata.spread = math.radians(spread_deg)
+
+    lobj = bpy.data.objects.new(name=name, object_data=ldata)
+    lobj.location = location
+    lobj.rotation_euler = rot_euler
+    lobj.visible_camera = False
+    col.objects.link(lobj)
+    return lobj
+
+
+def create_daytime_lighting(
+    scene: bpy.types.Scene,
+    lamp_instances: list[tuple[str, float, float, float, float]],
+) -> dict[str, bpy.types.Collection]:
+    """
+    Build 3 toggleable daytime interior architectural lighting collections under
+    `Daytime_Lighting` in the Blender Outliner (150 architectural light sources).
+    """
+    root_col = bpy.data.collections.new("Daytime_Lighting")
+    scene.collection.children.link(root_col)
+
+    col_ceiling = bpy.data.collections.new("Lights_Ceiling_Downlights")
+    col_carrel = bpy.data.collections.new("Lights_Carrel_And_Bookcase")
+    col_fixtures = bpy.data.collections.new("Lights_Mushroom_And_Fixtures")
+    root_col.children.link(col_ceiling)
+    root_col.children.link(col_carrel)
+    root_col.children.link(col_fixtures)
+
+    counts = {"ceiling": 0, "carrel": 0, "fixtures": 0}
+
+    # 1. Lights_Ceiling_Downlights (Reflected Ceiling Plan 10-a10)
+    z_fan = Z_FAN_CEIL_M - 0.055
+    z_drum = Z_DRUM_BOT_M - 0.045
+    z_south = Z_SOUTH_CEIL_M - 0.055
+
+    fan_bands = [
+        ("FanInner", 48.8, 9, 48.0, 156.0, 32.0),
+        ("FanMid", 62.5, 10, 44.0, 160.0, 28.0),
+        ("FanOuter", 76.0, 9, 46.0, 158.0, 24.0),
+    ]
+    for tag, r_ft, n_pts, d0, d1, watts in fan_bands:
+        for i in range(n_pts):
+            deg = d0 + (d1 - d0) * (i / max(1, n_pts - 1))
+            xm, ym = xy_m(polar_ft(WP3A_FT, r_ft, deg))
+            _add_area_light(
+                col_ceiling, f"DL_{tag}_{i:02d}", (xm, ym, z_fan),
+                energy=watts, kelvin=3200, shape="DISK", size=0.38, spread_deg=122.0,
+            )
+            counts["ceiling"] += 1
+
+    for i in range(5):
+        deg = 22.0 + (176.0 - 22.0) * (i / 4.0)
+        xm, ym = xy_m(polar_ft(WP_DESK_FT, 9.6, deg))
+        _add_area_light(
+            col_ceiling, f"DL_DrumIn_{i:02d}", (xm, ym, z_drum),
+            energy=34.0, kelvin=3100, shape="DISK", size=0.40, spread_deg=125.0,
+        )
+        counts["ceiling"] += 1
+
+    for i in range(6):
+        deg = 26.0 + (174.0 - 26.0) * (i / 5.0)
+        xm, ym = xy_m(polar_ft(WP_DESK_FT, 16.4, deg))
+        _add_area_light(
+            col_ceiling, f"DL_DrumOut_{i:02d}", (xm, ym, z_drum),
+            energy=30.0, kelvin=3100, shape="DISK", size=0.40, spread_deg=125.0,
+        )
+        counts["ceiling"] += 1
+
+    entry_pts_ft = [
+        (-13.5, -13.5, 34.0),
+        (-4.5, -15.0, 38.0),
+        (4.5, -15.0, 38.0),
+        (12.0, -11.5, 32.0),
+        (-13.0, -4.5, 34.0),
+        (10.5, -4.0, 32.0),
+    ]
+    for idx, (ex, ey, watts) in enumerate(entry_pts_ft):
+        xm, ym = xy_m((ex, ey))
+        _add_area_light(
+            col_ceiling, f"DL_Entry_{idx:02d}", (xm, ym, z_drum),
+            energy=watts, kelvin=3100, shape="DISK", size=0.46, spread_deg=130.0,
+        )
+        counts["ceiling"] += 1
+
+    ref_pts_ft = [
+        (-40.5, -12.0, 22.0),
+        (-31.5, -12.0, 22.0),
+        (-40.0, -2.5, 22.0),
+        (-28.0, -2.0, 22.0),
+    ]
+    for idx, (rx, ry, watts) in enumerate(ref_pts_ft):
+        xm, ym = xy_m((rx, ry))
+        _add_area_light(
+            col_ceiling, f"DL_Ref_{idx:02d}", (xm, ym, z_south),
+            energy=watts, kelvin=3100, shape="DISK", size=0.42, spread_deg=125.0,
+        )
+        counts["ceiling"] += 1
+
+    lounge_pts_ft = [
+        (26.0, 4.0, 26.0),
+        (38.0, 6.0, 28.0),
+        (38.0, 17.5, 28.0),
+        (40.0, 28.0, 28.0),
+    ]
+    for idx, (lx, ly, watts) in enumerate(lounge_pts_ft):
+        xm, ym = xy_m((lx, ly))
+        _add_area_light(
+            col_ceiling, f"DL_Lounge_{idx:02d}", (xm, ym, z_south),
+            energy=watts, kelvin=3150, shape="DISK", size=0.42, spread_deg=125.0,
+        )
+        counts["ceiling"] += 1
+
+    # 2. Lights_Carrel_And_Bookcase
+    carrel_bays = [
+        ("BayAB", WP4_FT, WP5_FT),
+        ("BayBC", WP5_FT, WP6_FT),
+        ("BayCD", WP6_FT, WP8_FT),
+        ("BayDE", WP8_FT, WP10_FT),
+    ]
+    for btag, p0, p1 in carrel_bays:
+        vx, vy = p1[0] - p0[0], p1[1] - p0[1]
+        bay_len_ft = math.hypot(vx, vy)
+        ux, uy = vx / bay_len_ft, vy / bay_len_ft
+        nx, ny = uy, -ux
+        ang = math.atan2(uy, ux)
+        mid_x = 0.5 * (p0[0] + p1[0]) + nx * 3.2
+        mid_y = 0.5 * (p0[1] + p1[1]) + ny * 3.2
+        xm, ym = xy_m((mid_x, mid_y))
+        strip_len_m = (bay_len_ft * 0.72) * FT_TO_M
+        _add_area_light(
+            col_carrel, f"CarrelCove_{btag}", (xm, ym, Z_L3_M + 2.06),
+            energy=52.0, kelvin=3100, shape="RECTANGLE",
+            size=strip_len_m, size_y=0.18, spread_deg=115.0,
+            rot_euler=(0.0, 0.0, ang),
+        )
+        counts["carrel"] += 1
+
+    l3_stack_aisles = [
+        (161.5, 50.5, 71.5),
+        (155.5, 50.5, 71.5),
+        (149.6, 50.5, 71.5),
+        (130.4, 50.5, 70.5),
+        (124.0, 50.5, 71.5),
+        (117.6, 50.5, 71.5),
+        (111.2, 50.5, 70.5),
+        (91.8, 50.5, 71.5),
+        (85.8, 50.5, 73.5),
+        (79.8, 50.5, 74.5),
+        (73.8, 50.5, 74.5),
+        (56.0, 52.5, 76.5),
+        (51.0, 52.5, 76.5),
+        (46.0, 52.5, 75.5),
+    ]
+    for idx, (deg, r0, r1) in enumerate(l3_stack_aisles):
+        r_mid = 0.5 * (r0 + r1)
+        xm, ym = xy_m(polar_ft(WP3A_FT, r_mid, deg))
+        len_m = (r1 - r0) * FT_TO_M
+        _add_area_light(
+            col_carrel, f"L3_StackStrip_{idx:02d}", (xm, ym, Z_L3_M + 2.38),
+            energy=30.0, kelvin=3200, shape="RECTANGLE",
+            size=len_m, size_y=0.22, spread_deg=112.0,
+            rot_euler=(0.0, 0.0, math.radians(deg)),
+        )
+        counts["carrel"] += 1
+
+    n_mezz_segs = 8
+    m_d0, m_d1 = 48.0, 156.0
+    for idx in range(n_mezz_segs):
+        deg = m_d0 + (m_d1 - m_d0) * ((idx + 0.5) / n_mezz_segs)
+        xm, ym = xy_m(polar_ft(WP3A_FT, 23.2, deg))
+        arc_len_m = (23.2 * math.radians((m_d1 - m_d0) / n_mezz_segs) * 0.90) * FT_TO_M
+        _add_area_light(
+            col_carrel, f"MezzBookwallCove_{idx:02d}", (xm, ym, -0.24),
+            energy=18.0, kelvin=2950, shape="RECTANGLE",
+            size=arc_len_m, size_y=0.16, spread_deg=115.0,
+            rot_euler=(0.0, 0.0, math.radians(deg + 90.0)),
+        )
+        counts["carrel"] += 1
+
+    l2_strips = [
+        (65.0, 34.5, 51.0), (77.0, 34.5, 51.0), (89.0, 34.5, 51.0),
+        (101.0, 34.5, 51.0), (113.0, 34.5, 51.0), (125.0, 34.5, 51.0),
+        (137.0, 34.5, 51.0), (149.0, 36.0, 52.0),
+        (54.0, 58.0, 76.0), (82.0, 57.0, 72.0), (118.0, 57.0, 72.0), (154.0, 57.0, 72.0),
+    ]
+    for idx, (deg, r0, r1) in enumerate(l2_strips):
+        r_mid = 0.5 * (r0 + r1)
+        xm, ym = xy_m(polar_ft(WP3A_FT, r_mid, deg))
+        len_m = (r1 - r0) * FT_TO_M
+        _add_area_light(
+            col_carrel, f"L2_StackStrip_{idx:02d}", (xm, ym, Z_L2_M + 2.22),
+            energy=26.0, kelvin=3200, shape="RECTANGLE",
+            size=len_m, size_y=0.20, spread_deg=118.0,
+            rot_euler=(0.0, 0.0, math.radians(deg)),
+        )
+        counts["carrel"] += 1
+
+    # 3. Lights_Mushroom_And_Fixtures
+    for idx, (cid, tx, ty, tz, rot) in enumerate(lamp_instances):
+        local_r = 0.44 if cid == "aalto_parapet_lamp" else 0.425
+        wx = tx + local_r * math.cos(rot)
+        wy = ty + local_r * math.sin(rot)
+        wz = tz + 1.252
+        _add_area_light(
+            col_fixtures, f"Lamp_{cid}_{idx:02d}", (wx, wy, wz),
+            energy=11.0, kelvin=2850, shape="DISK", size=0.22, spread_deg=135.0,
+        )
+        counts["fixtures"] += 1
+
+    for idx in range(6):
+        deg = 36.0 + (164.0 - 36.0) * (idx / 5.0)
+        xm, ym = xy_m(polar_ft(WP_DESK_FT, 19.6, deg))
+        _add_area_light(
+            col_fixtures, f"DrumCoveWash_{idx:02d}", (xm, ym, Z_DRUM_BOT_M + 0.02),
+            energy=26.0, kelvin=2950, shape="RECTANGLE",
+            size=1.8, size_y=0.20, spread_deg=135.0,
+            rot_euler=(0.0, 0.0, math.radians(deg + 90.0)),
+        )
+        counts["fixtures"] += 1
+
+    idx_l = 0
+    for lx in (-22.0, -9.2, 3.6):
+        for ly in (-45.0, -35.5, -26.5):
+            xm, ym = xy_m((lx, ly))
+            _add_area_light(
+                col_fixtures, f"LobbyRing_{idx_l:02d}", (xm, ym, Z_SOUTH_CEIL_M - 0.43),
+                energy=28.0, kelvin=3000, shape="DISK", size=0.45, spread_deg=130.0,
+            )
+            idx_l += 1
+            counts["fixtures"] += 1
+
+    aud_pendants = [
+        (29.0, -49.0), (38.0, -50.5), (30.5, -40.5),
+        (39.0, -41.5), (47.5, -41.0), (35.0, -32.5),
+        (44.0, -32.5), (52.0, -33.0), (45.0, -47.0),
+    ]
+    z_aud_emit = Z_LOBBY_M + 2.75 - 0.06
+    for idx, (px, py) in enumerate(aud_pendants):
+        xm, ym = xy_m((px, py))
+        _add_area_light(
+            col_fixtures, f"AudPendant_{idx:02d}", (xm, ym, z_aud_emit),
+            energy=28.0, kelvin=3000, shape="DISK", size=0.38, spread_deg=128.0,
+        )
+        counts["fixtures"] += 1
+
+    print(
+        f"[lights] Created toggleable Daytime_Lighting: "
+        f"ceiling={counts['ceiling']}, carrel/bookcase={counts['carrel']}, "
+        f"mushroom/fixtures={counts['fixtures']} (total={sum(counts.values())})"
+    )
+    return {
+        "root": root_col,
+        "ceiling": col_ceiling,
+        "carrel": col_carrel,
+        "fixtures": col_fixtures,
+    }
+
+
+def set_lighting_mode(
+    light_cols: dict[str, bpy.types.Collection],
+    mode: str = "day_all",
+    enabled_groups: set[str] | None = None,
+) -> None:
+    """Toggle interior artificial lighting cleanly across the 3 Outliner collections & emissive materials."""
+    is_on = mode.lower() in ("on", "day_all", "true", "1")
+    active = (
+        enabled_groups
+        if (is_on and enabled_groups is not None)
+        else ({"ceiling", "carrel", "fixtures"} if is_on else set())
+    )
+
+    for key in ("ceiling", "carrel", "fixtures"):
+        col = light_cols.get(key)
+        if col is None:
+            continue
+        hide = key not in active
+        col.hide_render = hide
+        col.hide_viewport = hide
+
+    for mat_name in ("lamp_glow", "lamp_glow_stack"):
+        mat = _MATERIAL_CACHE.get(mat_name) or bpy.data.materials.get(mat_name)
+        if mat is None or mat.node_tree is None:
+            continue
+        sw = mat.node_tree.nodes.get("LightPowerSwitch")
+        if sw is not None:
+            if mat_name == "lamp_glow_stack":
+                sw.inputs["Fac"].default_value = 1.0 if ("carrel" in active) else 0.0
+            else:
+                sw.inputs["Fac"].default_value = 1.0 if ("fixtures" in active or is_on) else 0.0
+
+
+# =============================================================================
+# SCENE ASSEMBLY, WORLD SKY & CAMERAS
+# =============================================================================
+
+
+def clear_scene() -> None:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    _MATERIAL_CACHE.clear()
+
+
+def setup_world_sky(scene: bpy.types.Scene):
+    """Create Blender 5.2 MULTIPLE_SCATTERING Nishita physical sky world with below-horizon mist."""
+    world = bpy.data.worlds.new("MountAngel_Sky")
+    if world.node_tree is None:
+        world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+
+    sky = nt.nodes.new("ShaderNodeTexSky")
+    sky.name = "NishitaSky"
+    sky.location = (-320, 140)
+    sky.sky_type = "MULTIPLE_SCATTERING"
+    sky.sun_disc = True
+    sky.sun_size = math.radians(0.545)
+    sky.sun_intensity = 1.0
+    sky.altitude = 150.0
+    sky.air_density = 1.0
+    sky.aerosol_density = 1.45
+    sky.ozone_density = 1.25
+    sky.ground_albedo = 0.38
+
+    bg_sky = nt.nodes.new("ShaderNodeBackground")
+    bg_sky.name = "SkyBackground"
+    bg_sky.location = (-40, 140)
+    bg_sky.inputs["Strength"].default_value = WORLD_SKY_STRENGTH
+    nt.links.new(sky.outputs["Color"], bg_sky.inputs["Color"])
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-740, -160)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep.location = (-540, -160)
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.location = (-340, -160)
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.clamp = True
+    mr.inputs["From Min"].default_value = -0.045
+    mr.inputs["From Max"].default_value = 0.006
+    mr.inputs["To Min"].default_value = 1.0
+    mr.inputs["To Max"].default_value = 0.0
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    lp.location = (-340, 340)
+
+    cam_below = nt.nodes.new("ShaderNodeMath")
+    cam_below.operation = "MULTIPLY"
+    cam_below.location = (-80, -100)
+    nt.links.new(mr.outputs["Result"], cam_below.inputs[0])
+    nt.links.new(lp.outputs["Is Camera Ray"], cam_below.inputs[1])
+
+    bg_mist = nt.nodes.new("ShaderNodeBackground")
+    bg_mist.name = "ValleyHorizonMist"
+    bg_mist.location = (-40, -280)
+    bg_mist.inputs["Color"].default_value = (0.64, 0.74, 0.84, 1.0)
+    bg_mist.inputs["Strength"].default_value = 1.65
+
+    mix_bg = nt.nodes.new("ShaderNodeMixShader")
+    mix_bg.location = (220, 40)
+    nt.links.new(cam_below.outputs["Value"], mix_bg.inputs["Fac"])
+    nt.links.new(bg_sky.outputs["Background"], mix_bg.inputs[1])
+    nt.links.new(bg_mist.outputs["Background"], mix_bg.inputs[2])
+
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    out.location = (440, 40)
+    nt.links.new(mix_bg.outputs["Shader"], out.inputs["Surface"])
+
+    scene.world = world
+    return (sky,), bg_sky
+
+
+def configure_cycles(
+    scene: bpy.types.Scene,
+    width: int,
+    height: int,
+    samples: int,
+    *,
+    adaptive_threshold: float = 0.035,
+    diffuse_bounces: int = 6,
+    max_bounces: int = 8,
+    transparent_max_bounces: int = 32,
+) -> None:
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = adaptive_threshold
+    scene.cycles.adaptive_min_samples = min(20, max(12, samples // 2))
+    if hasattr(scene.cycles, "use_light_tree"):
+        scene.cycles.use_light_tree = True
+
+    scene.cycles.use_denoising = True
+    with contextlib.suppress(AttributeError, TypeError, ValueError):
+        scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    with contextlib.suppress(AttributeError, TypeError, ValueError):
+        scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+
+    scene.cycles.max_bounces = max_bounces
+    scene.cycles.diffuse_bounces = diffuse_bounces
+    scene.cycles.glossy_bounces = 3
+    scene.cycles.transmission_bounces = 4
+    scene.cycles.volume_bounces = 0
+    scene.cycles.transparent_max_bounces = transparent_max_bounces
+    scene.cycles.sample_clamp_direct = 18.0
+    scene.cycles.sample_clamp_indirect = 10.0
+    scene.cycles.caustics_reflective = False
+    scene.cycles.caustics_refractive = False
+
+    scene.render.use_persistent_data = True
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    scene.render.image_settings.color_depth = "8"
+
+    try:
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Base Contrast"
+    except (AttributeError, TypeError, ValueError) as exc:
+        print(f"[warn] AgX fallback: {exc}")
+    scene.view_settings.exposure = 0.0
+    scene.view_settings.gamma = 1.0
+
+
+def import_mount_angel_scene(
+    scene: bpy.types.Scene,
+    *,
+    tree_mode: str = "hero",
+) -> tuple[dict, list[tuple[str, float, float, float, float]]]:
+    """Import componentized JSON manifest into organized Blender Collections + Approach D/C/B trees."""
+    t0 = time.perf_counter()
+    with open(MANIFEST_PATH, "r", encoding="utf-8") as fh:
+        manifest = json.load(fh)
+
+    palette = manifest.get("palette", [])
+
+    comp_meshes: dict[str, bpy.types.Mesh] = {}
+    for comp_meta in manifest.get("components", []):
+        cid = comp_meta["id"]
+        if cid == "unit_box" or cid.startswith(("tree_b_", "tree_c_")):
+            continue
+        cpath = SCENE_DIR / comp_meta["file"]
+        with open(cpath, "r", encoding="utf-8") as fh:
+            cdata = json.load(fh)
+        mesh = build_tri_soup_mesh(
+            name=f"Proto_{cid}",
+            pos_flat=cdata.get("opaque_pos", []),
+            nrm_flat=cdata.get("opaque_nrm", []),
+            col_flat=cdata.get("opaque_col", []),
+            alpha_mode_default="opaque",
+            layer_hint=cid,
+        )
+        if mesh is not None:
+            comp_meshes[cid] = mesh
+
+    stats = {"layers": 0, "objects": 0, "linked_instances": 0, "unit_boxes": 0, "trees": 0}
+    lamp_instances: list[tuple[str, float, float, float, float]] = []
+
+    for layer_meta in manifest.get("layers", []):
+        lname = layer_meta["name"]
+        if lname in SKIP_LAYERS or lname == "9_Campus_Trees":
+            continue
+        lpath = SCENE_DIR / layer_meta["file"]
+        with open(lpath, "r", encoding="utf-8") as fh:
+            ldata = json.load(fh)
+
+        col = bpy.data.collections.new(lname)
+        scene.collection.children.link(col)
+        stats["layers"] += 1
+
+        if ldata.get("opaque_pos"):
+            omesh = build_tri_soup_mesh(
+                name=f"{lname}_Opaque",
+                pos_flat=ldata["opaque_pos"],
+                nrm_flat=ldata["opaque_nrm"],
+                col_flat=ldata["opaque_col"],
+                alpha_mode_default="opaque",
+                layer_hint=lname,
+            )
+            if omesh is not None:
+                oobj = bpy.data.objects.new(f"{lname}_Opaque", omesh)
+                oobj.shadow_terminator_geometry_offset = 0.08
+                oobj.shadow_terminator_shading_offset = 0.05
+                col.objects.link(oobj)
+                stats["objects"] += 1
+
+        if ldata.get("trans_pos"):
+            tmesh = build_tri_soup_mesh(
+                name=f"{lname}_Glass",
+                pos_flat=ldata["trans_pos"],
+                nrm_flat=ldata["trans_nrm"],
+                col_flat=ldata["trans_col"],
+                alpha_mode_default="glass",
+                layer_hint=lname,
+            )
+            if tmesh is not None:
+                tobj = bpy.data.objects.new(f"{lname}_Glass", tmesh)
+                col.objects.link(tobj)
+                stats["objects"] += 1
+
+        instances_map = ldata.get("instances") or {}
+        for cid, items in instances_map.items():
+            if not items:
+                continue
+            if cid == "unit_box":
+                bmesh = build_batched_unit_boxes_mesh(
+                    name=f"{lname}_Stacks_Batched",
+                    items=items,
+                    palette=palette,
+                )
+                if bmesh is not None:
+                    bobj = bpy.data.objects.new(f"{lname}_Stacks_Batched", bmesh)
+                    col.objects.link(bobj)
+                    stats["objects"] += 1
+                    stats["unit_boxes"] += len(items)
+            elif cid in comp_meshes:
+                proto = comp_meshes[cid]
+                for idx, it in enumerate(items):
+                    tx, ty, tz = float(it[0]), float(it[1]), float(it[2])
+                    rot = float(it[3]) if len(it) >= 4 else 0.0
+                    sx = float(it[4]) if len(it) >= 7 else 1.0
+                    sy = float(it[5]) if len(it) >= 7 else 1.0
+                    sz = float(it[6]) if len(it) >= 7 else 1.0
+                    iobj = bpy.data.objects.new(f"{lname}_{cid}_{idx:03d}", proto)
+                    iobj.location = (tx, ty, tz)
+                    iobj.rotation_euler = (0.0, 0.0, rot)
+                    iobj.scale = (sx, sy, sz)
+                    col.objects.link(iobj)
+                    stats["linked_instances"] += 1
+                    if cid in ("aalto_parapet_lamp", "aalto_linear_parapet_lamp"):
+                        lamp_instances.append((cid, tx, ty, tz, rot))
+
+    # Populate Approach D (hero), C (cards), or B (maquette) trees from `campus_trees_meta.json`
+    n_trees = populate_cycles_campus_trees(scene, tree_mode=tree_mode)
+    if n_trees > 0:
+        stats["layers"] += 1
+        stats["trees"] = n_trees
+
+    stats["import_sec"] = round(time.perf_counter() - t0, 2)
+    stats["materials"] = len(_MATERIAL_CACHE)
+    return stats, lamp_instances
+
+
+def set_camera_from_orbit(
+    cam_obj: bpy.types.Object,
+    target: tuple[float, float, float],
+    yaw: float,
+    pitch: float,
+    dist: float,
+    fov_deg: float,
+) -> tuple[mathutils.Vector, mathutils.Euler]:
+    """Place a Blender camera from exact WebGL2 orbit math (Z-up, vertical FOV)."""
+    tx, ty, tz = target
+    cp = math.cos(pitch)
+    sp = math.sin(pitch)
+    eye = mathutils.Vector(
+        (
+            tx + dist * cp * math.cos(yaw),
+            ty + dist * cp * math.sin(yaw),
+            tz + dist * sp,
+        )
+    )
+    tgt = mathutils.Vector((tx, ty, tz))
+    direction = (tgt - eye).normalized()
+    euler = direction.to_track_quat("-Z", "Y").to_euler()
+
+    cam_obj.location = eye
+    cam_obj.rotation_euler = euler
+    cam_obj.data.lens_unit = "FOV"
+    cam_obj.data.sensor_fit = "VERTICAL"
+    cam_obj.data.angle = math.radians(fov_deg)
+    cam_obj.data.clip_start = 0.08
+    cam_obj.data.clip_end = 1500.0
+    return eye, euler
+
+
+def create_preset_cameras(scene: bpy.types.Scene) -> dict[int, bpy.types.Object]:
+    cam_col = bpy.data.collections.new("Cameras")
+    scene.collection.children.link(cam_col)
+
+    cameras: dict[int, bpy.types.Object] = {}
+    for shot in SHOWCASE_SHOTS:
+        cam_data = bpy.data.cameras.new(shot["cam_name"])
+        cam_obj = bpy.data.objects.new(shot["cam_name"], cam_data)
+        set_camera_from_orbit(
+            cam_obj,
+            shot["target"],
+            shot["yaw"],
+            shot["pitch"],
+            shot["dist"],
+            shot["fov"],
+        )
+        cam_col.objects.link(cam_obj)
+        cameras[shot["id"]] = cam_obj
+
+    return cameras
+
+
+def apply_shot_lighting(scene: bpy.types.Scene, sky_nodes, shot: dict) -> tuple[float, float]:
+    elev_rad, az_rad = solar_angles_at(shot["sun_doy"], shot["sun_hour"])
+    for sn in sky_nodes:
+        sn.sun_elevation = elev_rad
+        sn.sun_rotation = az_rad
+    scene.view_settings.exposure = shot["exposure"]
+    return math.degrees(elev_rad), math.degrees(az_rad)
+
+
+# =============================================================================
+# CLI ENTRYPOINT
+# =============================================================================
+
+
+def parse_args() -> argparse.Namespace:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(description="Render Mount Angel Abbey Library in Blender 5.2 Cycles.")
+    parser.add_argument("--shots", default="1,2,3,4", help="Comma-separated shot IDs (1..5)")
+    parser.add_argument("--samples", type=int, default=64, help="Cycles max adaptive samples")
+    parser.add_argument("--width", type=int, default=1280, help="Render width in pixels")
+    parser.add_argument("--height", type=int, default=720, help="Render height in pixels")
+    parser.add_argument("--lights", default="day_all", choices=["on", "off", "day_all"], help="Interior artificial lighting mode")
+    parser.add_argument("--light-groups", default="ceiling,carrel,fixtures", help="Enabled light groups when lights are on")
+    parser.add_argument("--trees", default="hero", choices=["hero", "cards", "maquette", "off"], help="Campus tree mode (default: Approach D hero)")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for PNGs & .blend")
+    parser.add_argument("--suffix", default="", help="Optional suffix appended before .png")
+    parser.add_argument("--skip-save", action="store_true", help="Skip saving .blend file")
+    parser.add_argument("--exp-overrides", default="", help="Optional id:exp pairs, e.g. '1:0.6,3:1.2'")
+    return parser.parse_args(argv)
+
+
+def main() -> None:
+    args = parse_args()
+    out_dir: Path = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    blend_path = out_dir / "mount_angel_cycles.blend"
+
+    shot_ids = [int(s.strip()) for s in args.shots.split(",") if s.strip()]
+    exp_overrides: dict[int, float] = {}
+    if args.exp_overrides.strip():
+        for pair in args.exp_overrides.split(","):
+            k, v = pair.split(":")
+            exp_overrides[int(k.strip())] = float(v.strip())
+
+    clear_scene()
+    scene = bpy.context.scene
+    configure_cycles(scene, args.width, args.height, args.samples)
+    sky_nodes, _ = setup_world_sky(scene)
+
+    stats, lamp_instances = import_mount_angel_scene(scene, tree_mode=args.trees)
+    print(
+        f"[import] {stats['layers']} layers, {stats['objects']} mesh objs, "
+        f"{stats['linked_instances']} linked component instances, "
+        f"{stats['unit_boxes']} batched unit_boxes, {stats['trees']} trees ({args.trees}), "
+        f"{stats['materials']} materials in {stats['import_sec']:.2f}s"
+    )
+
+    light_cols = create_daytime_lighting(scene, lamp_instances)
+    enabled_groups = {g.strip() for g in args.light_groups.split(",") if g.strip()}
+    set_lighting_mode(light_cols, mode=args.lights, enabled_groups=enabled_groups)
+
+    cameras = create_preset_cameras(scene)
+    scene.camera = cameras[1]
+    apply_shot_lighting(scene, sky_nodes, SHOWCASE_SHOTS[0])
+
+    if not args.skip_save:
+        bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+        blend_mb = blend_path.stat().st_size / (1024 * 1024)
+        print(f"[save] {blend_path} ({blend_mb:.2f} MB) [lights={args.lights}, trees={args.trees}]")
+
+    total_t0 = time.perf_counter()
+    for shot in SHOWCASE_SHOTS:
+        sid = shot["id"]
+        if sid not in shot_ids:
+            continue
+        shot_cfg = dict(shot)
+        if sid in exp_overrides:
+            shot_cfg["exposure"] = exp_overrides[sid]
+
+        scene.camera = cameras[sid]
+        elev_deg, az_deg = apply_shot_lighting(scene, sky_nodes, shot_cfg)
+
+        stem = Path(shot_cfg["filename"]).stem
+        out_png = out_dir / f"{stem}{args.suffix}.png"
+        scene.render.filepath = str(out_png)
+
+        t0 = time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        dt = time.perf_counter() - t0
+        print(
+            f"[render] Shot {sid} ({shot_cfg['preset']}, lights={args.lights}, trees={args.trees}) -> {out_png.name} "
+            f"| sun alt={elev_deg:.1f} deg az={az_deg:.1f} deg exp={shot_cfg['exposure']:+.2f} "
+            f"| {dt:.1f}s"
+        )
+
+    print(f"[done] Total render wall time: {time.perf_counter() - total_t0:.1f}s")
+
+
+if __name__ == "__main__":
+    main()

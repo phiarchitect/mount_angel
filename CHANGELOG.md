@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.11.0] - 2026-12-05
+
+### Added
+- **Hybrid `C + B + D` Isotropic Architectural Tree Pipeline** (`ingetrazo_3d/components/tree_prototypes.py`, `campus_trees.py`, `scripts/generate_foliage_atlas.py`, `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, `docs/library-3d.js`):
+  - Replaced baked flat-faceted polyhedral trees (`3.32 MB` `9_Campus_Trees.json`) with **hardware-instanced isotropic canonical prototypes** across all 52 surveyed Mount Angel Abbey specimens (`Giant Sequoia`, `Cedar of Lebanon`, `Copper Beech`, `Oregon White Oak`), shrinking `9_Campus_Trees.json` to **`5.9 KB`** (`104` paired instances) and total WebGL2 payload to **`19.77 MB`**.
+  - **WebGL2 `Solid` Mode (Approach C — `tree_c_*`)**: 4 hardware-instanced 3D branch skeletons + cupped 4-triangle arched botanical sprig cards sampling one shared `1024×1024` procedural RGBA atlas (`foliage_atlas.webp`, `173.2 KB`), with `uFoliageAtlas` (`TEXTURE1`), `uUseAlphaTest`, per-instance natural tonal variation, backlit leaf translucency, and **perforated dappled solar shadows** in the `4096×4096` shadow map.
+  - **WebGL2 `Ghost` Mode (`T` hotkey) & Native `.igz`/`.obj` (Approach B — `tree_b_*`)**: 4 hardware-instanced museum frosted-celadon Aalto-curve contour-wafer maquettes on continuous turned-walnut armatures (`53,668` closed 2-manifold `.igz` faces, strict `unpaired = 0`, wired cleanly into `library-3d.js` Pass 4B + subtle contour edges).
+  - **Blender 5.2 Cycles Hero Swaps (Approach D)**: exported `docs/overlays/scene/campus_trees_meta.json` (`12 KB`) so Cycles automatically swaps the 52 trees for 8 linked-datablock botanical hero variants (`2`/species, 3-level 3D skeletons + `240–310` sprigs/tree) with zero browser transfer overhead.
+- **Toggleable Interior Daytime Artificial Lighting (`💡 Lights [L]`)** (`docs/library-3d.html`, `docs/library-3d.js`, `roof_and_skylights.py`, `level3_reading_room.py`):
+  - Added concentric circular recessed ceiling downlights matching Reflected Ceiling Plan `10-a10`, continuous warm under-sill perimeter carrel cove strips along all 4 North bays, and integrated top linear light bars on shaded outer-flank Level 3 stacks (Bays A–B, D–E & East Diagonal).
+  - Wired the **`💡 Lights: On/Off [L]`** toolbar button, `L` hotkey, `?lights=1|0` URL parameter, and `uLightsOn` shader uniform into `library-3d.js`.
+- **Blender 5.2 Cycles Path-Tracing & PCHIP Video Choreography Pipeline** (`scripts/render_blender_cycles.py`, `scripts/render_blender_video.py`):
+  - Promoted the standalone Cycles architectural renderer (fast NumPy WebGL2 JSON importer, `61` procedural PBR materials, `MULTIPLE_SCATTERING` Nishita sky matched 1:1 to `library-3d.js` 45.068° N ephemeris, `150` toggleable daytime interior `AREA` lights in 3 Outliner collections, and `--trees hero|cards|maquette|off`) plus the Fritsch-Carlson PCHIP video choreography & ffmpeg MP4 driver (`--clips A,B,C --encode`). Added `*.blend` and `renders_blender/` to `.gitignore`.
+
+### Fixed
+- **Vestibule 316 Relocated Inside Lobby 317** (`envelope_and_south_wing.py`, `south_wing_interiors.py`, `level3_reading_room.py`): removed the projecting exterior vestibule box beneath the South canopy; outer 3 single entrance doors now sit flush on Grid 2 (`Y = -51'-8"`), interior glass Vestibule 316 projects inward `7'-6"` inside Lobby 317 with 2 ceiling downlights, flanking South Lobby walls opened into full-height bronze picture windows over birch-capped sills, and Lobby tiered ring luminaires aligned cleanly clear of skylights and vestibule.
+- **Flush & Seamless Circular Skylight Wells** (`roof_and_skylights.py`): removed downward-protruding plaster collars (`z_s_ceil - 0.14`); all 12 South Wing skylights and 2 drum skylights now rise seamlessly (`smooth: True`) upward from the flush ceiling plane.
+- **Floating Pipe-Mounted Curved Desks & Wrap-Around Pipe Railings** (`primitives.py`, `level3_reading_room.py`, `lower_levels.py`): lowered Level 3 & Mezzanine parapets to `2'-0 1/2"` (`+0.63 m`) + birch cap so the curved reading desks and curved birch guard/lamp rail float cleanly on upgraded white tubular pipe brackets (`add_counter_wall_bracket`, outer riser capped flush beneath the desk); added 180° hairpin bronze stair handrail U-loops (`add_stepped_stair_ft`), radial return elbows on `add_tubular_arc_railing_ft`, and Aalto's sculptural ~210° semicircular bronze collar wrapping round column `Well_1_WNW` plus East switchback return.
+- **Rebuilt Watertight 3D Scene** (`ingetrazo_3d/mount_angel_library.{igz,obj,mtl}`, `docs/overlays/library_3d_scene.json`): `315,225` total faces across 10 layers (**strict `unpaired = 0`** across all architectural layers and `9_Campus_Trees`), `22,071` WebGL2 hardware instances (`19.77 MB` bundle).
+
+---
+
 ## [0.10.1] - 2026-12-05
 
 ### Fixed

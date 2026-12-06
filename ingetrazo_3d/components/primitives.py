@@ -819,13 +819,47 @@ def add_stepped_stair_ft(
                     add_quad(mesh, q_b0, p_b0, p_b1, q_b1, mat)
 
         # Tubular dark-bronze handrail on short standoff posts (or horizontal wall brackets on wall_side)
-        add_polytube_m(
-            mesh,
-            [(r_mid0[0], r_mid0[1], z_top_m + 0.89), (r_mid1[0], r_mid1[1], z_bot_m + 0.89)],
-            0.019,
-            rail_mat,
-            sides=8,
-        )
+        # On multi-flight stairs (n_steps >= 6), finish open balustrades with Aalto's 180° hairpin U-return loops
+        # wrapping around the birch-capped stair cheek nose (`22-a22` Det. 1, `MZ-05`, `MZ-06`).
+        if not is_wall and n_steps >= 6:
+            # Smooth sloped rail + curved 180° hairpin U-loops at both top and bottom cheek ends
+            ux_m, uy_m = ux, uy
+            out_x, out_y = nx * side, ny * side  # points toward outside of stair cheek
+            r_u = 0.095  # 3.75" hairpin loop radius
+            # Top end hairpin U-return wrapping downward/outward around cheek nose
+            t0_x, t0_y, t0_z = r_mid0[0], r_mid0[1], z_top_m + 0.89
+            b0_x, b0_y, b0_z = r_mid1[0], r_mid1[1], z_bot_m + 0.89
+            rail_pts: list[tuple[float, float, float]] = []
+            # Top return anchored into cheek nose -> 180° bend up onto sloped run
+            for k_u in range(7):
+                ang_u = math.pi * (k_u / 6.0)  # 0 = lower return, pi = upper rail
+                d_along = -0.14 - r_u * math.sin(ang_u)
+                dz_u = -r_u * (1.0 + math.cos(ang_u))
+                rail_pts.append((t0_x + ux_m * d_along, t0_y + uy_m * d_along, t0_z + dz_u))
+            rail_pts.append((t0_x, t0_y, t0_z))
+            rail_pts.append((b0_x, b0_y, b0_z))
+            # Bottom return curving 180° forward around lower stair cheek nose (`MZ-05`)
+            for k_u in range(1, 7):
+                ang_u = math.pi * (k_u / 6.0)
+                d_along = 0.14 + r_u * math.sin(ang_u)
+                dz_u = -r_u * (1.0 - math.cos(ang_u))
+                rail_pts.append((b0_x + ux_m * d_along, b0_y + uy_m * d_along, b0_z + dz_u))
+            # Return horizontal stub back into cheek front nose
+            rail_pts.append((b0_x - ux_m * 0.04, b0_y - uy_m * 0.04, b0_z - 2.0 * r_u))
+            add_polytube_m(mesh, rail_pts, 0.020, rail_mat, sides=8)
+            # Also cap vertical front nose of cheek wall in birch (`MZ-05`)
+            nose_cx = p_bot_ft[0] + ux * 0.04 + nx * (off - side * 0.11)
+            nose_cy = p_bot_ft[1] + uy * 0.04 + ny * (off - side * 0.11)
+            add_oriented_box_ft(mesh, (nose_cx, nose_cy), 0.10, 0.24, ang_deg, z_bot_m - 0.02, z_bot_m + 0.59, MATERIALS["birch_wood"])
+            _ = (out_x, out_y)
+        else:
+            add_polytube_m(
+                mesh,
+                [(r_mid0[0], r_mid0[1], z_top_m + 0.89), (r_mid1[0], r_mid1[1], z_bot_m + 0.89)],
+                0.019,
+                rail_mat,
+                sides=8,
+            )
         n_posts = max(3, int(L / 4.2) + 1)
         w_nx, w_ny = nx * side, ny * side
         for p_idx in range(n_posts):
@@ -1039,10 +1073,12 @@ def add_tubular_arc_railing_ft(
     deg1: float,
     z_floor_m: float,
     post_step_deg: float = 9.6,
+    wrap_ends: bool = True,
 ):
     """
     Build Alvar Aalto's open 3-rail dark-bronze tubular steel guardrail (`Angel-090508`, `mezzaninestairsweb`):
-    slender vertical posts + heavy top handrail (+0.91 m) + two horizontal mid-rails (+0.61 m, +0.32 m).
+    slender vertical posts + heavy top handrail (+0.91 m) + two horizontal mid-rails (+0.61 m, +0.32 m),
+    with smooth curved end-return pipe loops tying cleanly into the flanking stair cheeks/walls.
     """
     if deg0 > deg1:
         deg0, deg1 = deg1, deg0
@@ -1057,6 +1093,18 @@ def add_tubular_arc_railing_ft(
 
     for z_rel, r_tube in ((0.91, 0.020), (0.61, 0.011), (0.32, 0.011)):
         pts_3d = [(x, y, z_floor_m + z_rel) for x, y in arc_xy_m]
+        if wrap_ends:
+            # Smooth radial outward-and-down return elbows at both railing ends (`22-a22` & `RF-07`)
+            r_end0 = math.radians(deg0)
+            r_end1 = math.radians(deg1)
+            ret_m = 0.28
+            p0 = pts_3d[0]
+            p1 = pts_3d[-1]
+            pts_3d = [
+                (p0[0] + ret_m * math.cos(r_end0), p0[1] + ret_m * math.sin(r_end0), p0[2]),
+                *pts_3d,
+                (p1[0] + ret_m * math.cos(r_end1), p1[1] + ret_m * math.sin(r_end1), p1[2]),
+            ]
         add_polytube_m(mesh, pts_3d, r_tube, rail_mat, sides=8)
 
     n_posts = max(2, round((deg1 - deg0) / post_step_deg))
@@ -1243,7 +1291,15 @@ def add_counter_wall_bracket(
     *,
     _baking_proto: bool = False,
 ):
-    """White painted steel wall T-bracket supporting the cantilevered reading counters (`IMG_5143`, `Angel-090508`)."""
+    """
+    White-painted tubular steel pipe bracket supporting Aalto's FLOATING cantilevered reading desk
+    plane above the parapet wall (`Sheet 22-a22 Det. 3: TYP. COUNTER DET.`, `IMG_5143`, `IMG_5145`, `MZ-08/10`):
+      - Reader-side vertical 3/4" Ø steel pipe drop + two horizontal wall-anchor standoff lugs
+      - Horizontal steel support arm running cleanly under the floating desk (+0.715 m) all the way
+        across the parapet top
+      - Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -> +0.725 m)
+        plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -> +0.86 m).
+    """
     start_idx = len(mesh.faces)
     rad = math.radians(deg)
     urx, ury = math.cos(rad), math.sin(rad)
@@ -1251,24 +1307,58 @@ def add_counter_wall_bracket(
     ox, oy = xy_m((center_ft[0] + r_inner_wall_ft * urx, center_ft[1] + r_inner_wall_ft * ury))
     white_mat = MATERIALS["lamp_white"]
 
-    # Vertical post + cantilevered horizontal under-counter support arm
+    # 1. Reader-side vertical drop pipe + cantilevered horizontal under-desk support bar spanning over parapet
     add_polytube_m(
         mesh,
         [
-            (ox + 0.035 * sx, oy + 0.035 * sy, z_floor_m + 0.16),
-            (ox + 0.035 * sx, oy + 0.035 * sy, z_floor_m + 0.685),
-            (ox + 0.480 * sx, oy + 0.480 * sy, z_floor_m + 0.685),
+            (ox + 0.042 * sx, oy + 0.042 * sy, z_floor_m + 0.18),
+            (ox + 0.042 * sx, oy + 0.042 * sy, z_floor_m + 0.705),
+            (ox + 0.560 * sx, oy + 0.560 * sy, z_floor_m + 0.705),
         ],
-        0.011,
+        0.012,
         white_mat,
-        sides=6,
+        sides=8,
     )
-    # Two horizontal wall-mounting lugs bolted to parapet plaster (`IMG_5143`)
-    for z_lug in (0.20, 0.48):
+    # Continuation of horizontal bar back across the parapet gap to the outer birch guard rail
+    add_polytube_m(
+        mesh,
+        [
+            (ox - 0.160 * sx, oy - 0.160 * sy, z_floor_m + 0.705),
+            (ox + 0.042 * sx, oy + 0.042 * sy, z_floor_m + 0.705),
+        ],
+        0.012,
+        white_mat,
+        sides=8,
+    )
+    # 2. Vertical pipe riser anchored into the lowered parapet wall cap supporting the floating desk plane (`22-a22` Det. 3)
+    add_polytube_m(
+        mesh,
+        [
+            (ox - 0.095 * sx, oy - 0.095 * sy, z_floor_m + 0.640),
+            (ox - 0.095 * sx, oy - 0.095 * sy, z_floor_m + 0.725),
+        ],
+        0.013,
+        white_mat,
+        sides=8,
+    )
+    # 3. Outer well-side vertical standoff pipe supporting the floating desk & curved birch rail (`MZ-08`)
+    #    Stops cleanly flush beneath the floating desk/rail (`+0.735 m`) so it never pokes through the linoleum top!
+    add_polytube_m(
+        mesh,
+        [
+            (ox - 0.165 * sx, oy - 0.165 * sy, z_floor_m + 0.640),
+            (ox - 0.165 * sx, oy - 0.165 * sy, z_floor_m + 0.735),
+        ],
+        0.012,
+        white_mat,
+        sides=8,
+    )
+    # 4. Two horizontal wall-mounting standoff pipes bolted to reader-side parapet plaster (`IMG_5143`, `22-a22` Det. 3)
+    for z_lug in (0.22, 0.48):
         add_polytube_m(
             mesh,
-            [(ox, oy, z_floor_m + z_lug), (ox + 0.038 * sx, oy + 0.038 * sy, z_floor_m + z_lug)],
-            0.009,
+            [(ox, oy, z_floor_m + z_lug), (ox + 0.045 * sx, oy + 0.045 * sy, z_floor_m + z_lug)],
+            0.010,
             white_mat,
             sides=6,
         )
