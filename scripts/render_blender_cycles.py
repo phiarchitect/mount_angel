@@ -13,8 +13,8 @@ Features:
       * `cards`    (Approach C): 4 WebGL2-parity alpha-cutout botanical sprig prototypes.
       * `maquette` (Approach B): 4 museum frosted-celadon contour-wafer maquette prototypes.
       * `off`      : No campus trees.
-  - Blender 5.2 MULTIPLE_SCATTERING Nishita sky with exact 45.068 deg N solar ephemeris
-    and Willamette Valley below-horizon camera mist
+  - Blender 5.2 MULTIPLE_SCATTERING Nishita sky with exact 45.0579 deg N solar ephemeris
+    (Plan/Reference North +26.81 deg CW from True North) and Willamette Valley below-horizon camera mist
   - Toggleable Daytime Architectural Artificial Lighting organized into 3 Outliner Collections:
       * Lights_Ceiling_Downlights    (Reflected Ceiling Plan 10-a10 concentric fan, drum, entry, ref, lounge)
       * Lights_Carrel_And_Bookcase   (North carrel under-sill coves, L3 radial stack aisles, Mezz cove, L2 stacks)
@@ -61,10 +61,17 @@ SKIP_LAYERS = {"0_Regulating_Grid", "8_PreConstruction_Hill"}
 
 FT_TO_M = 0.3048
 
-# Mount Angel Abbey latitude (45.068 deg N)
-LAT_RAD = math.radians(45.068)
+# Mount Angel Abbey Library exact coordinates (45.0579 deg N, 122.7755 deg W)
+# Archival Sheet 02-A2 & surveyed ortho-aerial: Plan/Reference North (+Y) sits
+# 26.81 deg CW (NNE) from True North, so True North lies 26.81 deg CCW of +Y.
+LAT_DEG = 45.0579
+LAT_RAD = math.radians(LAT_DEG)
 SIN_LAT = math.sin(LAT_RAD)
 COS_LAT = math.cos(LAT_RAD)
+REF_NORTH_CW_DEG = 26.81
+REF_NORTH_CW_RAD = math.radians(REF_NORTH_CW_DEG)
+COS_REF_N = math.cos(REF_NORTH_CW_RAD)
+SIN_REF_N = math.sin(REF_NORTH_CW_RAD)
 
 # Working Points & Elevations (from src/phiarchitect/mountangel/vectors.py, in feet)
 WP3A_FT = (1.6119, 3.3859)      # (+1'-7 3/8", +3'-4 5/8") concentric Reading Well & Fan hub
@@ -81,7 +88,7 @@ Z_MEZZ_M = -5.3333 * FT_TO_M            # -1.626 m
 Z_L2_M = -14.0 * FT_TO_M                # -4.267 m
 Z_SOUTH_CEIL_M = 10.4583 * FT_TO_M      # +3.188 m
 Z_FAN_CEIL_M = 11.3333 * FT_TO_M        # +3.454 m
-Z_DRUM_BOT_M = 2.92                     # Slatted wood drum underside
+Z_DRUM_BOT_M = 2.820                    # Slatted wood drum underside (`10-a10`, `RF-07`, `CD-04/05`)
 
 # Physical sky strength scale (0.20 keeps exposures near -1.6..+1.0 and light Watts intuitive)
 WORLD_SKY_STRENGTH = 0.20
@@ -273,22 +280,30 @@ def kelvin_to_linear_rgb(kelvin: float) -> tuple[float, float, float]:
 
 def solar_angles_at(doy: float, solar_hour: float) -> tuple[float, float]:
     """
-    Match docs/library-3d.js `solarVectorAt(doy, solarHour)` for 45.068 deg N.
-    Returns (elevation_rad, azimuth_cw_from_north_rad) mapping 1:1 to
-    Blender 5.2 MULTIPLE_SCATTERING ShaderNodeTexSky (sun_elevation, sun_rotation).
+    Match docs/library-3d.js `solarVectorAt(doy, solarHour)` for Mount Angel Abbey Library
+    (45.0579 deg N, 122.7755 deg W) with Plan/Reference North (+Y) rotated 26.81 deg CW (NNE)
+    from True North.
+
+    Returns (elevation_rad, sun_rotation_rad) mapping 1:1 to Blender 5.2 MULTIPLE_SCATTERING
+    ShaderNodeTexSky (where sun_rotation=0 points along +Y and increases CW: +90 deg -> +X,
+    +180 deg -> -Y, +270 deg -> -X).
     """
     decl = math.radians(23.44) * math.sin((2.0 * math.pi * (doy - 81.0)) / 365.0)
     ha = math.radians((solar_hour - 12.0) * 15.0)
     sin_d, cos_d = math.sin(decl), math.cos(decl)
     sin_h, cos_h = math.sin(ha), math.cos(ha)
-    sx = -cos_d * sin_h
-    sy = COS_LAT * sin_d - SIN_LAT * cos_d * cos_h
+    # 1. True Geographic ENU tangent frame (+E = True East, +N = True North, +U = Up)
+    e_true = -cos_d * sin_h
+    n_true = COS_LAT * sin_d - SIN_LAT * cos_d * cos_h
     sz = SIN_LAT * sin_d + COS_LAT * cos_d * cos_h
+    # 2. Rotate into Model / Reference-North frame (+Y = 26.81 deg NNE, +X = 116.81 deg ESE)
+    sx = e_true * COS_REF_N - n_true * SIN_REF_N
+    sy = e_true * SIN_REF_N + n_true * COS_REF_N
     elev_rad = math.asin(max(-1.0, min(1.0, sz)))
-    az_rad = math.atan2(sx, sy)
-    if az_rad < 0.0:
-        az_rad += 2.0 * math.pi
-    return elev_rad, az_rad
+    sun_rot_rad = math.atan2(sx, sy)
+    if sun_rot_rad < 0.0:
+        sun_rot_rad += 2.0 * math.pi
+    return elev_rad, sun_rot_rad
 
 
 def match_material_spec(rgb: tuple[float, float, float], alpha_mode: str, layer_hint: str = "") -> tuple[str, dict]:
@@ -1199,37 +1214,58 @@ def create_daytime_lighting(
             )
             counts["ceiling"] += 1
 
-    for i in range(5):
-        deg = 22.0 + (176.0 - 22.0) * (i / 4.0)
-        xm, ym = xy_m(polar_ft(WP_DESK_FT, 9.6, deg))
+    # Control Desk inner parallel-slat zone recessed dark-baffle downlights (`10-a10`, `RF-07..10`, `CD-04/05`)
+    # Strictly inside R < 14.9 ft (ZERO downlights in the outer 4'-1" radial cantilever overhang!)
+    drum_sky_ft = ((-10.8, 8.8), (5.2, 8.8))
+    drum_dl_pts: list[tuple[float, float]] = []
+    for a_dc in (32.0, 60.0, 88.0, 116.0, 144.0, 168.0):
+        px, py = polar_ft(WP_DESK_FT, 12.75, a_dc)
+        if all(math.hypot(px - sx, py - sy) > 3.1 for sx, sy in drum_sky_ft):
+            drum_dl_pts.append((px, py))
+    drum_dl_pts.extend(
+        [
+            (-2.8, 8.8),
+            (-10.8, 3.2),
+            (-2.8, 2.0),
+            (5.2, 3.2),
+            (-11.0, -3.5),
+            (-2.8, -3.8),
+            (5.5, -3.5),
+            (-11.0, -8.2),
+            (5.5, -8.2),
+        ]
+    )
+    for idx, (dx, dy) in enumerate(drum_dl_pts):
+        xm, ym = xy_m((dx, dy))
         _add_area_light(
-            col_ceiling, f"DL_DrumIn_{i:02d}", (xm, ym, z_drum),
-            energy=34.0, kelvin=3100, shape="DISK", size=0.40, spread_deg=125.0,
+            col_ceiling, f"DL_Drum_{idx:02d}", (xm, ym, z_drum),
+            energy=28.0, kelvin=3050, shape="DISK", size=0.28, spread_deg=110.0,
         )
         counts["ceiling"] += 1
 
-    for i in range(6):
-        deg = 26.0 + (174.0 - 26.0) * (i / 5.0)
-        xm, ym = xy_m(polar_ft(WP_DESK_FT, 16.4, deg))
+    # White plaster soffit crescent pinhole downlights outside the floating drum (`RF-07/08/10`, flat `z_fan` ceiling)
+    for idx, a_sof in enumerate((42.0, 62.0, 82.0, 102.0, 122.0, 142.0, 162.0)):
+        xm, ym = xy_m(polar_ft(WP3A_FT, 22.8, a_sof))
         _add_area_light(
-            col_ceiling, f"DL_DrumOut_{i:02d}", (xm, ym, z_drum),
-            energy=30.0, kelvin=3100, shape="DISK", size=0.40, spread_deg=125.0,
+            col_ceiling, f"DL_SoffitCrescent_{idx:02d}", (xm, ym, z_fan),
+            energy=22.0, kelvin=3100, shape="DISK", size=0.26, spread_deg=115.0,
         )
         counts["ceiling"] += 1
 
+    # Entry Area 318 flat plaster ceiling downlights south of slatted drop header (`Y < -10.5`)
     entry_pts_ft = [
-        (-13.5, -13.5, 34.0),
-        (-4.5, -15.0, 38.0),
-        (4.5, -15.0, 38.0),
-        (12.0, -11.5, 32.0),
-        (-13.0, -4.5, 34.0),
-        (10.5, -4.0, 32.0),
+        (-14.0, -18.0, 30.0),
+        (-4.0, -18.0, 32.0),
+        (6.0, -18.0, 32.0),
+        (14.0, -18.0, 30.0),
+        (-14.0, -11.5, 28.0),
+        (14.0, -11.5, 28.0),
     ]
     for idx, (ex, ey, watts) in enumerate(entry_pts_ft):
         xm, ym = xy_m((ex, ey))
         _add_area_light(
-            col_ceiling, f"DL_Entry_{idx:02d}", (xm, ym, z_drum),
-            energy=watts, kelvin=3100, shape="DISK", size=0.46, spread_deg=130.0,
+            col_ceiling, f"DL_Entry_{idx:02d}", (xm, ym, z_south),
+            energy=watts, kelvin=3100, shape="DISK", size=0.38, spread_deg=125.0,
         )
         counts["ceiling"] += 1
 
@@ -1358,14 +1394,30 @@ def create_daytime_lighting(
         )
         counts["fixtures"] += 1
 
-    for idx in range(6):
-        deg = 36.0 + (164.0 - 36.0) * (idx / 5.0)
-        xm, ym = xy_m(polar_ft(WP_DESK_FT, 19.6, deg))
+    # Concealed indirect upward cove wash tucked behind the white drum cove lip (`R = 18.35 ft`, `z = 2.99 m`)
+    # Pointing UPWARD (`rot_x = pi`) onto the recessed white plaster drum riser & ceiling soffit (`RF-07`, `RF-08`, `RF-09`)!
+    for idx in range(8):
+        deg = 22.0 + (172.0 - 22.0) * (idx / 7.0)
+        xm, ym = xy_m(polar_ft(WP_DESK_FT, 18.35, deg))
         _add_area_light(
-            col_fixtures, f"DrumCoveWash_{idx:02d}", (xm, ym, Z_DRUM_BOT_M + 0.02),
-            energy=26.0, kelvin=2950, shape="RECTANGLE",
-            size=1.8, size_y=0.20, spread_deg=135.0,
-            rot_euler=(0.0, 0.0, math.radians(deg + 90.0)),
+            col_fixtures, f"DrumCoveWash_{idx:02d}", (xm, ym, 2.995),
+            energy=38.0, kelvin=2950, shape="RECTANGLE",
+            size=1.55, size_y=0.16, spread_deg=140.0,
+            rot_euler=(math.pi, 0.0, math.radians(deg + 90.0)),
+        )
+        counts["fixtures"] += 1
+
+    # Recessed North Daylight Scoop `1'-0" x 10"` Plaster Cove indirect fluorescent uplights (`18-a18` Sec. 4 & `RF-08`)
+    # Pointing UPWARD (`rot_x = pi`) from inside the cove trough (`R = 29.25 ft`, `z = 3.59 m`) onto the smooth
+    # `R = 7'-4"` circular concave plaster vault!
+    for idx in range(8):
+        deg = 51.0 + (152.0 - 51.0) * (idx / 7.0)
+        xm, ym = xy_m(polar_ft(WP3A_FT, 29.25, deg))
+        _add_area_light(
+            col_fixtures, f"SkylightCoveWash_{idx:02d}", (xm, ym, 3.59),
+            energy=42.0, kelvin=3050, shape="RECTANGLE",
+            size=1.80, size_y=0.16, spread_deg=120.0,
+            rot_euler=(math.pi, 0.0, math.radians(deg + 90.0)),
         )
         counts["fixtures"] += 1
 
@@ -1841,7 +1893,8 @@ def main() -> None:
         dt = time.perf_counter() - t0
         print(
             f"[render] Shot {sid} ({shot_cfg['preset']}, lights={args.lights}, trees={args.trees}) -> {out_png.name} "
-            f"| sun alt={elev_deg:.1f} deg az={az_deg:.1f} deg exp={shot_cfg['exposure']:+.2f} "
+            f"| sun alt={elev_deg:.1f} deg model_az={az_deg:.1f} deg "
+            f"(true_az={(az_deg + REF_NORTH_CW_DEG) % 360.0:.1f} deg) exp={shot_cfg['exposure']:+.2f} "
             f"| {dt:.1f}s"
         )
 

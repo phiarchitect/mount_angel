@@ -57,7 +57,7 @@
     <div>
       <div class="panel-heading">
         <span>Sun &amp; Daylight Studies</span>
-        <span style="font-size:0.65rem;color:#fde047;font-weight:600;">45.07&deg; N</span>
+        <span style="font-size:0.65rem;color:#fde047;font-weight:600;" title="Mount Angel Abbey Library (45.0579° N, 122.7755° W) — Plan/Reference North (+Y) sits 26.81° CW (NNE) from True North">45.06&deg; N &middot; +26.8&deg; NNE</span>
       </div>
       <div class="preset-grid" id="sunPresetButtons" style="margin-top:6px;"></div>
 
@@ -84,7 +84,7 @@
           <input type="range" id="sunHourSlider" min="4.5" max="20.5" step="0.05" value="10.25" />
         </div>
 
-        <div class="sun-readout" id="sunAzAltBadge">Az 118.4&deg; ESE &middot; Alt 57.2&deg;</div>
+        <div class="sun-readout" id="sunAzAltBadge">True Az 126.6&deg; SE &middot; Alt 59.6&deg;</div>
 
         <div class="sec-tools-row">
           <button type="button" class="mini-btn" id="sunPlayBtn" title="Animate diurnal solar sweep">&#9654; Play Day</button>
@@ -92,7 +92,7 @@
             <button type="button" class="pill-btn sun-pill active" data-caster="envelope" style="padding:3px 6px;">Envelope</button>
             <button type="button" class="pill-btn sun-pill" data-caster="cutaway" style="padding:3px 6px;">Cutaway</button>
           </div>
-          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;" title="Show 3D 45.07° N Solar Compass & Sun-Path Dome">
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;" title="Show 3D 45.06° N True-North Solar Compass &amp; Sun-Path Dome (Plan N = +26.8° NNE)">
             <input type="checkbox" id="heliodonCheck" style="accent-color:#eab308;" />
             <span>Dome</span>
           </label>
@@ -164,7 +164,7 @@
   <div class="hud-caption" id="hudCaption">
     <h3 id="camTitle">Loading IngeTrazo 3D Scene...</h3>
     <p id="camDesc">Reconstructing Aalto's polycentric fan, dual daylight scoops, and three hillside tiers.</p>
-    <div class="hud-sun-tag" id="hudSunTag">Mount Angel 45.07&deg; N &middot; Jun 21 &middot; 10:15 AM</div>
+    <div class="hud-sun-tag" id="hudSunTag">Mount Angel 45.06&deg; N &middot; Jun 21 &middot; 10:15 AM &middot; Plan N +26.8&deg;</div>
   </div>
 
   <script src="library-3d.js"></script>

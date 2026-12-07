@@ -685,8 +685,11 @@ def _add_west_front_offices(mesh, z_lobby: float, z_wall_top: float) -> None:
 def _add_east_front_office_separation(mesh, z_l3: float, z_wall_top: float) -> None:
     """
     Replaces opaque plaster around `CIRC. LIBRARIAN #322` with Alvar Aalto's authentic
-    `24-a24` Details 1–20 & 39 curved glazed + open vertical wood-slat screen (`CD-05`, `RF-01`, `RF-07`),
-    plus the clerestory-transom divider to `PERIODICALS LOUNGE #324` and enclosed `STORAGE #323` (`05-a5`, `16-a16`).
+    `24-a24` Details 1–20 & 39 curved glazed + open vertical wood-slat screen (`CD-05`, `CD-06`,
+    `RF-01`, `RF-07`), strictly confined to the curved Entry throat (ZERO slats across the straight
+    diagonal Director's / Circ. Librarian's glass wall & door, per `control_glass_wide.jpg`,
+    `RF-01`, `RF-07`), plus the clerestory-transom divider to `PERIODICALS LOUNGE #324` and
+    enclosed triangular `STORAGE #323` (`05-a5`, `16-a16`).
     """
     plaster = MATERIALS["white_plaster"]
     birch = _furn("birch_wood")
@@ -695,26 +698,40 @@ def _add_east_front_office_separation(mesh, z_l3: float, z_wall_top: float) -> N
     bronze = MATERIALS["mullion_bronze"]
     glass = MATERIALS["glass_clear"]
 
-    # 1. Curved `CIRC. LIBRARIAN #322` Throat Partition (`(19.2, -5.0) -> PT_EAST_THROAT (15.8, +3.6)`)
-    #    White asbestos-cement/plaster wainscot (`0.00..0.85 m`) + clear glass (`0.85..2.62 m`) in dark steel mullions
-    #    + freestanding open vertical wood-slat privacy screen outside the glass on steel spacer rods (`24-a24` Det. 20/39)!
-    throat_ctrl = [(19.2, -5.0), (18.2, -2.8), (17.2, -0.8), (16.4, 1.4), G.PT_EAST_THROAT]
+    # 1. Curved `CIRC. LIBRARIAN #322` Throat Partition (`(18.2, -5.0) -> PT_EAST_THROAT (15.8, +3.6)`)
+    #    Meets the East Entry white-brick wall flush at `(18.2, -5.0)` (`CD-06`) and curves around to
+    #    the corner mullion `PT_EAST_THROAT`. White wainscot (`0.10..0.85 m`) + clear glass up to the
+    #    slatted wood ceiling underside (`2.82 m`) in dark steel mullions + freestanding open vertical
+    #    wood-slat privacy screen ONLY on this curved throat (`24-a24` Det. 20/39, `CD-05/06`, `RF-01/07`).
+    throat_ctrl = [(18.2, -5.0), (17.7, -2.8), (17.1, -0.8), (16.4, 1.4), G.PT_EAST_THROAT]
     throat_pts = _catmull_rom_2d(throat_ctrl, n_sub=4)
 
-    # Lower white wainscot with black base & upper white plaster bulkhead
+    # Lower white wainscot with black base, full-height glazing to slatted drum bottom (`2.82 m`),
+    # and concealed upper plaster plenum bulkhead (`2.82..z_wall_top`).
+    z_glass_top = z_l3 + 2.82
     add_wall_strip_ft(mesh, throat_pts, 0.36, z_l3, z_l3 + 0.10, lino)
     add_wall_strip_ft(mesh, throat_pts, 0.36, z_l3 + 0.10, z_l3 + 0.85, plaster)
     add_wall_strip_ft(mesh, throat_pts, 0.40, z_l3 + 0.85, z_l3 + 0.90, bronze)
-    add_wall_strip_ft(mesh, throat_pts, 0.08, z_l3 + 0.90, z_l3 + 2.60, glass)
-    add_wall_strip_ft(mesh, throat_pts, 0.38, z_l3 + 2.60, z_l3 + 2.68, bronze)
-    add_wall_strip_ft(mesh, throat_pts, 0.42, z_l3 + 2.68, z_wall_top, plaster)
+    add_wall_strip_ft(mesh, throat_pts, 0.08, z_l3 + 0.90, z_glass_top - 0.05, glass)
+    add_wall_strip_ft(mesh, throat_pts, 0.38, z_glass_top - 0.05, z_glass_top, bronze)
+    add_wall_strip_ft(mesh, throat_pts, 0.42, z_glass_top, z_wall_top, plaster)
 
-    # Slim dark steel vertical mullions at chord joints
+    # Slim dark steel vertical mullions at chord joints along the curved throat
     for k_m in range(0, len(throat_pts), 4):
         mx, my = throat_pts[k_m]
-        add_oriented_box_ft(mesh, (mx, my), 0.16, 0.36, 90.0, z_l3 + 0.10, z_l3 + 2.62, bronze)
+        k_prev = max(0, k_m - 1)
+        k_next = min(len(throat_pts) - 1, k_m + 1)
+        ang_m = math.degrees(
+            math.atan2(
+                throat_pts[k_next][1] - throat_pts[k_prev][1],
+                throat_pts[k_next][0] - throat_pts[k_prev][0],
+            )
+        )
+        add_oriented_box_ft(mesh, (mx, my), 0.14, 0.38, ang_m, z_l3 + 0.06, z_glass_top, bronze)
 
-    # Open standoff vertical wood-slat screen (`24-a24` Det. 20 & 39, `CD-05`, `RF-01/07`) outside the curved glass!
+    # Open standoff vertical wood-slat screen (`24-a24` Det. 20 & 39, `CD-05/06`, `RF-01/07`)
+    # strictly outside the curved Entry throat — stops cleanly at corner mullion `PT_EAST_THROAT`
+    # and leaves an open band of clear glass (`2.54..2.82 m`) directly below the slatted wood ceiling!
     cum = [0.0]
     for i in range(1, len(throat_pts)):
         cum.append(cum[-1] + math.hypot(throat_pts[i][0] - throat_pts[i - 1][0], throat_pts[i][1] - throat_pts[i - 1][1]))
@@ -722,7 +739,7 @@ def _add_east_front_office_separation(mesh, z_l3: float, z_wall_top: float) -> N
     n_slats = 26
     rod_pts: list[tuple[float, float]] = []
     for k in range(n_slats):
-        td = tot_l * (k / (n_slats - 1))
+        td = 0.12 + (tot_l - 0.24) * (k / (n_slats - 1))
         idx = 0
         while idx < len(cum) - 2 and cum[idx + 1] < td:
             idx += 1
@@ -740,57 +757,40 @@ def _add_east_front_office_separation(mesh, z_l3: float, z_wall_top: float) -> N
         sx, sy = px + 0.36 * nx, py + 0.36 * ny
         if k % 3 == 0 or k == n_slats - 1:
             rod_pts.append((sx, sy))
-        add_oriented_box_ft(mesh, (sx, sy), 0.12, 0.14, ang, z_l3 + 0.80, z_l3 + 2.68, hemlock)
-    # Two horizontal dark-steel spacer rods tying the open vertical slats together (`24-a24` Det. 20)
-    for z_sp in (z_l3 + 0.96, z_l3 + 2.52):
+        add_oriented_box_ft(mesh, (sx, sy), 0.12, 0.14, ang, z_l3 + 0.80, z_l3 + 2.54, hemlock)
+    # Two horizontal dark-steel spacer rods tying the curved throat slats together (`24-a24` Det. 20)
+    for z_sp in (z_l3 + 0.96, z_l3 + 2.42):
         add_wall_strip_ft(mesh, rod_pts, 0.06, z_sp - 0.02, z_sp + 0.02, bronze)
 
-    # Continue open vertical wood-slat privacy screen across first 3 bays of the diagonal glass wall (`RF-01`, `RF-07`)
-    p_gl0, p_gl1 = G.PT_EAST_THROAT, G.PT_LOUNGE_JUNC
-    dx_g, dy_g = p_gl1[0] - p_gl0[0], p_gl1[1] - p_gl0[1]
-    L_g = math.hypot(dx_g, dy_g)
-    ux_g, uy_g = dx_g / L_g, dy_g / L_g
-    # Reading-room-facing (-X / +Y) normal
-    nx_g, ny_g = -uy_g, ux_g
-    if ny_g < 0.0:
-        nx_g, ny_g = -nx_g, -ny_g
-    ang_g = math.degrees(math.atan2(dy_g, dx_g))
-    screen_span = L_g * (2.9 / 14.0)  # covers Bays 0..2 outside Circ. Librarian #322 (`RF-01`, `RF-07`)
-    n_diag_slats = 24
-    for ks in range(n_diag_slats):
-        sd = 0.25 + (screen_span - 0.50) * (ks / (n_diag_slats - 1))
-        px = p_gl0[0] + sd * ux_g + 0.36 * nx_g
-        py = p_gl0[1] + sd * uy_g + 0.36 * ny_g
-        add_oriented_box_ft(mesh, (px, py), 0.12, 0.14, ang_g, z_l3 + 0.80, z_l3 + 2.68, hemlock)
-
     # 2. Divider between `CIRC. LIBRARIAN #322` & `PERIODICALS LOUNGE #324` + Enclosed `STORAGE #323` (`05-a5`, `16-a16`)
+    #    NW anchor `(23.14, 10.26)` meets the exact Bay 2/3 mullion on the East diagonal wall (`05-a5`, `RF-07`,
+    #    `control_glass_wide.jpg`: 1 glazed bay NE of Door #322 and 2 glazed bays SW of Door #324).
     _add_partition_with_door_ft(
         mesh,
-        (26.20, 12.60),
-        (36.40, -5.00),
+        (23.14, 10.26),
+        (35.20, -5.00),
         door_frac=0.58,
         door_w_ft=3.00,
         z_fl=z_l3,
         z_top=z_wall_top,
         wall_mat=plaster,
         thick_ft=0.42,
-        transom_band=(z_l3 + 2.13, z_l3 + 2.68),  # High clear-glass clerestory transom (`16-a16`)
+        transom_band=(z_l3 + 2.13, z_l3 + 2.78),  # High clear-glass clerestory transom (`16-a16`)
     )
-    # Enclosed `STORAGE #323` closet tucked inside SE corner of Circ. Librarian #322 (`X = 29.8..36.4, Y = -5.0..+1.8`)
+    # Enclosed triangular `STORAGE #323` closet tucked inside SE corner of Circ. Librarian #322 (`05-a5`)
     _add_partition_with_door_ft(
         mesh,
-        (29.80, -5.00),
-        (29.80, 1.80),
-        door_frac=0.50,
+        (28.50, -5.00),
+        (28.50, 3.48),
+        door_frac=0.45,
         door_w_ft=2.80,
         z_fl=z_l3,
         z_top=z_wall_top,
         wall_mat=plaster,
         thick_ft=0.40,
     )
-    add_wall_strip_ft(mesh, [(29.80, 1.80), (32.40, 1.80)], 0.40, z_l3, z_wall_top, plaster)
     # South rear wall of Circ. Librarian #322 & Periodicals Lounge #324 (`Y = -5.0`, with staff exit door at X = 42.8..46.3)
-    add_wall_strip_ft(mesh, [(19.20, -5.00), (42.80, -5.00)], 0.45, z_l3, z_wall_top, plaster)
+    add_wall_strip_ft(mesh, [(18.20, -5.00), (42.80, -5.00)], 0.45, z_l3, z_wall_top, plaster)
     add_wall_strip_ft(mesh, [(46.30, -5.00), (G.X_LOUNGE_E - 0.60, -5.00)], 0.45, z_l3, z_wall_top, plaster)
     add_wall_strip_ft(mesh, [(42.80, -5.00), (46.30, -5.00)], 0.45, z_l3 + 2.15, z_wall_top, plaster)
     add_oriented_box_ft(mesh, (44.55, -5.00), 3.30, 0.16, 0.0, z_l3 + 0.02, z_l3 + 2.13, birch)

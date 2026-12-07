@@ -222,7 +222,7 @@ This document serves as an index of the drawings, plans, elevations, sections, a
 ### 45-s14_gm-1139x700.jpg
 - **Type**: Structural Details
 - **Title Block**: H-COLUMN DETAILS
-- **Contents**: Specifications for distinctive steel H-columns connecting to the building framework and supporting the roof around the skylights.
+- **Contents**: Reinforcing layouts (`#4 @ 12"` ties, `#8/#10` vertical bars) and grouted beam pockets for the three cast-in-place reinforced concrete perimeter H-columns (`WP #5`, `#6/#7`, `#8/#9`) and corner piers supporting the structural steel `24 WF 68` fan roof girders.
 
 ### 46-s15_gm-1140x700.jpg
 - **Type**: Structural Details

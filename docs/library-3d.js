@@ -321,7 +321,7 @@
       hideLayers: ["0_Regulating_Grid", "7_Roof_And_Daylight_Scoop"]
     },
 
-    // --- Curated Mount Angel (45.07° N) Solar & Daylighting Studies ---
+    // --- Curated Mount Angel (45.06° N, Plan N +26.8° NNE) Solar & Daylighting Studies ---
     sun_summer_noon: {
       group: "sun",
       label: "\u2600 Jun 21 \u00b7 12:00 \u2014 Conical Skylight Pools",
@@ -356,7 +356,7 @@
       group: "sun",
       label: "\u2600 Jun 21 \u00b7 18:20 \u2014 NW H-Column Sun Rake",
       title: "Summer Solstice Evening (Az 290\u00b0 WNW, Alt 13.0\u00b0) \u2014 NW Facade & H-Columns",
-      desc: "At 45.07\u00b0 N, golden evening June sun swings 20\u00b0 North of Due West (290\u00b0 WNW), raking obliquely across Bays A\u2013B and B\u2013C so Aalto's splayed irregular H-column fins and wood louvers throw deep shadows across the glazing while Bay C\u2013D stays shaded.",
+      desc: "At 45.06\u00b0 N (Plan N +26.8\u00b0 NNE), golden evening June sun swings 20\u00b0 North of Due West (True Az 290\u00b0 WNW), raking obliquely across Bays A\u2013B and B\u2013C so Aalto's splayed irregular H-column fins and wood louvers throw deep shadows across the glazing while Bay C\u2013D stays shaded.",
       target: [-8.5, 16.5, -1.0],
       yaw: 1.98,
       pitch: 0.18,
@@ -371,7 +371,7 @@
       group: "sun",
       label: "\u2600 Dec 21 \u00b7 14:15 \u2014 45.1\u00b0N Heliodon Dome",
       title: "Winter Solstice Heliodon Study (Az 212\u00b0 SSW, Alt 14.9\u00b0) \u2014 Seasonal Sun Paths",
-      desc: "Full-site 3D Heliodon showing Mount Angel's Summer Solstice (68.4\u00b0), Equinox (44.9\u00b0), and Winter Solstice (21.5\u00b0) solar trajectories, hourly analemma spokes, and low golden December shadows across the Abbey bluff.",
+      desc: "Full-site 3D True-North Heliodon (Plan/Reference North +26.8\u00b0 NNE per Sheet 02-A2) showing Mount Angel's Summer Solstice (68.4\u00b0), Equinox (44.9\u00b0), and Winter Solstice (21.5\u00b0) solar trajectories, hourly analemma spokes, and low golden December shadows across the Abbey bluff.",
       target: [-2.0, 3.0, 4.2],
       yaw: -1.18,
       pitch: 0.44,
@@ -1025,7 +1025,7 @@
 
       float elevDeg = degrees(asin(clamp(ray.z, -1.0, 1.0)));
       vec2 dirXY = normalize(ray.xy + vec2(1e-6, 0.0));
-      float azXY = degrees(atan(dirXY.y, dirXY.x)); // +X = 0 deg (118.5 ESE), +Y = 90 deg (28.5 NNE)
+      float azXY = degrees(atan(dirXY.y, dirXY.x)); // +X = 0 deg (116.81 ESE), +Y = 90 deg (26.81 NNE)
       vec3 sDir = normalize(uSunDir);
       float sunCos = clamp(dot(ray, sDir), -1.0, 1.0);
 
@@ -1055,7 +1055,7 @@
         ? skyCol
         : mix(mistBand, valleyTint, pow(valleyDepth, 0.58));
 
-      // 2. Surveyed Cascade Stratovolcanoes & Foothills (28.5 deg NNE Abbey Grid Rotation)
+      // 2. Surveyed Cascade Stratovolcanoes & Foothills (26.81 deg NNE Abbey Grid Rotation; 45.0579 N, 122.7755 W)
       if (elevDeg > -2.5 && elevDeg < 8.5) {
         float px = clamp(fwidth(elevDeg), 0.015, 0.10);
 
@@ -1064,14 +1064,14 @@
         float cascEnv = 1.0 - smoothstep(68.0, 112.0, dCascCenter);
         float cascH = 0.22 + cascEnv * (0.62 + 0.62 * fbmCircle(dirXY, 9.5, 5.7));
 
-        // --- A. High Glaciated Cascade Volcanoes (90 - 162 km, rising out of Cascade crest) ---
+        // --- A. High Glaciated Cascade Volcanoes (88 - 162 km, rising out of Cascade crest) ---
         float peakH = -10.0;
-        float peakCenter = 50.3;
-        float peakDistKm = 93.0;
+        float peakCenter = 49.7;
+        float peakDistKm = 91.6;
         float snowLine = 1.25;
 
-        // Mt. Hood (Wy'east): 92.7 km, True 68.2 ENE -> XY = 50.3 deg
-        float dHood = angDiff(azXY, 50.3);
+        // Mt. Hood (Wy'east): 91.6 km, True 67.1 ENE -> XY = 49.7 deg
+        float dHood = angDiff(azXY, 49.7);
         if (abs(dHood) < 9.5) {
           float wH = dHood > 0.0 ? 4.10 : 5.35; // Steeper N Coe/Eliot ridge, longer S Timberline apron
           float uH = abs(dHood) / wH;
@@ -1082,11 +1082,11 @@
           float craterNotchS = -0.065 * exp(-14.0 * (dHood + 0.52) * (dHood + 0.52))
                                + 0.052 * exp(-18.0 * (dHood + 0.85) * (dHood + 0.85));
           float h = 0.72 + 2.55 * max(coneH, apronH * 0.65) + hornH + barrettN + craterNotchS;
-          if (h > peakH) { peakH = h; peakCenter = 50.3; peakDistKm = 92.7; snowLine = 1.32; }
+          if (h > peakH) { peakH = h; peakCenter = 49.7; peakDistKm = 91.6; snowLine = 1.32; }
         }
 
-        // Mt. Jefferson (Seekseekqua): 90.0 km, True 118.8 ESE -> XY = -0.3 deg
-        float dJeff = angDiff(azXY, -0.3);
+        // Mt. Jefferson (Seekseekqua): 87.9 km, True 118.7 ESE -> XY = -1.9 deg
+        float dJeff = angDiff(azXY, -1.9);
         if (abs(dJeff) < 8.0) {
           float uJ = abs(dJeff) / 4.20;
           float coneJ = uJ < 1.0 ? pow(1.0 - uJ, 1.62) : 0.0;
@@ -1094,36 +1094,36 @@
           float pinnacleJ = 0.22 * exp(-15.0 * dJeff * dJeff)
                           + 0.08 * exp(-9.0 * (dJeff - 0.68) * (dJeff - 0.68));
           float h = 0.66 + 2.28 * max(coneJ, apronJ * 0.60) + pinnacleJ;
-          if (h > peakH) { peakH = h; peakCenter = -0.3; peakDistKm = 90.0; snowLine = 1.30; }
+          if (h > peakH) { peakH = h; peakCenter = -1.9; peakDistKm = 87.9; snowLine = 1.30; }
         }
 
-        // Mt. Adams (Pahto): 161.8 km, True 38.4 NE -> XY = 80.1 deg
-        float dAdams = angDiff(azXY, 80.1);
+        // Mt. Adams (Pahto): 161.8 km, True 37.7 NE -> XY = 79.1 deg
+        float dAdams = angDiff(azXY, 79.1);
         if (abs(dAdams) < 6.0) {
           float uA = abs(dAdams) / 3.80;
           float domeA = uA < 1.0 ? pow(1.0 - pow(uA, 1.85), 0.95) : 0.0;
           float h = 0.58 + 1.18 * domeA;
-          if (h > peakH) { peakH = h; peakCenter = 80.1; peakDistKm = 161.8; snowLine = 0.98; }
+          if (h > peakH) { peakH = h; peakCenter = 79.1; peakDistKm = 161.8; snowLine = 0.98; }
         }
 
-        // Mt. St. Helens (Lawetlat'la): 133.3 km, True 20.3 NNE -> XY = 98.2 deg
-        float dHelens = angDiff(azXY, 98.2);
+        // Mt. St. Helens (Lawetlat'la): 133.9 km, True 19.5 NNE -> XY = 97.3 deg
+        float dHelens = angDiff(azXY, 97.3);
         if (abs(dHelens) < 5.0) {
           float uS = abs(dHelens) / 3.10;
           float rawCone = uS < 1.0 ? (1.0 - pow(uS, 1.32)) : 0.0;
           float rimFlat = min(rawCone, 0.66) / 0.66;
           float craterDip = -0.05 * exp(-4.5 * dHelens * dHelens);
           float h = 0.50 + 0.88 * rimFlat + craterDip;
-          if (h > peakH) { peakH = h; peakCenter = 98.2; peakDistKm = 133.3; snowLine = 0.88; }
+          if (h > peakH) { peakH = h; peakCenter = 97.3; peakDistKm = 133.9; snowLine = 0.88; }
         }
 
-        // Three Sisters: 134.8 km -> XY = -24.0 deg
-        float dSis = angDiff(azXY, -24.0);
+        // Three Sisters: 128.0 km, True 141.8 SE -> XY = -25.0 deg
+        float dSis = angDiff(azXY, -25.0);
         if (abs(dSis) < 5.5) {
           float h = 0.58 + 0.88 * exp(-0.85 * (dSis + 1.0) * (dSis + 1.0))
                   + 0.78 * exp(-1.1 * (dSis - 0.35) * (dSis - 0.35))
                   + 0.82 * exp(-0.95 * (dSis - 1.55) * (dSis - 1.55));
-          if (h > peakH) { peakH = h; peakCenter = -24.0; peakDistKm = 135.0; snowLine = 0.96; }
+          if (h > peakH) { peakH = h; peakCenter = -25.0; peakDistKm = 128.0; snowLine = 0.96; }
         }
 
         if (peakH > 0.05) {
@@ -1317,10 +1317,17 @@
     return o;
   }
 
-  // --- Mount Angel Abbey (45.068° N, 122.797° W) Spherical Solar Ephemeris ---
-  const LAT_RAD = (45.068 * Math.PI) / 180.0;
+  // --- Mount Angel Abbey Library (45.0579° N, 122.7755° W) Spherical Solar Ephemeris ---
+  // Archival Sheet 02-A2 & surveyed ortho-aerial: Plan/Reference North (+Y) sits 26.81° CW (NNE)
+  // from True North, so True North lies 26.81° CCW (westward) of +Y.
+  const LAT_DEG = 45.0579;
+  const LAT_RAD = (LAT_DEG * Math.PI) / 180.0;
   const SIN_LAT = Math.sin(LAT_RAD);
   const COS_LAT = Math.cos(LAT_RAD);
+  const REF_NORTH_CW_DEG = 26.81;
+  const REF_NORTH_CW_RAD = (REF_NORTH_CW_DEG * Math.PI) / 180.0;
+  const COS_REF_N = Math.cos(REF_NORTH_CW_RAD);
+  const SIN_REF_N = Math.sin(REF_NORTH_CW_RAD);
   const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -1353,14 +1360,21 @@
     const ha = ((solarHour - 12.0) * 15.0 * Math.PI) / 180.0;
     const sinD = Math.sin(decl), cosD = Math.cos(decl);
     const sinH = Math.sin(ha), cosH = Math.cos(ha);
-    // Local tangent frame: +X = East, +Y = North, +Z = Up
-    const sx = -cosD * sinH;
-    const sy = COS_LAT * sinD - SIN_LAT * cosD * cosH;
+    // 1. True Geographic ENU tangent frame (+E = True East, +N = True North, +U = Up)
+    const eTrue = -cosD * sinH;
+    const nTrue = COS_LAT * sinD - SIN_LAT * cosD * cosH;
     const sz = SIN_LAT * sinD + COS_LAT * cosD * cosH;
     const altDeg = (Math.asin(Math.max(-1.0, Math.min(1.0, sz))) * 180.0) / Math.PI;
-    let azDeg = (Math.atan2(sx, sy) * 180.0) / Math.PI;
+    // True geographic azimuth (deg CW from True North: 0=N, 90=E, 180=S, 270=W)
+    let azDeg = (Math.atan2(eTrue, nTrue) * 180.0) / Math.PI;
     if (azDeg < 0.0) azDeg += 360.0;
-    return { sx, sy, sz, altDeg, azDeg };
+    // 2. Rotate into Model / Reference-North frame (+Y = 26.81° NNE, +X = 116.81° ESE)
+    //    True axes in model coords: E_true = (cos θ, sin θ), N_true = (-sin θ, cos θ)
+    const sx = eTrue * COS_REF_N - nTrue * SIN_REF_N;
+    const sy = eTrue * SIN_REF_N + nTrue * COS_REF_N;
+    let modelAzDeg = (Math.atan2(sx, sy) * 180.0) / Math.PI;
+    if (modelAzDeg < 0.0) modelAzDeg += 360.0;
+    return { sx, sy, sz, altDeg, azDeg, modelAzDeg };
   }
 
   function smoothstepJS(e0, e1, x) {
@@ -1427,7 +1441,7 @@
       out.push(p1[0], p1[1], p1[2], col[0], col[1], col[2], col[3]);
     };
 
-    // 1. Horizon Compass Circle + 15° Azimuth Ticks
+    // 1. True-North Horizon Compass Circle + 15° True Azimuth Ticks (offset -26.81° CCW from Plan +Y)
     const nSeg = 144;
     const cRing = [0.96, 0.78, 0.32, 0.52];
     for (let i = 0; i < nSeg; i++) {
@@ -1440,28 +1454,73 @@
       );
     }
     for (let deg = 0; deg < 360; deg += 15) {
-      const r = (deg * Math.PI) / 180.0;
+      const r = (deg * Math.PI) / 180.0 - REF_NORTH_CW_RAD;
       const isCard = deg % 90 === 0;
       const rIn = isCard ? HR - 2.6 : HR - 1.1;
-      const col = deg === 0 ? [0.22, 0.78, 0.98, 0.95] : (isCard ? [0.99, 0.86, 0.38, 0.85] : [0.96, 0.78, 0.32, 0.38]);
+      const col = deg === 0 ? [0.22, 0.84, 1.0, 0.98] : (isCard ? [0.99, 0.86, 0.38, 0.85] : [0.96, 0.78, 0.32, 0.38]);
       pushSeg(
         [HC[0] + rIn * Math.sin(r), HC[1] + rIn * Math.cos(r), HC[2]],
-        [HC[0] + (HR + (isCard ? 1.4 : 0.0)) * Math.sin(r), HC[1] + (HR + (isCard ? 1.4 : 0.0)) * Math.cos(r), HC[2]],
+        [HC[0] + (HR + (isCard ? 1.6 : 0.0)) * Math.sin(r), HC[1] + (HR + (isCard ? 1.6 : 0.0)) * Math.cos(r), HC[2]],
         col
       );
     }
 
-    // Crisp 3D vector cardinal glyphs ('N', 'E', 'S', 'W') outside compass ring
-    const drawGlyph = (cx, cy, strokes, col) => {
-      const s = 1.45;
+    // True North Arrowhead & Plan/Reference North (+Y = +26.81° NNE) Reference Tick (echoing Sheet 02-A2)
+    const tnCol = [0.22, 0.84, 1.0, 0.98];
+    const pnCol = [0.76, 0.84, 0.96, 0.72];
+    const tnTip = [HC[0] + (HR + 2.4) * Math.sin(-REF_NORTH_CW_RAD), HC[1] + (HR + 2.4) * Math.cos(-REF_NORTH_CW_RAD), HC[2] + 0.04];
+    const tnL = [HC[0] + (HR + 0.5) * Math.sin(-REF_NORTH_CW_RAD - 0.022), HC[1] + (HR + 0.5) * Math.cos(-REF_NORTH_CW_RAD - 0.022), HC[2] + 0.04];
+    const tnR = [HC[0] + (HR + 0.5) * Math.sin(-REF_NORTH_CW_RAD + 0.022), HC[1] + (HR + 0.5) * Math.cos(-REF_NORTH_CW_RAD + 0.022), HC[2] + 0.04];
+    pushSeg(tnTip, tnL, tnCol);
+    pushSeg(tnTip, tnR, tnCol);
+    // Plan/Reference North (+Y) marker & 26.81° offset arc from True North -> Plan North
+    pushSeg([HC[0], HC[1] + HR - 2.0, HC[2] + 0.03], [HC[0], HC[1] + HR + 1.8, HC[2] + 0.03], pnCol);
+    for (let k = 0; k < 12; k++) {
+      const b0 = -REF_NORTH_CW_RAD + (REF_NORTH_CW_RAD * k) / 12;
+      const b1 = -REF_NORTH_CW_RAD + (REF_NORTH_CW_RAD * (k + 1)) / 12;
+      pushSeg(
+        [HC[0] + (HR - 1.5) * Math.sin(b0), HC[1] + (HR - 1.5) * Math.cos(b0), HC[2] + 0.03],
+        [HC[0] + (HR - 1.5) * Math.sin(b1), HC[1] + (HR - 1.5) * Math.cos(b1), HC[2] + 0.03],
+        [0.45, 0.82, 0.98, 0.62]
+      );
+    }
+
+    // Crisp 3D vector cardinal glyphs aligned to True North ('N', 'E', 'S', 'W') + Plan North ('PN')
+    const drawGlyph = (cx, cy, strokes, col, cosR = COS_REF_N, sinR = SIN_REF_N, scale = 1.45) => {
       for (const [x0, y0, x1, y1] of strokes) {
-        pushSeg([cx + x0 * s, cy + y0 * s, HC[2] + 0.05], [cx + x1 * s, cy + y1 * s, HC[2] + 0.05], col);
+        const ax = cx + (x0 * cosR - y0 * sinR) * scale;
+        const ay = cy + (x0 * sinR + y0 * cosR) * scale;
+        const bx = cx + (x1 * cosR - y1 * sinR) * scale;
+        const by = cy + (x1 * sinR + y1 * cosR) * scale;
+        pushSeg([ax, ay, HC[2] + 0.05], [bx, by, HC[2] + 0.05], col);
       }
     };
-    drawGlyph(HC[0], HC[1] + HR + 3.6, [[-0.6, -0.8, -0.6, 0.8], [-0.6, 0.8, 0.6, -0.8], [0.6, -0.8, 0.6, 0.8]], [0.28, 0.84, 1.0, 0.98]);
-    drawGlyph(HC[0] + HR + 3.6, HC[1], [[0.5, 0.8, -0.5, 0.8], [-0.5, 0.8, -0.5, -0.8], [-0.5, 0.0, 0.35, 0.0], [-0.5, -0.8, 0.5, -0.8]], [0.99, 0.86, 0.38, 0.90]);
-    drawGlyph(HC[0], HC[1] - HR - 3.6, [[0.5, 0.8, -0.5, 0.8], [-0.5, 0.8, -0.5, 0.0], [-0.5, 0.0, 0.5, 0.0], [0.5, 0.0, 0.5, -0.8], [0.5, -0.8, -0.5, -0.8]], [0.99, 0.86, 0.38, 0.90]);
-    drawGlyph(HC[0] - HR - 3.6, HC[1], [[-0.7, 0.8, -0.35, -0.8], [-0.35, -0.8, 0.0, 0.2], [0.0, 0.2, 0.35, -0.8], [0.35, -0.8, 0.7, 0.8]], [0.99, 0.86, 0.38, 0.90]);
+    const rCard = HR + 4.4;
+    const cardPos = (trueDeg) => {
+      const a = (trueDeg * Math.PI) / 180.0 - REF_NORTH_CW_RAD;
+      return [HC[0] + rCard * Math.sin(a), HC[1] + rCard * Math.cos(a)];
+    };
+    const [nxG, nyG] = cardPos(0);
+    const [exG, eyG] = cardPos(90);
+    const [sxG, syG] = cardPos(180);
+    const [wxG, wyG] = cardPos(270);
+    drawGlyph(nxG, nyG, [[-0.6, -0.8, -0.6, 0.8], [-0.6, 0.8, 0.6, -0.8], [0.6, -0.8, 0.6, 0.8]], [0.28, 0.86, 1.0, 0.98]);
+    drawGlyph(exG, eyG, [[0.5, 0.8, -0.5, 0.8], [-0.5, 0.8, -0.5, -0.8], [-0.5, 0.0, 0.35, 0.0], [-0.5, -0.8, 0.5, -0.8]], [0.99, 0.86, 0.38, 0.90]);
+    drawGlyph(sxG, syG, [[0.5, 0.8, -0.5, 0.8], [-0.5, 0.8, -0.5, 0.0], [-0.5, 0.0, 0.5, 0.0], [0.5, 0.0, 0.5, -0.8], [0.5, -0.8, -0.5, -0.8]], [0.99, 0.86, 0.38, 0.90]);
+    drawGlyph(wxG, wyG, [[-0.7, 0.8, -0.35, -0.8], [-0.35, -0.8, 0.0, 0.2], [0.0, 0.2, 0.35, -0.8], [0.35, -0.8, 0.7, 0.8]], [0.99, 0.86, 0.38, 0.90]);
+    // Plan/Reference North ('PN') glyph at +Y (unrotated, matching building orthogonal grid)
+    drawGlyph(
+      HC[0],
+      HC[1] + HR + 3.6,
+      [
+        [-1.1, -0.65, -1.1, 0.65], [-1.1, 0.65, -0.35, 0.65], [-0.35, 0.65, -0.35, 0.05], [-0.35, 0.05, -1.1, 0.05],
+        [0.15, -0.65, 0.15, 0.65], [0.15, 0.65, 1.05, -0.65], [1.05, -0.65, 1.05, 0.65]
+      ],
+      pnCol,
+      1.0,
+      0.0,
+      1.05
+    );
 
     // 2. Seasonal Reference Sun-Path Arcs (Summer Solstice, Equinox, Winter Solstice) + Active Date Arc
     const addSunArc = (doyVal, col) => {
@@ -2087,8 +2146,8 @@
     sunHourSlider.value = String(sun.hour);
     sunHourVal.textContent = timeStr;
     const altTxt = s.altDeg >= 0 ? `Alt ${s.altDeg.toFixed(1)}\u00b0` : `Below Horizon (${s.altDeg.toFixed(1)}\u00b0)`;
-    sunAzAltBadge.textContent = `Az ${s.azDeg.toFixed(1)}\u00b0 ${oct} \u00b7 ${altTxt}`;
-    hudSunTag.textContent = `45.07\u00b0 N \u00b7 ${dateStr} \u00b7 ${timeStr} \u00b7 Az ${s.azDeg.toFixed(0)}\u00b0 ${oct}, Alt ${s.altDeg.toFixed(1)}\u00b0`;
+    sunAzAltBadge.textContent = `True Az ${s.azDeg.toFixed(1)}\u00b0 ${oct} \u00b7 ${altTxt}`;
+    hudSunTag.textContent = `45.06\u00b0 N \u00b7 ${dateStr} \u00b7 ${timeStr} \u00b7 True Az ${s.azDeg.toFixed(0)}\u00b0 ${oct}, Alt ${s.altDeg.toFixed(1)}\u00b0 \u00b7 Plan N +${REF_NORTH_CW_DEG.toFixed(1)}\u00b0`;
 
     document.querySelectorAll("#seasonPills .pill-btn").forEach(b => {
       const bd = parseInt(b.dataset.doy, 10);
@@ -3269,6 +3328,9 @@
     sec,
     clad,
     reg,
+    LAT_DEG,
+    REF_NORTH_CW_DEG,
+    solarVectorAt,
     layerVisible,
     PRESETS,
     isLoaded: () => expectedLayerCount > 0 && loadedLayerCount >= expectedLayerCount && foliageAtlasLoaded,

@@ -1452,9 +1452,9 @@ def build_polycentric_diagram_svg() -> str:
     z_sc = 4.8
     bars = [
         (654, 52, G.Z_SOUTH_ROOF_FT, "zone-public", "+13'-8\"", "SOUTH / LOBBY"),
-        (714, 58, G.Z_FAN_ROOF_HIGH_FT, "zone-quiet", "+16'-2\"", "MAIN FAN"),
+        (714, 58, G.Z_FAN_ROOF_HIGH_FT, "zone-quiet", "+16'-7\"", "MAIN FAN"),
         (780, 56, G.Z_AUDITORIUM_ROOF_FT, "zone-auditorium", "+17'-10\"", "AUDITORIUM"),
-        (844, 54, G.Z_SCOOP_RIDGE_FT, "zone-well", "+21'-4\"", "SCOOP RIDGE"),
+        (844, 54, G.Z_SCOOP_RIDGE_FT, "zone-well", "+20'-3\"", "SCOOP RIDGE"),
     ]
     out.append(
         f'  <line x1="648" y1="{y_base:.1f}" x2="906" y2="{y_base:.1f}" class="wf-wall-int-bold"/>'

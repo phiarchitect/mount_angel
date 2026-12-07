@@ -17,11 +17,11 @@ Project-specific conventions for the 7-segment architectural fly-through film of
 ## 2. WebGL2 Engine & Choreography (`docs/library-3d.{html,css,js}` + `library_choreography.js`)
 
 - **Panoramic 3D Cascade & Mt. Hood Horizon (`FS_SKY`)**:
-  - Calibrated to the Abbey's surveyed `28.5°` NNE Reference-North grid rotation (`45.0692° N, 122.7972° W`):
-    - **Mt. Hood** (`92.7 km`, `68.2° ENE`) -> `XY = 50.3°` (framed in the Entry / Bay D–E vista and over the Library from the Abbey Quad).
-    - **Mt. Jefferson** (`90.0 km`, `118.8° ESE`) -> `XY = -0.3°` (straight out the East Periodical Lounge glass).
-    - **Mt. Adams** (`161.8 km`, `38.4° NE`) -> `XY = 80.1°`.
-    - **Mt. St. Helens** (`133.3 km`, `20.3° NNE`) -> `XY = 98.2°`.
+  - Calibrated to the Abbey's surveyed `26.81°` NNE Building-North grid rotation (`45.0579° N, 122.7755° W`):
+    - **Mt. Hood** (`92.7 km`, `67.07°` True ENE) -> `XY = 49.74°` (framed cleanly inside H-Column D's alcove window and over the Library from the Abbey Quad).
+    - **Mt. Jefferson** (`90.0 km`, `118.8°` True ESE) -> `XY = -2.0°` (straight out the East Periodical Lounge glass).
+    - **Mt. Adams** (`161.8 km`, `38.4°` True NE) -> `XY = 78.4°`.
+    - **Mt. St. Helens** (`133.3 km`, `20.3°` True NNE) -> `XY = 96.5°`.
 - **Deterministic Bridge (`window.__mountAngelStudio`)**:
   - `videos/library_choreography.js` polls `window.__mountAngelStudio.isLoaded()` during `__studioSetup` until all 7 reusable furniture components and all 10 layers (`0_Regulating_Grid` through `9_Campus_Trees`) referenced by `overlays/library_3d_scene.json` (`overlays/scene/`) are uploaded to WebGL2.
   - Keyframes in `<seg>/motion.json` (`keyframes` array) interpolate `tx, ty, tz, yaw, pitch, dist, fov, doy, hour, secD, buildClipZ, cladD, cladDeg, regAlpha, regWp, regSweepDeg, regArc, regDrape` via monotonic cubic Hermite splines (`PCHIP`), plus stepped state keys `secMode`, `secFlip`, `secRadialDeg`, `pocheTone`, `caster`, `heliodon`, `ortho`, `hideLayers`, `bareHill`, `structureOnly`, `cladMode`, `cladFlip`, and `regActive`.

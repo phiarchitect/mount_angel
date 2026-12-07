@@ -159,18 +159,19 @@ class AaltoGeometry:
     Z_CANOPY_FT = ft(10, 10)            # +10'-10"    (EL. +139'-4",  +3.302 m) South Entry Portico Marquee Top (soffit ~+10'-0", 8'-8" above Lobby)
     Z_SOUTH_CEIL_FT = ft(10, 5.5)       # +10'-5 1/2" (EL. +138'-11.5", +3.188 m) South Wing / Lobby Ceiling Soffit (9'-1 1/2" above Lobby; 17-a17 Sec. 3)
     Z_FAN_CEIL_FT = ft(11, 4)           # +11'-4"     (EL. +139'-10", +3.454 m) Fan Reading Room Flat Ceiling Soffit below 24WF68 Plenum (17-a17 Sec. 1)
-    Z_HEADER_BEAM_BOT_FT = ft(12, 8)    # +12'-8"     (EL. +141'-2",  +3.861 m) Skylight Header Beam Plaster Soffit (48-s17 Det. B: 18WF50)
+    Z_HEADER_BEAM_BOT_FT = ft(13, 2)    # +13'-2"     (EL. +141'-8",  +4.013 m) Radial 24WF68 Header Beam Plaster Soffit (18-a18 Sec. 4 & 5)
     Z_SOUTH_ROOF_FT = ft(13, 8)         # +13'-8"     (EL. +142'-2",  +4.166 m) Lower South Wing / Lobby / Lounge Roof Deck (EL. 141'-10" bottom of decking)
-    Z_HEADER_BEAM_TOP_FT = ft(14, 7.375)# +14'-7 3/8" (EL. +143'-1 3/8", +4.455 m) Skylight Header Beam Top Cap / Flashing (48-s17 Det. B)
     Z_SOUTH_PARAPET_FT = ft(15, 0)      # +15'-0"     (EL. +143'-6",  +4.572 m) South Entrance & West Wing Parapet Coping (13'-8" above Lobby; 17-a17 Sec. 4)
-    Z_FAN_ROOF_LOW_FT = ft(15, 3)       # +15'-3"     (EL. +143'-9",  +4.648 m) Main Fan Built-up Roof Deck (inner edge at skylight curb)
+    Z_HEADER_BEAM_TOP_FT = ft(15, 4.5)  # +15'-4 1/2" (EL. +143'-10.5", +4.686 m) Radial 24WF68 Header Beam Top Cap / Casing (T.O. WF EL. 143'-9 3/8" + casing)
+    Z_FAN_ROOF_LOW_FT = ft(15, 9)       # +15'-9"     (EL. +144'-3",  +4.801 m) Main Fan Built-up Roof Deck at skylight (T.O. WF 143'-9 3/8" + deck + lt-wt fill)
     Z_LOUNGE_PARAPET_FT = ft(15, 11.375)# +15'-11 3/8"(EL. +144'-5 3/8", +4.861 m) Periodical Lounge East Wall & North/West Parapet (17-a17 Sec. 2 & 3)
-    Z_FAN_ROOF_HIGH_FT = ft(16, 2)      # +16'-2"     (EL. +144'-8",  +4.928 m) Outer North Perimeter Fan Roof Deck (tapering over clerestory soffit)
     Z_LANTERN_TOP_FT = ft(16, 4)        # +16'-4"     (EL. +144'-10", +4.978 m) Conical Roof Skylight Lantern Peaks above South Wing Roof
+    Z_FAN_ROOF_HIGH_FT = ft(16, 7)      # +16'-7"     (EL. +145'-1",  +5.055 m) Outer North Perimeter Fan Roof Deck (+10" raised 21WF96 eave per 36-s5 & G/S17)
     Z_AUDITORIUM_ROOF_FT = ft(17, 10)   # +17'-10"    (EL. +146'-4",  +5.436 m) Taller SE Auditorium (Rm 327) Dark Membrane Roof Deck
     Z_FAN_PARAPET_N_FT = ft(17, 11.375) # +17'-11 3/8"(EL. +146'-5 3/8", +5.471 m) North Perimeter Brick & Copper Parapet Coping (17-a17 Sec. 1)
     Z_AUDITORIUM_PARAPET_FT = ft(19, 3.375)  # +19'-3 3/8" (EL. +147'-9 3/8", +5.877 m) SE Auditorium Parapet (17'-11 3/8" above Lobby; 17-a17)
-    Z_SCOOP_RIDGE_FT = ft(21, 4)        # +21'-4"     (EL. +149'-10", +6.502 m) Curved Central Clerestory Light Scoop Peak (18-a18 Sec. 4 & 48-s17 Det. D)
+    Z_SCOOP_RIDGE_INT_FT = ft(19, 8)    # +19'-8"     (EL. +148'-2",  +5.994 m) Bott. of L4x3 Ridge Steel (+8'-4" above EL. 139'-10"; 18-a18 Sec. 4 & 48-s17 Det. D)
+    Z_SCOOP_RIDGE_FT = ft(20, 3)        # +20'-3"     (EL. +148'-9",  +6.172 m) Exterior Copper Ridge Flashing Apex (18-a18 Sec. 4, 13-a13, 12-a12, 11-a11)
 
     # --- Polycentric Working Points (Exact Archival Numbering, Feet relative to WP #3) ---
     WP1: tuple[float, float] = _WP1
@@ -241,12 +242,16 @@ class AaltoGeometry:
     R_DESK_INNER = 11.0
     R_DESK_OUTER = 14.5
     R_WOOD_DRUM = 17.5
+    R_SCOOP_STEP_WALL = ft(21, 10)   # 21'-10" Curved brick step parapet separating Lower South Roof from Fan Roof (18-a18 Sec. 4, 07-a7, aerial)
     R_GALLERY_RAIL = ft(22, 0)       # 22'-0" Mezzanine inner retaining wall (9'-10" inside 31'-10"; 46-s15 Det. N2)
-    R_SCOOP_INNER = ft(25, 10)       # 25'-10" Inner daylight scoop reference line (18-a18 Sec. 4 & 48-s17 Det. D)
+    R_SCOOP_COPPER_IN = ft(24, 2)    # 24'-2" Low South curb of straight 19.5° copper back slope (34'-9" - 10'-7"; 18-a18 Sec. 4 & 48-s17 Det. D)
+    R_SCOOP_INNER = ft(28, 10)       # 28'-10" Daylight Reference Line: vertical tangent of R=7'-4" concave plaster vault (18-a18 Sec. 4 & 10-a10 RCP)
     R_WELL_L2_WALL = ft(31, 10)      # 31'-10" Curved L2 Reading Well Wall & Mezzanine Outer Parapet
     R_WELL_COL_RING = _R_WELL_COL_RING  # 32'-0" Exact circular arc through Well_1, Well_2, Well_3
-    R_SCOOP_RIDGE = ft(34, 6)        # 34'-6" Peak ridge where curved copper/plaster scoop meets North glazing (18-a18 Sec. 4)
-    R_SCOOP_OUTER = ft(41, 2)        # 41'-2" Outer curb of sloped North skylight glass (25'-10" + 15'-4"; 48-s17 Det. D)
+    R_SCOOP_RIDGE = ft(34, 9)        # 34'-9" Ridge peak where straight copper slope meets 52.4° North skylight glass (41'-2" - 6'-5")
+    R_SCOOP_GLASS_SILL = ft(37, 4.5) # 37'-4 1/2" Aluminum skylight sill atop sloped 52.4° curb (Z = +16'-9"; 07-a7 Det. 8 & 18-a18 Sec. 4)
+    R_SCOOP_CURB_TOE = ft(38, 1.5)   # 38'-1 1/2" Outer sloped curb toe meeting flat built-up Fan Roof (Z = +15'-9")
+    R_SCOOP_OUTER = ft(41, 2)        # 41'-2" Outer edge of CEILING OPENING at EL. 139'-10" (28'-10" + 12'-4"; 18-a18 Sec. 4, 48-s17 Det. D, 10-a10 RCP)
     R_MEZZ_OPENING = ft(44, 0)       # 44'-0" Level 3 Double-Height Reading Well Opening
     R_MEZZ_DESK = ft(46, 4)          # 46'-4" Outer edge of continuous curved Level 3 reading workbench
 
@@ -1015,16 +1020,15 @@ def build_sheet_svg(sheet_id: int) -> str:
         # Drawing 07: Roof Plan & Skylights
         _add_common_regulating_and_structure(svg, cal, include_south_cols=False)
         svg.add_polyline("walls", get_level3_envelope_ft(), "#10b981", width=2.2, closed=True)
-        # Curved Copper/Plaster Scoop Band (R = 25'-10"..34'-6")
-        scoop_in = arc_pts(G.WP3A, G.R_SCOOP_INNER, 46.0, 155.0, 40)
-        scoop_ridge = arc_pts(G.WP3A, G.R_SCOOP_RIDGE, 46.0, 155.0, 40)
-        scoop_out = arc_pts(G.WP3A, G.R_SCOOP_OUTER, 46.0, 155.0, 40)
-        svg.add_polyline("roof_skylights", scoop_in + list(reversed(scoop_ridge)), "#f59e0b", width=2.0, closed=True, fill="#f59e0b", fill_opacity=0.16)
-        # North-Facing Sloped Skylight Glazing Band (R = 34'-6"..41'-2")
-        svg.add_polyline("roof_skylights", scoop_ridge + list(reversed(scoop_out)), "#38bdf8", width=2.2, closed=True, fill="#38bdf8", fill_opacity=0.22)
-        # Skylight radial mullions across North glass
-        for m_deg in range(48, 156, 8):
-            svg.add_line("roof_skylights", polar_pt(G.WP3A, G.R_SCOOP_RIDGE, m_deg), polar_pt(G.WP3A, G.R_SCOOP_OUTER, m_deg), "#fde047", width=1.2)
+        # Straight 19.5° Copper Back Slope Band (R = 24'-2"..34'-9") & Steep 52.4° North Glazing Band (R = 34'-9"..38'-1.5")
+        scoop_cop = arc_pts(G.WP3A, G.R_SCOOP_COPPER_IN, 44.0, 159.0, 40)
+        scoop_ridge = arc_pts(G.WP3A, G.R_SCOOP_RIDGE, 44.0, 159.0, 40)
+        scoop_toe = arc_pts(G.WP3A, G.R_SCOOP_CURB_TOE, 44.0, 159.0, 40)
+        svg.add_polyline("roof_skylights", scoop_cop + list(reversed(scoop_ridge)), "#f59e0b", width=2.0, closed=True, fill="#f59e0b", fill_opacity=0.16)
+        svg.add_polyline("roof_skylights", scoop_ridge + list(reversed(scoop_toe)), "#38bdf8", width=2.2, closed=True, fill="#38bdf8", fill_opacity=0.22)
+        # Skylight radial mullions across steep North glass (4'-0" o.c.)
+        for m_deg in range(46, 159, 6):
+            svg.add_line("roof_skylights", polar_pt(G.WP3A, G.R_SCOOP_RIDGE, m_deg), polar_pt(G.WP3A, G.R_SCOOP_CURB_TOE, m_deg), "#fde047", width=1.2)
         svg.add_label("roof_skylights", polar_pt(G.WP3A, G.R_SCOOP_OUTER + 2.5, 99.0), "CURVED NORTH DAYLIGHT SCOOP", "#fde047", size=10, dx=-70, dy=-4)
         # 14 Conical Dome Skylights on Lower South Wing Roof (Sheets 07-a7 & 10-a10)
         for sx, sy, sr in G.CONICAL_SKYLIGHTS:
@@ -1074,28 +1078,34 @@ def build_sheet_svg(sheet_id: int) -> str:
         svg.add_line("walls", (s_gal_out, G.Z_CRAWL_FT), (s_gal_out, G.Z_L2_FT), "#10b981", width=2.4)
 
         # Roof, Conical Lanterns, Curved Daylight Scoop & Thick 24WF68 Fan Roof Plenum
-        s_scoop_in = G.WP3A[1] + G.R_SCOOP_INNER     # ~+29.2'
-        s_scoop_ridge = G.WP3A[1] + G.R_SCOOP_RIDGE  # ~+37.9'
-        s_scoop_out = G.WP3A[1] + G.R_SCOOP_OUTER    # ~+44.5'
+        s_scoop_step = G.WP3A[1] + G.R_SCOOP_STEP_WALL  # ~+25.2'
+        s_scoop_cop = G.WP3A[1] + G.R_SCOOP_COPPER_IN   # ~+27.6'
+        s_scoop_in = G.WP3A[1] + G.R_SCOOP_INNER        # ~+32.2'
+        s_scoop_ridge = G.WP3A[1] + G.R_SCOOP_RIDGE     # ~+38.1'
+        s_scoop_toe = G.WP3A[1] + G.R_SCOOP_CURB_TOE    # ~+41.5'
+        s_scoop_out = G.WP3A[1] + G.R_SCOOP_OUTER       # ~+44.5'
         svg.add_polyline(
             "roof_skylights",
             [
                 (s_south, G.Z_SOUTH_ROOF_FT),
-                (s_gal_in, G.Z_SOUTH_ROOF_FT),
+                (s_scoop_step, G.Z_SOUTH_ROOF_FT),
+                (s_scoop_step, G.Z_FAN_ROOF_LOW_FT),
+                (s_scoop_cop, G.Z_FAN_ROOF_LOW_FT),
+                (s_scoop_cop, 16.5),
                 (s_scoop_ridge, G.Z_SCOOP_RIDGE_FT),
-                (s_scoop_out, G.Z_FAN_ROOF_LOW_FT),
+                (s_scoop_toe, G.Z_FAN_ROOF_LOW_FT),
                 (s_north, G.Z_FAN_ROOF_HIGH_FT),
                 (s_north, G.Z_FAN_PARAPET_N_FT),
             ],
             "#facc15",
             width=2.6,
         )
-        # Deep Fan Roof Structural Soffit (+11'-4" over stacks, splayed skylight coffer & upward North soffit)
+        # Deep Fan Roof Structural Soffit (+11'-4" over stacks, co-planar 52.4° skylight coffer & upward North soffit)
         svg.add_polyline(
             "roof_skylights",
             [
-                (s_scoop_out, G.Z_FAN_ROOF_LOW_FT),
-                (s_scoop_out + 3.0, G.Z_FAN_CEIL_FT),
+                (s_scoop_toe, G.Z_FAN_ROOF_LOW_FT),
+                (s_scoop_out, G.Z_FAN_CEIL_FT),
                 (67.5, G.Z_FAN_CEIL_FT),
                 (s_north - 0.8, 16.2),
             ],
@@ -1103,10 +1113,10 @@ def build_sheet_svg(sheet_id: int) -> str:
             width=2.0,
             dash="5,3",
         )
-        # Concave white plaster reflector vault (R = 7'-8") inside the North Light Scoop
+        # Concave white plaster reflector vault (R = 7'-4") inside the North Light Scoop
         svg.add_polyline(
             "roof_skylights",
-            [(s_scoop_in, G.Z_FAN_CEIL_FT), (s_scoop_in + 1.8, 16.0), (s_scoop_in + 4.8, 19.2), (s_scoop_ridge, G.Z_SCOOP_RIDGE_FT)],
+            [(s_scoop_in, G.Z_FAN_CEIL_FT), (s_scoop_in + 0.6, 14.8), (s_scoop_in + 2.2, 17.2), (s_scoop_in + 3.7, 18.3), (s_scoop_ridge, G.Z_SCOOP_RIDGE_INT_FT)],
             "#38bdf8",
             width=2.0,
             dash="4,2",
@@ -1127,7 +1137,7 @@ def build_sheet_svg(sheet_id: int) -> str:
             width=2.0,
             dash="8,4",
         )
-        svg.add_label("roof_skylights", (s_scoop_ridge - 2.0, G.Z_SCOOP_RIDGE_FT + 1.5), "NORTH LIGHT SCOOP (+21'-4\")", "#fde047", size=10, dx=-25, dy=-4)
+        svg.add_label("roof_skylights", (s_scoop_ridge - 2.0, G.Z_SCOOP_RIDGE_FT + 1.5), "NORTH LIGHT SCOOP (+20'-3\")", "#fde047", size=10, dx=-25, dy=-4)
 
     return svg.to_svg()
 

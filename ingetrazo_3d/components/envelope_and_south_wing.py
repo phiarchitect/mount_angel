@@ -22,7 +22,6 @@ from phiarchitect.mountangel.vectors import (
     get_faceted_curtain_bays_ft,
     get_h_pier_polygons_ft,
     get_north_perimeter_with_pockets_ft,
-    polar_pt,
 )
 
 from .primitives import (
@@ -531,10 +530,10 @@ def build_envelope_and_south_wing(scene):
     # 6 Multi-Story Well & Throat Columns:
     #   - `Well_1_WNW`, `Well_2_NNW`, `Well_3_NNE` sit on Radial Axes B, C, D (from WP #3) intersected
     #     with R = 32'-0" around WP #3A, stopping dead-flush under the skylight header beams (`z_hb_bot`).
-    #   - `Well_W_South`, `Well_4_ENE`, `South_W1` terminate at the South interior ceiling soffit (`z_s_ceil`).
+    #   - `Well_W_South`, `Well_4_ENE`, `South_W1` rise cleanly to the flat Reading Room ceiling (`z_fan_ceil`).
     scoop_well_cols = {"Well_1_WNW", "Well_2_NNW", "Well_3_NNE"}
     for cname, cpt in G.WELL_COLS_FT.items():
-        z_top = z_hb_bot if cname in scoop_well_cols else z_s_ceil
+        z_top = z_hb_bot if cname in scoop_well_cols else z_fan_ceil
         add_cylinder_ft(ms, cpt, 0.78, z_l1, z_top, col_conc, sides=18)
 
     # 6 Paired Twin 18"Ø Columns straddling WP #3 Radial Axes B, C, D (5'-4" c/c, Sheet 06-a6 & Sheet 47-s16 Detail D):
@@ -542,10 +541,11 @@ def build_envelope_and_south_wing(scene):
     for cpt in G.PAIRED_COLS_FT.values():
         add_cylinder_ft(ms, cpt, 0.75, z_l1, z_fan_ceil, col_conc, sides=18)
 
-    # South Wing & Periodical Lounge Structural Columns (terminating cleanly at interior ceiling soffit `z_s_ceil`)
+    # South Wing & Periodical Lounge Structural Columns (West throat col `(-19.0, 0.0)` rises to `z_fan_ceil`)
     for cpt in G.SOUTH_WING_COLS_FT:
         z_bot = z_l2 if cpt[1] > y_g3 - 0.5 else z_lobby - 0.8
-        add_cylinder_ft(ms, cpt, 0.68, z_bot, z_s_ceil, col_conc, sides=14)
+        z_col_top = z_fan_ceil if cpt == (-19.0, 0.0) else z_s_ceil
+        add_cylinder_ft(ms, cpt, 0.68, z_bot, z_col_top, col_conc, sides=14)
 
     # 3 Distinct Irregular Perimeter H-Columns (B @ WP #5, C @ WP #6/#7, D @ WP #8/#9; Sheets 06-a6 & 45-s14):
     #   (a) Level 1 Stepped-Back Concrete U-Channel Piers (+1'-6" inner leg extension)
@@ -572,12 +572,9 @@ def build_envelope_and_south_wing(scene):
         scup_pt = (wx + (tx / tl) * 0.42, wy + (ty / tl) * 0.42)
         add_cylinder_ft(ms, scup_pt, 0.16, z_crawl + 0.6, z_par_n - 0.18, MATERIALS["copper_roof"], sides=12)
 
-    # Radial Structural Ceiling Ribs below the flat acoustic soffit (`z_fan_ceil - 0.14 .. z_fan_ceil`),
-    # radiating directly from true WP #3 so Rays B, C, D continue smoothly beyond the skylight header beams!
-    for b_deg in (152.5, G.RAY_B_DEG, 118.2, G.RAY_C_DEG, 82.0, G.RAY_D_DEG, 51.5):
-        p_in = polar_pt(G.WP3, 45.5, b_deg)
-        p_out = polar_pt(G.WP3, 68.5, b_deg)
-        add_wall_strip_ft(ms, [p_in, p_out], 0.65, z_fan_ceil - 0.14, z_fan_ceil, soffit_conc)
+    # NOTE: Primary `24WF68` radial roof girders (`36-s5`, `48-s17`) sit concealed inside the 1.20 m Fan Roof
+    # plenum above `z_fan_ceil` (+3.45 m); the finished Reading Room ceiling above the stacks is flat, flush
+    # white acoustic plaster (`10-a10`, `Angel-090508`) with zero protruding rectangular boxes or ribs.
 
     # =========================================================================
     # LAYER 6: FACETED NORTH BRICK CURTAIN WALL, ACUTE PROWS & SOUTH WING

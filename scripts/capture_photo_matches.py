@@ -64,7 +64,7 @@ PHOTO_MATCH_SHOTS = [
         "shiftx": 0.0,
         "shifty": 0.0,
         "doy": 172,
-        "hour": 10.75,
+        "hour": 11.60,
         "hide": "0_Regulating_Grid",
     },
     {

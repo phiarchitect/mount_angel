@@ -17,8 +17,9 @@ Constructs Aalto's iconic main reading room at Z = 0.00 m reconciled against arc
   - 20 radiating double-faced modular steel bookstack ranges (`30-f2`, `ST-02..04`, `obs_04`)
     with 7 olive-grey steel shelf tiers & 13-batten OPEN birch end-screens on both ends,
     plus single-sided modular steel wall units along East Diagonal (Ray E)
-  - 20 perimeter study carrel alcoves, Periodical Lounge, 14-bay glazed Director's Office partition,
-    and serpentine Public Catalogue wall with card-catalog islands
+  - 20 perimeter study carrel alcoves, Periodical Lounge, 9-bay glazed Circ. Librarian &
+    Periodical Lounge partition terminating into a solid white plaster East wall with Fire Hose
+    Cabinet screen and wall bookcase, and serpentine Public Catalogue wall with card-catalog islands
 """
 
 from __future__ import annotations
@@ -276,7 +277,9 @@ def build_level3_reading_room(scene):
     z_gal = m_ft(G.Z_REF_GALLERY_FT)    # -1.63 m (-5'-4" / EL. +123'-2" Mezzanine)
     z_lobby = m_ft(G.Z_LOBBY_FT)        # +0.41 m (+1'-4" / EL. +129'-10" Lobby)
     z_s_ceil = m_ft(G.Z_SOUTH_CEIL_FT)  # +3.19 m (+10'-5 1/2" South Wing Ceiling)
+    z_fan_ceil = m_ft(G.Z_FAN_CEIL_FT)  # +3.45 m (+11'-4" Flat Reading Room Ceiling)
     z_wall_top = z_s_ceil - 0.01        # +3.18 m (cleanly flush under South roof slab)
+    z_fan_wall_top = z_fan_ceil - 0.005 # +3.45 m (flush under flat Reading Room ceiling)
 
     x_w = G.X_WEST_WING        # -129'-5"
     x_step = G.X_SOUTH_STEP    #  -91'-2"
@@ -656,60 +659,164 @@ def build_level3_reading_room(scene):
             sy = py_ft + 3.4 * math.sin(math.radians(c_ang))
             add_artek_stool_60(mesh, (sx, sy), z_l3, rot_deg=float(c_ang))
 
-    # 10. 14-Bay Repeating Birch-Framed Glazed Partition Wall (PT_EAST_THROAT -> PT_LOUNGE_JUNC)
+    # 10. East Diagonal Partition Wall (`PT_EAST_THROAT -> PT_LOUNGE_JUNC`, Sheets `05-a5`, `16-a16`, `24-a24`,
+    #     `control_glass_wide.jpg`, `RF-07`, `ST-01`):
+    #     - SW Glazed Zone (`s = 0..23.13 ft`, 7 bays @ ~3.30 ft up to `Well_4_ENE`):
+    #         Bay 0 (Circ. Librarian sidelight), Bay 1 (Glazed Birch Door #322), Bay 2 (Circ. Librarian),
+    #         [interior #322/#324 divider meets mullion at Bay 2/3],
+    #         Bay 3 & Bay 4 (Periodicals Lounge), Bay 5 (Glazed Birch Door #324), Bay 6 (Periodicals Lounge)
+    #     - Round 18"Ø Concrete Column `Well_4_ENE` (`s = 23.13..24.69 ft`) cleanly interrupting the glass wall
+    #     - NE Glazed Zone (`s = 24.69..30.91 ft`, exact `7'-0"` past `Well_4_ENE` center per `05-a5`):
+    #         2 equal clear-glass bays (`3.11 ft` each) terminating cleanly at a dark-steel jamb (`s = 30.91 ft`)
+    #     - Solid White Plaster Wall (`s = 30.91..49.08 ft`, `GYP. BD.` / `6" STUD` per `05-a5` & `16-a16`):
+    #         Floor-to-ceiling white plaster (`0.00..z_fan_wall_top`), recessed slatted-birch Fire Hose Cabinet
+    #         Screen (`24-a24` Det. 16), red fire-alarm pull box, and 4-bay single-sided wall bookcase (`ST-01`).
+    #     - Upper white plaster spandrel (`2.82..z_fan_wall_top`) rises flush into the flat `+11'-4"` Reading Room
+    #       ceiling, while glass head rail (`2.82 m`) aligns dead-flush with the slatted wood ceiling drum bottom.
     p_gl0 = G.PT_EAST_THROAT
     p_gl1 = G.PT_LOUNGE_JUNC
     dx_gl = p_gl1[0] - p_gl0[0]
     dy_gl = p_gl1[1] - p_gl0[1]
     l_gl = math.hypot(dx_gl, dy_gl)
     ux_gl, uy_gl = dx_gl / l_gl, dy_gl / l_gl
+    # Reading-room-facing NW outward normal
+    nx_gl, ny_gl = -uy_gl, ux_gl
+    if ny_gl < 0.0:
+        nx_gl, ny_gl = -nx_gl, -ny_gl
     ang_gl = math.degrees(math.atan2(dy_gl, dx_gl))
+    mullion_bronze = MATERIALS["mullion_bronze"]
 
-    # Continuous head rail & upper plaster spandrel bulkhead (flush under South ceiling `z_wall_top`)
-    c_mid_gl = (p_gl0[0] + 0.5 * dx_gl, p_gl0[1] + 0.5 * dy_gl)
-    add_oriented_box_ft(mesh, c_mid_gl, l_gl, 0.38, ang_gl, 2.58, 2.70, birch_furn)
-    add_oriented_box_ft(mesh, c_mid_gl, l_gl, 0.42, ang_gl, 2.70, z_wall_top, plaster_mat)
+    col_e = G.WELL_COLS_FT["Well_4_ENE"]
+    s_col = (col_e[0] - p_gl0[0]) * ux_gl + (col_e[1] - p_gl0[1]) * uy_gl  # 23.911 ft
+    s_sw_col = s_col - 0.78                                                # 23.131 ft (SW face of 18"Ø column)
+    s_ne_col = s_col + 0.78                                                # 24.691 ft (NE face of 18"Ø column)
+    s_glass_end = s_col + 7.00                                             # 30.911 ft (exact 7'-0" on Sheet 05-a5)
 
-    n_bays_gl = 14
-    w_bay_gl = l_gl / n_bays_gl
-    t_mul = 0.16
-    d_mul = 0.38
+    z_glass_head = 2.820  # Dead-flush with underside of slatted wood ceiling drum (`control_glass_wide.jpg`)
+    t_steel = 0.085       # Slim 1-3/4" x 2-3/4" dark-bronze painted steel tube mullion (`24-a24` Det. 1)
+    t_stop = 0.045        # Slender 3/4" natural birch glazing stops framing each clear-glass pane (`24-a24` Det. 1)
+    d_steel = 0.38
 
-    for k in range(n_bays_gl + 1):
-        s_k = max(t_mul * 0.5, min(l_gl - t_mul * 0.5, k * w_bay_gl))
-        pt_k = (p_gl0[0] + s_k * ux_gl, p_gl0[1] + s_k * uy_gl)
-        z_bot = 0.00 if k in (1, 2, 5, 6) else 0.86
-        add_oriented_box_ft(mesh, pt_k, t_mul, d_mul, ang_gl, z_bot, 2.58, birch_furn)
+    def _pt_gl(s_val: float, n_off: float = 0.0) -> tuple[float, float]:
+        return (p_gl0[0] + s_val * ux_gl + n_off * nx_gl, p_gl0[1] + s_val * uy_gl + n_off * ny_gl)
 
-    for i in range(n_bays_gl):
-        s_a = i * w_bay_gl + t_mul * 0.5
-        s_b = (i + 1) * w_bay_gl - t_mul * 0.5
+    def _add_glazed_bay(s_left: float, s_right: float, *, is_door: bool = False) -> None:
+        s_a = s_left + t_steel * 0.5
+        s_b = s_right - t_steel * 0.5
         w_open = s_b - s_a
-        s_c = (s_a + s_b) * 0.5
-        pt_c = (p_gl0[0] + s_c * ux_gl, p_gl0[1] + s_c * uy_gl)
+        if w_open <= 0.4:
+            return
+        pt_c = _pt_gl(0.5 * (s_a + s_b))
 
-        if i in (1, 5):
-            w_stile = 0.38
-            pt_s0 = (p_gl0[0] + (s_a + w_stile * 0.5) * ux_gl, p_gl0[1] + (s_a + w_stile * 0.5) * uy_gl)
-            pt_s1 = (p_gl0[0] + (s_b - w_stile * 0.5) * ux_gl, p_gl0[1] + (s_b - w_stile * 0.5) * uy_gl)
+        # Head rail: dark-bronze steel head tube (`2.775..2.820 m`) + slender birch inner stop (`2.745..2.775 m`)
+        add_oriented_box_ft(mesh, pt_c, w_open, d_steel, ang_gl, z_glass_head - 0.045, z_glass_head, mullion_bronze)
+        add_oriented_box_ft(mesh, pt_c, w_open, 0.18, ang_gl, z_glass_head - 0.075, z_glass_head - 0.045, birch_furn)
+
+        if is_door:
+            # Authentic Aalto double-light birch glazed office door (`control_glass_wide.jpg`, `RF-07`, `16-a16`):
+            # tall upper vision glass + birch lock rail + lower vision light + full-height clear glass transom!
+            w_stile = 0.34
+            pt_s0 = _pt_gl(s_a + w_stile * 0.5)
+            pt_s1 = _pt_gl(s_b - w_stile * 0.5)
             add_oriented_box_ft(mesh, pt_s0, w_stile, 0.14, ang_gl, 0.00, 2.13, birch_furn)
             add_oriented_box_ft(mesh, pt_s1, w_stile, 0.14, ang_gl, 0.00, 2.13, birch_furn)
             w_mid = w_open - 2.0 * w_stile
-            add_oriented_box_ft(mesh, pt_c, w_mid, 0.14, ang_gl, 0.00, 0.30, birch_furn)
-            add_oriented_box_ft(mesh, pt_c, w_mid, 0.14, ang_gl, 1.98, 2.13, birch_furn)
-            add_oriented_box_ft(mesh, pt_c, w_mid, 0.06, ang_gl, 0.30, 1.98, glass_mat)
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.22, ang_gl, 2.13, 2.20, birch_furn)
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.06, ang_gl, 2.20, 2.58, glass_mat)
+            add_oriented_box_ft(mesh, pt_c, w_mid, 0.14, ang_gl, 0.00, 0.18, birch_furn)     # bottom rail
+            add_oriented_box_ft(mesh, pt_c, w_mid, 0.06, ang_gl, 0.18, 0.52, glass_mat)      # lower vision light
+            add_oriented_box_ft(mesh, pt_c, w_mid, 0.14, ang_gl, 0.52, 0.78, birch_furn)     # middle lock rail
+            add_oriented_box_ft(mesh, pt_c, w_mid, 0.06, ang_gl, 0.78, 1.98, glass_mat)      # upper vision light
+            add_oriented_box_ft(mesh, pt_c, w_mid, 0.14, ang_gl, 1.98, 2.13, birch_furn)     # top rail
+            # Bronze vertical D-pull handle on right (SW) stile
+            add_oriented_box_ft(mesh, _pt_gl(s_a + 0.18, 0.14), 0.05, 0.12, ang_gl, 0.84, 1.06, bronze_rail)
+            # Dark-bronze steel transom bar + birch side glazing stops + clear transom glass up to `2.745 m`
+            add_oriented_box_ft(mesh, pt_c, w_open, 0.24, ang_gl, 2.13, 2.19, mullion_bronze)
+            add_oriented_box_ft(mesh, _pt_gl(s_a + t_stop * 0.5), t_stop, 0.18, ang_gl, 2.19, z_glass_head - 0.075, birch_furn)
+            add_oriented_box_ft(mesh, _pt_gl(s_b - t_stop * 0.5), t_stop, 0.18, ang_gl, 2.19, z_glass_head - 0.075, birch_furn)
+            add_oriented_box_ft(mesh, pt_c, w_open - 2.0 * t_stop, 0.06, ang_gl, 2.19, z_glass_head - 0.075, glass_mat)
         else:
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.38, ang_gl, 0.00, 0.10, lino_furn)
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.38, ang_gl, 0.10, 0.81, plaster_mat)
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.44, ang_gl, 0.81, 0.86, lino_furn)
-            add_oriented_box_ft(mesh, pt_c, w_open, 0.08, ang_gl, 0.86, 2.58, glass_mat)
+            # Low white asbestos-cement wainscot panel recessed slightly behind dark-bronze steel grid (`ST-01`)
+            add_oriented_box_ft(mesh, pt_c, w_open, 0.36, ang_gl, 0.00, 0.06, mullion_bronze)
+            add_oriented_box_ft(mesh, pt_c, w_open, 0.32, ang_gl, 0.06, 0.82, plaster_mat)
+            add_oriented_box_ft(mesh, pt_c, w_open, d_steel, ang_gl, 0.82, 0.865, mullion_bronze)
+            add_oriented_box_ft(mesh, pt_c, w_open, 0.18, ang_gl, 0.865, 0.895, birch_furn)
+            # Slender birch side glazing stops flanking clear glass pane (`24-a24` Det. 1)
+            add_oriented_box_ft(mesh, _pt_gl(s_a + t_stop * 0.5), t_stop, 0.18, ang_gl, 0.895, z_glass_head - 0.075, birch_furn)
+            add_oriented_box_ft(mesh, _pt_gl(s_b - t_stop * 0.5), t_stop, 0.18, ang_gl, 0.895, z_glass_head - 0.075, birch_furn)
+            add_oriented_box_ft(mesh, pt_c, w_open - 2.0 * t_stop, 0.06, ang_gl, 0.895, z_glass_head - 0.075, glass_mat)
 
-    # East Entry white-brick wall along X = +18.2 from Grid 4 to Grid 5 + return pilaster to Grid 4 glass screen
+    # Glazed Zone A (SW of `Well_4_ENE`: 7 bays — Circ. Librarian #322 Bays 0..2 + Periodicals Lounge #324 Bays 3..6)
+    n_bays_sw = 7
+    w_bay_sw = s_sw_col / n_bays_sw
+    for k in range(n_bays_sw + 1):
+        s_k = max(t_steel * 0.5, min(s_sw_col - t_steel * 0.5, k * w_bay_sw))
+        add_oriented_box_ft(mesh, _pt_gl(s_k), t_steel, d_steel, ang_gl, 0.00, z_glass_head, mullion_bronze)
+    for i in range(n_bays_sw):
+        _add_glazed_bay(i * w_bay_sw, (i + 1) * w_bay_sw, is_door=(i in (1, 5)))
+    # Smooth white plaster spandrel header above Glazed Zone A (`2.82..z_fan_wall_top`, flush to flat ceiling!)
+    add_oriented_box_ft(mesh, _pt_gl(0.5 * s_sw_col), s_sw_col, 0.42, ang_gl, z_glass_head, z_fan_wall_top, plaster_mat)
+
+    # Glazed Zone B (NE of `Well_4_ENE`: 2 equal clear-glass bays spanning exact `7'-0"` past column center!)
+    n_bays_ne = 2
+    w_bay_ne = (s_glass_end - s_ne_col) / n_bays_ne
+    for k in range(n_bays_ne + 1):
+        s_k = max(s_ne_col + t_steel * 0.5, min(s_glass_end - t_steel * 0.5, s_ne_col + k * w_bay_ne))
+        add_oriented_box_ft(mesh, _pt_gl(s_k), t_steel, d_steel, ang_gl, 0.00, z_glass_head, mullion_bronze)
+    for i in range(n_bays_ne):
+        _add_glazed_bay(s_ne_col + i * w_bay_ne, s_ne_col + (i + 1) * w_bay_ne, is_door=False)
+    # Smooth white plaster spandrel header above Glazed Zone B (`2.82..z_fan_wall_top`, flush to flat ceiling!)
+    add_oriented_box_ft(
+        mesh,
+        _pt_gl(0.5 * (s_ne_col + s_glass_end)),
+        s_glass_end - s_ne_col,
+        0.42,
+        ang_gl,
+        z_glass_head,
+        z_fan_wall_top,
+        plaster_mat,
+    )
+
+    # Solid White Plaster Wall (`s = 30.91..49.08 ft` to `PT_LOUNGE_JUNC`, `GYP. BD.` / `6" STUD` on `05-a5` & `16-a16`)
+    l_solid = l_gl - s_glass_end
+    add_oriented_box_ft(mesh, _pt_gl(0.5 * (s_glass_end + l_gl)), l_solid, 0.46, ang_gl, 0.00, z_fan_wall_top, plaster_mat)
+    # Continuous natural-birch baseboard along Reading-Room NW face of solid plaster wall (`ST-01`)
+    add_oriented_box_ft(mesh, _pt_gl(0.5 * (s_glass_end + l_gl), 0.25), l_solid, 0.06, ang_gl, 0.002, 0.11, birch_furn)
+
+    # Recessed Slatted Birch Fire Hose Cabinet Screen (`24-a24` Det. 16, `16-a16`, `ST-01`, `RF-07`, `control_glass_wide.jpg`)
+    s_fhc = s_glass_end + 1.95
+    w_fhc = 2.40
+    add_oriented_box_ft(mesh, _pt_gl(s_fhc, 0.24), w_fhc, 0.04, ang_gl, 0.92, 2.02, mullion_bronze)
+    n_fhc_slats = 12
+    for j_f in range(n_fhc_slats):
+        sf = s_fhc - 0.5 * w_fhc + 0.10 + (w_fhc - 0.20) * (j_f / (n_fhc_slats - 1))
+        add_oriented_box_ft(mesh, _pt_gl(sf, 0.28), 0.075, 0.075, ang_gl, 0.90, 2.04, birch_furn)
+    # Small red fire-alarm pull box immediately SW of Fire Hose Cabinet (`RF-07`, `control_glass_wide.jpg`)
+    add_oriented_box_ft(mesh, _pt_gl(s_glass_end + 0.52, 0.26), 0.30, 0.07, ang_gl, 1.28, 1.46, MATERIALS["book_terracotta"])
+
+    # 4-Bay Single-Sided Modular Wall Bookcase along Solid White Plaster Wall (`ST-01`, `RF-07`, `control_glass_wide.jpg`)
+    s_bc0, s_bc1 = s_glass_end + 5.30, l_gl - 0.65
+    add_aalto_bookcase_ft(
+        mesh,
+        center_ft=_pt_gl(0.5 * (s_bc0 + s_bc1), 0.80),
+        length_ft=s_bc1 - s_bc0,
+        depth_ft=1.05,
+        angle_deg=ang_gl,
+        z_floor_m=z_l3,
+        height_m=2.08,
+        double_sided=False,
+        n_shelf_tiers=7,
+        construction="steel_modular",
+        end_slats="none",
+        has_light_bar=True,
+        populate_books=True,
+        seed=324,
+    )
+    # Solid natural-birch end cheek panel facing SW toward the Fire Hose Cabinet (`ST-01`, `RF-07`)
+    add_oriented_box_ft(mesh, _pt_gl(s_bc0 - 0.05, 0.80), 0.09, 1.12, ang_gl, z_l3 + 0.01, z_l3 + 2.12, birch_furn)
+
+    # East Entry white-brick wall along X = +18.2 from Grid 4 to `(18.2, -5.0)` meeting the curved slatted throat flush (`CD-06`)
     brick_w = MATERIALS["white_brick"]
     add_wall_strip_ft(mesh, [(16.5, y_g4), (18.5, y_g4)], 0.55, z_lobby, z_wall_top, brick_w)
-    add_wall_strip_ft(mesh, [(18.2, y_g4), (18.2, y_g5)], 0.55, z_l3, z_wall_top, brick_w)
+    add_wall_strip_ft(mesh, [(18.2, y_g4), (18.2, -5.00)], 0.55, z_l3, z_wall_top, brick_w)
 
     # Executive desk & Artek 69 chairs inside Circ. Librarian #322 (`05-a5`)
     desk_center = (23.6, 1.2)
