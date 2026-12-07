@@ -498,9 +498,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--width", type=int, default=2560, help="Render width (default 2560 QHD)")
     p.add_argument("--height", type=int, default=1440, help="Render height (default 1440 QHD)")
     p.add_argument("--samples", type=int, default=56, help="Cycles adaptive samples (default 56)")
+    p.add_argument("--adaptive-threshold", type=float, default=0.025, help="Cycles adaptive threshold (default 0.025)")
     p.add_argument("--trees", choices=("hero", "cards", "maquette", "off"), default="hero")
     p.add_argument("--clock-corner", choices=("top-left", "top-right", "bottom-left", "bottom-right", "none"), default="top-left")
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    p.add_argument("--resume", action="store_true", help="Skip already-rendered raw PNGs when resuming a sequence")
     p.add_argument("--skip-save", action="store_true")
     return p.parse_args(argv)
 
@@ -525,7 +527,7 @@ def main() -> None:
         width=args.width,
         height=args.height,
         samples=args.samples,
-        adaptive_threshold=0.025,
+        adaptive_threshold=args.adaptive_threshold,
         diffuse_bounces=6,
         max_bounces=8,
         transparent_max_bounces=32,
@@ -593,17 +595,22 @@ def main() -> None:
         scene.render.filepath = str(raw_png)
 
         tr0 = time.perf_counter()
-        print(
-            f"[{idx}/{len(jobs)}] Rendering {tag} ({label}) | "
-            f"alt={state['sun_alt_deg']:+.1f} deg, true_az={state['sun_true_az_deg']:.1f} deg, "
-            f"lights={state['light_level']:.2f}, exp={state['exposure']:+.2f} EV..."
-        )
-        bpy.ops.render.render(write_still=True)
-        dt = time.perf_counter() - tr0
+        if args.resume and raw_png.is_file() and raw_png.stat().st_size > 10_000:
+            dt = 0.0
+            print(f"[{idx}/{len(jobs)}] Resume skip {tag} ({label}) -> already exists ({raw_png.name})", flush=True)
+        else:
+            print(
+                f"[{idx}/{len(jobs)}] Rendering {tag} ({label}) | "
+                f"alt={state['sun_alt_deg']:+.1f} deg, true_az={state['sun_true_az_deg']:.1f} deg, "
+                f"lights={state['light_level']:.2f}, exp={state['exposure']:+.2f} EV...",
+                flush=True,
+            )
+            bpy.ops.render.render(write_still=True)
+            dt = time.perf_counter() - tr0
 
         if args.clock_corner != "none":
             stamp_clock_subprocess(raw_png, final_png, hr, args.doy, state["light_level"], args.clock_corner)
-        else:
+        elif not final_png.is_file() or dt > 0.0:
             import shutil
 
             shutil.copy2(raw_png, final_png)
