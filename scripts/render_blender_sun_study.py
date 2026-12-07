@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import subprocess
@@ -488,6 +489,23 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--test-shots", action="store_true", help="Render 4 signature full-res diurnal test shots")
     p.add_argument("--hours", type=str, default=None, help="Optional comma-separated custom solar hours (e.g. 4.5,8.5,12.5,20.25)")
     p.add_argument("--sequence", action="store_true", help="Render continuous time-lapse frame sequence")
+    p.add_argument(
+        "--wave-subdivide",
+        action="store_true",
+        help="Progressive refinement pass: render single midpoint frame halfway between every adjacent pair of existing raw/frame_XXXX.png slots",
+    )
+    p.add_argument(
+        "--grid-total-frames",
+        type=int,
+        default=0,
+        help="Canonical total timeline frame slots (e.g. 1080 for 36s @ 30fps = 1 slot/solar min); filenames use permanent slot index frame_{slot:04d}.png",
+    )
+    p.add_argument(
+        "--stride",
+        type=int,
+        default=0,
+        help="With --sequence and --grid-total-frames, render slots 0, stride, 2*stride, ..., grid_total_frames (e.g. 30 -> 37 Wave-1 frames)",
+    )
     p.add_argument("--doy", type=float, default=172.0, help="Day of year (172=Jun21, 218=Aug6, 265=Sep22, 355=Dec21)")
     p.add_argument("--start-hour", type=float, default=4.0, help="Sequence start solar hour (default 4.0)")
     p.add_argument("--end-hour", type=float, default=22.0, help="Sequence end solar hour (default 22.0)")
@@ -564,22 +582,77 @@ def main() -> None:
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
         print(f"[Blend] Saved {blend_path}")
 
-    jobs: list[tuple[str, float, str]] = []
+    manifest_path = out_dir / "sun_study_manifest.json"
+    existing_by_tag: dict[str, dict] = {}
+    if manifest_path.is_file():
+        try:
+            for rec in json.loads(manifest_path.read_text(encoding="utf-8")):
+                if "tag" in rec:
+                    existing_by_tag[rec["tag"]] = rec
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    def _slot_hour(slot: int, total_slots: int) -> float:
+        return args.start_hour + (args.end_hour - args.start_hour) * (slot / float(total_slots))
+
+    jobs: list[tuple[str, float, str, int | None]] = []
     if args.hours:
         for idx, tok in enumerate(args.hours.split(","), start=1):
             hr = float(tok.strip())
-            jobs.append((f"shot_{idx:02d}_{int(hr):02d}{round((hr % 1) * 60):02d}", hr, f"Custom {hr:.2f}h"))
+            jobs.append((f"shot_{idx:02d}_{int(hr):02d}{round((hr % 1) * 60):02d}", hr, f"Custom {hr:.2f}h", None))
+    elif args.wave_subdivide:
+        total_slots = args.grid_total_frames if args.grid_total_frames > 0 else 1080
+        existing_slots: list[int] = []
+        for p_raw in sorted(raw_dir.glob("frame_*.png")):
+            stem = p_raw.stem.removeprefix("frame_")
+            if stem.isdigit() and p_raw.stat().st_size > 10_000:
+                existing_slots.append(int(stem))
+        existing_slots = sorted(set(existing_slots))
+        if len(existing_slots) < 2:
+            raise RuntimeError(
+                f"--wave-subdivide requires at least 2 existing raw/frame_XXXX.png slots in {raw_dir}"
+            )
+        new_slots: list[int] = []
+        for a, b in itertools.pairwise(existing_slots):
+            if b - a >= 2:
+                mid = (a + b) // 2
+                if mid not in existing_slots:
+                    new_slots.append(mid)
+        print(
+            f"[Wave Subdivide] Found {len(existing_slots)} existing slots (0..{total_slots}); "
+            f"queuing {len(new_slots)} midpoint frames -> {len(existing_slots) + len(new_slots)} total",
+            flush=True,
+        )
+        for k_i, slot in enumerate(new_slots, start=1):
+            hr = _slot_hour(slot, total_slots)
+            jobs.append((f"frame_{slot:04d}", hr, f"Subdivide {k_i}/{len(new_slots)} (slot {slot}/{total_slots})", slot))
     elif args.sequence:
-        n_f = max(2, args.frames)
-        for i in range(n_f):
-            hr = args.start_hour + (args.end_hour - args.start_hour) * (i / (n_f - 1))
-            jobs.append((f"frame_{i:04d}", hr, f"Frame {i + 1}/{n_f}"))
+        if args.grid_total_frames > 0:
+            total_slots = args.grid_total_frames
+            stride = args.stride if args.stride > 0 else max(1, round(total_slots / max(1, args.frames - 1)))
+            slots = list(range(0, total_slots + 1, stride))
+            if slots[-1] != total_slots:
+                slots.append(total_slots)
+            for k_i, slot in enumerate(slots, start=1):
+                hr = _slot_hour(slot, total_slots)
+                jobs.append((f"frame_{slot:04d}", hr, f"Slot {slot}/{total_slots} ({k_i}/{len(slots)})", slot))
+        else:
+            n_f = max(2, args.frames)
+            for i in range(n_f):
+                hr = args.start_hour + (args.end_hour - args.start_hour) * (i / (n_f - 1))
+                jobs.append((f"frame_{i:04d}", hr, f"Frame {i + 1}/{n_f}", i))
     else:
         for beat in TEST_BEATS:
-            jobs.append((beat["tag"], beat["hour"], beat["label"]))
+            jobs.append((beat["tag"], beat["hour"], beat["label"], None))
 
-    manifest: list[dict] = []
-    for idx, (tag, hr, label) in enumerate(jobs, start=1):
+    def _write_merged_manifest(records_by_tag: dict[str, dict]) -> None:
+        ordered = sorted(records_by_tag.values(), key=lambda r: float(r["hour"]))
+        manifest_path.write_text(json.dumps(ordered, indent=2), encoding="utf-8")
+
+    # Preserve existing entries during progressive subdivision; fresh start for non-subdivide runs
+    manifest_map: dict[str, dict] = dict(existing_by_tag) if args.wave_subdivide else {}
+
+    for idx, (tag, hr, label, slot) in enumerate(jobs, start=1):
         state = apply_diurnal_state(
             scene,
             world_nodes,
@@ -616,16 +689,17 @@ def main() -> None:
             shutil.copy2(raw_png, final_png)
 
         state["tag"] = tag
+        if slot is not None:
+            state["slot"] = slot
         state["label"] = label
         state["render_sec"] = round(dt, 2)
         state["raw_png"] = str(raw_png)
         state["final_png"] = str(final_png)
-        manifest.append(state)
-        print(f"    -> Done in {dt:.1f}s -> {final_png.name}")
+        manifest_map[tag] = state
+        _write_merged_manifest(manifest_map)
+        print(f"    -> Done in {dt:.1f}s -> {final_png.name}", flush=True)
 
-    manifest_path = out_dir / "sun_study_manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"[Manifest] Wrote {manifest_path} ({len(manifest)} frames)")
+    print(f"[Manifest] Wrote {manifest_path} ({len(manifest_map)} total frames)", flush=True)
 
 
 if __name__ == "__main__":
