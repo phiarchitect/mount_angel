@@ -1,0 +1,219 @@
+phiarchitect.mountangel.params
+==============================
+
+.. py:module:: phiarchitect.mountangel.params
+
+.. autoapi-nested-parse::
+
+   Mount Angel Abbey Library - Central Parametric Definitions & Dimensions.
+   Standardizes all dimensions, datums, and geometric constraints.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.params.MM
+   phiarchitect.mountangel.params.INCH
+   phiarchitect.mountangel.params.FT
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.params.LibraryDims
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.params.ft
+   phiarchitect.mountangel.params.deg_to_rad
+   phiarchitect.mountangel.params.attach_varset
+
+
+Module Contents
+---------------
+
+.. py:data:: MM
+   :value: 1.0
+
+
+.. py:data:: INCH
+   :value: 25.4
+
+
+.. py:data:: FT
+   :value: 304.79999999999995
+
+
+.. py:function:: ft(feet, inches=0.0)
+
+   Converts feet and inches into millimeters.
+
+
+.. py:function:: deg_to_rad(d)
+
+   Converts degrees to radians.
+
+
+.. py:class:: LibraryDims
+
+   Master dimensional container for Mount Angel Abbey Library.
+
+
+   .. py:attribute:: Z_L3
+      :value: 0.0
+
+
+
+   .. py:attribute:: Z_L2
+      :value: -3047.9999999999995
+
+
+
+   .. py:attribute:: Z_L1
+      :value: -6095.999999999999
+
+
+
+   .. py:attribute:: Z_ROOF_EAVE
+
+
+   .. py:attribute:: Z_ROOF_HIGH
+
+
+   .. py:attribute:: Z_MONITOR_RIDGE
+
+
+   .. py:attribute:: SLAB_THICKNESS
+
+
+   .. py:attribute:: WALL_THICKNESS
+
+
+   .. py:attribute:: FACET_WALL_THICKNESS
+
+
+   .. py:attribute:: RAY_C_DEG
+      :value: 90.0
+
+
+
+   .. py:attribute:: BAY_ANGLE_DEG
+      :value: 23.0
+
+
+
+   .. py:attribute:: NUM_BAYS
+      :value: 4
+
+
+
+   .. py:attribute:: TOTAL_SWEEP_DEG
+      :value: 92.0
+
+
+
+   .. py:attribute:: RAY_A_DEG
+      :value: 136.0
+
+
+
+   .. py:attribute:: RAY_B_DEG
+      :value: 113.0
+
+
+
+   .. py:attribute:: RAY_D_DEG
+      :value: 67.0
+
+
+
+   .. py:attribute:: RAY_E_DEG
+      :value: 44.0
+
+
+
+   .. py:attribute:: PRIMARY_RAYS
+
+
+   .. py:attribute:: NUM_WINDOW_SPACES
+      :value: 16
+
+
+
+   .. py:attribute:: WINDOW_SPACE_DEG
+      :value: 5.75
+
+
+
+   .. py:attribute:: CHORD_PER_WINDOW
+
+
+   .. py:attribute:: R_DESK_INNER
+
+
+   .. py:attribute:: R_DESK_OUTER
+
+
+   .. py:attribute:: R_WELL
+
+
+   .. py:attribute:: R_MEZZ
+
+
+   .. py:attribute:: R_COL_INTERMEDIATE
+
+
+   .. py:attribute:: R_OUTER_FACET
+
+
+   .. py:attribute:: ROUND_COL_DIAMETER
+
+
+   .. py:attribute:: H_PIER_DEPTH
+
+
+   .. py:attribute:: H_PIER_WIDTH
+
+
+   .. py:attribute:: H_STEEL_COL_D
+
+
+   .. py:attribute:: SOUTH_WALL_Y
+
+
+   .. py:attribute:: SOUTH_WING_EAST_X
+
+
+   .. py:attribute:: SOUTH_WING_WEST_X
+
+
+   .. py:attribute:: SOUTH_WING_DEPTH
+
+
+   .. py:attribute:: CANOPY_SOUTH_Y
+
+
+   .. py:attribute:: CANOPY_WEST_X
+
+
+   .. py:attribute:: CANOPY_EAST_X
+
+
+   .. py:attribute:: CANOPY_ROOF_Z
+
+
+.. py:function:: attach_varset(doc, name='dims')
+
+   Attaches an App::VarSet container to the FreeCAD document,
+   registering primary architectural parameters for GUI inspection.
+
+

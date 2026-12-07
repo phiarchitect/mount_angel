@@ -1,0 +1,226 @@
+{
+  "format": "mount-angel-scene-v2",
+  "title": "Mount Angel Abbey Library \u2014 Alvar Aalto (1970)",
+  "units": "metres",
+  "origin": "Working Point #3 on Level 3 Finished Floor",
+  "palette": [
+    [
+      0.18,
+      0.19,
+      0.21
+    ],
+    [
+      0.56,
+      0.56,
+      0.5
+    ],
+    [
+      1.0,
+      0.95,
+      0.82
+    ],
+    [
+      0.27,
+      0.36,
+      0.46
+    ],
+    [
+      0.38,
+      0.48,
+      0.39
+    ],
+    [
+      0.66,
+      0.31,
+      0.25
+    ],
+    [
+      0.72,
+      0.56,
+      0.28
+    ],
+    [
+      0.82,
+      0.63,
+      0.4
+    ],
+    [
+      0.95,
+      0.95,
+      0.92
+    ],
+    [
+      0.75,
+      0.55,
+      0.33
+    ]
+  ],
+  "components": [
+    {
+      "id": "aalto_linear_parapet_lamp",
+      "file": "scene/components/aalto_linear_parapet_lamp.json",
+      "tris": 532,
+      "bytes": 92425
+    },
+    {
+      "id": "aalto_parapet_lamp",
+      "file": "scene/components/aalto_parapet_lamp.json",
+      "tris": 532,
+      "bytes": 92482
+    },
+    {
+      "id": "artek_chair_69",
+      "file": "scene/components/artek_chair_69.json",
+      "tris": 348,
+      "bytes": 65514
+    },
+    {
+      "id": "artek_stool_60",
+      "file": "scene/components/artek_stool_60.json",
+      "tris": 248,
+      "bytes": 46474
+    },
+    {
+      "id": "counter_wall_bracket",
+      "file": "scene/components/counter_wall_bracket.json",
+      "tris": 192,
+      "bytes": 33411
+    },
+    {
+      "id": "tree_b_cedar_lebanon",
+      "file": "scene/components/tree_b_cedar_lebanon.json",
+      "tris": 924,
+      "bytes": 155927
+    },
+    {
+      "id": "tree_b_copper_beech",
+      "file": "scene/components/tree_b_copper_beech.json",
+      "tris": 852,
+      "bytes": 143588
+    },
+    {
+      "id": "tree_b_giant_sequoia",
+      "file": "scene/components/tree_b_giant_sequoia.json",
+      "tris": 1160,
+      "bytes": 194515
+    },
+    {
+      "id": "tree_b_oak",
+      "file": "scene/components/tree_b_oak.json",
+      "tris": 852,
+      "bytes": 143150
+    },
+    {
+      "id": "tree_c_cedar_lebanon",
+      "file": "scene/components/tree_c_cedar_lebanon.json",
+      "tris": 728,
+      "bytes": 145471
+    },
+    {
+      "id": "tree_c_copper_beech",
+      "file": "scene/components/tree_c_copper_beech.json",
+      "tris": 754,
+      "bytes": 149224
+    },
+    {
+      "id": "tree_c_giant_sequoia",
+      "file": "scene/components/tree_c_giant_sequoia.json",
+      "tris": 536,
+      "bytes": 108754
+    },
+    {
+      "id": "tree_c_oak",
+      "file": "scene/components/tree_c_oak.json",
+      "tris": 754,
+      "bytes": 150043
+    },
+    {
+      "id": "unit_box",
+      "file": "scene/components/unit_box.json",
+      "tris": 12,
+      "bytes": 1956
+    }
+  ],
+  "layers": [
+    {
+      "name": "0_Regulating_Grid",
+      "file": "scene/layers/0_Regulating_Grid.json",
+      "priority": 1,
+      "tris": 588,
+      "instances": 0,
+      "bytes": 91649
+    },
+    {
+      "name": "1_Abbey_Hillside_Site",
+      "file": "scene/layers/1_Abbey_Hillside_Site.json",
+      "priority": 1,
+      "tris": 21882,
+      "instances": 0,
+      "bytes": 3512818
+    },
+    {
+      "name": "8_PreConstruction_Hill",
+      "file": "scene/layers/8_PreConstruction_Hill.json",
+      "priority": 1,
+      "tris": 476,
+      "instances": 0,
+      "bytes": 81658
+    },
+    {
+      "name": "2_Level_1_Base",
+      "file": "scene/layers/2_Level_1_Base.json",
+      "priority": 2,
+      "tris": 148,
+      "instances": 7171,
+      "bytes": 429285
+    },
+    {
+      "name": "3_Level_2_Middle",
+      "file": "scene/layers/3_Level_2_Middle.json",
+      "priority": 2,
+      "tris": 9964,
+      "instances": 8049,
+      "bytes": 2390253
+    },
+    {
+      "name": "4_Level_3_Reading_Room",
+      "file": "scene/layers/4_Level_3_Reading_Room.json",
+      "priority": 2,
+      "tris": 39768,
+      "instances": 6870,
+      "bytes": 7915393
+    },
+    {
+      "name": "5_Structural_Frame",
+      "file": "scene/layers/5_Structural_Frame.json",
+      "priority": 1,
+      "tris": 2256,
+      "instances": 0,
+      "bytes": 499539
+    },
+    {
+      "name": "6_Envelope_And_South_Wing",
+      "file": "scene/layers/6_Envelope_And_South_Wing.json",
+      "priority": 1,
+      "tris": 11784,
+      "instances": 0,
+      "bytes": 2400928
+    },
+    {
+      "name": "7_Roof_And_Daylight_Scoop",
+      "file": "scene/layers/7_Roof_And_Daylight_Scoop.json",
+      "priority": 1,
+      "tris": 24180,
+      "instances": 548,
+      "bytes": 4578206
+    },
+    {
+      "name": "9_Campus_Trees",
+      "file": "scene/layers/9_Campus_Trees.json",
+      "priority": 1,
+      "tris": 0,
+      "instances": 104,
+      "bytes": 6080
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+phiarchitect.mountangel.skeleton
+================================
+
+.. py:module:: phiarchitect.mountangel.skeleton
+
+.. autoapi-nested-parse::
+
+   Mount Angel Library - Master 2D/3D Skeleton & Datum Wireframe.
+   Generates constructive geometric guides: polar rays, concentric arcs, facet chords, and level planes.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.skeleton.make_polar_point
+   phiarchitect.mountangel.skeleton.build_skeleton
+
+
+Module Contents
+---------------
+
+.. py:function:: make_polar_point(radius, angle_deg, z=0.0)
+
+   Calculates 3D Cartesian coordinates from polar (r, theta, z).
+
+
+.. py:function:: build_skeleton(doc)
+
+   Constructs the master parametric wireframe skeleton in `doc`.
+
+

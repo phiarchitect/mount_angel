@@ -1,313 +1,541 @@
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-content_root="./">
+
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mount Angel Abbey Library — Alvar Aalto (1970) · Digital Reconstruction</title>
-  <meta name="description" content="A digital reconstruction of Alvar Aalto's Mount Angel Abbey Library (1970): interactive 3D model, making-of monograph, photo comparisons, archival blueprints and visitor guide." />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <title>Mount Angel Abbey Library • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/mount_angel/" />
+  <meta name="description" content="Watertight 10-layer IngeTrazo 3D reconstruction built from Alvar Aalto’s 47 original drawing sheets — pairing a static WebGL2 interactive 3D explorer, Blender 5.2 Cycles photo-vs-model…" />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta property="og:description" content="Watertight 10-layer IngeTrazo 3D reconstruction built from Alvar Aalto’s 47 original drawing sheets — pairing a static WebGL2 interactive 3D explorer, Blender 5.2 Cycles photo-vs-model…" />
+  <meta property="og:url" content="https://phiarchitect.github.io/mount_angel/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta name="twitter:description" content="Watertight 10-layer IngeTrazo 3D reconstruction built from Alvar Aalto’s 47 original drawing sheets — pairing a static WebGL2 interactive 3D explorer, Blender 5.2 Cycles photo-vs-model…" />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta name="twitter:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="suite.css" />
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121824;
-      --surface-hi: #182030;
-      --cream: #f5efe4;
-      --birch: #d4b483;
-      --poche: #a42d21;
-      --poche-hi: #c43c2d;
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --border-warm: rgba(212, 180, 131, 0.32);
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
-    body {
-      background:
-        radial-gradient(1100px 540px at 14% 0%, rgba(164, 45, 33, 0.14), transparent 62%),
-        radial-gradient(960px 520px at 88% 6%, rgba(212, 180, 131, 0.10), transparent 60%),
-        var(--bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    a { color: inherit; text-decoration: none; }
-    .page-shell { max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 28px; flex: 1; }
-
-    /* ── Intro ── */
-    .intro {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 44px;
-      align-items: center;
-      padding: 56px 0 48px;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--birch);
-      margin-bottom: 18px;
-    }
-    .eyebrow img { opacity: 0.9; }
-    h1 {
-      font-family: var(--serif); font-weight: 600;
-      font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.04;
-      color: var(--cream); margin-bottom: 20px;
-    }
-    h1 em { color: var(--poche-hi); font-style: italic; }
-    .lead { font-size: 1.04rem; color: #d6dae2; max-width: 34em; margin-bottom: 14px; }
-    .lead.sub { font-size: 0.95rem; color: var(--muted); }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 8px;
-      font-size: 0.88rem; font-weight: 600; letter-spacing: 0.01em;
-      border: 1px solid var(--border); transition: background 0.18s, border-color 0.18s, transform 0.18s;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-poche { background: var(--poche); border-color: var(--poche-hi); color: #fff; }
-    .btn-poche:hover { background: var(--poche-hi); }
-    .btn-ghost { background: rgba(255,255,255,0.03); color: var(--cream); }
-    .btn-ghost:hover { border-color: var(--border-warm); }
-
-    .hero-figure {
-      position: relative; margin: 0;
-      border-radius: 12px; overflow: hidden;
-      border: 1px solid var(--border-warm);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
-      aspect-ratio: 16 / 9;
-      background: var(--surface);
-    }
-    .hero-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-figure figcaption {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 22px 16px 10px;
-      font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
-      color: rgba(245,239,228,0.85);
-      background: linear-gradient(transparent, rgba(8,10,16,0.85));
-    }
-
-    /* ── Directory ── */
-    .section-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-      border-top: 1px solid var(--border); padding-top: 26px; margin-bottom: 22px;
-    }
-    .section-head h2 { font-family: var(--serif); font-weight: 600; font-size: 1.7rem; color: var(--cream); }
-    .section-head span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-
-    .directory {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 18px;
-      padding-bottom: 64px;
-    }
-    .card {
-      display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; overflow: hidden;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    .card:hover { border-color: var(--border-warm); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
-    .card-thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-hi); }
-    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
-    .card:hover .card-thumb img { transform: scale(1.04); }
-    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-num { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; color: var(--poche-hi); }
-    .card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.32rem; line-height: 1.15; color: var(--cream); }
-    .card p { font-size: 0.84rem; color: var(--muted); flex: 1; }
-    .card-go { font-size: 0.78rem; font-weight: 600; color: var(--birch); margin-top: 6px; }
-    .card.is-primary { border-color: rgba(196, 60, 45, 0.55); }
-    .card.is-primary .card-go { color: var(--poche-hi); }
-
-    /* ── Footer ── */
-    .suite-footer { border-top: 1px solid var(--border); background: rgba(8,10,16,0.6); }
-    .suite-footer-inner {
-      max-width: 1240px; margin: 0 auto; padding: 20px 28px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: 0.8rem; color: var(--muted);
-    }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-brand strong { color: var(--cream); font-weight: 600; display: block; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a:hover { color: var(--birch); }
-
-    @media (max-width: 900px) {
-      .intro { grid-template-columns: 1fr; gap: 30px; padding-top: 36px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="_static/css/styles.css?v=bd778745" />
+  <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" type="text/css" href="_static/css/mountangel.css?v=077889fb" />
+  <link rel="stylesheet" href="_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="_static/favicon.ico" />
 </head>
-<body>
-  <header class="suite-header">
-    <a href="index.html" class="suite-brand" title="Mount Angel Abbey Library — Project Overview">
-      <span class="suite-crest">
-        <img src="angel-logo.svg" alt="Mount Angel Abbey Crest" width="24" height="19" />
-      </span>
-      <span class="suite-brand-text">
-        <span class="suite-brand-title">Mount Angel Abbey Library</span>
-        <span class="suite-brand-sub">Alvar Aalto &middot; 1970</span>
-      </span>
-    </a>
 
-    <nav class="suite-nav" aria-label="Project Suite">
-      <a href="index.html" class="suite-link is-active">Overview</a>
-      <a href="journey.html" class="suite-link">Journey</a>
-      <a href="making-of.html" class="suite-link">Making the Model</a>
-      <a href="field-survey.html" class="suite-link">Field Survey</a>
-      <a href="code.html" class="suite-link">Code</a>
-      <a href="furniture.html" class="suite-link">Furniture</a>
-      <a href="photo-compare.html" class="suite-link">Photo vs. Model</a>
-      <a href="drawings.html" class="suite-link">Blueprints <span class="suite-count">47</span></a>
-      <a href="visitor-guide.html" class="suite-link">Visitor Guide</a>
-      <a href="library-3d.html" class="suite-link suite-link-3d">&#9670; 3D Model</a>
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="#" title="Home">
+        <img src="_static/medallion.svg" class="logo" alt="PHI ARCHITECT Mount Angel Abbey Library"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">Mount Angel Abbey Library</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="model/index.html"  >3D Model</a>
+        </li>
+        <li>
+          <a href="gallery/index.html"  >Galleries</a>
+        </li>
+        <li>
+          <a href="log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="modules/index.html"  >Modules</a>
+        </li>
+        <li>
+          <a href="about/index.html"  >About</a>
+        </li>
+      </ul>
     </nav>
+    <div class="motto"></div>
   </header>
-
-  <main class="page-shell">
-    <section class="intro" aria-label="Project Introduction">
-      <div>
-        <div class="eyebrow">
-          <img src="angel-logo.svg" alt="" width="20" height="15" />
-          <span>St. Benedict, Oregon &middot; 1964&ndash;1970</span>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <div class="content body book-content is-home-page" role="main">
+        <div class="author-overline docutils container">
+        <p><a class="reference external" href="https://phiarchitect.com">phi ARCHITECT</a> • St. Benedict, Oregon · 1964–1970</p>
         </div>
-        <h1>Alvar Aalto&rsquo;s Library of <em>Northern Light</em></h1>
-        <p class="lead">
-          On the hilltop of Mount Angel Abbey, Aalto&rsquo;s library enters as a low brick pavilion on the quad, then fans down the north bluff in three terraced levels around a sunken reading well lit by a curved skylight.
-        </p>
-        <p class="lead sub">
-          This project rebuilds the library digitally from Aalto&rsquo;s original drawings and photographs: a 3D model you can explore, with notes on how it was made.
-        </p>
-        <div class="cta-row">
-          <a href="library-3d.html" class="btn btn-poche">&#9670; Explore the 3D Model</a>
-          <a href="making-of.html" class="btn btn-ghost">How It Was Made &rarr;</a>
+        <section class="level-1" id="mount-angel-abbey-library">
+        <h1>Mount Angel Abbey Library<a class="headerlink" href="#mount-angel-abbey-library" title="Link to this heading">¶</a></h1>
+        <img alt="Mount Angel Abbey Library Medallion — Alvar Aalto Radial Fan Plan &amp; Reading Well" class="repo-medallion-hero" src="_images/medallion.svg" />
+        <p class="rubric">Alvar Aalto’s Library of Northern Light (1970)</p>
+        <p>On the hilltop of Mount Angel Abbey, <strong>Alvar Aalto’s library</strong> presents a low buff-brick pavilion to the Abbey Quad before unfolding down the north volcanic bluff in three terraced reading levels gathered around a sunken reading well and curved north daylight scoop.</p>
+        <p>This project reconstructs the library parametrically in Python and <strong>IngeTrazo</strong> from Aalto’s 47 original architectural, furniture, and structural drawings (<code class="docutils literal notranslate"><span class="pre">A1–A28</span></code>, <code class="docutils literal notranslate"><span class="pre">F1–F3</span></code>, <code class="docutils literal notranslate"><span class="pre">S1–S18</span></code>), calibrated against archival photography and a 109-photo field survey — combining a zero-dependency <strong>WebGL2 3D explorer</strong>, path-traced <strong>Blender 5.2 Cycles</strong> photo matches and solar studies, chronological reconstruction logs, and documented Python builders.</p>
+        <div class="ma-cta-bar">
+          <a class="ma-btn-primary" href="library-3d.html">&#9670; Launch Interactive 3D Model</a>
+          <a class="ma-btn-secondary" href="gallery/photo-compare.html">Photo vs. Model (Cycles) &rarr;</a>
+          <a class="ma-btn-secondary" href="gallery/sun-study.html">Course of Light Sun Study &rarr;</a>
+          <a class="ma-btn-secondary" href="visitor-guide.html">Printable Visitor Guide &rarr;</a>
+        </div><figure class="align-center" id="id1">
+        <img alt="Blender 5.2 Cycles path-traced aerial view of Mount Angel Abbey Library on the north bluff beside the Abbey Quad and 110-foot Bell Tower" src="_images/photo_match_01.png" />
+        <figcaption>
+        <p><span class="caption-text">Mount Angel Abbey Library on the north bluff of St. Benedict, Oregon — reconstructed from Alvar Aalto’s 47 original drawing sheets and rendered in Blender 5.2 Cycles (<code class="docutils literal notranslate"><span class="pre">331,272</span></code> watertight faces, <code class="docutils literal notranslate"><span class="pre">52</span></code> surveyed hilltop trees, and exact True-North <code class="docutils literal notranslate"><span class="pre">+26.81°</span></code> solar alignment).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        <section class="level-2" id="explore-the-reconstruction">
+        <h2>Explore the Reconstruction<a class="headerlink" href="#explore-the-reconstruction" title="Link to this heading">¶</a></h2>
+            <section class="collection  ">
+        <article class="card excerpt"
+                 data-card-id="model/index"
+                 data-card-type="article"
+                 data-title="Interactive 3D Model"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Interactive 3D Model Zero-dependency static WebGL2 architectural explorer — 20 curated camera presets, 45.06° N True-North solar heliodon, WebGL2 stencil poché section cuts, toggleable lights, trees, and structural concrete isolation.">
+          <div class="content card-inner">
+            <figure class="card-media">
+              <a href="model/index.html" aria-label="Interactive 3D Model">
+                <img src="_static/renders/studio_03_roof_cutaway_axon.png" alt="Interactive 3D Model" loading="lazy" decoding="async" />
+              </a>
+            </figure>
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="model/index.html">Interactive 3D Model</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Zero-dependency static WebGL2 architectural explorer — 20 curated camera presets, 45.06° N True-North solar heliodon, WebGL2 stencil poché section cuts, toggleable lights, trees, and structural concrete isolation.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="gallery/index"
+                 data-card-type="article"
+                 data-title="Galleries"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Galleries Path-traced Blender 5.2 Cycles photo comparisons, Course-of-Light diurnal sun studies, campus &amp; Bell Tower studies, Aalto furniture, 109-photo field survey, all 47 original blueprints, and Fr. Barnabas’s 1966 Helsinki journey.">
+          <div class="content card-inner">
+            <figure class="card-media">
+              <a href="gallery/index.html" aria-label="Galleries">
+                <img src="_static/renders/photo_match_06.png" alt="Galleries" loading="lazy" decoding="async" />
+              </a>
+            </figure>
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="gallery/index.html">Galleries</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Path-traced Blender 5.2 Cycles photo comparisons, Course-of-Light diurnal sun studies, campus & Bell Tower studies, Aalto furniture, 109-photo field survey, all 47 original blueprints, and Fr. Barnabas’s 1966 Helsinki journey.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="log/index"
+                 data-card-type="article"
+                 data-title="Log"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Log Chronological reconstruction dispatches — from sub-pixel polycentric vector extraction and seven visual bug catches through the 109-photo field survey, forensic skylight &amp; structural steel audits, campus Bell Tower calibration, and the…">
+          <div class="content card-inner">
+            <figure class="card-media">
+              <a href="log/index.html" aria-label="Log">
+                <img src="_static/code/calib_sec13_after.jpg" alt="Log" loading="lazy" decoding="async" />
+              </a>
+            </figure>
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="log/index.html">Log</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Chronological reconstruction dispatches — from sub-pixel polycentric vector extraction and seven visual bug catches through the 109-photo field survey, forensic skylight & structural steel audits, campus Bell Tower calibration, and the…</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="modules/index"
+                 data-card-type="article"
+                 data-title="Modules"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="Modules Parametric Python 3.13 reference for phiarchitect.mountangel (vectors, wayfinding, visitor guide) and the 12 watertight IngeTrazo 3D architectural builders.">
+          <div class="content card-inner">
+            <figure class="card-media">
+              <a href="modules/index.html" aria-label="Modules">
+                <img src="_static/code/stage3_cutaway.jpg" alt="Modules" loading="lazy" decoding="async" />
+              </a>
+            </figure>
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="modules/index.html">Modules</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Parametric Python 3.13 reference for phiarchitect.mountangel (vectors, wayfinding, visitor guide) and the 12 watertight IngeTrazo 3D architectural builders.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+        <article class="card excerpt"
+                 data-card-id="about/index"
+                 data-card-type="article"
+                 data-title="About"
+                 data-death-year=""
+                 data-year=""
+                 data-published-at=""
+                 data-kinds=""
+                 data-topics=""
+                 data-languages=""
+                 data-era=""
+                 data-search="About Purpose, stewardship notes for the Mount Angel Abbey community, primary archival sources, and lineage within the phi ARCHITECT and PHOTON ecosystem.">
+          <div class="content card-inner">
+            <figure class="card-media excerpt-svg">
+              <a href="about/index.html" aria-label="About">
+                <svg class="euclid-graphic euclid-thumbnail medallion-coin" xmlns="http://www.w3.org/2000/svg" viewBox="-100 -108 200 200" width="512" height="512" role="img" aria-label="Mount Angel Abbey Library — Alvar Aalto Radial Fan Plan &amp; Reading Well Medallion" data-graphic-id="medallion" data-svg-scope="s-07d194e6">
+          <style>
+            svg[data-svg-scope="s-07d194e6"] { --med-bg: #0d1017; --med-fg: #eef2f7; --med-det: #8e9db2; --med-scaf: #46566c; --med-gold: #d4af37 }
+            body.light-mode svg[data-svg-scope="s-07d194e6"], [data-theme="light"] svg[data-svg-scope="s-07d194e6"] { --med-bg: #f8f5ee; --med-fg: #181c24; --med-det: #556173; --med-scaf: #9da8b8; --med-gold: #b07f10 }
+            svg[data-svg-scope="s-07d194e6"] body.light-mode .medallion-coin { --med-bg: #f8f5ee; --med-fg: #181c24; --med-det: #556173; --med-scaf: #9da8b8; --med-gold: #b07f10 }
+          </style>
+          <circle cx="0.00" cy="-8.00" r="95.20" fill="var(--med-bg, #0d1017)" class="layer-disc"/>
+          <g class="layer-scaffold" stroke="var(--med-scaf, #46566c)" stroke-width="0.44" stroke-linecap="round" fill="none" opacity="0.45">
+            <circle cx="0.00" cy="-8.00" r="92.00" fill="none"/>
+            <circle cx="0.00" cy="-8.00" r="78.00" fill="none"/>
+            <circle cx="0.00" cy="-8.00" r="52.00" fill="none"/>
+            <circle cx="0.00" cy="-8.00" r="26.00" fill="none"/>
+            <line x1="0.00" y1="-100.00" x2="0.00" y2="84.00"/>
+            <line x1="-92.00" y1="-8.00" x2="92.00" y2="-8.00"/>
+            <line x1="55.15" y1="47.15" x2="65.05" y2="57.05"/>
+            <line x1="-55.15" y1="47.15" x2="-65.05" y2="57.05"/>
+            <line x1="-55.15" y1="-63.15" x2="-65.05" y2="-73.05"/>
+            <line x1="55.15" y1="-63.15" x2="65.05" y2="-73.05"/>
+          </g>
+          <g class="layer-golden" stroke="var(--med-gold, #d4af37)" stroke-width="0.88" stroke-linecap="round" fill="none" opacity="0.94">
+            <line x1="68.00" y1="-8.00" x2="76.00" y2="-8.00"/>
+            <circle cx="77.60" cy="-8.00" r="1.15" fill="var(--med-gold, #d4af37)"/>
+            <line x1="0.00" y1="60.00" x2="0.00" y2="68.00"/>
+            <circle cx="0.00" cy="69.60" r="1.15" fill="var(--med-gold, #d4af37)"/>
+            <line x1="-68.00" y1="-8.00" x2="-76.00" y2="-8.00"/>
+            <circle cx="-77.60" cy="-8.00" r="1.15" fill="var(--med-gold, #d4af37)"/>
+            <line x1="-0.00" y1="-76.00" x2="-0.00" y2="-84.00"/>
+            <circle cx="-0.00" cy="-85.60" r="1.15" fill="var(--med-gold, #d4af37)"/>
+            <path d="M -14.13 3.49 A 16.00 16.00 0 0 1 14.13 3.49"/>
+            <circle cx="-51.21" cy="-16.23" r="2.40" fill="none"/>
+            <circle cx="-51.21" cy="-16.23" r="1.10" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="51.21" cy="-16.23" r="2.40" fill="none"/>
+            <circle cx="51.21" cy="-16.23" r="1.10" fill="var(--med-gold, #d4af37)"/>
+            <line x1="0.00" y1="11.00" x2="-29.87" y2="-38.72"/>
+            <circle cx="-8.24" cy="-2.71" r="2.00" fill="none"/>
+            <circle cx="-8.24" cy="-2.71" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="-29.87" cy="-38.72" r="2.20" fill="none"/>
+            <circle cx="-29.87" cy="-38.72" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <line x1="0.00" y1="11.00" x2="0.00" y2="-47.00"/>
+            <circle cx="0.00" cy="-5.00" r="2.00" fill="none"/>
+            <circle cx="0.00" cy="-5.00" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="0.00" cy="-47.00" r="2.20" fill="none"/>
+            <circle cx="0.00" cy="-47.00" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <line x1="0.00" y1="11.00" x2="29.87" y2="-38.72"/>
+            <circle cx="8.24" cy="-2.71" r="2.00" fill="none"/>
+            <circle cx="8.24" cy="-2.71" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="29.87" cy="-38.72" r="2.20" fill="none"/>
+            <circle cx="29.87" cy="-38.72" r="1.00" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="0.00" cy="-0.50" r="6.20" fill="none"/>
+            <circle cx="0.00" cy="-0.50" r="2.40" fill="none"/>
+            <circle cx="0.00" cy="-0.50" r="1.20" fill="var(--med-gold, #d4af37)"/>
+            <circle cx="0.00" cy="11.00" r="4.00" fill="none"/>
+            <circle cx="0.00" cy="11.00" r="1.90" fill="var(--med-gold, #d4af37)"/>
+          </g>
+          <g class="layer-detail" stroke="var(--med-det, #8e9db2)" stroke-width="0.64" stroke-linecap="round" fill="none" opacity="0.84">
+            <circle cx="0.00" cy="-8.00" r="72.80" fill="none"/>
+            <line x1="68.05" y1="4.00" x2="71.69" y2="4.64"/>
+            <line x1="64.93" y1="15.63" x2="68.41" y2="16.90"/>
+            <line x1="58.89" y1="26.00" x2="64.26" y2="29.10"/>
+            <line x1="52.93" y1="36.42" x2="55.77" y2="38.79"/>
+            <line x1="44.42" y1="44.93" x2="46.79" y2="47.77"/>
+            <line x1="34.00" y1="50.89" x2="37.10" y2="56.26"/>
+            <line x1="23.63" y1="56.93" x2="24.90" y2="60.41"/>
+            <line x1="12.00" y1="60.05" x2="12.64" y2="63.69"/>
+            <line x1="-12.00" y1="60.05" x2="-12.64" y2="63.69"/>
+            <line x1="-23.63" y1="56.93" x2="-24.90" y2="60.41"/>
+            <line x1="-34.00" y1="50.89" x2="-37.10" y2="56.26"/>
+            <line x1="-44.42" y1="44.93" x2="-46.79" y2="47.77"/>
+            <line x1="-52.93" y1="36.42" x2="-55.77" y2="38.79"/>
+            <line x1="-58.89" y1="26.00" x2="-64.26" y2="29.10"/>
+            <line x1="-64.93" y1="15.63" x2="-68.41" y2="16.90"/>
+            <line x1="-68.05" y1="4.00" x2="-71.69" y2="4.64"/>
+            <line x1="-68.05" y1="-20.00" x2="-71.69" y2="-20.64"/>
+            <line x1="-64.93" y1="-31.63" x2="-68.41" y2="-32.90"/>
+            <line x1="-58.89" y1="-42.00" x2="-64.26" y2="-45.10"/>
+            <line x1="-52.93" y1="-52.42" x2="-55.77" y2="-54.79"/>
+            <line x1="-44.42" y1="-60.93" x2="-46.79" y2="-63.77"/>
+            <line x1="-34.00" y1="-66.89" x2="-37.10" y2="-72.26"/>
+            <line x1="-23.63" y1="-72.93" x2="-24.90" y2="-76.41"/>
+            <line x1="-12.00" y1="-76.05" x2="-12.64" y2="-79.69"/>
+            <line x1="12.00" y1="-76.05" x2="12.64" y2="-79.69"/>
+            <line x1="23.63" y1="-72.93" x2="24.90" y2="-76.41"/>
+            <line x1="34.00" y1="-66.89" x2="37.10" y2="-72.26"/>
+            <line x1="44.42" y1="-60.93" x2="46.79" y2="-63.77"/>
+            <line x1="52.93" y1="-52.42" x2="55.77" y2="-54.79"/>
+            <line x1="58.89" y1="-42.00" x2="64.26" y2="-45.10"/>
+            <line x1="64.93" y1="-31.63" x2="68.41" y2="-32.90"/>
+            <line x1="68.05" y1="-20.00" x2="71.69" y2="-20.64"/>
+            <line x1="-38.00" y1="20.00" x2="38.00" y2="20.00"/>
+            <line x1="-22.00" y1="11.00" x2="-22.00" y2="29.00"/>
+            <line x1="-8.00" y1="11.00" x2="-8.00" y2="29.00"/>
+            <line x1="8.00" y1="11.00" x2="8.00" y2="29.00"/>
+            <line x1="22.00" y1="11.00" x2="22.00" y2="29.00"/>
+            <path d="M -27.37 -3.55 A 31.00 31.00 0 0 1 27.37 -3.55"/>
+            <circle cx="-14.13" cy="3.49" r="1.80" fill="none"/>
+            <circle cx="-14.13" cy="3.49" r="0.90" fill="var(--med-det, #8e9db2)"/>
+            <circle cx="14.13" cy="3.49" r="1.80" fill="none"/>
+            <circle cx="14.13" cy="3.49" r="0.90" fill="var(--med-det, #8e9db2)"/>
+            <line x1="-24.32" y1="-8.23" x2="-35.30" y2="-16.91"/>
+            <line x1="-20.47" y1="-12.28" x2="-29.72" y2="-22.79"/>
+            <line x1="-10.94" y1="-18.01" x2="-15.88" y2="-31.10"/>
+            <line x1="-5.56" y1="-19.50" x2="-8.07" y2="-33.27"/>
+            <line x1="5.56" y1="-19.50" x2="8.07" y2="-33.27"/>
+            <line x1="10.94" y1="-18.01" x2="15.88" y2="-31.10"/>
+            <line x1="20.47" y1="-12.28" x2="29.72" y2="-22.79"/>
+            <line x1="24.32" y1="-8.23" x2="35.30" y2="-16.91"/>
+            <circle cx="-37.36" cy="-24.45" r="2.20" fill="none"/>
+            <circle cx="-26.52" cy="-33.14" r="2.20" fill="none"/>
+            <circle cx="-13.76" cy="-38.63" r="2.20" fill="none"/>
+            <circle cx="0.00" cy="-40.50" r="2.20" fill="none"/>
+            <circle cx="13.76" cy="-38.63" r="2.20" fill="none"/>
+            <circle cx="26.52" cy="-33.14" r="2.20" fill="none"/>
+            <circle cx="37.36" cy="-24.45" r="2.20" fill="none"/>
+          </g>
+          <g class="layer-primary" stroke="var(--med-fg, #eef2f7)" stroke-width="1.22" stroke-linecap="round" fill="none" opacity="1.0">
+            <circle cx="0.00" cy="-8.00" r="68.00" fill="none"/>
+            <line x1="-38.00" y1="11.00" x2="38.00" y2="11.00"/>
+            <line x1="38.00" y1="11.00" x2="38.00" y2="29.00"/>
+            <line x1="38.00" y1="29.00" x2="-38.00" y2="29.00"/>
+            <line x1="-38.00" y1="29.00" x2="-38.00" y2="11.00"/>
+            <line x1="-14.00" y1="29.00" x2="14.00" y2="29.00"/>
+            <line x1="14.00" y1="29.00" x2="14.00" y2="35.00"/>
+            <line x1="14.00" y1="35.00" x2="-14.00" y2="35.00"/>
+            <line x1="-14.00" y1="35.00" x2="-14.00" y2="29.00"/>
+            <path d="M -39.73 -10.13 A 45.00 45.00 0 0 1 39.73 -10.13"/>
+            <path d="M -51.21 -16.23 A 58.00 58.00 0 0 1 51.21 -16.23"/>
+            <line x1="0.00" y1="11.00" x2="-51.21" y2="-16.23"/>
+            <line x1="0.00" y1="11.00" x2="51.21" y2="-16.23"/>
+            <circle cx="0.00" cy="-0.50" r="11.50" fill="none"/>
+          </g>
+          <circle cx="0.00" cy="-8.00" r="95.20" stroke="var(--med-gold, #d4af37)" stroke-width="1.05" fill="none" opacity="0.88" class="layer-rim"/>
+        </svg>
+              </a>
+            </figure>
+            <section class="card-main">
+              <header class="card-header">
+                <div class="card-header-text">
+                  <h2 class="card-title"><a href="about/index.html">About</a></h2>
+                </div>
+              </header>
+              <div class="card-body collection-directory-excerpt">
+                <p>Purpose, stewardship notes for the Mount Angel Abbey community, primary archival sources, and lineage within the phi ARCHITECT and PHOTON ecosystem.</p>
+              </div>
+            </section>
+          </div>
+        </article>
+            </section></section>
+        <section class="level-2" id="featured-galleries">
+        <h2>Featured Galleries<a class="headerlink" href="#featured-galleries" title="Link to this heading">¶</a></h2>
+            <section class="collection  ">
+            </section></section>
+        <section class="level-2" id="recent-dispatches">
+        <h2>Recent Dispatches<a class="headerlink" href="#recent-dispatches" title="Link to this heading">¶</a></h2>
+            <section class="collection  ">
+            </section><div class="toctree-wrapper compound">
         </div>
-      </div>
-      <figure class="hero-figure">
-        <img src="renders/studio_01_hillside_hero.png" alt="3D model of the Mount Angel Abbey Library fanning down the hillside" />
-        <figcaption>3D MODEL &middot; NORTH HILLSIDE</figcaption>
-      </figure>
-    </section>
+        <div class="toctree-wrapper compound">
+        </div>
+        </section>
+        </section>
 
-    <section aria-label="Project Directory">
-      <div class="section-head">
-        <h2>Explore the Project</h2>
-        <span>9 sections</span>
       </div>
-      <div class="directory">
-        <a class="card is-primary" href="library-3d.html">
-          <div class="card-thumb"><img src="renders/studio_03_roof_cutaway_axon.png" alt="Roof cutaway of the 3D model" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">01 &middot; INTERACTIVE</span>
-            <h3>3D Model</h3>
-            <p>Walk the building in your browser: cut sections, peel layers and track the sun.</p>
-            <span class="card-go">Open the model &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="journey.html">
-          <div class="card-thumb"><img src="journey/rovaniemi_1965.jpg" alt="Rovaniemi library in 1965" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">02 &middot; HISTORY</span>
-            <h3>The Journey</h3>
-            <p>Fr. Barnabas&rsquo;s 1966 trip to meet Aalto: a map, the buildings he saw, and his hopes for the library.</p>
-            <span class="card-go">Follow the trip &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="making-of.html">
-          <div class="card-thumb"><img src="overlays/proofs/proof_sheet_05.png" alt="Constructive geometry proof sheet" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">03 &middot; MONOGRAPH</span>
-            <h3>Making the Model</h3>
-            <p>How the drawings were traced, the geometry worked out, and the building put together.</p>
-            <span class="card-go">Read the story &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="field-survey.html">
-          <div class="card-thumb"><img src="field-survey/photo_map_level3.png" alt="Interactive photo-map plotting 109 site-visit photographs onto Mount Angel floor plans" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">04 &middot; FIELD SURVEY</span>
-            <h3>Field Survey &amp; Rebuild</h3>
-            <p>109 site-visit photos plotted in the interactive photo-map app, driving the Lobby, Auditorium, modular stacks, wavy wall, and front offices rebuild.</p>
-            <span class="card-go">Inspect the wave &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="code.html">
-          <div class="card-thumb"><img src="code/stage1_mezz.jpg" alt="Early parametric pass of the mezzanine and reading well" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">05 &middot; CODE</span>
-            <h3>Building with Code</h3>
-            <p>How Python functions and IngeTrazo built the forms, with early passes and bugs caught along the way.</p>
-            <span class="card-go">See the process &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="furniture.html">
-          <div class="card-thumb"><img src="furniture/render_01_lamp.jpg" alt="Close-up 3D view of Aalto's parapet-mounted mushroom reading lamp" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">06 &middot; MILLWORK</span>
-            <h3>Furniture &amp; Lamps</h3>
-            <p>How Aalto&rsquo;s parapet reading lamps, linoleum workbenches, Artek seats, and birch bookcases were observed and coded.</p>
-            <span class="card-go">Inspect the pieces &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="photo-compare.html">
-          <div class="card-thumb"><img src="renders/photo_match_06.png" alt="Model render matched to a photograph of the reading well" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">07 &middot; PHOTOS</span>
-            <h3>Photo vs. Model</h3>
-            <p>Archival photographs side by side with calibrated Blender 5.2 Cycles renders of the model.</p>
-            <span class="card-go">Compare views &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="drawings.html">
-          <div class="card-thumb"><img src="drawings/13-a13_gm-1150x700.jpg" alt="Aalto archival section drawing" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">08 &middot; ARCHIVE</span>
-            <h3>Blueprints</h3>
-            <p>All 47 of Aalto&rsquo;s original sheets: plans, sections, details and furniture.</p>
-            <span class="card-go">Browse the sheets &rarr;</span>
-          </div>
-        </a>
-        <a class="card" href="visitor-guide.html">
-          <div class="card-thumb"><img src="renders/visitor_guide_preview.png" alt="Visitor guide rack card and lobby posters" loading="lazy" /></div>
-          <div class="card-body">
-            <span class="card-num">09 &middot; VISIT</span>
-            <h3>Visitor Guide</h3>
-            <p>A rack card and lobby posters with floor plans and a section through the skylight.</p>
-            <span class="card-go">See the guide &rarr;</span>
-          </div>
-        </a>
-      </div>
-    </section>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+      </footer>
+    </article>
   </main>
-
-  <footer class="suite-footer">
-    <div class="suite-footer-inner">
-      <div class="footer-brand">
-        <img src="angel-logo.svg" alt="Mount Angel Abbey Crest" width="28" height="22" />
-        <div>
-          <strong>Mount Angel Abbey Library &middot; Alvar Aalto (1970)</strong>
-          <span>Digital reconstruction &middot; phi ARCHITECT</span>
-        </div>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
       </div>
-      <nav class="footer-links" aria-label="Footer Suite Navigation">
-        <a href="library-3d.html">3D Model</a>
-        <a href="journey.html">Journey</a>
-        <a href="making-of.html">Making the Model</a>
-        <a href="field-survey.html">Field Survey</a>
-        <a href="code.html">Code</a>
-        <a href="furniture.html">Furniture</a>
-        <a href="photo-compare.html">Photo vs. Model</a>
-        <a href="drawings.html">Blueprints</a>
-        <a href="visitor-guide.html">Visitor Guide</a>
-        <a href="https://github.com/phiarchitect/mount_angel">Source</a>
-      </nav>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
+        <li><a href="log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
+        <li><a href="log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
+        <li><a href="log/26.338-100000/index.html">Field Survey & Room-by-Room Interior Rebuild (109 Photographs)</a></li>
+        <li><a href="log/26.318-120000/index.html">Building the Forms with Code: Watertight IngeTrazo Pipeline & 7 Bug Catches</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="tags/2-manifold.html">2-manifold</a></li>
+        <li><a href="tags/aalto.html">aalto</a></li>
+        <li><a href="tags/auditorium.html">auditorium</a></li>
+        <li><a href="tags/bell-tower.html">bell-tower</a></li>
+        <li><a href="tags/blender.html">blender</a></li>
+        <li><a href="tags/bookcases.html">bookcases</a></li>
+        <li><a href="tags/choral-score.html">choral-score</a></li>
+        <li><a href="tags/control-desk.html">control-desk</a></li>
+        <li><a href="tags/cycles.html">cycles</a></li>
+        <li><a href="tags/exterior-steps.html">exterior-steps</a></li>
+        <li><a href="tags/foliage-atlas.html">foliage-atlas</a></li>
+        <li><a href="tags/front-offices.html">front-offices</a></li>
+        <li><a href="tags/h-columns.html">h-columns</a></li>
+        <li><a href="tags/instancing.html">instancing</a></li>
+        <li><a href="tags/lobby.html">lobby</a></li>
+        <li><a href="tags/medwadowski.html">medwadowski</a></li>
+        <li><a href="tags/overlays.html">overlays</a></li>
+        <li><a href="tags/pbr.html">pbr</a></li>
+        <li><a href="tags/photo-map.html">photo-map</a></li>
+        <li><a href="tags/photography.html">photography</a></li>
+        <li><a href="tags/polycentric.html">polycentric</a></li>
+        <li><a href="tags/publish.html">publish</a></li>
+        <li><a href="tags/python.html">python</a></li>
+        <li><a href="tags/registration.html">registration</a></li>
+        <li><a href="tags/skylight.html">skylight</a></li>
+        <li><a href="tags/solar-ephemeris.html">solar-ephemeris</a></li>
+        <li><a href="tags/sphinx.html">sphinx</a></li>
+        <li><a href="tags/steel.html">steel</a></li>
+        <li><a href="tags/stencil-poche.html">stencil-poche</a></li>
+        <li><a href="tags/sun-study.html">sun-study</a></li>
+        <li><a href="tags/trees.html">trees</a></li>
+        <li><a href="tags/true-north.html">true-north</a></li>
+        <li><a href="tags/watertight.html">watertight</a></li>
+        <li><a href="tags/wavy-wall.html">wavy-wall</a></li>
+        <li><a href="tags/webgl2.html">webgl2</a></li>
+        <li><a href="tags/working-points.html">working-points</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="categories/blueprints.html">blueprints</a></li>
+        <li><a href="categories/botany.html">botany</a></li>
+        <li><a href="categories/cad.html">cad</a></li>
+        <li><a href="categories/campus.html">campus</a></li>
+        <li><a href="categories/code.html">code</a></li>
+        <li><a href="categories/cycles.html">cycles</a></li>
+        <li><a href="categories/daylight.html">daylight</a></li>
+        <li><a href="categories/debugging.html">debugging</a></li>
+        <li><a href="categories/field-survey.html">field-survey</a></li>
+        <li><a href="categories/film.html">film</a></li>
+        <li><a href="categories/forensics.html">forensics</a></li>
+        <li><a href="categories/geometry.html">geometry</a></li>
+        <li><a href="categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="categories/interiors.html">interiors</a></li>
+        <li><a href="categories/lighting.html">lighting</a></li>
+        <li><a href="categories/millwork.html">millwork</a></li>
+        <li><a href="categories/publishing.html">publishing</a></li>
+        <li><a href="categories/rendering.html">rendering</a></li>
+        <li><a href="categories/structural-engineering.html">structural-engineering</a></li>
+        <li><a href="categories/vectors.html">vectors</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="types/gallery.html">gallery</a></li>
+        <li><a href="types/log.html">log</a></li>
+        <li><a href="types/project.html">project</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT · Study of Alvar Aalto's Mount Angel Abbey Library (1970).
+      </p>
     </div>
   </footer>
+
+  <script src="_static/jquery.js?v=5d32c60e"></script>
+  <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="_static/js/search_highlight.js"></script>
+
 </body>
 </html>

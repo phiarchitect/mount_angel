@@ -1,14 +1,15 @@
 """
-Alvar Aalto's Mount Angel Abbey Library — IngeTrazo 0.6.0 Master 3D Builder
-===========================================================================
-Assembles all 8 modular architectural layers from `ingetrazo_3d.components`
-(driven by canonical constructive geometry in `phiarchitect.mountangel.vectors`)
+Alvar Aalto's Mount Angel Abbey Library — IngeTrazo 0.6.0 Master 3D Builder.
+
+Assembles all modular architectural layers from ``ingetrazo_3d.components``
+(driven by canonical constructive geometry in ``phiarchitect.mountangel.vectors``)
 into:
-  1. `ingetrazo_3d/mount_angel_library.igz` (native IngeTrazo 0.6.0 project)
-  2. `ingetrazo_3d/mount_angel_library.obj` + `.mtl` (Wavefront OBJ + materials)
-  3. `docs/overlays/library_3d_scene.json` (1:1 per-layer WebGL2 mesh + edge bundle)
-  4. Optional `--live` push over IngeTrazo's AI TCP Bridge (`127.0.0.1:4763`)
-  5. Automated 2560x1440 QHD architectural studio renders (`ingetrazo_3d/renders/`)
+
+1. ``ingetrazo_3d/mount_angel_library.igz`` (native IngeTrazo 0.6.0 project)
+2. ``ingetrazo_3d/mount_angel_library.obj`` + ``.mtl`` (Wavefront OBJ + materials)
+3. ``docsrc/_extra/overlays/library_3d_scene.json`` (1:1 per-layer WebGL2 mesh + edge bundle)
+4. Optional ``--live`` push over IngeTrazo's AI TCP Bridge (``127.0.0.1:4763``)
+5. Automated 2560x1440 QHD architectural studio renders (``ingetrazo_3d/renders/``)
 """
 
 from __future__ import annotations
@@ -512,8 +513,10 @@ def capture_web_renders(repo_root: Path):
             except ImportError:
                 Image = None
 
-            docs_renders_dir = docs_dir / "renders"
+            docs_renders_dir = docs_dir / "_static" / "renders"
+            docsrc_renders_dir = repo_root / "docsrc" / "_static" / "renders"
             docs_renders_dir.mkdir(parents=True, exist_ok=True)
+            docsrc_renders_dir.mkdir(parents=True, exist_ok=True)
             for cam_key, fname in shots:
                 out_file = renders_dir / fname
                 url = f"http://127.0.0.1:{port}/library-3d.html?cam={cam_key}&studio=1"
@@ -540,6 +543,7 @@ def capture_web_renders(repo_root: Path):
                                     im.crop((0, 0, 2560, 1440)).save(out_file)
                         except OSError as err:
                             print(f"Warning: Could not crop {out_file.name}: {err}")
+                    shutil.copy2(out_file, docsrc_renders_dir / fname)
                     shutil.copy2(out_file, docs_renders_dir / fname)
                 print(f"Captured QHD Studio Render: {out_file}")
         else:
@@ -568,11 +572,13 @@ def main():
 
     igz_path = out_dir / "mount_angel_library.igz"
     obj_path = out_dir / "mount_angel_library.obj"
-    web_json_path = REPO_ROOT / "docs" / "overlays" / "library_3d_scene.json"
+    docsrc_web_json_path = REPO_ROOT / "docsrc" / "_extra" / "overlays" / "library_3d_scene.json"
+    docs_web_json_path = REPO_ROOT / "docs" / "overlays" / "library_3d_scene.json"
 
     save_scene(scene, igz_path)
     save_obj(scene, obj_path)
-    export_web_scene_json(scene, web_json_path)
+    export_web_scene_json(scene, docsrc_web_json_path)
+    export_web_scene_json(scene, docs_web_json_path)
 
     total_faces = sum(len(g.mesh.faces) for g in scene.groups)
     print(f"Saved IngeTrazo project: {igz_path} ({len(scene.groups)} layers, {total_faces} faces)")

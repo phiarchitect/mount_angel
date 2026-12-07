@@ -3,14 +3,15 @@ Mount Angel Abbey Library — Constructive Geometry & Multi-Sheet Vector Overlay
 
 Establishes a unified canonical 3D architectural coordinate system verified directly
 against Alvar Aalto & DeMars/Wells archival working drawings (Sheets A-3..A-22, S-4..S-17):
-  - Origin O(0, 0, 0): Working Point #3 (convergence hub of Structural Rays B, C, D and
-    all H-Column legs on Grid Line 6) at Level 3 Finished Floor (EL. +128'-6").
-  - WP #2 (+2'-10", -5'-3"): Lower convergence hub of Outer Boundary Rays A & E.
-  - WP #3A (+1'-7 3/8", +3'-4 5/8", 3'-9" along Ray D): Concentric center of the R = 31'-10"
-    Mezzanine / Reading Well, R = 32'-0" Well-Column arc, and Daylight Scoop.
-  - +X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward.
-  - Primary constructive units: exact architectural feet (converted to metres via
-    FT_TO_M = 0.3048 for IngeTrazo 0.6.0).
+
+- Origin O(0, 0, 0): Working Point #3 (convergence hub of Structural Rays B, C, D and
+  all H-Column legs on Grid Line 6) at Level 3 Finished Floor (EL. +128'-6").
+- WP #2 (+2'-10", -5'-3"): Lower convergence hub of Outer Boundary Rays A & E.
+- WP #3A (+1'-7 3/8", +3'-4 5/8", 3'-9" along Ray D): Concentric center of the R = 31'-10"
+  Mezzanine / Reading Well, R = 32'-0" Well-Column arc, and Daylight Scoop.
+- +X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward.
+- Primary constructive units: exact architectural feet (converted to metres via
+  FT_TO_M = 0.3048 for IngeTrazo 0.6.0).
 
 Cross-registers 7 primary historical blueprint sheets (A & S series) to sub-pixel
 accuracy and emits multi-layer College-Geometry-style SVG vector overlays.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mount Angel Abbey Library — Alvar Aalto Interactive 3D &amp; Section Viewer</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="suite.css" />
+  <link rel="stylesheet" href="library-3d.css" />
+</head>
+<body>
+  <canvas id="glCanvas"></canvas>
+
+  <header class="suite-header suite-header-fixed">
+    <a href="index.html" class="suite-brand" title="Mount Angel Abbey Library — Project Overview">
+      <span class="suite-crest">
+        <img src="angel-logo.svg" alt="" width="24" height="19">
+      </span>
+      <span class="suite-brand-text">
+        <span class="suite-brand-title">Mount Angel Abbey Library</span>
+        <span class="suite-brand-sub">Alvar Aalto &middot; 1970</span>
+      </span>
+    </a>
+
+    <div class="viewer-quick-bar">
+      <button id="shadowToggleBtn" class="cutaway-btn active" type="button" title="Toggle Real-Time 4096px WebGL2 Solar Shadows">&#9728; Shadows</button>
+      <button id="lightsToggleBtn" class="cutaway-btn active" type="button" title="Toggle Interior Artificial Lights: Mushroom Lamps, Coves, Downlights &amp; Stack Bars (Hotkey: L)">&#128161; Lights: On <span class="kbd-badge">L</span></button>
+      <button id="orthoToggleBtn" class="cutaway-btn" type="button" title="Switch between Perspective and Orthographic Projection">&#9645; Ortho</button>
+      <button id="roofCutawayBtn" class="cutaway-btn" type="button" title="Toggle Roof &amp; Daylight Scoop Layer">&#9698; Cutaway</button>
+      <button id="treesToggleBtn" class="cutaway-btn active" type="button" title="Cycle Monumental Campus Trees: Solid / Ghost Veil / Off (Hotkey: T)">&#127794; Trees: Solid <span class="kbd-badge">T</span></button>
+      <button id="structureToggleBtn" class="cutaway-btn" type="button" title="Isolate Cast-in-Place Concrete Structure (Hotkey: S)">&#9638; Structure <span class="kbd-badge">S</span></button>
+      <button id="menuToggleBtn" class="cutaway-btn" type="button" title="Hide or Show Menu Panels (Hotkey: M)">&#9707; Menus <span class="kbd-badge">M</span></button>
+      <button id="fullscreenBtn" class="cutaway-btn" type="button" title="Toggle Fullscreen (Hotkey: F)">&#9974; Full <span class="kbd-badge">F</span></button>
+    </div>
+
+    <nav class="suite-nav" aria-label="Project Suite">
+      <a href="index.html" class="suite-link">Home</a>
+      <a href="model/index.html" class="suite-link">Guide</a>
+      <a href="gallery/index.html" class="suite-link">Galleries</a>
+      <a href="log/index.html" class="suite-link">Log</a>
+      <a href="modules/index.html" class="suite-link">Modules</a>
+      <a href="about/index.html" class="suite-link">About</a>
+      <a href="library-3d.html" class="suite-link suite-link-3d is-active">&#9670; 3D Model</a>
+    </nav>
+  </header>
+
+  <aside class="side-panel">
+    <div>
+      <div class="panel-heading">Architectural Views</div>
+      <div class="preset-grid" id="presetButtons" style="margin-top:6px;"></div>
+    </div>
+
+    <div>
+      <div class="panel-heading">
+        <span>Sun &amp; Daylight Studies</span>
+        <span style="font-size:0.65rem;color:#fde047;font-weight:600;" title="Mount Angel Abbey Library (45.0579° N, 122.7755° W) — Plan/Reference North (+Y) sits 26.81° CW (NNE) from True North">45.06&deg; N &middot; +26.8&deg; NNE</span>
+      </div>
+      <div class="preset-grid" id="sunPresetButtons" style="margin-top:6px;"></div>
+
+      <div class="sec-box">
+        <div class="mode-pills" style="grid-template-columns: repeat(3, 1fr);" id="seasonPills">
+          <button type="button" class="pill-btn sun-pill" data-doy="172">Jun 21</button>
+          <button type="button" class="pill-btn sun-pill" data-doy="264">Equinox</button>
+          <button type="button" class="pill-btn sun-pill" data-doy="355">Dec 21</button>
+        </div>
+
+        <div class="slider-row sun-slider">
+          <div class="slider-hdr">
+            <span>Date (Season)</span>
+            <span class="slider-val" id="sunDateVal">Jun 21</span>
+          </div>
+          <input type="range" id="sunDateSlider" min="1" max="365" step="1" value="172" />
+        </div>
+
+        <div class="slider-row sun-slider">
+          <div class="slider-hdr">
+            <span>Solar Time</span>
+            <span class="slider-val" id="sunHourVal">10:15 AM</span>
+          </div>
+          <input type="range" id="sunHourSlider" min="4.5" max="20.5" step="0.05" value="10.25" />
+        </div>
+
+        <div class="sun-readout" id="sunAzAltBadge">True Az 126.6&deg; SE &middot; Alt 59.6&deg;</div>
+
+        <div class="sec-tools-row">
+          <button type="button" class="mini-btn" id="sunPlayBtn" title="Animate diurnal solar sweep">&#9654; Play Day</button>
+          <div style="display:flex;gap:3px;" id="casterModePills" title="Envelope keeps roof/walls sealed for true skylight & window beams; Cutaway lets open roofs & section cuts cast maquette shadows">
+            <button type="button" class="pill-btn sun-pill active" data-caster="envelope" style="padding:3px 6px;">Envelope</button>
+            <button type="button" class="pill-btn sun-pill" data-caster="cutaway" style="padding:3px 6px;">Cutaway</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;" title="Show 3D 45.06° N True-North Solar Compass &amp; Sun-Path Dome (Plan N = +26.8° NNE)">
+            <input type="checkbox" id="heliodonCheck" style="accent-color:#eab308;" />
+            <span>Dome</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-heading">
+        <span>Architectural Sections</span>
+        <span style="font-size:0.65rem;color:#fca5a5;font-weight:600;">WebGL2 Stencil Poch&eacute;</span>
+      </div>
+      <div class="preset-grid" id="sectionPresetButtons" style="margin-top:6px;"></div>
+
+      <div class="sec-box">
+        <div class="mode-pills" id="secModePills">
+          <button type="button" class="pill-btn active" data-mode="off">Off</button>
+          <button type="button" class="pill-btn" data-mode="x">X (N&ndash;S)</button>
+          <button type="button" class="pill-btn" data-mode="y">Y (E&ndash;W)</button>
+          <button type="button" class="pill-btn" data-mode="z">Z (Plan)</button>
+          <button type="button" class="pill-btn" data-mode="radial">Radial</button>
+        </div>
+
+        <div class="slider-row" id="secPosRow" style="display:none;">
+          <div class="slider-hdr">
+            <span id="secAxisLabel">Cut Plane</span>
+            <span class="slider-val" id="secPosVal">0.00 m</span>
+          </div>
+          <input type="range" id="secPosSlider" min="-42" max="42" step="0.05" value="-3.41" />
+        </div>
+
+        <div class="slider-row" id="secAngRow" style="display:none;">
+          <div class="slider-hdr">
+            <span>WP #3 Ray Angle</span>
+            <span class="slider-val" id="secAngVal">101.0&deg;</span>
+          </div>
+          <input type="range" id="secAngSlider" min="25" max="175" step="0.25" value="101.0" />
+        </div>
+
+        <div class="sec-tools-row" id="secToolsRow" style="display:none;">
+          <button type="button" class="mini-btn" id="secFlipBtn" title="Flip kept half-space">&#8644; Flip</button>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="secPocheCheck" checked style="accent-color:#f87171;" />
+            <span>Poch&eacute;</span>
+          </label>
+          <div class="swatch-group" title="Section Poché Fill Tone">
+            <button type="button" class="swatch-btn active" data-poche="terracotta" style="background:#8e3b2e;" title="Aalto Brick Terracotta Poché"></button>
+            <button type="button" class="swatch-btn" data-poche="ink" style="background:#1c2432;" title="Classic Drafting Ink Poché"></button>
+            <button type="button" class="swatch-btn" data-poche="slate" style="background:#4b5563;" title="Architectural Concrete Poché"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel-heading">IngeTrazo Model Layers</div>
+      <div class="layer-list" id="layerList" style="margin-top:6px;"></div>
+    </div>
+    <div style="font-size:0.69rem;color:#94a3b8;line-height:1.45;">
+      <strong>Controls:</strong> Drag Orbit &middot; Right/Shift Pan &middot; Scroll Zoom<br>
+      <strong>Hotkeys:</strong> <span class="kbd-badge">L</span> Lights &middot; <span class="kbd-badge">T</span> Trees &middot; <span class="kbd-badge">S</span> Structure &middot; <span class="kbd-badge">F</span> Fullscreen &middot; <span class="kbd-badge">M</span> Hide Menu Panels
+    </div>
+  </aside>
+
+  <button type="button" id="restoreUiBtn" class="restore-ui-pill" title="Show Menu Panels (Hotkey: M)">
+    <span class="kbd-badge">M</span> Show Menus
+  </button>
+
+  <div class="hud-caption" id="hudCaption">
+    <h3 id="camTitle">Loading IngeTrazo 3D Scene...</h3>
+    <p id="camDesc">Reconstructing Aalto's polycentric fan, dual daylight scoops, and three hillside tiers.</p>
+    <div class="hud-sun-tag" id="hudSunTag">Mount Angel 45.06&deg; N &middot; Jun 21 &middot; 10:15 AM &middot; Plan N +26.8&deg;</div>
+  </div>
+
+  <script src="library-3d.js"></script>
+</body>
+</html>

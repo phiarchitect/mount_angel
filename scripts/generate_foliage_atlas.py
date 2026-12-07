@@ -27,7 +27,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUT_DIR = REPO_ROOT / "docs" / "overlays" / "scene" / "textures"
+DEFAULT_OUT_DIR = REPO_ROOT / "docsrc" / "_extra" / "overlays" / "scene" / "textures"
 TILE_SS = 1024  # 2x supersampled per-tile resolution
 TILE_OUT = 512  # Final per-tile resolution (2x2 atlas = 1024x1024)
 

@@ -1,0 +1,131 @@
+ingetrazo_3d.components
+=======================
+
+.. py:module:: ingetrazo_3d.components
+
+.. autoapi-nested-parse::
+
+   Modular IngeTrazo 0.6.0 architectural components for Mount Angel Abbey Library.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /modules/api/ingetrazo_3d/components/aalto_bookcases/index
+   /modules/api/ingetrazo_3d/components/campus_trees/index
+   /modules/api/ingetrazo_3d/components/envelope_and_south_wing/index
+   /modules/api/ingetrazo_3d/components/front_offices_and_ref/index
+   /modules/api/ingetrazo_3d/components/level3_reading_room/index
+   /modules/api/ingetrazo_3d/components/lower_levels/index
+   /modules/api/ingetrazo_3d/components/primitives/index
+   /modules/api/ingetrazo_3d/components/regulating_lines/index
+   /modules/api/ingetrazo_3d/components/roof_and_skylights/index
+   /modules/api/ingetrazo_3d/components/site_terrain/index
+   /modules/api/ingetrazo_3d/components/south_wing_interiors/index
+   /modules/api/ingetrazo_3d/components/tree_prototypes/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.FT_TO_M
+   ingetrazo_3d.components.MATERIALS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.add_aalto_bookcase_ft
+   ingetrazo_3d.components.add_aalto_curved_bookwall_ft
+   ingetrazo_3d.components.build_campus_trees
+   ingetrazo_3d.components.build_envelope_and_south_wing
+   ingetrazo_3d.components.populate_front_offices_and_ref
+   ingetrazo_3d.components.build_level3_reading_room
+   ingetrazo_3d.components.build_lower_levels
+   ingetrazo_3d.components.m_ft
+   ingetrazo_3d.components.xy_m
+   ingetrazo_3d.components.build_regulating_lines
+   ingetrazo_3d.components.build_roof_and_skylights
+   ingetrazo_3d.components.build_site_terrain
+   ingetrazo_3d.components.populate_south_wing_interiors
+
+
+Package Contents
+----------------
+
+.. py:function:: add_aalto_bookcase_ft(mesh, center_ft: tuple[float, float], length_ft: float, depth_ft: float, angle_deg: float, z_floor_m: float, height_m: float = 2.08, *, double_sided: bool = True, n_shelf_tiers: int = 6, canopy_style: str = 'birch', end_slats: str = 'both', construction: str = 'birch_millwork', has_light_bar: bool = False, has_cove_light: bool = False, populate_books: bool = True, seed: int = 0)
+
+   Construct a parametric, 100% 2-manifold Alvar Aalto bookcase or modular steel bookstack range.
+
+   :param construction:
+                        - 'birch_millwork': Solid natural birch cabinets (Mezzanine bookwall, counter units, Vault).
+                        - 'steel_modular': Open modular cantilevered steel stacks (`29-f1`, `30-f2`, `31-f3`, `ST-02/03/10/16`)
+                          with dark-charcoal central slotted steel uprights every 3'-0", warm olive-grey steel
+                          cantilevered shelves, dark steel top canopy, optional 13-batten OPEN birch end-screens,
+                          and optional overhead linear fluorescent light bars.
+   :param end_slats: 'both', 'inner'/'start', 'outer'/'end', or 'none'
+   :param has_light_bar: True to add continuous overhead linear fluorescent light strip on top canopy (L1 & L2)
+   :param has_cove_light: True to add warm concealed under-soffit glow strip (Mezzanine Reference Bookwall)
+
+
+.. py:function:: add_aalto_curved_bookwall_ft(mesh, center_ft: tuple[float, float], radius_ft: float, deg_start: float, deg_end: float, z_floor_m: float, height_m: float = 1.24, depth_ft: float = 1.15, n_shelf_tiers: int = 3, face_inward: bool = True, has_cove_light: bool = True, seed: int = 0)
+
+   Construct Alvar Aalto's faceted curved birch Reference Bookwall (`13-a13`, `MZ-11/13/14`).
+
+
+.. py:function:: build_campus_trees(scene)
+
+   Build Layer 9 (`9_Campus_Trees`):
+     - Native IngeTrazo `.igz`/`.obj`: watertight Approach B contour-wafer maquettes (tagged `web_instanced=True`)
+     - WebGL2 JSON: paired hardware-instanced Approach C (`tree_c_*`, Solid) + Approach B (`tree_b_*`, Ghost)
+
+
+.. py:function:: build_envelope_and_south_wing(scene)
+
+.. py:function:: populate_front_offices_and_ref(mesh) -> None
+
+   Populate Layer 4 (`4_Level_3_Reading_Room`) with Reference Area wavy wall & all Front Office separations.
+
+
+.. py:function:: build_level3_reading_room(scene)
+
+.. py:function:: build_lower_levels(scene)
+
+.. py:data:: FT_TO_M
+   :value: 0.3048
+
+
+.. py:data:: MATERIALS
+   :type:  dict[str, dict]
+
+.. py:function:: m_ft(val_ft: float) -> float
+
+   Convert decimal feet to metres.
+
+
+.. py:function:: xy_m(pt_ft: tuple[float, float]) -> tuple[float, float]
+
+   Convert 2D (X_ft, Y_ft) to (X_m, Y_m).
+
+
+.. py:function:: build_regulating_lines(scene)
+
+.. py:function:: build_roof_and_skylights(scene)
+
+.. py:function:: build_site_terrain(scene)
+
+.. py:function:: populate_south_wing_interiors(mesh) -> None
+
+   Populate Layer 4 (`4_Level_3_Reading_Room`) with Alvar Aalto's South Wing
+   interior architecture reconciled with Sheets 05-a5, 10-a10, 16-a16, 17-a17,
+   23-a23, 24-a24, 28-a27, 30-f2 and Nov 20, 2026 site photos.
+
+

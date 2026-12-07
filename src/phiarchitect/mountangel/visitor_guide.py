@@ -1,13 +1,14 @@
-"""Build the interactive & print-ready Visitor Wayfinding Studio (`docs/visitor-guide.html`).
+"""Build the interactive & print-ready Visitor Wayfinding Studio (``docsrc/_extra/visitor-guide.html``).
 
 Combines CSS-variable-driven parametric SVGs from ``phiarchitect.mountangel.wayfinding``
 with a live style-honing workbench supporting:
-  - 4 Layout Views: All Pieces, 4"x9" Rack Card Spread, 24"x36" Lobby Posters, Lobby Wall Mockup
-  - 4 Abbey & Model Palettes (all with architectural Red Poché): Abbey & Model (Plaster,
-    Buff-Brick & Birch), Warm Buff-Brick, White Plaster, and Dark Studio
-  - 3 Typography Voices, 3 Red Poché Styles, 3 Media Modes, Line Weight & Zoom Sliders
-  - Bidirectional interactive Pin 1–12 highlighting across all floor plans and directories
-  - Clean @media print stylesheet for 4"x9" Rack Cards and 24"x36" Posters
+
+- 4 Layout Views: All Pieces, 4"x9" Rack Card Spread, 24"x36" Lobby Posters, Lobby Wall Mockup
+- 4 Abbey & Model Palettes (all with architectural Red Poché): Abbey & Model (Plaster,
+  Buff-Brick & Birch), Warm Buff-Brick, White Plaster, and Dark Studio
+- 3 Typography Voices, 3 Red Poché Styles, 3 Media Modes, Line Weight & Zoom Sliders
+- Bidirectional interactive Pin 1–12 highlighting across all floor plans and directories
+- Clean @media print stylesheet for 4"x9" Rack Cards and 24"x36" Posters
 """
 
 from __future__ import annotations
@@ -1564,14 +1565,12 @@ def render_visitor_guide_html() -> str:
     </a>
 
     <nav class="suite-nav" aria-label="Project Suite">
-      <a href="index.html" class="suite-link">Overview</a>
-      <a href="journey.html" class="suite-link">Journey</a>
-      <a href="making-of.html" class="suite-link">Making the Model</a>
-      <a href="code.html" class="suite-link">Code</a>
-      <a href="furniture.html" class="suite-link">Furniture</a>
-      <a href="photo-compare.html" class="suite-link">Photo vs. Model</a>
-      <a href="drawings.html" class="suite-link">Blueprints <span class="suite-count">47</span></a>
-      <a href="visitor-guide.html" class="suite-link is-active">Visitor Guide</a>
+      <a href="index.html" class="suite-link">Home</a>
+      <a href="model/index.html" class="suite-link">Guide</a>
+      <a href="gallery/index.html" class="suite-link">Galleries</a>
+      <a href="log/index.html" class="suite-link">Log</a>
+      <a href="modules/index.html" class="suite-link">Modules</a>
+      <a href="about/index.html" class="suite-link">About</a>
       <a href="library-3d.html" class="suite-link suite-link-3d">&#9670; 3D Model</a>
     </nav>
   </header>
@@ -1721,11 +1720,11 @@ def render_visitor_guide_html() -> str:
 
           <div class="rc-vignettes media-strip">
             <figure class="vignette-card">
-              <img src="renders/studio_12_sun_summer_noon_section.png" alt="Summer Solstice Noon Section Through Skylights" loading="lazy">
+              <img src="_static/renders/studio_12_sun_summer_noon_section.png" alt="Summer Solstice Noon Section Through Skylights" loading="lazy">
               <figcaption>Summer Noon &middot; Conical Diffusers &amp; Scoop</figcaption>
             </figure>
             <figure class="vignette-card">
-              <img src="renders/studio_05_sunken_well_scoop.png" alt="Mezzanine Workstations and Sunken Reading Well" loading="lazy">
+              <img src="_static/renders/studio_05_sunken_well_scoop.png" alt="Mezzanine Workstations and Sunken Reading Well" loading="lazy">
               <figcaption>Sunken Reading Well &amp; -5&prime;-4&Prime; Mezzanine</figcaption>
             </figure>
           </div>
@@ -1957,15 +1956,15 @@ def render_visitor_guide_html() -> str:
 
           <div class="ps-render-trio media-strip">
             <figure class="vignette-card">
-              <img src="renders/studio_08_section_aa_ortho.png" alt="Orthographic Section A-A Stencil Cut" loading="lazy">
+              <img src="_static/renders/studio_08_section_aa_ortho.png" alt="Orthographic Section A-A Stencil Cut" loading="lazy">
               <figcaption>Orthographic Section A&ndash;A &middot; 3&prime;-11&Prime; Roof Plenum</figcaption>
             </figure>
             <figure class="vignette-card">
-              <img src="renders/studio_12_sun_summer_noon_section.png" alt="Summer Solstice Noon Solar Section" loading="lazy">
+              <img src="_static/renders/studio_12_sun_summer_noon_section.png" alt="Summer Solstice Noon Solar Section" loading="lazy">
               <figcaption>June 21 Solar Noon (68.4&deg; Altitude)</figcaption>
             </figure>
             <figure class="vignette-card">
-              <img src="renders/studio_15_sun_winter_heliodon.png" alt="Winter Solstice Heliodon Study" loading="lazy">
+              <img src="_static/renders/studio_15_sun_winter_heliodon.png" alt="Winter Solstice Heliodon Study" loading="lazy">
               <figcaption>45.07&deg; N Seasonal Solar Heliodon Arcs</figcaption>
             </figure>
           </div>
@@ -2008,7 +2007,7 @@ def render_visitor_guide_html() -> str:
 
           <div class="craft-grid">
             <div class="craft-card">
-              <img src="renders/studio_03_roof_cutaway_axon.png" alt="Roof Cutaway Showing Wood Screen and Squiggle Walls" loading="lazy">
+              <img src="_static/renders/studio_03_roof_cutaway_axon.png" alt="Roof Cutaway Showing Wood Screen and Squiggle Walls" loading="lazy">
               <div class="craft-copy">
                 <span class="rc-hl-num">SIGNATURE I &middot; THRESHOLD &amp; ACOUSTICS</span>
                 <h5>Wood Screen &amp; Twin Squiggle Walls</h5>
@@ -2019,7 +2018,7 @@ def render_visitor_guide_html() -> str:
             </div>
 
             <div class="craft-card">
-              <img src="renders/studio_19_control_glass_wall.png" alt="Control Desk Slatted Ceiling and 14-Bay Glazed Wall" loading="lazy">
+              <img src="_static/renders/studio_19_control_glass_wall.png" alt="Control Desk Slatted Ceiling and 14-Bay Glazed Wall" loading="lazy">
               <div class="craft-copy">
                 <span class="rc-hl-num">SIGNATURE II &middot; TRANSPARENCY</span>
                 <h5>14-Bay Birch Glass Wall &amp; Ceiling Drum</h5>
@@ -2030,7 +2029,7 @@ def render_visitor_guide_html() -> str:
             </div>
 
             <div class="craft-card">
-              <img src="renders/studio_04_mezzanine_counter_pov.png" alt="Variable-Length Aalto Birch Bookcases and Workbench" loading="lazy">
+              <img src="_static/renders/studio_04_mezzanine_counter_pov.png" alt="Variable-Length Aalto Birch Bookcases and Workbench" loading="lazy">
               <div class="craft-copy">
                 <span class="rc-hl-num">SIGNATURE III &middot; PARAMETERIZED MILLWORK</span>
                 <h5>Variable-Length Birch Bookcases</h5>
@@ -2041,7 +2040,7 @@ def render_visitor_guide_html() -> str:
             </div>
 
             <div class="craft-card">
-              <img src="renders/studio_20_auditorium_cutaway.png" alt="Rare Book Auditorium Cutaway View" loading="lazy">
+              <img src="_static/renders/studio_20_auditorium_cutaway.png" alt="Rare Book Auditorium Cutaway View" loading="lazy">
               <div class="craft-copy">
                 <span class="rc-hl-num">SIGNATURE IV &middot; SCULPTURAL SOUND</span>
                 <h5>Rare Book Auditorium (Rm 327)</h5>
@@ -2204,12 +2203,17 @@ def render_visitor_guide_html() -> str:
 
 
 def write_visitor_guide(repo_root: Path | None = None) -> Path:
-    """Generate and write `docs/visitor-guide.html` inside the repository."""
+    """Generate and write `docsrc/_extra/visitor-guide.html` (and mirror to `docs/visitor-guide.html`)."""
     if repo_root is None:
         repo_root = Path(__file__).resolve().parents[3]
-    out_path = repo_root / "docs" / "visitor-guide.html"
-    out_path.write_text(render_visitor_guide_html(), encoding="utf-8")
-    return out_path
+    html = render_visitor_guide_html()
+    extra_path = repo_root / "docsrc" / "_extra" / "visitor-guide.html"
+    extra_path.parent.mkdir(parents=True, exist_ok=True)
+    extra_path.write_text(html, encoding="utf-8")
+    docs_path = repo_root / "docs" / "visitor-guide.html"
+    if docs_path.parent.is_dir():
+        docs_path.write_text(html, encoding="utf-8")
+    return extra_path
 
 
 if __name__ == "__main__":

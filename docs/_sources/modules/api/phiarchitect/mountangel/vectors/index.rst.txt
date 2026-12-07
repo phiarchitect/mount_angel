@@ -1,0 +1,547 @@
+phiarchitect.mountangel.vectors
+===============================
+
+.. py:module:: phiarchitect.mountangel.vectors
+
+.. autoapi-nested-parse::
+
+   Mount Angel Abbey Library — Constructive Geometry & Multi-Sheet Vector Overlay Engine.
+
+   Establishes a unified canonical 3D architectural coordinate system verified directly
+   against Alvar Aalto & DeMars/Wells archival working drawings (Sheets A-3..A-22, S-4..S-17):
+
+   - Origin O(0, 0, 0): Working Point #3 (convergence hub of Structural Rays B, C, D and
+     all H-Column legs on Grid Line 6) at Level 3 Finished Floor (EL. +128'-6").
+   - WP #2 (+2'-10", -5'-3"): Lower convergence hub of Outer Boundary Rays A & E.
+   - WP #3A (+1'-7 3/8", +3'-4 5/8", 3'-9" along Ray D): Concentric center of the R = 31'-10"
+     Mezzanine / Reading Well, R = 32'-0" Well-Column arc, and Daylight Scoop.
+   - +X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward.
+   - Primary constructive units: exact architectural feet (converted to metres via
+     FT_TO_M = 0.3048 for IngeTrazo 0.6.0).
+
+   Cross-registers 7 primary historical blueprint sheets (A & S series) to sub-pixel
+   accuracy and emits multi-layer College-Geometry-style SVG vector overlays.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.vectors.FT_TO_M
+   phiarchitect.mountangel.vectors.CALIBRATED_SHEETS
+   phiarchitect.mountangel.vectors.repo
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.vectors.AaltoGeometry
+   phiarchitect.mountangel.vectors.SheetCalibration
+   phiarchitect.mountangel.vectors.SvgOverlayBuilder
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.vectors.ft
+   phiarchitect.mountangel.vectors.ft_m
+   phiarchitect.mountangel.vectors.polar_pt
+   phiarchitect.mountangel.vectors.arc_pts
+   phiarchitect.mountangel.vectors.get_h_pier_polygons_ft
+   phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft
+   phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft
+   phiarchitect.mountangel.vectors.get_level3_envelope_ft
+   phiarchitect.mountangel.vectors.get_level2_envelope_ft
+   phiarchitect.mountangel.vectors.get_level1_envelope_ft
+   phiarchitect.mountangel.vectors.get_l1_inner_pentagon_ft
+   phiarchitect.mountangel.vectors.get_carrel_alcoves_ft
+   phiarchitect.mountangel.vectors.get_radial_bookstacks_ft
+   phiarchitect.mountangel.vectors.get_well_stairs_ft
+   phiarchitect.mountangel.vectors.build_sheet_svg
+   phiarchitect.mountangel.vectors.export_all_overlays
+
+
+Module Contents
+---------------
+
+.. py:data:: FT_TO_M
+   :value: 0.3048
+
+
+.. py:function:: ft(feet: float, inches: float = 0.0) -> float
+
+   Return decimal feet from feet and inches (positive magnitude when feet < 0 subtracts inches).
+
+
+.. py:function:: ft_m(feet: float, inches: float = 0.0) -> float
+
+   Return metres from feet and inches.
+
+
+.. py:function:: polar_pt(center: tuple[float, float], radius_ft: float, angle_deg: float) -> tuple[float, float]
+
+   2D Cartesian point (X_ft, Y_ft) at polar offset from center.
+
+
+.. py:function:: arc_pts(center: tuple[float, float], radius_ft: float, start_deg: float, end_deg: float, steps: int = 36) -> list[tuple[float, float]]
+
+   Sample polyline points along a circular arc from start_deg to end_deg.
+
+
+.. py:class:: AaltoGeometry
+
+   Canonical constructive geometry of Alvar Aalto's Mount Angel Abbey Library.
+
+
+   .. py:attribute:: Z_LOBBY_FT
+
+
+   .. py:attribute:: Z_L3_FT
+      :value: 0.0
+
+
+
+   .. py:attribute:: Z_REF_GALLERY_FT
+
+
+   .. py:attribute:: Z_L2_FT
+
+
+   .. py:attribute:: Z_L1_FT
+
+
+   .. py:attribute:: Z_CRAWL_FT
+
+
+   .. py:attribute:: Z_CANOPY_FT
+
+
+   .. py:attribute:: Z_SOUTH_CEIL_FT
+
+
+   .. py:attribute:: Z_FAN_CEIL_FT
+
+
+   .. py:attribute:: Z_HEADER_BEAM_BOT_FT
+
+
+   .. py:attribute:: Z_SOUTH_ROOF_FT
+
+
+   .. py:attribute:: Z_SOUTH_PARAPET_FT
+
+
+   .. py:attribute:: Z_HEADER_BEAM_TOP_FT
+
+
+   .. py:attribute:: Z_FAN_ROOF_LOW_FT
+
+
+   .. py:attribute:: Z_LOUNGE_PARAPET_FT
+
+
+   .. py:attribute:: Z_LANTERN_TOP_FT
+
+
+   .. py:attribute:: Z_FAN_ROOF_HIGH_FT
+
+
+   .. py:attribute:: Z_AUDITORIUM_ROOF_FT
+
+
+   .. py:attribute:: Z_FAN_PARAPET_N_FT
+
+
+   .. py:attribute:: Z_AUDITORIUM_PARAPET_FT
+
+
+   .. py:attribute:: Z_SCOOP_RIDGE_INT_FT
+
+
+   .. py:attribute:: Z_SCOOP_RIDGE_FT
+
+
+   .. py:attribute:: WP1
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP2
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP3
+      :type:  tuple[float, float]
+      :value: (0.0, 0.0)
+
+
+
+   .. py:attribute:: WP3A
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP4
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP5
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP6
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP7
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP8
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP9
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP10
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP_LOWER
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: WP_DESK
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: RAY_A_DEG
+      :type:  float
+
+
+   .. py:attribute:: RAY_B_DEG
+      :type:  float
+
+
+   .. py:attribute:: RAY_C_DEG
+      :type:  float
+
+
+   .. py:attribute:: RAY_D_DEG
+      :type:  float
+
+
+   .. py:attribute:: RAY_E_DEG
+      :type:  float
+
+
+   .. py:attribute:: PT_A
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_B
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_C
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_D
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_E
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: X_WEST_WING
+      :type:  float
+
+
+   .. py:attribute:: X_SOUTH_STEP
+      :type:  float
+
+
+   .. py:attribute:: X_ELEV_E
+      :type:  float
+
+
+   .. py:attribute:: X_RESTROOM_E
+      :type:  float
+
+
+   .. py:attribute:: X_LOBBY_W
+      :type:  float
+
+
+   .. py:attribute:: X_LOBBY_E_G2
+      :type:  float
+
+
+   .. py:attribute:: X_AUD_SW
+      :type:  float
+
+
+   .. py:attribute:: X_LOUNGE_E
+      :type:  float
+
+
+   .. py:attribute:: X_AUD_E
+      :type:  float
+
+
+   .. py:attribute:: GRID_Y
+
+
+   .. py:attribute:: PT_A_INNER_JUNC
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_WEST_THROAT
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_LOUNGE_JUNC
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: PT_EAST_THROAT
+      :type:  tuple[float, float]
+      :value: (15.8, 3.6)
+
+
+
+   .. py:attribute:: R_DESK_INNER
+      :value: 11.0
+
+
+
+   .. py:attribute:: R_DESK_OUTER
+      :value: 14.5
+
+
+
+   .. py:attribute:: R_WOOD_DRUM
+      :value: 17.5
+
+
+
+   .. py:attribute:: R_SCOOP_STEP_WALL
+
+
+   .. py:attribute:: R_GALLERY_RAIL
+
+
+   .. py:attribute:: R_SCOOP_COPPER_IN
+
+
+   .. py:attribute:: R_SCOOP_INNER
+
+
+   .. py:attribute:: R_WELL_L2_WALL
+
+
+   .. py:attribute:: R_WELL_COL_RING
+
+
+   .. py:attribute:: R_SCOOP_RIDGE
+
+
+   .. py:attribute:: R_SCOOP_GLASS_SILL
+
+
+   .. py:attribute:: R_SCOOP_CURB_TOE
+
+
+   .. py:attribute:: R_SCOOP_OUTER
+
+
+   .. py:attribute:: R_MEZZ_OPENING
+
+
+   .. py:attribute:: R_MEZZ_DESK
+
+
+   .. py:attribute:: WELL_COLS_FT
+
+
+   .. py:attribute:: PAIRED_COLS_FT
+
+
+   .. py:attribute:: SOUTH_WING_COLS_FT
+
+
+   .. py:attribute:: H_PIERS
+
+
+   .. py:attribute:: CONICAL_SKYLIGHTS
+
+
+   .. py:attribute:: FAN_ROOF_EXHAUST_FANS
+
+
+.. py:class:: SheetCalibration
+
+   .. py:attribute:: sheet_id
+      :type:  int
+
+
+   .. py:attribute:: filename
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: width_px
+      :type:  int
+
+
+   .. py:attribute:: height_px
+      :type:  int
+
+
+   .. py:attribute:: scale_px_per_ft
+      :type:  float
+
+
+   .. py:attribute:: rot_deg
+      :type:  float
+
+
+   .. py:attribute:: origin_px
+      :type:  tuple[float, float]
+
+
+   .. py:attribute:: mode
+      :type:  str
+      :value: 'plan'
+
+
+
+   .. py:attribute:: scale_y_px_per_ft
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:method:: world_to_px(wx: float, wy: float) -> tuple[float, float]
+
+      Map canonical world feet (X, Y) [or (S, Z) for section] to image pixels.
+
+
+
+.. py:data:: CALIBRATED_SHEETS
+   :type:  dict[int, SheetCalibration]
+
+.. py:function:: get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]
+
+   Construct the 3 distinct irregular Perimeter H-Columns (`B` @ WP #5, `C` @ WP #6/#7, `D` @ WP #8/#9):
+     - `level >= 2` (Levels 2, 3 & Roof): 12-vertex irregular H-polygon with radial splayed legs
+       pointing directly to WP #3 ("TO W.P. #3" on Sheet 45-s14), stepped leg thickness (8" outer fin
+       -> 1'-0" inner column leg), mitered outer tips flush with adjacent 47'-0" / 50'-11" faceted bays,
+       and recessed 10" web strictly 90° perpendicular to the central structural Ray (B, C, D).
+     - `level == 1` (Level 1 Foundation Base, Sheet 45-s14 bottom row): 8-vertex U-channel polygon
+       flush with the recessed Level 1 concrete wall and +1'-6" inner leg extensions.
+
+
+.. py:function:: get_faceted_curtain_bays_ft() -> list[tuple[tuple[float, float], tuple[float, float]]]
+
+   Return the 4 exact North Curtain-Wall segments (47'-0", 47'-0", 47'-0", 50'-11") terminating at H-Column fin tips.
+
+
+.. py:function:: get_north_perimeter_with_pockets_ft(level: int = 3) -> list[tuple[float, float]]
+
+   Trace the exact North Faceted Perimeter from PT_A (WP #4) to PT_E (WP #10):
+     - `level >= 2`: steps cleanly INWARD around each of the 3 H-Column exterior scupper pockets (B, C, D).
+     - `level == 1`: traces the stepped-back Level 1 concrete foundation wall ("Outside face of concrete at level 1").
+
+
+.. py:function:: get_level3_envelope_ft() -> list[tuple[float, float]]
+
+   Complete exterior boundary polygon of Level 3 (with recessed North H-Column pockets).
+
+
+.. py:function:: get_level2_envelope_ft() -> list[tuple[float, float]]
+
+   Complete boundary polygon of Level 2 (with recessed North H-Column pockets).
+
+
+.. py:function:: get_level1_envelope_ft() -> list[tuple[float, float]]
+
+   Complete boundary polygon of Level 1 (stepped-back L1 concrete face + Pentagonal Core + Elevator/Stair #4).
+
+
+.. py:function:: get_l1_inner_pentagon_ft() -> list[tuple[float, float]]
+
+   Level 1 interior pentagonal reinforced-concrete retaining wall dividing stacks from electronics core.
+
+
+.. py:function:: get_carrel_alcoves_ft() -> list[list[tuple[float, float]]]
+
+   Perimeter study carrel partitions along the 4 Faceted Bays A-B, B-C, C-D, D-E.
+
+
+.. py:function:: get_radial_bookstacks_ft(r_start: float = 50.5, r_end: float = 70.5) -> list[list[tuple[float, float]]]
+
+   Generate radiating double-faced Aalto bookstack ranges flanking true Rays B (137.0°), C (99.4°), D (64.5°).
+
+
+.. py:function:: get_well_stairs_ft() -> list[list[tuple[float, float]]]
+
+   West and East radial U-turn switchback stairs connecting Level 3, -5'-4" Mezzanine (10R), and Level 2 (16R).
+
+
+.. py:class:: SvgOverlayBuilder(width: int, height: int, w2p: Callable[[float, float], tuple[float, float]])
+
+   Builds clean, semantic-layered SVG vector overlays matching exact bitmap dimensions.
+
+
+   .. py:attribute:: width
+
+
+   .. py:attribute:: height
+
+
+   .. py:attribute:: w2p
+
+
+   .. py:attribute:: layers
+      :type:  dict[str, list[str]]
+
+
+   .. py:method:: add_line(layer: str, p0: tuple[float, float], p1: tuple[float, float], stroke: str, width: float = 1.6, dash: str = '')
+
+
+   .. py:method:: add_polyline(layer: str, pts: list[tuple[float, float]], stroke: str, width: float = 1.8, closed: bool = False, fill: str = 'none', fill_opacity: float = 0.0, dash: str = '')
+
+
+   .. py:method:: add_circle_world(layer: str, center: tuple[float, float], r_ft: float, scale_px: float, stroke: str, width: float = 1.8, fill: str = 'none', fill_opacity: float = 0.0, dash: str = '')
+
+
+   .. py:method:: add_label(layer: str, pt: tuple[float, float], text: str, color: str = '#00e5ff', size: int = 11, dx: float = 5.0, dy: float = -5.0)
+
+
+   .. py:method:: to_svg() -> str
+
+
+.. py:function:: build_sheet_svg(sheet_id: int) -> str
+
+   Generate the complete multi-layer SVG vector overlay for `sheet_id`.
+
+
+.. py:function:: export_all_overlays(repo_root: pathlib.Path, proof_dir: pathlib.Path | None = None) -> dict
+
+   Export all calibrated SVG overlays, manifest.json, and optional PNG bitmap+vector proof sheets.
+
+
+.. py:data:: repo
+

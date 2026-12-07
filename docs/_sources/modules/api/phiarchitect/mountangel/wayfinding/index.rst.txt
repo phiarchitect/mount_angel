@@ -1,0 +1,87 @@
+phiarchitect.mountangel.wayfinding
+==================================
+
+.. py:module:: phiarchitect.mountangel.wayfinding
+
+.. autoapi-nested-parse::
+
+   Parametric CSS-variable-driven SVG wayfinding & print graphics for Mount Angel Abbey Library.
+
+   Derives visitor floor plans, longitudinal skylight & bluff cross-section, Abbey hilltop
+   campus locator map, constructive detail medallions, and polycentric signature diagrams
+   directly from ``phiarchitect.mountangel.vectors.AaltoGeometry``.
+
+   Every generated SVG uses semantic CSS classes and custom properties (``var(--paper)``,
+   ``var(--ink)``, ``var(--poche)``, ``var(--accent)``, ``var(--birch)``, ``var(--sky)``,
+   ``var(--gold)``) so interactive web layouts and print stylesheets can switch themes,
+   poché hatches, line weights, and graphic layers instantaneously without regenerating files.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.wayfinding.build_shared_svg_defs
+   phiarchitect.mountangel.wayfinding.build_emblem_svg
+   phiarchitect.mountangel.wayfinding.build_level3_wayfinding_svg
+   phiarchitect.mountangel.wayfinding.build_lower_levels_svg
+   phiarchitect.mountangel.wayfinding.build_skylight_cross_section_svg
+   phiarchitect.mountangel.wayfinding.build_campus_locator_svg
+   phiarchitect.mountangel.wayfinding.build_detail_medallions_svg
+   phiarchitect.mountangel.wayfinding.build_polycentric_diagram_svg
+   phiarchitect.mountangel.wayfinding.build_all_wayfinding_svgs
+
+
+Module Contents
+---------------
+
+.. py:function:: build_shared_svg_defs() -> str
+
+   Return a hidden, always-mounted SVG holding shared gradients, hatches, and arrowheads.
+
+
+.. py:function:: build_emblem_svg() -> str
+
+   Compact geometric masthead emblem of Aalto's polycentric fan & daylight scoop.
+
+
+.. py:function:: build_level3_wayfinding_svg(compact: bool = False) -> str
+
+   Generate CSS-themed Main Entrance & Fan Reading Room (Level 3 + Mezzanine Well) SVG.
+
+   North (+Y) is UP so a visitor standing in the South Lobby facing North into the
+   Library reads Left = West, Right = East, Straight Ahead = Sunken Reading Well & Fan.
+
+
+.. py:function:: build_lower_levels_svg() -> str
+
+   Side-by-side Mezzanine (-5'-4") / Level 2 (-14'-0") and Level 1 (-28'-6") plans.
+
+
+.. py:function:: build_skylight_cross_section_svg(compact: bool = False) -> str
+
+   Constructive Longitudinal Cross-Section (Section A-A) through Skylights & Bluff.
+
+
+.. py:function:: build_campus_locator_svg() -> str
+
+   Mount Angel Abbey Hilltop Campus Orientation Map (with South-Side Bell Tower).
+
+
+.. py:function:: build_detail_medallions_svg() -> dict[str, str]
+
+   Return 3 enlarged constructive detail SVGs: Conical Skylight, Mushroom Lamp, H-Column D.
+
+
+.. py:function:: build_polycentric_diagram_svg() -> str
+
+   Analytical Constructive Diagram of Aalto's 4 Working Points, Radial Fan, and 4-Origin Inset.
+
+
+.. py:function:: build_all_wayfinding_svgs() -> dict[str, str]
+
+   Build and XML-validate all wayfinding & poster SVG diagrams.
+
+

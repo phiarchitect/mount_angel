@@ -1,10 +1,12 @@
 """
-Layer 0: Constructive Regulating Grid & Working Points (`0_Regulating_Grid`).
+Layer 0: Constructive Regulating Grid & Working Points (``0_Regulating_Grid``).
+
 Renders Alvar Aalto's polycentric regulating geometry directly in 3D space
 at Level 3 datum (Z = +0.025 m) so it can be toggled on/off in IngeTrazo:
-  - WP #3 (0, 0): Structural convergence hub of Rays B (137.0°), C (99.4°), D (64.5°)
-  - WP #2 (+2'-10", -5'-3"): Lower convergence hub of Outer Boundary Rays A (168.3°) & E (40.3°)
-  - WP #3A (+1'-7 3/8", +3'-4 5/8" on Ray D): Center of the R = 31'-10" Reading Well & Daylight Scoop
+
+- WP #3 (0, 0): Structural convergence hub of Rays B (137.0°), C (99.4°), D (64.5°)
+- WP #2 (+2'-10", -5'-3"): Lower convergence hub of Outer Boundary Rays A (168.3°) & E (40.3°)
+- WP #3A (+1'-7 3/8", +3'-4 5/8" on Ray D): Center of the R = 31'-10" Reading Well & Daylight Scoop
 """
 
 from __future__ import annotations

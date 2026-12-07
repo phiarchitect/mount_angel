@@ -1,0 +1,36 @@
+phiarchitect.mountangel.components.columns
+==========================================
+
+.. py:module:: phiarchitect.mountangel.components.columns
+
+.. autoapi-nested-parse::
+
+   Mount Angel Library - Column Components.
+   Implements reusable interior round columns and exterior perimeter H-piers.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.components.columns.make_round_column
+   phiarchitect.mountangel.components.columns.make_h_pier
+
+
+Module Contents
+---------------
+
+.. py:function:: make_round_column(doc, radius=None, height=None, name='RoundColumn', origin=None)
+
+   Creates an interior circular concrete column with base centered at `origin`.
+
+
+.. py:function:: make_h_pier(doc, depth=None, width=None, height=None, name='HPier', origin=None, rotation_deg=0.0)
+
+   Creates Aalto's signature H-shaped perimeter masonry/structural pier.
+   Base centered at `origin`, rotated by `rotation_deg` around Z so its web
+   aligns with the radial ray.
+
+

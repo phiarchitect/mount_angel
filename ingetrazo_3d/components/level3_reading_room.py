@@ -1,23 +1,24 @@
 """
-Layer 4: Level 3 Main Fan Reading Room, Mezzanine Counter, Control Desk & Stacks (`4_Level_3_Reading_Room`).
+Layer 4: Level 3 Main Fan Reading Room, Mezzanine Counter, Control Desk & Stacks (``4_Level_3_Reading_Room``).
 
 Constructs Aalto's iconic main reading room at Z = 0.00 m reconciled against archival drawings
-(`05-a5`, `16-a16`, `24-a24`, `27-a26`, `30-f2`) and November 20, 2026 site photographs:
-  - C-shaped asymmetric fan deck framing the open double-height Reading Well
-  - Lobby 317 dark-brown quarry tile floor & extended Entry Area 318 upper landing (`+1'-4"`)
-    stepping down 3 carpeted risers (`Y = -12.8..-8.8 ft`) into the polycentric Control Counter
-  - Control Area semicircular peninsula (R = 22.0 ft) with open 3-rail dark-bronze tubular
-    guardrail + polycentric asymmetric smooth-birch Control Counter (`27-a26`, `CD-04..14`)
-    with stepped South Nose, matte-black linoleum top, raised dark-bronze handrail on J-brackets,
-    Book Return chute, and NE Dutch Door
-  - West Entry white-brick wall pierced by Aalto's 7-fin birch louver aperture (`24-a24` Det. 41),
-    rounded plaster pier & low vertical-birch patron barrier fence + East throat curved wood-batten wall
-  - Continuous curved white plaster parapet + raised birch curb + cantilevered matte-black
-    linoleum workbench (R = 44.1..46.6 ft) on white steel wall T-brackets, mushroom lamps & Artek 60 stools
-  - 20 radiating double-faced modular steel bookstack ranges (`30-f2`, `ST-02..04`, `obs_04`)
-    with 7 olive-grey steel shelf tiers & 13-batten OPEN birch end-screens on both ends,
-    plus single-sided modular steel wall units along East Diagonal (Ray E)
-  - 20 perimeter study carrel alcoves, Periodical Lounge, 9-bay glazed Circ. Librarian &
+(``05-a5``, ``16-a16``, ``24-a24``, ``27-a26``, ``30-f2``) and November 20, 2026 site photographs:
+
+- C-shaped asymmetric fan deck framing the open double-height Reading Well
+- Lobby 317 dark-brown quarry tile floor & extended Entry Area 318 upper landing (``+1'-4"``)
+  stepping down 3 carpeted risers (``Y = -12.8..-8.8 ft``) into the polycentric Control Counter
+- Control Area semicircular peninsula (R = 22.0 ft) with open 3-rail dark-bronze tubular
+  guardrail + polycentric asymmetric smooth-birch Control Counter (``27-a26``, ``CD-04..14``)
+  with stepped South Nose, matte-black linoleum top, raised dark-bronze handrail on J-brackets,
+  Book Return chute, and NE Dutch Door
+- West Entry white-brick wall pierced by Aalto's 7-fin birch louver aperture (``24-a24`` Det. 41),
+  rounded plaster pier & low vertical-birch patron barrier fence + East throat curved wood-batten wall
+- Continuous curved white plaster parapet + raised birch curb + cantilevered matte-black
+  linoleum workbench (R = 44.1..46.6 ft) on white steel wall T-brackets, mushroom lamps & Artek 60 stools
+- 20 radiating double-faced modular steel bookstack ranges (``30-f2``, ``ST-02..04``, ``obs_04``)
+  with 7 olive-grey steel shelf tiers & 13-batten OPEN birch end-screens on both ends,
+  plus single-sided modular steel wall units along East Diagonal (Ray E)
+- 20 perimeter study carrel alcoves, Periodical Lounge, 9-bay glazed Circ. Librarian &
     Periodical Lounge partition terminating into a solid white plaster East wall with Fire Hose
     Cabinet screen and wall bookcase, and serpentine Public Catalogue wall with card-catalog islands
 """

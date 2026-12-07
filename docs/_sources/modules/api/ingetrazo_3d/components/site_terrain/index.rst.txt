@@ -1,0 +1,52 @@
+ingetrazo_3d.components.site_terrain
+====================================
+
+.. py:module:: ingetrazo_3d.components.site_terrain
+
+.. autoapi-nested-parse::
+
+   Layer 1: Mount Angel Abbey Bluff Terrain, Surveyed Campus Massing & Quad Walkways (`1_Abbey_Hillside_Site`).
+
+   Calibrated to zoom-19 Google satellite ortho-aerial (45.0576° N, -122.7748° W, Reference North
+   26.81° CW from True North), OpenStreetMap surveyed footprints, and Alvar Aalto's 1967–1970
+   archival Sheets 01-A1 (Location & Access Plan) and 02-A2 (Plot Plan) in Working Point #3 feet.
+
+   Models:
+     - Expanded 2-manifold Abbey hilltop promontory (X = -560..+580 ft, Y = -480..+240 ft)
+     - Dense 10-ft topography & Library excavation across [-140..+115] x [-70..+110] ft
+     - Pre-construction unexcavated bare bluff restoration (`8_PreConstruction_Hill`)
+     - Surveyed Quad formal walkways (Central E-W Axis at Y=-198 ft, Semicircular Abbey Church
+       Forecourt, Curved Crescent Walk, West/East cross-walks, South Stair) & seamless Abbey Drive
+     - Clean 2-manifold architectural maquette massing for all surrounding campus buildings:
+       Post-Knox Boiler House & Studio (dark basalt flat roof + dome skylight grid),
+       Anselm Hall, Damian Center, Aquinas Hall, Mount Angel Abbey Church / 110-ft Tower of
+       the Visitation Bell Tower (Soderstrom 2007) / Grand Monastery, Annunciation Hall,
+       Saint Benedict Guesthouse & Retreat Center, and Abbey Press Building.
+     - Cast-in-place West & East flank exterior hillside staircases, landings, painted
+       charcoal concrete retaining/cheek walls, garden paths, and 3-bar steel pipe handrails.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.site_terrain.natural_hillside_z_m
+   ingetrazo_3d.components.site_terrain.build_site_terrain
+
+
+Module Contents
+---------------
+
+.. py:function:: natural_hillside_z_m(x_ft: float, y_ft: float) -> float
+
+   Smooth Mount Angel Abbey hilltop promontory elevation (metres) outside building excavation.
+
+   Preserves the exact historical formula across the Library core [-140..115] x [-70..110] ft
+   so every foundation wall, apron, and `8_PreConstruction_Hill` vertex remains locked, while
+   blending smoothly outward across the entire hilltop Quad plateau (-560..+580 x -480..+240 ft).
+
+
+.. py:function:: build_site_terrain(scene)
+

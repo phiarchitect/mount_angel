@@ -1,0 +1,42 @@
+ingetrazo_3d.components.roof_and_skylights
+==========================================
+
+.. py:module:: ingetrazo_3d.components.roof_and_skylights
+
+.. autoapi-nested-parse::
+
+   Layer 7: Dual-Scoop Daylight Roof, Copper Fascia & 14 Conical Lanterns (``7_Roof_And_Daylight_Scoop``).
+
+   Models Alvar Aalto's celebrated Mount Angel daylighting roof system:
+
+   1. Curved Central North Daylight Monitor Scoop (R = 24.0..39.6 ft, peak +6.55 m):
+
+      - Copper-clad curved exterior shell + copper ridge & sill flashings
+      - Smooth concave white plaster interior reflector vault
+      - Closed 2-manifold steep North-facing skylight glazing with 19 radial aluminum mullions
+      - Watertight 8-vertex copper/plaster end-cheek gable walls (``Sheet 18-a18 Detail 4``)
+        sealing flush against the curved vault, glazing, curb, fan roof, and step parapet.
+
+   2. High North Perimeter Fan Roof (+4.65 m with 1.20 m / 3'-11" plenum, sweeping upward
+      to +4.95 m along the 4 faceted North Curtain-Wall Bays): mitered cleanly into the acute
+      East & West prows, with upward daylight-scoop ceiling soffit (+4.62 m).
+   3. Lower South Wing Built-up Roof (+3.86 m, 0.56 m structural thickness), continuous Buff-Brick +
+      Copper-Capped Clerestory Step Walls rising up to +4.83 m, Taller SE Auditorium Dark-Membrane
+      Roof (+5.69 m, 0.64 m slab), Authentic Radial Wood-Slatted Sector Ceiling with circumferential
+      joint ring, and 14 Conical Roof Skylight Lanterns.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.roof_and_skylights.build_roof_and_skylights
+
+
+Module Contents
+---------------
+
+.. py:function:: build_roof_and_skylights(scene)
+

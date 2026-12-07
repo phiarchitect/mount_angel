@@ -1,0 +1,724 @@
+{
+  "schema": "photon.card.v1",
+  "site": {
+    "org": "phiarchitect",
+    "org_name": "phi ARCHITECT",
+    "repo": "mount_angel",
+    "repo_name": "Mount Angel Abbey Library",
+    "title": "Mount Angel Abbey Library",
+    "base_url": "https://phiarchitect.github.io/mount_angel",
+    "github_url": "https://github.com/phiarchitect/mount_angel",
+    "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg"
+  },
+  "cards": {
+    "about/index": {
+      "id": "about/index",
+      "docname": "about/index",
+      "type": "article",
+      "title": "About",
+      "url": "https://phiarchitect.github.io/mount_angel/about/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Purpose, stewardship notes for the Mount Angel Abbey community, primary archival sources, and lineage within the phi ARCHITECT and PHOTON ecosystem.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "About"
+    },
+    "changelog": {
+      "id": "changelog",
+      "docname": "changelog",
+      "type": "article",
+      "title": "Changelog",
+      "url": "https://phiarchitect.github.io/mount_angel/changelog.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v0.11.0 Cycles path-tracing and Sphinx publication.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "Changelog"
+    },
+    "gallery/blueprints": {
+      "id": "gallery/blueprints",
+      "docname": "gallery/blueprints",
+      "type": "gallery",
+      "title": "Archival Blueprints (47 Sheets) & Vector Proofs",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/blueprints.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Archival Drawing Set · A1–A27, F1–F3, S1–S18",
+      "description": "All 47 original architectural, stack-layout, and Dr. Stefan J. Medwadowski structural drawings paired with our 7 sub-pixel calibrated constructive vector proofs and measuring grids.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/overlays/proofs/proof_sheet_05.png",
+      "image_alt": "Archival Blueprints (47 Sheets) & Vector Proofs"
+    },
+    "gallery/campus-site": {
+      "id": "gallery/campus-site",
+      "docname": "gallery/campus-site",
+      "type": "gallery",
+      "title": "Abbey Hilltop Campus, Bell Tower & Exterior Steps",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/campus-site.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Hilltop Context · Bell Tower, Neighbors & Hillside Steps",
+      "description": "Calibrated 110-foot Tower of the Visitation, Abbey Church and Grand Monastery porticos, dark basalt Post-Knox Boiler House with 2×5 skylights, sculptural West and East exterior hillside steps, and 52 surveyed campus trees.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/campus_site_02_bell_tower.png",
+      "image_alt": "Abbey Hilltop Campus, Bell Tower & Exterior Steps"
+    },
+    "gallery/field-survey": {
+      "id": "gallery/field-survey",
+      "docname": "gallery/field-survey",
+      "type": "gallery",
+      "title": "Field Survey & Room-by-Room 3D Rebuild",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/field-survey.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "November 20, 2026 Site Visit · 109 Photographs",
+      "description": "Plotting 109 on-site architectural photographs onto canonical WP #3 plans to drive the room-by-room rebuild of the Entry Canopy, Lobby, Auditorium 327, Control Counter, four-floor modular bookcases, Reference wavy wall, and Front Offices.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/field-survey/photo_map_level3.png",
+      "image_alt": "Field Survey & Room-by-Room 3D Rebuild"
+    },
+    "gallery/furniture": {
+      "id": "gallery/furniture",
+      "docname": "gallery/furniture",
+      "type": "gallery",
+      "title": "Aalto’s Furniture & Lamps in Code",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/furniture.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Custom Lighting, Millwork & Artek Seating · Sheets 13-A13, 22-A22 & F1–F3",
+      "description": "Piece-by-piece study of Alvar Aalto’s built-in library furniture — parapet mushroom reading lamps, cantilevered linoleum workbenches, Artek Stool 60 and Chair 69, radial bookcases, stairwell dictionary counters, and the curved Control Desk.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/furniture/render_01_lamp.jpg",
+      "image_alt": "Aalto’s Furniture & Lamps in Code"
+    },
+    "gallery/index": {
+      "id": "gallery/index",
+      "docname": "gallery/index",
+      "type": "article",
+      "title": "Galleries",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Path-traced Blender 5.2 Cycles photo comparisons, Course-of-Light diurnal sun studies, campus & Bell Tower studies, Aalto furniture, 109-photo field survey, all 47 original blueprints, and Fr. Barnabas’s 1966 Helsinki journey.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/photo_match_06.png",
+      "image_alt": "Galleries"
+    },
+    "gallery/journey": {
+      "id": "gallery/journey",
+      "docname": "gallery/journey",
+      "type": "gallery",
+      "title": "The Journey to Helsinki",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/journey.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "March 1966 · Fr. Barnabas Reasoner, O.S.B.",
+      "description": "Fr. Barnabas’s ten-day journey from Oregon to Helsinki, Rovaniemi, Seinäjoki, and Zurich to meet Alvar Aalto — illustrated with period and contemporary photographs of the buildings he visited and his hopes for Mount Angel.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/journey/rovaniemi_1965.jpg",
+      "image_alt": "The Journey to Helsinki"
+    },
+    "gallery/photo-compare": {
+      "id": "gallery/photo-compare",
+      "docname": "gallery/photo-compare",
+      "type": "gallery",
+      "title": "Photo vs. Model — Photographic Matches",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Blender 5.2 Cycles · Photographic Registration",
+      "description": "Seven archival photographs (1970–2014) paired side-by-side with path-traced Blender 5.2 Cycles renders calibrated for optical center, focal length, solar ephemeris, and True-North +26.81° alignment.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/photo_match_06.png",
+      "image_alt": "Photo vs. Model — Photographic Matches"
+    },
+    "gallery/studio-renders": {
+      "id": "gallery/studio-renders",
+      "docname": "gallery/studio-renders",
+      "type": "gallery",
+      "title": "Architectural Studio Renders & Sections",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/studio-renders.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "20 Curated Views · 2560×1440 QHD",
+      "description": "Complete set of twenty locked WebGL2 architectural renders — exterior elevations, roof cutaways, interior reading rooms, orthographic stencil-poché sections, and 45.06° N solar studies.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/studio_01_hillside_hero.png",
+      "image_alt": "Architectural Studio Renders & Sections"
+    },
+    "gallery/sun-study": {
+      "id": "gallery/sun-study",
+      "docname": "gallery/sun-study",
+      "type": "gallery",
+      "title": "Course of Light — Summer Solstice Sun Study",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/sun-study.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Summer Solstice · 45.06° N True-North Ephemeris",
+      "description": "Four full-resolution Blender 5.2 Cycles diurnal light plates (04:30 AM sunrise, 08:30 AM library opening, 12:30 PM solar zenith, and 08:15 PM blue-hour sanctuary) proving Aalto’s 52.4° north skylight cutoff and powering the 40-second…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/sun_study_02_0830.jpg",
+      "image_alt": "Course of Light — Summer Solstice Sun Study"
+    },
+    "gallery/visitor-guide": {
+      "id": "gallery/visitor-guide",
+      "docname": "gallery/visitor-guide",
+      "type": "gallery",
+      "title": "Visitor Rack Card & Lobby Exhibitions",
+      "url": "https://phiarchitect.github.io/mount_angel/gallery/visitor-guide.html",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "hero_kicker": "Printable Wayfinding · 4”×9” Rack Card & 24”×36” Lobby Posters",
+      "description": "Parametric SVG floor plans, skylight section, and hilltop campus map generated directly from AaltoGeometry as a printable two-sided visitor rack card and three 24”×36” Lobby orientation posters.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/visitor_guide_preview.png",
+      "image_alt": "Visitor Rack Card & Lobby Exhibitions"
+    },
+    "index": {
+      "id": "index",
+      "docname": "index",
+      "type": "project",
+      "title": "Mount Angel Abbey Library",
+      "url": "https://phiarchitect.github.io/mount_angel/",
+      "subtitle": "Digital 3D reconstruction of Alvar Aalto’s Mount Angel Abbey Library (1970)",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Watertight 10-layer IngeTrazo 3D reconstruction built from Alvar Aalto’s 47 original drawing sheets — pairing a static WebGL2 interactive 3D explorer, Blender 5.2 Cycles photo-vs-model comparisons, diurnal sun studies, field survey…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "Mount Angel Abbey Library",
+      "facets": {
+        "github_url": "https://github.com/phiarchitect/mount_angel",
+        "kinds": [
+          "Flagship Works"
+        ],
+        "topics": [
+          "Architecture",
+          "Alvar Aalto",
+          "BIM / CAD",
+          "3D Reconstruction",
+          "Daylight"
+        ]
+      }
+    },
+    "log/26.314-120000/index": {
+      "id": "log/26.314-120000/index",
+      "docname": "log/26.314-120000/index",
+      "type": "log",
+      "title": "Constructive Geometry & Cracking Aalto’s Polycentric Working Points",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.314-120000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Why pixel-tracing 700-pixel scans failed and how locking Alvar Aalto’s polycentric working points (WP #3, WP #2, WP #3A) into one parametric Python kernel registered seven archival sheets to 0.68–1.21 px RMS.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/overlays/proofs/proof_sheet_05.png",
+      "image_alt": "Sub-pixel registered dark-blueprint vector proof on Sheet 05 Level 3 Floor Plan",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.314-120000",
+        "tags": [
+          "aalto",
+          "working-points",
+          "polycentric",
+          "overlays",
+          "h-columns",
+          "registration"
+        ],
+        "categories": [
+          "geometry",
+          "blueprints",
+          "vectors"
+        ]
+      }
+    },
+    "log/26.318-120000/index": {
+      "id": "log/26.318-120000/index",
+      "docname": "log/26.318-120000/index",
+      "type": "log",
+      "title": "Building the Forms with Code: Watertight IngeTrazo Pipeline & 7 Bug Catches",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.318-120000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "How a three-tier Python and IngeTrazo pipeline evolved across five photographic passes, enforced a strict zero-leak 2-manifold topology gate, calibrated the H-columns over seven iterations, and exposed seven subtle architectural bugs.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/code/stage3_cutaway.jpg",
+      "image_alt": "Stage 3 watertight IngeTrazo cutaway model of Mount Angel Abbey Library",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.318-120000",
+        "tags": [
+          "python",
+          "watertight",
+          "2-manifold",
+          "h-columns",
+          "webgl2",
+          "stencil-poche"
+        ],
+        "categories": [
+          "code",
+          "ingetrazo",
+          "cad",
+          "debugging"
+        ]
+      }
+    },
+    "log/26.338-100000/index": {
+      "id": "log/26.338-100000/index",
+      "docname": "log/26.338-100000/index",
+      "type": "log",
+      "title": "Field Survey & Room-by-Room Interior Rebuild (109 Photographs)",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.338-100000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Cataloging 109 photographs from our November 20, 2026 Mount Angel visit, plotting every camera station onto canonical WP #3 plans, catching inverted F-series labels, and rebuilding the Lobby, Auditorium, four-floor stacks, wavy wall, and…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/field-survey/render_07_reference_wavy_wall.png",
+      "image_alt": "Rebuilt Reference Area 315 double-inflected wavy plaster wall and carpeted ramp",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.338-100000",
+        "tags": [
+          "photography",
+          "photo-map",
+          "bookcases",
+          "wavy-wall",
+          "auditorium",
+          "lobby",
+          "front-offices"
+        ],
+        "categories": [
+          "field-survey",
+          "interiors",
+          "millwork"
+        ]
+      }
+    },
+    "log/26.339-160000/index": {
+      "id": "log/26.339-160000/index",
+      "docname": "log/26.339-160000/index",
+      "type": "log",
+      "title": "Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.339-160000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Replacing flat polyhedral trees with our Hybrid C+B+D hardware-instanced botanical pipeline across 52 surveyed hilltop specimens, wiring toggleable daytime interior lighting (L hotkey), and launching the 61-material Blender 5.2 Cycles…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/photo_match_02.png",
+      "image_alt": "Blender 5.2 Cycles aerial view showing Approach D botanical campus trees and roof lanterns",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.339-160000",
+        "tags": [
+          "blender",
+          "cycles",
+          "trees",
+          "webgl2",
+          "instancing",
+          "foliage-atlas",
+          "pbr"
+        ],
+        "categories": [
+          "rendering",
+          "botany",
+          "lighting",
+          "cycles"
+        ]
+      }
+    },
+    "log/26.340-190000/index": {
+      "id": "log/26.340-190000/index",
+      "docname": "log/26.340-190000/index",
+      "type": "log",
+      "title": "Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.340-190000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Four deep forensic audits — rebuilding the floating two-zone slatted Control Desk drum, correcting True-North solar orientation (+26.81° NNE), reconstructing the 52.4° steep North Skylight & concave vault from Sheets 13-A13/18-A18/48-S17…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/skylight_audit_section_overlay.png",
+      "image_alt": "Forensic section overlay proving the 52.4-degree steep North Skylight, R=7’-4” circular plaster vault, and recessed uplight cove",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.340-190000",
+        "tags": [
+          "true-north",
+          "skylight",
+          "steel",
+          "medwadowski",
+          "control-desk",
+          "solar-ephemeris"
+        ],
+        "categories": [
+          "daylight",
+          "structural-engineering",
+          "forensics"
+        ]
+      }
+    },
+    "log/26.341-090000/index": {
+      "id": "log/26.341-090000/index",
+      "docname": "log/26.341-090000/index",
+      "type": "log",
+      "title": "Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication",
+      "url": "https://phiarchitect.github.io/mount_angel/log/26.341-090000/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Relocating the 110-ft Tower of the Visitation, building sculptural West and East hillside steps, flattening the Level 3 East ceiling intersection, clearing the Director’s Office glazing, launching the 40-second progressive 1080p…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/sun_study_04_2015.jpg",
+      "image_alt": "08:15 PM Blue Hour Cycles render of Mount Angel Abbey Library turning into a glowing monastic lantern",
+      "facets": {
+        "author": "phi ARCHITECT",
+        "date": "26.341-090000",
+        "tags": [
+          "bell-tower",
+          "exterior-steps",
+          "cycles",
+          "sun-study",
+          "choral-score",
+          "sphinx",
+          "publish"
+        ],
+        "categories": [
+          "campus",
+          "interiors",
+          "film",
+          "publishing"
+        ]
+      }
+    },
+    "log/index": {
+      "id": "log/index",
+      "docname": "log/index",
+      "type": "article",
+      "title": "Log",
+      "url": "https://phiarchitect.github.io/mount_angel/log/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Chronological reconstruction dispatches — from sub-pixel polycentric vector extraction and seven visual bug catches through the 109-photo field survey, forensic skylight & structural steel audits, campus Bell Tower calibration, and the…",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/code/calib_sec13_after.jpg",
+      "image_alt": "Log"
+    },
+    "model/index": {
+      "id": "model/index",
+      "docname": "model/index",
+      "type": "article",
+      "title": "Interactive 3D Model",
+      "url": "https://phiarchitect.github.io/mount_angel/model/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Zero-dependency static WebGL2 architectural explorer — 20 curated camera presets, 45.06° N True-North solar heliodon, WebGL2 stencil poché section cuts, toggleable lights, trees, and structural concrete isolation.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/renders/studio_03_roof_cutaway_axon.png",
+      "image_alt": "Interactive 3D Model",
+      "labels": [
+        "interactive-3d-model"
+      ]
+    },
+    "modules/api/ingetrazo_3d/build_ingetrazo_library/index": {
+      "id": "modules/api/ingetrazo_3d/build_ingetrazo_library/index",
+      "docname": "modules/api/ingetrazo_3d/build_ingetrazo_library/index",
+      "type": "article",
+      "title": "ingetrazo_3d.build_ingetrazo_library",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/build_ingetrazo_library/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Alvar Aalto’s Mount Angel Abbey Library — IngeTrazo 0.6.0 Master 3D Builder.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.build_ingetrazo_library"
+    },
+    "modules/api/ingetrazo_3d/components/aalto_bookcases/index": {
+      "id": "modules/api/ingetrazo_3d/components/aalto_bookcases/index",
+      "docname": "modules/api/ingetrazo_3d/components/aalto_bookcases/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.aalto_bookcases",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/aalto_bookcases/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Alvar Aalto Parametric Millwork & Modular Bookstack Module (Mount Angel Abbey Library).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.aalto_bookcases"
+    },
+    "modules/api/ingetrazo_3d/components/campus_trees/index": {
+      "id": "modules/api/ingetrazo_3d/components/campus_trees/index",
+      "docname": "modules/api/ingetrazo_3d/components/campus_trees/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.campus_trees",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/campus_trees/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Abbey Hilltop Monumental Campus Trees (Layer 9: 9_Campus_Trees).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.campus_trees"
+    },
+    "modules/api/ingetrazo_3d/components/envelope_and_south_wing/index": {
+      "id": "modules/api/ingetrazo_3d/components/envelope_and_south_wing/index",
+      "docname": "modules/api/ingetrazo_3d/components/envelope_and_south_wing/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.envelope_and_south_wing",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/envelope_and_south_wing/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layers 5 & 6: Structural Columns/H-Piers (5_Structural_Frame) & Buff-Brick Faceted Envelope, Curtain Walls & South Wing (6_Envelope_And_South_Wing).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.envelope_and_south_wing"
+    },
+    "modules/api/ingetrazo_3d/components/front_offices_and_ref/index": {
+      "id": "modules/api/ingetrazo_3d/components/front_offices_and_ref/index",
+      "docname": "modules/api/ingetrazo_3d/components/front_offices_and_ref/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.front_offices_and_ref",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/front_offices_and_ref/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Populates Layer 4 (4_Level_3_Reading_Room) with the reconciled West Wing, Reference Area (PUB. CATALOGUE #315), Microfilm Library (#311), Staff Corridor (#305/#306), West/SW Front Administrative & Technical Offices (#300–#312), and East…",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.front_offices_and_ref"
+    },
+    "modules/api/ingetrazo_3d/components/index": {
+      "id": "modules/api/ingetrazo_3d/components/index",
+      "docname": "modules/api/ingetrazo_3d/components/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Modular IngeTrazo 0.6.0 architectural components for Mount Angel Abbey Library.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components"
+    },
+    "modules/api/ingetrazo_3d/components/level3_reading_room/index": {
+      "id": "modules/api/ingetrazo_3d/components/level3_reading_room/index",
+      "docname": "modules/api/ingetrazo_3d/components/level3_reading_room/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.level3_reading_room",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/level3_reading_room/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layer 4: Level 3 Main Fan Reading Room, Mezzanine Counter, Control Desk & Stacks (4_Level_3_Reading_Room).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.level3_reading_room"
+    },
+    "modules/api/ingetrazo_3d/components/lower_levels/index": {
+      "id": "modules/api/ingetrazo_3d/components/lower_levels/index",
+      "docname": "modules/api/ingetrazo_3d/components/lower_levels/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.lower_levels",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/lower_levels/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layers 2 & 3: Lower Hillside Tiers (2_Level_1_Base & 3_Level_2_Middle).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.lower_levels"
+    },
+    "modules/api/ingetrazo_3d/components/primitives/index": {
+      "id": "modules/api/ingetrazo_3d/components/primitives/index",
+      "docname": "modules/api/ingetrazo_3d/components/primitives/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.primitives",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/primitives/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Shared 3D geometry primitives, ear-clipping concave polygon triangulation, extruded architectural elements, and Alvar Aalto material palette for IngeTrazo 0.6.0 (mount_angel_library.igz).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.primitives"
+    },
+    "modules/api/ingetrazo_3d/components/regulating_lines/index": {
+      "id": "modules/api/ingetrazo_3d/components/regulating_lines/index",
+      "docname": "modules/api/ingetrazo_3d/components/regulating_lines/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.regulating_lines",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/regulating_lines/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layer 0: Constructive Regulating Grid & Working Points (0_Regulating_Grid).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.regulating_lines"
+    },
+    "modules/api/ingetrazo_3d/components/roof_and_skylights/index": {
+      "id": "modules/api/ingetrazo_3d/components/roof_and_skylights/index",
+      "docname": "modules/api/ingetrazo_3d/components/roof_and_skylights/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.roof_and_skylights",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/roof_and_skylights/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layer 7: Dual-Scoop Daylight Roof, Copper Fascia & 14 Conical Lanterns (7_Roof_And_Daylight_Scoop).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.roof_and_skylights"
+    },
+    "modules/api/ingetrazo_3d/components/site_terrain/index": {
+      "id": "modules/api/ingetrazo_3d/components/site_terrain/index",
+      "docname": "modules/api/ingetrazo_3d/components/site_terrain/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.site_terrain",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/site_terrain/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Layer 1: Mount Angel Abbey Bluff Terrain, Surveyed Campus Massing & Quad Walkways (1_Abbey_Hillside_Site).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.site_terrain"
+    },
+    "modules/api/ingetrazo_3d/components/south_wing_interiors/index": {
+      "id": "modules/api/ingetrazo_3d/components/south_wing_interiors/index",
+      "docname": "modules/api/ingetrazo_3d/components/south_wing_interiors/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.south_wing_interiors",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/south_wing_interiors/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Alvar Aalto South Wing Interior Architecture (Mount Angel Abbey Library, 1970).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.south_wing_interiors"
+    },
+    "modules/api/ingetrazo_3d/components/tree_prototypes/index": {
+      "id": "modules/api/ingetrazo_3d/components/tree_prototypes/index",
+      "docname": "modules/api/ingetrazo_3d/components/tree_prototypes/index",
+      "type": "article",
+      "title": "ingetrazo_3d.components.tree_prototypes",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/tree_prototypes/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Isotropic Canonical Architectural Tree Prototypes (Hybrid C + B + D Pipeline) for Alvar Aalto’s Mount Angel Abbey Library.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "ingetrazo_3d.components.tree_prototypes"
+    },
+    "modules/api/phiarchitect/mountangel/components/columns/index": {
+      "id": "modules/api/phiarchitect/mountangel/components/columns/index",
+      "docname": "modules/api/phiarchitect/mountangel/components/columns/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.components.columns",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/components/columns/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Library - Column Components. Implements reusable interior round columns and exterior perimeter H-piers.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.components.columns"
+    },
+    "modules/api/phiarchitect/mountangel/components/index": {
+      "id": "modules/api/phiarchitect/mountangel/components/index",
+      "docname": "modules/api/phiarchitect/mountangel/components/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.components",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/components/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description_source": "empty",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.components"
+    },
+    "modules/api/phiarchitect/mountangel/components/skylights/index": {
+      "id": "modules/api/phiarchitect/mountangel/components/skylights/index",
+      "docname": "modules/api/phiarchitect/mountangel/components/skylights/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.components.skylights",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/components/skylights/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Library - Skylights and Light Scoop Components. Implements the signature Alvar Aalto daylight monitor scoop and circular conical skylights.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.components.skylights"
+    },
+    "modules/api/phiarchitect/mountangel/model/index": {
+      "id": "modules/api/phiarchitect/mountangel/model/index",
+      "docname": "modules/api/phiarchitect/mountangel/model/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.model",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/model/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Library - Master Building Assembly Generator. Assembles the complete 3D parametric building hierarchy in FreeCAD 1.1.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.model"
+    },
+    "modules/api/phiarchitect/mountangel/params/index": {
+      "id": "modules/api/phiarchitect/mountangel/params/index",
+      "docname": "modules/api/phiarchitect/mountangel/params/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.params",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/params/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Abbey Library - Central Parametric Definitions & Dimensions. Standardizes all dimensions, datums, and geometric constraints.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.params"
+    },
+    "modules/api/phiarchitect/mountangel/render/index": {
+      "id": "modules/api/phiarchitect/mountangel/render/index",
+      "docname": "modules/api/phiarchitect/mountangel/render/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.render",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/render/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Offscreen GUI Rendering & View Export Engine for Mount Angel Library. Standardized on the maker framework headless rendering pipeline.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.render"
+    },
+    "modules/api/phiarchitect/mountangel/skeleton/index": {
+      "id": "modules/api/phiarchitect/mountangel/skeleton/index",
+      "docname": "modules/api/phiarchitect/mountangel/skeleton/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.skeleton",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/skeleton/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Library - Master 2D/3D Skeleton & Datum Wireframe. Generates constructive geometric guides: polar rays, concentric arcs, facet chords, and level planes.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.skeleton"
+    },
+    "modules/api/phiarchitect/mountangel/vectors/index": {
+      "id": "modules/api/phiarchitect/mountangel/vectors/index",
+      "docname": "modules/api/phiarchitect/mountangel/vectors/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.vectors",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/vectors/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Mount Angel Abbey Library — Constructive Geometry & Multi-Sheet Vector Overlay Engine.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.vectors"
+    },
+    "modules/api/phiarchitect/mountangel/visitor_guide/index": {
+      "id": "modules/api/phiarchitect/mountangel/visitor_guide/index",
+      "docname": "modules/api/phiarchitect/mountangel/visitor_guide/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.visitor_guide",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/visitor_guide/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Build the interactive & print-ready Visitor Wayfinding Studio (docsrc/_extra/visitor-guide.html).",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.visitor_guide"
+    },
+    "modules/api/phiarchitect/mountangel/wayfinding/index": {
+      "id": "modules/api/phiarchitect/mountangel/wayfinding/index",
+      "docname": "modules/api/phiarchitect/mountangel/wayfinding/index",
+      "type": "article",
+      "title": "phiarchitect.mountangel.wayfinding",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/wayfinding/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Parametric CSS-variable-driven SVG wayfinding & print graphics for Mount Angel Abbey Library.",
+      "description_source": "fallback",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image_alt": "phiarchitect.mountangel.wayfinding"
+    },
+    "modules/index": {
+      "id": "modules/index",
+      "docname": "modules/index",
+      "type": "article",
+      "title": "Modules",
+      "url": "https://phiarchitect.github.io/mount_angel/modules/",
+      "kicker": "phi ARCHITECT • Mount Angel Abbey Library",
+      "description": "Parametric Python 3.13 reference for phiarchitect.mountangel (vectors, wayfinding, visitor guide) and the 12 watertight IngeTrazo 3D architectural builders.",
+      "description_source": "meta",
+      "emblem": "https://phiarchitect.github.io/mount_angel/_static/medallion.svg",
+      "image": "https://phiarchitect.github.io/mount_angel/_static/code/stage3_cutaway.jpg",
+      "image_alt": "Modules"
+    }
+  },
+  "labels": {
+    "interactive-3d-model": "model/index"
+  }
+}

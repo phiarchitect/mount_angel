@@ -1,37 +1,40 @@
 """
 Alvar Aalto South Wing Interior Architecture (Mount Angel Abbey Library, 1970).
-==============================================================================
-Populates Layer 4 (`4_Level_3_Reading_Room`) with Alvar Aalto's South Entrance
+
+Populates Layer 4 (``4_Level_3_Reading_Room``) with Alvar Aalto's South Entrance
 Wing interior architecture reconciled against archival construction drawings
-AND November 20, 2026 on-site photographs (`Dossier 01`):
-  - Sheet 05-a5 (Main Level 3 Floor Plan)
-  - Sheet 10-a10 (Reflected Ceiling Plan Level #3 — Lobby luminaires & Auditorium canopy)
-  - Sheet 16-a16 (Interior Elevations — Lobby 317, Entry Area 318, Auditorium 327, AV Booth 328)
-  - Sheet 17-a17 (Wall Sections & Section 4 through Rare Book & Meeting Room)
-  - Sheet 23-a23 (Stairs, Elevator & Auditorium Details)
-  - Sheet 24-a24 (Glazed Airlock Screen, Wood Screens & Millwork Details)
-  - Sheet 28-a27 (Restrooms 314 & 315 Layouts, Screen Elevations & Entry Canopy)
-  - Site Photos: `LV-01..10`, `AU-01..11`, `EX-05/08..13`
+AND November 20, 2026 on-site photographs (``Dossier 01``):
+
+- Sheet 05-a5 (Main Level 3 Floor Plan)
+- Sheet 10-a10 (Reflected Ceiling Plan Level #3 — Lobby luminaires & Auditorium canopy)
+- Sheet 16-a16 (Interior Elevations — Lobby 317, Entry Area 318, Auditorium 327, AV Booth 328)
+- Sheet 17-a17 (Wall Sections & Section 4 through Rare Book & Meeting Room)
+- Sheet 23-a23 (Stairs, Elevator & Auditorium Details)
+- Sheet 24-a24 (Glazed Airlock Screen, Wood Screens & Millwork Details)
+- Sheet 28-a27 (Restrooms 314 & 315 Layouts, Screen Elevations & Entry Canopy)
+- Site Photos: ``LV-01..10``, ``AU-01..11``, ``EX-05/08..13``
 
 Architectural Elements:
-  1. Glazed Vestibule 316 Inner Screen (`Y = -51'-8"`, `X = -18.5..0.0 ft`):
-     3 single dark-bronze glazed entry doors separated by narrow fixed sidelights + transom glass (`LV-01`).
-  2. Grid 4 Glazed Lobby-to-Entry Partition (`Y = -21'-6"`, `X = -17.5..+16.5 ft`):
-     Full-width 6-bay dark-bronze storefront partition with center glazed doors, bronze pulls,
-     continuous clerestory transom glass, and freestanding sloped birch rare-book display vitrine (`LV-04..07`).
-  3. Lobby 317 Ceiling 3×3 Aalto Tiered Concentric-Ring Luminaires (`10-a10`, `LV-01..03`).
-  4. Restrooms 314 & 315 + Freestanding ~6'-6" Serpentine S-Curved Birch Coat-Rack Screen (`05-a5`, `LV-02/03/08/09`).
-  5. Chair Storage 341 & Rare Book Vault 342 (`30-f2`, `05-a5`).
-  6. Auditorium 327 (Rare Book & Meeting Room):
-     - Splayed fluted-concrete West wall with double birch entry doors (`AU-08/09`).
-     - Continuous sweeping curved vertical-batten natural-birch North / AV Booth 328 wall (`16-a16`, `AU-04..08`).
-     - Quarter-circle SE birch stage backed by Aalto's flared cantilevered horizontal-slat acoustic shell (`16-a16`, `AU-01..03`),
-       plus birch lectern and black grand piano.
-     - Free-form floating open slatted-wood acoustic ceiling canopy (`10-a10`, `AU-01..06/11`) with curved dark
-       divider ribs inside a white plaster perimeter soffit, hung with Aalto white flat-ring stem pendants.
-     - Concentric rows of Artek bent-birch woven-webbing chairs facing the SE stage (`AU-10`).
 
-All elements are constructed as 100% watertight 2-manifold solids (`unpaired == 0`).
+1. Glazed Vestibule 316 Inner Screen (``Y = -51'-8"``, ``X = -18.5..0.0 ft``):
+   3 single dark-bronze glazed entry doors separated by narrow fixed sidelights + transom glass (``LV-01``).
+2. Grid 4 Glazed Lobby-to-Entry Partition (``Y = -21'-6"``, ``X = -17.5..+16.5 ft``):
+   Full-width 6-bay dark-bronze storefront partition with center glazed doors, bronze pulls,
+   continuous clerestory transom glass, and freestanding sloped birch rare-book display vitrine (``LV-04..07``).
+3. Lobby 317 Ceiling 3×3 Aalto Tiered Concentric-Ring Luminaires (``10-a10``, ``LV-01..03``).
+4. Restrooms 314 & 315 + Freestanding ~6'-6" Serpentine S-Curved Birch Coat-Rack Screen (``05-a5``, ``LV-02/03/08/09``).
+5. Chair Storage 341 & Rare Book Vault 342 (``30-f2``, ``05-a5``).
+6. Auditorium 327 (Rare Book & Meeting Room):
+
+   - Splayed fluted-concrete West wall with double birch entry doors (``AU-08/09``).
+   - Continuous sweeping curved vertical-batten natural-birch North / AV Booth 328 wall (``16-a16``, ``AU-04..08``).
+   - Quarter-circle SE birch stage backed by Aalto's flared cantilevered horizontal-slat acoustic shell (``16-a16``, ``AU-01..03``),
+     plus birch lectern and black grand piano.
+   - Free-form floating open slatted-wood acoustic ceiling canopy (``10-a10``, ``AU-01..06/11``) with curved dark
+     divider ribs inside a white plaster perimeter soffit, hung with Aalto white flat-ring stem pendants.
+   - Concentric rows of Artek bent-birch woven-webbing chairs facing the SE stage (``AU-10``).
+
+All elements are constructed as 100% watertight 2-manifold solids (``unpaired == 0``).
 """
 
 from __future__ import annotations

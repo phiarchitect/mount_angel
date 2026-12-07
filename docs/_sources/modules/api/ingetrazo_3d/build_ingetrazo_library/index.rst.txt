@@ -1,0 +1,158 @@
+ingetrazo_3d.build_ingetrazo_library
+====================================
+
+.. py:module:: ingetrazo_3d.build_ingetrazo_library
+
+.. autoapi-nested-parse::
+
+   Alvar Aalto's Mount Angel Abbey Library — IngeTrazo 0.6.0 Master 3D Builder.
+
+   Assembles all modular architectural layers from ``ingetrazo_3d.components``
+   (driven by canonical constructive geometry in ``phiarchitect.mountangel.vectors``)
+   into:
+
+   1. ``ingetrazo_3d/mount_angel_library.igz`` (native IngeTrazo 0.6.0 project)
+   2. ``ingetrazo_3d/mount_angel_library.obj`` + ``.mtl`` (Wavefront OBJ + materials)
+   3. ``docsrc/_extra/overlays/library_3d_scene.json`` (1:1 per-layer WebGL2 mesh + edge bundle)
+   4. Optional ``--live`` push over IngeTrazo's AI TCP Bridge (``127.0.0.1:4763``)
+   5. Automated 2560x1440 QHD architectural studio renders (``ingetrazo_3d/renders/``)
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ingetrazo_3d.build_ingetrazo_library.INGETRAZO_ROOT
+   ingetrazo_3d.build_ingetrazo_library.REPO_ROOT
+   ingetrazo_3d.build_ingetrazo_library.LIVE_BRIDGE_CODE
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.build_ingetrazo_library.build_mount_angel_scene
+   ingetrazo_3d.build_ingetrazo_library.export_web_scene_json
+   ingetrazo_3d.build_ingetrazo_library.capture_web_renders
+   ingetrazo_3d.build_ingetrazo_library.main
+
+
+Module Contents
+---------------
+
+.. py:data:: INGETRAZO_ROOT
+
+.. py:data:: REPO_ROOT
+
+.. py:function:: build_mount_angel_scene(scene)
+
+   Populate `scene` with all 10 architectural & landscape layers of Mount Angel Abbey Library.
+
+
+.. py:function:: export_web_scene_json(scene, out_path: pathlib.Path)
+
+   Export exact IngeTrazo `scene.groups` to a modular componentized WebGL2 JSON suite:
+     - `docs/overlays/library_3d_scene.json`: lightweight index manifest (~3 KB)
+     - `docs/overlays/scene/components/<id>.json`: reusable Aalto furniture/lamp/box & tree prototypes
+     - `docs/overlays/scene/layers/<layer>.json`: per-layer baked geometry + instance lists
+     - `docs/overlays/scene/campus_trees_meta.json`: 52-tree surveyed catalog for Blender Cycles Approach D
+
+
+.. py:data:: LIVE_BRIDGE_CODE
+   :value: Multiline-String
+
+   .. raw:: html
+
+      <details><summary>Show Value</summary>
+
+   .. code-block:: python
+
+      """
+      import math
+      import sys
+      from pathlib import Path
+      from PySide6.QtGui import QVector3D
+      
+      repo_root = Path("/home/phi/PROJECTS/phiarchitect/mountangel")
+      for p in (str(repo_root), str(repo_root / "src")):
+          if p not in sys.path:
+              sys.path.insert(0, p)
+      
+      import importlib
+      import phiarchitect.mountangel.vectors as _vec
+      import ingetrazo_3d.components.primitives as _pr
+      import ingetrazo_3d.components.aalto_bookcases as _ab
+      import ingetrazo_3d.components.south_wing_interiors as _swi
+      import ingetrazo_3d.components.regulating_lines as _rl
+      import ingetrazo_3d.components.site_terrain as _st
+      import ingetrazo_3d.components.lower_levels as _ll
+      import ingetrazo_3d.components.level3_reading_room as _l3
+      import ingetrazo_3d.components.envelope_and_south_wing as _ew
+      import ingetrazo_3d.components.roof_and_skylights as _rs
+      import ingetrazo_3d.components.tree_prototypes as _tp
+      import ingetrazo_3d.components.campus_trees as _ct
+      import ingetrazo_3d.components as _comp
+      import ingetrazo_3d.build_ingetrazo_library as _bld
+      
+      for _m in (_vec, _pr, _ab, _swi, _rl, _st, _ll, _l3, _ew, _rs, _tp, _ct, _comp, _bld):
+          importlib.reload(_m)
+      
+      _bld.build_mount_angel_scene(scene)
+      
+      renders_dir = repo_root / "ingetrazo_3d" / "renders"
+      renders_dir.mkdir(parents=True, exist_ok=True)
+      
+      # 1. North-East Hillside Hero Looking Up at 3-Story Faceted Fan & Daylight Scoop
+      viewport.camera.target = QVector3D(0.0, 8.0, -1.5)
+      viewport.camera.distance = 62.0
+      viewport.camera.yaw = math.radians(135.0)
+      viewport.camera.pitch = math.radians(16.0)
+      viewport.camera.fov = 48.0
+      viewport.update()
+      viewport.render_image(2560, 1440).save(str(renders_dir / "ingetrazo_01_hillside_hero.png"))
+      
+      # 2. South Entrance Plaza, Portico Canopy & Conical Skylight Roofscape
+      viewport.camera.target = QVector3D(-4.0, -8.0, 2.0)
+      viewport.camera.distance = 52.0
+      viewport.camera.yaw = math.radians(-58.0)
+      viewport.camera.pitch = math.radians(15.0)
+      viewport.camera.fov = 48.0
+      viewport.update()
+      viewport.render_image(2560, 1440).save(str(renders_dir / "ingetrazo_02_south_entry.png"))
+      
+      # 3. Level 3 Mezzanine Reading Counter & Dome Lamps Looking Across Well to Scoop
+      viewport.camera.target = QVector3D(0.5, 4.0, 1.4)
+      viewport.camera.distance = 13.5
+      viewport.camera.yaw = math.radians(102.0)
+      viewport.camera.pitch = math.radians(6.0)
+      viewport.camera.fov = 62.0
+      viewport.update()
+      viewport.render_image(2560, 1440).save(str(renders_dir / "ingetrazo_03_mezzanine_pov.png"))
+      
+      # Park live viewport on the dramatic North-East Hillside Hero view
+      viewport.camera.target = QVector3D(0.0, 8.0, -1.5)
+      viewport.camera.distance = 62.0
+      viewport.camera.yaw = math.radians(135.0)
+      viewport.camera.pitch = math.radians(16.0)
+      viewport.camera.fov = 48.0
+      viewport.update()
+      
+      result = {"groups": [g.name for g in scene.groups], "faces": sum(len(g.mesh.faces) for g in scene.groups)}
+      """
+
+   .. raw:: html
+
+      </details>
+
+
+
+.. py:function:: capture_web_renders(repo_root: pathlib.Path)
+
+   Capture 2560x1440 QHD studio renders from `docs/library-3d.html` across all 6 camera presets.
+
+
+.. py:function:: main()
+

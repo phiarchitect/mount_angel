@@ -1,33 +1,35 @@
 """
 Alvar Aalto Parametric Millwork & Modular Bookstack Module (Mount Angel Abbey Library).
-=======================================================================================
-Constructive, 100% 2-manifold (`unpaired == 0`), parametric builder supporting both
+
+Constructive, 100% 2-manifold (``unpaired == 0``), parametric builder supporting both
 of the library's verified bookcase systems (Dossier 02):
 
-  1. `construction="birch_millwork"` — Built-in Solid Natural Birch Millwork
-     (`Sheet 13-a13` Details 9–14, `MZ-11/13/14`, `obs_05_stair_bc_photo.jpg`):
-     Used for the Mezzanine (`-5'-4"`) curved Reference Bookwall + East/West straight
-     90° L-corner returns and counter-height birch units. Solid birch bay dividers
-     (`~3'-0"` o.c.), solid birch shelves, back panel, recessed kick plinth, solid birch
-     canopy, and optional warm concealed overhead linear cove light (`has_cove_light=True`).
+1. ``construction="birch_millwork"`` — Built-in Solid Natural Birch Millwork
+   (``Sheet 13-a13`` Details 9–14, ``MZ-11/13/14``, ``obs_05_stair_bc_photo.jpg``):
+   Used for the Mezzanine (``-5'-4"``) curved Reference Bookwall + East/West straight
+   90° L-corner returns and counter-height birch units. Solid birch bay dividers
+   (``~3'-0"`` o.c.), solid birch shelves, back panel, recessed kick plinth, solid birch
+   canopy, and optional warm concealed overhead linear cove light (``has_cove_light=True``).
 
-  2. `construction="steel_modular"` — Open Modular Cantilevered Steel Library Stacks
-     (`Sheets 29-f1 [Level 2], 30-f2 [Level 3], 31-f3 [Level 1]`, `ST-02/03/04/10/16/17`,
-     `obs_04_bookcase_photo.jpg`):
-     Shared `3'-0"` bay module across Levels 1, 2, and 3:
-       - Recessed matte-black steel base plinth (`~4"` tall)
-       - Slim dark-charcoal slotted central steel T-uprights every `3'-0"` (completely OPEN
-         between front and back faces—no solid wood dividers or solid central wood spine)
-       - 7 tiers (base + 6 cantilevered) of warm olive-grey folded sheet-steel shelves
-       - Dark charcoal-grey steel top canopy cap
-       - Per-floor variations:
-           * Level 3 (`30-f2`): 13-batten OPEN vertical birch end-screens on BOTH ends
-             (rising ~5.5" above steel canopy with white horizontal call-number index strip),
-             no top light bars (`has_light_bar=False`).
-           * Level 2 (`29-f1`): 13-batten OPEN vertical birch end-screens on BOTH ends +
-             continuous integrated overhead linear fluorescent light bars (`has_light_bar=True`).
-           * Level 1 (`31-f3`): Clean utilitarian dark-steel end frames (`end_slats="none"`) +
-             integrated overhead stack light bars (`has_light_bar=True`).
+2. ``construction="steel_modular"`` — Open Modular Cantilevered Steel Library Stacks
+   (``Sheets 29-f1 [Level 2], 30-f2 [Level 3], 31-f3 [Level 1]``, ``ST-02/03/04/10/16/17``,
+   ``obs_04_bookcase_photo.jpg``):
+   Shared ``3'-0"`` bay module across Levels 1, 2, and 3:
+
+   - Recessed matte-black steel base plinth (``~4"`` tall)
+   - Slim dark-charcoal slotted central steel T-uprights every ``3'-0"`` (completely OPEN
+     between front and back faces—no solid wood dividers or solid central wood spine)
+   - 7 tiers (base + 6 cantilevered) of warm olive-grey folded sheet-steel shelves
+   - Dark charcoal-grey steel top canopy cap
+   - Per-floor variations:
+
+     * Level 3 (``30-f2``): 13-batten OPEN vertical birch end-screens on BOTH ends
+       (rising ~5.5" above steel canopy with white horizontal call-number index strip),
+       no top light bars (``has_light_bar=False``).
+     * Level 2 (``29-f1``): 13-batten OPEN vertical birch end-screens on BOTH ends +
+       continuous integrated overhead linear fluorescent light bars (``has_light_bar=True``).
+     * Level 1 (``31-f3``): Clean utilitarian dark-steel end frames (``end_slats="none"``) +
+       integrated overhead stack light bars (``has_light_bar=True``).
 """
 
 from __future__ import annotations

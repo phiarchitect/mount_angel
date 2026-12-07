@@ -1,0 +1,53 @@
+phiarchitect.mountangel.visitor_guide
+=====================================
+
+.. py:module:: phiarchitect.mountangel.visitor_guide
+
+.. autoapi-nested-parse::
+
+   Build the interactive & print-ready Visitor Wayfinding Studio (``docsrc/_extra/visitor-guide.html``).
+
+   Combines CSS-variable-driven parametric SVGs from ``phiarchitect.mountangel.wayfinding``
+   with a live style-honing workbench supporting:
+
+   - 4 Layout Views: All Pieces, 4"x9" Rack Card Spread, 24"x36" Lobby Posters, Lobby Wall Mockup
+   - 4 Abbey & Model Palettes (all with architectural Red Poché): Abbey & Model (Plaster,
+     Buff-Brick & Birch), Warm Buff-Brick, White Plaster, and Dark Studio
+   - 3 Typography Voices, 3 Red Poché Styles, 3 Media Modes, Line Weight & Zoom Sliders
+   - Bidirectional interactive Pin 1–12 highlighting across all floor plans and directories
+   - Clean @media print stylesheet for 4"x9" Rack Cards and 24"x36" Posters
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.visitor_guide.written
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.visitor_guide.render_visitor_guide_html
+   phiarchitect.mountangel.visitor_guide.write_visitor_guide
+
+
+Module Contents
+---------------
+
+.. py:function:: render_visitor_guide_html() -> str
+
+   Render the complete self-contained HTML string for `docs/visitor-guide.html`.
+
+
+.. py:function:: write_visitor_guide(repo_root: pathlib.Path | None = None) -> pathlib.Path
+
+   Generate and write `docsrc/_extra/visitor-guide.html` (and mirror to `docs/visitor-guide.html`).
+
+
+.. py:data:: written
+

@@ -1,0 +1,40 @@
+phiarchitect.mountangel.model
+=============================
+
+.. py:module:: phiarchitect.mountangel.model
+
+.. autoapi-nested-parse::
+
+   Mount Angel Library - Master Building Assembly Generator.
+   Assembles the complete 3D parametric building hierarchy in FreeCAD 1.1.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.model.make_sector_polygon
+   phiarchitect.mountangel.model.make_faceted_fan_slab
+   phiarchitect.mountangel.model.build_library_model
+
+
+Module Contents
+---------------
+
+.. py:function:: make_sector_polygon(r_inner, r_outer, start_deg, end_deg, z=0.0, n_divs=16)
+
+   Creates a planar polygon wire bounded by two concentric arcs and two radial rays.
+
+
+.. py:function:: make_faceted_fan_slab(r_inner, chord_pts, start_deg, end_deg, z=0.0, thickness=LibraryDims.SLAB_THICKNESS, n_divs=16)
+
+   Creates a solid slab bounded by a faceted outer polygon and an inner arc.
+
+
+.. py:function:: build_library_model(doc)
+
+   Generates the complete Mount Angel Library 3D assembly.
+
+

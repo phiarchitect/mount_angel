@@ -1,0 +1,239 @@
+ingetrazo_3d.components.primitives
+==================================
+
+.. py:module:: ingetrazo_3d.components.primitives
+
+.. autoapi-nested-parse::
+
+   Shared 3D geometry primitives, ear-clipping concave polygon triangulation,
+   extruded architectural elements, and Alvar Aalto material palette for
+   IngeTrazo 0.6.0 (`mount_angel_library.igz`).
+
+   Coordinate System (Metres, Z-Up):
+     - Origin (0, 0, 0): Working Point #4 on Level 3 Finished Floor
+     - +X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.primitives.FT_TO_M
+   ingetrazo_3d.components.primitives.MATERIALS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.primitives.m_ft
+   ingetrazo_3d.components.primitives.xy_m
+   ingetrazo_3d.components.primitives.as_concrete
+   ingetrazo_3d.components.primitives.create_scene_group
+   ingetrazo_3d.components.primitives.mark_web_instance
+   ingetrazo_3d.components.primitives.add_face
+   ingetrazo_3d.components.primitives.add_tri
+   ingetrazo_3d.components.primitives.add_quad
+   ingetrazo_3d.components.primitives.add_box_m
+   ingetrazo_3d.components.primitives.add_oriented_box_ft
+   ingetrazo_3d.components.primitives.triangulate_polygon_2d
+   ingetrazo_3d.components.primitives.add_extruded_polygon_ft
+   ingetrazo_3d.components.primitives.add_extruded_polygon_with_holes_ft
+   ingetrazo_3d.components.primitives.offset_polyline_right_ft
+   ingetrazo_3d.components.primitives.add_wall_strip_ft
+   ingetrazo_3d.components.primitives.add_arc_band_ft
+   ingetrazo_3d.components.primitives.add_cylinder_ft
+   ingetrazo_3d.components.primitives.add_frustum_ft
+   ingetrazo_3d.components.primitives.add_louver_bank_ft
+   ingetrazo_3d.components.primitives.add_stepped_stair_ft
+   ingetrazo_3d.components.primitives.add_polytube_m
+   ingetrazo_3d.components.primitives.add_lathe_solid_m
+   ingetrazo_3d.components.primitives.add_tubular_arc_railing_ft
+   ingetrazo_3d.components.primitives.add_aalto_parapet_lamp
+   ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp
+   ingetrazo_3d.components.primitives.add_counter_wall_bracket
+   ingetrazo_3d.components.primitives.add_artek_stool_60
+   ingetrazo_3d.components.primitives.add_artek_chair_69
+   ingetrazo_3d.components.primitives.build_component_prototypes
+
+
+Module Contents
+---------------
+
+.. py:data:: FT_TO_M
+   :value: 0.3048
+
+
+.. py:function:: m_ft(val_ft: float) -> float
+
+   Convert decimal feet to metres.
+
+
+.. py:function:: xy_m(pt_ft: tuple[float, float]) -> tuple[float, float]
+
+   Convert 2D (X_ft, Y_ft) to (X_m, Y_m).
+
+
+.. py:data:: MATERIALS
+   :type:  dict[str, dict]
+
+.. py:function:: as_concrete(mat: dict) -> dict
+
+   Return a copy of material attributes tagged as primary cast-in-place concrete structure.
+
+
+.. py:function:: create_scene_group(scene, name: str)
+
+   Create a named IngeTrazo Group with an empty Mesh and append to scene.groups.
+
+
+.. py:function:: mark_web_instance(mesh, start_face_idx: int, comp_id: str, tx_m: float, ty_m: float, tz_m: float, rot_rad: float = 0.0, sx: float = 1.0, sy: float = 1.0, sz: float = 1.0, color_rgb: tuple[float, float, float] | None = None) -> None
+
+   Tag baked faces in `mesh.faces[start_face_idx:]` as `web_instanced=True` so
+   native `.igz`/`.obj` exports retain full world-space CAD geometry while the
+   componentized WebGL2 JSON exporter emits lightweight instanced transforms.
+
+
+.. py:function:: add_face(mesh, pts, attrs: dict)
+
+.. py:function:: add_tri(mesh, p0, p1, p2, attrs: dict)
+
+.. py:function:: add_quad(mesh, p0, p1, p2, p3, attrs: dict)
+
+.. py:function:: add_box_m(mesh, x0: float, y0: float, z0: float, x1: float, y1: float, z1: float, attrs: dict)
+
+   Add an axis-aligned 3D box in metres with outward-facing CCW normals.
+
+
+.. py:function:: add_oriented_box_ft(mesh, center_ft: tuple[float, float], length_ft: float, width_ft: float, angle_deg: float, z0_m: float, z1_m: float, attrs: dict)
+
+   Add a rotated 3D box given 2D center/size in feet and Z bounds in metres.
+
+
+.. py:function:: triangulate_polygon_2d(poly: list[tuple[float, float]]) -> tuple[list[tuple[float, float]], list[tuple[int, int, int]]]
+
+   Ear-clipping triangulation of a simple (possibly concave) 2D polygon.
+   Returns `(ccw_pts, triangles)` where every triangle `(i, j, k)` is CCW (+Z normal).
+
+
+.. py:function:: add_extruded_polygon_ft(mesh, poly_ft: list[tuple[float, float]], z0_m: float, z1_m: float, top_attrs: dict, side_attrs: dict | None = None, bottom_attrs: dict | None = None)
+
+   Extrude a 2D polygon (in feet) vertically between `z0_m` and `z1_m`.
+
+
+.. py:function:: add_extruded_polygon_with_holes_ft(mesh, outer_poly_ft: list[tuple[float, float]], holes_ft: list[list[tuple[float, float]]], z0_m: float, z1_m: float, top_attrs: dict, side_attrs: dict | None = None, hole_side_attrs: dict | None = None, bottom_attrs: dict | None = None)
+
+   Extrude a 2D polygon with interior holes (in feet) as a 100% watertight 2-manifold solid.
+
+
+.. py:function:: offset_polyline_right_ft(pts_ft: list[tuple[float, float]], d_inward_ft: float, closed: bool = False) -> list[tuple[float, float]]
+
+   Offset an open or closed 2D polyline inward (to the right of `pts_ft[i] -> pts_ft[i+1]`)
+   using exact 2D line-line intersections at every interior vertex (including acute prows).
+
+
+.. py:function:: add_wall_strip_ft(mesh, pts_ft: list[tuple[float, float]], thickness_ft: float, z0_m: float, z1_m: float, attrs: dict, offset_mode: str = 'center', overhang_left_ft: float = 0.0)
+
+   Extrude a multi-segment wall along `pts_ft` with exact acute-capable mitered corners.
+
+   If the polyline is closed (first point == last point), the wall is built as a true
+   ring solid (outer ring + inner hole) with mitered corners at every vertex, including
+   the start/end seam, so its top and bottom caps never fill the enclosed interior.
+
+
+.. py:function:: add_arc_band_ft(mesh, center_ft: tuple[float, float], r_in_ft: float, r_out_ft: float, deg0: float, deg1: float, z0_m: float, z1_m: float, attrs: dict, steps: int = 36)
+
+   Build a solid curved annular band (parapet, counter, drum, skylight curb).
+
+
+.. py:function:: add_cylinder_ft(mesh, center_ft: tuple[float, float], radius_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 16)
+
+   Add a vertical cylinder centered at `center_ft` with radius in feet and Z in metres.
+
+
+.. py:function:: add_frustum_ft(mesh, center_ft: tuple[float, float], r0_ft: float, r1_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 18, cap_top: bool = False, cap_bottom: bool = False, double_sided: bool = False)
+
+   Add a conical frustum (for Aalto's conical skylight throats & dome lamps).
+
+
+.. py:function:: add_louver_bank_ft(mesh, p0_ft: tuple[float, float], p1_ft: tuple[float, float], z0_m: float, z1_m: float, spacing_ft: float = 2.2, blade_depth_ft: float = 1.0, blade_thick_ft: float = 0.22, attrs: dict | None = None)
+
+   Add a bank of Aalto exterior vertical wood sun-shading louvers along segment p0 -> p1.
+
+
+.. py:function:: add_stepped_stair_ft(mesh, p_top_ft: tuple[float, float], p_bot_ft: tuple[float, float], width_ft: float, z_top_m: float, z_bot_m: float, n_steps: int = 16, tread_attrs: dict | None = None, wall_side: int = 0, concrete_struct: bool = False)
+
+   Build a true 3D stepped architectural stair with treads, white stringers, birch caps, and bronze handrails.
+
+
+.. py:function:: add_polytube_m(mesh, pts_m: list[tuple[float, float, float]], radius_m: float, attrs: dict, sides: int = 8)
+
+   Sweep a 100% closed 2-manifold mitered polygonal tube along 3D polyline `pts_m` (in metres).
+   Uses parallel-transported Rodrigues frames + bisector-plane miter joints + closed end caps.
+
+
+.. py:function:: add_lathe_solid_m(mesh, center_m: tuple[float, float, float], profile_rz_m: list[tuple[float, float]], band_attrs: dict | list[dict], bottom_attrs: dict | None = None, top_attrs: dict | None = None, sides: int = 16)
+
+   Build a 100% closed 2-manifold solid of revolution around vertical axis through `center_m`.
+   `profile_rz_m` lists `(r_m, z_rel_m)` from bottom cap (`-Z`) to top cap (`+Z`), all `r_m > 0`.
+
+
+.. py:function:: add_tubular_arc_railing_ft(mesh, center_ft: tuple[float, float], radius_ft: float, deg0: float, deg1: float, z_floor_m: float, post_step_deg: float = 9.6, wrap_ends: bool = True)
+
+   Build Alvar Aalto's open 3-rail dark-bronze tubular steel guardrail (`Angel-090508`, `mezzaninestairsweb`):
+   slender vertical posts + heavy top handrail (+0.91 m) + two horizontal mid-rails (+0.61 m, +0.32 m),
+   with smooth curved end-return pipe loops tying cleanly into the flanking stair cheeks/walls.
+
+
+.. py:function:: add_aalto_parapet_lamp(mesh, center_ft: tuple[float, float], r_well_face_ft: float, deg: float, z_floor_m: float, inward_sign: int = 1, *, _baking_proto: bool = False)
+
+   Alvar Aalto's custom parapet-wall-mounted workbench reading lamp (`Angel-090508`, `IMG_5143`, `mezzaninestairsweb`):
+     - White steel channel bracket bolted to the well-facing parapet face (`r_well_face_ft`)
+     - White tubular steel arm angling ~55 deg up & across the raised birch curb (`inward_sign = +1` for L3, `-1` for Mezzanine)
+       and bending horizontally into the upper shoulder of the shade
+     - Smooth oblate rounded white spun-aluminum mushroom dome + stepped cylindrical anti-glare collar
+       + recessed warm glowing diffuser + delicate vertical pull-switch stem (leaving the desk 100% clear!).
+
+
+.. py:function:: add_aalto_linear_parapet_lamp(mesh, mount_pt_ft: tuple[float, float], arm_dir_deg: float, z_floor_m: float, *, _baking_proto: bool = False)
+
+   Alvar Aalto's custom parapet-wall-mounted reading lamp along straight radial stairwell bookcases
+   (`mezzaninewithdictionaryweb2` & `Angel-090508`), bolted to `mount_pt_ft` on the stairwell face
+   and angling across the birch cap along `arm_dir_deg` over the counter-height bookcase.
+
+
+.. py:function:: add_counter_wall_bracket(mesh, center_ft: tuple[float, float], r_inner_wall_ft: float, deg: float, z_floor_m: float, seat_sign: int = 1, *, _baking_proto: bool = False)
+
+   White-painted tubular steel pipe bracket supporting Aalto's FLOATING cantilevered reading desk
+   plane above the parapet wall (``Sheet 22-a22 Det. 3: TYP. COUNTER DET.``, ``IMG_5143``, ``IMG_5145``, ``MZ-08/10``):
+
+   - Reader-side vertical 3/4" Ø steel pipe drop + two horizontal wall-anchor standoff lugs
+   - Horizontal steel support arm running cleanly under the floating desk (+0.715 m) all the way
+     across the parapet top
+   - Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -> +0.725 m)
+     plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -> +0.86 m).
+
+
+.. py:function:: add_artek_stool_60(mesh, pt_ft: tuple[float, float], z_floor_m: float, rot_deg: float = 0.0, *, _baking_proto: bool = False)
+
+   Alvar Aalto Artek Stool 60: 3-legged bent-birch backless reading stool (`Angel-090508` Level 3 counter).
+
+
+.. py:function:: add_artek_chair_69(mesh, pt_ft: tuple[float, float], facing_deg: float, z_floor_m: float, *, _baking_proto: bool = False)
+
+   Alvar Aalto Artek 69 reading chair (`IMG_5143` Mezzanine outer-arc workstations):
+     - Wide cushioned matte-black circular seat over birch seat ring
+     - 2 front steam-bent birch L-legs
+     - 2 rear splayed birch legs rising continuously into side-bolted backrest uprights
+     - Curved steam-bent birch backrest rail hugging the reader's back.
+
+
+.. py:function:: build_component_prototypes() -> dict[str, object]
+
+   Build canonical origin-space IngeTrazo Mesh prototypes for every instanced
+   furniture, lighting, and modular bookcase/book component in the WebGL2 scene.
+
+

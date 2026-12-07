@@ -1,0 +1,112 @@
+ingetrazo_3d.components.campus_trees
+====================================
+
+.. py:module:: ingetrazo_3d.components.campus_trees
+
+.. autoapi-nested-parse::
+
+   Mount Angel Abbey Hilltop Monumental Campus Trees (Layer 9: `9_Campus_Trees`).
+
+   Hybrid C + B + D Architectural Tree Pipeline calibrated directly to the
+   Reference-North zoom-19 satellite ortho-aerial (`mount_angel_abbey_ortho_z19.png`),
+   archival Sheet 02-A2 ("Preserve Existing Trees"), and `campus_quad_aerial.jpg`:
+
+     - **WebGL2 `Solid` mode (Approach C)**: 4 hardware-instanced isotropic canonical
+       species prototypes (`tree_c_{giant_sequoia,cedar_lebanon,copper_beech,oak}`)
+       using alpha-cutout botanical sprig cards sampling one shared `1024x1024`
+       `docs/overlays/scene/textures/foliage_atlas.webp` with dappled solar shadows.
+     - **WebGL2 `Ghost` mode (Approach B)** & **Native IngeTrazo `.igz`/`.obj`**:
+       4 hardware-instanced museum frosted-celadon contour-wafer maquette prototypes
+       (`tree_b_{...}`) anchored on turned-walnut architectural spines — 100% closed
+       2-manifold solids (`unpaired = 0`) with zero textures required.
+     - **Blender 5.2 Cycles Hero / Video Renders (Approach D)**:
+       `build_campus_trees_metadata()` exports the 52 surveyed tree transforms to
+       `docs/overlays/scene/campus_trees_meta.json` (~5.5 KB) so Cycles swaps them
+       automatically for 8 linked-datablock botanical hero variants.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.campus_trees.CAMPUS_TREES
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.campus_trees.TreeSpec
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.campus_trees.hash_seed
+   ingetrazo_3d.components.campus_trees.tree_instance_transform
+   ingetrazo_3d.components.campus_trees.build_campus_trees_metadata
+   ingetrazo_3d.components.campus_trees.build_campus_trees
+
+
+Module Contents
+---------------
+
+.. py:class:: TreeSpec
+
+   .. py:attribute:: x_ft
+      :type:  float
+
+
+   .. py:attribute:: y_ft
+      :type:  float
+
+
+   .. py:attribute:: height_ft
+      :type:  float
+
+
+   .. py:attribute:: radius_ft
+      :type:  float
+
+
+   .. py:attribute:: species
+      :type:  str
+
+
+   .. py:attribute:: note
+      :type:  str
+      :value: ''
+
+
+
+.. py:function:: hash_seed(x_ft: float, y_ft: float) -> float
+
+   Deterministic pseudo-random phase in [0, 2*pi) from trunk coordinates.
+
+
+.. py:data:: CAMPUS_TREES
+   :type:  tuple[TreeSpec, ...]
+
+.. py:function:: tree_instance_transform(spec: TreeSpec) -> tuple[float, float, float, float, float, float, float]
+
+   Compute canonical isotropic world transform `(tx_m, ty_m, tz_m, rot_rad, rx_m, ry_m, sz_m)`
+   for a surveyed `TreeSpec`.
+
+
+.. py:function:: build_campus_trees_metadata() -> list[dict]
+
+   Export compact JSON-serializable catalog of all 52 surveyed trees for Blender Cycles Approach D.
+
+
+.. py:function:: build_campus_trees(scene)
+
+   Build Layer 9 (`9_Campus_Trees`):
+     - Native IngeTrazo `.igz`/`.obj`: watertight Approach B contour-wafer maquettes (tagged `web_instanced=True`)
+     - WebGL2 JSON: paired hardware-instanced Approach C (`tree_c_*`, Solid) + Approach B (`tree_b_*`, Ghost)
+
+

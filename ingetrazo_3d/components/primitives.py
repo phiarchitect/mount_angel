@@ -1293,12 +1293,13 @@ def add_counter_wall_bracket(
 ):
     """
     White-painted tubular steel pipe bracket supporting Aalto's FLOATING cantilevered reading desk
-    plane above the parapet wall (`Sheet 22-a22 Det. 3: TYP. COUNTER DET.`, `IMG_5143`, `IMG_5145`, `MZ-08/10`):
-      - Reader-side vertical 3/4" Ø steel pipe drop + two horizontal wall-anchor standoff lugs
-      - Horizontal steel support arm running cleanly under the floating desk (+0.715 m) all the way
-        across the parapet top
-      - Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -> +0.725 m)
-        plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -> +0.86 m).
+    plane above the parapet wall (``Sheet 22-a22 Det. 3: TYP. COUNTER DET.``, ``IMG_5143``, ``IMG_5145``, ``MZ-08/10``):
+
+    - Reader-side vertical 3/4" Ø steel pipe drop + two horizontal wall-anchor standoff lugs
+    - Horizontal steel support arm running cleanly under the floating desk (+0.715 m) all the way
+      across the parapet top
+    - Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -> +0.725 m)
+      plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -> +0.86 m).
     """
     start_idx = len(mesh.faces)
     rad = math.radians(deg)

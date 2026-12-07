@@ -1,0 +1,598 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ingetrazo_3d.components.primitives — Mount Angel Abbey Library • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/primitives/" />
+  <meta name="description" content="Shared 3D geometry primitives, ear-clipping concave polygon triangulation, extruded architectural elements, and Alvar Aalto material palette for IngeTrazo 0.6.0 (mount_angel_library.igz)." />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ingetrazo_3d.components.primitives — Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta property="og:description" content="Shared 3D geometry primitives, ear-clipping concave polygon triangulation, extruded architectural elements, and Alvar Aalto material palette for IngeTrazo 0.6.0 (mount_angel_library.igz)." />
+  <meta property="og:url" content="https://phiarchitect.github.io/mount_angel/modules/api/ingetrazo_3d/components/primitives/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ingetrazo_3d.components.primitives — Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta name="twitter:description" content="Shared 3D geometry primitives, ear-clipping concave polygon triangulation, extruded architectural elements, and Alvar Aalto material palette for IngeTrazo 0.6.0 (mount_angel_library.igz)." />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta name="twitter:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=bd778745" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/mountangel.css?v=077889fb" />
+  <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../index.html" title="Home">
+        <img src="../../../../../_static/medallion.svg" class="logo" alt="PHI ARCHITECT Mount Angel Abbey Library"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">Mount Angel Abbey Library</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../model/index.html"  >3D Model</a>
+        </li>
+        <li>
+          <a href="../../../../../gallery/index.html"  >Galleries</a>
+        </li>
+        <li>
+          <a href="../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+        </li>
+        <li>
+          <a href="../../../../../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <a class="book-crumb-link" href="../index.html">ingetrazo_3d.components</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">ingetrazo_3d.components.primitives</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../lower_levels/index.html" title="ingetrazo_3d.components.lower_levels">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../regulating_lines/index.html" title="ingetrazo_3d.components.regulating_lines"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-ingetrazo_3d.components.primitives">
+        <span id="ingetrazo-3d-components-primitives"></span><h1>ingetrazo_3d.components.primitives<a class="headerlink" href="#module-ingetrazo_3d.components.primitives" title="Link to this heading">¶</a></h1>
+        <p>Shared 3D geometry primitives, ear-clipping concave polygon triangulation,
+        extruded architectural elements, and Alvar Aalto material palette for
+        IngeTrazo 0.6.0 (<cite>mount_angel_library.igz</cite>).</p>
+        <dl class="simple">
+        <dt>Coordinate System (Metres, Z-Up):</dt><dd><ul class="simple">
+        <li><p>Origin (0, 0, 0): Working Point #4 on Level 3 Finished Floor</p></li>
+        <li><p>+X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward</p></li>
+        </ul>
+        </dd>
+        </dl>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.FT_TO_M" title="ingetrazo_3d.components.primitives.FT_TO_M"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FT_TO_M</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.MATERIALS" title="ingetrazo_3d.components.primitives.MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MATERIALS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.m_ft" title="ingetrazo_3d.components.primitives.m_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">m_ft</span></code></a>(→ float)</p></td>
+        <td><p>Convert decimal feet to metres.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.xy_m" title="ingetrazo_3d.components.primitives.xy_m"><code class="xref py py-obj docutils literal notranslate"><span class="pre">xy_m</span></code></a>(→ tuple[float, float])</p></td>
+        <td><p>Convert 2D (X_ft, Y_ft) to (X_m, Y_m).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.as_concrete" title="ingetrazo_3d.components.primitives.as_concrete"><code class="xref py py-obj docutils literal notranslate"><span class="pre">as_concrete</span></code></a>(→ dict)</p></td>
+        <td><p>Return a copy of material attributes tagged as primary cast-in-place concrete structure.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.create_scene_group" title="ingetrazo_3d.components.primitives.create_scene_group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_scene_group</span></code></a>(scene, name)</p></td>
+        <td><p>Create a named IngeTrazo Group with an empty Mesh and append to scene.groups.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.mark_web_instance" title="ingetrazo_3d.components.primitives.mark_web_instance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mark_web_instance</span></code></a>(→ None)</p></td>
+        <td><p>Tag baked faces in <cite>mesh.faces[start_face_idx:]</cite> as <cite>web_instanced=True</cite> so</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_face" title="ingetrazo_3d.components.primitives.add_face"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_face</span></code></a>(mesh, pts, attrs)</p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_tri" title="ingetrazo_3d.components.primitives.add_tri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_tri</span></code></a>(mesh, p0, p1, p2, attrs)</p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_quad" title="ingetrazo_3d.components.primitives.add_quad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_quad</span></code></a>(mesh, p0, p1, p2, p3, attrs)</p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_box_m" title="ingetrazo_3d.components.primitives.add_box_m"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_box_m</span></code></a>(mesh, x0, y0, z0, x1, y1, z1, attrs)</p></td>
+        <td><p>Add an axis-aligned 3D box in metres with outward-facing CCW normals.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_oriented_box_ft" title="ingetrazo_3d.components.primitives.add_oriented_box_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_oriented_box_ft</span></code></a>(mesh, center_ft, length_ft, ...)</p></td>
+        <td><p>Add a rotated 3D box given 2D center/size in feet and Z bounds in metres.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.triangulate_polygon_2d" title="ingetrazo_3d.components.primitives.triangulate_polygon_2d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">triangulate_polygon_2d</span></code></a>(→ tuple[list[tuple[float, ...)</p></td>
+        <td><p>Ear-clipping triangulation of a simple (possibly concave) 2D polygon.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_extruded_polygon_ft" title="ingetrazo_3d.components.primitives.add_extruded_polygon_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_extruded_polygon_ft</span></code></a>(mesh, poly_ft, z0_m, z1_m, ...)</p></td>
+        <td><p>Extrude a 2D polygon (in feet) vertically between <cite>z0_m</cite> and <cite>z1_m</cite>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_extruded_polygon_with_holes_ft" title="ingetrazo_3d.components.primitives.add_extruded_polygon_with_holes_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_extruded_polygon_with_holes_ft</span></code></a>(mesh, ...[, ...])</p></td>
+        <td><p>Extrude a 2D polygon with interior holes (in feet) as a 100% watertight 2-manifold solid.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.offset_polyline_right_ft" title="ingetrazo_3d.components.primitives.offset_polyline_right_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">offset_polyline_right_ft</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Offset an open or closed 2D polyline inward (to the right of <cite>pts_ft[i] -&gt; pts_ft[i+1]</cite>)</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_wall_strip_ft" title="ingetrazo_3d.components.primitives.add_wall_strip_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_wall_strip_ft</span></code></a>(mesh, pts_ft, thickness_ft, z0_m, ...)</p></td>
+        <td><p>Extrude a multi-segment wall along <cite>pts_ft</cite> with exact acute-capable mitered corners.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_arc_band_ft" title="ingetrazo_3d.components.primitives.add_arc_band_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_arc_band_ft</span></code></a>(mesh, center_ft, r_in_ft, r_out_ft, ...)</p></td>
+        <td><p>Build a solid curved annular band (parapet, counter, drum, skylight curb).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_cylinder_ft" title="ingetrazo_3d.components.primitives.add_cylinder_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_cylinder_ft</span></code></a>(mesh, center_ft, radius_ft, z0_m, ...)</p></td>
+        <td><p>Add a vertical cylinder centered at <cite>center_ft</cite> with radius in feet and Z in metres.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_frustum_ft" title="ingetrazo_3d.components.primitives.add_frustum_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_frustum_ft</span></code></a>(mesh, center_ft, r0_ft, r1_ft, z0_m, ...)</p></td>
+        <td><p>Add a conical frustum (for Aalto's conical skylight throats &amp; dome lamps).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_louver_bank_ft" title="ingetrazo_3d.components.primitives.add_louver_bank_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_louver_bank_ft</span></code></a>(mesh, p0_ft, p1_ft, z0_m, z1_m[, ...])</p></td>
+        <td><p>Add a bank of Aalto exterior vertical wood sun-shading louvers along segment p0 -&gt; p1.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_stepped_stair_ft" title="ingetrazo_3d.components.primitives.add_stepped_stair_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_stepped_stair_ft</span></code></a>(mesh, p_top_ft, p_bot_ft, ...[, ...])</p></td>
+        <td><p>Build a true 3D stepped architectural stair with treads, white stringers, birch caps, and bronze handrails.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_polytube_m" title="ingetrazo_3d.components.primitives.add_polytube_m"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_polytube_m</span></code></a>(mesh, pts_m, radius_m, attrs[, sides])</p></td>
+        <td><p>Sweep a 100% closed 2-manifold mitered polygonal tube along 3D polyline <cite>pts_m</cite> (in metres).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_lathe_solid_m" title="ingetrazo_3d.components.primitives.add_lathe_solid_m"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_lathe_solid_m</span></code></a>(mesh, center_m, profile_rz_m, band_attrs)</p></td>
+        <td><p>Build a 100% closed 2-manifold solid of revolution around vertical axis through <cite>center_m</cite>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_tubular_arc_railing_ft" title="ingetrazo_3d.components.primitives.add_tubular_arc_railing_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_tubular_arc_railing_ft</span></code></a>(mesh, center_ft, radius_ft, ...)</p></td>
+        <td><p>Build Alvar Aalto's open 3-rail dark-bronze tubular steel guardrail (<cite>Angel-090508</cite>, <cite>mezzaninestairsweb</cite>):</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_aalto_parapet_lamp" title="ingetrazo_3d.components.primitives.add_aalto_parapet_lamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_aalto_parapet_lamp</span></code></a>(mesh, center_ft, ...[, ...])</p></td>
+        <td><p>Alvar Aalto's custom parapet-wall-mounted workbench reading lamp (<cite>Angel-090508</cite>, <cite>IMG_5143</cite>, <cite>mezzaninestairsweb</cite>):</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp" title="ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_aalto_linear_parapet_lamp</span></code></a>(mesh, mount_pt_ft, ...)</p></td>
+        <td><p>Alvar Aalto's custom parapet-wall-mounted reading lamp along straight radial stairwell bookcases</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_counter_wall_bracket" title="ingetrazo_3d.components.primitives.add_counter_wall_bracket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_counter_wall_bracket</span></code></a>(mesh, center_ft, ...[, ...])</p></td>
+        <td><p>White-painted tubular steel pipe bracket supporting Aalto's FLOATING cantilevered reading desk</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_artek_stool_60" title="ingetrazo_3d.components.primitives.add_artek_stool_60"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_artek_stool_60</span></code></a>(mesh, pt_ft, z_floor_m[, rot_deg, ...])</p></td>
+        <td><p>Alvar Aalto Artek Stool 60: 3-legged bent-birch backless reading stool (<cite>Angel-090508</cite> Level 3 counter).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_artek_chair_69" title="ingetrazo_3d.components.primitives.add_artek_chair_69"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_artek_chair_69</span></code></a>(mesh, pt_ft, facing_deg, z_floor_m, *)</p></td>
+        <td><p>Alvar Aalto Artek 69 reading chair (<cite>IMG_5143</cite> Mezzanine outer-arc workstations):</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.build_component_prototypes" title="ingetrazo_3d.components.primitives.build_component_prototypes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_component_prototypes</span></code></a>(→ dict[str, object])</p></td>
+        <td><p>Build canonical origin-space IngeTrazo Mesh prototypes for every instanced</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py data">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.FT_TO_M">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">FT_TO_M</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.3048</span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.FT_TO_M" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.m_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">m_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">val_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.m_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Convert decimal feet to metres.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.xy_m">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">xy_m</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pt_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.xy_m" title="Link to this definition">¶</a></dt>
+        <dd><p>Convert 2D (X_ft, Y_ft) to (X_m, Y_m).</p>
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.MATERIALS">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">MATERIALS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.MATERIALS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.as_concrete">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">as_concrete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mat</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.as_concrete" title="Link to this definition">¶</a></dt>
+        <dd><p>Return a copy of material attributes tagged as primary cast-in-place concrete structure.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.create_scene_group">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">create_scene_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.create_scene_group" title="Link to this definition">¶</a></dt>
+        <dd><p>Create a named IngeTrazo Group with an empty Mesh and append to scene.groups.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.mark_web_instance">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">mark_web_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_face_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comp_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tx_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ty_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tz_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rot_rad</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_rgb</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.mark_web_instance" title="Link to this definition">¶</a></dt>
+        <dd><p>Tag baked faces in <cite>mesh.faces[start_face_idx:]</cite> as <cite>web_instanced=True</cite> so
+        native <cite>.igz</cite>/<cite>.obj</cite> exports retain full world-space CAD geometry while the
+        componentized WebGL2 JSON exporter emits lightweight instanced transforms.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_face">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_face</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_face" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_tri">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_tri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_tri" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_quad">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_quad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_quad" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_box_m">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_box_m</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_box_m" title="Link to this definition">¶</a></dt>
+        <dd><p>Add an axis-aligned 3D box in metres with outward-facing CCW normals.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_oriented_box_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_oriented_box_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_oriented_box_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Add a rotated 3D box given 2D center/size in feet and Z bounds in metres.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.triangulate_polygon_2d">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">triangulate_polygon_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.triangulate_polygon_2d" title="Link to this definition">¶</a></dt>
+        <dd><p>Ear-clipping triangulation of a simple (possibly concave) 2D polygon.
+        Returns <cite>(ccw_pts, triangles)</cite> where every triangle <cite>(i, j, k)</cite> is CCW (+Z normal).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_extruded_polygon_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_extruded_polygon_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_extruded_polygon_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Extrude a 2D polygon (in feet) vertically between <cite>z0_m</cite> and <cite>z1_m</cite>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_extruded_polygon_with_holes_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_extruded_polygon_with_holes_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outer_poly_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">holes_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hole_side_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_extruded_polygon_with_holes_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Extrude a 2D polygon with interior holes (in feet) as a 100% watertight 2-manifold solid.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.offset_polyline_right_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">offset_polyline_right_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pts_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_inward_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">closed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.offset_polyline_right_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Offset an open or closed 2D polyline inward (to the right of <cite>pts_ft[i] -&gt; pts_ft[i+1]</cite>)
+        using exact 2D line-line intersections at every interior vertex (including acute prows).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_wall_strip_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_wall_strip_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pts_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thickness_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'center'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overhang_left_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_wall_strip_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Extrude a multi-segment wall along <cite>pts_ft</cite> with exact acute-capable mitered corners.</p>
+        <p>If the polyline is closed (first point == last point), the wall is built as a true
+        ring solid (outer ring + inner hole) with mitered corners at every vertex, including
+        the start/end seam, so its top and bottom caps never fill the enclosed interior.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_arc_band_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_arc_band_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_in_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_out_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">36</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_arc_band_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Build a solid curved annular band (parapet, counter, drum, skylight curb).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_cylinder_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_cylinder_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">16</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_cylinder_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Add a vertical cylinder centered at <cite>center_ft</cite> with radius in feet and Z in metres.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_frustum_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_frustum_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r0_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r1_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">18</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap_top</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cap_bottom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">double_sided</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_frustum_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Add a conical frustum (for Aalto’s conical skylight throats &amp; dome lamps).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_louver_bank_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_louver_bank_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z0_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z1_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blade_depth_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blade_thick_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.22</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_louver_bank_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Add a bank of Aalto exterior vertical wood sun-shading louvers along segment p0 -&gt; p1.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_stepped_stair_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_stepped_stair_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_top_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_bot_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_top_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_bot_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tread_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wall_side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concrete_struct</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_stepped_stair_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Build a true 3D stepped architectural stair with treads, white stringers, birch caps, and bronze handrails.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_polytube_m">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_polytube_m</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pts_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_polytube_m" title="Link to this definition">¶</a></dt>
+        <dd><p>Sweep a 100% closed 2-manifold mitered polygonal tube along 3D polyline <cite>pts_m</cite> (in metres).
+        Uses parallel-transported Rodrigues frames + bisector-plane miter joints + closed end caps.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_lathe_solid_m">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_lathe_solid_m</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile_rz_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">band_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_attrs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sides</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">16</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_lathe_solid_m" title="Link to this definition">¶</a></dt>
+        <dd><p>Build a 100% closed 2-manifold solid of revolution around vertical axis through <cite>center_m</cite>.
+        <cite>profile_rz_m</cite> lists <cite>(r_m, z_rel_m)</cite> from bottom cap (<cite>-Z</cite>) to top cap (<cite>+Z</cite>), all <cite>r_m &gt; 0</cite>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_tubular_arc_railing_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_tubular_arc_railing_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_step_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">9.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrap_ends</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_tubular_arc_railing_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Build Alvar Aalto’s open 3-rail dark-bronze tubular steel guardrail (<cite>Angel-090508</cite>, <cite>mezzaninestairsweb</cite>):
+        slender vertical posts + heavy top handrail (+0.91 m) + two horizontal mid-rails (+0.61 m, +0.32 m),
+        with smooth curved end-return pipe loops tying cleanly into the flanking stair cheeks/walls.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_aalto_parapet_lamp">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_aalto_parapet_lamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_well_face_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inward_sign</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_aalto_parapet_lamp" title="Link to this definition">¶</a></dt>
+        <dd><dl class="simple">
+        <dt>Alvar Aalto’s custom parapet-wall-mounted workbench reading lamp (<cite>Angel-090508</cite>, <cite>IMG_5143</cite>, <cite>mezzaninestairsweb</cite>):</dt><dd><ul class="simple">
+        <li><p>White steel channel bracket bolted to the well-facing parapet face (<cite>r_well_face_ft</cite>)</p></li>
+        <li><p>White tubular steel arm angling ~55 deg up &amp; across the raised birch curb (<cite>inward_sign = +1</cite> for L3, <cite>-1</cite> for Mezzanine)
+        and bending horizontally into the upper shoulder of the shade</p></li>
+        <li><p>Smooth oblate rounded white spun-aluminum mushroom dome + stepped cylindrical anti-glare collar
+        + recessed warm glowing diffuser + delicate vertical pull-switch stem (leaving the desk 100% clear!).</p></li>
+        </ul>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_aalto_linear_parapet_lamp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mount_pt_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arm_dir_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp" title="Link to this definition">¶</a></dt>
+        <dd><p>Alvar Aalto’s custom parapet-wall-mounted reading lamp along straight radial stairwell bookcases
+        (<cite>mezzaninewithdictionaryweb2</cite> &amp; <cite>Angel-090508</cite>), bolted to <cite>mount_pt_ft</cite> on the stairwell face
+        and angling across the birch cap along <cite>arm_dir_deg</cite> over the counter-height bookcase.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_counter_wall_bracket">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_counter_wall_bracket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_inner_wall_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seat_sign</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_counter_wall_bracket" title="Link to this definition">¶</a></dt>
+        <dd><p>White-painted tubular steel pipe bracket supporting Aalto’s FLOATING cantilevered reading desk
+        plane above the parapet wall (<code class="docutils literal notranslate"><span class="pre">Sheet</span> <span class="pre">22-a22</span> <span class="pre">Det.</span> <span class="pre">3:</span> <span class="pre">TYP.</span> <span class="pre">COUNTER</span> <span class="pre">DET.</span></code>, <code class="docutils literal notranslate"><span class="pre">IMG_5143</span></code>, <code class="docutils literal notranslate"><span class="pre">IMG_5145</span></code>, <code class="docutils literal notranslate"><span class="pre">MZ-08/10</span></code>):</p>
+        <ul class="simple">
+        <li><p>Reader-side vertical 3/4” Ø steel pipe drop + two horizontal wall-anchor standoff lugs</p></li>
+        <li><p>Horizontal steel support arm running cleanly under the floating desk (+0.715 m) all the way
+        across the parapet top</p></li>
+        <li><p>Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -&gt; +0.725 m)
+        plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -&gt; +0.86 m).</p></li>
+        </ul>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_artek_stool_60">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_artek_stool_60</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rot_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_artek_stool_60" title="Link to this definition">¶</a></dt>
+        <dd><p>Alvar Aalto Artek Stool 60: 3-legged bent-birch backless reading stool (<cite>Angel-090508</cite> Level 3 counter).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_artek_chair_69">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_artek_chair_69</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facing_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_artek_chair_69" title="Link to this definition">¶</a></dt>
+        <dd><dl class="simple">
+        <dt>Alvar Aalto Artek 69 reading chair (<cite>IMG_5143</cite> Mezzanine outer-arc workstations):</dt><dd><ul class="simple">
+        <li><p>Wide cushioned matte-black circular seat over birch seat ring</p></li>
+        <li><p>2 front steam-bent birch L-legs</p></li>
+        <li><p>2 rear splayed birch legs rising continuously into side-bolted backrest uprights</p></li>
+        <li><p>Curved steam-bent birch backrest rail hugging the reader’s back.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.build_component_prototypes">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">build_component_prototypes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.build_component_prototypes" title="Link to this definition">¶</a></dt>
+        <dd><p>Build canonical origin-space IngeTrazo Mesh prototypes for every instanced
+        furniture, lighting, and modular bookcase/book component in the WebGL2 scene.</p>
+        </dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../lower_levels/index.html" title="ingetrazo_3d.components.lower_levels">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../regulating_lines/index.html" title="ingetrazo_3d.components.regulating_lines"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
+        <li><a href="../../../../../log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
+        <li><a href="../../../../../log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
+        <li><a href="../../../../../log/26.338-100000/index.html">Field Survey & Room-by-Room Interior Rebuild (109 Photographs)</a></li>
+        <li><a href="../../../../../log/26.318-120000/index.html">Building the Forms with Code: Watertight IngeTrazo Pipeline & 7 Bug Catches</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../tags/2-manifold.html">2-manifold</a></li>
+        <li><a href="../../../../../tags/aalto.html">aalto</a></li>
+        <li><a href="../../../../../tags/auditorium.html">auditorium</a></li>
+        <li><a href="../../../../../tags/bell-tower.html">bell-tower</a></li>
+        <li><a href="../../../../../tags/blender.html">blender</a></li>
+        <li><a href="../../../../../tags/bookcases.html">bookcases</a></li>
+        <li><a href="../../../../../tags/choral-score.html">choral-score</a></li>
+        <li><a href="../../../../../tags/control-desk.html">control-desk</a></li>
+        <li><a href="../../../../../tags/cycles.html">cycles</a></li>
+        <li><a href="../../../../../tags/exterior-steps.html">exterior-steps</a></li>
+        <li><a href="../../../../../tags/foliage-atlas.html">foliage-atlas</a></li>
+        <li><a href="../../../../../tags/front-offices.html">front-offices</a></li>
+        <li><a href="../../../../../tags/h-columns.html">h-columns</a></li>
+        <li><a href="../../../../../tags/instancing.html">instancing</a></li>
+        <li><a href="../../../../../tags/lobby.html">lobby</a></li>
+        <li><a href="../../../../../tags/medwadowski.html">medwadowski</a></li>
+        <li><a href="../../../../../tags/overlays.html">overlays</a></li>
+        <li><a href="../../../../../tags/pbr.html">pbr</a></li>
+        <li><a href="../../../../../tags/photo-map.html">photo-map</a></li>
+        <li><a href="../../../../../tags/photography.html">photography</a></li>
+        <li><a href="../../../../../tags/polycentric.html">polycentric</a></li>
+        <li><a href="../../../../../tags/publish.html">publish</a></li>
+        <li><a href="../../../../../tags/python.html">python</a></li>
+        <li><a href="../../../../../tags/registration.html">registration</a></li>
+        <li><a href="../../../../../tags/skylight.html">skylight</a></li>
+        <li><a href="../../../../../tags/solar-ephemeris.html">solar-ephemeris</a></li>
+        <li><a href="../../../../../tags/sphinx.html">sphinx</a></li>
+        <li><a href="../../../../../tags/steel.html">steel</a></li>
+        <li><a href="../../../../../tags/stencil-poche.html">stencil-poche</a></li>
+        <li><a href="../../../../../tags/sun-study.html">sun-study</a></li>
+        <li><a href="../../../../../tags/trees.html">trees</a></li>
+        <li><a href="../../../../../tags/true-north.html">true-north</a></li>
+        <li><a href="../../../../../tags/watertight.html">watertight</a></li>
+        <li><a href="../../../../../tags/wavy-wall.html">wavy-wall</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../tags/working-points.html">working-points</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../categories/blueprints.html">blueprints</a></li>
+        <li><a href="../../../../../categories/botany.html">botany</a></li>
+        <li><a href="../../../../../categories/cad.html">cad</a></li>
+        <li><a href="../../../../../categories/campus.html">campus</a></li>
+        <li><a href="../../../../../categories/code.html">code</a></li>
+        <li><a href="../../../../../categories/cycles.html">cycles</a></li>
+        <li><a href="../../../../../categories/daylight.html">daylight</a></li>
+        <li><a href="../../../../../categories/debugging.html">debugging</a></li>
+        <li><a href="../../../../../categories/field-survey.html">field-survey</a></li>
+        <li><a href="../../../../../categories/film.html">film</a></li>
+        <li><a href="../../../../../categories/forensics.html">forensics</a></li>
+        <li><a href="../../../../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../../../../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../categories/interiors.html">interiors</a></li>
+        <li><a href="../../../../../categories/lighting.html">lighting</a></li>
+        <li><a href="../../../../../categories/millwork.html">millwork</a></li>
+        <li><a href="../../../../../categories/publishing.html">publishing</a></li>
+        <li><a href="../../../../../categories/rendering.html">rendering</a></li>
+        <li><a href="../../../../../categories/structural-engineering.html">structural-engineering</a></li>
+        <li><a href="../../../../../categories/vectors.html">vectors</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../types/gallery.html">gallery</a></li>
+        <li><a href="../../../../../types/log.html">log</a></li>
+        <li><a href="../../../../../types/project.html">project</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT · Study of Alvar Aalto's Mount Angel Abbey Library (1970).
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

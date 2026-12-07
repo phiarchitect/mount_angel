@@ -1,0 +1,182 @@
+ingetrazo_3d.components.tree_prototypes
+=======================================
+
+.. py:module:: ingetrazo_3d.components.tree_prototypes
+
+.. autoapi-nested-parse::
+
+   Isotropic Canonical Architectural Tree Prototypes (Hybrid C + B + D Pipeline)
+   for Alvar Aalto's Mount Angel Abbey Library.
+
+   CRITICAL GEOMETRIC DESIGN PRINCIPLE:
+     Every instanced species prototype is authored in its TRUE CANONICAL ASPECT RATIO
+     (`R = 1.0`, `H = SPECIES_CANONICAL_HR[species]`: Sequoia 4.25, Cedar 2.65,
+     Beech 2.60, Oak 2.70) and instanced with `scale = (r_m, r_m * jitter, h_m / HR)`
+     so `sz / sx ≈ 1.0`. This guarantees 100% isotropic branch cross-sections, leaf
+     cards, needle sprays, and precision contour wafers with zero vertical stretching.
+
+   Implements the 3 complementary representations of the Hybrid C + B + D pipeline:
+     - Approach C (`tree_c_<species>`): Real-time WebGL2 `Solid` mode — hardware-instanced
+       3D branch skeletons + cupped 4-tri arched botanical sprig cards sampling the shared
+       1024x1024 `foliage_atlas.webp` with smooth outward-blended crown normals and
+       perforated dappled solar shadows.
+     - Approach B (`tree_b_<species>`): Real-time WebGL2 `Ghost` / Architectural Maquette
+       mode (and strict 2-manifold closed IngeTrazo `.igz`/`.obj` geometry) — full-height
+       turned-walnut architectural spine & cantilevered branch struts + 20-sided Aalto-curve
+       frosted celadon contour wafers.
+     - Approach D (`tree_d_<species>_v{0,1}`): Offline Blender 5.2 Cycles hero botanical
+       trees — 2 linked-datablock variants per species (8 master meshes) with deep 3-level
+       3D skeletons + 240-310 multi-scale botanical sprigs.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.tree_prototypes.Vec3
+   ingetrazo_3d.components.tree_prototypes.RGB
+   ingetrazo_3d.components.tree_prototypes.UV
+   ingetrazo_3d.components.tree_prototypes.SPECIES_LIST
+   ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR
+   ingetrazo_3d.components.tree_prototypes.ATLAS_UV
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.tree_prototypes.TreeMeshData
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.tree_prototypes.add_curved_branch
+   ingetrazo_3d.components.tree_prototypes.build_approach_b_prototype
+   ingetrazo_3d.components.tree_prototypes.build_approach_c_prototype
+   ingetrazo_3d.components.tree_prototypes.build_approach_d_hero_prototype
+   ingetrazo_3d.components.tree_prototypes.build_web_tree_components
+
+
+Module Contents
+---------------
+
+.. py:data:: Vec3
+
+.. py:data:: RGB
+
+.. py:data:: UV
+
+.. py:data:: SPECIES_LIST
+   :type:  tuple[str, ...]
+   :value: ('giant_sequoia', 'cedar_lebanon', 'copper_beech', 'oak')
+
+
+.. py:data:: SPECIES_CANONICAL_HR
+   :type:  dict[str, float]
+
+.. py:data:: ATLAS_UV
+   :type:  dict[str, tuple[float, float, float, float]]
+
+.. py:class:: TreeMeshData
+
+   Lightweight triangle-soup container shared by WebGL2 JSON & Blender Cycles.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: pos
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: nrm
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: col
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: uv
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:attribute:: mat_ids
+      :type:  list[int]
+      :value: []
+
+
+
+   .. py:attribute:: edge_pos
+      :type:  list[float]
+      :value: []
+
+
+
+   .. py:property:: tri_count
+      :type: int
+
+
+
+   .. py:method:: add_tri(p0: Vec3, p1: Vec3, p2: Vec3, c0: RGB, c1: RGB | None = None, c2: RGB | None = None, n0: Vec3 | None = None, n1: Vec3 | None = None, n2: Vec3 | None = None, uv0: UV = (0.0, 0.0), uv1: UV = (0.0, 0.0), uv2: UV = (0.0, 0.0), mat_id: int = 1, alpha: float = 1.0) -> None
+
+
+   .. py:method:: add_quad(p0: Vec3, p1: Vec3, p2: Vec3, p3: Vec3, c0: RGB, c1: RGB | None = None, c2: RGB | None = None, c3: RGB | None = None, n0: Vec3 | None = None, n1: Vec3 | None = None, n2: Vec3 | None = None, n3: Vec3 | None = None, uv0: UV = (0.0, 0.0), uv1: UV = (0.0, 0.0), uv2: UV = (0.0, 0.0), uv3: UV = (0.0, 0.0), mat_id: int = 1, alpha: float = 1.0) -> None
+
+
+   .. py:method:: add_edge(a: Vec3, b: Vec3) -> None
+
+
+   .. py:method:: to_web_component_dict(*, include_uv: bool = False) -> dict
+
+      Serialize into the exact Mount Angel WebGL2 component JSON schema.
+
+
+
+.. py:function:: add_curved_branch(mesh: TreeMeshData, pts: list[Vec3], radii: list[float], sides: int, bark_base: RGB, bark_tip: RGB | None = None, *, cap_start: bool = True, cap_end: bool = True, smooth: bool = True, mat_id: int = 0, flute_base: float = 0.0) -> None
+
+   Sweep a tapered 2-manifold closed bark trunk or branch along 3D polyline `pts`.
+
+
+.. py:function:: build_approach_b_prototype(species: str) -> TreeMeshData
+
+   Approach B — Museum-Grade Architectural Maquette (Canonical R=1.0, H=HR).
+   Every contour wafer is 100% physically anchored to a continuous turned-walnut
+   architectural spine and cantilevered branch struts, with strict 2-manifold closure.
+
+
+.. py:function:: build_approach_c_prototype(species: str) -> TreeMeshData
+
+   Approach C — Canonical Isotropic (R=1.0, H=HR) Real-Time ArchViz Alpha-Cutout Sprig Cards.
+   ~520-660 tris/prototype, shared 1024x1024 atlas, lush botanical silhouettes.
+
+
+.. py:function:: build_approach_d_hero_prototype(species: str, variant: int = 0) -> TreeMeshData
+
+   Approach D — High-Detail Offline Cycles Hero Botanical Prototype (Canonical R=1.0, H=HR).
+   Deep 3-level crooked 3D branching skeletons + 240-310 multi-scale isotropic arched
+   botanical needle-plume / leaf-sprig clusters with natural asymmetry.
+
+
+.. py:function:: build_web_tree_components() -> dict[str, dict]
+
+   Build the 8 hardware-instanced WebGL2 component dictionaries for the Hybrid C + B system:
+     - `tree_c_<species>` (4 Approach C alpha-cutout botanical sprig prototypes with `opaque_uv`)
+     - `tree_b_<species>` (4 Approach B museum architectural maquette contour-wafer prototypes)
+
+

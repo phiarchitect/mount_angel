@@ -1,0 +1,77 @@
+phiarchitect.mountangel.render
+==============================
+
+.. py:module:: phiarchitect.mountangel.render
+
+.. autoapi-nested-parse::
+
+   Offscreen GUI Rendering & View Export Engine for Mount Angel Library.
+   Standardized on the maker framework headless rendering pipeline.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.render.HAS_GUI
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.render.is_gui_up
+   phiarchitect.mountangel.render.cleanup_backup_files
+   phiarchitect.mountangel.render.configure_freecad_preferences
+   phiarchitect.mountangel.render.export_standard_views
+   phiarchitect.mountangel.render.save_model
+   phiarchitect.mountangel.render.close_model
+
+
+Module Contents
+---------------
+
+.. py:data:: HAS_GUI
+
+.. py:function:: is_gui_up()
+
+   Dynamically checks whether FreeCAD's GUI is running.
+
+
+.. py:function:: cleanup_backup_files(path_or_dir)
+
+   Removes any stray .FCBak files in the specified path or directory.
+
+
+.. py:function:: configure_freecad_preferences()
+
+   Applies performance and lifecycle preferences to FreeCAD:
+   - Disables view transition animations to prevent snapshot lag.
+   - Disables backup file generation (CreateBackupFiles = False).
+
+
+.. py:function:: export_standard_views(gui_doc, base_prefix, width=1920, height=1080, bg_type='White', camera_type='Perspective')
+
+   Exports standard architectural projections:
+   - Isometric (Home Perspective View: `<base_prefix>.png`)
+   - Top (Plan View: `<base_prefix>_top.png`)
+   - Front (South Elevation: `<base_prefix>_front.png`)
+   - Back (North Elevation: `<base_prefix>_back.png`)
+   - Left (West Elevation: `<base_prefix>_left.png`)
+   - Right (East Elevation: `<base_prefix>_right.png`)
+
+
+.. py:function:: save_model(doc, fc_path, camera_type='Perspective')
+
+   Saves the FreeCAD document with active viewport framed in Isometric Perspective,
+   and cleans up .FCBak files.
+
+
+.. py:function:: close_model(doc_or_name)
+
+   Cleanly closes document and flushes GUI events.
+
+

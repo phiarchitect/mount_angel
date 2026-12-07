@@ -1,0 +1,35 @@
+ingetrazo_3d.components.front_offices_and_ref
+=============================================
+
+.. py:module:: ingetrazo_3d.components.front_offices_and_ref
+
+.. autoapi-nested-parse::
+
+   Alvar Aalto Reference Area Wavy Wall & Front Office Separations (Mount Angel Abbey Library, 1970).
+   ==================================================================================================
+   Populates Layer 4 (`4_Level_3_Reading_Room`) with the reconciled West Wing, Reference Area
+   (`PUB. CATALOGUE #315`), Microfilm Library (`#311`), Staff Corridor (`#305/#306`), West/SW
+   Front Administrative & Technical Offices (`#300–#312`), and East Front Office (`CIRC. LIBRARIAN #322`
+   & `STORAGE #323`) architecture verified against Sheets `05-a5`, `10-a10`, `15-a15`, `16-a16`,
+   `20-a20`, `24-a24` and November 20, 2026 site photos (`RF-01..08`, `CD-04..06`; Dossier 03).
+
+   All elements are constructed as 100% watertight 2-manifold solids (`unpaired == 0`).
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.front_offices_and_ref.populate_front_offices_and_ref
+
+
+Module Contents
+---------------
+
+.. py:function:: populate_front_offices_and_ref(mesh) -> None
+
+   Populate Layer 4 (`4_Level_3_Reading_Room`) with Reference Area wavy wall & all Front Office separations.
+
+

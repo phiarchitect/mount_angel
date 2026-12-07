@@ -1,0 +1,40 @@
+ingetrazo_3d.components.lower_levels
+====================================
+
+.. py:module:: ingetrazo_3d.components.lower_levels
+
+.. autoapi-nested-parse::
+
+   Layers 2 & 3: Lower Hillside Tiers (`2_Level_1_Base` & `3_Level_2_Middle`).
+
+     - Level 1 (-28'-6" / -8.69 m): Downhill fan stack floorplate, 5-sided interior
+       reinforced-concrete core retaining wall, and 2 concentric rings (`Sheet 31-f3`:
+       13 inner + 24 outer) of utilitarian modular cantilevered steel bookstacks
+       (`end_slats="none"`, integrated overhead stack light bars).
+     - Level 2 (-14'-0" / -4.27 m): Main lower stack floorplate, curved R = 31'-10"
+       interior core wall, perimeter study carrel alcoves, and 3 concentric tiers
+       (`Sheet 29-f1`, `ST-10`, `ST-16/17`: 9 inner-well stubs + 12 middle + 22 outer)
+       of modular cantilevered steel bookstacks with 13-batten OPEN birch end-screens
+       on both ends and continuous overhead linear fluorescent light bars.
+     - Mezzanine / Reading Level (-5'-4" / -1.63 m): Slate-blue carpeted gallery deck,
+       inner-arc 3-shelf curved Birch Reference Bookwall + East/West L-corner birch
+       returns with warm concealed overhead linear cove light (`13-a13`, `MZ-11/13/14`),
+       outer-arc cantilevered matte-black linoleum workbench (`R = 31'-10"`), standoff-mounted
+       raised birch parapet lamp rail (`MZ-08`), 11 custom parapet-mounted angled-arm white
+       mushroom lamps, 11 Artek 69 reading chairs, and West & East switchback stairs.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.lower_levels.build_lower_levels
+
+
+Module Contents
+---------------
+
+.. py:function:: build_lower_levels(scene)
+

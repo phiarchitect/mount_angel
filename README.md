@@ -2,7 +2,7 @@
 
 **A digital reconstruction of the library, built from Aalto's original drawings.**
 
-![The library on the north bluff, from the 3D model](docs/renders/studio_01_hillside_hero.png)
+![The library on the north bluff, from the 3D model](docsrc/_static/renders/photo_match_01.png)
 
 Fr. Barnabas Reasoner travelled to Helsinki to ask Alvar Aalto to design a new library for the Abbey. The building Aalto gave us was dedicated in 1970. From the quad it looks like a low brick pavilion. Behind that, it opens into a fan of reading rooms that steps down the north bluff around a sunken reading well, lit by a curved skylight.
 
@@ -18,15 +18,11 @@ Nothing needs to be installed. The site works in any modern web browser.
 
 | Page | What it is for |
 |---|---|
-| **[3D Model](https://phiarchitect.github.io/mount_angel/library-3d.html)** | Walk around and through the library. Cut it open to see the levels and set the sun to any day and hour. Press **F** for full screen and **M** to hide the menus. |
-| **[The Journey](https://phiarchitect.github.io/mount_angel/journey.html)** | Fr. Barnabas's March 1966 trip to meet Aalto: a map, the buildings he saw, and his hopes for the library. |
-| **[Making the Model](https://phiarchitect.github.io/mount_angel/making-of.html)** | How the drawings were read and measured, and what we learned about Aalto's design along the way. |
-| **[Field Survey & Rebuild](https://phiarchitect.github.io/mount_angel/field-survey.html)** | How 109 site-visit photos were cataloged in the interactive photo-map app, archived to Google Drive, and reconciled with Sheets 05–F3 to rebuild the Lobby, Auditorium, modular four-floor stacks, Reference wavy wall, and Front Offices. |
-| **[Building with Code](https://phiarchitect.github.io/mount_angel/code.html)** | How Python functions and IngeTrazo built the 3D forms, with early passes and bugs caught along the way. |
-| **[Furniture & Lamps](https://phiarchitect.github.io/mount_angel/furniture.html)** | Each of Aalto's custom pieces — the parapet-mounted mushroom lamp, cantilevered linoleum workbench, Artek seating, and birch bookcases — observed from photographs and built in code. |
-| **[Photo vs. Model](https://phiarchitect.github.io/mount_angel/photo-compare.html)** | Eight photographs of the library set beside matching views of the model, so you can judge its accuracy for yourself. |
-| **[Blueprints](https://phiarchitect.github.io/mount_angel/drawings.html)** | All 47 of Aalto's sheets (plans, sections, details, furniture and structure) in one place. |
-| **[Visitor Guide](https://phiarchitect.github.io/mount_angel/visitor-guide.html)** | A fold-out rack card and lobby posters with floor plans, a section through the skylight and a campus map, ready to print. |
+| **[3D Model](https://phiarchitect.github.io/mount_angel/library-3d.html)** | Walk around and through the library in static WebGL2. Cut stencil sections, toggle lights (`L`), trees (`T`), and structure (`S`), and sweep the 45.06° N sun. Companion guide at **[Model Guide](https://phiarchitect.github.io/mount_angel/model/index.html)**. |
+| **[Galleries](https://phiarchitect.github.io/mount_angel/gallery/index.html)** | Blender 5.2 Cycles **[Photo vs. Model](https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html)**, **[Course of Light Sun Study](https://phiarchitect.github.io/mount_angel/gallery/sun-study.html)**, **[Campus & Bell Tower](https://phiarchitect.github.io/mount_angel/gallery/campus-site.html)**, **[20 Studio Renders](https://phiarchitect.github.io/mount_angel/gallery/studio-renders.html)**, **[Furniture & Lamps](https://phiarchitect.github.io/mount_angel/gallery/furniture.html)**, **[Field Survey](https://phiarchitect.github.io/mount_angel/gallery/field-survey.html)**, **[47 Blueprints](https://phiarchitect.github.io/mount_angel/gallery/blueprints.html)**, and **[Fr. Barnabas's 1966 Journey](https://phiarchitect.github.io/mount_angel/gallery/journey.html)**. |
+| **[Reconstruction Log](https://phiarchitect.github.io/mount_angel/log/index.html)** | Chronological dispatches from sub-pixel vector registration and 7 bug catches through the 109-photo field survey, forensic `52.4°` skylight & Dr. Medwadowski steel audits, and the Course-of-Light film. |
+| **[Code Modules](https://phiarchitect.github.io/mount_angel/modules/index.html)** | AutoAPI Python reference for `phiarchitect.mountangel` and all 12 watertight `ingetrazo_3d` 3D geometry builders. |
+| **[Visitor Guide](https://phiarchitect.github.io/mount_angel/visitor-guide.html)** | Printable two-sided `4" × 9"` rack card and three `24" × 36"` lobby exhibition posters. |
 
 ## For the library and the Abbey
 
@@ -63,10 +59,9 @@ Everything below is for anyone updating the model or the website.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
    - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 315,225 faces (`0` unpaired edges across all architectural layers and `9_Campus_Trees`) and 22,071 WebGL2 hardware instances (`19.77 MB` total). The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
-3. **The website**: [`docs/`](docs/)
-   - Plain HTML, CSS and WebGL2, with no build step (`library-3d.html`, `library-3d.css`, `library-3d.js`). GitHub Pages serves it directly from `docs/`.
-   - Interactive controls include **Trees** (`T`: Solid alpha-cutout botanical sprigs → Ghost museum contour wafers → Off), **Lights** (`L`: toggleable interior daytime fixtures), **Structure** (`S`), real-time 4096px solar shadows, and stencil section poché cuts.
-   - All pages share the header in `suite.css`.
+3. **The website (`docsrc/` → `docs/`)**:
+   - Built with `photon-platform/publish` (`publish build --repo . --jobs 4`) using the PHOTON **Foundation** Sphinx theme (`docsrc/conf.py`, conventional RST home, galleries, log dispatches, AutoAPI code modules, and about pages).
+   - The zero-dependency WebGL2 3D explorer (`docsrc/_extra/library-3d.{html,css,js}` + `overlays/`) and printable `visitor-guide.html` live as static HTML in `docsrc/_extra/` (`html_extra_path`) and compile straight to `docs/library-3d.html` and `docs/visitor-guide.html`. GitHub Pages serves `docs/` directly from `main`.
 
 ### Model components (`ingetrazo_3d/components/`)
 

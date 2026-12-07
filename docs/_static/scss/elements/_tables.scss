@@ -1,0 +1,17 @@
+/* elements/tables *****************************/
+table {
+  --border-color: var(--book-border, var(--text-color));
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}

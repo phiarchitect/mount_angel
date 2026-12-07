@@ -1,0 +1,1006 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>phiarchitect.mountangel.vectors — Mount Angel Abbey Library • phi ARCHITECT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/vectors/" />
+  <meta name="description" content="Mount Angel Abbey Library — Constructive Geometry &amp; Multi-Sheet Vector Overlay Engine." />
+  <meta property="og:site_name" content="phi ARCHITECT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="phiarchitect.mountangel.vectors — Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta property="og:description" content="Mount Angel Abbey Library — Constructive Geometry &amp; Multi-Sheet Vector Overlay Engine." />
+  <meta property="og:url" content="https://phiarchitect.github.io/mount_angel/modules/api/phiarchitect/mountangel/vectors/" />
+  <meta property="og:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="phiarchitect.mountangel.vectors — Mount Angel Abbey Library • phi ARCHITECT" />
+  <meta name="twitter:description" content="Mount Angel Abbey Library — Constructive Geometry &amp; Multi-Sheet Vector Overlay Engine." />
+  <meta name="twitter:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
+  <meta name="twitter:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=bd778745" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/mountangel.css?v=077889fb" />
+  <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../index.html" title="Home">
+        <img src="../../../../../_static/medallion.svg" class="logo" alt="PHI ARCHITECT Mount Angel Abbey Library"/>
+        <div class="org-repo">
+          <span class="org">PHI ARCHITECT</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">Mount Angel Abbey Library</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../model/index.html"  >3D Model</a>
+        </li>
+        <li>
+          <a href="../../../../../gallery/index.html"  >Galleries</a>
+        </li>
+        <li>
+          <a href="../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+        </li>
+        <li>
+          <a href="../../../../../about/index.html"  >About</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">phiarchitect.mountangel.vectors</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../skeleton/index.html" title="phiarchitect.mountangel.skeleton">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../visitor_guide/index.html" title="phiarchitect.mountangel.visitor_guide"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-phiarchitect.mountangel.vectors">
+        <span id="phiarchitect-mountangel-vectors"></span><h1>phiarchitect.mountangel.vectors<a class="headerlink" href="#module-phiarchitect.mountangel.vectors" title="Link to this heading">¶</a></h1>
+        <p>Mount Angel Abbey Library — Constructive Geometry &amp; Multi-Sheet Vector Overlay Engine.</p>
+        <p>Establishes a unified canonical 3D architectural coordinate system verified directly
+        against Alvar Aalto &amp; DeMars/Wells archival working drawings (Sheets A-3..A-22, S-4..S-17):</p>
+        <ul class="simple">
+        <li><p>Origin O(0, 0, 0): Working Point #3 (convergence hub of Structural Rays B, C, D and
+        all H-Column legs on Grid Line 6) at Level 3 Finished Floor (EL. +128’-6”).</p></li>
+        <li><p>WP #2 (+2’-10”, -5’-3”): Lower convergence hub of Outer Boundary Rays A &amp; E.</p></li>
+        <li><p>WP #3A (+1’-7 3/8”, +3’-4 5/8”, 3’-9” along Ray D): Concentric center of the R = 31’-10”
+        Mezzanine / Reading Well, R = 32’-0” Well-Column arc, and Daylight Scoop.</p></li>
+        <li><p>+X = East, +Y = North (Grid Line 6 along Y = 0), +Z = Upward.</p></li>
+        <li><p>Primary constructive units: exact architectural feet (converted to metres via
+        FT_TO_M = 0.3048 for IngeTrazo 0.6.0).</p></li>
+        </ul>
+        <p>Cross-registers 7 primary historical blueprint sheets (A &amp; S series) to sub-pixel
+        accuracy and emits multi-layer College-Geometry-style SVG vector overlays.</p>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.FT_TO_M" title="phiarchitect.mountangel.vectors.FT_TO_M"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FT_TO_M</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.CALIBRATED_SHEETS" title="phiarchitect.mountangel.vectors.CALIBRATED_SHEETS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CALIBRATED_SHEETS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.repo" title="phiarchitect.mountangel.vectors.repo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">repo</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="classes">
+        <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.AaltoGeometry" title="phiarchitect.mountangel.vectors.AaltoGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AaltoGeometry</span></code></a></p></td>
+        <td><p>Canonical constructive geometry of Alvar Aalto's Mount Angel Abbey Library.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.SheetCalibration" title="phiarchitect.mountangel.vectors.SheetCalibration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SheetCalibration</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder" title="phiarchitect.mountangel.vectors.SvgOverlayBuilder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SvgOverlayBuilder</span></code></a></p></td>
+        <td><p>Builds clean, semantic-layered SVG vector overlays matching exact bitmap dimensions.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.ft" title="phiarchitect.mountangel.vectors.ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ft</span></code></a>(→ float)</p></td>
+        <td><p>Return decimal feet from feet and inches (positive magnitude when feet &lt; 0 subtracts inches).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.ft_m" title="phiarchitect.mountangel.vectors.ft_m"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ft_m</span></code></a>(→ float)</p></td>
+        <td><p>Return metres from feet and inches.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.polar_pt" title="phiarchitect.mountangel.vectors.polar_pt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">polar_pt</span></code></a>(→ tuple[float, float])</p></td>
+        <td><p>2D Cartesian point (X_ft, Y_ft) at polar offset from center.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.arc_pts" title="phiarchitect.mountangel.vectors.arc_pts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arc_pts</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Sample polyline points along a circular arc from start_deg to end_deg.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_h_pier_polygons_ft" title="phiarchitect.mountangel.vectors.get_h_pier_polygons_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_h_pier_polygons_ft</span></code></a>(→ list[list[tuple[float, float]]])</p></td>
+        <td><p>Construct the 3 distinct irregular Perimeter H-Columns (<cite>B</cite> &#64; WP #5, <cite>C</cite> &#64; WP #6/#7, <cite>D</cite> &#64; WP #8/#9):</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft" title="phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_faceted_curtain_bays_ft</span></code></a>(→ list[tuple[tuple[float, ...)</p></td>
+        <td><p>Return the 4 exact North Curtain-Wall segments (47'-0&quot;, 47'-0&quot;, 47'-0&quot;, 50'-11&quot;) terminating at H-Column fin tips.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft" title="phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_north_perimeter_with_pockets_ft</span></code></a>(...)</p></td>
+        <td><p>Trace the exact North Faceted Perimeter from PT_A (WP #4) to PT_E (WP #10):</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_level3_envelope_ft" title="phiarchitect.mountangel.vectors.get_level3_envelope_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_level3_envelope_ft</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Complete exterior boundary polygon of Level 3 (with recessed North H-Column pockets).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_level2_envelope_ft" title="phiarchitect.mountangel.vectors.get_level2_envelope_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_level2_envelope_ft</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Complete boundary polygon of Level 2 (with recessed North H-Column pockets).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_level1_envelope_ft" title="phiarchitect.mountangel.vectors.get_level1_envelope_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_level1_envelope_ft</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Complete boundary polygon of Level 1 (stepped-back L1 concrete face + Pentagonal Core + Elevator/Stair #4).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_l1_inner_pentagon_ft" title="phiarchitect.mountangel.vectors.get_l1_inner_pentagon_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_l1_inner_pentagon_ft</span></code></a>(→ list[tuple[float, float]])</p></td>
+        <td><p>Level 1 interior pentagonal reinforced-concrete retaining wall dividing stacks from electronics core.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_carrel_alcoves_ft" title="phiarchitect.mountangel.vectors.get_carrel_alcoves_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_carrel_alcoves_ft</span></code></a>(→ list[list[tuple[float, float]]])</p></td>
+        <td><p>Perimeter study carrel partitions along the 4 Faceted Bays A-B, B-C, C-D, D-E.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_radial_bookstacks_ft" title="phiarchitect.mountangel.vectors.get_radial_bookstacks_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_radial_bookstacks_ft</span></code></a>(→ list[list[tuple[float, float]]])</p></td>
+        <td><p>Generate radiating double-faced Aalto bookstack ranges flanking true Rays B (137.0°), C (99.4°), D (64.5°).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.get_well_stairs_ft" title="phiarchitect.mountangel.vectors.get_well_stairs_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_well_stairs_ft</span></code></a>(→ list[list[tuple[float, float]]])</p></td>
+        <td><p>West and East radial U-turn switchback stairs connecting Level 3, -5'-4&quot; Mezzanine (10R), and Level 2 (16R).</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.build_sheet_svg" title="phiarchitect.mountangel.vectors.build_sheet_svg"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_sheet_svg</span></code></a>(→ str)</p></td>
+        <td><p>Generate the complete multi-layer SVG vector overlay for <cite>sheet_id</cite>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.vectors.export_all_overlays" title="phiarchitect.mountangel.vectors.export_all_overlays"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_all_overlays</span></code></a>(→ dict)</p></td>
+        <td><p>Export all calibrated SVG overlays, manifest.json, and optional PNG bitmap+vector proof sheets.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.FT_TO_M">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">FT_TO_M</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.3048</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.FT_TO_M" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inches</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Return decimal feet from feet and inches (positive magnitude when feet &lt; 0 subtracts inches).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.ft_m">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">ft_m</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">feet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inches</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.ft_m" title="Link to this definition">¶</a></dt>
+        <dd><p>Return metres from feet and inches.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.polar_pt">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">polar_pt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.polar_pt" title="Link to this definition">¶</a></dt>
+        <dd><p>2D Cartesian point (X_ft, Y_ft) at polar offset from center.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.arc_pts">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">arc_pts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">36</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.arc_pts" title="Link to this definition">¶</a></dt>
+        <dd><p>Sample polyline points along a circular arc from start_deg to end_deg.</p>
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">AaltoGeometry</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry" title="Link to this definition">¶</a></dt>
+        <dd><p>Canonical constructive geometry of Alvar Aalto’s Mount Angel Abbey Library.</p>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_LOBBY_FT">
+        <span class="sig-name descname"><span class="pre">Z_LOBBY_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_LOBBY_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_L3_FT">
+        <span class="sig-name descname"><span class="pre">Z_L3_FT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_L3_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_REF_GALLERY_FT">
+        <span class="sig-name descname"><span class="pre">Z_REF_GALLERY_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_REF_GALLERY_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_L2_FT">
+        <span class="sig-name descname"><span class="pre">Z_L2_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_L2_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_L1_FT">
+        <span class="sig-name descname"><span class="pre">Z_L1_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_L1_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_CRAWL_FT">
+        <span class="sig-name descname"><span class="pre">Z_CRAWL_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_CRAWL_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_CANOPY_FT">
+        <span class="sig-name descname"><span class="pre">Z_CANOPY_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_CANOPY_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_CEIL_FT">
+        <span class="sig-name descname"><span class="pre">Z_SOUTH_CEIL_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_CEIL_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_CEIL_FT">
+        <span class="sig-name descname"><span class="pre">Z_FAN_CEIL_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_CEIL_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_HEADER_BEAM_BOT_FT">
+        <span class="sig-name descname"><span class="pre">Z_HEADER_BEAM_BOT_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_HEADER_BEAM_BOT_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_ROOF_FT">
+        <span class="sig-name descname"><span class="pre">Z_SOUTH_ROOF_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_ROOF_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_PARAPET_FT">
+        <span class="sig-name descname"><span class="pre">Z_SOUTH_PARAPET_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_SOUTH_PARAPET_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_HEADER_BEAM_TOP_FT">
+        <span class="sig-name descname"><span class="pre">Z_HEADER_BEAM_TOP_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_HEADER_BEAM_TOP_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_ROOF_LOW_FT">
+        <span class="sig-name descname"><span class="pre">Z_FAN_ROOF_LOW_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_ROOF_LOW_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_LOUNGE_PARAPET_FT">
+        <span class="sig-name descname"><span class="pre">Z_LOUNGE_PARAPET_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_LOUNGE_PARAPET_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_LANTERN_TOP_FT">
+        <span class="sig-name descname"><span class="pre">Z_LANTERN_TOP_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_LANTERN_TOP_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_ROOF_HIGH_FT">
+        <span class="sig-name descname"><span class="pre">Z_FAN_ROOF_HIGH_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_ROOF_HIGH_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_AUDITORIUM_ROOF_FT">
+        <span class="sig-name descname"><span class="pre">Z_AUDITORIUM_ROOF_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_AUDITORIUM_ROOF_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_PARAPET_N_FT">
+        <span class="sig-name descname"><span class="pre">Z_FAN_PARAPET_N_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_FAN_PARAPET_N_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_AUDITORIUM_PARAPET_FT">
+        <span class="sig-name descname"><span class="pre">Z_AUDITORIUM_PARAPET_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_AUDITORIUM_PARAPET_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_SCOOP_RIDGE_INT_FT">
+        <span class="sig-name descname"><span class="pre">Z_SCOOP_RIDGE_INT_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_SCOOP_RIDGE_INT_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.Z_SCOOP_RIDGE_FT">
+        <span class="sig-name descname"><span class="pre">Z_SCOOP_RIDGE_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.Z_SCOOP_RIDGE_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP1">
+        <span class="sig-name descname"><span class="pre">WP1</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP1" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP2">
+        <span class="sig-name descname"><span class="pre">WP2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP2" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP3">
+        <span class="sig-name descname"><span class="pre">WP3</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP3" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP3A">
+        <span class="sig-name descname"><span class="pre">WP3A</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP3A" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP4">
+        <span class="sig-name descname"><span class="pre">WP4</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP4" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP5">
+        <span class="sig-name descname"><span class="pre">WP5</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP5" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP6">
+        <span class="sig-name descname"><span class="pre">WP6</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP6" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP7">
+        <span class="sig-name descname"><span class="pre">WP7</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP7" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP8">
+        <span class="sig-name descname"><span class="pre">WP8</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP8" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP9">
+        <span class="sig-name descname"><span class="pre">WP9</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP9" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP10">
+        <span class="sig-name descname"><span class="pre">WP10</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP10" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP_LOWER">
+        <span class="sig-name descname"><span class="pre">WP_LOWER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP_LOWER" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WP_DESK">
+        <span class="sig-name descname"><span class="pre">WP_DESK</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WP_DESK" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.RAY_A_DEG">
+        <span class="sig-name descname"><span class="pre">RAY_A_DEG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.RAY_A_DEG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.RAY_B_DEG">
+        <span class="sig-name descname"><span class="pre">RAY_B_DEG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.RAY_B_DEG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.RAY_C_DEG">
+        <span class="sig-name descname"><span class="pre">RAY_C_DEG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.RAY_C_DEG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.RAY_D_DEG">
+        <span class="sig-name descname"><span class="pre">RAY_D_DEG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.RAY_D_DEG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.RAY_E_DEG">
+        <span class="sig-name descname"><span class="pre">RAY_E_DEG</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.RAY_E_DEG" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_A">
+        <span class="sig-name descname"><span class="pre">PT_A</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_A" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_B">
+        <span class="sig-name descname"><span class="pre">PT_B</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_B" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_C">
+        <span class="sig-name descname"><span class="pre">PT_C</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_C" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_D">
+        <span class="sig-name descname"><span class="pre">PT_D</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_D" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_E">
+        <span class="sig-name descname"><span class="pre">PT_E</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_E" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_WEST_WING">
+        <span class="sig-name descname"><span class="pre">X_WEST_WING</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_WEST_WING" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_SOUTH_STEP">
+        <span class="sig-name descname"><span class="pre">X_SOUTH_STEP</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_SOUTH_STEP" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_ELEV_E">
+        <span class="sig-name descname"><span class="pre">X_ELEV_E</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_ELEV_E" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_RESTROOM_E">
+        <span class="sig-name descname"><span class="pre">X_RESTROOM_E</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_RESTROOM_E" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_LOBBY_W">
+        <span class="sig-name descname"><span class="pre">X_LOBBY_W</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_LOBBY_W" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_LOBBY_E_G2">
+        <span class="sig-name descname"><span class="pre">X_LOBBY_E_G2</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_LOBBY_E_G2" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_AUD_SW">
+        <span class="sig-name descname"><span class="pre">X_AUD_SW</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_AUD_SW" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_LOUNGE_E">
+        <span class="sig-name descname"><span class="pre">X_LOUNGE_E</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_LOUNGE_E" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.X_AUD_E">
+        <span class="sig-name descname"><span class="pre">X_AUD_E</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.X_AUD_E" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.GRID_Y">
+        <span class="sig-name descname"><span class="pre">GRID_Y</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.GRID_Y" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_A_INNER_JUNC">
+        <span class="sig-name descname"><span class="pre">PT_A_INNER_JUNC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_A_INNER_JUNC" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_WEST_THROAT">
+        <span class="sig-name descname"><span class="pre">PT_WEST_THROAT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_WEST_THROAT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_LOUNGE_JUNC">
+        <span class="sig-name descname"><span class="pre">PT_LOUNGE_JUNC</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_LOUNGE_JUNC" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PT_EAST_THROAT">
+        <span class="sig-name descname"><span class="pre">PT_EAST_THROAT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(15.8,</span> <span class="pre">3.6)</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PT_EAST_THROAT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_DESK_INNER">
+        <span class="sig-name descname"><span class="pre">R_DESK_INNER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">11.0</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_DESK_INNER" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_DESK_OUTER">
+        <span class="sig-name descname"><span class="pre">R_DESK_OUTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14.5</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_DESK_OUTER" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_WOOD_DRUM">
+        <span class="sig-name descname"><span class="pre">R_WOOD_DRUM</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">17.5</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_WOOD_DRUM" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_STEP_WALL">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_STEP_WALL</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_STEP_WALL" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_GALLERY_RAIL">
+        <span class="sig-name descname"><span class="pre">R_GALLERY_RAIL</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_GALLERY_RAIL" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_COPPER_IN">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_COPPER_IN</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_COPPER_IN" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_INNER">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_INNER</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_INNER" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_WELL_L2_WALL">
+        <span class="sig-name descname"><span class="pre">R_WELL_L2_WALL</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_WELL_L2_WALL" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_WELL_COL_RING">
+        <span class="sig-name descname"><span class="pre">R_WELL_COL_RING</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_WELL_COL_RING" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_RIDGE">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_RIDGE</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_RIDGE" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_GLASS_SILL">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_GLASS_SILL</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_GLASS_SILL" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_CURB_TOE">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_CURB_TOE</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_CURB_TOE" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_OUTER">
+        <span class="sig-name descname"><span class="pre">R_SCOOP_OUTER</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_SCOOP_OUTER" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_MEZZ_OPENING">
+        <span class="sig-name descname"><span class="pre">R_MEZZ_OPENING</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_MEZZ_OPENING" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.R_MEZZ_DESK">
+        <span class="sig-name descname"><span class="pre">R_MEZZ_DESK</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.R_MEZZ_DESK" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.WELL_COLS_FT">
+        <span class="sig-name descname"><span class="pre">WELL_COLS_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.WELL_COLS_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.PAIRED_COLS_FT">
+        <span class="sig-name descname"><span class="pre">PAIRED_COLS_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.PAIRED_COLS_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.SOUTH_WING_COLS_FT">
+        <span class="sig-name descname"><span class="pre">SOUTH_WING_COLS_FT</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.SOUTH_WING_COLS_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.H_PIERS">
+        <span class="sig-name descname"><span class="pre">H_PIERS</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.H_PIERS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.CONICAL_SKYLIGHTS">
+        <span class="sig-name descname"><span class="pre">CONICAL_SKYLIGHTS</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.CONICAL_SKYLIGHTS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.AaltoGeometry.FAN_ROOF_EXHAUST_FANS">
+        <span class="sig-name descname"><span class="pre">FAN_ROOF_EXHAUST_FANS</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.AaltoGeometry.FAN_ROOF_EXHAUST_FANS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">SheetCalibration</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration" title="Link to this definition">¶</a></dt>
+        <dd><dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.sheet_id">
+        <span class="sig-name descname"><span class="pre">sheet_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.sheet_id" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.filename">
+        <span class="sig-name descname"><span class="pre">filename</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.filename" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.title">
+        <span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.title" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.width_px">
+        <span class="sig-name descname"><span class="pre">width_px</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.width_px" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.height_px">
+        <span class="sig-name descname"><span class="pre">height_px</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.height_px" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.scale_px_per_ft">
+        <span class="sig-name descname"><span class="pre">scale_px_per_ft</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.scale_px_per_ft" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.rot_deg">
+        <span class="sig-name descname"><span class="pre">rot_deg</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.rot_deg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.origin_px">
+        <span class="sig-name descname"><span class="pre">origin_px</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.origin_px" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.mode">
+        <span class="sig-name descname"><span class="pre">mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'plan'</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.mode" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.scale_y_px_per_ft">
+        <span class="sig-name descname"><span class="pre">scale_y_px_per_ft</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.scale_y_px_per_ft" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SheetCalibration.world_to_px">
+        <span class="sig-name descname"><span class="pre">world_to_px</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SheetCalibration.world_to_px" title="Link to this definition">¶</a></dt>
+        <dd><p>Map canonical world feet (X, Y) [or (S, Z) for section] to image pixels.</p>
+        </dd></dl>
+
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.CALIBRATED_SHEETS">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">CALIBRATED_SHEETS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#phiarchitect.mountangel.vectors.SheetCalibration" title="phiarchitect.mountangel.vectors.SheetCalibration"><span class="pre">SheetCalibration</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.CALIBRATED_SHEETS" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_h_pier_polygons_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_h_pier_polygons_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_h_pier_polygons_ft" title="Link to this definition">¶</a></dt>
+        <dd><dl class="simple">
+        <dt>Construct the 3 distinct irregular Perimeter H-Columns (<cite>B</cite> &#64; WP #5, <cite>C</cite> &#64; WP #6/#7, <cite>D</cite> &#64; WP #8/#9):</dt><dd><ul class="simple">
+        <li><p><cite>level &gt;= 2</cite> (Levels 2, 3 &amp; Roof): 12-vertex irregular H-polygon with radial splayed legs
+        pointing directly to WP #3 (“TO W.P. #3” on Sheet 45-s14), stepped leg thickness (8” outer fin
+        -&gt; 1’-0” inner column leg), mitered outer tips flush with adjacent 47’-0” / 50’-11” faceted bays,
+        and recessed 10” web strictly 90° perpendicular to the central structural Ray (B, C, D).</p></li>
+        <li><p><cite>level == 1</cite> (Level 1 Foundation Base, Sheet 45-s14 bottom row): 8-vertex U-channel polygon
+        flush with the recessed Level 1 concrete wall and +1’-6” inner leg extensions.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_faceted_curtain_bays_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the 4 exact North Curtain-Wall segments (47’-0”, 47’-0”, 47’-0”, 50’-11”) terminating at H-Column fin tips.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_north_perimeter_with_pockets_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft" title="Link to this definition">¶</a></dt>
+        <dd><dl class="simple">
+        <dt>Trace the exact North Faceted Perimeter from PT_A (WP #4) to PT_E (WP #10):</dt><dd><ul class="simple">
+        <li><p><cite>level &gt;= 2</cite>: steps cleanly INWARD around each of the 3 H-Column exterior scupper pockets (B, C, D).</p></li>
+        <li><p><cite>level == 1</cite>: traces the stepped-back Level 1 concrete foundation wall (“Outside face of concrete at level 1”).</p></li>
+        </ul>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_level3_envelope_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_level3_envelope_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_level3_envelope_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Complete exterior boundary polygon of Level 3 (with recessed North H-Column pockets).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_level2_envelope_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_level2_envelope_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_level2_envelope_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Complete boundary polygon of Level 2 (with recessed North H-Column pockets).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_level1_envelope_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_level1_envelope_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_level1_envelope_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Complete boundary polygon of Level 1 (stepped-back L1 concrete face + Pentagonal Core + Elevator/Stair #4).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_l1_inner_pentagon_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_l1_inner_pentagon_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_l1_inner_pentagon_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Level 1 interior pentagonal reinforced-concrete retaining wall dividing stacks from electronics core.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_carrel_alcoves_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_carrel_alcoves_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_carrel_alcoves_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Perimeter study carrel partitions along the 4 Faceted Bays A-B, B-C, C-D, D-E.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_radial_bookstacks_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_radial_bookstacks_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">70.5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_radial_bookstacks_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Generate radiating double-faced Aalto bookstack ranges flanking true Rays B (137.0°), C (99.4°), D (64.5°).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.get_well_stairs_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">get_well_stairs_ft</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.get_well_stairs_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>West and East radial U-turn switchback stairs connecting Level 3, -5’-4” Mezzanine (10R), and Level 2 (16R).</p>
+        </dd></dl>
+
+        <dl class="py class">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder">
+        <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">SvgOverlayBuilder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w2p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder" title="Link to this definition">¶</a></dt>
+        <dd><p>Builds clean, semantic-layered SVG vector overlays matching exact bitmap dimensions.</p>
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.width">
+        <span class="sig-name descname"><span class="pre">width</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.width" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.height">
+        <span class="sig-name descname"><span class="pre">height</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.height" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.w2p">
+        <span class="sig-name descname"><span class="pre">w2p</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.w2p" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.layers">
+        <span class="sig-name descname"><span class="pre">layers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.layers" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_line">
+        <span class="sig-name descname"><span class="pre">add_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_line" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_polyline">
+        <span class="sig-name descname"><span class="pre">add_polyline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">closed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_polyline" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_circle_world">
+        <span class="sig-name descname"><span class="pre">add_circle_world</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_px</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stroke</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'none'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dash</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_circle_world" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_label">
+        <span class="sig-name descname"><span class="pre">add_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'#00e5ff'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">11</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-5.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.add_label" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py method">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.SvgOverlayBuilder.to_svg">
+        <span class="sig-name descname"><span class="pre">to_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.SvgOverlayBuilder.to_svg" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.build_sheet_svg">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">build_sheet_svg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sheet_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.build_sheet_svg" title="Link to this definition">¶</a></dt>
+        <dd><p>Generate the complete multi-layer SVG vector overlay for <cite>sheet_id</cite>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.export_all_overlays">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">export_all_overlays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">repo_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proof_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.export_all_overlays" title="Link to this definition">¶</a></dt>
+        <dd><p>Export all calibrated SVG overlays, manifest.json, and optional PNG bitmap+vector proof sheets.</p>
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.vectors.repo">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.vectors.</span></span><span class="sig-name descname"><span class="pre">repo</span></span><a class="headerlink" href="#phiarchitect.mountangel.vectors.repo" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../skeleton/index.html" title="phiarchitect.mountangel.skeleton">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../visitor_guide/index.html" title="phiarchitect.mountangel.visitor_guide"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
+        <li><a href="../../../../../log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
+        <li><a href="../../../../../log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
+        <li><a href="../../../../../log/26.338-100000/index.html">Field Survey & Room-by-Room Interior Rebuild (109 Photographs)</a></li>
+        <li><a href="../../../../../log/26.318-120000/index.html">Building the Forms with Code: Watertight IngeTrazo Pipeline & 7 Bug Catches</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../tags/2-manifold.html">2-manifold</a></li>
+        <li><a href="../../../../../tags/aalto.html">aalto</a></li>
+        <li><a href="../../../../../tags/auditorium.html">auditorium</a></li>
+        <li><a href="../../../../../tags/bell-tower.html">bell-tower</a></li>
+        <li><a href="../../../../../tags/blender.html">blender</a></li>
+        <li><a href="../../../../../tags/bookcases.html">bookcases</a></li>
+        <li><a href="../../../../../tags/choral-score.html">choral-score</a></li>
+        <li><a href="../../../../../tags/control-desk.html">control-desk</a></li>
+        <li><a href="../../../../../tags/cycles.html">cycles</a></li>
+        <li><a href="../../../../../tags/exterior-steps.html">exterior-steps</a></li>
+        <li><a href="../../../../../tags/foliage-atlas.html">foliage-atlas</a></li>
+        <li><a href="../../../../../tags/front-offices.html">front-offices</a></li>
+        <li><a href="../../../../../tags/h-columns.html">h-columns</a></li>
+        <li><a href="../../../../../tags/instancing.html">instancing</a></li>
+        <li><a href="../../../../../tags/lobby.html">lobby</a></li>
+        <li><a href="../../../../../tags/medwadowski.html">medwadowski</a></li>
+        <li><a href="../../../../../tags/overlays.html">overlays</a></li>
+        <li><a href="../../../../../tags/pbr.html">pbr</a></li>
+        <li><a href="../../../../../tags/photo-map.html">photo-map</a></li>
+        <li><a href="../../../../../tags/photography.html">photography</a></li>
+        <li><a href="../../../../../tags/polycentric.html">polycentric</a></li>
+        <li><a href="../../../../../tags/publish.html">publish</a></li>
+        <li><a href="../../../../../tags/python.html">python</a></li>
+        <li><a href="../../../../../tags/registration.html">registration</a></li>
+        <li><a href="../../../../../tags/skylight.html">skylight</a></li>
+        <li><a href="../../../../../tags/solar-ephemeris.html">solar-ephemeris</a></li>
+        <li><a href="../../../../../tags/sphinx.html">sphinx</a></li>
+        <li><a href="../../../../../tags/steel.html">steel</a></li>
+        <li><a href="../../../../../tags/stencil-poche.html">stencil-poche</a></li>
+        <li><a href="../../../../../tags/sun-study.html">sun-study</a></li>
+        <li><a href="../../../../../tags/trees.html">trees</a></li>
+        <li><a href="../../../../../tags/true-north.html">true-north</a></li>
+        <li><a href="../../../../../tags/watertight.html">watertight</a></li>
+        <li><a href="../../../../../tags/wavy-wall.html">wavy-wall</a></li>
+        <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
+        <li><a href="../../../../../tags/working-points.html">working-points</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../categories/blueprints.html">blueprints</a></li>
+        <li><a href="../../../../../categories/botany.html">botany</a></li>
+        <li><a href="../../../../../categories/cad.html">cad</a></li>
+        <li><a href="../../../../../categories/campus.html">campus</a></li>
+        <li><a href="../../../../../categories/code.html">code</a></li>
+        <li><a href="../../../../../categories/cycles.html">cycles</a></li>
+        <li><a href="../../../../../categories/daylight.html">daylight</a></li>
+        <li><a href="../../../../../categories/debugging.html">debugging</a></li>
+        <li><a href="../../../../../categories/field-survey.html">field-survey</a></li>
+        <li><a href="../../../../../categories/film.html">film</a></li>
+        <li><a href="../../../../../categories/forensics.html">forensics</a></li>
+        <li><a href="../../../../../categories/geometry.html">geometry</a></li>
+        <li><a href="../../../../../categories/ingetrazo.html">ingetrazo</a></li>
+        <li><a href="../../../../../categories/interiors.html">interiors</a></li>
+        <li><a href="../../../../../categories/lighting.html">lighting</a></li>
+        <li><a href="../../../../../categories/millwork.html">millwork</a></li>
+        <li><a href="../../../../../categories/publishing.html">publishing</a></li>
+        <li><a href="../../../../../categories/rendering.html">rendering</a></li>
+        <li><a href="../../../../../categories/structural-engineering.html">structural-engineering</a></li>
+        <li><a href="../../../../../categories/vectors.html">vectors</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../types/gallery.html">gallery</a></li>
+        <li><a href="../../../../../types/log.html">log</a></li>
+        <li><a href="../../../../../types/project.html">project</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/phiarchitect/mount_angel/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026, phi ARCHITECT · Study of Alvar Aalto's Mount Angel Abbey Library (1970).
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
+  <script src="../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

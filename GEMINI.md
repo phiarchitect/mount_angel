@@ -4,9 +4,9 @@ Digital 3D architectural reconstruction of Alvar Aalto's **Mount Angel Abbey Lib
 
 ## Key Paths
 
-- **`ingetrazo_3d/` & `src/`**: Parametric Python geometry builders generating the library's structural fan, sunken reading well, curved skylight, custom birch shelving, mushroom lamps, and Artek furniture.
-- **`build.py` & `scripts/`**: Site/render build pipeline and blueprint overlay extractors.
-- **`docs/`**: Static web publication (`https://phiarchitect.github.io/mount_angel/`), 3D viewer (`library-3d.html`), photo comparisons, blueprint atlas, and print visitor guide.
+- **`docsrc/` → `docs/`**: Canonical `photon-platform/publish` Sphinx site (`publish build --repo /home/phi/PROJECTS/phiarchitect/mountangel`) serving `https://phiarchitect.github.io/mount_angel/`. Home, Galleries, Log, Modules (AutoAPI), and About live as conventional RST in `docsrc/`, while the interactive WebGL2 3D model (`library-3d.html`, `library-3d.{js,css}`, `overlays/`) and printable `visitor-guide.html` live as static HTML/assets in `docsrc/_extra/` (`html_extra_path`).
+- **`ingetrazo_3d/` & `src/`**: Parametric Python geometry builders generating the library's structural fan, sunken reading well, curved skylight, custom birch shelving, mushroom lamps, Artek furniture, and 52 surveyed campus trees.
+- **`build.py` & `scripts/`**: Blender 5.2 Cycles path-tracing, progressive sun-study rendering, and blueprint overlay extractors.
 - **`references/` & `videos/`**: Drawing references and `photon-platform/studio` video packages (`videos/STUDIO.md`).
 
 ## Guardrails & Verification

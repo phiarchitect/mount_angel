@@ -15,6 +15,13 @@ ENV/
 *.blend1
 renders_blender/
 
+# Sphinx & Publish build caches (docs/ stays tracked for GitHub Pages main/docs)
+docsrc/modules/api/
+docsrc/.doctrees/
+docs/.doctrees/
+docs/.buildinfo
+docsrc/_static/social/*.png.sha
+
 # OS / Editor
 .DS_Store
 *.swp
