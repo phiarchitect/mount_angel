@@ -1,5 +1,5 @@
-:navigation: header
-:order: 40
+:navigation: footer
+:order: 60
 :nav_title: Modules
 :excerpt: Parametric Python 3.13 reference for phiarchitect.mountangel (vectors, wayfinding, visitor guide) and the 12 watertight IngeTrazo 3D architectural builders.
 :card_image: _static/code/stage3_cutaway.jpg

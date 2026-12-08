@@ -1,5 +1,5 @@
 :navigation: header
-:order: 50
+:order: 40
 :nav_title: About
 :excerpt: Purpose, stewardship notes for the Mount Angel Abbey community, primary archival sources, and lineage within the phi ARCHITECT and PHOTON ecosystem.
 :card_image: _static/medallion.svg
