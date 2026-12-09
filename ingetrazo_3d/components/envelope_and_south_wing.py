@@ -26,6 +26,8 @@ from phiarchitect.mountangel.vectors import (
 
 from .primitives import (
     MATERIALS,
+    add_aalto_door_pull_ft,
+    add_aalto_door_pushbar_ft,
     add_cylinder_ft,
     add_extruded_polygon_ft,
     add_louver_bank_ft,
@@ -844,12 +846,34 @@ def build_envelope_and_south_wing(scene):
     for dx0, dx1 in ((-16.8, -13.6), (-10.85, -7.65), (-4.9, -1.7)):
         lw = (dx1 - dx0) - 0.24
         cx = 0.5 * (dx0 + dx1)
-        add_oriented_box_ft(me, (cx, y_g2), lw, 0.20, 0.0, z_lobby + 0.04, z_lobby + 0.30, MATERIALS["mullion_bronze"])
+        x_stile_w = cx - lw * 0.44
+        x_stile_e = cx + lw * 0.44
+        add_oriented_box_ft(me, (cx, y_g2), lw, 0.20, 0.0, z_lobby + 0.04, z_lobby + 0.34, MATERIALS["mullion_bronze"])
         add_oriented_box_ft(me, (cx, y_g2), lw, 0.20, 0.0, z_vd_top - 0.12, z_vd_top, MATERIALS["mullion_bronze"])
-        add_oriented_box_ft(me, (cx - lw * 0.44, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
-        add_oriented_box_ft(me, (cx + lw * 0.44, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
-        add_oriented_box_ft(me, (cx, y_g2), lw - 0.38, 0.04, 0.0, z_lobby + 0.30, z_vd_top - 0.12, MATERIALS["glass_clear"])
-        add_oriented_box_ft(me, (cx + lw * 0.34, y_g2 - 0.20), 0.10, 0.22, 0.0, z_lobby + 0.88, z_lobby + 1.24, MATERIALS["brass"])
+        add_oriented_box_ft(me, (x_stile_w, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.34, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (x_stile_e, y_g2), 0.18, 0.20, 0.0, z_lobby + 0.34, z_vd_top - 0.12, MATERIALS["mullion_bronze"])
+        add_oriented_box_ft(me, (cx, y_g2), lw - 0.38, 0.04, 0.0, z_lobby + 0.34, z_vd_top - 0.12, MATERIALS["glass_clear"])
+        # Authentic Alvar Aalto cast-bronze wing pull on West latch stile (exterior Plaza face, wing projecting East over glass)
+        # + horizontal bronze panic push bar on interior Vestibule face (`20261120_121148/121150.jpg`)
+        add_aalto_door_pull_ft(
+            me,
+            stile_inner_x_ft=x_stile_w + 0.09,
+            door_y_ft=y_g2,
+            z_floor_m=z_lobby,
+            wing_dir_x=+1,
+            face_dir_y=-1,
+            door_half_thick_ft=0.10,
+            with_lock_cylinder=True,
+        )
+        add_aalto_door_pushbar_ft(
+            me,
+            x_left_stile_ft=x_stile_w,
+            x_right_stile_ft=x_stile_e,
+            door_y_ft=y_g2,
+            z_floor_m=z_lobby,
+            face_dir_y=+1,
+            door_half_thick_ft=0.10,
+        )
 
     # South-West Administration & Staff Offices Facade (X = X_SOUTH_STEP..-34.5 along Grid 2, with high window strip)
     add_wall_strip_ft(me, [(-34.5, y_g2), (x_step, y_g2)], 1.25, z_lobby - 0.4, z_lobby + 1.35, MATERIALS["buff_brick"])

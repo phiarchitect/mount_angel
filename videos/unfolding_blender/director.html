@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mount Angel — Live 60 fps WebGL2 Director's Preview</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --panel: #171c22;
+      --border: #2a333e;
+      --ink: #eef2f6;
+      --muted: #93a1b2;
+      --accent: #d9a05b;
+      --accent-soft: rgba(217, 160, 91, 0.16);
+      --green: #5bd98e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .title-wrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .title-wrap h1 { font-size: 0.95rem; font-weight: 600; margin: 0; white-space: nowrap; }
+    .title-wrap .sub { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.ready { border-color: rgba(91, 217, 142, 0.45); color: var(--green); }
+    .badge.freefly { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      position: relative;
+      background: #07090b;
+    }
+    .viewport-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      max-height: 100%;
+      width: min(100%, calc((100vh - 205px) * 16 / 9));
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .hud-overlay {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 72%;
+    }
+    .hud-pill {
+      background: rgba(12, 16, 20, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+    .hud-beat { color: var(--accent); font-weight: 600; }
+    .hud-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: #cad5e2; }
+    .doors-bar {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 175px;
+    }
+    .door-row {
+      background: rgba(12, 16, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 0.7rem;
+    }
+    .door-head { display: flex; justify-content: space-between; margin-bottom: 3px; color: #cbd5e1; }
+    .door-track { height: 4px; background: rgba(255, 255, 255, 0.12); border-radius: 2px; overflow: hidden; }
+    .door-fill { height: 100%; background: var(--accent); width: 0%; transition: width 40ms linear; }
+    .door-note {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: right;
+      padding: 0 2px;
+    }
+
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, select {
+      background: #222933;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #121212; border-color: var(--accent); font-weight: 600; }
+    button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      min-width: 112px;
+      text-align: center;
+    }
+    .scrubber {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .beats-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .beat-btn {
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      white-space: nowrap;
+      border-radius: 4px;
+    }
+    .beat-btn.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .grab-drawer {
+      display: none;
+      margin-top: 2px;
+      background: #0d1014;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #d8e3ef;
+      white-space: pre-wrap;
+      max-height: 92px;
+      overflow: auto;
+    }
+    .grab-drawer.open { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>Mount Angel Director's Preview</h1>
+      <span class="sub" id="sceneTitle">Loading choreography...</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <select id="sceneSelect" title="Switch scene motion.json">
+        <optgroup label="Full 7-Scene Flagship Film + Craft Montage">
+          <option value="__ALL_7_SCENES__">★ Complete Flagship Film (Scene 00 → 04 → B1–B7 → 05 → 06 · 256s)</option>
+          <option value="__SECTIONS_3_4__">★ Section A–A &amp; North Sun Dome Suite (Scene 03 → 04 · 54s)</option>
+          <option value="__CRAFT_MONTAGE__">★ Act 5 Craft &amp; Furniture Montage (B1 → B6 → B7 → B4 → B5 → B2 → B3 · 42s)</option>
+          <option value="scene00_dawn_arrival/motion.json">Scene 00 — Dawn Circuit &amp; Plaza Landing (32s)</option>
+          <option value="scene01_entrance/motion.json">Scene 01 — Entrance Arrival Walk-Thru (32s)</option>
+          <option value="scene02_unfolding_genesis/motion.json">Scene 02 — Inside Dissolve &amp; Tectonic Unfolding (38s)</option>
+          <option value="scene03_section_longitudinal/motion.json">Scene 03 — Section A–A: Skylight, Floating Mezzanine &amp; North Ascent (26s)</option>
+          <option value="scene04_sundome_transverse/motion.json">Scene 04 — North Full Sun Dome &amp; Roof Shadow Sundial (28s)</option>
+          <option value="scene05_auditorium/motion.json">Scene 05 — The Hidden Acoustic Room: Auditorium 327 (24s)</option>
+          <option value="scene06_dusk_epilogue/motion.json" selected>Scene 06 — Blue-Hour Lantern, 9 PM Lights-Out &amp; Starlight Credits (34s)</option>
+        </optgroup>
+        <optgroup label="Architectural Detail B-Roll (B1–B7 · Crisp 6s Sliders)">
+          <option value="broll01_door_handle/motion.json">B1 — Alvar Aalto Cast-Bronze Door Handle (6s · Macro Slider)</option>
+          <option value="broll02_floating_mezz_desk/motion.json">B2 — Mezzanine Floating Curved Desk &amp; Pipe Brackets (6s · Easy Slider)</option>
+          <option value="broll03_light_fixtures/motion.json">B3 — Close-Up Orbit Around One Mushroom Lamp (6s · Hero Study)</option>
+          <option value="broll04_slatted_ceiling/motion.json">B4 — Parallel-to-Radial Slatted Ceiling Glide (6s · Floating Slider)</option>
+          <option value="broll05_bookcases_stacks/motion.json">B5 — Radial Bookcases &amp; 13-Batten Birch End-Screens (6s · Easy Slider)</option>
+          <option value="broll06_lobby_fixtures_screen/motion.json">B6 — Lobby 3×3 Ring Luminaires &amp; S-Curved Coat Screen (6s · Easy Slider)</option>
+          <option value="broll07_control_and_louvers/motion.json">B7 — Control Counter, 7 Birch Louvers &amp; Bronze Rail (6s · Easy Slider)</option>
+        </optgroup>
+        <optgroup label="Legacy Reference">
+          <option value="../unfolding/seg06_entering_the_fan/motion.json">Legacy Seg 06 — Entering the Fan</option>
+          <option value="../unfolding/seg07_the_reading_well/motion.json">Legacy Seg 07 — The Reading Well</option>
+        </optgroup>
+      </select>
+      <span class="badge" id="statusBadge">Loading WebGL2...</span>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <div class="viewport-box">
+      <iframe id="viewerFrame" src="../../docs/library-3d.html?studio=1&hud=0"></iframe>
+      <div class="hud-overlay">
+        <div class="hud-pill">
+          <div class="hud-beat" id="hudBeat">—</div>
+          <div id="hudComment" style="color:#cbd5e1;font-size:0.72rem;">Waiting for 3D scene GPU upload...</div>
+        </div>
+        <div class="hud-pill hud-mono" id="hudTelemetry">eye=(—) | pitch=— | fov=— | exp=—</div>
+      </div>
+      <div class="doors-bar" id="doorsBar" style="display:none;">
+        <div class="door-row">
+          <div class="door-head"><span>Outer Vestibule</span><span id="dOuterPct">0%</span></div>
+          <div class="door-track"><div class="door-fill" id="dOuterFill"></div></div>
+        </div>
+        <div class="door-row">
+          <div class="door-head"><span>Inner Vestibule</span><span id="dInnerPct">0%</span></div>
+          <div class="door-track"><div class="door-fill" id="dInnerFill"></div></div>
+        </div>
+        <div class="door-row">
+          <div class="door-head"><span>Grid 4 Lobby Door</span><span id="dGrid4Pct">0%</span></div>
+          <div class="door-track"><div class="door-fill" id="dGrid4Fill"></div></div>
+        </div>
+        <div class="door-note">Doors swing physically in Blender; WebGL2 glass stays clear</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="controls-row">
+      <button id="playBtn" class="primary" type="button">▶ Play</button>
+      <button id="stepBackBtn" type="button" title="Step -0.5s">−0.5s</button>
+      <button id="stepFwdBtn" type="button" title="Step +0.5s">+0.5s</button>
+      <span class="time-readout" id="timeReadout">00.00 / 28.00s</span>
+      <input id="scrubber" class="scrubber" type="range" min="0" max="28" step="0.01" value="0" />
+      <select id="speedSelect" title="Playback speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2.0×</option>
+      </select>
+      <button id="freeFlyBtn" type="button" title="Pause spline and orbit/fly freely inside WebGL2">Free-Fly</button>
+      <button id="grabKfBtn" type="button" title="Copy current WebGL2 camera pose as JSON keyframe">Grab Keyframe</button>
+      <button id="reloadBtn" type="button" title="Reload motion.json from disk without restarting server">Reload JSON</button>
+    </div>
+    <div class="beats-row" id="beatsRow"></div>
+    <div class="grab-drawer" id="grabDrawer"></div>
+  </footer>
+
+  <script>
+    const M_TO_FT = 1.0 / 0.3048;
+
+    function prepareKeyframes(rawKfs) {
+      if (!Array.isArray(rawKfs) || rawKfs.length === 0) return [];
+      const kfs = rawKfs.map((k) => ({ ...k })).sort((a, b) => a.t - b.t);
+      for (let i = 1; i < kfs.length; i++) {
+        if (kfs[i].yaw !== undefined && kfs[i - 1].yaw !== undefined) {
+          let dy = kfs[i].yaw - kfs[i - 1].yaw;
+          while (dy > Math.PI) { kfs[i].yaw -= Math.PI * 2.0; dy -= Math.PI * 2.0; }
+          while (dy < -Math.PI) { kfs[i].yaw += Math.PI * 2.0; dy += Math.PI * 2.0; }
+        }
+      }
+      return kfs;
+    }
+
+    function evalPchip(ts, ys, t) {
+      const n = ts.length;
+      if (n === 0) return 0.0;
+      if (n === 1 || t <= ts[0]) return ys[0];
+      if (t >= ts[n - 1]) return ys[n - 1];
+      const h = new Array(n - 1);
+      const delta = new Array(n - 1);
+      for (let i = 0; i < n - 1; i++) {
+        h[i] = Math.max(1e-6, ts[i + 1] - ts[i]);
+        delta[i] = (ys[i + 1] - ys[i]) / h[i];
+      }
+      const m = new Array(n).fill(0.0);
+      if (n === 2) {
+        m[0] = m[1] = delta[0];
+      } else {
+        for (let i = 1; i < n - 1; i++) {
+          if (delta[i - 1] * delta[i] > 0.0) {
+            const w1 = 2.0 * h[i] + h[i - 1];
+            const w2 = h[i] + 2.0 * h[i - 1];
+            m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+          }
+        }
+        let m0 = ((2.0 * h[0] + h[1]) * delta[0] - h[0] * delta[1]) / (h[0] + h[1]);
+        if (m0 * delta[0] <= 0.0) m0 = 0.0;
+        else if (delta[0] * delta[1] < 0.0 && Math.abs(m0) > Math.abs(3.0 * delta[0])) m0 = 3.0 * delta[0];
+        m[0] = m0;
+        let mn = ((2.0 * h[n - 2] + h[n - 3]) * delta[n - 2] - h[n - 2] * delta[n - 3]) / (h[n - 2] + h[n - 3]);
+        if (mn * delta[n - 2] <= 0.0) mn = 0.0;
+        else if (delta[n - 2] * delta[n - 3] < 0.0 && Math.abs(mn) > Math.abs(3.0 * delta[n - 2])) mn = 3.0 * delta[n - 2];
+        m[n - 1] = mn;
+      }
+      let seg = 0;
+      for (let i = 0; i < n - 1; i++) {
+        if (t >= ts[i] && t <= ts[i + 1]) { seg = i; break; }
+      }
+      const dt = h[seg];
+      const s = (t - ts[seg]) / dt;
+      const s2 = s * s, s3 = s2 * s;
+      return (2 * s3 - 3 * s2 + 1) * ys[seg] + (s3 - 2 * s2 + s) * dt * m[seg] +
+             (-2 * s3 + 3 * s2) * ys[seg + 1] + (s3 - s2) * dt * m[seg + 1];
+    }
+
+    function sampleNum(kfs, prop, fallback, t) {
+      const sub = kfs.filter((k) => typeof k[prop] === "number");
+      if (sub.length === 0) return fallback;
+      return evalPchip(sub.map((k) => k.t), sub.map((k) => k[prop]), t);
+    }
+
+    function sampleStep(kfs, prop, fallback, t) {
+      let val = fallback;
+      for (const k of kfs) {
+        if (k.t <= t + 1e-5 && k[prop] !== undefined) val = k[prop];
+      }
+      return val;
+    }
+
+    const CRAFT_MONTAGE_URLS = [
+      "broll01_door_handle/motion.json",
+      "broll06_lobby_fixtures_screen/motion.json",
+      "broll07_control_and_louvers/motion.json",
+      "broll04_slatted_ceiling/motion.json",
+      "broll05_bookcases_stacks/motion.json",
+      "broll02_floating_mezz_desk/motion.json",
+      "broll03_light_fixtures/motion.json",
+    ];
+    const SEVEN_SCENE_URLS = [
+      "scene00_dawn_arrival/motion.json",
+      "scene01_entrance/motion.json",
+      "scene02_unfolding_genesis/motion.json",
+      "scene03_section_longitudinal/motion.json",
+      "scene04_sundome_transverse/motion.json",
+      ...CRAFT_MONTAGE_URLS,
+      "scene05_auditorium/motion.json",
+      "scene06_dusk_epilogue/motion.json",
+    ];
+    const SECTION_SUITE_URLS = [
+      "scene03_section_longitudinal/motion.json",
+      "scene04_sundome_transverse/motion.json",
+    ];
+    let acts = []; // [{ url, spec, kfs, tStart, tEnd, dur }]
+
+    const frame = document.getElementById("viewerFrame");
+    const statusBadge = document.getElementById("statusBadge");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const sceneSelect = document.getElementById("sceneSelect");
+    const playBtn = document.getElementById("playBtn");
+    const scrubber = document.getElementById("scrubber");
+    const timeReadout = document.getElementById("timeReadout");
+    const speedSelect = document.getElementById("speedSelect");
+    const freeFlyBtn = document.getElementById("freeFlyBtn");
+    const grabKfBtn = document.getElementById("grabKfBtn");
+    const reloadBtn = document.getElementById("reloadBtn");
+    const beatsRow = document.getElementById("beatsRow");
+    const grabDrawer = document.getElementById("grabDrawer");
+    const hudBeat = document.getElementById("hudBeat");
+    const hudComment = document.getElementById("hudComment");
+    const hudTelemetry = document.getElementById("hudTelemetry");
+    const doorsBar = document.getElementById("doorsBar");
+
+    let studio = null;
+    let spec = null;
+    let kfs = [];
+    let duration = 28.0;
+    let tCur = 0.0;
+    let playing = false;
+    let freeFly = false;
+    let lastRaf = 0;
+
+    function hideIframeMenus() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        doc.body.classList.add("studio-mode", "menus-hidden");
+        for (const id of ["hudCaption", "sidePanel", "restoreUiBtn"]) {
+          const el = doc.getElementById(id);
+          if (el) el.style.display = "none";
+        }
+        const hdr = doc.querySelector(".suite-header");
+        if (hdr) hdr.style.display = "none";
+      } catch (_) {}
+    }
+
+    async function loadMotionJson(url) {
+      const urls =
+        url === "__ALL_7_SCENES__"
+          ? SEVEN_SCENE_URLS
+          : url === "__CRAFT_MONTAGE__"
+            ? CRAFT_MONTAGE_URLS
+            : url === "__SECTIONS_3_4__"
+              ? SECTION_SUITE_URLS
+              : [url];
+      acts = [];
+      let cursor = 0.0;
+      for (const u of urls) {
+        const resp = await fetch(u + "?nocache=" + Date.now());
+        if (!resp.ok) throw new Error("Failed to fetch " + u + " (" + resp.status + ")");
+        const s = await resp.json();
+        const pk = prepareKeyframes(s.keyframes || []);
+        const d = Number(s.duration_sec || (pk.length ? pk[pk.length - 1].t : 28.0));
+        acts.push({ url: u, spec: s, kfs: pk, tStart: cursor, tEnd: cursor + d, dur: d });
+        cursor += d;
+      }
+      duration = cursor;
+      spec = acts[0].spec;
+      kfs = acts[0].kfs;
+      scrubber.max = String(duration);
+      tCur = Math.min(tCur, duration);
+      sceneTitle.textContent =
+        url === "__ALL_7_SCENES__"
+          ? `Complete Flagship Film — Dawn → Entrance → Unfolding → Section A–A → Sun Dome → Craft Montage → Auditorium → Dusk (${duration.toFixed(0)}s)`
+          : url === "__CRAFT_MONTAGE__"
+            ? `Act 5 Craft & Furniture Montage — Bronze Handle → Coat Screen → Control Desk → Slats → Bookcases → Mezzanine → Mushroom Lamp (${duration.toFixed(0)}s)`
+            : url === "__SECTIONS_3_4__"
+              ? `Section A–A & North Sun Dome Suite (${duration.toFixed(0)}s)`
+              : (spec.title || spec.prefix || url);
+
+      beatsRow.innerHTML = "";
+      let flatIdx = 0;
+      acts.forEach((act, aIdx) => {
+        act.kfs.forEach((k, kIdx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "beat-btn";
+          b.dataset.t = String(act.tStart + Number(k.t));
+          b.dataset.idx = String(flatIdx++);
+          const actTag = acts.length > 1 ? `S${aIdx}·` : "";
+          b.textContent = `${actTag}${k.beat || ("KF " + (kIdx + 1))} (${(act.tStart + Number(k.t)).toFixed(1)}s)`;
+          b.title = k.comment || "";
+          b.addEventListener("click", () => {
+            setFreeFly(false);
+            playing = false;
+            playBtn.textContent = "▶ Play";
+            tCur = act.tStart + Number(k.t);
+            applyTime(tCur);
+          });
+          beatsRow.appendChild(b);
+        });
+      });
+      applyTime(tCur);
+    }
+
+    function setFreeFly(on) {
+      freeFly = on;
+      freeFlyBtn.classList.toggle("active", on);
+      if (on) {
+        playing = false;
+        playBtn.textContent = "▶ Play";
+        statusBadge.textContent = "Free-Fly (Orbit/WASD active)";
+        statusBadge.className = "badge freefly";
+      } else if (studio) {
+        statusBadge.textContent = "WebGL2 60 fps Ready";
+        statusBadge.className = "badge ready";
+      }
+    }
+
+    function applyTime(t) {
+      scrubber.value = String(t);
+      timeReadout.textContent = `${t.toFixed(2).padStart(5, "0")} / ${duration.toFixed(2)}s`;
+      if (!studio || acts.length === 0) return;
+
+      // Resolve active act and local act time
+      let act = acts[acts.length - 1];
+      for (const a of acts) {
+        if (t <= a.tEnd + 1e-4) { act = a; break; }
+      }
+      const tl = Math.max(0.0, Math.min(act.dur, t - act.tStart));
+      const akfs = act.kfs;
+      const aspec = act.spec;
+      if (akfs.length === 0) return;
+
+      hideIframeMenus();
+      const tx = sampleNum(akfs, "tx", 0, tl);
+      const ty = sampleNum(akfs, "ty", 0, tl);
+      const tz = sampleNum(akfs, "tz", 0, tl);
+      const yaw = sampleNum(akfs, "yaw", 0, tl);
+      const pitch = sampleNum(akfs, "pitch", 0, tl);
+      const dist = sampleNum(akfs, "dist", 5, tl);
+      const fov = sampleNum(akfs, "fov", 52, tl);
+      const doy = sampleNum(akfs, "doy", 152, tl);
+      const hour = sampleNum(akfs, "hour", 10.7, tl);
+      const exp = sampleNum(akfs, "exposure", 0.0, tl);
+
+      studio.cam.target[0] = tx;
+      studio.cam.target[1] = ty;
+      studio.cam.target[2] = tz;
+      studio.cam.yaw = yaw;
+      studio.cam.pitch = pitch;
+      studio.cam.dist = dist;
+      studio.cam.fov = fov;
+      studio.cam.ortho = Boolean(sampleStep(akfs, "ortho", Boolean(aspec.ortho), tl));
+      studio.sun.doy = doy;
+      studio.sun.hour = hour;
+      studio.sun.shadows = true;
+      studio.sun.caster = sampleStep(akfs, "sunCaster", aspec.sunCaster || "envelope", tl);
+      studio.sun.heliodon = Boolean(sampleStep(akfs, "heliodon", Boolean(aspec.heliodon), tl));
+
+      if (studio.sec) {
+        const secMode = sampleStep(akfs, "sectionMode", aspec.sectionMode || "off", tl);
+        studio.sec.mode = secMode;
+        if (secMode !== "off") {
+          studio.sec.d = sampleNum(akfs, "sectionD", aspec.sectionD !== undefined ? aspec.sectionD : 0.0, tl);
+          studio.sec.flip = sampleStep(akfs, "sectionFlip", aspec.sectionFlip !== undefined ? aspec.sectionFlip : 1, tl);
+        }
+      }
+      if (studio.setTreeMode) {
+        const tMode = sampleStep(akfs, "treeMode", aspec.treeMode || "solid", tl);
+        if (!studio.getTreeMode || studio.getTreeMode() !== tMode) studio.setTreeMode(tMode);
+      }
+
+      const hide = aspec.hideLayers || ["0_Regulating_Grid"];
+      for (const name of Object.keys(studio.layerVisible)) {
+        if (name === "8_PreConstruction_Hill") continue;
+        studio.layerVisible[name] = !hide.includes(name);
+      }
+
+      // Tectonic & Unfolding controls (bareHill, structureOnly, buildClipZ, clad curtain, Aalto regulating sweep)
+      const bareOn = Boolean(sampleStep(akfs, "bareHill", Boolean(aspec.bareHill), tl));
+      if (studio.setBareHill) studio.setBareHill(bareOn);
+
+      const structOn = Boolean(sampleStep(akfs, "structureOnly", Boolean(aspec.structureOnly), tl));
+      if (studio.setStructureOnly) studio.setStructureOnly(structOn, true);
+
+      const bClipZ = sampleNum(akfs, "buildClipZ", aspec.buildClipZ !== undefined ? aspec.buildClipZ : 1e6, tl);
+      if (studio.setBuildClipZ) studio.setBuildClipZ(bClipZ);
+
+      if (studio.clad) {
+        const cMode = sampleStep(akfs, "cladMode", aspec.cladMode || "off", tl);
+        studio.clad.mode = cMode;
+        if (cMode !== "off") {
+          studio.clad.d = sampleNum(akfs, "cladD", aspec.cladD !== undefined ? aspec.cladD : 0.0, tl);
+          studio.clad.deg = sampleNum(akfs, "cladDeg", aspec.cladDeg !== undefined ? aspec.cladDeg : 99.4, tl);
+          studio.clad.flip = sampleStep(akfs, "cladFlip", aspec.cladFlip !== undefined ? aspec.cladFlip : 1, tl);
+        }
+      }
+
+      if (studio.reg) {
+        const regOn = Boolean(sampleStep(akfs, "regActive", Boolean(aspec.regActive), tl));
+        studio.reg.active = regOn;
+        if (regOn) {
+          studio.reg.alpha = sampleNum(akfs, "regAlpha", aspec.regAlpha !== undefined ? aspec.regAlpha : 1.0, tl);
+          studio.reg.wp = sampleNum(akfs, "regWp", aspec.regWp !== undefined ? aspec.regWp : 1.0, tl);
+          studio.reg.sweepDeg = sampleNum(akfs, "regSweepDeg", aspec.regSweepDeg !== undefined ? aspec.regSweepDeg : 180.0, tl);
+          studio.reg.arc = sampleNum(akfs, "regArc", aspec.regArc !== undefined ? aspec.regArc : 1.0, tl);
+          studio.reg.drape = sampleNum(akfs, "regDrape", aspec.regDrape !== undefined ? aspec.regDrape : 1.0, tl);
+        }
+      }
+
+      const rect = frame.getBoundingClientRect();
+      studio.renderAtSize(Math.max(320, Math.round(rect.width)), Math.max(180, Math.round(rect.height)));
+
+      // Active beat label
+      let activeLocalIdx = 0;
+      for (let i = 0; i < akfs.length; i++) {
+        if (akfs[i].t <= tl + 0.05) activeLocalIdx = i;
+      }
+      const ak = akfs[activeLocalIdx];
+      const prefixTag = acts.length > 1 ? `[${aspec.prefix}] ` : "";
+      hudBeat.textContent = `${prefixTag}${ak.beat || ("Beat " + (activeLocalIdx + 1))}  ·  t = ${t.toFixed(2)}s`;
+      hudComment.textContent = ak.comment || "";
+      const activeGlobalT = act.tStart + Number(ak.t);
+      beatsRow.querySelectorAll(".beat-btn").forEach((el) => {
+        el.classList.toggle("current", Math.abs(parseFloat(el.dataset.t) - activeGlobalT) < 0.02);
+      });
+
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const ex = tx + dist * cp * Math.cos(yaw);
+      const ey = ty + dist * cp * Math.sin(yaw);
+      const ez = tz + dist * sp;
+      let extraInfo = "";
+      if (studio.sec && studio.sec.mode !== "off") {
+        extraInfo += ` | sec=${studio.sec.mode.toUpperCase()}(${studio.sec.d.toFixed(2)}m)`;
+      }
+      if (studio.sun && (studio.sun.heliodon || (studio.sec && studio.sec.mode !== "off"))) {
+        const sv = studio.solarVectorAt ? studio.solarVectorAt(doy, hour) : null;
+        const hh = Math.floor(hour);
+        const mm = Math.round((hour - hh) * 60);
+        const altStr = sv ? ` Alt=${sv.altDeg.toFixed(1)}°` : "";
+        extraInfo += ` | DOY ${Math.round(doy)} ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}${altStr}`;
+        if (studio.sun.heliodon) extraInfo += " [DOME]";
+      }
+      hudTelemetry.textContent =
+        `eye=(${(ex * M_TO_FT).toFixed(1)}, ${(ey * M_TO_FT).toFixed(1)} ft, z=${ez.toFixed(2)}m) | ` +
+        `fov=${fov.toFixed(1)}° | exp=${exp >= 0 ? "+" : ""}${exp.toFixed(2)} EV${extraInfo}`;
+
+      const hasDoors = Array.isArray(aspec.doors) && aspec.doors.length > 0;
+      doorsBar.style.display = hasDoors ? "flex" : "none";
+      if (hasDoors) {
+        const dOut = Math.max(0, Math.min(1, sampleNum(akfs, "door_outer", 0, tl)));
+        const dIn = Math.max(0, Math.min(1, sampleNum(akfs, "door_inner", 0, tl)));
+        const dG4 = Math.max(0, Math.min(1, sampleNum(akfs, "door_grid4", 0, tl)));
+        document.getElementById("dOuterPct").textContent = `${Math.round(dOut * 92)}°`;
+        document.getElementById("dOuterFill").style.width = `${(dOut * 100).toFixed(1)}%`;
+        document.getElementById("dInnerPct").textContent = `${Math.round(dIn * 92)}°`;
+        document.getElementById("dInnerFill").style.width = `${(dIn * 100).toFixed(1)}%`;
+        document.getElementById("dGrid4Pct").textContent = `${Math.round(dG4 * 92)}°`;
+        document.getElementById("dGrid4Fill").style.width = `${(dG4 * 100).toFixed(1)}%`;
+      }
+    }
+
+    function tick(now) {
+      if (playing && !freeFly && studio) {
+        const dt = lastRaf ? Math.min(0.1, (now - lastRaf) / 1000.0) : 0;
+        const spd = parseFloat(speedSelect.value) || 1.0;
+        tCur += dt * spd;
+        if (tCur >= duration) {
+          tCur = duration;
+          playing = false;
+          playBtn.textContent = "▶ Play";
+        }
+        applyTime(tCur);
+      } else if (freeFly && studio) {
+        const c = studio.cam;
+        const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+        const ex = c.target[0] + c.dist * cp * Math.cos(c.yaw);
+        const ey = c.target[1] + c.dist * cp * Math.sin(c.yaw);
+        const ez = c.target[2] + c.dist * sp;
+        hudTelemetry.textContent =
+          `FREE-FLY eye=(${(ex * M_TO_FT).toFixed(2)}, ${(ey * M_TO_FT).toFixed(2)} ft, z=${ez.toFixed(2)}m) | ` +
+          `look=(${(c.target[0] * M_TO_FT).toFixed(2)}, ${(c.target[1] * M_TO_FT).toFixed(2)} ft, z=${c.target[2].toFixed(2)}m) | fov=${c.fov.toFixed(1)}°`;
+      }
+      lastRaf = now;
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      setFreeFly(false);
+      if (tCur >= duration - 0.02) tCur = 0.0;
+      playing = !playing;
+      playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+    });
+    document.getElementById("stepBackBtn").addEventListener("click", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = Math.max(0, tCur - 0.5); applyTime(tCur);
+    });
+    document.getElementById("stepFwdBtn").addEventListener("click", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = Math.min(duration, tCur + 0.5); applyTime(tCur);
+    });
+    scrubber.addEventListener("input", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = parseFloat(scrubber.value) || 0;
+      applyTime(tCur);
+    });
+    freeFlyBtn.addEventListener("click", () => setFreeFly(!freeFly));
+    grabKfBtn.addEventListener("click", () => {
+      if (!studio) return;
+      const c = studio.cam;
+      const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+      const ex = c.target[0] + c.dist * cp * Math.cos(c.yaw);
+      const ey = c.target[1] + c.dist * cp * Math.sin(c.yaw);
+      const ez = c.target[2] + c.dist * sp;
+      const snippet =
+        `"eye": (${(ex * M_TO_FT).toFixed(2)}, ${(ey * M_TO_FT).toFixed(2)}, ${ez.toFixed(3)}),\n` +
+        `"look": (${(c.target[0] * M_TO_FT).toFixed(2)}, ${(c.target[1] * M_TO_FT).toFixed(2)}, ${c.target[2].toFixed(3)}),\n` +
+        `"fov": ${c.fov.toFixed(1)},   # orbit: tx=${c.target[0].toFixed(3)} ty=${c.target[1].toFixed(3)} tz=${c.target[2].toFixed(3)} yaw=${c.yaw.toFixed(4)} pitch=${c.pitch.toFixed(4)} dist=${c.dist.toFixed(3)}`;
+      grabDrawer.textContent = snippet;
+      grabDrawer.classList.add("open");
+      if (navigator.clipboard) navigator.clipboard.writeText(snippet).catch(() => {});
+    });
+    reloadBtn.addEventListener("click", () => loadMotionJson(sceneSelect.value));
+    sceneSelect.addEventListener("change", () => { tCur = 0; loadMotionJson(sceneSelect.value); });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "SELECT") {
+        e.preventDefault();
+        playBtn.click();
+      } else if (e.code === "ArrowLeft") {
+        document.getElementById("stepBackBtn").click();
+      } else if (e.code === "ArrowRight") {
+        document.getElementById("stepFwdBtn").click();
+      }
+    });
+    window.addEventListener("resize", () => { if (!freeFly) applyTime(tCur); });
+
+    async function boot() {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("scene")) {
+        sceneSelect.value = qs.get("scene");
+      }
+      const deadline = Date.now() + 45000;
+      while (Date.now() < deadline) {
+        try {
+          const w = frame.contentWindow;
+          if (w && w.__mountAngelStudio && w.__mountAngelStudio.isLoaded()) {
+            studio = w.__mountAngelStudio;
+            break;
+          }
+        } catch (_) {}
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      if (!studio) {
+        statusBadge.textContent = "Serve over HTTP (python3 -m http.server)";
+        hudComment.textContent = "Start a local HTTP server from repo root so same-origin iframe WebGL2 can load.";
+        return;
+      }
+      hideIframeMenus();
+      statusBadge.textContent = "WebGL2 60 fps Ready";
+      statusBadge.className = "badge ready";
+      await loadMotionJson(sceneSelect.value);
+      requestAnimationFrame(tick);
+    }
+    boot();
+  </script>
+</body>
+</html>

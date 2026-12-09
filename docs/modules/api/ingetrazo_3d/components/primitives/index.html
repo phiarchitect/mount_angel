@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
-  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=7a4e6df1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=5ad1dc3a" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
-  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=3b7c6bb1" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=59938cd4" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/mountangel.css?v=077889fb" />
   <link rel="stylesheet" href="../../../../../_static/css/print.css" type="text/css" media="print" />
@@ -116,6 +116,9 @@
         <td><p></p></td>
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.MATERIALS" title="ingetrazo_3d.components.primitives.MATERIALS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MATERIALS</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.AALTO_PULL_CURVE_M" title="ingetrazo_3d.components.primitives.AALTO_PULL_CURVE_M"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AALTO_PULL_CURVE_M</span></code></a></p></td>
         <td><p></p></td>
         </tr>
         </tbody>
@@ -202,6 +205,12 @@
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_counter_wall_bracket" title="ingetrazo_3d.components.primitives.add_counter_wall_bracket"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_counter_wall_bracket</span></code></a>(mesh, center_ft, ...[, ...])</p></td>
         <td><p>White-painted tubular steel pipe bracket supporting Aalto's FLOATING cantilevered reading desk</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_aalto_door_pull_ft" title="ingetrazo_3d.components.primitives.add_aalto_door_pull_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_aalto_door_pull_ft</span></code></a>(mesh, stile_inner_x_ft, ...[, ...])</p></td>
+        <td><p>Alvar Aalto's sculptural cast-bronze Mount Angel entrance door pull (<cite>20261120_121148/121159.jpg</cite>):</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft" title="ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_aalto_door_pushbar_ft</span></code></a>(mesh, x_left_stile_ft, ...)</p></td>
+        <td><p>Horizontal brushed-bronze panic push bar spanning the interior push face of glazed doors.</p></td>
         </tr>
         <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.primitives.add_artek_stool_60" title="ingetrazo_3d.components.primitives.add_artek_stool_60"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_artek_stool_60</span></code></a>(mesh, pt_ft, z_floor_m[, rot_deg, ...])</p></td>
         <td><p>Alvar Aalto Artek Stool 60: 3-legged bent-birch backless reading stool (<cite>Angel-090508</cite> Level 3 counter).</p></td>
@@ -410,6 +419,32 @@
         </ul>
         </dd></dl>
 
+        <dl class="py data">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.AALTO_PULL_CURVE_M">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">AALTO_PULL_CURVE_M</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">((0.006,</span> <span class="pre">0.295,</span> <span class="pre">0.0096),</span> <span class="pre">(0.017,</span> <span class="pre">0.301,</span> <span class="pre">0.0104),</span> <span class="pre">(0.032,</span> <span class="pre">0.3,</span> <span class="pre">0.011),</span> <span class="pre">(0.042,</span> <span class="pre">0.289,</span> <span class="pre">0.011),...</span></span><a class="headerlink" href="#ingetrazo_3d.components.primitives.AALTO_PULL_CURVE_M" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_aalto_door_pull_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_aalto_door_pull_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stile_inner_x_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_y_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wing_dir_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">face_dir_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_half_thick_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_lock_cylinder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_furniture</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_aalto_door_pull_ft" title="Link to this definition">¶</a></dt>
+        <dd><dl class="simple">
+        <dt>Alvar Aalto’s sculptural cast-bronze Mount Angel entrance door pull (<cite>20261120_121148/121159.jpg</cite>):</dt><dd><ul class="simple">
+        <li><p>Vertical flat mounting flange on the dark-bronze stile with 3 round-head screws</p></li>
+        <li><p>Vertical notched cast-bronze spine fin along the stile/glass boundary</p></li>
+        <li><p>Swept asymmetric wing/harp grip bar projecting laterally over the door glass (<cite>wing_dir_x</cite>)
+        with bulbous upper thumb-knuckle, pinched waist, diagonal taper, and scalloped lower return</p></li>
+        <li><p>Optional round satin-brass mortise lock cylinder centered on the stile 4.5” above the flange.</p></li>
+        </ul>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_aalto_door_pushbar_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_left_stile_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_right_stile_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_y_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">face_dir_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_half_thick_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_furniture</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Horizontal brushed-bronze panic push bar spanning the interior push face of glazed doors.</p>
+        </dd></dl>
+
         <dl class="py function">
         <dt class="sig sig-object py" id="ingetrazo_3d.components.primitives.add_artek_stool_60">
         <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.primitives.</span></span><span class="sig-name descname"><span class="pre">add_artek_stool_60</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pt_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_floor_m</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rot_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_baking_proto</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ingetrazo_3d.components.primitives.add_artek_stool_60" title="Link to this definition">¶</a></dt>
@@ -479,11 +514,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.342-192500/index.html">Release v1.0.0: Flagship 4m 16s QHD Cycles Film & Public YouTube Collection</a></li>
         <li><a href="../../../../../log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
         <li><a href="../../../../../log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
         <li><a href="../../../../../log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
         <li><a href="../../../../../log/26.338-100000/index.html">Field Survey & Room-by-Room Interior Rebuild (109 Photographs)</a></li>
-        <li><a href="../../../../../log/26.318-120000/index.html">Building the Forms with Code: Watertight IngeTrazo Pipeline & 7 Bug Catches</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -493,12 +528,16 @@
         <li><a href="../../../../../tags/aalto.html">aalto</a></li>
         <li><a href="../../../../../tags/auditorium.html">auditorium</a></li>
         <li><a href="../../../../../tags/bell-tower.html">bell-tower</a></li>
+        <li><a href="../../../../../tags/benedictine-hours.html">benedictine-hours</a></li>
         <li><a href="../../../../../tags/blender.html">blender</a></li>
+        <li><a href="../../../../../tags/blender-cycles.html">blender-cycles</a></li>
         <li><a href="../../../../../tags/bookcases.html">bookcases</a></li>
         <li><a href="../../../../../tags/choral-score.html">choral-score</a></li>
         <li><a href="../../../../../tags/control-desk.html">control-desk</a></li>
         <li><a href="../../../../../tags/cycles.html">cycles</a></li>
+        <li><a href="../../../../../tags/door-handles.html">door-handles</a></li>
         <li><a href="../../../../../tags/exterior-steps.html">exterior-steps</a></li>
+        <li><a href="../../../../../tags/flagship-film.html">flagship-film</a></li>
         <li><a href="../../../../../tags/foliage-atlas.html">foliage-atlas</a></li>
         <li><a href="../../../../../tags/front-offices.html">front-offices</a></li>
         <li><a href="../../../../../tags/h-columns.html">h-columns</a></li>
@@ -516,15 +555,18 @@
         <li><a href="../../../../../tags/skylight.html">skylight</a></li>
         <li><a href="../../../../../tags/solar-ephemeris.html">solar-ephemeris</a></li>
         <li><a href="../../../../../tags/sphinx.html">sphinx</a></li>
+        <li><a href="../../../../../tags/starfield.html">starfield</a></li>
         <li><a href="../../../../../tags/steel.html">steel</a></li>
         <li><a href="../../../../../tags/stencil-poche.html">stencil-poche</a></li>
         <li><a href="../../../../../tags/sun-study.html">sun-study</a></li>
         <li><a href="../../../../../tags/trees.html">trees</a></li>
         <li><a href="../../../../../tags/true-north.html">true-north</a></li>
+        <li><a href="../../../../../tags/v1.0.html">v1.0</a></li>
         <li><a href="../../../../../tags/watertight.html">watertight</a></li>
         <li><a href="../../../../../tags/wavy-wall.html">wavy-wall</a></li>
         <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
         <li><a href="../../../../../tags/working-points.html">working-points</a></li>
+        <li><a href="../../../../../tags/youtube.html">youtube</a></li>
       </ul>
     </aside>
     <aside class="aside-categories">
@@ -580,7 +622,7 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../../../../_static/documentation_options.js?v=8d563738"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>

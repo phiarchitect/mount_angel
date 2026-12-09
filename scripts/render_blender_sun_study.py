@@ -77,10 +77,15 @@ def _smoothstep(edge0: float, edge1: float, x: float) -> float:
 
 def create_diurnal_world_sky(scene: bpy.types.Scene) -> dict:
     """
-    Build a physically continuous Night / Twilight / Daylight Blender 5.2 World shader:
-      - Above/near horizon: Blender 5.2 MULTIPLE_SCATTERING Nishita sky
-      - Twilight/Night floor: Deep indigo-cobalt night dome (`NightBackground`)
-      - Below-horizon camera rays: Dynamic altitude-attenuated Willamette Valley mist
+    Build a physically continuous 24-hour Midnight-to-Midnight Blender 5.2 World shader:
+      - Diffuse / GI branch: smooth Nishita MULTIPLE_SCATTERING sky blended to deep
+        moonlit cobalt-indigo night dome (zero firefly noise in Cycles interior GI)
+      - Camera / Glossy branch: adds
+          * True 45.0579 N sidereal starfield rotating around the North Celestial Pole
+            (Polaris at alt 45.06 deg, True North = -26.81 deg from +Y)
+          * Perspective-projected drifting wispy cirrus/altostratus clouds lit by
+            silver moonlight at night, rose-gold at dawn/dusk, and soft white by day
+          * Dynamic altitude-attenuated below-horizon Willamette Valley mist
     """
     world = bpy.data.worlds.new("MountAngel_Diurnal_Sky")
     if world.node_tree is None:
@@ -88,9 +93,29 @@ def create_diurnal_world_sky(scene: bpy.types.Scene) -> dict:
     nt = world.node_tree
     nt.nodes.clear()
 
+    # Shared ray direction (world unit vector pointing toward sky) & light path
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-1600, 0)
+
+    sep_ray = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep_ray.location = (-1380, -80)
+    nt.links.new(tc.outputs["Generated"], sep_ray.inputs["Vector"])
+
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    lp.location = (-400, 620)
+
+    is_vis = nt.nodes.new("ShaderNodeMath")
+    is_vis.operation = "MAXIMUM"
+    is_vis.location = (-140, 620)
+    nt.links.new(lp.outputs["Is Camera Ray"], is_vis.inputs[0])
+    nt.links.new(lp.outputs["Is Glossy Ray"], is_vis.inputs[1])
+
+    # -------------------------------------------------------------------------
+    # 1. BASE PHYSICAL SKY (Nishita Day + Moonlit Indigo Night Dome)
+    # -------------------------------------------------------------------------
     sky = nt.nodes.new("ShaderNodeTexSky")
     sky.name = "NishitaSky"
-    sky.location = (-560, 220)
+    sky.location = (-740, 320)
     sky.sky_type = "MULTIPLE_SCATTERING"
     sky.sun_disc = True
     sky.sun_size = math.radians(0.545)
@@ -103,73 +128,394 @@ def create_diurnal_world_sky(scene: bpy.types.Scene) -> dict:
 
     bg_day = nt.nodes.new("ShaderNodeBackground")
     bg_day.name = "DaySkyBackground"
-    bg_day.location = (-260, 220)
+    bg_day.location = (-440, 320)
     bg_day.inputs["Strength"].default_value = mab.WORLD_SKY_STRENGTH
     nt.links.new(sky.outputs["Color"], bg_day.inputs["Color"])
 
     bg_night = nt.nodes.new("ShaderNodeBackground")
     bg_night.name = "NightSkyBackground"
-    bg_night.location = (-260, 40)
+    bg_night.location = (-440, 140)
     bg_night.inputs["Color"].default_value = (0.014, 0.028, 0.068, 1.0)
-    bg_night.inputs["Strength"].default_value = 0.015
+    bg_night.inputs["Strength"].default_value = 0.24
+
+    # Slightly lifted diffuse-GI night dome so the sleeping library architecture reads
+    # in cool silver moonlight while keeping the direct night sky deep velvety sapphire
+    bg_night_gi = nt.nodes.new("ShaderNodeBackground")
+    bg_night_gi.name = "NightSkyGI"
+    bg_night_gi.location = (-440, -10)
+    bg_night_gi.inputs["Color"].default_value = (0.06, 0.11, 0.24, 1.0)
+    bg_night_gi.inputs["Strength"].default_value = 0.78
 
     mix_day_night = nt.nodes.new("ShaderNodeMixShader")
     mix_day_night.name = "DayNightMix"
-    mix_day_night.location = (20, 140)
+    mix_day_night.location = (-180, 240)
     mix_day_night.inputs["Fac"].default_value = 0.0  # 0 = night, 1 = day sky
     nt.links.new(bg_night.outputs["Background"], mix_day_night.inputs[1])
     nt.links.new(bg_day.outputs["Background"], mix_day_night.inputs[2])
 
-    # Below-horizon valley mist for camera rays only (attenuated dynamically with sun altitude)
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    tc.location = (-740, -220)
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    sep.location = (-540, -220)
-    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    mix_day_night_gi = nt.nodes.new("ShaderNodeMixShader")
+    mix_day_night_gi.name = "DayNightMixGI"
+    mix_day_night_gi.location = (-180, 60)
+    mix_day_night_gi.inputs["Fac"].default_value = 0.0
+    nt.links.new(bg_night_gi.outputs["Background"], mix_day_night_gi.inputs[1])
+    nt.links.new(bg_day.outputs["Background"], mix_day_night_gi.inputs[2])
 
+    # -------------------------------------------------------------------------
+    # 2. PERSPECTIVE-PROJECTED DRIFTING WISPY CLOUDS (Moonlit / Twilight / Cirrus)
+    # -------------------------------------------------------------------------
+    z_safe = nt.nodes.new("ShaderNodeMath")
+    z_safe.operation = "MAXIMUM"
+    z_safe.location = (-1160, -260)
+    z_safe.inputs[1].default_value = 0.065
+    nt.links.new(sep_ray.outputs["Z"], z_safe.inputs[0])
+
+    u_proj = nt.nodes.new("ShaderNodeMath")
+    u_proj.operation = "DIVIDE"
+    u_proj.location = (-960, -200)
+    nt.links.new(sep_ray.outputs["X"], u_proj.inputs[0])
+    nt.links.new(z_safe.outputs["Value"], u_proj.inputs[1])
+
+    v_proj = nt.nodes.new("ShaderNodeMath")
+    v_proj.operation = "DIVIDE"
+    v_proj.location = (-960, -360)
+    nt.links.new(sep_ray.outputs["Y"], v_proj.inputs[0])
+    nt.links.new(z_safe.outputs["Value"], v_proj.inputs[1])
+
+    # Stretch along wind axis (2.3:1 cirrus filaments) + dynamic wind drift
+    cloud_wind_u = nt.nodes.new("ShaderNodeValue")
+    cloud_wind_u.name = "CloudWindU"
+    cloud_wind_u.location = (-960, -520)
+    cloud_wind_u.outputs[0].default_value = 0.0
+
+    cloud_wind_v = nt.nodes.new("ShaderNodeValue")
+    cloud_wind_v.name = "CloudWindV"
+    cloud_wind_v.location = (-960, -620)
+    cloud_wind_v.outputs[0].default_value = 0.0
+
+    cloud_evol_z = nt.nodes.new("ShaderNodeValue")
+    cloud_evol_z.name = "CloudEvolZ"
+    cloud_evol_z.location = (-960, -720)
+    cloud_evol_z.outputs[0].default_value = 0.0
+
+    u_mul = nt.nodes.new("ShaderNodeMath")
+    u_mul.operation = "MULTIPLY_ADD"
+    u_mul.location = (-740, -220)
+    u_mul.inputs[1].default_value = 0.34
+    nt.links.new(u_proj.outputs["Value"], u_mul.inputs[0])
+    nt.links.new(cloud_wind_u.outputs[0], u_mul.inputs[2])
+
+    v_mul = nt.nodes.new("ShaderNodeMath")
+    v_mul.operation = "MULTIPLY_ADD"
+    v_mul.location = (-740, -380)
+    v_mul.inputs[1].default_value = 0.15
+    nt.links.new(v_proj.outputs["Value"], v_mul.inputs[0])
+    nt.links.new(cloud_wind_v.outputs[0], v_mul.inputs[2])
+
+    cloud_vec = nt.nodes.new("ShaderNodeCombineXYZ")
+    cloud_vec.location = (-540, -320)
+    nt.links.new(u_mul.outputs["Value"], cloud_vec.inputs["X"])
+    nt.links.new(v_mul.outputs["Value"], cloud_vec.inputs["Y"])
+    nt.links.new(cloud_evol_z.outputs[0], cloud_vec.inputs["Z"])
+
+    # Two wispy cirrus octaves: sweeping mare's-tail veil + fine wind streaks
+    noise_main = nt.nodes.new("ShaderNodeTexNoise")
+    noise_main.noise_dimensions = "3D"
+    noise_main.location = (-340, -240)
+    noise_main.inputs["Scale"].default_value = 0.95
+    noise_main.inputs["Detail"].default_value = 8.0
+    noise_main.inputs["Roughness"].default_value = 0.62
+    noise_main.inputs["Distortion"].default_value = 0.72
+    nt.links.new(cloud_vec.outputs["Vector"], noise_main.inputs["Vector"])
+
+    noise_fine = nt.nodes.new("ShaderNodeTexNoise")
+    noise_fine.noise_dimensions = "3D"
+    noise_fine.location = (-340, -480)
+    noise_fine.inputs["Scale"].default_value = 2.60
+    noise_fine.inputs["Detail"].default_value = 6.0
+    noise_fine.inputs["Roughness"].default_value = 0.56
+    noise_fine.inputs["Distortion"].default_value = 0.35
+    nt.links.new(cloud_vec.outputs["Vector"], noise_fine.inputs["Vector"])
+
+    cloud_blend = nt.nodes.new("ShaderNodeMix")
+    cloud_blend.data_type = "FLOAT"
+    cloud_blend.location = (-120, -320)
+    cloud_blend.inputs["Factor"].default_value = 0.32
+    nt.links.new(noise_main.outputs["Fac"], cloud_blend.inputs["A"])
+    nt.links.new(noise_fine.outputs["Fac"], cloud_blend.inputs["B"])
+
+    cloud_shape = nt.nodes.new("ShaderNodeMapRange")
+    cloud_shape.interpolation_type = "SMOOTHSTEP"
+    cloud_shape.clamp = True
+    cloud_shape.location = (80, -320)
+    cloud_shape.inputs["From Min"].default_value = 0.42
+    cloud_shape.inputs["From Max"].default_value = 0.70
+    cloud_shape.inputs["To Min"].default_value = 0.0
+    cloud_shape.inputs["To Max"].default_value = 1.0
+    nt.links.new(cloud_blend.outputs["Result"], cloud_shape.inputs["Value"])
+
+    cloud_pow = nt.nodes.new("ShaderNodeMath")
+    cloud_pow.operation = "POWER"
+    cloud_pow.location = (260, -320)
+    cloud_pow.inputs[1].default_value = 1.15
+    nt.links.new(cloud_shape.outputs["Result"], cloud_pow.inputs[0])
+
+    # Smooth horizon fade (clouds vanish cleanly below +1.5 deg)
+    sky_horizon_mask = nt.nodes.new("ShaderNodeMapRange")
+    sky_horizon_mask.interpolation_type = "SMOOTHSTEP"
+    sky_horizon_mask.clamp = True
+    sky_horizon_mask.location = (-1160, 80)
+    sky_horizon_mask.inputs["From Min"].default_value = 0.015
+    sky_horizon_mask.inputs["From Max"].default_value = 0.14
+    sky_horizon_mask.inputs["To Min"].default_value = 0.0
+    sky_horizon_mask.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep_ray.outputs["Z"], sky_horizon_mask.inputs["Value"])
+
+    cloud_mask = nt.nodes.new("ShaderNodeMath")
+    cloud_mask.operation = "MULTIPLY"
+    cloud_mask.use_clamp = True
+    cloud_mask.location = (440, -280)
+    nt.links.new(cloud_pow.outputs["Value"], cloud_mask.inputs[0])
+    nt.links.new(sky_horizon_mask.outputs["Result"], cloud_mask.inputs[1])
+
+    cloud_opacity_val = nt.nodes.new("ShaderNodeValue")
+    cloud_opacity_val.name = "CloudOpacity"
+    cloud_opacity_val.location = (440, -460)
+    cloud_opacity_val.outputs[0].default_value = 0.72
+
+    cloud_mix_fac = nt.nodes.new("ShaderNodeMath")
+    cloud_mix_fac.operation = "MULTIPLY"
+    cloud_mix_fac.use_clamp = True
+    cloud_mix_fac.location = (640, -340)
+    nt.links.new(cloud_mask.outputs["Value"], cloud_mix_fac.inputs[0])
+    nt.links.new(cloud_opacity_val.outputs[0], cloud_mix_fac.inputs[1])
+
+    bg_cloud = nt.nodes.new("ShaderNodeBackground")
+    bg_cloud.name = "CloudBackground"
+    bg_cloud.location = (640, -160)
+    bg_cloud.inputs["Color"].default_value = (0.50, 0.64, 0.88, 1.0)
+    bg_cloud.inputs["Strength"].default_value = 0.14
+
+    # -------------------------------------------------------------------------
+    # 3. TRUE 45.06 N SIDEREAL STARFIELD (Rotating around North Celestial Pole)
+    # -------------------------------------------------------------------------
+    # Model +Y sits +26.81 deg CW from True North -> True North is (-sin, +cos, 0)
+    ncp_axis = (
+        -mab.SIN_REF_N * mab.COS_LAT,
+        mab.COS_REF_N * mab.COS_LAT,
+        mab.SIN_LAT,
+    )
+    star_rot = nt.nodes.new("ShaderNodeVectorRotate")
+    star_rot.name = "StarSiderealRotate"
+    star_rot.rotation_type = "AXIS_ANGLE"
+    star_rot.location = (-1160, 480)
+    star_rot.inputs["Center"].default_value = (0.0, 0.0, 0.0)
+    star_rot.inputs["Axis"].default_value = ncp_axis
+    star_rot.inputs["Angle"].default_value = 0.0
+    nt.links.new(tc.outputs["Generated"], star_rot.inputs["Vector"])
+
+    # Hero brighter stars (Voronoi F1 @ Scale 62 + OIDN-safe 2-3 px crisp soft core)
+    vor_hero = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor_hero.voronoi_dimensions = "3D"
+    vor_hero.feature = "F1"
+    vor_hero.location = (-940, 560)
+    vor_hero.inputs["Scale"].default_value = 62.0
+    nt.links.new(star_rot.outputs["Vector"], vor_hero.inputs["Vector"])
+
+    hero_core = nt.nodes.new("ShaderNodeMapRange")
+    hero_core.interpolation_type = "SMOOTHERSTEP"
+    hero_core.clamp = True
+    hero_core.location = (-720, 660)
+    hero_core.inputs["From Min"].default_value = 0.0
+    hero_core.inputs["From Max"].default_value = 0.088
+    hero_core.inputs["To Min"].default_value = 1.0
+    hero_core.inputs["To Max"].default_value = 0.0
+    nt.links.new(vor_hero.outputs["Distance"], hero_core.inputs["Value"])
+
+    hero_pow = nt.nodes.new("ShaderNodeMath")
+    hero_pow.operation = "POWER"
+    hero_pow.location = (-520, 660)
+    hero_pow.inputs[1].default_value = 2.0
+    nt.links.new(hero_core.outputs["Result"], hero_pow.inputs[0])
+
+    sep_star_col = nt.nodes.new("ShaderNodeSeparateColor")
+    sep_star_col.location = (-720, 460)
+    nt.links.new(vor_hero.outputs["Color"], sep_star_col.inputs["Color"])
+
+    hero_mag = nt.nodes.new("ShaderNodeMapRange")
+    hero_mag.clamp = True
+    hero_mag.location = (-520, 500)
+    hero_mag.inputs["From Min"].default_value = 0.25
+    hero_mag.inputs["From Max"].default_value = 1.0
+    hero_mag.inputs["To Min"].default_value = 0.12
+    hero_mag.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep_star_col.outputs["Red"], hero_mag.inputs["Value"])
+
+    hero_int = nt.nodes.new("ShaderNodeMath")
+    hero_int.operation = "MULTIPLY"
+    hero_int.location = (-320, 580)
+    nt.links.new(hero_pow.outputs["Value"], hero_int.inputs[0])
+    nt.links.new(hero_mag.outputs["Result"], hero_int.inputs[1])
+
+    # Secondary star field layer (Voronoi F1 @ Scale 130)
+    vor_fine = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor_fine.voronoi_dimensions = "3D"
+    vor_fine.feature = "F1"
+    vor_fine.location = (-940, 320)
+    vor_fine.inputs["Scale"].default_value = 130.0
+    nt.links.new(star_rot.outputs["Vector"], vor_fine.inputs["Vector"])
+
+    fine_core = nt.nodes.new("ShaderNodeMapRange")
+    fine_core.interpolation_type = "SMOOTHERSTEP"
+    fine_core.clamp = True
+    fine_core.location = (-720, 320)
+    fine_core.inputs["From Min"].default_value = 0.0
+    fine_core.inputs["From Max"].default_value = 0.080
+    fine_core.inputs["To Min"].default_value = 0.55
+    fine_core.inputs["To Max"].default_value = 0.0
+    nt.links.new(vor_fine.outputs["Distance"], fine_core.inputs["Value"])
+
+    fine_pow = nt.nodes.new("ShaderNodeMath")
+    fine_pow.operation = "POWER"
+    fine_pow.location = (-520, 320)
+    fine_pow.inputs[1].default_value = 1.8
+    nt.links.new(fine_core.outputs["Result"], fine_pow.inputs[0])
+
+    stars_sum = nt.nodes.new("ShaderNodeMath")
+    stars_sum.operation = "ADD"
+    stars_sum.location = (-120, 480)
+    nt.links.new(hero_int.outputs["Value"], stars_sum.inputs[0])
+    nt.links.new(fine_pow.outputs["Value"], stars_sum.inputs[1])
+
+    # Occlude stars behind wispy clouds: trans = 1.0 - 0.88 * cloud_mix_fac
+    cloud_occ = nt.nodes.new("ShaderNodeMapRange")
+    cloud_occ.clamp = True
+    cloud_occ.location = (80, 480)
+    cloud_occ.inputs["From Min"].default_value = 0.0
+    cloud_occ.inputs["From Max"].default_value = 1.0
+    cloud_occ.inputs["To Min"].default_value = 1.0
+    cloud_occ.inputs["To Max"].default_value = 0.12
+    nt.links.new(cloud_mix_fac.outputs["Value"], cloud_occ.inputs["Value"])
+
+    stars_above = nt.nodes.new("ShaderNodeMath")
+    stars_above.operation = "MULTIPLY"
+    stars_above.location = (260, 480)
+    nt.links.new(stars_sum.outputs["Value"], stars_above.inputs[0])
+    nt.links.new(sky_horizon_mask.outputs["Result"], stars_above.inputs[1])
+
+    stars_unoccluded = nt.nodes.new("ShaderNodeMath")
+    stars_unoccluded.operation = "MULTIPLY"
+    stars_unoccluded.location = (440, 480)
+    nt.links.new(stars_above.outputs["Value"], stars_unoccluded.inputs[0])
+    nt.links.new(cloud_occ.outputs["Result"], stars_unoccluded.inputs[1])
+
+    star_vis_val = nt.nodes.new("ShaderNodeValue")
+    star_vis_val.name = "StarVisibility"
+    star_vis_val.location = (440, 640)
+    star_vis_val.outputs[0].default_value = 0.0
+
+    star_strength = nt.nodes.new("ShaderNodeMath")
+    star_strength.operation = "MULTIPLY"
+    star_strength.location = (640, 520)
+    nt.links.new(stars_unoccluded.outputs["Value"], star_strength.inputs[0])
+    nt.links.new(star_vis_val.outputs[0], star_strength.inputs[1])
+
+    star_tint = nt.nodes.new("ShaderNodeMix")
+    star_tint.data_type = "RGBA"
+    star_tint.location = (440, 320)
+    star_tint.inputs["A"].default_value = (1.0, 0.84, 0.66, 1.0)  # Warm golden star
+    star_tint.inputs["B"].default_value = (0.72, 0.86, 1.0, 1.0)  # Blue-white star
+    nt.links.new(sep_star_col.outputs["Green"], star_tint.inputs["Factor"])
+
+    bg_stars = nt.nodes.new("ShaderNodeBackground")
+    bg_stars.name = "StarBackground"
+    bg_stars.location = (820, 440)
+    nt.links.new(star_tint.outputs["Result"], bg_stars.inputs["Color"])
+    nt.links.new(star_strength.outputs["Value"], bg_stars.inputs["Strength"])
+
+    # Combine Visual Sky: (Day/Night Base + Stars) blended with Drifting Wispy Clouds
+    add_stars = nt.nodes.new("ShaderNodeAddShader")
+    add_stars.location = (1020, 260)
+    nt.links.new(mix_day_night.outputs["Shader"], add_stars.inputs[0])
+    nt.links.new(bg_stars.outputs["Background"], add_stars.inputs[1])
+
+    mix_clouds = nt.nodes.new("ShaderNodeMixShader")
+    mix_clouds.name = "CloudMix"
+    mix_clouds.location = (1220, 140)
+    nt.links.new(cloud_mix_fac.outputs["Value"], mix_clouds.inputs["Fac"])
+    nt.links.new(add_stars.outputs["Shader"], mix_clouds.inputs[1])
+    nt.links.new(bg_cloud.outputs["Background"], mix_clouds.inputs[2])
+
+    # -------------------------------------------------------------------------
+    # 4. BELOW-HORIZON VALLEY MIST (Camera rays only)
+    # -------------------------------------------------------------------------
     mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.location = (-340, -220)
+    mr.location = (-340, -760)
     mr.interpolation_type = "SMOOTHSTEP"
     mr.clamp = True
     mr.inputs["From Min"].default_value = -0.045
     mr.inputs["From Max"].default_value = 0.005
     mr.inputs["To Min"].default_value = 1.0
     mr.inputs["To Max"].default_value = 0.0
-    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
-
-    lp = nt.nodes.new("ShaderNodeLightPath")
-    lp.location = (-340, 380)
+    nt.links.new(sep_ray.outputs["Z"], mr.inputs["Value"])
 
     cam_below = nt.nodes.new("ShaderNodeMath")
     cam_below.operation = "MULTIPLY"
-    cam_below.location = (-80, -140)
+    cam_below.location = (1020, -480)
     nt.links.new(mr.outputs["Result"], cam_below.inputs[0])
     nt.links.new(lp.outputs["Is Camera Ray"], cam_below.inputs[1])
 
     bg_mist = nt.nodes.new("ShaderNodeBackground")
     bg_mist.name = "ValleyHorizonMist"
-    bg_mist.location = (-80, -320)
+    bg_mist.location = (1020, -640)
     bg_mist.inputs["Color"].default_value = (0.58, 0.68, 0.78, 1.0)
     bg_mist.inputs["Strength"].default_value = 1.4
 
     mix_mist = nt.nodes.new("ShaderNodeMixShader")
-    mix_mist.location = (260, 80)
+    mix_mist.location = (1440, 80)
     nt.links.new(cam_below.outputs["Value"], mix_mist.inputs["Fac"])
-    nt.links.new(mix_day_night.outputs["Shader"], mix_mist.inputs[1])
+    nt.links.new(mix_clouds.outputs["Shader"], mix_mist.inputs[1])
     nt.links.new(bg_mist.outputs["Background"], mix_mist.inputs[2])
 
+    # Final split: clean moonlit/daylight sky for diffuse GI, starry wispy sky for Camera & Glossy rays
+    mix_cam_gi = nt.nodes.new("ShaderNodeMixShader")
+    mix_cam_gi.location = (1660, 200)
+    nt.links.new(is_vis.outputs["Value"], mix_cam_gi.inputs["Fac"])
+    nt.links.new(mix_day_night_gi.outputs["Shader"], mix_cam_gi.inputs[1])
+    nt.links.new(mix_mist.outputs["Shader"], mix_cam_gi.inputs[2])
+
     out = nt.nodes.new("ShaderNodeOutputWorld")
-    out.location = (480, 80)
-    nt.links.new(mix_mist.outputs["Shader"], out.inputs["Surface"])
+    out.location = (1880, 200)
+    nt.links.new(mix_cam_gi.outputs["Shader"], out.inputs["Surface"])
 
     scene.world = world
     return {
         "sky": sky,
         "bg_day": bg_day,
         "bg_night": bg_night,
+        "bg_night_gi": bg_night_gi,
         "mix_day_night": mix_day_night,
+        "mix_day_night_gi": mix_day_night_gi,
         "bg_mist": bg_mist,
+        "star_rot": star_rot,
+        "star_vis": star_vis_val,
+        "cloud_wind_u": cloud_wind_u,
+        "cloud_wind_v": cloud_wind_v,
+        "cloud_evol_z": cloud_evol_z,
+        "cloud_opacity": cloud_opacity_val,
+        "bg_cloud": bg_cloud,
     }
+
+
+def create_moon_light(scene: bpy.types.Scene) -> bpy.types.Object:
+    """Soft silver-blue physical directional moonlight illuminating the sleeping library at night."""
+    ldata = bpy.data.lights.new("Moon_Light", type="SUN")
+    ldata.energy = 0.0
+    ldata.color = (0.66, 0.78, 1.0)
+    ldata.angle = math.radians(2.8)
+    lobj = bpy.data.objects.new("Moon_Light", ldata)
+    lobj.location = (0.0, 0.0, 40.0)
+    scene.collection.objects.link(lobj)
+    return lobj
 
 
 def add_cascade_horizon_ring(scene: bpy.types.Scene, radius_m: float = 2600.0) -> bpy.types.Object:
@@ -340,6 +686,13 @@ def compute_diurnal_light_factors(
     return {"cove": f_cove, "ceiling": f_ceil, "lamps": f_lamp, "avg": f_avg}
 
 
+def _lerp_rgb(
+    a: tuple[float, float, float], b: tuple[float, float, float], t: float
+) -> tuple[float, float, float]:
+    u = max(0.0, min(1.0, t))
+    return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u)
+
+
 def apply_diurnal_state(
     scene: bpy.types.Scene,
     world_nodes: dict,
@@ -349,13 +702,16 @@ def apply_diurnal_state(
     open_hour: float = 8.50,
     close_hour: float = 21.50,
     vespers_dip: bool = False,
+    moon_obj: bpy.types.Object | None = None,
+    enable_stars: bool = True,
+    enable_clouds: bool = True,
 ) -> dict:
-    """Set True-North sky, twilight/night cross-fade, staggered interior lights, and AgX exposure."""
+    """Set 24-hour True-North sky, sidereal starfield, moonlit wispy clouds, moonlight, lights & AgX."""
     elev_rad, az_rad = mab.solar_angles_at(doy, hour)
     alt_deg = math.degrees(elev_rad)
     true_az_deg = (math.degrees(az_rad) + mab.REF_NORTH_CW_DEG) % 360.0
 
-    # 1. Continuous Night -> Twilight -> Daylight World Sky
+    # 1. Continuous Midnight -> Twilight -> Daylight -> Dusk -> Midnight World Sky
     sky = world_nodes["sky"]
     sky.sun_elevation = max(math.radians(-4.0), elev_rad)
     sky.sun_rotation = az_rad
@@ -369,24 +725,88 @@ def apply_diurnal_state(
     sky_str = mab.WORLD_SKY_STRENGTH * (0.18 + 0.82 * _smoothstep(-2.0, 12.0, alt_deg))
     world_nodes["bg_day"].inputs["Strength"].default_value = sky_str
 
-    # Night dome deepens smoothly from blue-hour twilight (-3 deg -> 0.055) to deep pre-dawn (-10 deg -> 0.008)
-    twilight_glow = _smoothstep(-11.0, -2.0, alt_deg)
-    world_nodes["bg_night"].inputs["Strength"].default_value = 0.007 + 0.055 * twilight_glow
+    # Moonlit night dome: velvety sapphire-indigo sky visually; lifted silver-blue GI inside sleeping hall
+    twilight_glow = _smoothstep(-12.0, -2.0, alt_deg)
+    world_nodes["bg_night"].inputs["Strength"].default_value = 0.24 + 0.14 * twilight_glow
     world_nodes["bg_night"].inputs["Color"].default_value = (
-        0.010 + 0.022 * twilight_glow,
-        0.020 + 0.040 * twilight_glow,
-        0.052 + 0.095 * twilight_glow,
+        0.042 + 0.040 * twilight_glow,
+        0.082 + 0.068 * twilight_glow,
+        0.190 + 0.130 * twilight_glow,
         1.0,
     )
+    if "bg_night_gi" in world_nodes:
+        world_nodes["bg_night_gi"].inputs["Strength"].default_value = 0.78 + 0.25 * twilight_glow
+        world_nodes["bg_night_gi"].inputs["Color"].default_value = (
+            0.068 + 0.045 * twilight_glow,
+            0.125 + 0.075 * twilight_glow,
+            0.275 + 0.140 * twilight_glow,
+            1.0,
+        )
     world_nodes["mix_day_night"].inputs["Fac"].default_value = day_mix
+    if "mix_day_night_gi" in world_nodes:
+        world_nodes["mix_day_night_gi"].inputs["Fac"].default_value = day_mix
+
+    # 1b. Sidereal Starfield rotating around Polaris (15.04107 deg/hr CCW around NCP)
+    if "star_rot" in world_nodes and "star_vis" in world_nodes:
+        world_nodes["star_rot"].inputs["Angle"].default_value = -math.radians(hour * 15.04107)
+        # Stars emerge softly after alt = -3.0 deg and shine brilliantly below alt = -9.5 deg
+        star_fac = (1.0 - _smoothstep(-9.5, -3.0, alt_deg)) if enable_stars else 0.0
+        world_nodes["star_vis"].outputs[0].default_value = 11.0 * star_fac
+
+    # 1c. Drifting Wispy Clouds (Moonlit silver-blue at night -> rose-gold at twilight -> delicate summer cirrus by day)
+    if "cloud_wind_u" in world_nodes and "bg_cloud" in world_nodes:
+        world_nodes["cloud_wind_u"].outputs[0].default_value = hour * 0.16
+        world_nodes["cloud_wind_v"].outputs[0].default_value = hour * 0.052
+        world_nodes["cloud_evol_z"].outputs[0].default_value = hour * 0.030
+
+        night_fac = 1.0 - _smoothstep(-8.0, -1.0, alt_deg)
+        twilight_band = _smoothstep(-7.5, -0.5, alt_deg) * (1.0 - _smoothstep(4.0, 16.0, alt_deg))
+        full_day_fac = _smoothstep(4.0, 18.0, alt_deg)
+
+        # Opacity: luminous silver moonlit wisps at night, rich rose-gold twilight, airy summer cirrus by day
+        c_op = 0.78 * night_fac + 0.62 * twilight_band + 0.24 * full_day_fac
+        c_op = max(0.0, min(0.84, c_op)) if enable_clouds else 0.0
+        world_nodes["cloud_opacity"].outputs[0].default_value = c_op
+
+        # Cloud color & luminance across night -> rose-gold dawn/dusk -> luminous day
+        col_night = (0.50, 0.66, 0.94)
+        col_twilight = (1.00, 0.56, 0.34)
+        col_day = (0.96, 0.98, 1.00)
+        c_rgb = _lerp_rgb(col_night, col_twilight, _smoothstep(-7.5, 0.5, alt_deg))
+        c_rgb = _lerp_rgb(c_rgb, col_day, _smoothstep(2.0, 14.0, alt_deg))
+        c_str = 0.42 + 0.45 * twilight_band + 0.95 * full_day_fac
+        world_nodes["bg_cloud"].inputs["Color"].default_value = (*c_rgb, 1.0)
+        world_nodes["bg_cloud"].inputs["Strength"].default_value = c_str
+
+    # 1d. Soft Physical Moonlight (`Moon_Light` SUN lamp gliding across the night sky)
+    moon_vis = 1.0 - _smoothstep(-7.0, -0.5, alt_deg)
+    if moon_obj is not None:
+        night_h = hour if hour <= 12.0 else hour - 24.0
+        # Summer waxing/full moon arching across East-Southeast -> South -> Southwest
+        moon_alt_deg = max(14.0, 34.0 - 0.85 * (night_h * night_h))
+        moon_true_az_deg = (145.0 + night_h * 15.0) % 360.0
+        m_alt = math.radians(moon_alt_deg)
+        m_az = math.radians(moon_true_az_deg)
+        e_m = math.cos(m_alt) * math.sin(m_az)
+        n_m = math.cos(m_alt) * math.cos(m_az)
+        z_m = math.sin(m_alt)
+        mx = e_m * mab.COS_REF_N - n_m * mab.SIN_REF_N
+        my = e_m * mab.SIN_REF_N + n_m * mab.COS_REF_N
+        mz = z_m
+        moon_obj.rotation_euler = Vector((-mx, -my, -mz)).to_track_quat("-Z", "Y").to_euler()
+        moon_energy = 0.85 * moon_vis
+        moon_obj.data.energy = moon_energy
+        hide_moon = moon_energy < 1e-4
+        moon_obj.hide_render = hide_moon
+        moon_obj.hide_viewport = hide_moon
 
     # Attenuate below-horizon valley mist dynamically with daylight
     mist_fac = _smoothstep(-5.0, 14.0, alt_deg)
-    world_nodes["bg_mist"].inputs["Strength"].default_value = 0.02 + 1.45 * mist_fac
+    world_nodes["bg_mist"].inputs["Strength"].default_value = 0.08 + 1.40 * mist_fac
     world_nodes["bg_mist"].inputs["Color"].default_value = (
-        0.03 + 0.56 * mist_fac,
-        0.05 + 0.64 * mist_fac,
-        0.10 + 0.70 * mist_fac,
+        0.04 + 0.55 * mist_fac,
+        0.07 + 0.62 * mist_fac,
+        0.15 + 0.66 * mist_fac,
         1.0,
     )
 
@@ -407,11 +827,13 @@ def apply_diurnal_state(
                 sw.inputs["Fac"].default_value = factors[grp_key]
 
     # 3. Filmic AgX Logarithmic Exposure Curve
-    #    - Deep pre-dawn (darkness, lights OFF): +1.15 EV (preserves moody indigo architectural stillness)
+    #    - Deep midnight (moonlight & stars, lights OFF): +1.68 EV (sleeping architecture softly luminous in moonlight)
+    #    - Pre-dawn (lights OFF): +1.15 EV
     #    - Blue hour evening sanctuary (lights ON): +0.92 EV (rich cobalt sky vs warm amber interior)
     #    - Midday high zenith (alt ~68 deg, lights ON): +0.42 EV (crisp diffuse skylight, zero blown plaster)
+    deep_night_lift = (1.0 - _smoothstep(-16.0, -4.0, alt_deg)) * (1.0 - factors["avg"])
     day_bright = _smoothstep(-2.0, 58.0, alt_deg)
-    base_exp = 1.15 - 0.73 * day_bright
+    base_exp = 1.15 + 0.53 * deep_night_lift - 0.73 * day_bright
     # Slight trim when interior lights bloom on in twilight so warm coves stay richly saturated
     if alt_deg < 4.0 and factors["avg"] > 0.1:
         base_exp -= 0.22 * factors["avg"] * (1.0 - _smoothstep(-4.0, 4.0, alt_deg))
@@ -516,8 +938,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--width", type=int, default=2560, help="Render width (default 2560 QHD)")
     p.add_argument("--height", type=int, default=1440, help="Render height (default 1440 QHD)")
     p.add_argument("--samples", type=int, default=56, help="Cycles adaptive samples (default 56)")
+    p.add_argument("--device", choices=("auto", "optix", "cuda", "cpu"), default="auto", help="Cycles compute device")
     p.add_argument("--adaptive-threshold", type=float, default=0.025, help="Cycles adaptive threshold (default 0.025)")
     p.add_argument("--trees", choices=("hero", "cards", "maquette", "off"), default="hero")
+    p.add_argument("--no-stars", action="store_true", help="Disable night sidereal starfield")
+    p.add_argument("--no-clouds", action="store_true", help="Disable drifting wispy moonlit/twilight clouds")
     p.add_argument("--clock-corner", choices=("top-left", "top-right", "bottom-left", "bottom-right", "none"), default="top-left")
     p.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     p.add_argument("--resume", action="store_true", help="Skip already-rendered raw PNGs when resuming a sequence")
@@ -545,6 +970,7 @@ def main() -> None:
         width=args.width,
         height=args.height,
         samples=args.samples,
+        device=args.device,
         adaptive_threshold=args.adaptive_threshold,
         diffuse_bounces=6,
         max_bounces=8,
@@ -567,6 +993,7 @@ def main() -> None:
     light_cols = mab.create_daytime_lighting(scene, lamp_instances)
     light_records = capture_nominal_lights(light_cols)
     world_nodes = create_diurnal_world_sky(scene)
+    moon_obj = create_moon_light(scene)
     add_cascade_horizon_ring(scene, radius_m=2600.0)
     create_hero_camera(scene)
 
@@ -578,7 +1005,19 @@ def main() -> None:
 
     if not args.skip_save:
         blend_path = out_dir / f"mount_angel_sun_study_doy{int(args.doy)}.blend"
-        apply_diurnal_state(scene, world_nodes, light_records, args.doy, 8.5, args.open_hour, args.close_hour, args.vespers_dip)
+        apply_diurnal_state(
+            scene,
+            world_nodes,
+            light_records,
+            args.doy,
+            8.5,
+            args.open_hour,
+            args.close_hour,
+            args.vespers_dip,
+            moon_obj=moon_obj,
+            enable_stars=not args.no_stars,
+            enable_clouds=not args.no_clouds,
+        )
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
         print(f"[Blend] Saved {blend_path}")
 
@@ -662,6 +1101,9 @@ def main() -> None:
             open_hour=args.open_hour,
             close_hour=args.close_hour,
             vespers_dip=args.vespers_dip,
+            moon_obj=moon_obj,
+            enable_stars=not args.no_stars,
+            enable_clouds=not args.no_clouds,
         )
         raw_png = raw_dir / f"{tag}.png"
         final_png = out_dir / f"{tag}.png"

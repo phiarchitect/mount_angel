@@ -86,6 +86,7 @@ Z_L3_M = 0.0
 Z_LOBBY_M = 1.3333 * FT_TO_M            # +0.406 m
 Z_MEZZ_M = -5.3333 * FT_TO_M            # -1.626 m
 Z_L2_M = -14.0 * FT_TO_M                # -4.267 m
+Z_L1_M = -28.5 * FT_TO_M                # -8.687 m
 Z_SOUTH_CEIL_M = 10.4583 * FT_TO_M      # +3.188 m
 Z_FAN_CEIL_M = 11.3333 * FT_TO_M        # +3.454 m
 Z_DRUM_BOT_M = 2.820                    # Slatted wood drum underside (`10-a10`, `RF-07`, `CD-04/05`)
@@ -131,6 +132,7 @@ MATERIALS_DB: dict[str, dict] = {
     "hemlock_slat": {"color": (0.75, 0.55, 0.33), "roughness": 0.52, "metallic": 0.0, "kind": "wood"},
     "louver_wood": {"color": (0.67, 0.47, 0.28), "roughness": 0.60, "metallic": 0.0, "kind": "wood"},
     "black_linoleum": {"color": (0.14, 0.15, 0.17), "roughness": 0.38, "metallic": 0.02, "kind": "linoleum"},
+    "aalto_bronze": {"color": (0.55, 0.43, 0.25), "roughness": 0.28, "metallic": 0.90, "kind": "aalto_bronze"},
     "brass": {"color": (0.82, 0.66, 0.31), "roughness": 0.26, "metallic": 0.90, "kind": "metal"},
     "railing_bronze": {"color": (0.20, 0.19, 0.18), "roughness": 0.34, "metallic": 0.82, "kind": "metal"},
     "lamp_shade": {"color": (0.98, 0.96, 0.90), "roughness": 0.22, "metallic": 0.05, "kind": "enamel"},
@@ -662,6 +664,42 @@ def get_or_create_material(mat_name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(col_out, bsdf.inputs["Base Color"])
         connect_roughness_var(fac_out, max(0.68, rough - 0.08), min(0.96, rough + 0.06))
         connect_bump(fac_out, strength=0.075, distance=0.004)
+
+    elif kind == "aalto_bronze":
+        # Hand-rubbed burnished antique cast bronze: bright warm golden-bronze on exposed ergonomic
+        # grip rail, deeper oxidized bronze patina in recessed spine corners & around mounting screws!
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = 0.045
+        dark_patina = (base_lin[0] * 0.44, base_lin[1] * 0.38, base_lin[2] * 0.32, 1.0)
+        warm_grip = (min(1.0, base_lin[0] * 1.14), min(1.0, base_lin[1] * 1.10), min(1.0, base_lin[2] * 1.00), 1.0)
+        ao_ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ao_ramp.color_ramp.elements[0].position = 0.28
+        ao_ramp.color_ramp.elements[0].color = dark_patina
+        ao_ramp.color_ramp.elements[1].position = 0.92
+        ao_ramp.color_ramp.elements[1].color = warm_grip
+        nt.links.new(ao.outputs["AO"], ao_ramp.inputs["Fac"])
+
+        col_out, fac_out = _add_noise_mix_color(
+            nt, base_lin, pos_out, scale=28.0, detail=7.0, roughness=0.65, delta=0.07
+        )
+        mix_pat = nt.nodes.new("ShaderNodeMix")
+        mix_pat.data_type = "RGBA"
+        mix_pat.inputs["Factor"].default_value = 0.22
+        nt.links.new(ao_ramp.outputs["Color"], mix_pat.inputs["A"])
+        nt.links.new(col_out, mix_pat.inputs["B"])
+        nt.links.new(mix_pat.outputs["Result"], bsdf.inputs["Base Color"])
+
+        # Smoother where hand-polished (high AO), slightly matte in recessed crevices (low AO)
+        r_map = nt.nodes.new("ShaderNodeMapRange")
+        r_map.clamp = True
+        r_map.inputs["From Min"].default_value = 0.25
+        r_map.inputs["From Max"].default_value = 0.95
+        r_map.inputs["To Min"].default_value = 0.46
+        r_map.inputs["To Max"].default_value = 0.24
+        nt.links.new(ao.outputs["AO"], r_map.inputs["Value"])
+        nt.links.new(r_map.outputs["Result"], bsdf.inputs["Roughness"])
+        connect_bump(fac_out, strength=0.018, distance=0.0008)
 
     elif kind in ("copper", "metal", "painted_steel"):
         col_out, fac_out = _add_noise_mix_color(
@@ -1376,11 +1414,45 @@ def create_daytime_lighting(
         len_m = (r1 - r0) * FT_TO_M
         _add_area_light(
             col_carrel, f"L2_StackStrip_{idx:02d}", (xm, ym, Z_L2_M + 2.22),
-            energy=26.0, kelvin=3200, shape="RECTANGLE",
+            energy=34.0, kelvin=3200, shape="RECTANGLE",
             size=len_m, size_y=0.20, spread_deg=118.0,
             rot_euler=(0.0, 0.0, math.radians(deg)),
         )
         counts["carrel"] += 1
+
+    # Level 1 (-28'-6") lower hillside bookstack overhead strips so all 3 tiers glow in sections & dusk views
+    l1_strips = [
+        (60.0, 48.0, 74.0), (76.0, 48.0, 74.0), (92.0, 48.0, 74.0), (108.0, 48.0, 74.0),
+        (124.0, 48.0, 74.0), (140.0, 48.0, 74.0), (154.0, 50.0, 74.0), (100.0, 36.0, 48.0),
+    ]
+    for idx, (deg, r0, r1) in enumerate(l1_strips):
+        r_mid = 0.5 * (r0 + r1)
+        xm, ym = xy_m(polar_ft(WP3A_FT, r_mid, deg))
+        len_m = (r1 - r0) * FT_TO_M
+        _add_area_light(
+            col_carrel, f"L1_StackStrip_{idx:02d}", (xm, ym, Z_L1_M + 2.22),
+            energy=44.0, kelvin=3200, shape="RECTANGLE",
+            size=len_m, size_y=0.22, spread_deg=120.0,
+            rot_euler=(0.0, 0.0, math.radians(deg)),
+        )
+        counts["carrel"] += 1
+
+    # Lower South Utility / Stair Hall / Bindery / Archive vaults (L2 & L1) strictly inside Grid 4 (`Y >= -21.5 ft`)
+    lower_south_pts_ft = [
+        (-14.0, -14.0, Z_L2_M + 3.3, 28.0),
+        (-14.0, 2.0, Z_L2_M + 3.3, 26.0),
+        (-14.0, 16.0, Z_L2_M + 2.6, 24.0),
+        (-14.0, -10.0, Z_L1_M + 3.3, 26.0),
+        (-14.0, 6.0, Z_L1_M + 3.3, 28.0),
+        (-14.0, 22.0, Z_L1_M + 3.0, 26.0),
+    ]
+    for idx, (sx, sy, sz_m, watts) in enumerate(lower_south_pts_ft):
+        xm, ym = xy_m((sx, sy))
+        _add_area_light(
+            col_ceiling, f"DL_LowerSouth_{idx:02d}", (xm, ym, sz_m),
+            energy=watts, kelvin=3050, shape="DISK", size=0.65, spread_deg=140.0,
+        )
+        counts["ceiling"] += 1
 
     # 3. Lights_Mushroom_And_Fixtures
     for idx, (cid, tx, ty, tz, rot) in enumerate(lamp_instances):
@@ -1463,33 +1535,52 @@ def set_lighting_mode(
     light_cols: dict[str, bpy.types.Collection],
     mode: str = "day_all",
     enabled_groups: set[str] | None = None,
+    energy_scale: float = 1.0,
+    group_scales: dict[str, float] | None = None,
 ) -> None:
-    """Toggle interior artificial lighting cleanly across the 3 Outliner collections & emissive materials."""
+    """Toggle or smoothly scale interior artificial lighting across the 3 Outliner collections & emissives."""
     is_on = mode.lower() in ("on", "day_all", "true", "1")
     active = (
         enabled_groups
         if (is_on and enabled_groups is not None)
         else ({"ceiling", "carrel", "fixtures"} if is_on else set())
     )
+    base_scale = max(0.0, float(energy_scale))
 
+    resolved: dict[str, float] = {}
     for key in ("ceiling", "carrel", "fixtures"):
+        if group_scales is not None and key in group_scales:
+            s = max(0.0, float(group_scales[key])) if is_on else 0.0
+        else:
+            s = base_scale if (key in active) else 0.0
+        resolved[key] = s
+
         col = light_cols.get(key)
         if col is None:
             continue
-        hide = key not in active
+        hide = s <= 1e-4
         col.hide_render = hide
         col.hide_viewport = hide
+        for obj in col.objects:
+            if obj.type == "LIGHT" and obj.data is not None:
+                if "_base_energy" not in obj.data:
+                    obj.data["_base_energy"] = float(obj.data.energy)
+                obj.data.energy = float(obj.data["_base_energy"]) * s
 
-    for mat_name in ("lamp_glow", "lamp_glow_stack"):
-        mat = _MATERIAL_CACHE.get(mat_name) or bpy.data.materials.get(mat_name)
-        if mat is None or mat.node_tree is None:
+    carrel_s = resolved["carrel"]
+    main_s = max(resolved["fixtures"], resolved["ceiling"])
+    for mat in bpy.data.materials:
+        if not mat.name.startswith("lamp_glow") or mat.node_tree is None:
             continue
+        ms = carrel_s if mat.name.startswith("lamp_glow_stack") else main_s
         sw = mat.node_tree.nodes.get("LightPowerSwitch")
         if sw is not None:
-            if mat_name == "lamp_glow_stack":
-                sw.inputs["Fac"].default_value = 1.0 if ("carrel" in active) else 0.0
-            else:
-                sw.inputs["Fac"].default_value = 1.0 if ("fixtures" in active or is_on) else 0.0
+            sw.inputs["Fac"].default_value = min(1.0, ms)
+        for node in mat.node_tree.nodes:
+            if node.type == "EMISSION":
+                if "_base_str" not in node:
+                    node["_base_str"] = float(node.inputs["Strength"].default_value)
+                node.inputs["Strength"].default_value = float(node["_base_str"]) * max(0.0, ms * 0.85)
 
 
 # =============================================================================
@@ -1502,8 +1593,54 @@ def clear_scene() -> None:
     _MATERIAL_CACHE.clear()
 
 
+def update_cascade_horizon_for_sun(
+    scene: bpy.types.Scene,
+    sun_elev_rad: float,
+    star_boost: float = 1.0,
+) -> None:
+    """Modulate Cascade panorama, midnight-indigo night glow & emerging starfield with solar elevation."""
+    world = scene.world
+    if world is None or not world.use_nodes or world.node_tree is None:
+        return
+    nt = world.node_tree
+    bg_casc = nt.nodes.get("CascadePanorama")
+    n_tint = nt.nodes.get("CascadeTint")
+    bg_night = nt.nodes.get("NightSkyGlow")
+    bg_stars = nt.nodes.get("StarfieldBackground")
+
+    alt_deg = math.degrees(sun_elev_rad)
+
+    def _ss(e0: float, e1: float, x: float) -> float:
+        t = max(0.0, min(1.0, (x - e0) / max(1e-6, e1 - e0)))
+        return t * t * (3.0 - 2.0 * t)
+
+    day_t = _ss(-5.5, 20.0, alt_deg)
+    gold_t = _ss(-3.0, 6.0, alt_deg) * (1.0 - _ss(8.0, 22.0, alt_deg))
+    night_t = 1.0 - _ss(-9.5, -2.0, alt_deg)
+    star_t = (1.0 - _ss(-9.2, -2.6, alt_deg)) ** 1.45
+
+    if bg_casc is not None:
+        # Matches NishitaSky * WORLD_SKY_STRENGTH (~0.20) horizon radiance at midday (~2.35),
+        # settling gently into dark silhouette foothills after sunset.
+        strength = 0.006 + 0.034 * (1.0 - night_t) + 2.31 * day_t
+        bg_casc.inputs["Strength"].default_value = strength
+
+    if n_tint is not None:
+        # Crisp alpine daylight -> rose-gold alpenglow near sunrise/sunset -> deep indigo night
+        r = (0.18 + 0.10 * (1.0 - night_t) + 0.72 * day_t) + 0.16 * gold_t
+        g = (0.24 + 0.10 * (1.0 - night_t) + 0.66 * day_t) - 0.10 * gold_t
+        b = (0.42 + 0.10 * (1.0 - night_t) + 0.48 * day_t) - 0.24 * gold_t
+        n_tint.outputs[0].default_value = (r, g, b, 1.0)
+
+    if bg_night is not None:
+        bg_night.inputs["Strength"].default_value = 0.44 * night_t
+
+    if bg_stars is not None:
+        bg_stars.inputs["Strength"].default_value = max(0.0, float(star_boost)) * star_t
+
+
 def setup_world_sky(scene: bpy.types.Scene):
-    """Create Blender 5.2 MULTIPLE_SCATTERING Nishita physical sky world with below-horizon mist."""
+    """Create Blender 5.2 MULTIPLE_SCATTERING Nishita physical sky world with Cascade Mt. Hood horizon."""
     world = bpy.data.worlds.new("MountAngel_Sky")
     if world.node_tree is None:
         world.use_nodes = True
@@ -1530,48 +1667,384 @@ def setup_world_sky(scene: bpy.types.Scene):
     nt.links.new(sky.outputs["Color"], bg_sky.inputs["Color"])
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    tc.location = (-740, -160)
+    tc.location = (-1040, -160)
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    sep.location = (-540, -160)
+    sep.location = (-840, -160)
     nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
 
-    mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.location = (-340, -160)
-    mr.interpolation_type = "SMOOTHSTEP"
-    mr.clamp = True
-    mr.inputs["From Min"].default_value = -0.045
-    mr.inputs["From Max"].default_value = 0.006
-    mr.inputs["To Min"].default_value = 1.0
-    mr.inputs["To Max"].default_value = 0.0
-    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
-
     lp = nt.nodes.new("ShaderNodeLightPath")
-    lp.location = (-340, 340)
+    lp.location = (-420, 340)
 
-    cam_below = nt.nodes.new("ShaderNodeMath")
-    cam_below.operation = "MULTIPLY"
-    cam_below.location = (-80, -100)
-    nt.links.new(mr.outputs["Result"], cam_below.inputs[0])
-    nt.links.new(lp.outputs["Is Camera Ray"], cam_below.inputs[1])
+    # Visible to direct Camera rays AND Transmission rays (so Mt. Hood appears cleanly through glass windows!)
+    vis_ray = nt.nodes.new("ShaderNodeMath")
+    vis_ray.operation = "MAXIMUM"
+    vis_ray.location = (-200, 260)
+    nt.links.new(lp.outputs["Is Camera Ray"], vis_ray.inputs[0])
+    nt.links.new(lp.outputs["Is Transmission Ray"], vis_ray.inputs[1])
 
-    bg_mist = nt.nodes.new("ShaderNodeBackground")
-    bg_mist.name = "ValleyHorizonMist"
-    bg_mist.location = (-40, -280)
-    bg_mist.inputs["Color"].default_value = (0.64, 0.74, 0.84, 1.0)
-    bg_mist.inputs["Strength"].default_value = 1.65
+    pano_path = REPO_ROOT / "assets" / "cascade_horizon_band.png"
+    if pano_path.exists():
+        # Exact surveyed 360-deg Cascade Range & Mt. Hood horizon band (elev [-14 deg, +8 deg])
+        n_atan = nt.nodes.new("ShaderNodeMath")
+        n_atan.operation = "ARCTAN2"
+        n_atan.location = (-640, -80)
+        nt.links.new(sep.outputs["Y"], n_atan.inputs[0])
+        nt.links.new(sep.outputs["X"], n_atan.inputs[1])
 
-    mix_bg = nt.nodes.new("ShaderNodeMixShader")
-    mix_bg.location = (220, 40)
-    nt.links.new(cam_below.outputs["Value"], mix_bg.inputs["Fac"])
-    nt.links.new(bg_sky.outputs["Background"], mix_bg.inputs[1])
-    nt.links.new(bg_mist.outputs["Background"], mix_bg.inputs[2])
+        n_u = nt.nodes.new("ShaderNodeMapRange")
+        n_u.clamp = False
+        n_u.location = (-460, -80)
+        n_u.inputs["From Min"].default_value = -math.pi
+        n_u.inputs["From Max"].default_value = math.pi
+        n_u.inputs["To Min"].default_value = 0.0
+        n_u.inputs["To Max"].default_value = 1.0
+        nt.links.new(n_atan.outputs["Value"], n_u.inputs["Value"])
+
+        n_asin = nt.nodes.new("ShaderNodeMath")
+        n_asin.operation = "ARCSINE"
+        n_asin.location = (-640, -280)
+        nt.links.new(sep.outputs["Z"], n_asin.inputs[0])
+
+        n_v = nt.nodes.new("ShaderNodeMapRange")
+        n_v.clamp = True
+        n_v.location = (-460, -280)
+        n_v.inputs["From Min"].default_value = math.radians(-14.0)
+        n_v.inputs["From Max"].default_value = math.radians(8.0)
+        n_v.inputs["To Min"].default_value = 0.001
+        n_v.inputs["To Max"].default_value = 0.999
+        nt.links.new(n_asin.outputs["Value"], n_v.inputs["Value"])
+
+        n_uv = nt.nodes.new("ShaderNodeCombineXYZ")
+        n_uv.location = (-280, -180)
+        nt.links.new(n_u.outputs["Result"], n_uv.inputs["X"])
+        nt.links.new(n_v.outputs["Result"], n_uv.inputs["Y"])
+
+        img_node = nt.nodes.new("ShaderNodeTexImage")
+        img_node.name = "CascadeHorizonTex"
+        img_node.location = (-100, -260)
+        img_node.extension = "REPEAT"
+        img_node.interpolation = "Linear"
+        img = bpy.data.images.load(str(pano_path), check_existing=True)
+        img.colorspace_settings.name = "sRGB"
+        img_node.image = img
+        nt.links.new(n_uv.outputs["Vector"], img_node.inputs["Vector"])
+
+        n_tint = nt.nodes.new("ShaderNodeRGB")
+        n_tint.name = "CascadeTint"
+        n_tint.location = (-100, -520)
+        n_tint.outputs[0].default_value = (1.0, 1.0, 1.0, 1.0)
+
+        n_mul_col = nt.nodes.new("ShaderNodeMix")
+        n_mul_col.data_type = "RGBA"
+        n_mul_col.blend_type = "MULTIPLY"
+        n_mul_col.location = (160, -300)
+        n_mul_col.inputs["Factor"].default_value = 1.0
+        nt.links.new(img_node.outputs["Color"], n_mul_col.inputs[6])
+        nt.links.new(n_tint.outputs[0], n_mul_col.inputs[7])
+
+        bg_casc = nt.nodes.new("ShaderNodeBackground")
+        bg_casc.name = "CascadePanorama"
+        bg_casc.location = (360, -260)
+        bg_casc.inputs["Strength"].default_value = 1.95
+        nt.links.new(n_mul_col.outputs[2], bg_casc.inputs["Color"])
+
+        cam_mask = nt.nodes.new("ShaderNodeMath")
+        cam_mask.operation = "MULTIPLY"
+        cam_mask.location = (220, 40)
+        nt.links.new(img_node.outputs["Alpha"], cam_mask.inputs[0])
+        nt.links.new(vis_ray.outputs["Value"], cam_mask.inputs[1])
+
+        mix_bg = nt.nodes.new("ShaderNodeMixShader")
+        mix_bg.location = (560, 40)
+        nt.links.new(cam_mask.outputs["Value"], mix_bg.inputs["Fac"])
+        nt.links.new(bg_sky.outputs["Background"], mix_bg.inputs[1])
+        nt.links.new(bg_casc.outputs["Background"], mix_bg.inputs[2])
+        final_bg = mix_bg
+        pano_alpha_sock = img_node.outputs["Alpha"]
+    else:
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.location = (-340, -160)
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.clamp = True
+        mr.inputs["From Min"].default_value = -0.045
+        mr.inputs["From Max"].default_value = 0.006
+        mr.inputs["To Min"].default_value = 1.0
+        mr.inputs["To Max"].default_value = 0.0
+        nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+
+        cam_below = nt.nodes.new("ShaderNodeMath")
+        cam_below.operation = "MULTIPLY"
+        cam_below.location = (-80, -100)
+        nt.links.new(mr.outputs["Result"], cam_below.inputs[0])
+        nt.links.new(vis_ray.outputs["Value"], cam_below.inputs[1])
+
+        bg_mist = nt.nodes.new("ShaderNodeBackground")
+        bg_mist.name = "ValleyHorizonMist"
+        bg_mist.location = (-40, -280)
+        bg_mist.inputs["Color"].default_value = (0.64, 0.74, 0.84, 1.0)
+        bg_mist.inputs["Strength"].default_value = 1.65
+
+        mix_bg = nt.nodes.new("ShaderNodeMixShader")
+        mix_bg.location = (220, 40)
+        nt.links.new(cam_below.outputs["Value"], mix_bg.inputs["Fac"])
+        nt.links.new(bg_sky.outputs["Background"], mix_bg.inputs[1])
+        nt.links.new(bg_mist.outputs["Background"], mix_bg.inputs[2])
+        final_bg = mix_bg
+        pano_alpha_sock = None
+
+    # --- Velvet Midnight-Indigo Night Airglow & Two-Layer Procedural Astronomical Starfield ---
+    # Both default to Strength=0.0 during daylight (alt_deg > -2 deg) for zero daytime overhead.
+    n_night_z = nt.nodes.new("ShaderNodeMapRange")
+    n_night_z.clamp = True
+    n_night_z.interpolation_type = "SMOOTHSTEP"
+    n_night_z.inputs["From Min"].default_value = -0.02
+    n_night_z.inputs["From Max"].default_value = 0.48
+    n_night_z.inputs["To Min"].default_value = 0.0
+    n_night_z.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep.outputs["Z"], n_night_z.inputs["Value"])
+
+    n_night_ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr_n = n_night_ramp.color_ramp
+    cr_n.elements[0].position = 0.0
+    cr_n.elements[0].color = (0.032, 0.056, 0.122, 1.0)
+    cr_n.elements[1].position = 1.0
+    cr_n.elements[1].color = (0.003, 0.007, 0.024, 1.0)
+    el_mid = cr_n.elements.new(0.28)
+    el_mid.color = (0.011, 0.022, 0.058, 1.0)
+    nt.links.new(n_night_z.outputs["Result"], n_night_ramp.inputs["Fac"])
+
+    bg_night = nt.nodes.new("ShaderNodeBackground")
+    bg_night.name = "NightSkyGlow"
+    bg_night.inputs["Strength"].default_value = 0.0
+    nt.links.new(n_night_ramp.outputs["Color"], bg_night.inputs["Color"])
+
+    n_night_mask = nt.nodes.new("ShaderNodeMath")
+    n_night_mask.operation = "MULTIPLY"
+    nt.links.new(vis_ray.outputs["Value"], n_night_mask.inputs[0])
+    n_above_hor = nt.nodes.new("ShaderNodeMapRange")
+    n_above_hor.clamp = True
+    n_above_hor.interpolation_type = "SMOOTHSTEP"
+    n_above_hor.inputs["From Min"].default_value = -0.03
+    n_above_hor.inputs["From Max"].default_value = 0.04
+    n_above_hor.inputs["To Min"].default_value = 0.15
+    n_above_hor.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep.outputs["Z"], n_above_hor.inputs["Value"])
+    nt.links.new(n_above_hor.outputs["Result"], n_night_mask.inputs[1])
+
+    bg_zero = nt.nodes.new("ShaderNodeBackground")
+    bg_zero.inputs["Color"].default_value = (0.0, 0.0, 0.0, 1.0)
+    bg_zero.inputs["Strength"].default_value = 0.0
+
+    mix_night = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(n_night_mask.outputs["Value"], mix_night.inputs["Fac"])
+    nt.links.new(bg_zero.outputs["Background"], mix_night.inputs[1])
+    nt.links.new(bg_night.outputs["Background"], mix_night.inputs[2])
+
+    # Layer A: Hero 1st-2nd magnitude stars (spectral color-tinted, OIDN-stable 2-3 px QHD cores)
+    n_vor_hi = nt.nodes.new("ShaderNodeTexVoronoi")
+    n_vor_hi.voronoi_dimensions = "3D"
+    n_vor_hi.feature = "F1"
+    n_vor_hi.inputs["Scale"].default_value = 62.0
+    n_vor_hi.inputs["Randomness"].default_value = 1.0
+    nt.links.new(tc.outputs["Generated"], n_vor_hi.inputs["Vector"])
+
+    n_hi_d = nt.nodes.new("ShaderNodeMapRange")
+    n_hi_d.clamp = True
+    n_hi_d.interpolation_type = "SMOOTHSTEP"
+    n_hi_d.inputs["From Min"].default_value = 0.0
+    n_hi_d.inputs["From Max"].default_value = 0.062
+    n_hi_d.inputs["To Min"].default_value = 1.0
+    n_hi_d.inputs["To Max"].default_value = 0.0
+    nt.links.new(n_vor_hi.outputs["Distance"], n_hi_d.inputs["Value"])
+
+    n_hi_p = nt.nodes.new("ShaderNodeMath")
+    n_hi_p.operation = "POWER"
+    n_hi_p.inputs[1].default_value = 2.6
+    nt.links.new(n_hi_d.outputs["Result"], n_hi_p.inputs[0])
+
+    n_hi_sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(n_vor_hi.outputs["Color"], n_hi_sep.inputs["Color"])
+
+    n_hi_mag = nt.nodes.new("ShaderNodeMapRange")
+    n_hi_mag.clamp = True
+    n_hi_mag.inputs["From Min"].default_value = 0.72
+    n_hi_mag.inputs["From Max"].default_value = 0.99
+    n_hi_mag.inputs["To Min"].default_value = 0.0
+    n_hi_mag.inputs["To Max"].default_value = 5.5
+    nt.links.new(n_hi_sep.outputs["Red"], n_hi_mag.inputs["Value"])
+
+    n_hi_val = nt.nodes.new("ShaderNodeMath")
+    n_hi_val.operation = "MULTIPLY"
+    nt.links.new(n_hi_p.outputs["Value"], n_hi_val.inputs[0])
+    nt.links.new(n_hi_mag.outputs["Result"], n_hi_val.inputs[1])
+
+    n_star_temp = nt.nodes.new("ShaderNodeValToRGB")
+    cr_s = n_star_temp.color_ramp
+    cr_s.elements[0].position = 0.0
+    cr_s.elements[0].color = (0.68, 0.82, 1.00, 1.0)
+    cr_s.elements[1].position = 1.0
+    cr_s.elements[1].color = (1.00, 0.76, 0.50, 1.0)
+    el_s1 = cr_s.elements.new(0.48)
+    el_s1.color = (0.98, 0.98, 1.00, 1.0)
+    el_s2 = cr_s.elements.new(0.82)
+    el_s2.color = (1.00, 0.92, 0.76, 1.0)
+    nt.links.new(n_hi_sep.outputs["Green"], n_star_temp.inputs["Fac"])
+
+    n_hi_col = nt.nodes.new("ShaderNodeVectorMath")
+    n_hi_col.operation = "SCALE"
+    nt.links.new(n_star_temp.outputs["Color"], n_hi_col.inputs[0])
+    nt.links.new(n_hi_val.outputs["Value"], n_hi_col.inputs["Scale"])
+
+    # Layer B: Medium 3rd-4th magnitude field stars (offset 3D Voronoi sphere)
+    n_vec_off = nt.nodes.new("ShaderNodeVectorMath")
+    n_vec_off.operation = "ADD"
+    n_vec_off.inputs[1].default_value = (13.7, 29.3, 41.1)
+    nt.links.new(tc.outputs["Generated"], n_vec_off.inputs[0])
+
+    n_vor_md = nt.nodes.new("ShaderNodeTexVoronoi")
+    n_vor_md.voronoi_dimensions = "3D"
+    n_vor_md.feature = "F1"
+    n_vor_md.inputs["Scale"].default_value = 155.0
+    n_vor_md.inputs["Randomness"].default_value = 1.0
+    nt.links.new(n_vec_off.outputs["Vector"], n_vor_md.inputs["Vector"])
+
+    n_md_d = nt.nodes.new("ShaderNodeMapRange")
+    n_md_d.clamp = True
+    n_md_d.interpolation_type = "SMOOTHSTEP"
+    n_md_d.inputs["From Min"].default_value = 0.0
+    n_md_d.inputs["From Max"].default_value = 0.105
+    n_md_d.inputs["To Min"].default_value = 1.0
+    n_md_d.inputs["To Max"].default_value = 0.0
+    nt.links.new(n_vor_md.outputs["Distance"], n_md_d.inputs["Value"])
+
+    n_md_p = nt.nodes.new("ShaderNodeMath")
+    n_md_p.operation = "POWER"
+    n_md_p.inputs[1].default_value = 2.4
+    nt.links.new(n_md_d.outputs["Result"], n_md_p.inputs[0])
+
+    n_md_sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(n_vor_md.outputs["Color"], n_md_sep.inputs["Color"])
+
+    n_md_mag = nt.nodes.new("ShaderNodeMapRange")
+    n_md_mag.clamp = True
+    n_md_mag.inputs["From Min"].default_value = 0.58
+    n_md_mag.inputs["From Max"].default_value = 0.99
+    n_md_mag.inputs["To Min"].default_value = 0.0
+    n_md_mag.inputs["To Max"].default_value = 1.9
+    nt.links.new(n_md_sep.outputs["Red"], n_md_mag.inputs["Value"])
+
+    n_md_val = nt.nodes.new("ShaderNodeMath")
+    n_md_val.operation = "MULTIPLY"
+    nt.links.new(n_md_p.outputs["Value"], n_md_val.inputs[0])
+    nt.links.new(n_md_mag.outputs["Result"], n_md_val.inputs[1])
+
+    n_md_col = nt.nodes.new("ShaderNodeVectorMath")
+    n_md_col.operation = "SCALE"
+    n_md_col.inputs[0].default_value = (0.84, 0.90, 1.00)
+    nt.links.new(n_md_val.outputs["Value"], n_md_col.inputs["Scale"])
+
+    n_stars_sum = nt.nodes.new("ShaderNodeVectorMath")
+    n_stars_sum.operation = "ADD"
+    nt.links.new(n_hi_col.outputs["Vector"], n_stars_sum.inputs[0])
+    nt.links.new(n_md_col.outputs["Vector"], n_stars_sum.inputs[1])
+
+    # Atmospheric extinction mask (fade stars gently near the horizon & zero behind Cascade ridge)
+    n_star_elev = nt.nodes.new("ShaderNodeMapRange")
+    n_star_elev.clamp = True
+    n_star_elev.interpolation_type = "SMOOTHSTEP"
+    n_star_elev.inputs["From Min"].default_value = 0.015
+    n_star_elev.inputs["From Max"].default_value = 0.22
+    n_star_elev.inputs["To Min"].default_value = 0.0
+    n_star_elev.inputs["To Max"].default_value = 1.0
+    nt.links.new(sep.outputs["Z"], n_star_elev.inputs["Value"])
+
+    n_star_mask = nt.nodes.new("ShaderNodeMath")
+    n_star_mask.operation = "MULTIPLY"
+    nt.links.new(n_star_elev.outputs["Result"], n_star_mask.inputs[0])
+    nt.links.new(lp.outputs["Is Camera Ray"], n_star_mask.inputs[1])
+
+    if pano_alpha_sock is not None:
+        n_inv_a = nt.nodes.new("ShaderNodeMath")
+        n_inv_a.operation = "SUBTRACT"
+        n_inv_a.use_clamp = True
+        n_inv_a.inputs[0].default_value = 1.0
+        nt.links.new(pano_alpha_sock, n_inv_a.inputs[1])
+
+        n_star_mask2 = nt.nodes.new("ShaderNodeMath")
+        n_star_mask2.operation = "MULTIPLY"
+        nt.links.new(n_star_mask.outputs["Value"], n_star_mask2.inputs[0])
+        nt.links.new(n_inv_a.outputs["Value"], n_star_mask2.inputs[1])
+        star_mask_sock = n_star_mask2.outputs["Value"]
+    else:
+        star_mask_sock = n_star_mask.outputs["Value"]
+
+    n_stars_masked = nt.nodes.new("ShaderNodeVectorMath")
+    n_stars_masked.operation = "SCALE"
+    nt.links.new(n_stars_sum.outputs["Vector"], n_stars_masked.inputs[0])
+    nt.links.new(star_mask_sock, n_stars_masked.inputs["Scale"])
+
+    bg_stars = nt.nodes.new("ShaderNodeBackground")
+    bg_stars.name = "StarfieldBackground"
+    bg_stars.inputs["Strength"].default_value = 0.0
+    nt.links.new(n_stars_masked.outputs["Vector"], bg_stars.inputs["Color"])
+
+    add_night = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(final_bg.outputs["Shader"], add_night.inputs[0])
+    nt.links.new(mix_night.outputs["Shader"], add_night.inputs[1])
+
+    add_stars = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(add_night.outputs["Shader"], add_stars.inputs[0])
+    nt.links.new(bg_stars.outputs["Background"], add_stars.inputs[1])
 
     out = nt.nodes.new("ShaderNodeOutputWorld")
-    out.location = (440, 40)
-    nt.links.new(mix_bg.outputs["Shader"], out.inputs["Surface"])
+    out.location = (980, 40)
+    nt.links.new(add_stars.outputs["Shader"], out.inputs["Surface"])
 
     scene.world = world
     return (sky,), bg_sky
+
+
+def configure_cycles_device(scene: bpy.types.Scene, device: str = "auto") -> str:
+    """Configure Cycles compute device (`auto`, `optix`, `cuda`, or `cpu`).
+
+    When an NVIDIA GPU is detected, enables GPU-only execution (disabling CPU
+    tiles so the GPU is never stalled waiting on slower CPU threads) and turns
+    on GPU-accelerated OpenImageDenoise.
+    """
+    req = (device or "auto").strip().lower()
+    if req == "cpu":
+        scene.cycles.device = "CPU"
+        print("[cycles] Compute device: CPU (requested)", flush=True)
+        return "CPU"
+
+    backends = ("OPTIX", "CUDA") if req == "auto" else (req.upper(),)
+    try:
+        cycles_addon = bpy.context.preferences.addons.get("cycles")
+        cycles_prefs = cycles_addon.preferences if cycles_addon is not None else None
+    except (AttributeError, KeyError, RuntimeError, TypeError):
+        cycles_prefs = None
+
+    if cycles_prefs is not None:
+        for backend in backends:
+            try:
+                cycles_prefs.compute_device_type = backend
+                cycles_prefs.get_devices()
+                gpu_devs = [d for d in cycles_prefs.devices if d.type == backend]
+                if gpu_devs:
+                    for d in cycles_prefs.devices:
+                        d.use = d.type == backend
+                    scene.cycles.device = "GPU"
+                    with contextlib.suppress(AttributeError, TypeError, ValueError):
+                        scene.cycles.denoising_use_gpu = True
+                    names = ", ".join(d.name for d in gpu_devs)
+                    print(f"[cycles] Compute device: GPU ({backend}) -> {names}", flush=True)
+                    return backend
+            except (AttributeError, KeyError, RuntimeError, TypeError, ValueError) as exc:
+                print(f"[cycles] Backend {backend} unavailable: {exc}", flush=True)
+
+    scene.cycles.device = "CPU"
+    print(f"[cycles] Compute device: CPU (fallback from '{req}')", flush=True)
+    return "CPU"
 
 
 def configure_cycles(
@@ -1580,13 +2053,14 @@ def configure_cycles(
     height: int,
     samples: int,
     *,
+    device: str = "auto",
     adaptive_threshold: float = 0.035,
     diffuse_bounces: int = 6,
     max_bounces: int = 8,
     transparent_max_bounces: int = 32,
 ) -> None:
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    configure_cycles_device(scene, device=device)
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
     scene.cycles.adaptive_threshold = adaptive_threshold
@@ -1821,6 +2295,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Render Mount Angel Abbey Library in Blender 5.2 Cycles.")
     parser.add_argument("--shots", default="1,2,3,4", help="Comma-separated shot IDs (1..5)")
     parser.add_argument("--samples", type=int, default=64, help="Cycles max adaptive samples")
+    parser.add_argument("--device", default="auto", choices=["auto", "optix", "cuda", "cpu"], help="Cycles compute device")
     parser.add_argument("--width", type=int, default=1280, help="Render width in pixels")
     parser.add_argument("--height", type=int, default=720, help="Render height in pixels")
     parser.add_argument("--lights", default="day_all", choices=["on", "off", "day_all"], help="Interior artificial lighting mode")
@@ -1848,7 +2323,7 @@ def main() -> None:
 
     clear_scene()
     scene = bpy.context.scene
-    configure_cycles(scene, args.width, args.height, args.samples)
+    configure_cycles(scene, args.width, args.height, args.samples, device=args.device)
     sky_nodes, _ = setup_world_sky(scene)
 
     stats, lamp_instances = import_mount_angel_scene(scene, tree_mode=args.trees)

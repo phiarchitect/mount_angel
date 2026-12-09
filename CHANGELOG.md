@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.0] - 2026-12-08
+
+### Added
+- **Flagship 4m 16s QHD Blender 5.2 Cycles Film & Public YouTube Release** (`videos/unfolding_blender/`, `videos/playlists.json`):
+  - Completed and published **[Mount Angel Abbey Library: Unfolding Light & Craft | Alvar Aalto (1970)](https://youtu.be/t4DJ1-YpSw4)** (`2560×1440` QHD, strict `30/1` CFR, `7,680` exact frames / `256.000 s`, `48 kHz` stereo AAC) alongside companion 24-hour physical light studies for **[Summer Solstice (Jun 21)](https://youtu.be/dLhKemSDCCw)** and **[Winter Solstice (Dec 21)](https://youtu.be/bVKVGaQIJls)** in the public YouTube playlist [`PLayuoVMxHBKg`](https://www.youtube.com/playlist?list=PLayuoVMxHBKg).
+  - Choreographed all 8 architectural movements (`scene00_dawn_arrival` through `scene06_dusk_epilogue` plus 7 × 6s Act 5 Craft B-Roll vignettes `broll01..broll07`), complete with interactive `director.html`, exact-CFR single-pass release assembler (`assemble_film.py --tier master`), and YouTube metadata/chapters (`youtube.json`).
+- **64-Bar Benedictine Hours & Abbey Bells Choral/Chamber Score** (`videos/unfolding_blender/build_audio.py`, `abbey_bells.cfg`, `*/script.scr`):
+  - Composed a continuous `256.0 s` (`60 BPM`, `1 bar = 4.00 s`) D-modal choral, chamber, and cast-bronze cathedral-bell score pairing ear-verified acoustic soundfonts (`Sonatina_Symphonic_Orchestra.sf2`, `GeneralUser GS v1.471.sf2`, `KBH_Real_and_Swell_Choir.sf2`, `FluidR3_GM.sf2`) with sparse Argon III-C narration across all 8 movements (Lauds through Compline).
+- **184-Light Interior Engine, 9 PM Compline Lights-Out, Cascade Panorama & Procedural Starfield** (`scripts/render_blender_cycles.py`, `scripts/render_blender_video.py`, `scripts/build_cascade_panorama.py`, `assets/cascade_horizon_band.png`):
+  - Upgraded to `184` toggleable interior lights across 3 per-group dimmable collections (`ceiling`, `carrel`, `fixtures`) supporting smooth 3-wave 9:00 PM Compline lights-out dimming, surveyed `6144×768` 360° Cascade Range & Mt. Hood horizon band (`Mt. Hood`, `Mt. Jefferson`, `Mt. Adams`, `Mt. St. Helens`, `Three Sisters`), velvet midnight-indigo twilight glow, and a two-layer 3D Voronoi spectral starfield calibrated for OIDN-clean 2–3 px QHD stars.
+  - Added architectural section & structural unfolding FX engines (`scripts/blender_section_fx.py`, `scripts/blender_unfolding_fx.py`) plus hybrid remote GPU production tooling (`scripts/remote_render.sh` for Runpod RTX 6000 Ada + `scripts/colab_render_mountangel.ipynb` for parallel Google Colab L4 rendering).
+- **Alvar Aalto Cast-Bronze S-Curve Door Handles & Grid 4 Bilateral Symmetry** (`ingetrazo_3d/components/primitives.py`, `envelope_and_south_wing.py`, `south_wing_interiors.py`):
+  - Modeled sculptural cast-bronze S-curve pull handles with domed bronze fasteners mounted directly onto all 3 hinged entrance & vestibule doors (swinging cleanly on hinges in `scene01_entrance` and `broll01_door_handle`), and aligned Grid 4 into symmetric 5-bay bilateral glazing framing the control desk.
+
+---
+
 ## [0.11.0] - 2026-12-05
 
 ### Added

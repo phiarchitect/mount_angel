@@ -22,6 +22,7 @@ Attributes
 
    ingetrazo_3d.components.primitives.FT_TO_M
    ingetrazo_3d.components.primitives.MATERIALS
+   ingetrazo_3d.components.primitives.AALTO_PULL_CURVE_M
 
 
 Functions
@@ -55,6 +56,8 @@ Functions
    ingetrazo_3d.components.primitives.add_aalto_parapet_lamp
    ingetrazo_3d.components.primitives.add_aalto_linear_parapet_lamp
    ingetrazo_3d.components.primitives.add_counter_wall_bracket
+   ingetrazo_3d.components.primitives.add_aalto_door_pull_ft
+   ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft
    ingetrazo_3d.components.primitives.add_artek_stool_60
    ingetrazo_3d.components.primitives.add_artek_chair_69
    ingetrazo_3d.components.primitives.build_component_prototypes
@@ -215,6 +218,26 @@ Module Contents
      across the parapet top
    - Vertical tubular steel pipe riser standing on top of the lowered parapet cap (+0.655 -> +0.725 m)
      plus outer vertical standoff pipe rising up to hold the floating birch guard/lamp rail (+0.75 -> +0.86 m).
+
+
+.. py:data:: AALTO_PULL_CURVE_M
+   :type:  tuple[tuple[float, float, float], ...]
+   :value: ((0.006, 0.295, 0.0096), (0.017, 0.301, 0.0104), (0.032, 0.3, 0.011), (0.042, 0.289, 0.011),...
+
+
+.. py:function:: add_aalto_door_pull_ft(mesh, stile_inner_x_ft: float, door_y_ft: float, z_floor_m: float, *, wing_dir_x: int = -1, face_dir_y: int = -1, door_half_thick_ft: float = 0.1, with_lock_cylinder: bool = False, is_furniture: bool = False)
+
+   Alvar Aalto's sculptural cast-bronze Mount Angel entrance door pull (`20261120_121148/121159.jpg`):
+     - Vertical flat mounting flange on the dark-bronze stile with 3 round-head screws
+     - Vertical notched cast-bronze spine fin along the stile/glass boundary
+     - Swept asymmetric wing/harp grip bar projecting laterally over the door glass (`wing_dir_x`)
+       with bulbous upper thumb-knuckle, pinched waist, diagonal taper, and scalloped lower return
+     - Optional round satin-brass mortise lock cylinder centered on the stile 4.5" above the flange.
+
+
+.. py:function:: add_aalto_door_pushbar_ft(mesh, x_left_stile_ft: float, x_right_stile_ft: float, door_y_ft: float, z_floor_m: float, *, face_dir_y: int = 1, door_half_thick_ft: float = 0.1, is_furniture: bool = False)
+
+   Horizontal brushed-bronze panic push bar spanning the interior push face of glazed doors.
 
 
 .. py:function:: add_artek_stool_60(mesh, pt_ft: tuple[float, float], z_floor_m: float, rot_deg: float = 0.0, *, _baking_proto: bool = False)

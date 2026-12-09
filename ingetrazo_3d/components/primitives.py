@@ -61,6 +61,7 @@ MATERIALS: dict[str, dict] = {
     "hemlock_slat": {"color": (0.75, 0.55, 0.33), "roughness": 0.58, "metallic": 0.05},
     "louver_wood": {"color": (0.67, 0.47, 0.28), "roughness": 0.64, "metallic": 0.06},
     "black_linoleum": {"color": (0.14, 0.15, 0.17), "roughness": 0.48, "metallic": 0.08},
+    "aalto_bronze": {"color": (0.55, 0.43, 0.25), "roughness": 0.28, "metallic": 0.88},
     "brass": {"color": (0.82, 0.66, 0.31), "roughness": 0.28, "metallic": 0.86},
     "railing_bronze": {"color": (0.20, 0.19, 0.18), "roughness": 0.36, "metallic": 0.78},
     "lamp_shade": {"color": (0.98, 0.96, 0.90), "roughness": 0.30, "metallic": 0.12},
@@ -1367,6 +1368,253 @@ def add_counter_wall_bracket(
     if not _baking_proto:
         dir_deg = deg if seat_sign > 0 else (deg + 180.0)
         mark_web_instance(mesh, start_idx, "counter_wall_bracket", ox, oy, z_floor_m, math.radians(dir_deg))
+
+
+# =============================================================================
+# ALVAR AALTO CAST-BRONZE ENTRANCE DOOR PULL & PANIC PUSH BAR (MOUNT ANGEL)
+# =============================================================================
+
+# Canonical centerline samples `(u_m, w_m, rad_uw_m)` in local door-handle coordinates:
+#   u = lateral distance projecting OVER THE GLASS away from the stile inner edge (0..0.087 m)
+#   w = vertical height from base of handle (`z_floor + 0.885 m`) to top of upper knuckle (`+0.305 m`)
+# Calibrated directly from Nov 20, 2026 macro field-survey photos (`20261120_121148/121159.jpg`).
+AALTO_PULL_CURVE_M: tuple[tuple[float, float, float], ...] = (
+    (0.006, 0.295, 0.0096),  # emerges horizontally from top of vertical cast-bronze spine
+    (0.017, 0.301, 0.0104),  # upper knuckle crown
+    (0.032, 0.300, 0.0110),  # outer top curve of bulbous thumb-knuckle
+    (0.042, 0.289, 0.0110),  # outer apex of upper knuckle
+    (0.042, 0.274, 0.0102),  # underside of upper knuckle
+    (0.035, 0.256, 0.0086),  # signature Aalto pinched waist below thumb-knuckle
+    (0.039, 0.234, 0.0088),  # start of long diagonal downward sweep
+    (0.047, 0.204, 0.0090),
+    (0.056, 0.170, 0.0092),
+    (0.065, 0.134, 0.0095),
+    (0.074, 0.098, 0.0098),
+    (0.082, 0.066, 0.0102),  # lower flare over door glass
+    (0.087, 0.041, 0.0108),  # widest bottom outer reach (~3.4" over glass)
+    (0.083, 0.022, 0.0106),  # generous lower U-bend outer heel
+    (0.070, 0.011, 0.0100),
+    (0.052, 0.009, 0.0096),  # lower horizontal return
+    (0.034, 0.014, 0.0092),  # subtle Aalto concave underside scallop
+    (0.018, 0.014, 0.0092),
+    (0.006, 0.012, 0.0096),  # joins seamlessly into base of vertical cast-bronze spine
+)
+
+
+def add_aalto_door_pull_ft(
+    mesh,
+    stile_inner_x_ft: float,
+    door_y_ft: float,
+    z_floor_m: float,
+    *,
+    wing_dir_x: int = -1,
+    face_dir_y: int = -1,
+    door_half_thick_ft: float = 0.10,
+    with_lock_cylinder: bool = False,
+    is_furniture: bool = False,
+):
+    """
+    Alvar Aalto's sculptural cast-bronze Mount Angel entrance door pull (`20261120_121148/121159.jpg`):
+      - Vertical flat mounting flange on the dark-bronze stile with 3 round-head screws
+      - Vertical notched cast-bronze spine fin along the stile/glass boundary
+      - Swept asymmetric wing/harp grip bar projecting laterally over the door glass (`wing_dir_x`)
+        with bulbous upper thumb-knuckle, pinched waist, diagonal taper, and scalloped lower return
+      - Optional round satin-brass mortise lock cylinder centered on the stile 4.5" above the flange.
+    """
+    x0 = stile_inner_x_ft * FT_TO_M
+    y0 = (door_y_ft + face_dir_y * door_half_thick_ft) * FT_TO_M
+    z_bot = z_floor_m + 0.885
+    flip = (wing_dir_x * face_dir_y) < 0
+
+    bronze = {**MATERIALS["aalto_bronze"], "smooth": True}
+    bronze_flat = dict(MATERIALS["aalto_bronze"])
+    screw_mat = {**MATERIALS["railing_bronze"], "smooth": True}
+    brass = {**MATERIALS["brass"], "smooth": True}
+    dark = dict(MATERIALS["mullion_bronze"])
+    if is_furniture:
+        for m in (bronze, bronze_flat, screw_mat, brass, dark):
+            m["furniture"] = True
+
+    def _pt(u: float, v: float, w: float) -> tuple[float, float, float]:
+        return (x0 + wing_dir_x * u, y0 + face_dir_y * v, z_bot + w)
+
+    def _q(p0, p1, p2, p3, mat):
+        if flip:
+            add_quad(mesh, p0, p3, p2, p1, mat)
+        else:
+            add_quad(mesh, p0, p1, p2, p3, mat)
+
+    def _t(p0, p1, p2, mat):
+        if flip:
+            add_tri(mesh, p0, p2, p1, mat)
+        else:
+            add_tri(mesh, p0, p1, p2, mat)
+
+    def _lbox(u0: float, u1: float, v0: float, v1: float, w0: float, w1: float, mat):
+        a000 = _pt(u0, v0, w0)
+        a100 = _pt(u1, v0, w0)
+        a110 = _pt(u1, v1, w0)
+        a010 = _pt(u0, v1, w0)
+        a001 = _pt(u0, v0, w1)
+        a101 = _pt(u1, v0, w1)
+        a111 = _pt(u1, v1, w1)
+        a011 = _pt(u0, v1, w1)
+        _q(a000, a010, a110, a100, mat)  # -w
+        _q(a001, a101, a111, a011, mat)  # +w
+        _q(a000, a100, a101, a001, mat)  # -v
+        _q(a100, a110, a111, a101, mat)  # +u
+        _q(a110, a010, a011, a111, mat)  # +v
+        _q(a010, a000, a001, a011, mat)  # -u
+
+    def _ldisc_v(uc: float, wc: float, r: float, v0: float, v1: float, mat, sides: int = 12):
+        ring0 = []
+        ring1 = []
+        for k in range(sides):
+            ang = 2.0 * math.pi * k / sides
+            du = r * math.cos(ang)
+            dw = r * math.sin(ang)
+            ring0.append(_pt(uc + du, v0, wc + dw))
+            ring1.append(_pt(uc + du, v1, wc + dw))
+        c1 = _pt(uc, v1, wc)
+        for k in range(sides):
+            kn = (k + 1) % sides
+            _q(ring0[k], ring1[k], ring1[kn], ring0[kn], mat)
+            _t(c1, ring1[kn], ring1[k], mat)
+
+    # 1. Flat vertical mounting flange on dark-bronze stile + 3 domed mounting screws
+    _lbox(-0.032, 0.002, -0.002, 0.007, 0.004, 0.252, bronze_flat)
+    screw_dome = {**MATERIALS["aalto_bronze"], "smooth": True}
+    if is_furniture:
+        screw_dome["furniture"] = True
+    for w_scr in (0.022, 0.128, 0.234):
+        _ldisc_v(-0.017, w_scr, 0.0062, 0.006, 0.009, screw_mat, sides=12)
+        _ldisc_v(-0.017, w_scr, 0.0048, 0.0085, 0.012, screw_dome, sides=12)
+
+    # 2. Notched vertical cast-bronze spine wall along the stile/glass boundary
+    _lbox(0.000, 0.017, -0.002, 0.052, 0.000, 0.284, bronze_flat)
+    _lbox(0.000, 0.014, -0.002, 0.036, 0.284, 0.306, bronze_flat)
+
+    # 3. Sculptural asymmetric wing/harp grip bar (Catmull-Rom dense smooth sweep, heavy cast section)
+    ctrl = AALTO_PULL_CURVE_M
+    pts: list[tuple[float, float, float]] = []
+    n_ctrl = len(ctrl)
+    sub_steps = 2  # 2 sub-segments per span -> 37 smooth stations for zero macro faceting
+    for idx in range(n_ctrl - 1):
+        p0 = ctrl[max(0, idx - 1)]
+        p1 = ctrl[idx]
+        p2 = ctrl[idx + 1]
+        p3 = ctrl[min(n_ctrl - 1, idx + 2)]
+        k_max = sub_steps if idx < n_ctrl - 2 else sub_steps + 1
+        for ks in range(k_max):
+            s = ks / float(sub_steps)
+            s2 = s * s
+            s3 = s2 * s
+            vals = []
+            for d in range(3):
+                v = 0.5 * (
+                    (2.0 * p1[d])
+                    + (-p0[d] + p2[d]) * s
+                    + (2.0 * p0[d] - 5.0 * p1[d] + 4.0 * p2[d] - p3[d]) * s2
+                    + (-p0[d] + 3.0 * p1[d] - 3.0 * p2[d] + p3[d]) * s3
+                )
+                vals.append(v)
+            pts.append((vals[0], vals[1], vals[2] * 1.18))
+
+    n_pts = len(pts)
+    n_seg = 12
+    v_mid = 0.034
+    half_v = 0.0225
+
+    # Superellipse cross-section in local (normal_uw, dv) space
+    sec_angles = [2.0 * math.pi * k / n_seg for k in range(n_seg)]
+    sec_shape = []
+    for ang in sec_angles:
+        ca, sa = math.cos(ang), math.sin(ang)
+        # Soft squircle exponent (0.78) gives Aalto's crisp tactile cast-bronze grip crown
+        su = math.copysign(abs(ca) ** 0.78, ca)
+        sv = math.copysign(abs(sa) ** 0.78, sa)
+        sec_shape.append((su, sv))
+
+    rings: list[list[tuple[float, float, float]]] = []
+    for i, (cu, cw, ruw) in enumerate(pts):
+        if i == 0:
+            tu, tw = pts[1][0] - cu, pts[1][1] - cw
+        elif i == n_pts - 1:
+            tu, tw = cu - pts[i - 1][0], cw - pts[i - 1][1]
+        else:
+            tu, tw = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+        tlen = max(1e-9, math.hypot(tu, tw))
+        tu, tw = tu / tlen, tw / tlen
+        # In-plane normal pointing outward along (+tw, -tu)
+        nu, nw = tw, -tu
+        ring = []
+        for su, sv in sec_shape:
+            pu = cu + nu * (ruw * su)
+            pw = cw + nw * (ruw * su)
+            pv = v_mid + half_v * sv
+            ring.append(_pt(pu, pv, pw))
+        rings.append(ring)
+
+    for i in range(n_pts - 1):
+        r0 = rings[i]
+        r1 = rings[i + 1]
+        for k in range(n_seg):
+            kn = (k + 1) % n_seg
+            _q(r0[k], r0[kn], r1[kn], r1[k], bronze)
+
+    # Cap both ends cleanly inside the vertical bronze spine
+    c_start = _pt(pts[0][0], v_mid, pts[0][1])
+    c_end = _pt(pts[-1][0], v_mid, pts[-1][1])
+    for k in range(n_seg):
+        kn = (k + 1) % n_seg
+        _t(c_start, rings[0][kn], rings[0][k], bronze)
+        _t(c_end, rings[-1][k], rings[-1][kn], bronze)
+
+    # 4. Optional round satin-brass mortise lock cylinder centered on stile 4.5" above flange
+    if with_lock_cylinder:
+        u_lock, w_lock = -0.027, 0.375
+        _ldisc_v(u_lock, w_lock, 0.019, -0.002, 0.007, bronze_flat, sides=14)
+        _ldisc_v(u_lock, w_lock, 0.0135, 0.005, 0.0095, brass, sides=14)
+        _lbox(u_lock - 0.0014, u_lock + 0.0014, 0.0090, 0.0102, w_lock - 0.006, w_lock + 0.005, dark)
+
+
+def add_aalto_door_pushbar_ft(
+    mesh,
+    x_left_stile_ft: float,
+    x_right_stile_ft: float,
+    door_y_ft: float,
+    z_floor_m: float,
+    *,
+    face_dir_y: int = 1,
+    door_half_thick_ft: float = 0.10,
+    is_furniture: bool = False,
+):
+    """Horizontal brushed-bronze panic push bar spanning the interior push face of glazed doors."""
+    y_face = (door_y_ft + face_dir_y * door_half_thick_ft) * FT_TO_M
+    y_bar = y_face + face_dir_y * 0.056
+    z_bar = z_floor_m + 0.995
+    x0 = x_left_stile_ft * FT_TO_M
+    x1 = x_right_stile_ft * FT_TO_M
+    bronze = {**MATERIALS["aalto_bronze"], "smooth": True}
+    dark = dict(MATERIALS["mullion_bronze"])
+    if is_furniture:
+        bronze["furniture"] = True
+        dark["furniture"] = True
+
+    # Two slim vertical bronze mounting stanchions on left & right stiles
+    for xs in (x0, x1):
+        add_box_m(
+            mesh,
+            xs - 0.014,
+            min(y_face, y_bar),
+            z_bar - 0.036,
+            xs + 0.014,
+            max(y_face, y_bar),
+            z_bar + 0.036,
+            dark,
+        )
+    # Continuous horizontal round bronze push bar spanning glass width
+    add_polytube_m(mesh, [(x0, y_bar, z_bar), (x1, y_bar, z_bar)], 0.0125, bronze, sides=10)
 
 
 def add_artek_stool_60(

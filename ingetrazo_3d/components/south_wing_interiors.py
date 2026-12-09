@@ -51,6 +51,8 @@ from phiarchitect.mountangel.vectors import (
 from .aalto_bookcases import add_aalto_bookcase_ft
 from .primitives import (
     MATERIALS,
+    add_aalto_door_pull_ft,
+    add_aalto_door_pushbar_ft,
     add_arc_band_ft,
     add_cylinder_ft,
     add_extruded_polygon_ft,
@@ -129,7 +131,6 @@ def _add_glazed_vestibule_screen(mesh, z_lobby: float, z_head: float) -> None:
     """
     bronze = MATERIALS["mullion_bronze"]
     glass = MATERIALS["glass_clear"]
-    push_mat = _furn("brass")
     glow = _furn("lamp_glow", emissive=True)
     z_door_top = z_lobby + 2.13
     y_s = G.GRID_Y["2"]
@@ -183,14 +184,26 @@ def _add_glazed_vestibule_screen(mesh, z_lobby: float, z_head: float) -> None:
     for dx0, dx1 in door_spans:
         leaf_w = (dx1 - dx0) - 0.24
         cx = 0.5 * (dx0 + dx1)
-        add_oriented_box_ft(mesh, (cx, y_c), leaf_w, 0.20, 0.0, z_lobby + 0.035, z_lobby + 0.30, bronze)
+        x_stile_w = cx - leaf_w * 0.44
+        x_stile_e = cx + leaf_w * 0.44
+        add_oriented_box_ft(mesh, (cx, y_c), leaf_w, 0.20, 0.0, z_lobby + 0.035, z_lobby + 0.34, bronze)
         add_oriented_box_ft(mesh, (cx, y_c), leaf_w, 0.20, 0.0, z_door_top - 0.12, z_door_top, bronze)
-        add_oriented_box_ft(mesh, (cx - leaf_w * 0.44, y_c), 0.18, 0.20, 0.0, z_lobby + 0.30, z_door_top - 0.12, bronze)
-        add_oriented_box_ft(mesh, (cx + leaf_w * 0.44, y_c), 0.18, 0.20, 0.0, z_lobby + 0.30, z_door_top - 0.12, bronze)
-        add_oriented_box_ft(mesh, (cx, y_c), leaf_w - 0.38, 0.04, 0.0, z_lobby + 0.30, z_door_top - 0.12, glass)
-        # Signature Aalto curved bronze pull handle on right stile
-        add_oriented_box_ft(mesh, (cx + leaf_w * 0.34, y_c + 0.20), 0.10, 0.22, 0.0, z_lobby + 0.88, z_lobby + 1.24, push_mat)
-        add_oriented_box_ft(mesh, (cx + leaf_w * 0.34, y_c - 0.20), 0.10, 0.22, 0.0, z_lobby + 0.88, z_lobby + 1.24, push_mat)
+        add_oriented_box_ft(mesh, (x_stile_w, y_c), 0.18, 0.20, 0.0, z_lobby + 0.34, z_door_top - 0.12, bronze)
+        add_oriented_box_ft(mesh, (x_stile_e, y_c), 0.18, 0.20, 0.0, z_lobby + 0.34, z_door_top - 0.12, bronze)
+        add_oriented_box_ft(mesh, (cx, y_c), leaf_w - 0.38, 0.04, 0.0, z_lobby + 0.34, z_door_top - 0.12, glass)
+        # Back-to-back Alvar Aalto cast-bronze wing pulls on West latch stile (projecting East over glass,
+        # matching `20261120_121148/121150.jpg` — paired cleanly across the glass pane!)
+        for fdir in (-1, +1):
+            add_aalto_door_pull_ft(
+                mesh,
+                stile_inner_x_ft=x_stile_w + 0.09,
+                door_y_ft=y_c,
+                z_floor_m=z_lobby,
+                wing_dir_x=+1,
+                face_dir_y=fdir,
+                door_half_thick_ft=0.10,
+                with_lock_cylinder=False,
+            )
 
 
 # =============================================================================
@@ -200,18 +213,26 @@ def _add_glazed_vestibule_screen(mesh, z_lobby: float, z_head: float) -> None:
 def _add_grid4_lobby_entry_screen(mesh, z_lobby: float, z_head: float) -> None:
     """
     Full-width dark-bronze glazed storefront wall separating Main Lobby 317 from Entry Area 318
-    along Grid 4 (`Y = -21'-6"`, `X = -17.5..+16.5 ft`), plus Lobby-side sloped birch display vitrine.
+    along Grid 4 (`Y = -21'-6"`, `X = -17.5..+16.5 ft`), matching Nov 20, 2026 field-survey photos
+    (`20261120_121157`, `121159`, `121202`, `121206`):
+      - 5 structural transom bays centered symmetrically on `X = -0.50 ft`:
+        * Bay 1 (West outer):   Fixed sidelight + Door 1 (hinged West, pull East, panic bar inside)
+        * Bay 2 (West inner):   Fixed sidelight + Door 2 immediately LEFT of display case
+                                (hinged West, back-to-back Aalto bronze pulls + lock cylinder East)
+        * Bay 3 (Center 7.2'):  Wide fixed picture glass framing Control Counter behind the centered
+                                sloped birch rare-book display case (`vc_x = -0.50 ft`)
+        * Bay 4 (East inner):   Mirrored Door 3 immediately RIGHT of display case + Fixed sidelight
+        * Bay 5 (East outer):   Mirrored Door 4 + Fixed sidelight against East white-brick wall
     """
     bronze = MATERIALS["mullion_bronze"]
     glass = MATERIALS["glass_clear"]
-    brass = _furn("brass")
     birch = _furn("birch_wood")
     lino = _furn("black_linoleum")
 
     y_g4 = G.GRID_Y["4"]
-    x0, x1 = -17.5, 16.5
+    x0, x1 = -17.50, 16.50
     span_w = x1 - x0
-    x_mid = 0.5 * (x0 + x1)
+    x_mid = 0.5 * (x0 + x1)  # -0.50 ft
     z_door_top = z_lobby + 2.13
 
     # Continuous head, transom bar & threshold
@@ -219,41 +240,117 @@ def _add_grid4_lobby_entry_screen(mesh, z_lobby: float, z_head: float) -> None:
     add_oriented_box_ft(mesh, (x_mid, y_g4), span_w, 0.34, 0.0, z_door_top, z_door_top + 0.07, bronze)
     add_oriented_box_ft(mesh, (x_mid, y_g4), span_w, 0.34, 0.0, z_lobby, z_lobby + 0.035, bronze)
 
-    # 6 structural bays across 34.0 ft (Doors in bays 1, 2, 4, 5 per `LV-05/06/07`)
-    n_bays = 6
-    bay_w = span_w / n_bays
-    for k in range(n_bays + 1):
-        mx = x0 + k * bay_w
+    # 5 structural transom bays (4 full-height structural mullions + 2 wall jambs)
+    bay_edges = (-17.50, -10.80, -4.10, 3.10, 9.80, 16.50)
+    for mx in bay_edges:
         add_oriented_box_ft(mesh, (mx, y_g4), 0.28, 0.36, 0.0, z_lobby, z_head, bronze)
 
-    for b in range(n_bays):
-        bx = x0 + (b + 0.5) * bay_w
-        gw = bay_w - 0.30
+    for b in range(5):
+        bx0, bx1 = bay_edges[b], bay_edges[b + 1]
+        bx = 0.5 * (bx0 + bx1)
+        gw = (bx1 - bx0) - 0.28
         # Full-width clear upper transom glass
         add_oriented_box_ft(mesh, (bx, y_g4), gw, 0.05, 0.0, z_door_top + 0.07, z_head - 0.05, glass)
-        if b in (1, 3, 4):
-            # Glazed door bay (3'-2" door leaf + sidelight)
-            d_w = 3.10
-            d_cx = bx - 0.5 * (gw - d_w)
-            s_w = gw - d_w - 0.18
-            s_cx = bx + 0.5 * (gw - s_w)
-            add_oriented_box_ft(mesh, (d_cx + d_w * 0.5 + 0.09, y_g4), 0.18, 0.30, 0.0, z_lobby + 0.035, z_door_top, bronze)
-            add_oriented_box_ft(mesh, (d_cx, y_g4), d_w, 0.20, 0.0, z_lobby + 0.035, z_lobby + 0.30, bronze)
-            add_oriented_box_ft(mesh, (d_cx, y_g4), d_w, 0.20, 0.0, z_door_top - 0.12, z_door_top, bronze)
-            add_oriented_box_ft(mesh, (d_cx - d_w * 0.44, y_g4), 0.18, 0.20, 0.0, z_lobby + 0.30, z_door_top - 0.12, bronze)
-            add_oriented_box_ft(mesh, (d_cx + d_w * 0.44, y_g4), 0.18, 0.20, 0.0, z_lobby + 0.30, z_door_top - 0.12, bronze)
-            add_oriented_box_ft(mesh, (d_cx, y_g4), d_w - 0.38, 0.04, 0.0, z_lobby + 0.30, z_door_top - 0.12, glass)
-            add_oriented_box_ft(mesh, (d_cx + d_w * 0.35, y_g4 - 0.20), 0.10, 0.22, 0.0, z_lobby + 0.90, z_lobby + 1.24, brass)
-            if s_w > 0.25:
-                add_oriented_box_ft(mesh, (s_cx, y_g4), s_w, 0.22, 0.0, z_lobby + 0.035, z_lobby + 0.34, bronze)
-                add_oriented_box_ft(mesh, (s_cx, y_g4), s_w, 0.05, 0.0, z_lobby + 0.34, z_door_top, glass)
-        else:
-            # Fixed floor-to-transom glass panel over bronze kick base
-            add_oriented_box_ft(mesh, (bx, y_g4), gw, 0.22, 0.0, z_lobby + 0.035, z_lobby + 0.38, bronze)
-            add_oriented_box_ft(mesh, (bx, y_g4), gw, 0.05, 0.0, z_lobby + 0.38, z_door_top, glass)
 
-    # Freestanding sloped birch rare-book display case in Lobby center (`LV-05`, `LV-06`)
-    vc_x, vc_y = -2.8, y_g4 - 2.4
+    def _add_grid4_door_bay(
+        bx0: float,
+        bx1: float,
+        *,
+        door_on_right: bool,
+        with_lock: bool,
+        with_panic_bar: bool,
+    ) -> None:
+        """Build one Grid 4 bay with a 3.04 ft glazed door leaf + adjacent fixed sidelight."""
+        d_w = 3.04
+        sub_m = 0.20
+        inner_x0 = bx0 + 0.14
+        inner_x1 = bx1 - 0.14
+        if door_on_right:
+            # Sidelight on West (left), Door on East (right) — hinged West, Aalto pull on East stile
+            d_x1 = inner_x1
+            d_x0 = d_x1 - d_w
+            sm_x = d_x0 - 0.5 * sub_m
+            s_x0 = inner_x0
+            s_x1 = sm_x - 0.5 * sub_m
+            wing_dir = -1  # wing projects West (-X) over glass from East latch stile
+        else:
+            # Mirrored: Door on West (left), Sidelight on East (right) — hinged East, Aalto pull on West stile
+            d_x0 = inner_x0
+            d_x1 = d_x0 + d_w
+            sm_x = d_x1 + 0.5 * sub_m
+            s_x0 = sm_x + 0.5 * sub_m
+            s_x1 = inner_x1
+            wing_dir = +1  # wing projects East (+X) over glass from West latch stile
+
+        # Intermediate sub-mullion separating sidelight from door jamb
+        add_oriented_box_ft(mesh, (sm_x, y_g4), sub_m, 0.30, 0.0, z_lobby + 0.035, z_door_top, bronze)
+
+        # Fixed sidelight panel
+        s_w = s_x1 - s_x0
+        if s_w > 0.25:
+            s_cx = 0.5 * (s_x0 + s_x1)
+            add_oriented_box_ft(mesh, (s_cx, y_g4), s_w, 0.22, 0.0, z_lobby + 0.035, z_lobby + 0.38, bronze)
+            add_oriented_box_ft(mesh, (s_cx, y_g4), s_w, 0.05, 0.0, z_lobby + 0.38, z_door_top, glass)
+
+        # Glazed dark-bronze door leaf (exact kickplate, top rail, stiles & clear glass)
+        d_cx = 0.5 * (d_x0 + d_x1)
+        x_stile_w = d_cx - d_w * 0.44
+        x_stile_e = d_cx + d_w * 0.44
+        add_oriented_box_ft(mesh, (d_cx, y_g4), d_w, 0.20, 0.0, z_lobby + 0.035, z_lobby + 0.38, bronze)
+        add_oriented_box_ft(mesh, (d_cx, y_g4), d_w, 0.20, 0.0, z_door_top - 0.12, z_door_top, bronze)
+        add_oriented_box_ft(mesh, (x_stile_w, y_g4), 0.18, 0.20, 0.0, z_lobby + 0.38, z_door_top - 0.12, bronze)
+        add_oriented_box_ft(mesh, (x_stile_e, y_g4), 0.18, 0.20, 0.0, z_lobby + 0.38, z_door_top - 0.12, bronze)
+        add_oriented_box_ft(mesh, (d_cx, y_g4), d_w - 0.38, 0.04, 0.0, z_lobby + 0.38, z_door_top - 0.12, glass)
+
+        # Authentic Alvar Aalto cast-bronze wing pull on latch stile (Lobby -Y face, plus Entry +Y face on inner doors)
+        stile_inner_x = (x_stile_e - 0.09) if wing_dir == -1 else (x_stile_w + 0.09)
+        add_aalto_door_pull_ft(
+            mesh,
+            stile_inner_x_ft=stile_inner_x,
+            door_y_ft=y_g4,
+            z_floor_m=z_lobby,
+            wing_dir_x=wing_dir,
+            face_dir_y=-1,
+            door_half_thick_ft=0.10,
+            with_lock_cylinder=with_lock,
+        )
+        if with_panic_bar:
+            add_aalto_door_pushbar_ft(
+                mesh,
+                x_left_stile_ft=x_stile_w,
+                x_right_stile_ft=x_stile_e,
+                door_y_ft=y_g4,
+                z_floor_m=z_lobby,
+                face_dir_y=+1,
+                door_half_thick_ft=0.10,
+            )
+        else:
+            add_aalto_door_pull_ft(
+                mesh,
+                stile_inner_x_ft=stile_inner_x,
+                door_y_ft=y_g4,
+                z_floor_m=z_lobby,
+                wing_dir_x=wing_dir,
+                face_dir_y=+1,
+                door_half_thick_ft=0.10,
+                with_lock_cylinder=False,
+            )
+
+    # Bay 1 (West outer) & Bay 2 (West inner, left of display case)
+    _add_grid4_door_bay(-17.50, -10.80, door_on_right=True, with_lock=False, with_panic_bar=True)
+    _add_grid4_door_bay(-10.80, -4.10, door_on_right=True, with_lock=True, with_panic_bar=False)
+
+    # Bay 3 (Center wide fixed picture glass directly behind sloped birch display case)
+    c_w = (3.10 - (-4.10)) - 0.28
+    add_oriented_box_ft(mesh, (x_mid, y_g4), c_w, 0.22, 0.0, z_lobby + 0.035, z_lobby + 0.38, bronze)
+    add_oriented_box_ft(mesh, (x_mid, y_g4), c_w, 0.05, 0.0, z_lobby + 0.38, z_door_top, glass)
+
+    # Bay 4 (East inner, right of display case) & Bay 5 (East outer) — exact bilateral mirror
+    _add_grid4_door_bay(3.10, 9.80, door_on_right=False, with_lock=True, with_panic_bar=False)
+    _add_grid4_door_bay(9.80, 16.50, door_on_right=False, with_lock=False, with_panic_bar=True)
+
+    # Freestanding sloped birch rare-book display case centered dead-on Bay 3 (`LV-05`, `LV-06`, `20261120_121202.jpg`)
+    vc_x, vc_y = x_mid, y_g4 - 2.30
     for dx in (-2.5, 2.5):
         for dy in (-1.0, 1.0):
             add_oriented_box_ft(mesh, (vc_x + dx, vc_y + dy), 0.18, 0.18, 0.0, z_lobby, z_lobby + 0.88, birch)

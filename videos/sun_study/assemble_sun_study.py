@@ -111,7 +111,15 @@ def main() -> None:
     hours = [float(r["hour"]) for r in manifest]
     lights = [float(r.get("light_level", 0.0)) for r in manifest]
     doy = float(manifest[0].get("doy", 172.0))
-    raw_paths = [Path(r["raw_png"]) for r in manifest]
+    manifest_dir = args.manifest.resolve().parent
+    raw_paths: list[Path] = []
+    for r in manifest:
+        p = Path(r["raw_png"])
+        if not p.is_file():
+            rel_cand = manifest_dir / "raw" / p.name
+            if rel_cand.is_file():
+                p = rel_cand
+        raw_paths.append(p)
 
     first_im = Image.open(raw_paths[0]).convert("RGB")
     w, h = first_im.size
