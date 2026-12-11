@@ -33,7 +33,12 @@ Functions
 .. autoapisummary::
 
    ingetrazo_3d.components.site_terrain.natural_hillside_z_m
+   ingetrazo_3d.components.site_terrain.use_ground_z_fn
+   ingetrazo_3d.components.site_terrain.get_post_knox_spec
    ingetrazo_3d.components.site_terrain.build_site_terrain
+   ingetrazo_3d.components.site_terrain.build_library_sitework
+   ingetrazo_3d.components.site_terrain.build_campus_roads_and_walks
+   ingetrazo_3d.components.site_terrain.build_hero_campus_buildings
 
 
 Module Contents
@@ -48,5 +53,30 @@ Module Contents
    blending smoothly outward across the entire hilltop Quad plateau (-560..+580 x -480..+240 ft).
 
 
+.. py:function:: use_ground_z_fn(fn: collections.abc.Callable[[float, float], float] | None) -> collections.abc.Iterator[None]
+
+   Temporarily override the hillside ground elevation function for broad-site LiDAR builds.
+
+
+.. py:function:: get_post_knox_spec() -> tuple[float, float, float, list[tuple[float, float]], list[tuple[float, float]], float]
+
+   Return canonical Post-Knox Boiler House placement, roof elevation & hillside cut polygon (Ref-North ft).
+
+
 .. py:function:: build_site_terrain(scene)
+
+.. py:function:: build_library_sitework(mesh, *, ground_z_fn: collections.abc.Callable[[float, float], float] | None = None) -> None
+
+   Build Alvar Aalto Library sitework (South Plaza, West/East flank stairs & retaining walls).
+
+
+.. py:function:: build_campus_roads_and_walks(mesh, *, ground_z_fn: collections.abc.Callable[[float, float], float] | None = None, drape_quad_walks: bool = False) -> None
+
+   Build surveyed Abbey Drive, service drives & formal Quad walkways.
+
+
+.. py:function:: build_hero_campus_buildings(mesh, *, ground_z_fn: collections.abc.Callable[[float, float], float] | None = None, extend_abbey_press: bool = False) -> None
+
+   Build all 8 photo-matched Mount Angel Abbey hero campus buildings (LOD 2.5).
+
 

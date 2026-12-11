@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mount Angel Broad-Site — Live 60 fps WebGL2 Director App</title>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --panel: #151b23;
+      --border: #293341;
+      --ink: #eef2f6;
+      --muted: #93a1b2;
+      --accent: #e5a957;
+      --accent-soft: rgba(229, 169, 87, 0.16);
+      --green: #5bd98e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .title-wrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .title-wrap h1 { font-size: 0.94rem; font-weight: 600; margin: 0; white-space: nowrap; }
+    .title-wrap .sub { font-size: 0.77rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.ready { border-color: rgba(91, 217, 142, 0.45); color: var(--green); }
+    .badge.freefly { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .stage-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      position: relative;
+      background: #06080b;
+    }
+    .viewport-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      max-width: 100%;
+      max-height: 100%;
+      width: min(100%, calc((100vh - 205px) * 16 / 9));
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.60);
+    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .hud-overlay {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 78%;
+    }
+    .hud-pill {
+      background: rgba(11, 15, 22, 0.80);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+    .hud-beat { color: var(--accent); font-weight: 600; }
+    .hud-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: #cad5e2; }
+    .hud-tag {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      pointer-events: none;
+      background: rgba(11, 15, 22, 0.78);
+      border: 1px solid rgba(229, 169, 87, 0.35);
+      color: #fde68a;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 0.70rem;
+      letter-spacing: 0.03em;
+    }
+
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .controls-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    button, select {
+      background: #202833;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 0.77rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #121212; border-color: var(--accent); font-weight: 600; }
+    button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.80rem;
+      min-width: 112px;
+      text-align: center;
+    }
+    .scrubber { flex: 1; min-width: 180px; accent-color: var(--accent); cursor: pointer; }
+    .beats-row { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+    .beat-btn { font-size: 0.71rem; padding: 3px 8px; white-space: nowrap; border-radius: 4px; }
+    .beat-btn.current { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .grab-drawer {
+      display: none;
+      margin-top: 2px;
+      background: #0b0e13;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: #d8e3ef;
+      white-space: pre-wrap;
+      max-height: 112px;
+      overflow: auto;
+    }
+    .grab-drawer.open { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>Mount Angel Broad-Site Director</h1>
+      <span class="sub" id="sceneTitle">Loading Phase 2 GIS/LiDAR choreography...</span>
+    </div>
+    <div class="header-right">
+      <select id="sceneSelect" title="Switch outdoor broad-site motion.json">
+        <optgroup label="Phase 2 Broad-Site Outdoor Scenes">
+          <option value="scene00_dawn_arrival/motion_broad_site.json" selected>★ Scene 00 (Broad-Site) — Dawn Arrival &amp; Wide North Facade (40s)</option>
+          <option value="scene06_dusk_epilogue/motion.json">Scene 06 — Blue-Hour Lantern &amp; Starlight Epilogue (34s)</option>
+          <option value="scene04_sundome_transverse/motion.json">Scene 04 — North Full Sun Dome (28s)</option>
+        </optgroup>
+        <optgroup label="v1.0 Comparison (On Broad-Site Terrain)">
+          <option value="scene00_dawn_arrival/motion.json">Scene 00 (v1.0 Legacy Path) — Original 32s</option>
+        </optgroup>
+      </select>
+      <button id="valleyToggleBtn" class="active" type="button" title="Toggle 18 km Seamless Willamette Valley Horizon vs. Maquette Plinth">Valley: 18 km Seamless</button>
+      <button id="treesToggleBtn" class="active" type="button" title="Toggle 1,039 LiDAR &amp; Specimen Trees">Trees: 1,039</button>
+      <span class="badge" id="statusBadge">Loading WebGL2...</span>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <div class="viewport-box">
+      <iframe id="viewerFrame" src="../../docs/broad-site-3d.html?studio=1&hud=0&v=2"></iframe>
+      <div class="hud-overlay">
+        <div class="hud-pill">
+          <div class="hud-beat" id="hudBeat">—</div>
+          <div id="hudComment" style="color:#cbd5e1;font-size:0.72rem;">Waiting for 1 m DOGAMI LiDAR Butte &amp; 1,039 trees GPU upload...</div>
+        </div>
+        <div class="hud-pill hud-mono" id="hudTelemetry">eye=(—) | fov=— | sun=— | exp=—</div>
+      </div>
+      <div class="hud-tag">1 m DOGAMI LiDAR &middot; 18 km Valley &middot; 29 Buildings &middot; 1,039 Trees</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="controls-row">
+      <button id="playBtn" class="primary" type="button">▶ Play</button>
+      <button id="stepBackBtn" type="button" title="Step -0.5s (Left Arrow)">−0.5s</button>
+      <button id="stepFwdBtn" type="button" title="Step +0.5s (Right Arrow)">+0.5s</button>
+      <span class="time-readout" id="timeReadout">00.00 / 40.00s</span>
+      <input id="scrubber" class="scrubber" type="range" min="0" max="40" step="0.01" value="0" />
+      <select id="speedSelect" title="Playback speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2.0×</option>
+      </select>
+      <button id="freeFlyBtn" type="button" title="Pause spline and orbit / WASD-QE fly freely over the Butte">Free-Fly</button>
+      <button id="grabKfBtn" type="button" title="Copy current WebGL2 camera pose as ready-to-paste JSON keyframe">Grab Keyframe</button>
+      <button id="reloadBtn" type="button" title="Reload motion JSON from disk without restarting server">Reload JSON</button>
+    </div>
+    <div class="beats-row" id="beatsRow"></div>
+    <div class="grab-drawer" id="grabDrawer"></div>
+  </footer>
+
+  <script>
+    const M_TO_FT = 1.0 / 0.3048;
+
+    function prepareKeyframes(rawKfs) {
+      if (!Array.isArray(rawKfs) || rawKfs.length === 0) return [];
+      const kfs = rawKfs.map((k) => ({ ...k })).sort((a, b) => a.t - b.t);
+      for (let i = 1; i < kfs.length; i++) {
+        if (kfs[i].yaw !== undefined && kfs[i - 1].yaw !== undefined) {
+          let dy = kfs[i].yaw - kfs[i - 1].yaw;
+          while (dy > Math.PI) { kfs[i].yaw -= Math.PI * 2.0; dy -= Math.PI * 2.0; }
+          while (dy < -Math.PI) { kfs[i].yaw += Math.PI * 2.0; dy += Math.PI * 2.0; }
+        }
+      }
+      return kfs;
+    }
+
+    function evalPchip(ts, ys, t) {
+      const n = ts.length;
+      if (n === 0) return 0.0;
+      if (n === 1 || t <= ts[0]) return ys[0];
+      if (t >= ts[n - 1]) return ys[n - 1];
+      const h = new Array(n - 1);
+      const delta = new Array(n - 1);
+      for (let i = 0; i < n - 1; i++) {
+        h[i] = Math.max(1e-6, ts[i + 1] - ts[i]);
+        delta[i] = (ys[i + 1] - ys[i]) / h[i];
+      }
+      const m = new Array(n).fill(0.0);
+      if (n === 2) {
+        m[0] = m[1] = delta[0];
+      } else {
+        for (let i = 1; i < n - 1; i++) {
+          if (delta[i - 1] * delta[i] > 0.0) {
+            const w1 = 2.0 * h[i] + h[i - 1];
+            const w2 = h[i] + 2.0 * h[i - 1];
+            m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
+          }
+        }
+        let m0 = ((2.0 * h[0] + h[1]) * delta[0] - h[0] * delta[1]) / (h[0] + h[1]);
+        if (m0 * delta[0] <= 0.0) m0 = 0.0;
+        else if (delta[0] * delta[1] < 0.0 && Math.abs(m0) > Math.abs(3.0 * delta[0])) m0 = 3.0 * delta[0];
+        m[0] = m0;
+        let mn = ((2.0 * h[n - 2] + h[n - 3]) * delta[n - 2] - h[n - 2] * delta[n - 3]) / (h[n - 2] + h[n - 3]);
+        if (mn * delta[n - 2] <= 0.0) mn = 0.0;
+        else if (delta[n - 2] * delta[n - 3] < 0.0 && Math.abs(mn) > Math.abs(3.0 * delta[n - 2])) mn = 3.0 * delta[n - 2];
+        m[n - 1] = mn;
+      }
+      let seg = 0;
+      for (let i = 0; i < n - 1; i++) {
+        if (t >= ts[i] && t <= ts[i + 1]) { seg = i; break; }
+      }
+      const dt = h[seg];
+      const s = (t - ts[seg]) / dt;
+      const s2 = s * s, s3 = s2 * s;
+      return (2 * s3 - 3 * s2 + 1) * ys[seg] + (s3 - 2 * s2 + s) * dt * m[seg] +
+             (-2 * s3 + 3 * s2) * ys[seg + 1] + (s3 - s2) * dt * m[seg + 1];
+    }
+
+    function sampleNum(kfs, prop, fallback, t) {
+      const sub = kfs.filter((k) => typeof k[prop] === "number");
+      if (sub.length === 0) return fallback;
+      return evalPchip(sub.map((k) => k.t), sub.map((k) => k[prop]), t);
+    }
+
+    const frame = document.getElementById("viewerFrame");
+    const statusBadge = document.getElementById("statusBadge");
+    const sceneTitle = document.getElementById("sceneTitle");
+    const sceneSelect = document.getElementById("sceneSelect");
+    const valleyToggleBtn = document.getElementById("valleyToggleBtn");
+    const treesToggleBtn = document.getElementById("treesToggleBtn");
+    const playBtn = document.getElementById("playBtn");
+    const scrubber = document.getElementById("scrubber");
+    const timeReadout = document.getElementById("timeReadout");
+    const speedSelect = document.getElementById("speedSelect");
+    const freeFlyBtn = document.getElementById("freeFlyBtn");
+    const grabKfBtn = document.getElementById("grabKfBtn");
+    const reloadBtn = document.getElementById("reloadBtn");
+    const beatsRow = document.getElementById("beatsRow");
+    const grabDrawer = document.getElementById("grabDrawer");
+    const hudBeat = document.getElementById("hudBeat");
+    const hudComment = document.getElementById("hudComment");
+    const hudTelemetry = document.getElementById("hudTelemetry");
+
+    let studio = null;
+    let spec = null;
+    let kfs = [];
+    let duration = 40.0;
+    let tCur = 0.0;
+    let playing = false;
+    let freeFly = false;
+    let lastRaf = 0;
+    let seamlessOn = true;
+    let treesOn = true;
+
+    async function loadMotionJson(url) {
+      const resp = await fetch(url + "?nocache=" + Date.now());
+      if (!resp.ok) throw new Error("Failed to fetch " + url + " (" + resp.status + ")");
+      spec = await resp.json();
+      kfs = prepareKeyframes(spec.keyframes || []);
+      duration = Number(spec.duration_sec || (kfs.length ? kfs[kfs.length - 1].t : 40.0));
+      scrubber.max = String(duration);
+      tCur = Math.min(tCur, duration);
+      sceneTitle.textContent = spec.title || spec.prefix || url;
+
+      beatsRow.innerHTML = "";
+      kfs.forEach((k, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "beat-btn";
+        b.dataset.t = String(Number(k.t));
+        b.textContent = `${k.beat || ("KF " + (idx + 1))} (${Number(k.t).toFixed(1)}s)`;
+        b.title = k.comment || "";
+        b.addEventListener("click", () => {
+          setFreeFly(false);
+          playing = false;
+          playBtn.textContent = "▶ Play";
+          tCur = Number(k.t);
+          applyTime(tCur);
+        });
+        beatsRow.appendChild(b);
+      });
+      applyTime(tCur);
+    }
+
+    function setFreeFly(on) {
+      freeFly = on;
+      freeFlyBtn.classList.toggle("active", on);
+      if (on) {
+        playing = false;
+        playBtn.textContent = "▶ Play";
+        statusBadge.textContent = "Free-Fly (Drag / WASD+QE active)";
+        statusBadge.className = "badge freefly";
+      } else if (studio) {
+        statusBadge.textContent = "Broad-Site WebGL2 60 fps Ready";
+        statusBadge.className = "badge ready";
+      }
+    }
+
+    function applyTime(t) {
+      scrubber.value = String(t);
+      timeReadout.textContent = `${t.toFixed(2).padStart(5, "0")} / ${duration.toFixed(2)}s`;
+      if (!studio || kfs.length === 0) return;
+
+      const tx = sampleNum(kfs, "tx", 0, t);
+      const ty = sampleNum(kfs, "ty", 0, t);
+      const tz = sampleNum(kfs, "tz", 0, t);
+      const yaw = sampleNum(kfs, "yaw", 0, t);
+      const pitch = sampleNum(kfs, "pitch", 0, t);
+      const dist = sampleNum(kfs, "dist", 1.5, t);
+      const fov = sampleNum(kfs, "fov", 45, t);
+      const doy = sampleNum(kfs, "doy", 152, t);
+      const hour = sampleNum(kfs, "hour", 8.0, t);
+      const exp = sampleNum(kfs, "exposure", -1.2, t);
+
+      studio.setCamera({ target: [tx, ty, tz], yaw, pitch, dist, fov });
+      studio.setSun(doy, hour);
+
+      let activeIdx = 0;
+      for (let i = 0; i < kfs.length; i++) {
+        if (kfs[i].t <= t + 0.05) activeIdx = i;
+      }
+      const ak = kfs[activeIdx];
+      hudBeat.textContent = `${ak.beat || ("Beat " + (activeIdx + 1))}  ·  t = ${t.toFixed(2)}s`;
+      hudComment.textContent = ak.comment || "";
+      beatsRow.querySelectorAll(".beat-btn").forEach((el) => {
+        el.classList.toggle("current", Math.abs(parseFloat(el.dataset.t) - Number(ak.t)) < 0.02);
+      });
+
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const ex = tx + dist * cp * Math.cos(yaw);
+      const ey = ty + dist * cp * Math.sin(yaw);
+      const ez = tz + dist * sp;
+      const hh = Math.floor(hour), mm = Math.round((hour - hh) * 60);
+      hudTelemetry.textContent =
+        `eye=(${ex.toFixed(1)}, ${ey.toFixed(1)}, z=${ez.toFixed(1)}m | ${(ex * M_TO_FT).toFixed(0)}, ${(ey * M_TO_FT).toFixed(0)} ft) | ` +
+        `fov=${fov.toFixed(1)}° | ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} | exp=${exp >= 0 ? "+" : ""}${exp.toFixed(2)} EV`;
+    }
+
+    function tick(now) {
+      if (playing && !freeFly && studio) {
+        const dt = lastRaf ? Math.min(0.1, (now - lastRaf) / 1000.0) : 0;
+        const spd = parseFloat(speedSelect.value) || 1.0;
+        tCur += dt * spd;
+        if (tCur >= duration) {
+          tCur = duration;
+          playing = false;
+          playBtn.textContent = "▶ Play";
+        }
+        applyTime(tCur);
+      } else if (freeFly && studio) {
+        const c = studio.getCamera();
+        const cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+        const ex = c.target[0] + c.dist * cp * Math.cos(c.yaw);
+        const ey = c.target[1] + c.dist * cp * Math.sin(c.yaw);
+        const ez = c.target[2] + c.dist * sp;
+        hudTelemetry.textContent =
+          `FREE-FLY eye=(${ex.toFixed(1)}, ${ey.toFixed(1)}, z=${ez.toFixed(1)}m) | ` +
+          `look=(${c.target[0].toFixed(1)}, ${c.target[1].toFixed(1)}, ${c.target[2].toFixed(1)}m) | fov=${c.fov.toFixed(1)}°`;
+      }
+      lastRaf = now;
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      setFreeFly(false);
+      if (tCur >= duration - 0.02) tCur = 0.0;
+      playing = !playing;
+      playBtn.textContent = playing ? "⏸ Pause" : "▶ Play";
+    });
+    document.getElementById("stepBackBtn").addEventListener("click", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = Math.max(0, tCur - 0.5); applyTime(tCur);
+    });
+    document.getElementById("stepFwdBtn").addEventListener("click", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = Math.min(duration, tCur + 0.5); applyTime(tCur);
+    });
+    scrubber.addEventListener("input", () => {
+      setFreeFly(false); playing = false; playBtn.textContent = "▶ Play";
+      tCur = parseFloat(scrubber.value) || 0;
+      applyTime(tCur);
+    });
+    freeFlyBtn.addEventListener("click", () => setFreeFly(!freeFly));
+    valleyToggleBtn.addEventListener("click", () => {
+      seamlessOn = !seamlessOn;
+      valleyToggleBtn.classList.toggle("active", seamlessOn);
+      valleyToggleBtn.textContent = seamlessOn ? "Valley: 18 km Seamless" : "Valley: Maquette Plinth";
+      if (studio) studio.setSeamlessHorizon(seamlessOn);
+    });
+    treesToggleBtn.addEventListener("click", () => {
+      treesOn = !treesOn;
+      treesToggleBtn.classList.toggle("active", treesOn);
+      treesToggleBtn.textContent = treesOn ? "Trees: 1,039" : "Trees: Hidden";
+      if (studio) studio.setShowTrees(treesOn);
+    });
+    grabKfBtn.addEventListener("click", () => {
+      if (!studio) return;
+      const c = studio.getCamera();
+      const s = studio.getSun();
+      const kfObj = {
+        t: Number(tCur.toFixed(2)),
+        tx: Number(c.target[0].toFixed(4)),
+        ty: Number(c.target[1].toFixed(4)),
+        tz: Number(c.target[2].toFixed(4)),
+        yaw: Number(c.yaw.toFixed(5)),
+        pitch: Number(c.pitch.toFixed(5)),
+        dist: Number(c.dist.toFixed(3)),
+        fov: Number(c.fov.toFixed(1)),
+        doy: Number(s.doy.toFixed(0)),
+        hour: Number(s.hour.toFixed(2)),
+        exposure: -1.35,
+        beat: "Custom Beat",
+        comment: "Captured from Broad-Site Director Free-Fly"
+      };
+      const snippet = JSON.stringify(kfObj, null, 2);
+      grabDrawer.textContent = snippet;
+      grabDrawer.classList.add("open");
+      if (navigator.clipboard) navigator.clipboard.writeText(snippet).catch(() => {});
+    });
+    reloadBtn.addEventListener("click", () => loadMotionJson(sceneSelect.value));
+    sceneSelect.addEventListener("change", () => { tCur = 0; loadMotionJson(sceneSelect.value); });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "SELECT") {
+        e.preventDefault();
+        playBtn.click();
+      } else if (e.code === "ArrowLeft" && !freeFly) {
+        document.getElementById("stepBackBtn").click();
+      } else if (e.code === "ArrowRight" && !freeFly) {
+        document.getElementById("stepFwdBtn").click();
+      }
+    });
+
+    async function boot() {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("scene")) sceneSelect.value = qs.get("scene");
+      const deadline = Date.now() + 45000;
+      while (Date.now() < deadline) {
+        try {
+          const w = frame.contentWindow;
+          if (w && w.__mountAngelBroadStudio && w.__mountAngelBroadStudio.isLoaded()) {
+            studio = w.__mountAngelBroadStudio;
+            break;
+          }
+        } catch (_) {}
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      if (!studio) {
+        statusBadge.textContent = "Serve over HTTP (python3 -m http.server)";
+        hudComment.textContent = "Start a local HTTP server from repo root so same-origin iframe WebGL2 can load.";
+        return;
+      }
+      statusBadge.textContent = "Broad-Site WebGL2 60 fps Ready";
+      statusBadge.className = "badge ready";
+      await loadMotionJson(sceneSelect.value);
+      requestAnimationFrame(tick);
+    }
+    boot();
+  </script>
+</body>
+</html>

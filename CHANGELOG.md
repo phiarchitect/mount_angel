@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.0.0] - 2026-12-11
+
+### Added
+- **Phase 2 Broad-Site 1 m LiDAR Terrain & 29-Building Abbey Campus (`broad_site/`)**:
+  - Anchored the library onto exact Oregon Statewide Imagery Program (OSIP) and 1 m DOGAMI LiDAR terrain (`broad_site/geodesy.py`, `broad_site/terrain_valley.py`, `broad_site/campus_buildings.py`, `broad_site/broad_trees.py`), framed by a continuous Willamette Valley horizon apron, 29 calibrated Abbey hilltop buildings (including the Bell Tower and Abbey Church), and 1,039 instanced botanical trees.
+  - Exported the interactive Broad-Site WebGL2 viewer (`docsrc/_extra/broad-site-3d.html`, `docsrc/_extra/overlays/broad_site/`).
+- **Anti-Flicker Exterior PBR Shader Suite & Procedural 8× Books (`scripts/materials_pbr.py`, `scripts/render_blender_cycles.py`)**:
+  - Added multi-scale procedural roughness/bump/tint noise for buff brick, architectural concrete, standing-seam copper roofs, and interior millwork alongside v2 `8`-books/cluster procedural bookshelf geometry for close-up Cycles sweeps.
+- **Parallel Colab L4 & Runpod GPU Render Pipeline (`scripts/colab_dispatch.py`, `scripts/colab_render_broad_site_part{1,2}.ipynb`)**:
+  - Automated multi-GPU Colab shard orchestration and zero-popup `rclone` Drive syncing across L4, RTX PRO 6000 Blackwell, and RTX 4090/A100 compute tiers.
+- **Complete 5-Video Public YouTube Collection (`PLayuoVMxHBKg`) & English `.srt` Transcripts**:
+  - **#1** **[Mount Angel Abbey Library: Unfolding Light & Craft (Phase 2 Broad-Site) | Alvar Aalto (1970)](https://youtu.be/suuugY6VWkE)** (`4m 24s`, `264.000 s`, `7,920` QHD frames, seamless `00 -> 01` South Plaza approach, 3 Dawn Abbey Bell tolls + Argon III-C narration, Option A North Fan Facade thumbnail, `.srt` transcript). Legacy v1.0 flagship (`t4DJ1-YpSw4`) archived & unlisted (`ARCHIVE_V1_LEGACY.md`).
+  - **#2** **[Building Architecture From Code | Making Of](https://youtu.be/C6iBJJkGxqQ)** (`5m 06s`, `.srt` transcript, `videos/making_of/`).
+  - **#3 & #4** **[Summer Solstice](https://youtu.be/dLhKemSDCCw)** & **[Winter Solstice](https://youtu.be/bVKVGaQIJls)** 24-hour physical daylight studies with custom unstamped Summer Solstice noon playlist cover.
+  - **#5** **[12 Commits to Reality | Evolving Through Git](https://youtu.be/M5CRpGcLwO0)** (`1m 25s`, `videos/evolution/`, plus interactive scrubber `docsrc/_extra/evolution.html` & `docsrc/gallery/evolution.rst`).
+- **Master Post-Release Engineering Roadmap (`ROADMAP.md`)**:
+  - Documented next-phase projects covering Structural Steel Modeling (*Bones of Light*), Interior Lighting & Expanded Bookstack Audit, East Entrance Control Desk Audit, and the Interactive Photo-Match Calibrator App.
+
+### Fixed
+- **Cycles Alpha-Cutout Ray-Bounce & Lighting Continuity (`scripts/blender_unfolding_fx.py`, `scripts/blender_section_fx.py`, `videos/unfolding_blender/scene02_unfolding_genesis/`)**:
+  - Raised `transparent_max_bounces = 256` across both section and unfolding passes to eliminate stacked foliage/glass alpha blackouts across all QHD frames, tightened `scene03_section_longitudinal` camera push-in to the skylight cove & control desk, and unified the continuous `00 -> 01` Plaza camera seam.
+- **Scene 00 Audio Mix (`videos/unfolding_blender/scene00_dawn_arrival/build_broad_site_audio.py`)**:
+  - Mixed Dawn Argon III-C narration (`6.50 s`–`16.71 s`) cleanly over the 3-bell Lauds choral stem into the seamless `264.000 s` master audio track.
+
+---
+
 ## [1.0.0] - 2026-12-08
 
 ### Added

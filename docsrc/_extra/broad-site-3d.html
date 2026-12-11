@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mount Angel Broad-Site GIS/LiDAR Explorer — Alvar Aalto Library &amp; Willamette Valley</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #0b111c;
+      --panel: rgba(12, 18, 30, 0.84);
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    #glCanvas { width: 100vw; height: 100vh; display: block; cursor: grab; }
+    #glCanvas:active { cursor: grabbing; }
+    .hud-top {
+      position: fixed; top: 12px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: none; z-index: 10;
+    }
+    .brand {
+      pointer-events: auto; display: flex; align-items: center; gap: 10px;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      padding: 8px 14px; border-radius: 10px; text-decoration: none; color: var(--text);
+    }
+    .brand-title { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; }
+    .quick-bar {
+      pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      padding: 6px; border-radius: 10px;
+    }
+    .btn {
+      background: rgba(30, 41, 59, 0.72); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 7px; font-size: 0.78rem; cursor: pointer; font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: rgba(51, 65, 85, 0.85); }
+    .btn.active { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.75); color: #fde68a; }
+    .side {
+      position: fixed; top: 68px; left: 14px; width: 286px; max-height: calc(100vh - 84px);
+      overflow-y: auto; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 12px; padding: 12px; z-index: 10;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .heading { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .presets { display: flex; flex-direction: column; gap: 5px; }
+    .presets .btn { text-align: left; width: 100%; }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+    .slider-hdr { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
+    .slider-hdr strong { color: #fde68a; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .stat-box { font-size: 0.72rem; color: var(--muted); line-height: 1.5; border-top: 1px solid var(--border); padding-top: 8px; }
+    .loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(11, 17, 28, 0.92); z-index: 50; font-size: 0.95rem; letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="glCanvas"></canvas>
+  <div class="loading" id="loadingBanner">Loading 1 m DOGAMI LiDAR Butte, 18 km Willamette Valley Apron, 29 Buildings &amp; 1,039 Trees&hellip;</div>
+
+  <header class="hud-top">
+    <a class="brand" href="library-3d.html" title="Return to Legacy Library Interior/Section Viewer">
+      <div>
+        <span class="brand-title">Mount Angel Broad-Site GIS/LiDAR</span>
+        <span class="brand-sub">1 m DOGAMI Butte &middot; 18 km Willamette Valley &middot; 29 Buildings &middot; 1,039 Trees</span>
+      </div>
+    </a>
+    <div class="quick-bar">
+      <button id="horizonModeBtn" class="btn active" type="button" title="Toggle Seamless 18 km Valley Horizon vs. Architectural Maquette Plinth">Valley Horizon: Seamless</button>
+      <button id="treesBtn" class="btn active" type="button">Trees: 1,039</button>
+      <button id="playSunBtn" class="btn" type="button">&#9654; Solar Sweep</button>
+      <a class="btn" href="library-3d.html" style="text-decoration:none;">Interior Viewer &rarr;</a>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div>
+      <div class="heading">Broad-Site Vantage Points</div>
+      <div class="presets" id="presetList"></div>
+    </div>
+    <div>
+      <div class="heading">Solar Ephemeris (45.06&deg; N &middot; +26.81&deg; NNE)</div>
+      <div class="slider-row">
+        <div class="slider-hdr"><span>Solar Hour</span><strong id="hourVal">08:20 AM</strong></div>
+        <input type="range" id="hourSlider" min="5.2" max="20.2" step="0.05" value="8.35" />
+      </div>
+      <div class="slider-row">
+        <div class="slider-hdr"><span>Valley Mist Density</span><strong id="mistVal">100%</strong></div>
+        <input type="range" id="mistSlider" min="0" max="1.6" step="0.05" value="1.0" />
+      </div>
+    </div>
+    <div class="stat-box" id="statBox">
+      Left-drag: Orbit &middot; Right-drag / Shift-drag: Pan &middot; Wheel: Zoom<br/>
+      Datum: EPSG:26910 (517682.6, 4989408.3) &middot; NAVD88 147.54 m
+    </div>
+  </aside>
+
+  <script>
+  (() => {
+    const BASE = "overlays/broad_site/";
+    const LAT_RAD = 45.0579 * Math.PI / 180;
+    const REF_N_RAD = 26.81 * Math.PI / 180;
+
+    const PRESETS = [
+      { id: "aerial",   label: "1. Full 18 km Butte & Valley Aerial", target: [35, -25, -22],  yaw: -2.35, pitch: 0.44, dist: 820, fov: 46, hour: 8.35 },
+      { id: "plaza",    label: "2. Library South Forecourt & Plaza",  target: [-2, -14, 0.5],  yaw: -2.05, pitch: 0.18, dist: 56,  fov: 46, hour: 9.50 },
+      { id: "quad",     label: "3. Abbey Quad & 110-ft Bell Tower",   target: [46, -56, 6.5],  yaw: -2.84, pitch: 0.08, dist: 92,  fov: 48, hour: 15.50 },
+      { id: "dawn",     label: "4. Valley Floor Dawn Lookup",         target: [8, 6, -14],     yaw: 1.38,  pitch: 0.02, dist: 430, fov: 38, hour: 6.15 },
+      { id: "brewery",  label: "5. East Ridge & Benedictine Brewery", target: [340, -165, -22],yaw: -1.95, pitch: 0.30, dist: 240, fov: 46, hour: 10.50 },
+      { id: "north",    label: "6. North Escarpment & Mt. Hood Vista",target: [0, 32, -8],     yaw: -1.55, pitch: 0.14, dist: 165, fov: 50, hour: 7.50 }
+    ];
+
+    const state = {
+      target: [...PRESETS[0].target], yaw: PRESETS[0].yaw, pitch: PRESETS[0].pitch,
+      dist: PRESETS[0].dist, fov: PRESETS[0].fov, hour: PRESETS[0].hour, doy: 172,
+      seamlessHorizon: true, showTrees: true, playSun: false, mistScale: 1.0
+    };
+
+    const canvas = document.getElementById("glCanvas");
+    const gl = canvas.getContext("webgl2", { antialias: true, powerPreference: "high-performance" });
+    if (!gl) { document.getElementById("loadingBanner").textContent = "WebGL2 is required for the Broad-Site Explorer."; return; }
+
+    function solarDir(doy, hour) {
+      const decl = (23.44 * Math.PI / 180) * Math.sin(2 * Math.PI * (doy - 81) / 365);
+      const ha = ((hour - 12) * 15) * Math.PI / 180;
+      const e = -Math.cos(decl) * Math.sin(ha);
+      const n = Math.cos(LAT_RAD) * Math.sin(decl) - Math.sin(LAT_RAD) * Math.cos(decl) * Math.cos(ha);
+      const u = Math.sin(LAT_RAD) * Math.sin(decl) + Math.cos(LAT_RAD) * Math.cos(decl) * Math.cos(ha);
+      const sx = e * Math.cos(REF_N_RAD) - n * Math.sin(REF_N_RAD);
+      const sy = e * Math.sin(REF_N_RAD) + n * Math.cos(REF_N_RAD);
+      return [sx, sy, u];
+    }
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    function link(vs, fs) {
+      const p = gl.createProgram();
+      gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      return p;
+    }
+
+    const FOG_GLSL = `
+      vec3 applyAerialMist(vec3 col, vec3 wPos, vec3 eyePos, vec3 horizonCol, float mistScale, float extraFade) {
+        float dist = length(wPos - eyePos);
+        float dHaze = (1.0 - exp(-max(0.0, dist - 170.0) / 3900.0)) * 0.90;
+        float basin = smoothstep(-16.0, -92.0, wPos.z) * smoothstep(210.0, 1850.0, dist) * 0.28;
+        float f = clamp(max(dHaze, extraFade) + basin * (1.0 - max(dHaze, extraFade)), 0.0, 1.0) * clamp(mistScale, 0.0, 1.6);
+        return mix(col, horizonCol, clamp(f, 0.0, 1.0));
+      }
+    `;
+
+    // 1. Procedural Sky + Willamette Horizon + Cascade Silhouette Shader
+    const skyProg = link(
+      `#version 300 es
+       out vec2 vUV;
+       void main(){
+         vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+         vUV = p * 0.5 + 0.5;
+         gl_Position = vec4(p, 0.9999, 1.0);
+       }`,
+      `#version 300 es
+       precision highp float;
+       in vec2 vUV; out vec4 fragColor;
+       uniform mat4 uInvVP; uniform vec3 uEye, uSunDir, uHorizonCol, uZenithCol; uniform float uSeamless;
+       void main(){
+         vec4 ndc = vec4(vUV * 2.0 - 1.0, 1.0, 1.0);
+         vec4 wp = uInvVP * ndc;
+         vec3 ray = normalize(wp.xyz / wp.w - uEye);
+         float elev = degrees(asin(clamp(ray.z, -1.0, 1.0)));
+         float dayT = smoothstep(-5.0, 18.0, degrees(asin(clamp(uSunDir.z, -1.0, 1.0))));
+         vec3 sky = mix(uHorizonCol, uZenithCol, pow(clamp(elev / 58.0, 0.0, 1.0), 0.65));
+         float sunDot = max(0.0, dot(ray, normalize(uSunDir)));
+         sky += vec3(1.0, 0.85, 0.62) * pow(sunDot, 160.0) * 0.85 * dayT;
+         // Gentle Cascade mountain silhouette on Eastern/NE horizon (Mt. Hood peak around az ~ +24 deg model)
+         float az = atan(ray.x, ray.y);
+         float ridge = 1.4 + 0.8 * sin(az * 5.0 + 0.6) + 0.45 * cos(az * 13.0) + 2.3 * exp(-pow((az - 0.52) / 0.14, 2.0));
+         if (elev >= 0.0 && elev < ridge && uSeamless > 0.5) {
+           vec3 mtnCol = mix(uHorizonCol, vec3(0.45, 0.53, 0.64) * (0.25 + 0.75 * dayT), 0.35);
+           sky = mix(mtnCol, sky, smoothstep(ridge - 0.12, ridge + 0.08, elev));
+         }
+         vec3 below = (uSeamless > 0.5)
+           ? mix(uHorizonCol, vec3(0.24, 0.30, 0.25) * (0.25 + 0.75 * dayT), smoothstep(0.0, -18.0, elev))
+           : vec3(0.06, 0.09, 0.14);
+         vec3 col = elev >= 0.0 ? sky : below;
+         fragColor = vec4(col, 1.0);
+       }`
+    );
+
+    // 2. Butte Dual-Ortho Terrain Shader
+    const butteProg = link(
+      `#version 300 es
+       layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
+       layout(location=2) in vec2 aUvE; layout(location=3) in vec2 aUvO; layout(location=4) in float aW;
+       uniform mat4 uVP;
+       out vec3 vPos, vNrm; out vec2 vUvE, vUvO; out float vW;
+       void main(){ vPos = aPos; vNrm = aNrm; vUvE = aUvE; vUvO = aUvO; vW = aW; gl_Position = uVP * vec4(aPos, 1.0); }`,
+      `#version 300 es
+       precision highp float;
+       in vec3 vPos, vNrm; in vec2 vUvE, vUvO; in float vW; out vec4 fragColor;
+       uniform sampler2D uTexEsri, uTexOsip;
+       uniform vec3 uSunDir, uEye, uHorizonCol; uniform float uMistScale;
+       ${FOG_GLSL}
+       void main(){
+         vec3 cE = texture(uTexEsri, vec2(vUvE.x, 1.0 - vUvE.y)).rgb;
+         vec3 cO = texture(uTexOsip, vec2(vUvO.x, 1.0 - vUvO.y)).rgb;
+         vec3 alb = mix(cE, cO, clamp(vW, 0.0, 1.0));
+         float ndl = max(0.0, dot(normalize(vNrm), normalize(uSunDir)));
+         float dayT = smoothstep(-4.0, 16.0, degrees(asin(clamp(uSunDir.z, -1.0, 1.0))));
+         vec3 lit = alb * (0.28 + 0.82 * ndl * dayT);
+         lit = applyAerialMist(lit, vPos, uEye, uHorizonCol, uMistScale, 0.0);
+         fragColor = vec4(lit, 1.0);
+       }`
+    );
+
+    // 3. Seamless 18 km Valley Apron Shader (Marion County section-line mosaic -> Horizon Mist)
+    const apronProg = link(
+      `#version 300 es
+       layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
+       layout(location=2) in vec3 aRgb; layout(location=3) in float aRingT;
+       uniform mat4 uVP;
+       out vec3 vPos, vNrm, vRgb; out float vT;
+       void main(){ vPos = aPos; vNrm = aNrm; vRgb = aRgb; vT = aRingT; gl_Position = uVP * vec4(aPos, 1.0); }`,
+      `#version 300 es
+       precision highp float;
+       in vec3 vPos, vNrm, vRgb; in float vT; out vec4 fragColor;
+       uniform vec3 uSunDir, uEye, uHorizonCol; uniform float uMistScale;
+       ${FOG_GLSL}
+       float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+       void main(){
+         float c = cos(-0.4679), s = sin(-0.4679);
+         vec2 p = vec2(vPos.x * c - vPos.y * s, vPos.x * s + vPos.y * c) * 0.0024;
+         float h = hash21(floor(p));
+         vec3 f0 = vec3(0.24, 0.34, 0.21), f1 = vec3(0.36, 0.43, 0.27), f2 = vec3(0.49, 0.46, 0.32), f3 = vec3(0.18, 0.26, 0.17);
+         vec3 patchCol = h < 0.25 ? f3 : (h < 0.55 ? f0 : (h < 0.80 ? f1 : f2));
+         vec3 alb = mix(vRgb, patchCol, smoothstep(0.0, 0.09, vT));
+         float ndl = max(0.0, dot(normalize(vNrm), normalize(uSunDir)));
+         float dayT = smoothstep(-4.0, 16.0, degrees(asin(clamp(uSunDir.z, -1.0, 1.0))));
+         vec3 lit = alb * (0.28 + 0.82 * ndl * dayT);
+         float rimFade = smoothstep(0.45, 0.94, vT);
+         lit = applyAerialMist(lit, vPos, uEye, uHorizonCol, uMistScale, rimFade);
+         fragColor = vec4(lit, 1.0);
+       }`
+    );
+
+    // 4. Architecture (Library + All 29 Campus & Valley Buildings + Roads) Shader
+    const archProg = link(
+      `#version 300 es
+       layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec4 aCol;
+       uniform mat4 uVP;
+       out vec3 vPos, vNrm; out vec4 vCol;
+       void main(){ vPos = aPos; vNrm = aNrm; vCol = aCol; gl_Position = uVP * vec4(aPos, 1.0); }`,
+      `#version 300 es
+       precision highp float;
+       in vec3 vPos, vNrm; in vec4 vCol; out vec4 fragColor;
+       uniform vec3 uSunDir, uEye, uHorizonCol; uniform float uMistScale;
+       ${FOG_GLSL}
+       void main(){
+         vec3 n = normalize(vNrm);
+         float ndl = max(0.0, dot(n, normalize(uSunDir)));
+         float hemi = 0.5 + 0.5 * n.z;
+         float dayT = smoothstep(-4.0, 16.0, degrees(asin(clamp(uSunDir.z, -1.0, 1.0))));
+         vec3 lit = vCol.rgb * (0.26 + 0.14 * hemi + 0.80 * ndl * dayT);
+         lit = applyAerialMist(lit, vPos, uEye, uHorizonCol, uMistScale, 0.0);
+         fragColor = vec4(lit, clamp(vCol.a, 0.35, 1.0));
+       }`
+    );
+
+    // 5. Hardware-Instanced 1,039 Trees Shader
+    const treeProg = link(
+      `#version 300 es
+       layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in float aPart;
+       layout(location=3) in vec4 iPosR; layout(location=4) in vec2 iHSp;
+       uniform mat4 uVP;
+       out vec3 vPos, vNrm, vCol;
+       void main(){
+         float r = iPosR.w, h = iHSp.x; int sp = int(iHSp.y + 0.5);
+         vec3 lp = vec3(aPos.x * r, aPos.y * r, aPos.z * h);
+         vec3 wp = iPosR.xyz + lp;
+         vPos = wp; vNrm = aNrm;
+         if (aPart < 0.5) {
+           vCol = (sp == 0) ? vec3(0.32, 0.19, 0.13) : vec3(0.24, 0.19, 0.15);
+         } else {
+           vec3 c = vec3(0.14, 0.25, 0.14);
+           if (sp == 0) c = vec3(0.16, 0.28, 0.16);
+           else if (sp == 1) c = vec3(0.18, 0.30, 0.24);
+           else if (sp == 2) c = vec3(0.32, 0.16, 0.16);
+           else if (sp == 3) c = vec3(0.25, 0.34, 0.17);
+           vCol = c * (0.85 + 0.25 * aPos.z);
+         }
+         gl_Position = uVP * vec4(wp, 1.0);
+       }`,
+      `#version 300 es
+       precision highp float;
+       in vec3 vPos, vNrm, vCol; out vec4 fragColor;
+       uniform vec3 uSunDir, uEye, uHorizonCol; uniform float uMistScale;
+       ${FOG_GLSL}
+       void main(){
+         float ndl = max(0.0, dot(normalize(vNrm), normalize(uSunDir)));
+         float dayT = smoothstep(-4.0, 16.0, degrees(asin(clamp(uSunDir.z, -1.0, 1.0))));
+         vec3 lit = vCol * (0.28 + 0.78 * ndl * dayT);
+         lit = applyAerialMist(lit, vPos, uEye, uHorizonCol, uMistScale, 0.0);
+         fragColor = vec4(lit, 1.0);
+       }`
+    );
+
+    // Matrix utilities
+    function mat4Perspective(fovRad, aspect, near, far) {
+      const f = 1 / Math.tan(fovRad / 2), nf = 1 / (near - far);
+      return new Float32Array([f / aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+    }
+    function mat4LookAt(eye, tgt, up) {
+      let zx = eye[0]-tgt[0], zy = eye[1]-tgt[1], zz = eye[2]-tgt[2];
+      let zl = Math.hypot(zx, zy, zz) || 1; zx/=zl; zy/=zl; zz/=zl;
+      let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+      let xl = Math.hypot(xx, xy, xz) || 1; xx/=xl; xy/=xl; xz/=xl;
+      const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+      return new Float32Array([
+        xx, yx, zx, 0,  xy, yy, zy, 0,  xz, yz, zz, 0,
+        -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1
+      ]);
+    }
+    function mat4Mul(a, b) {
+      const o = new Float32Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+        o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+      }
+      return o;
+    }
+    function mat4Invert(m) {
+      const inv = new Float32Array(16);
+      const a00=m[0],a01=m[1],a02=m[2],a03=m[3],a10=m[4],a11=m[5],a12=m[6],a13=m[7],a20=m[8],a21=m[9],a22=m[10],a23=m[11],a30=m[12],a31=m[13],a32=m[14],a33=m[15];
+      const b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,b04=a01*a13-a03*a11,b05=a02*a13-a03*a12;
+      const b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;
+      let det = b00*b11 - b01*b10 + b02*b09 + b03*b08 - b04*b07 + b05*b06;
+      if (!det) return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+      det = 1 / det;
+      inv[0]=(a11*b11-a12*b10+a13*b09)*det; inv[1]=(a02*b10-a01*b11-a03*b09)*det; inv[2]=(a31*b05-a32*b04+a33*b03)*det; inv[3]=(a22*b04-a21*b05-a23*b03)*det;
+      inv[4]=(a12*b08-a10*b11-a13*b07)*det; inv[5]=(a00*b11-a02*b08+a03*b07)*det; inv[6]=(a32*b02-a30*b05-a33*b01)*det; inv[7]=(a20*b05-a22*b02+a23*b01)*det;
+      inv[8]=(a10*b10-a11*b08+a13*b06)*det; inv[9]=(a01*b08-a00*b10-a03*b06)*det; inv[10]=(a30*b04-a31*b02+a33*b00)*det; inv[11]=(a21*b02-a20*b04-a23*b00)*det;
+      inv[12]=(a11*b07-a10*b09-a12*b06)*det; inv[13]=(a00*b09-a01*b07+a02*b06)*det; inv[14]=(a31*b01-a30*b03-a32*b00)*det; inv[15]=(a20*b03-a21*b01+a22*b00)*det;
+      return inv;
+    }
+
+    // Build stylized 3-tier conifer/canopy prototype mesh for hardware instancing (1,039 trees at 60fps!)
+    function buildTreeUnitMesh() {
+      const v = [];
+      function addCone(z0, z1, r0, r1, sides, part) {
+        for (let i = 0; i < sides; i++) {
+          const a0 = (i / sides) * Math.PI * 2, a1 = ((i + 1) / sides) * Math.PI * 2;
+          const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+          const p00 = [c0*r0, s0*r0, z0], p10 = [c1*r0, s1*r0, z0], p11 = [c1*r1, s1*r1, z1], p01 = [c0*r1, s0*r1, z1];
+          const n0 = [c0, s0, 0.35], n1 = [c1, s1, 0.35];
+          v.push(...p00,...n0,part, ...p10,...n1,part, ...p11,...n1,part, ...p00,...n0,part, ...p11,...n1,part, ...p01,...n0,part);
+        }
+      }
+      addCone(-0.08, 0.55, 0.16, 0.06, 6, 0.0);
+      addCone(0.18, 0.52, 1.05, 0.28, 7, 1.0);
+      addCone(0.42, 0.78, 0.85, 0.18, 7, 1.0);
+      addCone(0.68, 1.00, 0.56, 0.02, 7, 1.0);
+      return new Float32Array(v);
+    }
+
+    async function loadTexture(url) {
+      const img = new Image(); img.crossOrigin = "anonymous"; img.src = url;
+      await img.decode();
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return tex;
+    }
+
+    let scene = null;
+    async function initScene() {
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      const bust = isLocal ? `?v=${Date.now()}` : "";
+      const fOpts = isLocal ? { cache: "no-store" } : { cache: "no-cache" };
+      const man = await (await fetch(BASE + "manifest.json" + bust, fOpts)).json();
+      const assetBust = `?tris=${man.arch_tris || 0}${isLocal ? "&t=" + Date.now() : ""}`;
+      const [bBuf, aBuf, archBuf, treesData, texEsri, texOsip] = await Promise.all([
+        fetch(BASE + man.butte_bin + assetBust, fOpts).then(r => r.arrayBuffer()),
+        fetch(BASE + man.apron_bin + assetBust, fOpts).then(r => r.arrayBuffer()),
+        fetch(BASE + man.arch_bin + assetBust, fOpts).then(r => r.arrayBuffer()),
+        fetch(BASE + man.trees_json + assetBust, fOpts).then(r => r.json()),
+        loadTexture(BASE + man.esri_jpg),
+        loadTexture(BASE + man.osip_jpg)
+      ]);
+
+      // Butte VAO
+      const bDv = new DataView(bBuf), bNv = bDv.getUint32(0, true), bNi = bDv.getUint32(4, true);
+      const bVao = gl.createVertexArray(); gl.bindVertexArray(bVao);
+      const bVb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bVb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bBuf, 8, bNv * 11), gl.STATIC_DRAW);
+      const bIb = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bIb);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(bBuf, 8 + bNv * 44, bNi), gl.STATIC_DRAW);
+      const bStr = 44;
+      [[0,3,0],[1,3,12],[2,2,24],[3,2,32],[4,1,40]].forEach(([loc,sz,off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, bStr, off); });
+
+      // Apron VAO
+      const aDv = new DataView(aBuf), aNv = aDv.getUint32(0, true), aNi = aDv.getUint32(4, true);
+      const aVao = gl.createVertexArray(); gl.bindVertexArray(aVao);
+      const aVb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, aVb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(aBuf, 8, aNv * 10), gl.STATIC_DRAW);
+      const aIb = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, aIb);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(aBuf, 8 + aNv * 40, aNi), gl.STATIC_DRAW);
+      [[0,3,0],[1,3,12],[2,3,24],[3,1,36]].forEach(([loc,sz,off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 40, off); });
+
+      // Architecture VAO
+      const archNv = new DataView(archBuf).getUint32(0, true);
+      const archVao = gl.createVertexArray(); gl.bindVertexArray(archVao);
+      const archVb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, archVb);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(archBuf, 4, archNv * 10), gl.STATIC_DRAW);
+      [[0,3,0],[1,3,12],[2,4,24]].forEach(([loc,sz,off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 40, off); });
+
+      // Instanced Trees VAO
+      const tMesh = buildTreeUnitMesh();
+      const tRows = treesData.trees;
+      const iData = new Float32Array(tRows.length * 6);
+      tRows.forEach((tr, idx) => { iData.set(tr, idx * 6); });
+      const tVao = gl.createVertexArray(); gl.bindVertexArray(tVao);
+      const tVb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tVb);
+      gl.bufferData(gl.ARRAY_BUFFER, tMesh, gl.STATIC_DRAW);
+      [[0,3,0],[1,3,12],[2,1,24]].forEach(([loc,sz,off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 28, off); });
+      const tIb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tIb);
+      gl.bufferData(gl.ARRAY_BUFFER, iData, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 24, 0); gl.vertexAttribDivisor(3, 1);
+      gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 2, gl.FLOAT, false, 24, 16); gl.vertexAttribDivisor(4, 1);
+
+      scene = { bVao, bNi, aVao, aNi, archVao, archNv, tVao, tMeshVerts: tMesh.length / 7, tCount: tRows.length, texEsri, texOsip };
+      document.getElementById("loadingBanner").style.display = "none";
+    }
+
+    // Orbit/Pan/Zoom pointer controls
+    let dragMode = 0, lastX = 0, lastY = 0;
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+    canvas.addEventListener("pointerdown", e => {
+      canvas.setPointerCapture(e.pointerId);
+      dragMode = (e.button === 2 || e.shiftKey) ? 2 : 1;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!dragMode) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (dragMode === 1) {
+        state.yaw -= dx * 0.0055;
+        state.pitch = Math.max(-0.35, Math.min(1.48, state.pitch + dy * 0.0055));
+      } else {
+        const s = state.dist * 0.0014;
+        const rx = -Math.sin(state.yaw), ry = Math.cos(state.yaw);
+        state.target[0] -= rx * dx * s; state.target[1] -= ry * dx * s;
+        state.target[2] += dy * s;
+      }
+    });
+    canvas.addEventListener("pointerup", () => { dragMode = 0; });
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      state.dist = Math.max(12, Math.min(3500, state.dist * Math.exp(e.deltaY * 0.0012)));
+    }, { passive: false });
+
+    // HUD wiring
+    const presetList = document.getElementById("presetList");
+    PRESETS.forEach((p, idx) => {
+      const b = document.createElement("button");
+      b.className = "btn" + (idx === 0 ? " active" : "");
+      b.textContent = p.label;
+      b.onclick = () => {
+        Object.assign(state, { target: [...p.target], yaw: p.yaw, pitch: p.pitch, dist: p.dist, fov: p.fov, hour: p.hour });
+        document.getElementById("hourSlider").value = p.hour;
+        updateHourLabel();
+        presetList.querySelectorAll(".btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+      };
+      presetList.appendChild(b);
+    });
+
+    const hourSlider = document.getElementById("hourSlider");
+    const hourVal = document.getElementById("hourVal");
+    function updateHourLabel() {
+      const h = Math.floor(state.hour), m = Math.round((state.hour - h) * 60);
+      const ap = h >= 12 ? "PM" : "AM", hh = ((h + 11) % 12) + 1;
+      hourVal.textContent = `${String(hh).padStart(2,"0")}:${String(m).padStart(2,"0")} ${ap}`;
+    }
+    hourSlider.oninput = () => { state.hour = parseFloat(hourSlider.value); updateHourLabel(); };
+
+    const mistSlider = document.getElementById("mistSlider");
+    mistSlider.oninput = () => {
+      state.mistScale = parseFloat(mistSlider.value);
+      document.getElementById("mistVal").textContent = `${Math.round(state.mistScale * 100)}%`;
+    };
+
+    const horizonBtn = document.getElementById("horizonModeBtn");
+    horizonBtn.onclick = () => {
+      state.seamlessHorizon = !state.seamlessHorizon;
+      horizonBtn.classList.toggle("active", state.seamlessHorizon);
+      horizonBtn.textContent = state.seamlessHorizon ? "Valley Horizon: Seamless" : "Valley Horizon: Maquette Plinth";
+    };
+    const treesBtn = document.getElementById("treesBtn");
+    treesBtn.onclick = () => {
+      state.showTrees = !state.showTrees;
+      treesBtn.classList.toggle("active", state.showTrees);
+      treesBtn.textContent = state.showTrees ? "Trees: 1,039" : "Trees: Hidden";
+    };
+    const playSunBtn = document.getElementById("playSunBtn");
+    playSunBtn.onclick = () => {
+      state.playSun = !state.playSun;
+      playSunBtn.classList.toggle("active", state.playSun);
+      playSunBtn.textContent = state.playSun ? "|| Pause Sun" : "▶ Solar Sweep";
+    };
+
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("hud") === "0" || qs.get("studio") === "1") {
+      const topEl = document.querySelector(".hud-top");
+      const sideEl = document.querySelector(".side");
+      if (topEl) topEl.style.display = "none";
+      if (sideEl) sideEl.style.display = "none";
+    }
+
+    // Smooth WASD + Q/E keyboard flight for Director Free-Fly mode
+    const keysHeld = new Set();
+    window.addEventListener("keydown", (e) => { keysHeld.add(e.code); });
+    window.addEventListener("keyup", (e) => { keysHeld.delete(e.code); });
+
+    // Expose live studio bridge for `videos/unfolding_blender/director_broad_site.html`
+    window.__mountAngelBroadStudio = {
+      isLoaded: () => Boolean(scene),
+      setCamera: (c) => {
+        if (c.target) state.target = [c.target[0], c.target[1], c.target[2]];
+        if (typeof c.yaw === "number") state.yaw = c.yaw;
+        if (typeof c.pitch === "number") state.pitch = c.pitch;
+        if (typeof c.dist === "number") state.dist = c.dist;
+        if (typeof c.fov === "number") state.fov = c.fov;
+      },
+      getCamera: () => ({
+        target: [...state.target],
+        yaw: state.yaw,
+        pitch: state.pitch,
+        dist: state.dist,
+        fov: state.fov
+      }),
+      setSun: (doy, hour) => { state.doy = doy; state.hour = hour; },
+      getSun: () => ({ doy: state.doy, hour: state.hour }),
+      setSeamlessHorizon: (on) => { state.seamlessHorizon = Boolean(on); },
+      setShowTrees: (on) => { state.showTrees = Boolean(on); },
+      setMistScale: (v) => { state.mistScale = Number(v); }
+    };
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let lastT = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+      if (keysHeld.size > 0) {
+        const spd = Math.max(8, state.dist * 0.45) * dt;
+        const fx = -Math.cos(state.yaw), fy = -Math.sin(state.yaw);
+        const rx = -fy, ry = fx;
+        if (keysHeld.has("KeyW")) { state.target[0] += fx * spd; state.target[1] += fy * spd; }
+        if (keysHeld.has("KeyS")) { state.target[0] -= fx * spd; state.target[1] -= fy * spd; }
+        if (keysHeld.has("KeyD")) { state.target[0] += rx * spd; state.target[1] += ry * spd; }
+        if (keysHeld.has("KeyA")) { state.target[0] -= rx * spd; state.target[1] -= ry * spd; }
+        if (keysHeld.has("KeyE")) { state.target[2] += spd * 0.7; }
+        if (keysHeld.has("KeyQ")) { state.target[2] -= spd * 0.7; }
+      }
+      if (state.playSun) {
+        state.hour = 5.2 + ((state.hour - 5.2 + dt * 0.65) % 15.0);
+        hourSlider.value = state.hour; updateHourLabel();
+      }
+      if (scene) {
+        const sun = solarDir(state.doy, state.hour);
+        const altDeg = Math.asin(Math.max(-1, Math.min(1, sun[2]))) * 180 / Math.PI;
+        const dayT = Math.max(0, Math.min(1, (altDeg + 4) / 22));
+        const goldT = Math.max(0, Math.min(1, (altDeg + 2) / 9)) * (1 - Math.max(0, Math.min(1, (altDeg - 8) / 16)));
+        const horizonCol = [
+          0.12 + 0.66 * dayT + 0.18 * goldT,
+          0.16 + 0.67 * dayT + 0.02 * goldT,
+          0.28 + 0.60 * dayT - 0.16 * goldT
+        ];
+        const zenithCol = [0.04 + 0.24 * dayT, 0.08 + 0.44 * dayT, 0.20 + 0.66 * dayT];
+
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        const eye = [
+          state.target[0] + state.dist * cp * Math.cos(state.yaw),
+          state.target[1] + state.dist * cp * Math.sin(state.yaw),
+          state.target[2] + state.dist * sp
+        ];
+        const proj = mat4Perspective(state.fov * Math.PI / 180, canvas.width / Math.max(1, canvas.height), 0.15, 28000);
+        const view = mat4LookAt(eye, state.target, [0, 0, 1]);
+        const vp = mat4Mul(proj, view);
+        const invVP = mat4Invert(vp);
+        const effMist = state.seamlessHorizon ? state.mistScale : 0.0;
+
+        gl.clearColor(horizonCol[0], horizonCol[1], horizonCol[2], 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // Sky pass
+        gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(skyProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(skyProg, "uInvVP"), false, invVP);
+        gl.uniform3fv(gl.getUniformLocation(skyProg, "uEye"), eye);
+        gl.uniform3fv(gl.getUniformLocation(skyProg, "uSunDir"), sun);
+        gl.uniform3fv(gl.getUniformLocation(skyProg, "uHorizonCol"), horizonCol);
+        gl.uniform3fv(gl.getUniformLocation(skyProg, "uZenithCol"), zenithCol);
+        gl.uniform1f(gl.getUniformLocation(skyProg, "uSeamless"), state.seamlessHorizon ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LESS);
+
+        // Butte terrain
+        gl.useProgram(butteProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(butteProg, "uVP"), false, vp);
+        gl.uniform3fv(gl.getUniformLocation(butteProg, "uSunDir"), sun);
+        gl.uniform3fv(gl.getUniformLocation(butteProg, "uEye"), eye);
+        gl.uniform3fv(gl.getUniformLocation(butteProg, "uHorizonCol"), horizonCol);
+        gl.uniform1f(gl.getUniformLocation(butteProg, "uMistScale"), effMist);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, scene.texEsri);
+        gl.uniform1i(gl.getUniformLocation(butteProg, "uTexEsri"), 0);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, scene.texOsip);
+        gl.uniform1i(gl.getUniformLocation(butteProg, "uTexOsip"), 1);
+        gl.bindVertexArray(scene.bVao);
+        gl.drawElements(gl.TRIANGLES, scene.bNi, gl.UNSIGNED_INT, 0);
+
+        // Seamless 18 km Willamette Valley Apron (toggled by Valley Horizon vs Maquette Plinth!)
+        if (state.seamlessHorizon) {
+          gl.useProgram(apronProg);
+          gl.uniformMatrix4fv(gl.getUniformLocation(apronProg, "uVP"), false, vp);
+          gl.uniform3fv(gl.getUniformLocation(apronProg, "uSunDir"), sun);
+          gl.uniform3fv(gl.getUniformLocation(apronProg, "uEye"), eye);
+          gl.uniform3fv(gl.getUniformLocation(apronProg, "uHorizonCol"), horizonCol);
+          gl.uniform1f(gl.getUniformLocation(apronProg, "uMistScale"), effMist);
+          gl.bindVertexArray(scene.aVao);
+          gl.drawElements(gl.TRIANGLES, scene.aNi, gl.UNSIGNED_INT, 0);
+        }
+
+        // All 29 Buildings + Alvar Aalto Library + Draped Roads/Track
+        gl.useProgram(archProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(archProg, "uVP"), false, vp);
+        gl.uniform3fv(gl.getUniformLocation(archProg, "uSunDir"), sun);
+        gl.uniform3fv(gl.getUniformLocation(archProg, "uEye"), eye);
+        gl.uniform3fv(gl.getUniformLocation(archProg, "uHorizonCol"), horizonCol);
+        gl.uniform1f(gl.getUniformLocation(archProg, "uMistScale"), effMist);
+        gl.bindVertexArray(scene.archVao);
+        gl.drawArrays(gl.TRIANGLES, 0, scene.archNv);
+
+        // 1,039 Hardware-Instanced Trees
+        if (state.showTrees) {
+          gl.useProgram(treeProg);
+          gl.uniformMatrix4fv(gl.getUniformLocation(treeProg, "uVP"), false, vp);
+          gl.uniform3fv(gl.getUniformLocation(treeProg, "uSunDir"), sun);
+          gl.uniform3fv(gl.getUniformLocation(treeProg, "uEye"), eye);
+          gl.uniform3fv(gl.getUniformLocation(treeProg, "uHorizonCol"), horizonCol);
+          gl.uniform1f(gl.getUniformLocation(treeProg, "uMistScale"), effMist);
+          gl.bindVertexArray(scene.tVao);
+          gl.drawArraysInstanced(gl.TRIANGLES, 0, scene.tMeshVerts, scene.tCount);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    initScene().then(() => requestAnimationFrame(frame)).catch(err => {
+      document.getElementById("loadingBanner").textContent = "Failed to load Broad-Site assets: " + err;
+    });
+  })();
+  </script>
+</body>
+</html>

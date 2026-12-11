@@ -1,0 +1,286 @@
+1
+00:00:01,400 --> 00:00:05,720
+Look at how daylight pours down Alvar
+Aalto's curved scoop,
+
+2
+00:00:05,720 --> 00:00:11,870
+washes across three stories of buff brick,
+and opens out over the Willamette Valley.
+
+3
+00:00:12,600 --> 00:00:16,948
+Every brick, rail, and beam you see here was
+built from code.
+
+4
+00:00:16,948 --> 00:00:19,942
+The real question wasn't how to render it—
+
+5
+00:00:19,942 --> 00:00:23,149
+it was how to establish the exact
+information
+
+6
+00:00:23,149 --> 00:00:26,570
+necessary to pull a building like this
+together.
+
+7
+00:00:29,000 --> 00:00:33,840
+We started where most architectural
+reconstructions begin: fuzzy,
+
+8
+00:00:33,840 --> 00:00:38,680
+low-resolution scans of nineteen-sixty-seven
+construction sheets,
+
+9
+00:00:38,680 --> 00:00:43,000
+a handful of photographs, and a rough
+parametric blockout.
+
+10
+00:00:43,800 --> 00:00:46,159
+When dimensions were illegible,
+
+11
+00:00:46,159 --> 00:00:50,801
+we anchored everything to Aalto's
+polycentric working points—
+
+12
+00:00:50,801 --> 00:00:55,900
+projecting vector overlays directly over his
+ink until walls, rays,
+
+13
+00:00:55,900 --> 00:00:59,630
+and irregular H-columns locked to the
+millimeter.
+
+14
+00:01:03,000 --> 00:01:08,445
+From there, the library moved into IngeTrazo
+through a live MCP bridge.
+
+15
+00:01:08,445 --> 00:01:12,970
+Instead of pushing vertices by hand, code
+built each layer,
+
+16
+00:01:12,970 --> 00:01:17,418
+queried the live scene for watertight two-
+manifold solids,
+
+17
+00:01:17,418 --> 00:01:19,950
+and snapped locked-camera sweeps.
+
+18
+00:01:20,800 --> 00:01:24,898
+Each iteration exposed what drawings alone
+hid—
+
+19
+00:01:24,898 --> 00:01:31,351
+roof step clashes, auditorium Z-fighting,
+and missing clerestory parapets—
+
+20
+00:01:31,351 --> 00:01:36,670
+growing cleanly from bare structural shell
+to full enclosure.
+
+21
+00:01:39,000 --> 00:01:41,227
+Then came a full field survey—
+
+22
+00:01:41,227 --> 00:01:45,384
+hundreds of photographs mapped to exact
+camera stations.
+
+23
+00:01:45,384 --> 00:01:49,244
+Real photography immediately corrected the
+drawings:
+
+24
+00:01:49,244 --> 00:01:54,069
+three-legged Artek stools instead of four,
+custom mushroom lamps,
+
+25
+00:01:54,069 --> 00:01:59,190
+a fifty-two-degree skylight scoop, and
+Aalto's cast-bronze door pull.
+
+26
+00:02:00,000 --> 00:02:04,620
+Keeping locked photo-match cameras across
+every git release
+
+27
+00:02:04,620 --> 00:02:07,909
+lets us watch the model sharpen over time—
+
+28
+00:02:07,909 --> 00:02:12,451
+evolving from flat early blockouts to path-
+traced daylight
+
+29
+00:02:12,451 --> 00:02:16,600
+that wipes directly into the real Oregon
+photographs.
+
+30
+00:02:23,000 --> 00:02:26,260
+A building doesn't float on a square plinth.
+
+31
+00:02:26,260 --> 00:02:29,224
+Calibrating true north placed Mount Hood
+
+32
+00:02:29,224 --> 00:02:32,854
+directly inside the reading room's alcove
+window—
+
+33
+00:02:32,854 --> 00:02:37,374
+and fusing one-meter Oregon LiDAR, twenty-
+centimeter aerials,
+
+34
+00:02:37,374 --> 00:02:40,189
+twenty-nine surveyed campus buildings,
+
+35
+00:02:40,189 --> 00:02:43,227
+and over a thousand trees dissolved Mount
+
+36
+00:02:43,227 --> 00:02:47,450
+Angel Butte seamlessly into an eighteen-
+kilometer valley.
+
+37
+00:02:48,200 --> 00:02:51,939
+At aerial scale, tiny flaws shimmer in
+motion.
+
+38
+00:02:51,939 --> 00:02:58,604
+Eliminating coplanar seams on neighboring
+halls, zeroing flat-mesh shadow offsets,
+
+39
+00:02:58,604 --> 00:03:02,749
+and crafting distance-filtered masonry,
+terracotta,
+
+40
+00:03:02,749 --> 00:03:08,520
+and reflective glass brought quiet stability
+to every exterior surface.
+
+41
+00:03:11,000 --> 00:03:16,947
+Once the model is truthful, it comes to life
+in ways static drawings never could.
+
+42
+00:03:16,947 --> 00:03:22,233
+Real-time stencil-poche sections slice
+straight through the curved roof,
+
+43
+00:03:22,233 --> 00:03:27,960
+revealing how Aalto sculpted north daylight
+down into the sunken reading well.
+
+44
+00:03:28,800 --> 00:03:33,516
+We can compress twenty-four hours of
+solstice light into seconds—
+
+45
+00:03:33,516 --> 00:03:39,175
+watching June sun sweep across the desks
+into a true-latitude starry midnight—
+
+46
+00:03:39,175 --> 00:03:41,714
+glide down to a bronze door handle,
+
+47
+00:03:41,714 --> 00:03:47,300
+or open the building in any browser to
+explore live at sixty frames a second.
+
+48
+00:03:51,000 --> 00:03:54,938
+Even the music followed the same structural
+discipline.
+
+49
+00:03:54,938 --> 00:03:57,444
+Composed in code at sixty beats per
+
+50
+00:03:57,444 --> 00:04:03,029
+minute in a contemplative D-modal
+Benedictine palette, each chord progression,
+
+51
+00:04:03,029 --> 00:04:08,542
+harp pulse, and choral swell aligns directly
+to camera beats and transitions—
+
+52
+00:04:08,542 --> 00:04:11,120
+so image and sound breathe together.
+
+53
+00:04:16,400 --> 00:04:20,146
+Choreographing flights in a live Director
+App,
+
+54
+00:04:20,146 --> 00:04:25,928
+dispatching path-traced Blender frames to
+remote Runpod and Colab GPUs—
+
+55
+00:04:25,928 --> 00:04:30,733
+benchmarking every chip from T4s and L4s to
+forty-nineties—
+
+56
+00:04:30,733 --> 00:04:34,642
+and distilling twenty craft lessons into
+Fabrica
+
+57
+00:04:34,642 --> 00:04:38,550
+turned one reconstruction into a lasting
+studio.
+
+58
+00:04:43,200 --> 00:04:49,125
+Fuzzy scans, patient iteration, truthful
+light, and tools built to endure.
+
+59
+00:04:49,125 --> 00:04:52,728
+Every commission leaves sharper craft
+behind—
+
+60
+00:04:52,728 --> 00:04:56,170
+and lets the architecture speak for itself.

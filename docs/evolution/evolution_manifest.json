@@ -1,0 +1,2195 @@
+{
+  "project": "Mount Angel Abbey Library (Alvar Aalto, 1970)",
+  "repo": "phiarchitect/mountangel",
+  "total_commits_scanned": 54,
+  "cameras": [
+    {
+      "id": "studio_01",
+      "basename": "studio_01_hillside_hero.png",
+      "title": "North Hillside Hero",
+      "subtitle": "Bare green plinth -> irregular H-columns -> campus -> trees -> Phase 2 LiDAR",
+      "category": "Exterior",
+      "frame_count": 13,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "3cd1d232",
+          "date": "2026-11-12T15:34:23",
+          "date_short": "2026-11-12",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "feat: add blueprint vector calibration overlays and 8-layer IngeTrazo 3D model",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_01/rev_01_3cd1d232.png",
+          "web_rel": "frames/studio_01/rev_01_3cd1d232.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.776,
+          "reframed": false,
+          "video_rel": "studio_01/rev_02_58266f50.png",
+          "web_rel": "frames/studio_01/rev_02_58266f50.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "40afa60f",
+          "date": "2026-11-13T18:00:00",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_01/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_01/rev_03_40afa60f.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "4f054bc5",
+          "date": "2026-11-13T21:35:08",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.848,
+          "reframed": false,
+          "video_rel": "studio_01/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_01/rev_04_4f054bc5.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "ba018daf",
+          "date": "2026-11-14T06:13:54",
+          "date_short": "2026-11-14",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.956,
+          "reframed": false,
+          "video_rel": "studio_01/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_01/rev_05_ba018daf.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.458,
+          "reframed": false,
+          "video_rel": "studio_01/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_01/rev_06_e65adc90.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.988,
+          "reframed": false,
+          "video_rel": "studio_01/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_01/rev_07_6c440d15.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_01/rev_08_b53a53ef.png",
+          "web_rel": "frames/studio_01/rev_08_b53a53ef.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.962,
+          "reframed": false,
+          "video_rel": "studio_01/rev_09_8079af28.png",
+          "web_rel": "frames/studio_01/rev_09_8079af28.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 10",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_01/rev_10_843b8c3d.png",
+          "web_rel": "frames/studio_01/rev_10_843b8c3d.webp"
+        },
+        {
+          "rev": 11,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.733,
+          "reframed": false,
+          "video_rel": "studio_01/rev_11_909b500c.png",
+          "web_rel": "frames/studio_01/rev_11_909b500c.webp"
+        },
+        {
+          "rev": 12,
+          "kind": "git",
+          "sha": "f3c5f2bc",
+          "date": "2026-11-23T07:07:56",
+          "date_short": "2026-11-23",
+          "tags": [
+            "v0.8.0"
+          ],
+          "label": "v0.8.0",
+          "subject": "feat(site): add concrete isolation, surveyed campus, monumental trees & unfolding film (v0.8.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.367,
+          "reframed": false,
+          "video_rel": "studio_01/rev_12_f3c5f2bc.png",
+          "web_rel": "frames/studio_01/rev_12_f3c5f2bc.webp"
+        },
+        {
+          "rev": 13,
+          "kind": "capstone",
+          "sha": "PHASE-2",
+          "date": "2026-12-09T12:00:00",
+          "date_short": "2026-12-09",
+          "tags": [
+            "phase-2"
+          ],
+          "label": "Phase 2 \u00b7 LiDAR Broad-Site Cycles",
+          "subject": "1 m Oregon DOGAMI LiDAR + 1,039 trees + anti-flicker exterior PBR",
+          "width": 960,
+          "height": 540,
+          "similarity": 0.0,
+          "reframed": true,
+          "video_rel": "studio_01/rev_13_capstone.png",
+          "web_rel": "frames/studio_01/rev_13_capstone.webp"
+        }
+      ]
+    },
+    {
+      "id": "studio_02",
+      "basename": "studio_02_south_entry_canopy.png",
+      "title": "South Entry & Mount Hood Horizon",
+      "subtitle": "Watch the canopy trellis lock in and Mount Hood rise on the horizon at rev #09",
+      "category": "Exterior",
+      "frame_count": 13,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "3cd1d232",
+          "date": "2026-11-12T15:34:23",
+          "date_short": "2026-11-12",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "feat: add blueprint vector calibration overlays and 8-layer IngeTrazo 3D model",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_02/rev_01_3cd1d232.png",
+          "web_rel": "frames/studio_02/rev_01_3cd1d232.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.935,
+          "reframed": false,
+          "video_rel": "studio_02/rev_02_58266f50.png",
+          "web_rel": "frames/studio_02/rev_02_58266f50.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "40afa60f",
+          "date": "2026-11-13T18:00:00",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_02/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_02/rev_03_40afa60f.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "4f054bc5",
+          "date": "2026-11-13T21:35:08",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.883,
+          "reframed": false,
+          "video_rel": "studio_02/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_02/rev_04_4f054bc5.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "ba018daf",
+          "date": "2026-11-14T06:13:54",
+          "date_short": "2026-11-14",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.999,
+          "reframed": false,
+          "video_rel": "studio_02/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_02/rev_05_ba018daf.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.282,
+          "reframed": true,
+          "video_rel": "studio_02/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_02/rev_06_e65adc90.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.947,
+          "reframed": false,
+          "video_rel": "studio_02/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_02/rev_07_6c440d15.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.992,
+          "reframed": false,
+          "video_rel": "studio_02/rev_08_b53a53ef.png",
+          "web_rel": "frames/studio_02/rev_08_b53a53ef.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.945,
+          "reframed": false,
+          "video_rel": "studio_02/rev_09_8079af28.png",
+          "web_rel": "frames/studio_02/rev_09_8079af28.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 10",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_02/rev_10_843b8c3d.png",
+          "web_rel": "frames/studio_02/rev_10_843b8c3d.webp"
+        },
+        {
+          "rev": 11,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.782,
+          "reframed": false,
+          "video_rel": "studio_02/rev_11_909b500c.png",
+          "web_rel": "frames/studio_02/rev_11_909b500c.webp"
+        },
+        {
+          "rev": 12,
+          "kind": "git",
+          "sha": "f3c5f2bc",
+          "date": "2026-11-23T07:07:56",
+          "date_short": "2026-11-23",
+          "tags": [
+            "v0.8.0"
+          ],
+          "label": "v0.8.0",
+          "subject": "feat(site): add concrete isolation, surveyed campus, monumental trees & unfolding film (v0.8.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.074,
+          "reframed": true,
+          "video_rel": "studio_02/rev_12_f3c5f2bc.png",
+          "web_rel": "frames/studio_02/rev_12_f3c5f2bc.webp"
+        },
+        {
+          "rev": 13,
+          "kind": "capstone",
+          "sha": "PHASE-2",
+          "date": "2026-12-09T12:00:00",
+          "date_short": "2026-12-09",
+          "tags": [
+            "phase-2"
+          ],
+          "label": "Phase 2 \u00b7 Cycles Buff Brick & Mt. Hood",
+          "subject": "Running-bond buff brick, brushed bronze beams & geodetic Mt. Hood (+67.07\u00b0 ENE)",
+          "width": 960,
+          "height": 540,
+          "similarity": 0.0,
+          "reframed": true,
+          "video_rel": "studio_02/rev_13_capstone.png",
+          "web_rel": "frames/studio_02/rev_13_capstone.webp"
+        }
+      ]
+    },
+    {
+      "id": "studio_03",
+      "basename": "studio_03_roof_cutaway_axon.png",
+      "title": "Roof-Off Cutaway Axonometric",
+      "subtitle": "Watch the radial book stacks, mezzanine benches & skylight shafts grow inside the shell",
+      "category": "Cutaway",
+      "frame_count": 10,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "3cd1d232",
+          "date": "2026-11-12T15:34:23",
+          "date_short": "2026-11-12",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "feat: add blueprint vector calibration overlays and 8-layer IngeTrazo 3D model",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_03/rev_01_3cd1d232.png",
+          "web_rel": "frames/studio_03/rev_01_3cd1d232.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.89,
+          "reframed": false,
+          "video_rel": "studio_03/rev_02_58266f50.png",
+          "web_rel": "frames/studio_03/rev_02_58266f50.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "40afa60f",
+          "date": "2026-11-13T18:00:00",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.91,
+          "reframed": false,
+          "video_rel": "studio_03/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_03/rev_03_40afa60f.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "4f054bc5",
+          "date": "2026-11-13T21:35:08",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.778,
+          "reframed": false,
+          "video_rel": "studio_03/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_03/rev_04_4f054bc5.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "ba018daf",
+          "date": "2026-11-14T06:13:54",
+          "date_short": "2026-11-14",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.968,
+          "reframed": false,
+          "video_rel": "studio_03/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_03/rev_05_ba018daf.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.331,
+          "reframed": true,
+          "video_rel": "studio_03/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_03/rev_06_e65adc90.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_03/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_03/rev_07_6c440d15.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.997,
+          "reframed": false,
+          "video_rel": "studio_03/rev_08_8079af28.png",
+          "web_rel": "frames/studio_03/rev_08_8079af28.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_03/rev_09_843b8c3d.png",
+          "web_rel": "frames/studio_03/rev_09_843b8c3d.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.775,
+          "reframed": false,
+          "video_rel": "studio_03/rev_10_909b500c.png",
+          "web_rel": "frames/studio_03/rev_10_909b500c.webp"
+        }
+      ]
+    },
+    {
+      "id": "studio_04",
+      "basename": "studio_04_mezzanine_counter_pov.png",
+      "title": "Mezzanine Counter & Reading Well",
+      "subtitle": "Early cone placeholders -> matte-black curved desk -> mushroom lamps & 3-shelf stacks",
+      "category": "Interior",
+      "frame_count": 13,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "3cd1d232",
+          "date": "2026-11-12T15:34:23",
+          "date_short": "2026-11-12",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "feat: add blueprint vector calibration overlays and 8-layer IngeTrazo 3D model",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_04/rev_01_3cd1d232.png",
+          "web_rel": "frames/studio_04/rev_01_3cd1d232.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.892,
+          "reframed": false,
+          "video_rel": "studio_04/rev_02_58266f50.png",
+          "web_rel": "frames/studio_04/rev_02_58266f50.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "40afa60f",
+          "date": "2026-11-13T18:00:00",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.062,
+          "reframed": true,
+          "video_rel": "studio_04/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_04/rev_03_40afa60f.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "4f054bc5",
+          "date": "2026-11-13T21:35:08",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.908,
+          "reframed": false,
+          "video_rel": "studio_04/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_04/rev_04_4f054bc5.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "ba018daf",
+          "date": "2026-11-14T06:13:54",
+          "date_short": "2026-11-14",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.933,
+          "reframed": false,
+          "video_rel": "studio_04/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_04/rev_05_ba018daf.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.693,
+          "reframed": false,
+          "video_rel": "studio_04/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_04/rev_06_e65adc90.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.997,
+          "reframed": false,
+          "video_rel": "studio_04/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_04/rev_07_6c440d15.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_04/rev_08_b53a53ef.png",
+          "web_rel": "frames/studio_04/rev_08_b53a53ef.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.969,
+          "reframed": false,
+          "video_rel": "studio_04/rev_09_8079af28.png",
+          "web_rel": "frames/studio_04/rev_09_8079af28.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 10",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.999,
+          "reframed": false,
+          "video_rel": "studio_04/rev_10_843b8c3d.png",
+          "web_rel": "frames/studio_04/rev_10_843b8c3d.webp"
+        },
+        {
+          "rev": 11,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.334,
+          "reframed": true,
+          "video_rel": "studio_04/rev_11_909b500c.png",
+          "web_rel": "frames/studio_04/rev_11_909b500c.webp"
+        },
+        {
+          "rev": 12,
+          "kind": "git",
+          "sha": "1f92a228",
+          "date": "2026-11-24T10:36:47",
+          "date_short": "2026-11-24",
+          "tags": [
+            "v0.9.0"
+          ],
+          "label": "v0.9.0",
+          "subject": "feat(viewer): componentize JSON scene, instance furniture & extract CSS/JS (v0.9.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.994,
+          "reframed": false,
+          "video_rel": "studio_04/rev_12_1f92a228.png",
+          "web_rel": "frames/studio_04/rev_12_1f92a228.webp"
+        },
+        {
+          "rev": 13,
+          "kind": "capstone",
+          "sha": "PHASE-2",
+          "date": "2026-12-09T12:00:00",
+          "date_short": "2026-12-09",
+          "tags": [
+            "phase-2"
+          ],
+          "label": "v1.0.0 \u00b7 Blender 5.2 Cycles AgX",
+          "subject": "Full AgX interior bounce lighting, 184 fixtures & slatted hemlock drum",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.0,
+          "reframed": true,
+          "video_rel": "studio_04/rev_13_capstone.png",
+          "web_rel": "frames/studio_04/rev_13_capstone.webp"
+        }
+      ]
+    },
+    {
+      "id": "studio_08",
+      "basename": "studio_08_section_aa_ortho.png",
+      "title": "Section A-A Orthographic Red Poche",
+      "subtitle": "10 locked orthographic section commits refining floor datums, scoop & roof lanterns",
+      "category": "Section",
+      "frame_count": 10,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_08/rev_01_58266f50.png",
+          "web_rel": "frames/studio_08/rev_01_58266f50.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "40afa60f",
+          "date": "2026-11-13T18:00:00",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.969,
+          "reframed": false,
+          "video_rel": "studio_08/rev_02_40afa60f.png",
+          "web_rel": "frames/studio_08/rev_02_40afa60f.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "4f054bc5",
+          "date": "2026-11-13T21:35:08",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.85,
+          "reframed": false,
+          "video_rel": "studio_08/rev_03_4f054bc5.png",
+          "web_rel": "frames/studio_08/rev_03_4f054bc5.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "ba018daf",
+          "date": "2026-11-14T06:13:54",
+          "date_short": "2026-11-14",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.984,
+          "reframed": false,
+          "video_rel": "studio_08/rev_04_ba018daf.png",
+          "web_rel": "frames/studio_08/rev_04_ba018daf.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.535,
+          "reframed": false,
+          "video_rel": "studio_08/rev_05_e65adc90.png",
+          "web_rel": "frames/studio_08/rev_05_e65adc90.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_08/rev_06_6c440d15.png",
+          "web_rel": "frames/studio_08/rev_06_6c440d15.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 07",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.995,
+          "reframed": false,
+          "video_rel": "studio_08/rev_07_b53a53ef.png",
+          "web_rel": "frames/studio_08/rev_07_b53a53ef.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.997,
+          "reframed": false,
+          "video_rel": "studio_08/rev_08_8079af28.png",
+          "web_rel": "frames/studio_08/rev_08_8079af28.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_08/rev_09_843b8c3d.png",
+          "web_rel": "frames/studio_08/rev_09_843b8c3d.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.689,
+          "reframed": false,
+          "video_rel": "studio_08/rev_10_909b500c.png",
+          "web_rel": "frames/studio_08/rev_10_909b500c.webp"
+        }
+      ]
+    },
+    {
+      "id": "studio_18",
+      "basename": "studio_18_campus_aerial.png",
+      "title": "Abbey Campus Aerial",
+      "subtitle": "Square plinth -> auditorium fix -> misty Oregon horizon -> 18 km Willamette Valley",
+      "category": "Site",
+      "frame_count": 8,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_18/rev_01_e65adc90.png",
+          "web_rel": "frames/studio_18/rev_01_e65adc90.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.996,
+          "reframed": false,
+          "video_rel": "studio_18/rev_02_6c440d15.png",
+          "web_rel": "frames/studio_18/rev_02_6c440d15.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.999,
+          "reframed": false,
+          "video_rel": "studio_18/rev_03_b53a53ef.png",
+          "web_rel": "frames/studio_18/rev_03_b53a53ef.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.929,
+          "reframed": false,
+          "video_rel": "studio_18/rev_04_8079af28.png",
+          "web_rel": "frames/studio_18/rev_04_8079af28.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "studio_18/rev_05_843b8c3d.png",
+          "web_rel": "frames/studio_18/rev_05_843b8c3d.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.988,
+          "reframed": false,
+          "video_rel": "studio_18/rev_06_909b500c.png",
+          "web_rel": "frames/studio_18/rev_06_909b500c.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "f3c5f2bc",
+          "date": "2026-11-23T07:07:56",
+          "date_short": "2026-11-23",
+          "tags": [
+            "v0.8.0"
+          ],
+          "label": "v0.8.0",
+          "subject": "feat(site): add concrete isolation, surveyed campus, monumental trees & unfolding film (v0.8.0)",
+          "width": 2560,
+          "height": 1440,
+          "similarity": 0.156,
+          "reframed": true,
+          "video_rel": "studio_18/rev_07_f3c5f2bc.png",
+          "web_rel": "frames/studio_18/rev_07_f3c5f2bc.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "capstone",
+          "sha": "PHASE-2",
+          "date": "2026-12-09T12:00:00",
+          "date_short": "2026-12-09",
+          "tags": [
+            "phase-2"
+          ],
+          "label": "Phase 2 \u00b7 18 km Willamette Valley Apron",
+          "subject": "C1 radial apron with 0.000000 m seam across 1,154 perimeter vertices & analytical mist",
+          "width": 1280,
+          "height": 720,
+          "similarity": 0.0,
+          "reframed": true,
+          "video_rel": "studio_18/rev_08_capstone.png",
+          "web_rel": "frames/studio_18/rev_08_capstone.webp"
+        }
+      ]
+    },
+    {
+      "id": "photo_match_01",
+      "basename": "photo_match_01.png",
+      "title": "Photo-Match 01 \u00b7 Abbey Quad Aerial",
+      "subtitle": "Featureless beige blocks -> recalibrated campus -> Cycles botanicals -> real aerial photo",
+      "category": "Photo-Match",
+      "frame_count": 10,
+      "real_photo_web": "frames/photo_match_01/real_photo.webp",
+      "real_photo_path": "/home/phi/PROJECTS/phiarchitect/mountangel/docsrc/_static/photos/campus_quad_aerial.jpg",
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_01_e65adc90.png",
+          "web_rel": "frames/photo_match_01/rev_01_e65adc90.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 0.998,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_02_6c440d15.png",
+          "web_rel": "frames/photo_match_01/rev_02_6c440d15.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 0.999,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_03_b53a53ef.png",
+          "web_rel": "frames/photo_match_01/rev_03_b53a53ef.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "29f9f68f",
+          "date": "2026-11-19T04:50:54",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d,photo-compare): panoramic sky & horizon, film workspace, photo-match recalibration (v0.5.0)",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 0.055,
+          "reframed": true,
+          "video_rel": "photo_match_01/rev_04_29f9f68f.png",
+          "web_rel": "frames/photo_match_01/rev_04_29f9f68f.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 0.933,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_05_8079af28.png",
+          "web_rel": "frames/photo_match_01/rev_05_8079af28.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 06",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_06_843b8c3d.png",
+          "web_rel": "frames/photo_match_01/rev_06_843b8c3d.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2048,
+          "height": 1330,
+          "similarity": 0.975,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_07_909b500c.png",
+          "web_rel": "frames/photo_match_01/rev_07_909b500c.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "ccc503af",
+          "date": "2026-12-07T06:47:28",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat: rebuild 52.4 deg north skylight, flat east ceiling, campus bell tower & sun-study pipeline",
+          "width": 1600,
+          "height": 1040,
+          "similarity": 0.104,
+          "reframed": true,
+          "video_rel": "photo_match_01/rev_08_ccc503af.png",
+          "web_rel": "frames/photo_match_01/rev_08_ccc503af.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "a72b0a83",
+          "date": "2026-12-07T07:23:14",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "chore(web): refresh Cycles photo-match plates 01, 02, 03, 06 & 08 with skylight, ceiling & Bell Tower fixes",
+          "width": 1600,
+          "height": 1040,
+          "similarity": 0.898,
+          "reframed": false,
+          "video_rel": "photo_match_01/rev_09_a72b0a83.png",
+          "web_rel": "frames/photo_match_01/rev_09_a72b0a83.webp"
+        },
+        {
+          "rev": 10,
+          "kind": "capstone",
+          "sha": "PHASE-2",
+          "date": "2026-12-09T12:00:00",
+          "date_short": "2026-12-09",
+          "tags": [
+            "phase-2"
+          ],
+          "label": "Phase 2 \u00b7 18 km LiDAR Broad Site",
+          "subject": "29 surveyed campus buildings + 1,039 CHM trees + seamless Willamette Valley horizon",
+          "width": 1280,
+          "height": 720,
+          "similarity": 0.0,
+          "reframed": true,
+          "video_rel": "photo_match_01/rev_10_capstone.png",
+          "web_rel": "frames/photo_match_01/rev_10_capstone.webp"
+        }
+      ]
+    },
+    {
+      "id": "photo_match_02",
+      "basename": "photo_match_02.png",
+      "title": "Photo-Match 02 \u00b7 Fan Roof Drone View",
+      "subtitle": "Watch the auditorium roof Z-fighting vanish at rev #02 and sharpen into Cycles path tracing",
+      "category": "Photo-Match",
+      "frame_count": 9,
+      "real_photo_web": "frames/photo_match_02/real_photo.webp",
+      "real_photo_path": "/home/phi/PROJECTS/phiarchitect/mountangel/docsrc/_static/photos/roof_tiers_aerial.jpg",
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_01_e65adc90.png",
+          "web_rel": "frames/photo_match_02/rev_01_e65adc90.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "6c440d15",
+          "date": "2026-11-15T05:40:28",
+          "date_short": "2026-11-15",
+          "tags": [
+            "v0.4.1"
+          ],
+          "label": "v0.4.1",
+          "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 0.964,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_02_6c440d15.png",
+          "web_rel": "frames/photo_match_02/rev_02_6c440d15.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "b53a53ef",
+          "date": "2026-11-15T06:29:39",
+          "date_short": "2026-11-15",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 0.997,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_03_b53a53ef.png",
+          "web_rel": "frames/photo_match_02/rev_03_b53a53ef.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "29f9f68f",
+          "date": "2026-11-19T04:50:54",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 04",
+          "subject": "feat(3d,photo-compare): panoramic sky & horizon, film workspace, photo-match recalibration (v0.5.0)",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 0.003,
+          "reframed": true,
+          "video_rel": "photo_match_02/rev_04_29f9f68f.png",
+          "web_rel": "frames/photo_match_02/rev_04_29f9f68f.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_05_8079af28.png",
+          "web_rel": "frames/photo_match_02/rev_05_8079af28.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "843b8c3d",
+          "date": "2026-11-19T07:21:07",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 06",
+          "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_06_843b8c3d.png",
+          "web_rel": "frames/photo_match_02/rev_06_843b8c3d.webp"
+        },
+        {
+          "rev": 7,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2048,
+          "height": 1416,
+          "similarity": 0.532,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_07_909b500c.png",
+          "web_rel": "frames/photo_match_02/rev_07_909b500c.webp"
+        },
+        {
+          "rev": 8,
+          "kind": "git",
+          "sha": "ccc503af",
+          "date": "2026-12-07T06:47:28",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 08",
+          "subject": "feat: rebuild 52.4 deg north skylight, flat east ceiling, campus bell tower & sun-study pipeline",
+          "width": 1600,
+          "height": 1106,
+          "similarity": 0.606,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_08_ccc503af.png",
+          "web_rel": "frames/photo_match_02/rev_08_ccc503af.webp"
+        },
+        {
+          "rev": 9,
+          "kind": "git",
+          "sha": "a72b0a83",
+          "date": "2026-12-07T07:23:14",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 09",
+          "subject": "chore(web): refresh Cycles photo-match plates 01, 02, 03, 06 & 08 with skylight, ceiling & Bell Tower fixes",
+          "width": 1600,
+          "height": 1106,
+          "similarity": 0.875,
+          "reframed": false,
+          "video_rel": "photo_match_02/rev_09_a72b0a83.png",
+          "web_rel": "frames/photo_match_02/rev_09_a72b0a83.webp"
+        }
+      ]
+    },
+    {
+      "id": "photo_match_06",
+      "basename": "photo_match_06.png",
+      "title": "Photo-Match 06 \u00b7 Mezzanine Scoop & Drum",
+      "subtitle": "WebGL blockout -> header beams -> Cycles AgX cove halo -> wipe into real photograph",
+      "category": "Photo-Match",
+      "frame_count": 6,
+      "real_photo_web": "frames/photo_match_06/real_photo.webp",
+      "real_photo_path": "/home/phi/PROJECTS/phiarchitect/mountangel/docsrc/_static/photos/MA-121713-578-web-1400x700.jpg",
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 2400,
+          "height": 1200,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "photo_match_06/rev_01_e65adc90.png",
+          "web_rel": "frames/photo_match_06/rev_01_e65adc90.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "29f9f68f",
+          "date": "2026-11-19T04:50:54",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "feat(3d,photo-compare): panoramic sky & horizon, film workspace, photo-match recalibration (v0.5.0)",
+          "width": 2400,
+          "height": 1200,
+          "similarity": 0.022,
+          "reframed": true,
+          "video_rel": "photo_match_06/rev_02_29f9f68f.png",
+          "web_rel": "frames/photo_match_06/rev_02_29f9f68f.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "8079af28",
+          "date": "2026-11-19T06:39:24",
+          "date_short": "2026-11-19",
+          "tags": [],
+          "label": "rev 03",
+          "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+          "width": 2400,
+          "height": 1200,
+          "similarity": 0.985,
+          "reframed": false,
+          "video_rel": "photo_match_06/rev_03_8079af28.png",
+          "web_rel": "frames/photo_match_06/rev_03_8079af28.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 2400,
+          "height": 1200,
+          "similarity": 0.377,
+          "reframed": false,
+          "video_rel": "photo_match_06/rev_04_909b500c.png",
+          "web_rel": "frames/photo_match_06/rev_04_909b500c.webp"
+        },
+        {
+          "rev": 5,
+          "kind": "git",
+          "sha": "ccc503af",
+          "date": "2026-12-07T06:47:28",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 05",
+          "subject": "feat: rebuild 52.4 deg north skylight, flat east ceiling, campus bell tower & sun-study pipeline",
+          "width": 1600,
+          "height": 800,
+          "similarity": 0.403,
+          "reframed": false,
+          "video_rel": "photo_match_06/rev_05_ccc503af.png",
+          "web_rel": "frames/photo_match_06/rev_05_ccc503af.webp"
+        },
+        {
+          "rev": 6,
+          "kind": "git",
+          "sha": "a72b0a83",
+          "date": "2026-12-07T07:23:14",
+          "date_short": "2026-12-07",
+          "tags": [],
+          "label": "rev 06",
+          "subject": "chore(web): refresh Cycles photo-match plates 01, 02, 03, 06 & 08 with skylight, ceiling & Bell Tower fixes",
+          "width": 1600,
+          "height": 800,
+          "similarity": 0.87,
+          "reframed": false,
+          "video_rel": "photo_match_06/rev_06_a72b0a83.png",
+          "web_rel": "frames/photo_match_06/rev_06_a72b0a83.webp"
+        }
+      ]
+    },
+    {
+      "id": "proof_sheet_06",
+      "basename": "proof_sheet_06.png",
+      "title": "Blueprint Proof \u00b7 Sheet 06-A6",
+      "subtitle": "Polycentric Working Points (#3A, #4-#10) & H-columns converging onto 1967 ink",
+      "category": "Blueprint",
+      "frame_count": 4,
+      "real_photo_web": null,
+      "real_photo_path": null,
+      "frames": [
+        {
+          "rev": 1,
+          "kind": "git",
+          "sha": "3cd1d232",
+          "date": "2026-11-12T15:34:23",
+          "date_short": "2026-11-12",
+          "tags": [],
+          "label": "rev 01",
+          "subject": "feat: add blueprint vector calibration overlays and 8-layer IngeTrazo 3D model",
+          "width": 1149,
+          "height": 700,
+          "similarity": 1.0,
+          "reframed": false,
+          "video_rel": "proof_sheet_06/rev_01_3cd1d232.png",
+          "web_rel": "frames/proof_sheet_06/rev_01_3cd1d232.webp"
+        },
+        {
+          "rev": 2,
+          "kind": "git",
+          "sha": "58266f50",
+          "date": "2026-11-13T16:22:29",
+          "date_short": "2026-11-13",
+          "tags": [],
+          "label": "rev 02",
+          "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+          "width": 1149,
+          "height": 700,
+          "similarity": 0.921,
+          "reframed": false,
+          "video_rel": "proof_sheet_06/rev_02_58266f50.png",
+          "web_rel": "frames/proof_sheet_06/rev_02_58266f50.webp"
+        },
+        {
+          "rev": 3,
+          "kind": "git",
+          "sha": "e65adc90",
+          "date": "2026-11-14T14:49:48",
+          "date_short": "2026-11-14",
+          "tags": [
+            "v0.3.0"
+          ],
+          "label": "v0.3.0",
+          "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+          "width": 1149,
+          "height": 700,
+          "similarity": 0.996,
+          "reframed": false,
+          "video_rel": "proof_sheet_06/rev_03_e65adc90.png",
+          "web_rel": "frames/proof_sheet_06/rev_03_e65adc90.webp"
+        },
+        {
+          "rev": 4,
+          "kind": "git",
+          "sha": "909b500c",
+          "date": "2026-11-19T16:06:36",
+          "date_short": "2026-11-19",
+          "tags": [
+            "v0.7.0"
+          ],
+          "label": "v0.7.0",
+          "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+          "width": 1149,
+          "height": 700,
+          "similarity": 0.915,
+          "reframed": false,
+          "video_rel": "proof_sheet_06/rev_04_909b500c.png",
+          "web_rel": "frames/proof_sheet_06/rev_04_909b500c.webp"
+        }
+      ]
+    }
+  ],
+  "matrix_4up": [
+    {
+      "step": 1,
+      "sha": "58266f50",
+      "date": "2026-11-13T16:22:29",
+      "date_short": "2026-11-13",
+      "tags": [],
+      "label": "2026-11-13",
+      "subject": "Add irregular perimeter H-columns and real-time WebGL2 stencil-poche sections",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_02_58266f50.png",
+          "web_rel": "frames/studio_01/rev_02_58266f50.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_02_58266f50.png",
+          "web_rel": "frames/studio_02/rev_02_58266f50.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_02_58266f50.png",
+          "web_rel": "frames/studio_03/rev_02_58266f50.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_01_58266f50.png",
+          "web_rel": "frames/studio_08/rev_01_58266f50.webp"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "sha": "40afa60f",
+      "date": "2026-11-13T18:00:00",
+      "date_short": "2026-11-13",
+      "tags": [],
+      "label": "2026-11-13",
+      "subject": "feat(3d): model Mezzanine outer-arc workstations, Artek 69 chairs, and custom parapet-mounted mushroom lamps",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_01/rev_03_40afa60f.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_02/rev_03_40afa60f.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_03_40afa60f.png",
+          "web_rel": "frames/studio_03/rev_03_40afa60f.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_02_40afa60f.png",
+          "web_rel": "frames/studio_08/rev_02_40afa60f.webp"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "sha": "4f054bc5",
+      "date": "2026-11-13T21:35:08",
+      "date_short": "2026-11-13",
+      "tags": [],
+      "label": "2026-11-13",
+      "subject": "feat(3d): add 4096px WebGL2 solar shadows, open skylight shafts, and 45.07N Mount Angel heliodon studies",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_01/rev_04_4f054bc5.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_02/rev_04_4f054bc5.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_04_4f054bc5.png",
+          "web_rel": "frames/studio_03/rev_04_4f054bc5.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_03_4f054bc5.png",
+          "web_rel": "frames/studio_08/rev_03_4f054bc5.webp"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "sha": "ba018daf",
+      "date": "2026-11-14T06:13:54",
+      "date_short": "2026-11-14",
+      "tags": [],
+      "label": "2026-11-14",
+      "subject": "Model Level 3 +7'-2\" clerestory back wall, H-Col D Mt. Hood window, and stairwell bookcases",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_01/rev_05_ba018daf.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_02/rev_05_ba018daf.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_05_ba018daf.png",
+          "web_rel": "frames/studio_03/rev_05_ba018daf.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_04_ba018daf.png",
+          "web_rel": "frames/studio_08/rev_04_ba018daf.webp"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "sha": "e65adc90",
+      "date": "2026-11-14T14:49:48",
+      "date_short": "2026-11-14",
+      "tags": [
+        "v0.3.0"
+      ],
+      "label": "v0.3.0",
+      "subject": "feat(3d): complete v0.3.0 campus context, Aalto millwork, interiors, and photo-compare lab",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_01/rev_06_e65adc90.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_02/rev_06_e65adc90.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_06_e65adc90.png",
+          "web_rel": "frames/studio_03/rev_06_e65adc90.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_05_e65adc90.png",
+          "web_rel": "frames/studio_08/rev_05_e65adc90.webp"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "sha": "6c440d15",
+      "date": "2026-11-15T05:40:28",
+      "date_short": "2026-11-15",
+      "tags": [
+        "v0.4.1"
+      ],
+      "label": "v0.4.1",
+      "subject": "fix(3d): auditorium roof z-fighting from closed-loop wall caps; rebuild model and renders (v0.4.1)",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_01/rev_07_6c440d15.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_02/rev_07_6c440d15.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_03/rev_07_6c440d15.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_06_6c440d15.png",
+          "web_rel": "frames/studio_08/rev_06_6c440d15.webp"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "sha": "b53a53ef",
+      "date": "2026-11-15T06:29:39",
+      "date_short": "2026-11-15",
+      "tags": [],
+      "label": "2026-11-15",
+      "subject": "feat(docs): simplify home page to intro + directory; v0.4.2 renders, face counts, changelog",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_08_b53a53ef.png",
+          "web_rel": "frames/studio_01/rev_08_b53a53ef.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_08_b53a53ef.png",
+          "web_rel": "frames/studio_02/rev_08_b53a53ef.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_07_6c440d15.png",
+          "web_rel": "frames/studio_03/rev_07_6c440d15.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_07_b53a53ef.png",
+          "web_rel": "frames/studio_08/rev_07_b53a53ef.webp"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "sha": "8079af28",
+      "date": "2026-11-19T06:39:24",
+      "date_short": "2026-11-19",
+      "tags": [],
+      "label": "2026-11-19",
+      "subject": "feat(model): scoop skylight header beams, columns on rays B/C/D, regenerated static renders (v0.6.0)",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_09_8079af28.png",
+          "web_rel": "frames/studio_01/rev_09_8079af28.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_09_8079af28.png",
+          "web_rel": "frames/studio_02/rev_09_8079af28.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_08_8079af28.png",
+          "web_rel": "frames/studio_03/rev_08_8079af28.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_08_8079af28.png",
+          "web_rel": "frames/studio_08/rev_08_8079af28.webp"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "sha": "843b8c3d",
+      "date": "2026-11-19T07:21:07",
+      "date_short": "2026-11-19",
+      "tags": [],
+      "label": "2026-11-19",
+      "subject": "fix(furniture): Level 3 stools are three-legged Artek Stool 60, regenerate renders (v0.6.1)",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_10_843b8c3d.png",
+          "web_rel": "frames/studio_01/rev_10_843b8c3d.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_10_843b8c3d.png",
+          "web_rel": "frames/studio_02/rev_10_843b8c3d.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_09_843b8c3d.png",
+          "web_rel": "frames/studio_03/rev_09_843b8c3d.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_09_843b8c3d.png",
+          "web_rel": "frames/studio_08/rev_09_843b8c3d.webp"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "sha": "909b500c",
+      "date": "2026-11-19T16:06:36",
+      "date_short": "2026-11-19",
+      "tags": [
+        "v0.7.0"
+      ],
+      "label": "v0.7.0",
+      "subject": "feat(geometry): lock archival radial hubs, floor elevations, 3-shelf mezzanine & roof skylights (v0.7.0)",
+      "changed": [
+        "studio_01",
+        "studio_02",
+        "studio_03",
+        "studio_08"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_11_909b500c.png",
+          "web_rel": "frames/studio_01/rev_11_909b500c.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_11_909b500c.png",
+          "web_rel": "frames/studio_02/rev_11_909b500c.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_10_909b500c.png",
+          "web_rel": "frames/studio_03/rev_10_909b500c.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_10_909b500c.png",
+          "web_rel": "frames/studio_08/rev_10_909b500c.webp"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "sha": "f3c5f2bc",
+      "date": "2026-11-23T07:07:56",
+      "date_short": "2026-11-23",
+      "tags": [
+        "v0.8.0"
+      ],
+      "label": "v0.8.0",
+      "subject": "feat(site): add concrete isolation, surveyed campus, monumental trees & unfolding film (v0.8.0)",
+      "changed": [
+        "studio_01",
+        "studio_02"
+      ],
+      "quads": [
+        {
+          "id": "studio_01",
+          "title": "01 \u00b7 NORTH HILLSIDE HERO",
+          "video_rel": "studio_01/rev_12_f3c5f2bc.png",
+          "web_rel": "frames/studio_01/rev_12_f3c5f2bc.webp"
+        },
+        {
+          "id": "studio_02",
+          "title": "02 \u00b7 SOUTH ENTRY & MT. HOOD",
+          "video_rel": "studio_02/rev_12_f3c5f2bc.png",
+          "web_rel": "frames/studio_02/rev_12_f3c5f2bc.webp"
+        },
+        {
+          "id": "studio_03",
+          "title": "03 \u00b7 ROOF-OFF CUTAWAY AXON",
+          "video_rel": "studio_03/rev_10_909b500c.png",
+          "web_rel": "frames/studio_03/rev_10_909b500c.webp"
+        },
+        {
+          "id": "studio_08",
+          "title": "08 \u00b7 SECTION A-A RED POCHE",
+          "video_rel": "studio_08/rev_10_909b500c.png",
+          "web_rel": "frames/studio_08/rev_10_909b500c.webp"
+        }
+      ]
+    }
+  ]
+}

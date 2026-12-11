@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=ea5fcf70" />
-  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=5ad1dc3a" />
+  <link rel="stylesheet" type="text/css" href="../../../../../_static/css/styles.css?v=89b465f5" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/geometor-svg.css?v=59938cd4" />
   <link rel="stylesheet" type="text/css" href="../../../../../_static/css/image_lightbox.css?v=36039985" />
@@ -138,10 +138,13 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.SPECIES_LIST" title="ingetrazo_3d.components.tree_prototypes.SPECIES_LIST"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPECIES_LIST</span></code></a></p></td>
         <td><p></p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR" title="ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPECIES_CANONICAL_HR</span></code></a></p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.BROAD_SPECIES_LIST" title="ingetrazo_3d.components.tree_prototypes.BROAD_SPECIES_LIST"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BROAD_SPECIES_LIST</span></code></a></p></td>
         <td><p></p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.ATLAS_UV" title="ingetrazo_3d.components.tree_prototypes.ATLAS_UV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ATLAS_UV</span></code></a></p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR" title="ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SPECIES_CANONICAL_HR</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.ATLAS_UV" title="ingetrazo_3d.components.tree_prototypes.ATLAS_UV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ATLAS_UV</span></code></a></p></td>
         <td><p></p></td>
         </tr>
         </tbody>
@@ -173,7 +176,10 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.build_approach_d_hero_prototype" title="ingetrazo_3d.components.tree_prototypes.build_approach_d_hero_prototype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_approach_d_hero_prototype</span></code></a>(→ TreeMeshData)</p></td>
         <td><p>Approach D — High-Detail Offline Cycles Hero Botanical Prototype (Canonical R=1.0, H=HR).</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.build_web_tree_components" title="ingetrazo_3d.components.tree_prototypes.build_web_tree_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_web_tree_components</span></code></a>(→ dict[str, dict])</p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.build_far_lod_tree_prototype" title="ingetrazo_3d.components.tree_prototypes.build_far_lod_tree_prototype"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_far_lod_tree_prototype</span></code></a>(→ TreeMeshData)</p></td>
+        <td><p>Lightweight Ring 3 Distant-Forest Prototype (~130-160 tris) for Valley &amp; Far-Slope Trees (&gt; 520 m).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.build_web_tree_components" title="ingetrazo_3d.components.tree_prototypes.build_web_tree_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_web_tree_components</span></code></a>(→ dict[str, dict])</p></td>
         <td><p>Build the 8 hardware-instanced WebGL2 component dictionaries for the Hybrid C + B system:</p></td>
         </tr>
         </tbody>
@@ -199,6 +205,11 @@
         <dl class="py data">
         <dt class="sig sig-object py" id="ingetrazo_3d.components.tree_prototypes.SPECIES_LIST">
         <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.tree_prototypes.</span></span><span class="sig-name descname"><span class="pre">SPECIES_LIST</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('giant_sequoia',</span> <span class="pre">'cedar_lebanon',</span> <span class="pre">'copper_beech',</span> <span class="pre">'oak')</span></span><a class="headerlink" href="#ingetrazo_3d.components.tree_prototypes.SPECIES_LIST" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.tree_prototypes.BROAD_SPECIES_LIST">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.tree_prototypes.</span></span><span class="sig-name descname"><span class="pre">BROAD_SPECIES_LIST</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('giant_sequoia',</span> <span class="pre">'cedar_lebanon',</span> <span class="pre">'copper_beech',</span> <span class="pre">'oak',</span> <span class="pre">'douglas_fir')</span></span><a class="headerlink" href="#ingetrazo_3d.components.tree_prototypes.BROAD_SPECIES_LIST" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py data">
@@ -308,6 +319,15 @@
         </dd></dl>
 
         <dl class="py function">
+        <dt class="sig sig-object py" id="ingetrazo_3d.components.tree_prototypes.build_far_lod_tree_prototype">
+        <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.tree_prototypes.</span></span><span class="sig-name descname"><span class="pre">build_far_lod_tree_prototype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">species</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#ingetrazo_3d.components.tree_prototypes.TreeMeshData" title="ingetrazo_3d.components.tree_prototypes.TreeMeshData"><span class="pre">TreeMeshData</span></a></span></span><a class="headerlink" href="#ingetrazo_3d.components.tree_prototypes.build_far_lod_tree_prototype" title="Link to this definition">¶</a></dt>
+        <dd><p>Lightweight Ring 3 Distant-Forest Prototype (~130-160 tris) for Valley &amp; Far-Slope Trees (&gt; 520 m).</p>
+        <p>Combines overlapping pitched canopy whorls with angled vertical crown fins sampling the
+        shared 1024x1024 foliage atlas so distant ridge conifers &amp; broadleafs read as lush,
+        continuous Pacific Northwest silhouettes from high aerial angles with minimal BVH cost.</p>
+        </dd></dl>
+
+        <dl class="py function">
         <dt class="sig sig-object py" id="ingetrazo_3d.components.tree_prototypes.build_web_tree_components">
         <span class="sig-prename descclassname"><span class="pre">ingetrazo_3d.components.tree_prototypes.</span></span><span class="sig-name descname"><span class="pre">build_web_tree_components</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#ingetrazo_3d.components.tree_prototypes.build_web_tree_components" title="Link to this definition">¶</a></dt>
         <dd><dl class="simple">
@@ -361,11 +381,11 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.345-083500/index.html">Release v2.0.0: Phase 2 Broad-Site LiDAR, Exterior PBR & 5-Video YouTube Series</a></li>
         <li><a href="../../../../../log/26.342-192500/index.html">Release v1.0.0: Flagship 4m 16s QHD Cycles Film & Public YouTube Collection</a></li>
         <li><a href="../../../../../log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
         <li><a href="../../../../../log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
         <li><a href="../../../../../log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
-        <li><a href="../../../../../log/26.338-100000/index.html">Field Survey & Room-by-Room Interior Rebuild (109 Photographs)</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
@@ -379,17 +399,21 @@
         <li><a href="../../../../../tags/blender.html">blender</a></li>
         <li><a href="../../../../../tags/blender-cycles.html">blender-cycles</a></li>
         <li><a href="../../../../../tags/bookcases.html">bookcases</a></li>
+        <li><a href="../../../../../tags/broad-site.html">broad-site</a></li>
         <li><a href="../../../../../tags/choral-score.html">choral-score</a></li>
         <li><a href="../../../../../tags/control-desk.html">control-desk</a></li>
         <li><a href="../../../../../tags/cycles.html">cycles</a></li>
         <li><a href="../../../../../tags/door-handles.html">door-handles</a></li>
+        <li><a href="../../../../../tags/evolution.html">evolution</a></li>
         <li><a href="../../../../../tags/exterior-steps.html">exterior-steps</a></li>
         <li><a href="../../../../../tags/flagship-film.html">flagship-film</a></li>
         <li><a href="../../../../../tags/foliage-atlas.html">foliage-atlas</a></li>
         <li><a href="../../../../../tags/front-offices.html">front-offices</a></li>
         <li><a href="../../../../../tags/h-columns.html">h-columns</a></li>
         <li><a href="../../../../../tags/instancing.html">instancing</a></li>
+        <li><a href="../../../../../tags/lidar.html">lidar</a></li>
         <li><a href="../../../../../tags/lobby.html">lobby</a></li>
+        <li><a href="../../../../../tags/making-of.html">making-of</a></li>
         <li><a href="../../../../../tags/medwadowski.html">medwadowski</a></li>
         <li><a href="../../../../../tags/overlays.html">overlays</a></li>
         <li><a href="../../../../../tags/pbr.html">pbr</a></li>
@@ -409,6 +433,7 @@
         <li><a href="../../../../../tags/trees.html">trees</a></li>
         <li><a href="../../../../../tags/true-north.html">true-north</a></li>
         <li><a href="../../../../../tags/v1.0.html">v1.0</a></li>
+        <li><a href="../../../../../tags/v2.0.html">v2.0</a></li>
         <li><a href="../../../../../tags/watertight.html">watertight</a></li>
         <li><a href="../../../../../tags/wavy-wall.html">wavy-wall</a></li>
         <li><a href="../../../../../tags/webgl2.html">webgl2</a></li>
@@ -469,7 +494,7 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=8d563738"></script>
+  <script src="../../../../../_static/documentation_options.js?v=51b770b3"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
@@ -477,7 +502,7 @@
   <script src="../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
   <script src="../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
   <script src="../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
-  <script src="../../../../../_static/js/book_outline.js?v=aca1ae7c"></script>
+  <script src="../../../../../_static/js/book_outline.js?v=d1e92592"></script>
   <script src="../../../../../_static/js/image_lightbox.js?v=98fe3fd5"></script>
   <script src="../../../../../_static/js/search_highlight.js"></script>
 

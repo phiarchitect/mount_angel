@@ -292,6 +292,16 @@ def setup_unfolding_scene(
                     layer_hint="8_PreConstruction_Hill",
                 )
                 if bmesh_data is not None:
+                    # In Phase 2 Broad-Site mode, match `MountAngel_Butte_Terrain_PBR`'s exact Oregon meadow
+                    # turf so the pre-construction bare hill blends seamlessly into the 1 m LiDAR Butte!
+                    if bpy.data.objects.get("MountAngel_Butte_LiDAR") is not None:
+                        from scripts.materials_pbr import (
+                            build_preconstruction_meadow_material,
+                        )
+
+                        m_meadow = build_preconstruction_meadow_material()
+                        bmesh_data.materials.clear()
+                        bmesh_data.materials.append(m_meadow)
                     bobj = bpy.data.objects.new("8_PreConstruction_Hill_Opaque", bmesh_data)
                     bobj.hide_render = True
                     bobj.hide_viewport = True
@@ -341,6 +351,13 @@ def setup_unfolding_scene(
                 exc_obj.shadow_terminator_shading_offset = 0.05
                 site_col.objects.link(exc_obj)
                 site_excav_objs.append(exc_obj)
+
+    # Phase 2 Broad-Site (`broad_lidar`): `1a_Library_Sitework` holds the library excavation walls,
+    # site stairs & forecourt aprons — hide cleanly during `bareHill` while keeping the 1 m LiDAR
+    # Butte, 29 campus buildings, roads, and 1,039 trees visible!
+    broad_sitework_col = bpy.data.collections.get("1a_Library_Sitework")
+    if broad_sitework_col is not None:
+        site_excav_objs.extend(broad_sitework_col.all_objects)
 
     # All 52 surveyed Mount Angel campus trees remain 100% real and untouched (Scene 2's East-flank
     # choreography clears every single tree crown naturally with zero collisions or occlusion!).
@@ -416,6 +433,11 @@ def setup_unfolding_scene(
         _wrap_object_materials_with_group(obj, ng_struct, "STRUCT", cloned_cache)
     for obj in clad_objs:
         _wrap_object_materials_with_group(obj, ng_clad, "CLAD", cloned_cache)
+
+    # Ensure sufficient transparent ray bounces so dense 8x bookshelves, 13-batten end screens,
+    # and glazing remain completely free of black ray-termination bands during cladY curtain peels.
+    if getattr(scene.cycles, "transparent_max_bounces", 32) < 256:
+        scene.cycles.transparent_max_bounces = 256
 
     # 4. Snapshot interior light energies so lights turn off cleanly during bareHill / structureOnly
     base_light_energies: list[tuple[bpy.types.Light, float]] = []

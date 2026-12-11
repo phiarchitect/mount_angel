@@ -51,7 +51,15 @@ SECTION_BUILDING_LAYERS = {
     "7_Roof_And_Daylight_Scoop",
     "Doors_Animated",
 }
-SECTION_TERRAIN_LAYERS = {"1_Abbey_Hillside_Site", "1_Site_And_Campus", "8_PreConstruction_Hill"}
+SECTION_TERRAIN_LAYERS = {
+    "1_Abbey_Hillside_Site",
+    "1_Site_And_Campus",
+    "8_PreConstruction_Hill",
+    "1_Broad_Site_Terrain",
+    "1a_Library_Sitework",
+    "1b_Campus_Roads_Walks",
+    "1c_Campus_Buildings_LOD25",
+}
 
 
 def motion_uses_section_or_heliodon(cfg: dict) -> bool:
@@ -637,8 +645,8 @@ def _update_heliodon_for_time(hctx: dict, active: bool, doy: float, hour: float)
 
 def setup_section_scene(scene: bpy.types.Scene, light_cols: dict) -> dict:
     """Wrap building & terrain materials with sealed-envelope section clippers and build 3D Sun Dome."""
-    # Ensure ample transparent bounces so Camera rays slice cleanly through multiple clipped layers
-    scene.cycles.transparent_max_bounces = max(int(scene.cycles.transparent_max_bounces), 48)
+    # Dense 1 m LiDAR terrain + 8x subdivided bookcases can cross 48+ transparent section hits on grazing rays
+    scene.cycles.transparent_max_bounces = max(int(scene.cycles.transparent_max_bounces), 256)
 
     ng_bldg, ctrl_bldg = _create_section_clip_group("MA_SectionBldg", mode_kind="building")
     ng_glass, ctrl_glass = _create_section_clip_group("MA_SectionGlass", mode_kind="glass")
@@ -659,7 +667,7 @@ def setup_section_scene(scene: bpy.types.Scene, light_cols: dict) -> dict:
             for obj in col.all_objects:
                 if _wrap_obj_with_section_group(obj, ng_terr, ng_glass, "sec_terr", cloned_cache, seen_meshes):
                     wrapped_terr += 1
-        elif col.name.startswith("9_Campus_Trees"):
+        elif col.name.startswith(("9_Campus_Trees", "9_Broad_Site_Trees")):
             tree_objs.extend(col.all_objects)
 
     # Capture interior lights so cut-side area/point lights hide from Camera rays (no floating squares!)
