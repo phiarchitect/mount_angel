@@ -55,9 +55,11 @@ SCENE_DIR = REPO_ROOT / "docs" / "overlays"
 MANIFEST_PATH = SCENE_DIR / "library_3d_scene.json"
 TREES_META_PATH = SCENE_DIR / "scene" / "campus_trees_meta.json"
 ATLAS_PATH = SCENE_DIR / "scene" / "textures" / "foliage_atlas.webp"
+BROAD_SITE_SCENE_DIR = REPO_ROOT / "broad_site" / "scene"
 DEFAULT_OUT_DIR = REPO_ROOT / "renders_blender"
 
 SKIP_LAYERS = {"0_Regulating_Grid", "8_PreConstruction_Hill"}
+_ACTIVE_SITE_MODE = "legacy"
 
 FT_TO_M = 0.3048
 
@@ -107,10 +109,18 @@ MATERIALS_DB: dict[str, dict] = {
     "plaza_paving": {"color": (0.75, 0.72, 0.66), "roughness": 0.80, "metallic": 0.02, "kind": "paving"},
     "hill_grass": {"color": (0.37, 0.49, 0.31), "roughness": 0.94, "metallic": 0.0, "kind": "grass"},
     "hill_earth": {"color": (0.43, 0.38, 0.31), "roughness": 0.95, "metallic": 0.0, "kind": "earth"},
-    # Campus Context Buildings
+    # Campus Context Buildings & Exterior Sitework
+    "charcoal_concrete": {"color": (0.15, 0.16, 0.18), "roughness": 0.86, "metallic": 0.04, "kind": "concrete"},
     "campus_stucco": {"color": (0.85, 0.84, 0.80), "roughness": 0.82, "metallic": 0.0, "kind": "plaster"},
+    "campus_limestone": {"color": (0.88, 0.86, 0.77), "roughness": 0.78, "metallic": 0.02, "kind": "plaster"},
+    "campus_plinth_concrete": {"color": (0.58, 0.58, 0.55), "roughness": 0.88, "metallic": 0.03, "kind": "concrete"},
+    "campus_gravel_roof": {"color": (0.81, 0.80, 0.76), "roughness": 0.88, "metallic": 0.02, "kind": "roof"},
+    "post_knox_roof": {"color": (0.68, 0.44, 0.35), "roughness": 0.84, "metallic": 0.03, "kind": "roof"},
     "campus_terracotta": {"color": (0.72, 0.36, 0.25), "roughness": 0.80, "metallic": 0.02, "kind": "brick"},
-    "campus_roof_slate": {"color": (0.34, 0.37, 0.41), "roughness": 0.78, "metallic": 0.08, "kind": "roof"},
+    "campus_roof_slate": {"color": (0.34, 0.37, 0.41), "roughness": 0.72, "metallic": 0.12, "kind": "roof"},
+    "campus_window_glass": {"color": (0.11, 0.15, 0.20), "roughness": 0.07, "metallic": 0.12, "kind": "plaster"},
+    "campus_skylight": {"color": (0.84, 0.89, 0.92), "roughness": 0.18, "metallic": 0.08, "kind": "plaster"},
+    "track_cinder": {"color": (0.64, 0.44, 0.34), "roughness": 0.90, "metallic": 0.02, "kind": "paving"},
     # Interior Plaster, Structure & Flooring
     "white_plaster": {"color": (0.95, 0.94, 0.91), "roughness": 0.72, "metallic": 0.0, "kind": "plaster"},
     "white_brick": {"color": (0.91, 0.90, 0.87), "roughness": 0.78, "metallic": 0.0, "kind": "brick"},
@@ -752,6 +762,11 @@ def get_or_create_material(mat_name: str, spec: dict) -> bpy.types.Material:
         nt.links.new(col_out, bsdf.inputs["Base Color"])
         connect_bump(fac_out, strength=0.18, distance=0.008)
 
+    if _ACTIVE_SITE_MODE == "broad_lidar":
+        from scripts.materials_pbr import upgrade_material_for_broad_site
+
+        upgrade_material_for_broad_site(mat, mat_name, spec, base_lin)
+
     _MATERIAL_CACHE[mat_name] = mat
     return mat
 
@@ -1109,24 +1124,206 @@ _UNIT_BOX_QUADS = np.array(
     ],
     dtype=np.int32,
 )
+# Per-loop BookUV coordinates for each of the 6 quads (24 loops x 2 floats):
+#   Quad 0 (Bottom, Role=2), Quad 1 (Top Pages, Role=1),
+#   Quad 2 (-Y Spine, Role=0), Quad 3 (+X End Cover, Role=2),
+#   Quad 4 (+Y Spine, Role=0), Quad 5 (-X End Cover, Role=2).
+_UNIT_BOX_LOOP_UVS = np.array(
+    [
+        # Quad 0: Bottom
+        [0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0],
+        # Quad 1: Top Page Block (u across book thickness, v front-to-back depth)
+        [0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0],
+        # Quad 2: -Y Spine (u across spine width, v shelf-bottom -> top)
+        [0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0],
+        # Quad 3: +X End Cover
+        [0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0],
+        # Quad 4: +Y Spine (u across spine width, v shelf-bottom -> top)
+        [0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0],
+        # Quad 5: -X End Cover
+        [0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0],
+    ],
+    dtype=np.float32,
+)
+_UNIT_BOX_FACE_ROLES = np.array([2.0, 1.0, 0.0, 2.0, 0.0, 2.0], dtype=np.float32)
+
+
+def _hash_vec(a: np.ndarray, b: np.ndarray, c: np.ndarray, salt: float) -> np.ndarray:
+    """Fast deterministic vectorized hash returning values in [0.0, 1.0)."""
+    v = np.sin(a * 12.9898 + b * 78.233 + c * 37.719 + salt * 19.19) * 43758.5453
+    return (v - np.floor(v)).astype(np.float32)
+
+
+def _subdivide_book_unit_boxes(
+    tx: np.ndarray,
+    ty: np.ndarray,
+    tz: np.ndarray,
+    rot: np.ndarray,
+    sx: np.ndarray,
+    sy: np.ndarray,
+    sz: np.ndarray,
+    pal_idx: np.ndarray,
+    is_book: np.ndarray,
+    books_per_cluster: int = 6,
+) -> tuple[
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+]:
+    """Expand each book-cluster box into stepped individual volumes with guaranteed shelf containment.
+
+    Non-book boxes (birch dividers, shelves, battens, plinths) pass through untouched.
+    Every generated book sits 100% flush on the original shelf (`z_bot`), never exceeds
+    the original cluster height or depth envelope, and receives deterministic `(color, style, wear)`
+    seeds with occasional matching 3-5 volume Abbey theology/periodical sets.
+    """
+    non_mask = ~is_book
+    nb_n = int(np.sum(non_mask))
+    bk_mask = is_book & (sx >= 0.10)
+    bk_small = is_book & (~bk_mask)
+    if np.any(bk_small):
+        non_mask = non_mask | bk_small
+        nb_n = int(np.sum(non_mask))
+
+    bk_n = int(np.sum(bk_mask))
+    if bk_n == 0:
+        seeds = np.zeros((len(tx), 3), dtype=np.float32)
+        return tx, ty, tz, rot, sx, sy, sz, pal_idx, seeds
+
+    b_tx, b_ty, b_tz, b_rot = tx[bk_mask], ty[bk_mask], tz[bk_mask], rot[bk_mask]
+    b_sx, b_sy, b_sz, b_pal = sx[bk_mask], sy[bk_mask], sz[bk_mask], pal_idx[bk_mask]
+
+    k = int(books_per_cluster)
+    # 1. Variable book spine thicknesses (0.55..1.55 relative weight -> ~2.0..5.8 cm per volume!)
+    w_raw = np.stack(
+        [0.55 + 1.00 * _hash_vec(b_tx, b_ty, b_tz, 1.0 + j * 3.17) for j in range(k)],
+        axis=1,
+    )
+    # Occasional multi-volume set (~26% of clusters share matching uniform thickness, height & binding!)
+    is_set = _hash_vec(b_tx, b_ty, b_tz, 91.7) < 0.26
+    set_run_len = np.where(
+        _hash_vec(b_tx, b_ty, b_tz, 93.3) < 0.55,
+        np.minimum(k, 4),
+        k,
+    )
+    set_start = np.where(
+        is_set,
+        np.floor(_hash_vec(b_tx, b_ty, b_tz, 95.1) * np.maximum(1, k - set_run_len + 1)).astype(np.int32),
+        k + 1,
+    )
+    j_idx = np.arange(k, dtype=np.int32)[None, :]
+    in_set = (j_idx >= set_start[:, None]) & (j_idx < (set_start + set_run_len)[:, None])
+
+    w_raw = np.where(in_set, 0.96 + 0.08 * w_raw, w_raw)
+    w_norm = w_raw / np.sum(w_raw, axis=1, keepdims=True)
+    gap_m = 0.0014  # crisp 1.4 mm shadow gap between adjacent volumes
+    avail_x = np.maximum(0.02, b_sx - gap_m * (k - 1))
+    sub_sx = w_norm * avail_x[:, None]
+
+    # Cumulative centers along local X in [-b_sx/2, +b_sx/2]
+    left_edges = np.zeros((bk_n, k), dtype=np.float32)
+    if k > 1:
+        left_edges[:, 1:] = np.cumsum(sub_sx[:, :-1] + gap_m, axis=1)
+    dx_local = -0.5 * b_sx[:, None] + left_edges + 0.5 * sub_sx
+
+    # 2. Stepped heights (0.74..1.00 of cluster height, flush on z_bot -> zero shelf clipping!)
+    r_h = np.stack([_hash_vec(b_tx, b_ty, b_tz, 21.0 + j * 5.13) for j in range(k)], axis=1)
+    set_h = 0.86 + 0.13 * _hash_vec(b_tx, b_ty, b_tz, 29.7)[:, None]
+    h_fac = np.where(in_set, np.clip(set_h + (r_h - 0.5) * 0.015, 0.74, 1.00), 0.74 + 0.26 * r_h)
+    sub_sz = b_sz[:, None] * h_fac
+    sub_tz = (b_tz - 0.5 * b_sz)[:, None] + 0.5 * sub_sz
+
+    # 3. Staggered front/back depth (0.83..1.00 of cluster depth, strictly inside [-sy/2, +sy/2]!)
+    r_d = np.stack([_hash_vec(b_tx, b_ty, b_tz, 41.0 + j * 7.23) for j in range(k)], axis=1)
+    r_p = np.stack([_hash_vec(b_tx, b_ty, b_tz, 61.0 + j * 4.31) for j in range(k)], axis=1)
+    set_d = 0.92 + 0.06 * _hash_vec(b_tx, b_ty, b_tz, 49.3)[:, None]
+    d_fac = np.where(in_set, set_d, 0.83 + 0.17 * r_d)
+    sub_sy = b_sy[:, None] * d_fac
+    dy_local = np.where(
+        in_set,
+        (r_p - 0.5) * 0.15 * (b_sy[:, None] - sub_sy),
+        (r_p - 0.5) * (b_sy[:, None] - sub_sy),
+    )
+
+    cos_b = np.cos(b_rot)[:, None]
+    sin_b = np.sin(b_rot)[:, None]
+    sub_tx = b_tx[:, None] + cos_b * dx_local - sin_b * dy_local
+    sub_ty = b_ty[:, None] + sin_b * dx_local + cos_b * dy_local
+    sub_rot = np.repeat(b_rot[:, None], k, axis=1)
+    sub_pal = np.repeat(b_pal[:, None], k, axis=1)
+
+    # 4. Deterministic per-volume `(color_hash, style_hash, wear_and_label_hash)`
+    c_indiv = np.stack([_hash_vec(b_tx, b_ty, b_tz, 101.0 + j * 11.7) for j in range(k)], axis=1)
+    s_indiv = np.stack([_hash_vec(b_tx, b_ty, b_tz, 131.0 + j * 13.3) for j in range(k)], axis=1)
+    w_indiv = np.stack([_hash_vec(b_tx, b_ty, b_tz, 161.0 + j * 17.9) for j in range(k)], axis=1)
+    c_set = _hash_vec(b_tx, b_ty, b_tz, 199.1)[:, None]
+    s_set = _hash_vec(b_tx, b_ty, b_tz, 211.7)[:, None]
+
+    sub_seed_c = np.where(in_set, c_set, c_indiv)
+    sub_seed_s = np.where(in_set, s_set, s_indiv)
+    sub_seeds = np.stack((sub_seed_c, sub_seed_s, w_indiv), axis=-1).reshape((-1, 3))
+
+    out_tx = np.concatenate([tx[non_mask], sub_tx.reshape((-1,))])
+    out_ty = np.concatenate([ty[non_mask], sub_ty.reshape((-1,))])
+    out_tz = np.concatenate([tz[non_mask], sub_tz.reshape((-1,))])
+    out_rot = np.concatenate([rot[non_mask], sub_rot.reshape((-1,))])
+    out_sx = np.concatenate([sx[non_mask], sub_sx.reshape((-1,))])
+    out_sy = np.concatenate([sy[non_mask], sub_sy.reshape((-1,))])
+    out_sz = np.concatenate([sz[non_mask], sub_sz.reshape((-1,))])
+    out_pal = np.concatenate([pal_idx[non_mask], sub_pal.reshape((-1,))])
+    out_seeds = np.concatenate([np.zeros((nb_n, 3), dtype=np.float32), sub_seeds], axis=0)
+    return out_tx, out_ty, out_tz, out_rot, out_sx, out_sy, out_sz, out_pal, out_seeds
 
 
 def build_batched_unit_boxes_mesh(
     name: str,
     items: list[list],
     palette: list[list[float]],
+    subdivide_books: bool = False,
 ) -> bpy.types.Mesh | None:
-    n = len(items)
-    if n == 0:
+    n_in = len(items)
+    if n_in == 0:
         return None
 
     arr = np.asarray(items, dtype=np.float32)
     tx, ty, tz, rot = arr[:, 0], arr[:, 1], arr[:, 2], arr[:, 3]
-    sx = arr[:, 4] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
-    sy = arr[:, 5] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
-    sz = arr[:, 6] if arr.shape[1] >= 7 else np.ones(n, dtype=np.float32)
-    pal_idx = arr[:, 7].astype(np.int32) if arr.shape[1] >= 8 else np.full(n, -1, dtype=np.int32)
+    sx = arr[:, 4] if arr.shape[1] >= 7 else np.ones(n_in, dtype=np.float32)
+    sy = arr[:, 5] if arr.shape[1] >= 7 else np.ones(n_in, dtype=np.float32)
+    sz = arr[:, 6] if arr.shape[1] >= 7 else np.ones(n_in, dtype=np.float32)
+    pal_idx = arr[:, 7].astype(np.int32) if arr.shape[1] >= 8 else np.full(n_in, -1, dtype=np.int32)
 
+    # Resolve palette slots upfront so we know exactly which boxes are `kind == "book"`
+    uniq_pals = np.unique(pal_idx)
+    pal_to_slot: dict[int, int] = {}
+    book_pal_ids: set[int] = set()
+    slot_mats: list[bpy.types.Material] = []
+    for pi in uniq_pals.tolist():
+        if 0 <= pi < len(palette):
+            rgb = (float(palette[pi][0]), float(palette[pi][1]), float(palette[pi][2]))
+        else:
+            rgb = (0.82, 0.63, 0.40)
+        mat_name, spec = match_material_spec(rgb, "opaque", layer_hint="stack_bar")
+        if spec.get("kind") == "book":
+            book_pal_ids.add(int(pi))
+        mat = get_or_create_material(mat_name, spec)
+        pal_to_slot[int(pi)] = len(slot_mats)
+        slot_mats.append(mat)
+
+    if subdivide_books and book_pal_ids:
+        is_book = np.isin(pal_idx, list(book_pal_ids))
+        tx, ty, tz, rot, sx, sy, sz, pal_idx, book_seeds = _subdivide_book_unit_boxes(
+            tx, ty, tz, rot, sx, sy, sz, pal_idx, is_book, books_per_cluster=8
+        )
+    else:
+        book_seeds = np.zeros((len(tx), 3), dtype=np.float32)
+
+    n = len(tx)
     cos_r = np.cos(rot)[:, None]
     sin_r = np.sin(rot)[:, None]
     lx = _UNIT_BOX_CORNERS[None, :, 0] * sx[:, None]
@@ -1157,21 +1354,27 @@ def build_batched_unit_boxes_mesh(
     mesh.polygons.foreach_set("loop_total", np.full(n_polys, 4, dtype=np.int32))
     mesh.polygons.foreach_set("use_smooth", np.zeros(n_polys, dtype=bool))
 
-    uniq_pals = np.unique(pal_idx)
-    pal_to_slot: dict[int, int] = {}
-    for pi in uniq_pals.tolist():
-        if 0 <= pi < len(palette):
-            rgb = (float(palette[pi][0]), float(palette[pi][1]), float(palette[pi][2]))
-        else:
-            rgb = (0.82, 0.63, 0.40)
-        mat_name, spec = match_material_spec(rgb, "opaque", layer_hint="stack_bar")
-        mat = get_or_create_material(mat_name, spec)
-        pal_to_slot[pi] = len(mesh.materials)
+    for mat in slot_mats:
         mesh.materials.append(mat)
 
     box_slots = np.array([pal_to_slot[int(p)] for p in pal_idx.tolist()], dtype=np.int32)
     poly_slots = np.repeat(box_slots, 6)
     mesh.polygons.foreach_set("material_index", poly_slots)
+
+    # Stamp BookUV (per-loop), BookFaceRole (per-face), and BookSeed (per-face) for procedural book spines
+    if subdivide_books:
+        uv_layer = mesh.uv_layers.new(name="BookUV")
+        uv_flat = np.tile(_UNIT_BOX_LOOP_UVS, (n, 1)).reshape((-1,))
+        uv_layer.data.foreach_set("uv", uv_flat)
+
+        role_attr = mesh.attributes.new(name="BookFaceRole", type="FLOAT", domain="FACE")
+        role_flat = np.tile(_UNIT_BOX_FACE_ROLES, n)
+        role_attr.data.foreach_set("value", role_flat)
+
+        seed_attr = mesh.attributes.new(name="BookSeed", type="FLOAT_VECTOR", domain="FACE")
+        seed_flat = np.repeat(book_seeds, 6, axis=0).reshape((-1,))
+        seed_attr.data.foreach_set("vector", seed_flat)
+
     mesh.update(calc_edges=True)
     return mesh
 
@@ -1589,8 +1792,10 @@ def set_lighting_mode(
 
 
 def clear_scene() -> None:
+    global _ACTIVE_SITE_MODE
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _MATERIAL_CACHE.clear()
+    _ACTIVE_SITE_MODE = "legacy"
 
 
 def update_cascade_horizon_for_sun(
@@ -1637,6 +1842,11 @@ def update_cascade_horizon_for_sun(
 
     if bg_stars is not None:
         bg_stars.inputs["Strength"].default_value = max(0.0, float(star_boost)) * star_t
+
+    if _ACTIVE_SITE_MODE == "broad_lidar":
+        from scripts.materials_pbr import update_broad_site_atmosphere
+
+        update_broad_site_atmosphere(sun_elev_rad)
 
 
 def setup_world_sky(scene: bpy.types.Scene):
@@ -2102,17 +2312,251 @@ def configure_cycles(
     scene.view_settings.gamma = 1.0
 
 
+def _build_npz_terrain_object(
+    name: str,
+    npz_path: Path,
+    mat: bpy.types.Material,
+    col: bpy.types.Collection,
+) -> bpy.types.Object:
+    """Load a compressed `.npz` quad terrain mesh with dual UVs and vertex attributes into Blender."""
+    data = np.load(npz_path)
+    verts = np.asarray(data["verts"], dtype=np.float32)
+    quads = np.asarray(data["quads"], dtype=np.int32)
+    n_verts = len(verts)
+    n_quads = len(quads)
+    loop_verts = quads.ravel()
+
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(n_verts)
+    me.vertices.foreach_set("co", verts.ravel())
+
+    me.loops.add(len(loop_verts))
+    me.loops.foreach_set("vertex_index", loop_verts)
+
+    me.polygons.add(n_quads)
+    me.polygons.foreach_set("loop_start", np.arange(0, len(loop_verts), 4, dtype=np.int32))
+    me.polygons.foreach_set("loop_total", np.full(n_quads, 4, dtype=np.int32))
+    me.polygons.foreach_set("use_smooth", np.ones(n_quads, dtype=bool))
+    me.update(calc_edges=True)
+
+    if "uv_osip" in data:
+        uv_o = np.asarray(data["uv_osip"], dtype=np.float32)
+        uv_layer_o = me.uv_layers.new(name="UV_OSIP")
+        uv_layer_o.data.foreach_set("uv", uv_o[loop_verts].ravel())
+
+    if "uv_esri" in data:
+        uv_e = np.asarray(data["uv_esri"], dtype=np.float32)
+        uv_layer_e = me.uv_layers.new(name="UV_ESRI")
+        uv_layer_e.data.foreach_set("uv", uv_e[loop_verts].ravel())
+
+    if "osip_weight" in data:
+        w = np.asarray(data["osip_weight"], dtype=np.float32)
+        w_attr = me.attributes.new(name="osip_weight", type="FLOAT", domain="POINT")
+        w_attr.data.foreach_set("value", w)
+
+    if "ring_t" in data:
+        rt = np.asarray(data["ring_t"], dtype=np.float32)
+        rt_attr = me.attributes.new(name="ring_t", type="FLOAT", domain="POINT")
+        rt_attr.data.foreach_set("value", rt)
+
+    if "edge_rgb" in data:
+        rgb = np.asarray(data["edge_rgb"], dtype=np.float32)
+        lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+        rgba = np.concatenate([lin, np.ones((n_verts, 1), dtype=np.float32)], axis=1)
+        col_attr = me.color_attributes.new(name="edge_rgb", type="FLOAT_COLOR", domain="POINT")
+        col_attr.data.foreach_set("color", rgba.ravel())
+
+    me.materials.append(mat)
+    obj = bpy.data.objects.new(name, me)
+    obj.shadow_terminator_geometry_offset = 0.08
+    obj.shadow_terminator_shading_offset = 0.05
+    col.objects.link(obj)
+    return obj
+
+
+def populate_cycles_broad_site_trees(
+    scene: bpy.types.Scene,
+    broad_scene_dir: Path,
+    tree_mode: str = "hero",
+) -> int:
+    """Populate all ~1,000+ 3-ring broad-site trees (hero / mid / far LOD) with linked datablocks."""
+    trees_path = broad_scene_dir / "broad_trees_meta.json"
+    if tree_mode == "off" or not trees_path.is_file():
+        return 0
+
+    from ingetrazo_3d.components.tree_prototypes import (
+        BROAD_SPECIES_LIST,
+        build_approach_b_prototype,
+        build_approach_c_prototype,
+        build_approach_d_hero_prototype,
+        build_far_lod_tree_prototype,
+    )
+    from scripts.materials_pbr import wrap_tree_materials_with_aerial_perspective
+
+    meta = json.loads(trees_path.read_text(encoding="utf-8"))
+    trees = meta.get("trees", [])
+    if not trees:
+        return 0
+
+    col = bpy.data.collections.new(f"9_Broad_Site_Trees_{tree_mode}")
+    scene.collection.children.link(col)
+
+    tree_mats = build_cycles_tree_materials(tree_mode)
+    wrap_tree_materials_with_aerial_perspective(tree_mats)
+
+    proto_meshes: dict[tuple[str, str, int], bpy.types.Mesh] = {}
+    for sp in BROAD_SPECIES_LIST:
+        if tree_mode == "hero":
+            for var in (0, 1):
+                proto_meshes[(sp, "hero", var)] = _tree_data_to_blender_mesh(
+                    build_approach_d_hero_prototype(sp, variant=var), tree_mats
+                )
+            proto_meshes[(sp, "mid", 0)] = _tree_data_to_blender_mesh(
+                build_approach_c_prototype(sp), tree_mats
+            )
+            proto_meshes[(sp, "far", 0)] = _tree_data_to_blender_mesh(
+                build_far_lod_tree_prototype(sp), tree_mats
+            )
+        elif tree_mode == "cards":
+            mc = _tree_data_to_blender_mesh(build_approach_c_prototype(sp), tree_mats)
+            proto_meshes[(sp, "hero", 0)] = mc
+            proto_meshes[(sp, "mid", 0)] = mc
+            proto_meshes[(sp, "far", 0)] = _tree_data_to_blender_mesh(
+                build_far_lod_tree_prototype(sp), tree_mats
+            )
+        elif tree_mode == "maquette":
+            mb = _tree_data_to_blender_mesh(build_approach_b_prototype(sp), tree_mats)
+            proto_meshes[(sp, "hero", 0)] = mb
+            proto_meshes[(sp, "mid", 0)] = mb
+            proto_meshes[(sp, "far", 0)] = mb
+
+    for row in trees:
+        sp = row["species"]
+        lod = row.get("lod", "mid")
+        var = int(row.get("variant", 0)) if (tree_mode == "hero" and lod == "hero") else 0
+        key = (sp, lod, var)
+        if key not in proto_meshes:
+            key = (sp, "mid", 0)
+        me = proto_meshes[key]
+        obj = bpy.data.objects.new(f"BroadTree_{row['id']:04d}_{lod}_{sp}", me)
+        obj.location = (float(row["x_m"]), float(row["y_m"]), float(row["z_m"]))
+        obj.rotation_euler = (0.0, 0.0, float(row["rot_rad"]))
+        obj.scale = (float(row["sx"]), float(row["sy"]), float(row["sz"]))
+        col.objects.link(obj)
+
+    return len(trees)
+
+
+def import_broad_site_overlay(
+    scene: bpy.types.Scene,
+    broad_scene_dir: Path,
+    tree_mode: str = "hero",
+) -> dict[str, int]:
+    """Import compiled Phase 2 LiDAR Butte, 18 km Valley Apron, 29 buildings & 3-ring forest."""
+    from scripts.materials_pbr import (
+        build_butte_terrain_material,
+        build_valley_apron_material,
+    )
+
+    manifest_path = broad_scene_dir / "broad_site_manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(
+            f"Broad-site bundle not found at {manifest_path}. "
+            "Run `broad_site/build_broad_site.py` first."
+        )
+
+    b_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    counts = {"layers": 0, "objects": 0, "trees": 0}
+
+    # 1. 1 m DOGAMI LiDAR Butte Terrain + Seamless 18 km Willamette Valley Apron
+    col_ter = bpy.data.collections.new("1_Broad_Site_Terrain")
+    scene.collection.children.link(col_ter)
+    counts["layers"] += 1
+
+    mat_butte = build_butte_terrain_material(broad_scene_dir / "textures")
+    mat_apron = build_valley_apron_material()
+    _build_npz_terrain_object(
+        "MountAngel_Butte_LiDAR",
+        broad_scene_dir / "terrain_butte.npz",
+        mat_butte,
+        col_ter,
+    )
+    _build_npz_terrain_object(
+        "Willamette_Valley_Apron_18km",
+        broad_scene_dir / "terrain_valley_apron.npz",
+        mat_apron,
+        col_ter,
+    )
+    counts["objects"] += 2
+
+    # 2. Architectural Broad-Site Layers (`1a_Library_Sitework`, `1b_Campus_Roads_Walks`, `1c_Campus_Buildings_LOD25`)
+    for lmeta in b_manifest.get("layers", []):
+        lname = lmeta["name"]
+        lpath = broad_scene_dir / lmeta["file"]
+        ldata = json.loads(lpath.read_text(encoding="utf-8"))
+
+        col = bpy.data.collections.new(lname)
+        scene.collection.children.link(col)
+        counts["layers"] += 1
+
+        if ldata.get("opaque_pos"):
+            omesh = build_tri_soup_mesh(
+                name=f"{lname}_Opaque",
+                pos_flat=ldata["opaque_pos"],
+                nrm_flat=ldata["opaque_nrm"],
+                col_flat=ldata["opaque_col"],
+                alpha_mode_default="opaque",
+                layer_hint=lname,
+            )
+            if omesh is not None:
+                oobj = bpy.data.objects.new(f"{lname}_Opaque", omesh)
+                # Flat architectural walls/roofs/roads must keep terminator offset = 0.0 so thin boxes never flash black!
+                oobj.shadow_terminator_geometry_offset = 0.0
+                oobj.shadow_terminator_shading_offset = 0.0
+                col.objects.link(oobj)
+                counts["objects"] += 1
+
+        if ldata.get("trans_pos"):
+            tmesh = build_tri_soup_mesh(
+                name=f"{lname}_Glass",
+                pos_flat=ldata["trans_pos"],
+                nrm_flat=ldata["trans_nrm"],
+                col_flat=ldata["trans_col"],
+                alpha_mode_default="glass",
+                layer_hint=lname,
+            )
+            if tmesh is not None:
+                tobj = bpy.data.objects.new(f"{lname}_Glass", tmesh)
+                col.objects.link(tobj)
+                counts["objects"] += 1
+
+    # 3. 3-Ring LiDAR + Curated Specimen Forest
+    n_trees = populate_cycles_broad_site_trees(scene, broad_scene_dir, tree_mode=tree_mode)
+    if n_trees > 0:
+        counts["layers"] += 1
+        counts["trees"] = n_trees
+
+    return counts
+
+
 def import_mount_angel_scene(
     scene: bpy.types.Scene,
     *,
     tree_mode: str = "hero",
+    site_mode: str = "legacy",
+    broad_scene_dir: Path = BROAD_SITE_SCENE_DIR,
 ) -> tuple[dict, list[tuple[str, float, float, float, float]]]:
     """Import componentized JSON manifest into organized Blender Collections + Approach D/C/B trees."""
+    global _ACTIVE_SITE_MODE
+    _ACTIVE_SITE_MODE = site_mode
     t0 = time.perf_counter()
     with open(MANIFEST_PATH, "r", encoding="utf-8") as fh:
         manifest = json.load(fh)
 
     palette = manifest.get("palette", [])
+    skip_layers = set(SKIP_LAYERS)
+    if site_mode == "broad_lidar":
+        skip_layers.add("1_Abbey_Hillside_Site")
 
     comp_meshes: dict[str, bpy.types.Mesh] = {}
     for comp_meta in manifest.get("components", []):
@@ -2138,7 +2582,7 @@ def import_mount_angel_scene(
 
     for layer_meta in manifest.get("layers", []):
         lname = layer_meta["name"]
-        if lname in SKIP_LAYERS or lname == "9_Campus_Trees":
+        if lname in skip_layers or lname == "9_Campus_Trees":
             continue
         lpath = SCENE_DIR / layer_meta["file"]
         with open(lpath, "r", encoding="utf-8") as fh:
@@ -2159,8 +2603,12 @@ def import_mount_angel_scene(
             )
             if omesh is not None:
                 oobj = bpy.data.objects.new(f"{lname}_Opaque", omesh)
-                oobj.shadow_terminator_geometry_offset = 0.08
-                oobj.shadow_terminator_shading_offset = 0.05
+                if site_mode == "broad_lidar":
+                    oobj.shadow_terminator_geometry_offset = 0.0
+                    oobj.shadow_terminator_shading_offset = 0.0
+                else:
+                    oobj.shadow_terminator_geometry_offset = 0.08
+                    oobj.shadow_terminator_shading_offset = 0.05
                 col.objects.link(oobj)
                 stats["objects"] += 1
 
@@ -2187,6 +2635,7 @@ def import_mount_angel_scene(
                     name=f"{lname}_Stacks_Batched",
                     items=items,
                     palette=palette,
+                    subdivide_books=(site_mode == "broad_lidar"),
                 )
                 if bmesh is not None:
                     bobj = bpy.data.objects.new(f"{lname}_Stacks_Batched", bmesh)
@@ -2210,14 +2659,21 @@ def import_mount_angel_scene(
                     if cid in ("aalto_parapet_lamp", "aalto_linear_parapet_lamp"):
                         lamp_instances.append((cid, tx, ty, tz, rot))
 
-    # Populate Approach D (hero), C (cards), or B (maquette) trees from `campus_trees_meta.json`
-    n_trees = populate_cycles_campus_trees(scene, tree_mode=tree_mode)
-    if n_trees > 0:
-        stats["layers"] += 1
-        stats["trees"] = n_trees
+    # Populate either Phase 2 Broad-Site GIS/LiDAR overlay or v1.0 legacy campus trees
+    if site_mode == "broad_lidar":
+        bs_counts = import_broad_site_overlay(scene, broad_scene_dir, tree_mode=tree_mode)
+        stats["layers"] += bs_counts["layers"]
+        stats["objects"] += bs_counts["objects"]
+        stats["trees"] = bs_counts["trees"]
+    else:
+        n_trees = populate_cycles_campus_trees(scene, tree_mode=tree_mode)
+        if n_trees > 0:
+            stats["layers"] += 1
+            stats["trees"] = n_trees
 
     stats["import_sec"] = round(time.perf_counter() - t0, 2)
     stats["materials"] = len(_MATERIAL_CACHE)
+    stats["site_mode"] = site_mode
     return stats, lamp_instances
 
 
@@ -2250,7 +2706,7 @@ def set_camera_from_orbit(
     cam_obj.data.sensor_fit = "VERTICAL"
     cam_obj.data.angle = math.radians(fov_deg)
     cam_obj.data.clip_start = 0.08
-    cam_obj.data.clip_end = 1500.0
+    cam_obj.data.clip_end = 25000.0 if _ACTIVE_SITE_MODE == "broad_lidar" else 1500.0
     return eye, euler
 
 
@@ -2281,6 +2737,8 @@ def apply_shot_lighting(scene: bpy.types.Scene, sky_nodes, shot: dict) -> tuple[
     for sn in sky_nodes:
         sn.sun_elevation = elev_rad
         sn.sun_rotation = az_rad
+    if _ACTIVE_SITE_MODE == "broad_lidar":
+        update_cascade_horizon_for_sun(scene, elev_rad)
     scene.view_settings.exposure = shot["exposure"]
     return math.degrees(elev_rad), math.degrees(az_rad)
 
@@ -2301,6 +2759,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lights", default="day_all", choices=["on", "off", "day_all"], help="Interior artificial lighting mode")
     parser.add_argument("--light-groups", default="ceiling,carrel,fixtures", help="Enabled light groups when lights are on")
     parser.add_argument("--trees", default="hero", choices=["hero", "cards", "maquette", "off"], help="Campus tree mode (default: Approach D hero)")
+    parser.add_argument("--site-mode", default="broad_lidar", choices=["broad_lidar", "legacy"], help="Site geometry mode (default: Phase 2 broad_lidar; legacy v1.0 archived)")
+    parser.add_argument("--broad-scene-dir", type=Path, default=BROAD_SITE_SCENE_DIR, help="Path to compiled broad_site/scene directory")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for PNGs & .blend")
     parser.add_argument("--suffix", default="", help="Optional suffix appended before .png")
     parser.add_argument("--skip-save", action="store_true", help="Skip saving .blend file")
@@ -2326,9 +2786,14 @@ def main() -> None:
     configure_cycles(scene, args.width, args.height, args.samples, device=args.device)
     sky_nodes, _ = setup_world_sky(scene)
 
-    stats, lamp_instances = import_mount_angel_scene(scene, tree_mode=args.trees)
+    stats, lamp_instances = import_mount_angel_scene(
+        scene,
+        tree_mode=args.trees,
+        site_mode=args.site_mode,
+        broad_scene_dir=args.broad_scene_dir,
+    )
     print(
-        f"[import] {stats['layers']} layers, {stats['objects']} mesh objs, "
+        f"[import] ({args.site_mode}) {stats['layers']} layers, {stats['objects']} mesh objs, "
         f"{stats['linked_instances']} linked component instances, "
         f"{stats['unit_boxes']} batched unit_boxes, {stats['trees']} trees ({args.trees}), "
         f"{stats['materials']} materials in {stats['import_sec']:.2f}s"

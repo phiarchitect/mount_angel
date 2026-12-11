@@ -443,21 +443,32 @@ def configure_render_engine(
     samples: int,
     adaptive_threshold: float,
     device: str,
+    site_mode: str = "legacy",
 ) -> None:
     """Configure Cycles (OptiX/CUDA/CPU), Workbench, or EEVEE for fast pre-viz or final QHD renders."""
+    eff_thresh = min(adaptive_threshold, 0.025) if site_mode == "broad_lidar" else adaptive_threshold
     mab.configure_cycles(
         scene,
         width,
         height,
         samples,
-        adaptive_threshold=adaptive_threshold,
+        adaptive_threshold=eff_thresh,
         diffuse_bounces=4,
         max_bounces=6,
         transparent_max_bounces=32,
         device=device,
     )
     scene.cycles.glossy_bounces = 2
-    scene.cycles.adaptive_min_samples = min(8, samples)
+    if site_mode == "broad_lidar":
+        # Temporal anti-flicker profile for outdoor broad-site animations:
+        # animated deterministic seed + deeper min samples + Blackman-Harris filter
+        # prevents louver/brick shimmer and screen-locked OIDN crawl across frames.
+        scene.cycles.use_animated_seed = True
+        scene.cycles.adaptive_min_samples = min(samples, max(16, samples // 2))
+        scene.cycles.pixel_filter_type = "BLACKMAN_HARRIS"
+        scene.cycles.filter_width = 1.65
+    else:
+        scene.cycles.adaptive_min_samples = min(8, samples)
 
     if engine == "workbench":
         scene.render.engine = "BLENDER_WORKBENCH"
@@ -570,8 +581,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--samples", type=int, default=24, help="Cycles adaptive max samples per frame")
     parser.add_argument("--adaptive-threshold", type=float, default=0.04, help="Cycles adaptive noise threshold")
     parser.add_argument("--trees", default="hero", choices=["hero", "cards", "maquette", "off"], help="Campus tree mode")
+    parser.add_argument("--site-mode", default="broad_lidar", choices=["broad_lidar", "legacy"], help="Site geometry mode (default: Phase 2 broad_lidar; legacy v1.0 archived)")
+    parser.add_argument("--broad-scene-dir", type=Path, default=mab.BROAD_SITE_SCENE_DIR, help="Path to compiled broad_site/scene directory")
     parser.add_argument("--frames", type=int, default=0, help="Total timeline frames for --motion-json (0 = duration*fps)")
     parser.add_argument("--stride", type=int, default=1, help="Render every Nth frame (progressive wave preview)")
+    parser.add_argument("--frame-start", type=int, default=1, help="Inclusive 1-based start frame for parallel worker sharding")
+    parser.add_argument("--frame-end", type=int, default=0, help="Inclusive 1-based end frame for parallel worker sharding (0 = all)")
     parser.add_argument("--keyframes-only", action="store_true", help="Render only the beat/keyframe timestamps as a fast storyboard strip")
     parser.add_argument("--resume", action="store_true", help="Skip frames already rendered on disk")
     parser.add_argument("--frames-a", type=int, default=24, help="Frame count for legacy Clip A")
@@ -660,13 +675,19 @@ def main() -> None:
         samples=args.samples,
         adaptive_threshold=args.adaptive_threshold,
         device=args.device,
+        site_mode=args.site_mode,
     )
     scene.render.fps = args.fps
     sky_nodes, _ = mab.setup_world_sky(scene)
 
-    stats, lamp_instances = mab.import_mount_angel_scene(scene, tree_mode=args.trees)
+    stats, lamp_instances = mab.import_mount_angel_scene(
+        scene,
+        tree_mode=args.trees,
+        site_mode=args.site_mode,
+        broad_scene_dir=args.broad_scene_dir,
+    )
     print(
-        f"[import] {stats['layers']} layers, {stats['objects']} mesh objs, "
+        f"[import] ({args.site_mode}) {stats['layers']} layers, {stats['objects']} mesh objs, "
         f"{stats['linked_instances']} linked instances, {stats['unit_boxes']} unit_boxes, "
         f"{stats['trees']} trees ({args.trees}) in {stats['import_sec']:.2f}s"
     )
@@ -788,6 +809,10 @@ def main() -> None:
 
         full_traj = job["traj"]
         render_list = full_traj if args.keyframes_only else _select_render_samples(full_traj, args.stride)
+        if not args.keyframes_only and (args.frame_start > 1 or args.frame_end > 0):
+            f_lo = max(1, args.frame_start)
+            f_hi = args.frame_end if args.frame_end > 0 else 10**9
+            render_list = [s for s in render_list if f_lo <= s["frame"] <= f_hi]
 
         meta_path = clip_dir / "trajectory.json"
         with open(meta_path, "w", encoding="utf-8") as fh:

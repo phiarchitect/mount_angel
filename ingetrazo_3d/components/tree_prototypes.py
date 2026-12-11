@@ -40,12 +40,19 @@ SPECIES_LIST: tuple[str, ...] = (
     "oak",
 )
 
+# Extended 5-species catalog for the Phase 2 Mount Angel Broad-Site GIS/LiDAR Forest
+BROAD_SPECIES_LIST: tuple[str, ...] = (
+    *SPECIES_LIST,
+    "douglas_fir",
+)
+
 # Canonical Height / Radius ratios (prototypes built at R = 1.0, H = HR -> isotropic instancing)
 SPECIES_CANONICAL_HR: dict[str, float] = {
     "giant_sequoia": 4.25,
     "cedar_lebanon": 2.65,
     "copper_beech": 2.60,
     "oak": 2.70,
+    "douglas_fir": 3.85,
 }
 
 # Atlas UV rectangles (u0, v0, u1, v1) with OpenGL / Blender V=0 bottom, V=1 top
@@ -54,6 +61,7 @@ ATLAS_UV: dict[str, tuple[float, float, float, float]] = {
     "cedar_lebanon": (0.506, 0.506, 0.994, 0.994),
     "copper_beech": (0.006, 0.006, 0.494, 0.494),
     "oak": (0.506, 0.006, 0.994, 0.494),
+    "douglas_fir": (0.006, 0.506, 0.494, 0.994),
 }
 
 
@@ -374,10 +382,11 @@ def build_approach_b_prototype(species: str) -> TreeMeshData:
         "cedar_lebanon": ((0.50, 0.59, 0.55), (0.39, 0.48, 0.44)),
         "copper_beech": ((0.52, 0.42, 0.43), (0.42, 0.33, 0.34)),
         "oak": ((0.53, 0.58, 0.47), (0.43, 0.48, 0.38)),
+        "douglas_fir": ((0.35, 0.45, 0.39), (0.26, 0.35, 0.30)),
     }
     col_top, col_edge = palettes[species]
 
-    if species == "giant_sequoia":
+    if species in ("giant_sequoia", "douglas_fir"):
         add_curved_branch(
             mesh,
             [(0.0, 0.0, -0.25), (0.0, 0.0, hr * 0.99)],
@@ -585,11 +594,22 @@ def build_approach_c_prototype(species: str) -> TreeMeshData:
     mesh = TreeMeshData(f"tree_c_{species}")
     hr = SPECIES_CANONICAL_HR[species]
     rng = random.Random(
-        {"giant_sequoia": 103, "cedar_lebanon": 211, "copper_beech": 307, "oak": 409}[species]
+        {
+            "giant_sequoia": 103,
+            "cedar_lebanon": 211,
+            "copper_beech": 307,
+            "oak": 409,
+            "douglas_fir": 521,
+        }[species]
     )
     uv_rect = ATLAS_UV[species]
 
-    if species == "giant_sequoia":
+    if species in ("giant_sequoia", "douglas_fir"):
+        is_fir = species == "douglas_fir"
+        bark_base = (0.21, 0.17, 0.14) if is_fir else (0.31, 0.18, 0.13)
+        bark_tip = (0.17, 0.14, 0.11) if is_fir else (0.24, 0.14, 0.10)
+        fol_tint_base = (0.76, 0.87, 0.74) if is_fir else (1.0, 1.0, 1.0)
+        z_start = 0.21 if is_fir else 0.14
         add_curved_branch(
             mesh,
             [
@@ -597,25 +617,27 @@ def build_approach_c_prototype(species: str) -> TreeMeshData:
                 (0.01, -0.01, hr * 0.16),
                 (0.02, 0.01, hr * 0.48),
                 (-0.01, 0.01, hr * 0.78),
-                (0.0, 0.0, hr * 0.93),
+                (0.0, 0.0, hr * 0.94),
             ],
-            [0.21, 0.145, 0.105, 0.060, 0.020],
+            [0.16 if is_fir else 0.21, 0.115 if is_fir else 0.145, 0.082 if is_fir else 0.105, 0.048 if is_fir else 0.060, 0.016 if is_fir else 0.020],
             sides=8,
-            bark_base=(0.31, 0.18, 0.13),
-            bark_tip=(0.24, 0.14, 0.10),
+            bark_base=bark_base,
+            bark_tip=bark_tip,
             flute_base=0.14,
         )
-        crown_c = (0.0, 0.0, hr * 0.50)
+        crown_c = (0.0, 0.0, hr * (0.55 if is_fir else 0.50))
 
         golden = 2.39996323
-        n_cards = 108
+        n_cards = 96 if is_fir else 108
         for k in range(n_cards):
             t = k / (n_cards - 1)
-            z = hr * (0.14 + 0.84 * (t**0.94)) + rng.uniform(-0.04, 0.04)
-            env = (1.0 - 0.72 * (t**1.48)) * (0.90 + 0.16 * math.sin(t * math.pi * 0.86))
+            z = hr * (z_start + (0.98 - z_start) * (t**0.94)) + rng.uniform(-0.04, 0.04)
+            env = (1.0 - (0.80 if is_fir else 0.72) * (t**1.32 if is_fir else t**1.48)) * (
+                0.90 + 0.16 * math.sin(t * math.pi * 0.86)
+            )
             az = k * golden + rng.uniform(-0.18, 0.18)
             ca, sa = math.cos(az), math.sin(az)
-            pitch = -0.32 * (1.0 - t) + 0.56 * (t**1.55) + rng.uniform(-0.12, 0.12)
+            pitch = (-0.36 if is_fir else -0.32) * (1.0 - t) + 0.52 * (t**1.55) + rng.uniform(-0.12, 0.12)
             fwd = (ca * math.cos(pitch), sa * math.cos(pitch), math.sin(pitch))
             r_h = (-sa, ca, 0.0)
             up_b = _vnorm(_vcross(r_h, fwd))
@@ -625,10 +647,10 @@ def build_approach_c_prototype(species: str) -> TreeMeshData:
                 else rng.choice((-1.0, 1.0)) * rng.uniform(0.75, 1.15)
             )
             right = _vadd(_vmul(r_h, math.cos(roll)), _vmul(up_b, math.sin(roll)))
-            clen = max(0.36, env * rng.uniform(0.88, 1.14))
-            cwid = clen * rng.uniform(0.86, 1.08)
+            clen = max(0.32, env * rng.uniform(0.86, 1.12))
+            cwid = clen * rng.uniform(0.84, 1.06)
             orig = (ca * 0.04, sa * 0.04, z)
-            tint = _cscale((1.0, 1.0, 1.0), 0.90 + 0.18 * t + rng.uniform(-0.05, 0.05))
+            tint = _cscale(fol_tint_base, 0.88 + 0.20 * t + rng.uniform(-0.05, 0.05))
             _add_arched_foliage_card(
                 mesh,
                 orig,
@@ -648,19 +670,19 @@ def build_approach_c_prototype(species: str) -> TreeMeshData:
         for k in range(6):
             az = k * (2.0 * math.pi / 6.0) + 0.3
             ca, sa = math.cos(az), math.sin(az)
-            fwd = _vnorm((ca * 0.38, sa * 0.38, 0.92))
+            fwd = _vnorm((ca * 0.32, sa * 0.32, 0.94))
             _add_arched_foliage_card(
                 mesh,
                 (ca * 0.03, sa * 0.03, hr * 0.91),
                 fwd,
                 (-sa, ca, 0.0),
-                0.46,
-                0.42,
+                0.44,
+                0.38,
                 0.06,
                 0.02,
                 uv_rect,
                 crown_c,
-                (1.06, 1.06, 1.04),
+                _cscale(fol_tint_base, 1.05),
                 z_scale=0.5,
                 flip_u=(k % 2 == 1),
             )
@@ -862,12 +884,23 @@ def build_approach_d_hero_prototype(species: str, variant: int = 0) -> TreeMeshD
     mesh = TreeMeshData(f"tree_d_{species}_v{variant}")
     hr = SPECIES_CANONICAL_HR[species]
     rng = random.Random(
-        {"giant_sequoia": 1009, "cedar_lebanon": 2017, "copper_beech": 3023, "oak": 4027}[species]
+        {
+            "giant_sequoia": 1009,
+            "cedar_lebanon": 2017,
+            "copper_beech": 3023,
+            "oak": 4027,
+            "douglas_fir": 5051,
+        }[species]
         + variant * 131
     )
     uv_rect = ATLAS_UV[species]
 
-    if species == "giant_sequoia":
+    if species in ("giant_sequoia", "douglas_fir"):
+        is_fir = species == "douglas_fir"
+        bark_base = (0.21, 0.17, 0.14) if is_fir else (0.30, 0.17, 0.12)
+        bark_tip = (0.16, 0.13, 0.10) if is_fir else (0.22, 0.13, 0.09)
+        fol_tint_base = (0.74, 0.86, 0.72) if is_fir else (1.0, 1.0, 1.0)
+        z_start = 0.20 if is_fir else 0.13
         sx, sy = rng.uniform(-0.03, 0.03), rng.uniform(-0.03, 0.03)
         add_curved_branch(
             mesh,
@@ -879,55 +912,57 @@ def build_approach_d_hero_prototype(species: str, variant: int = 0) -> TreeMeshD
                 (-sx * 0.3, sy * 0.3, hr * 0.88),
                 (0, 0, hr * 0.96),
             ],
-            [0.23, 0.155, 0.112, 0.070, 0.034, 0.012],
+            [0.17 if is_fir else 0.23, 0.12 if is_fir else 0.155, 0.088 if is_fir else 0.112, 0.056 if is_fir else 0.070, 0.026 if is_fir else 0.034, 0.010 if is_fir else 0.012],
             sides=10,
-            bark_base=(0.30, 0.17, 0.12),
-            bark_tip=(0.22, 0.13, 0.09),
+            bark_base=bark_base,
+            bark_tip=bark_tip,
             flute_base=0.18,
         )
-        crown_c = (0.0, 0.0, hr * 0.52)
+        crown_c = (0.0, 0.0, hr * (0.56 if is_fir else 0.52))
 
         golden = 2.39996323
-        n_limbs = 52
+        n_limbs = 48 if is_fir else 52
         for k in range(n_limbs):
             t = k / (n_limbs - 1)
-            z = hr * (0.13 + 0.84 * (t**0.94)) + rng.uniform(-0.04, 0.04)
+            z = hr * (z_start + (0.97 - z_start) * (t**0.94)) + rng.uniform(-0.04, 0.04)
             az = k * golden + variant * 1.1 + rng.uniform(-0.18, 0.18)
             ca, sa = math.cos(az), math.sin(az)
-            env = (1.0 - 0.72 * (t**1.48)) * (0.92 + 0.16 * math.sin(t * math.pi * 0.86))
-            reach = max(0.24, env * rng.uniform(0.76, 1.08))
-            droop = 0.22 * (1.0 - 0.78 * t)
+            env = (1.0 - (0.80 if is_fir else 0.72) * (t**1.32 if is_fir else t**1.48)) * (
+                0.92 + 0.16 * math.sin(t * math.pi * 0.86)
+            )
+            reach = max(0.20, env * rng.uniform(0.76, 1.08))
+            droop = (0.26 if is_fir else 0.22) * (1.0 - 0.78 * t)
             up_tip = 0.12 * (0.4 + 0.9 * t)
             p0 = (0.0, 0.0, z)
             p1 = (ca * reach * 0.52, sa * reach * 0.52, z - droop)
             p2 = (ca * reach * 0.90, sa * reach * 0.90, z - droop * 0.58 + up_tip)
-            rl = 0.044 * (1.0 - 0.65 * t)
+            rl = (0.036 if is_fir else 0.044) * (1.0 - 0.65 * t)
             if k % 2 == 0:
                 add_curved_branch(
                     mesh,
                     [p0, p1, p2],
                     [rl, rl * 0.58, rl * 0.20],
                     sides=5,
-                    bark_base=(0.28, 0.16, 0.11),
-                    bark_tip=(0.22, 0.13, 0.09),
+                    bark_base=bark_base,
+                    bark_tip=bark_tip,
                 )
 
-            n_pl = 8 if t < 0.60 else (6 if t < 0.85 else 4)
+            n_pl = 7 if (is_fir and t < 0.60) else (8 if t < 0.60 else (6 if t < 0.85 else 4))
             for j in range(n_pl):
                 u = 0.08 + 0.92 * (j / max(1, n_pl - 1))
                 bp = _vlerp(p0, p2, u)
                 a_j = az + ((j % 3) - 1) * rng.uniform(0.24, 0.58)
                 ca_j, sa_j = math.cos(a_j), math.sin(a_j)
-                pitch = -0.28 * (1.0 - t) + 0.34 * u + 0.42 * t + rng.uniform(-0.16, 0.16)
+                pitch = (-0.32 if is_fir else -0.28) * (1.0 - t) + 0.34 * u + 0.42 * t + rng.uniform(-0.16, 0.16)
                 fwd = (ca_j * math.cos(pitch), sa_j * math.cos(pitch), math.sin(pitch))
                 r_h = (-sa_j, ca_j, 0.0)
                 up_b = _vnorm(_vcross(r_h, fwd))
                 roll = rng.uniform(-0.95, 0.95)
                 right = _vadd(_vmul(r_h, math.cos(roll)), _vmul(up_b, math.sin(roll)))
-                clen = rng.uniform(0.40, 0.58) * (1.06 - 0.32 * t) * (1.06 - 0.16 * u)
-                cwid = clen * rng.uniform(0.90, 1.12)
+                clen = rng.uniform(0.38, 0.55) * (1.06 - 0.32 * t) * (1.06 - 0.16 * u)
+                cwid = clen * rng.uniform(0.88, 1.12)
                 tint = _cscale(
-                    (1.0, 1.0, 1.0), 0.88 + 0.14 * u + 0.14 * t + rng.uniform(-0.06, 0.06)
+                    fol_tint_base, 0.86 + 0.14 * u + 0.15 * t + rng.uniform(-0.06, 0.06)
                 )
                 _add_arched_foliage_card(
                     mesh,
@@ -948,19 +983,19 @@ def build_approach_d_hero_prototype(species: str, variant: int = 0) -> TreeMeshD
         for k in range(12):
             az = k * golden
             ca, sa = math.cos(az), math.sin(az)
-            fwd = _vnorm((ca * 0.42, sa * 0.42, 0.90))
+            fwd = _vnorm((ca * 0.36, sa * 0.36, 0.93))
             _add_arched_foliage_card(
                 mesh,
                 (ca * 0.04, sa * 0.04, hr * (0.89 + 0.07 * (k / 11.0))),
                 fwd,
                 (-sa, ca, 0.0),
-                rng.uniform(0.30, 0.40),
                 rng.uniform(0.28, 0.38),
+                rng.uniform(0.26, 0.36),
                 0.05,
                 0.02,
                 uv_rect,
                 crown_c,
-                _cscale((1.05, 1.06, 1.04), rng.uniform(0.94, 1.08)),
+                _cscale(fol_tint_base, rng.uniform(0.95, 1.08)),
                 z_scale=0.45,
                 flip_u=(k % 2 == 1),
             )
@@ -1191,6 +1226,88 @@ def build_approach_d_hero_prototype(species: str, variant: int = 0) -> TreeMeshD
                     flip_u=((idx + c_i) % 2 == 1),
                 )
 
+    return mesh
+
+
+def build_far_lod_tree_prototype(species: str) -> TreeMeshData:
+    """
+    Lightweight Ring 3 Distant-Forest Prototype (~130-160 tris) for Valley & Far-Slope Trees (> 520 m).
+
+    Combines overlapping pitched canopy whorls with angled vertical crown fins sampling the
+    shared 1024x1024 foliage atlas so distant ridge conifers & broadleafs read as lush,
+    continuous Pacific Northwest silhouettes from high aerial angles with minimal BVH cost.
+    """
+    mesh = TreeMeshData(f"tree_far_{species}")
+    hr = SPECIES_CANONICAL_HR[species]
+    uv_rect = ATLAS_UV[species]
+    is_conifer = species in ("giant_sequoia", "douglas_fir")
+    fol_tint = (0.74, 0.86, 0.72) if species == "douglas_fir" else (1.0, 1.0, 1.0)
+    bark = (0.21, 0.17, 0.14) if species == "douglas_fir" else (0.26, 0.20, 0.16)
+
+    # Tapered 5-sided trunk
+    add_curved_branch(
+        mesh,
+        [(0.0, 0.0, -0.25), (0.0, 0.0, hr * 0.78)],
+        [0.14 if is_conifer else 0.11, 0.025],
+        sides=5,
+        bark_base=bark,
+        bark_tip=bark,
+    )
+    crown_c = (0.0, 0.0, hr * (0.55 if is_conifer else 0.60))
+
+    # Continuous overlapping whorls (no bare trunk gaps between tiers!)
+    tiers = (
+        [
+            (0.18, 1.02),
+            (0.29, 0.94),
+            (0.40, 0.84),
+            (0.51, 0.73),
+            (0.62, 0.61),
+            (0.73, 0.48),
+            (0.84, 0.34),
+            (0.92, 0.20),
+        ]
+        if is_conifer
+        else [
+            (0.32, 0.82),
+            (0.46, 0.98),
+            (0.60, 1.00),
+            (0.74, 0.84),
+            (0.86, 0.56),
+        ]
+    )
+    golden = 2.39996323
+    for ti, (zf, rad) in enumerate(tiers):
+        z = hr * zf
+        n_c = 5 if rad > 0.55 else 4
+        for k in range(n_c):
+            az = k * (2.0 * math.pi / n_c) + ti * golden
+            ca, sa = math.cos(az), math.sin(az)
+            pitch = (-0.28 + 0.52 * zf) if is_conifer else (0.12 - 0.10 * zf)
+            fwd = (ca * math.cos(pitch), sa * math.cos(pitch), math.sin(pitch))
+            r_h = (-sa, ca, 0.0)
+            up_b = _vnorm(_vcross(r_h, fwd))
+            # Alternate tilted & rolled planes so high oblique aerials see full 3D crown volume
+            roll = 0.52 if (k % 2 == 0) else -0.52
+            right = _vadd(_vmul(r_h, math.cos(roll)), _vmul(up_b, math.sin(roll)))
+            clen = rad * (1.18 if is_conifer else 1.15)
+            cwid = rad * (1.22 if is_conifer else 1.32)
+            orig = (-ca * 0.14 * rad, -sa * 0.14 * rad, z)
+            _add_arched_foliage_card(
+                mesh,
+                orig,
+                fwd,
+                right,
+                clen,
+                cwid,
+                arch_h=clen * 0.24,
+                cup_d=cwid * 0.08,
+                uv_rect=uv_rect,
+                crown_c=crown_c,
+                tint=_cscale(fol_tint, 0.86 + 0.18 * zf),
+                z_scale=0.42 if is_conifer else 0.72,
+                flip_u=((ti + k) % 2 == 1),
+            )
     return mesh
 
 

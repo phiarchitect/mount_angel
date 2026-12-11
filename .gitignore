@@ -37,7 +37,14 @@ videos/**/frames/
 videos/**/test_frames/
 videos/**/render.log
 videos/**/concat_*.txt
+videos/**/broad_site_frames/
+videos/**/segments/
+videos/**/diagnostics/
 
 # Raw full-res site visit photos (Tier 2 — backed up via `studio archive sync` to gdrive:PHOTON-MEDIA)
 references/photos/2026-11-20_visit/*/*.jpg
 references/photos/2026-11-20_visit/.thumbs/
+
+# Compiled Phase 2 broad-site GIS/LiDAR bundle (deterministically rebuilt via broad_site/build_broad_site.py)
+broad_site/scene/
+broad_site/*.igz

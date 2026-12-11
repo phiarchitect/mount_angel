@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Snapshot Evolution · Mount Angel Abbey Library (Alvar Aalto, 1970)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #0c0f15;
+      --panel: #141923;
+      --panel-hi: #1b2230;
+      --border: #2a3344;
+      --gold: #e6b25c;
+      --cyan: #6ec4e8;
+      --terra: #dc7e52;
+      --green: #6cc882;
+      --text: #eef1f6;
+      --muted: #98a4b6;
+      --mono: ui-monospace, "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Fira Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    .app { display: grid; grid-template-rows: auto auto 1fr auto; height: 100vh; }
+
+    /* Header */
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-bar { width: 4px; height: 28px; background: var(--gold); border-radius: 2px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.02em; }
+    .brand p { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-family: var(--mono); font-size: 0.78rem;
+      padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px; transition: 140ms;
+    }
+    .nav-links a:hover { color: var(--gold); border-color: var(--gold); background: rgba(230,178,92,0.08); }
+
+    /* Camera Selector Bar */
+    .cam-strip {
+      display: flex; gap: 8px; padding: 10px 24px; overflow-x: auto;
+      background: #10141d; border-bottom: 1px solid var(--border); scrollbar-width: thin;
+    }
+    .cam-btn {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); font-family: var(--mono); font-size: 0.76rem;
+      cursor: pointer; transition: 140ms; white-space: nowrap;
+    }
+    .cam-btn:hover { color: var(--text); border-color: #46546d; }
+    .cam-btn.active { color: var(--gold); border-color: var(--gold); background: rgba(230,178,92,0.12); }
+    .cam-btn .cnt {
+      padding: 1px 6px; border-radius: 99px; font-size: 0.68rem;
+      background: rgba(255,255,255,0.08); color: var(--text);
+    }
+
+    /* Main Viewport */
+    main {
+      position: relative; overflow: hidden; padding: 14px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .matrix-grid {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+      gap: 12px; width: 100%; height: 100%; max-width: 1920px;
+    }
+    .quad-card {
+      position: relative; background: #0a0d12; border: 2px solid var(--border);
+      border-radius: 10px; overflow: hidden; cursor: pointer; transition: border-color 180ms;
+    }
+    .quad-card.changed { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(230,178,92,0.28); }
+    .quad-card:hover { border-color: var(--cyan); }
+    .quad-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .quad-label {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 6px;
+      background: rgba(12,16,23,0.84); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.72rem; color: var(--text); pointer-events: none;
+    }
+    .quad-card.changed .quad-label { color: var(--gold); border-color: rgba(230,178,92,0.65); }
+    .quad-hint {
+      position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 6px;
+      background: rgba(12,16,23,0.75); font-family: var(--mono); font-size: 0.66rem;
+      color: var(--muted); opacity: 0; transition: 150ms;
+    }
+    .quad-card:hover .quad-hint { opacity: 1; }
+
+    /* Single Camera & Wipe Stage */
+    .single-stage {
+      position: relative; width: 100%; height: 100%; max-width: 1840px;
+      background: #080a0f; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+    .single-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block; pointer-events: none;
+    }
+    .wipe-photo { clip-path: inset(0 0 0 50%); }
+    .wipe-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+      background: var(--gold); cursor: ew-resize; z-index: 6;
+      box-shadow: 0 0 12px rgba(0,0,0,0.7);
+    }
+    .wipe-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%; background: var(--panel);
+      border: 2px solid var(--gold); color: var(--gold); font-family: var(--mono);
+      font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+    }
+    .stage-badge-l, .stage-badge-r {
+      position: absolute; top: 14px; z-index: 5; padding: 5px 12px; border-radius: 7px;
+      background: rgba(12,16,23,0.86); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.76rem; color: var(--text);
+    }
+    .stage-badge-l { left: 16px; border-color: rgba(230,178,92,0.55); color: var(--gold); }
+    .stage-badge-r { right: 16px; border-color: rgba(110,196,232,0.55); color: var(--cyan); }
+    .hidden { display: none !important; }
+
+    /* Footer Timeline Scrubber */
+    footer {
+      background: var(--panel); border-top: 1px solid var(--border);
+      padding: 12px 24px 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .timeline-row { display: flex; align-items: center; gap: 14px; }
+    .ctrl-btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel-hi); color: var(--text); font-family: var(--mono); font-size: 0.78rem;
+      cursor: pointer; transition: 140ms;
+    }
+    .ctrl-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ctrl-btn.primary { background: rgba(230,178,92,0.16); border-color: var(--gold); color: var(--gold); }
+    .ctrl-btn.active { background: rgba(110,196,232,0.16); border-color: var(--cyan); color: var(--cyan); }
+
+    .scrubber-wrap { position: relative; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--gold); cursor: pointer; height: 6px;
+    }
+    .tick-dots {
+      display: flex; justify-content: space-between; padding: 0 4px;
+    }
+    .tick-dot {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-family: var(--mono); font-size: 0.66rem; padding: 0;
+    }
+    .tick-dot span.dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #3b475c; transition: 140ms;
+    }
+    .tick-dot.tagged span.dot { background: var(--cyan); }
+    .tick-dot.capstone span.dot { background: var(--green); }
+    .tick-dot.active span.dot { background: var(--gold); transform: scale(1.45); }
+    .tick-dot.active { color: var(--gold); font-weight: 700; }
+
+    .meta-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 0.86rem;
+    }
+    .pill {
+      font-family: var(--mono); font-size: 0.74rem; padding: 3px 9px; border-radius: 6px;
+      border: 1px solid var(--border); background: #10141d; color: var(--muted);
+    }
+    .pill.sha { color: var(--gold); border-color: rgba(230,178,92,0.55); text-decoration: none; }
+    .pill.sha:hover { background: rgba(230,178,92,0.12); }
+    .pill.tag { color: var(--cyan); border-color: rgba(110,196,232,0.55); }
+    .pill.reframe { color: var(--terra); border-color: rgba(220,126,82,0.6); }
+    .pill.sim { color: var(--green); border-color: rgba(108,200,130,0.45); }
+    .meta-subj { color: var(--text); font-weight: 500; flex: 1; min-width: 220px; }
+    .meta-keys { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-bar"></div>
+        <div>
+          <h1>Mount Angel Abbey Library — Git Snapshot Evolution</h1>
+          <p id="headerSubtitle">Loading chronological git archive…</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Monograph</a>
+        <a href="library-3d.html">v1.0 3D Explorer</a>
+        <a href="broad-site-3d.html">Phase 2 Broad-Site 3D</a>
+        <a href="gallery/evolution.html">Gallery Notes</a>
+      </nav>
+    </header>
+
+    <div class="cam-strip" id="camStrip"></div>
+
+    <main>
+      <div class="matrix-grid" id="matrixGrid"></div>
+      <div class="single-stage hidden" id="singleStage">
+        <img id="singleImg" alt="Historical model snapshot" />
+        <img id="wipePhotoImg" class="wipe-photo hidden" alt="Real Oregon photograph comparison" />
+        <div id="wipeHandle" class="wipe-handle hidden"><div class="wipe-knob">↔</div></div>
+        <div id="badgeLeft" class="stage-badge-l"></div>
+        <div id="badgeRight" class="stage-badge-r"></div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="timeline-row">
+        <button id="prevBtn" class="ctrl-btn" title="Previous commit (←)">◀</button>
+        <button id="playBtn" class="ctrl-btn primary" title="Play / Pause (Space)">▶ Play</button>
+        <button id="nextBtn" class="ctrl-btn" title="Next commit (→)">▶</button>
+        <button id="speedBtn" class="ctrl-btn" title="Playback speed">1×</button>
+        <div class="scrubber-wrap">
+          <input id="scrubber" type="range" min="0" max="0" value="0" step="1" />
+          <div class="tick-dots" id="tickDots"></div>
+        </div>
+        <button id="wipeToggleBtn" class="ctrl-btn hidden" title="Compare against real Oregon photograph">↔ Photo Wipe</button>
+      </div>
+      <div class="meta-row" id="metaRow"></div>
+    </footer>
+  </div>
+
+  <script>
+    const BASE = "evolution/";
+    const SPEEDS = [
+      { label: "0.5×", ms: 2000 },
+      { label: "1×", ms: 1000 },
+      { label: "2×", ms: 500 },
+    ];
+    let manifest = null;
+    let mode = "matrix"; // "matrix" or camera id
+    let curIdx = 0;
+    let playing = false;
+    let playTimer = null;
+    let speedIdx = 1;
+    let wipeActive = false;
+    let wipePct = 50;
+    const preloaded = new Set();
+
+    const $ = (id) => document.getElementById(id);
+
+    function preloadUrls(urls) {
+      for (const u of urls) {
+        if (!u || preloaded.has(u)) continue;
+        preloaded.add(u);
+        const im = new Image();
+        im.src = BASE + u;
+      }
+    }
+
+    function getActiveList() {
+      if (mode === "matrix") return manifest.matrix_4up;
+      return manifest.cameras.find((c) => c.id === mode).frames;
+    }
+
+    function buildCamStrip() {
+      const strip = $("camStrip");
+      strip.innerHTML = "";
+      const mBtn = document.createElement("button");
+      mBtn.className = "cam-btn" + (mode === "matrix" ? " active" : "");
+      mBtn.innerHTML = `<span>4-Up Synchronized Matrix</span><span class="cnt">${manifest.matrix_4up.length}</span>`;
+      mBtn.onclick = () => selectMode("matrix");
+      strip.appendChild(mBtn);
+
+      for (const cam of manifest.cameras) {
+        const b = document.createElement("button");
+        b.className = "cam-btn" + (mode === cam.id ? " active" : "");
+        const photoDot = cam.real_photo_web ? " · 📷" : "";
+        b.innerHTML = `<span>${cam.title}${photoDot}</span><span class="cnt">${cam.frame_count}</span>`;
+        b.onclick = () => selectMode(cam.id);
+        strip.appendChild(b);
+      }
+    }
+
+    function selectMode(newMode, startIdx = 0) {
+      stopPlay();
+      mode = newMode;
+      wipeActive = false;
+      const list = getActiveList();
+      curIdx = Math.max(0, Math.min(list.length - 1, startIdx));
+      buildCamStrip();
+      buildTicks();
+
+      if (mode === "matrix") {
+        $("matrixGrid").classList.remove("hidden");
+        $("singleStage").classList.add("hidden");
+        $("wipeToggleBtn").classList.add("hidden");
+        preloadUrls(manifest.matrix_4up.flatMap((s) => s.quads.map((q) => q.web_rel)));
+      } else {
+        const cam = manifest.cameras.find((c) => c.id === mode);
+        $("matrixGrid").classList.add("hidden");
+        $("singleStage").classList.remove("hidden");
+        $("wipeToggleBtn").classList.toggle("hidden", !cam.real_photo_web);
+        $("wipeToggleBtn").classList.remove("active");
+        preloadUrls(cam.frames.map((f) => f.web_rel));
+        if (cam.real_photo_web) preloadUrls([cam.real_photo_web]);
+      }
+      renderFrame();
+    }
+
+    function buildTicks() {
+      const list = getActiveList();
+      const sc = $("scrubber");
+      sc.max = Math.max(0, list.length - 1);
+      sc.value = curIdx;
+
+      const dots = $("tickDots");
+      dots.innerHTML = "";
+      list.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.className = "tick-dot";
+        if (item.tags && item.tags.length) btn.classList.add("tagged");
+        if (item.kind === "capstone") btn.classList.add("capstone");
+        if (i === curIdx) btn.classList.add("active");
+        const lbl = item.tags && item.tags.length ? item.tags[0] : `#${i + 1}`;
+        btn.innerHTML = `<span class="dot"></span><span>${lbl}</span>`;
+        btn.onclick = () => { stopPlay(); curIdx = i; renderFrame(); };
+        dots.appendChild(btn);
+      });
+    }
+
+    function updateWipeVisual() {
+      const photoEl = $("wipePhotoImg");
+      const handleEl = $("wipeHandle");
+      if (!wipeActive) {
+        photoEl.classList.add("hidden");
+        handleEl.classList.add("hidden");
+        return;
+      }
+      photoEl.classList.remove("hidden");
+      handleEl.classList.remove("hidden");
+      photoEl.style.clipPath = `inset(0 0 0 ${wipePct}%)`;
+      handleEl.style.left = `${wipePct}%`;
+    }
+
+    function renderFrame() {
+      const list = getActiveList();
+      const item = list[curIdx];
+      $("scrubber").value = curIdx;
+      Array.from($("tickDots").children).forEach((el, i) => el.classList.toggle("active", i === curIdx));
+
+      if (mode === "matrix") {
+        const grid = $("matrixGrid");
+        if (grid.children.length !== 4) {
+          grid.innerHTML = "";
+          for (let q = 0; q < 4; q++) {
+            const card = document.createElement("div");
+            card.className = "quad-card";
+            card.innerHTML = `<img alt="" /><div class="quad-label"></div><div class="quad-hint">Click to inspect</div>`;
+            grid.appendChild(card);
+          }
+        }
+        const changedSet = new Set(item.changed || []);
+        item.quads.forEach((q, qi) => {
+          const card = grid.children[qi];
+          card.classList.toggle("changed", changedSet.has(q.id));
+          card.querySelector("img").src = BASE + q.web_rel;
+          card.querySelector(".quad-label").textContent = q.title;
+          card.onclick = () => selectMode(q.id, Math.min(curIdx, manifest.cameras.find((c) => c.id === q.id).frame_count - 1));
+        });
+      } else {
+        const cam = manifest.cameras.find((c) => c.id === mode);
+        $("singleImg").src = BASE + item.web_rel;
+        $("badgeLeft").textContent = `${cam.category.toUpperCase()} · ${cam.title} (${curIdx + 1}/${list.length})`;
+        $("badgeRight").textContent = wipeActive
+          ? "REAL OREGON PHOTOGRAPH (DRAG ↔)"
+          : item.kind === "capstone"
+            ? item.label.toUpperCase()
+            : `${item.width}×${item.height}`;
+        if (cam.real_photo_web) {
+          $("wipePhotoImg").src = BASE + cam.real_photo_web;
+        }
+        updateWipeVisual();
+      }
+
+      // Render bottom commit metadata bar
+      const meta = $("metaRow");
+      const isGit = item.sha && item.sha !== "PHASE-2";
+      const shaEl = isGit
+        ? `<a class="pill sha" href="https://github.com/${manifest.repo}/commit/${item.sha}" target="_blank" rel="noopener">COMMIT ${item.sha}</a>`
+        : `<span class="pill sha">${item.sha || "PHASE-2"}</span>`;
+      const tagEl = item.tags && item.tags.length ? `<span class="pill tag">${item.tags.join(", ")}</span>` : "";
+      const refEl = item.reframed && item.kind === "git" ? `<span class="pill reframe">CAMERA RECALIBRATED</span>` : "";
+      const simEl = typeof item.similarity === "number" && curIdx > 0 && item.kind === "git"
+        ? `<span class="pill sim">LOCK ${Math.round(item.similarity * 100)}%</span>`
+        : "";
+      const dt = (item.date || "").slice(0, 16).replace("T", " ");
+      meta.innerHTML = `
+        ${shaEl}
+        ${tagEl}
+        ${refEl}
+        ${simEl}
+        <span class="pill">${dt}</span>
+        <span class="meta-subj">${item.subject}</span>
+        <span class="meta-keys">←/→ step · Space play</span>
+      `;
+    }
+
+    function stopPlay() {
+      playing = false;
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      $("playBtn").textContent = "▶ Play";
+    }
+
+    function togglePlay() {
+      if (playing) { stopPlay(); return; }
+      playing = true;
+      $("playBtn").textContent = "❚❚ Pause";
+      playTimer = setInterval(() => {
+        const list = getActiveList();
+        curIdx = (curIdx + 1) % list.length;
+        renderFrame();
+      }, SPEEDS[speedIdx].ms);
+    }
+
+    function initEvents() {
+      $("prevBtn").onclick = () => { stopPlay(); const n = getActiveList().length; curIdx = (curIdx - 1 + n) % n; renderFrame(); };
+      $("nextBtn").onclick = () => { stopPlay(); const n = getActiveList().length; curIdx = (curIdx + 1) % n; renderFrame(); };
+      $("playBtn").onclick = togglePlay;
+      $("speedBtn").onclick = () => {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        $("speedBtn").textContent = SPEEDS[speedIdx].label;
+        if (playing) { stopPlay(); togglePlay(); }
+      };
+      $("scrubber").oninput = (e) => { stopPlay(); curIdx = Number(e.target.value); renderFrame(); };
+      $("wipeToggleBtn").onclick = () => {
+        wipeActive = !wipeActive;
+        $("wipeToggleBtn").classList.toggle("active", wipeActive);
+        renderFrame();
+      };
+
+      // Drag-to-wipe handler
+      let dragging = false;
+      const stage = $("singleStage");
+      const setWipeFromClientX = (cx) => {
+        const rect = stage.getBoundingClientRect();
+        wipePct = Math.max(4, Math.min(96, ((cx - rect.left) / rect.width) * 100));
+        updateWipeVisual();
+      };
+      $("wipeHandle").addEventListener("pointerdown", (e) => { dragging = true; e.target.setPointerCapture(e.pointerId); });
+      stage.addEventListener("pointermove", (e) => { if (dragging) setWipeFromClientX(e.clientX); });
+      stage.addEventListener("pointerup", () => { dragging = false; });
+      stage.addEventListener("click", (e) => { if (wipeActive && !dragging) setWipeFromClientX(e.clientX); });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); $("nextBtn").click(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); $("prevBtn").click(); }
+        else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+      });
+    }
+
+    fetch(BASE + "evolution_manifest.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        manifest = data;
+        const totalPlates = data.cameras.reduce((acc, c) => acc + c.frame_count, 0);
+        $("headerSubtitle").textContent =
+          `${data.total_commits_scanned} git commits · ${data.cameras.length} locked cameras · ${totalPlates} chronological plates`;
+        initEvents();
+        const urlCam = new URLSearchParams(window.location.search).get("cam");
+        if (urlCam && data.cameras.some((c) => c.id === urlCam)) {
+          selectMode(urlCam);
+        } else {
+          selectMode("matrix");
+        }
+      })
+      .catch((err) => {
+        $("headerSubtitle").textContent = `Failed to load evolution_manifest.json: ${err}`;
+      });
+  </script>
+</body>
+</html>

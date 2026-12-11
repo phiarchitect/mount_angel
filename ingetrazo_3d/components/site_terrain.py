@@ -22,7 +22,10 @@ Models:
 
 from __future__ import annotations
 
+import contextlib
+import itertools
 import math
+from collections.abc import Callable, Iterator
 
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry,
@@ -124,6 +127,73 @@ def natural_hillside_z_m(x_ft: float, y_ft: float) -> float:
         elif x_ft > 510.0:
             z -= 0.020 * (x_ft - 510.0)
         return z
+
+
+_ACTIVE_GROUND_Z_FN: Callable[[float, float], float] = natural_hillside_z_m
+
+
+def _sample_ground_z_m(x_ft: float, y_ft: float) -> float:
+    return _ACTIVE_GROUND_Z_FN(x_ft, y_ft)
+
+
+@contextlib.contextmanager
+def use_ground_z_fn(fn: Callable[[float, float], float] | None) -> Iterator[None]:
+    """Temporarily override the hillside ground elevation function for broad-site LiDAR builds."""
+    global _ACTIVE_GROUND_Z_FN
+    if fn is None:
+        yield
+        return
+    prev = _ACTIVE_GROUND_Z_FN
+    _ACTIVE_GROUND_Z_FN = fn
+    try:
+        yield
+    finally:
+        _ACTIVE_GROUND_Z_FN = prev
+
+
+def get_post_knox_spec() -> tuple[float, float, float, list[tuple[float, float]], list[tuple[float, float]], float]:
+    """Return canonical Post-Knox Boiler House placement, roof elevation & hillside cut polygon (Ref-North ft)."""
+    pk_cx, pk_cy, pk_rot = -168.0, 44.0, -8.3
+    pk_local_poly = [
+        (-212.0, 22.0),
+        (-148.0, 22.0),
+        (-131.0, 35.5),
+        (-131.0, 65.0),
+        (-212.0, 65.0),
+    ]
+    pk_world_poly = [_rot_pt(x, y, pk_cx, pk_cy, pk_rot) for x, y in pk_local_poly]
+    pk_cut_poly = [
+        _rot_pt(x, y, pk_cx, pk_cy, pk_rot)
+        for x, y in [
+            (-215.0, 19.0),
+            (-147.0, 19.0),
+            (-129.0, 34.0),
+            (-129.0, 67.0),
+            (-215.0, 67.0),
+        ]
+    ]
+    pk_z_roof = -2.85
+    return pk_cx, pk_cy, pk_rot, pk_world_poly, pk_cut_poly, pk_z_roof
+
+
+def _campus_materials() -> dict[str, dict]:
+    return {
+        "buff_brick": MATERIALS["buff_brick"],
+        "buff_brick_dark": MATERIALS["buff_brick_dark"],
+        "limestone": {"color": (0.88, 0.86, 0.77), "roughness": 0.78, "metallic": 0.03},
+        "concrete_plinth": {"color": (0.58, 0.58, 0.55), "roughness": 0.88, "metallic": 0.04},
+        "basalt_stone": {"color": (0.26, 0.25, 0.24), "roughness": 0.92, "metallic": 0.04},
+        "terracotta_roof": {"color": (0.72, 0.36, 0.25), "roughness": 0.78, "metallic": 0.05},
+        "post_knox_roof": {"color": (0.68, 0.44, 0.35), "roughness": 0.84, "metallic": 0.05},
+        "gravel_roof": {"color": (0.81, 0.80, 0.76), "roughness": 0.88, "metallic": 0.04},
+        "slate_roof": {"color": (0.34, 0.37, 0.41), "roughness": 0.80, "metallic": 0.08},
+        "window_dark": {"color": (0.11, 0.15, 0.20), "roughness": 0.08, "metallic": 0.15},
+        "skylight_acrylic": {"color": (0.84, 0.89, 0.92), "roughness": 0.18, "metallic": 0.10},
+        "copper_roof": MATERIALS["copper_roof"],
+        "walk_paving": MATERIALS["plaza_paving"],
+        "walk_edge": MATERIALS["concrete"],
+        "road_asphalt": MATERIALS["concrete_dark"],
+    }
 
 
 def _rot_pt(x: float, y: float, cx: float, cy: float, deg: float) -> tuple[float, float]:
@@ -264,7 +334,7 @@ def _terrain_min_z_m(
     for sx, sy in samples:
         if abs(rot_deg) > 1e-6:
             sx, sy = _rot_pt(sx, sy, cx, cy, rot_deg)
-        z_min = min(z_min, natural_hillside_z_m(sx, sy))
+        z_min = min(z_min, _sample_ground_z_m(sx, sy))
     return min(-0.40, z_min - margin_m)
 
 
@@ -430,7 +500,7 @@ def _add_exterior_stair_flight_ft(
         scx = p_top_ft[0] + ux * (s + 0.5) * step_run
         scy = p_top_ft[1] + uy * (s + 0.5) * step_run
         zt = z_top_m - s * dz
-        zg = natural_hillside_z_m(scx, scy)
+        zg = _sample_ground_z_m(scx, scy)
         zb = min(zt - dz - 0.45, zg - 0.85)
         add_oriented_box_ft(mesh, (scx, scy), step_run * 1.04, width_ft, ang_deg, zb, zt, tread_attrs)
 
@@ -442,8 +512,8 @@ def _add_exterior_stair_flight_ft(
         off = side * (width_ft * 0.5 + cheek_w * 0.5 - 0.04)
         c0 = (p_top_ft[0] + nx * off, p_top_ft[1] + ny * off)
         c1 = (p_bot_ft[0] + nx * off, p_bot_ft[1] + ny * off)
-        zb0 = min(z_top_m - 1.40, natural_hillside_z_m(*c0) - 1.05)
-        zb1 = min(z_bot_m - 1.40, natural_hillside_z_m(*c1) - 1.05)
+        zb0 = min(z_top_m - 1.40, _sample_ground_z_m(*c0) - 1.05)
+        zb1 = min(z_bot_m - 1.40, _sample_ground_z_m(*c1) - 1.05)
         zt0 = z_top_m + cheek_above_m
         zt1 = z_bot_m + cheek_above_m
         if has_cheek:
@@ -491,9 +561,11 @@ def _add_facade_windows_ft(
             sy = p0_ft[1] + uy * s + oy * (depth_ft * 0.72)
             add_oriented_box_ft(mesh, (sx, sy), win_w_ft + 0.55, depth_ft * 1.15, ang_deg, z_sill - 0.14, z_sill + 0.02, sill_attrs)
             if arched_top:
-                # Stepped Romanesque stone arch hood over upper window head
-                add_oriented_box_ft(mesh, (sx, sy), win_w_ft + 0.35, depth_ft * 0.95, ang_deg, z_sill + win_h_m - 0.02, z_sill + win_h_m + 0.18, sill_attrs)
-                add_oriented_box_ft(mesh, (sx, sy), win_w_ft * 0.62, depth_ft * 0.95, ang_deg, z_sill + win_h_m + 0.18, z_sill + win_h_m + 0.34, sill_attrs)
+                # Stepped Romanesque stone arch hood over upper window head (staggered to avoid coplanar faces)
+                add_oriented_box_ft(mesh, (sx, sy), win_w_ft + 0.35, depth_ft * 0.95, ang_deg, z_sill + win_h_m - 0.02, z_sill + win_h_m + 0.175, sill_attrs)
+                sx2 = p0_ft[0] + ux * s + ox * (depth_ft * 0.68)
+                sy2 = p0_ft[1] + uy * s + oy * (depth_ft * 0.68)
+                add_oriented_box_ft(mesh, (sx2, sy2), win_w_ft * 0.62, depth_ft * 0.88, ang_deg, z_sill + win_h_m + 0.18, z_sill + win_h_m + 0.34, sill_attrs)
 
 
 def _add_facade_arcade_ft(
@@ -540,7 +612,7 @@ def _add_facade_arcade_ft(
         s_pier = pier_w_ft * 0.5 + k * bay_span
         px = p0_ft[0] + ux * s_pier - ox * (depth_ft * 0.18)
         py = p0_ft[1] + uy * s_pier - oy * (depth_ft * 0.18)
-        add_oriented_box_ft(mesh, (px, py), pier_w_ft, depth_ft * 0.58, ang_deg, z_base_m, z_arch_top, brick_attrs)
+        add_oriented_box_ft(mesh, (px, py), pier_w_ft, depth_ft * 0.58, ang_deg, z_base_m + 0.005, z_arch_top - 0.005, brick_attrs)
         # Limestone pier base plinth & arch springline impost cap
         add_oriented_box_ft(mesh, (px + ox * 0.08, py + oy * 0.08), pier_w_ft + 0.25, depth_ft * 0.66, ang_deg, z_base_m, z_base_m + 0.35, stone_attrs)
         add_oriented_box_ft(mesh, (px + ox * 0.08, py + oy * 0.08), pier_w_ft + 0.30, depth_ft * 0.66, ang_deg, z_spring - 0.12, z_spring + 0.10, stone_attrs)
@@ -555,7 +627,7 @@ def _add_facade_arcade_ft(
             ):
                 hx = p0_ft[0] + ux * s_h - ox * (depth_ft * 0.18)
                 hy = p0_ft[1] + uy * s_h - oy * (depth_ft * 0.18)
-                add_oriented_box_ft(mesh, (hx, hy), haunch_w, depth_ft * 0.54, ang_deg, z_spring + 0.10, z_arch_top, brick_attrs)
+                add_oriented_box_ft(mesh, (hx, hy), haunch_w, depth_ft * 0.50, ang_deg, z_spring + 0.105, z_arch_top - 0.005, brick_attrs)
 
 
 def _add_mitered_ribbon_ft(
@@ -624,7 +696,7 @@ def _add_mitered_ribbon_ft(
             zt = z_fixed_top_m
             zb = z_fixed_bot_m if z_fixed_bot_m is not None else (zt - thickness_m)
         else:
-            zg = natural_hillside_z_m(x, y)
+            zg = _sample_ground_z_m(x, y)
             zt = zg + z_lift_m
             zb = zg - (thickness_m - z_lift_m)
 
@@ -674,19 +746,7 @@ def build_site_terrain(scene):
     ys = ys_south + ys_lib + ys_north
 
     # Pre-1970 Post-Knox Boiler House footprint (chamfered SE corner, Sheet 02-A2 & Photo 134931)
-    pk_cx, pk_cy, pk_rot = -168.0, 44.0, -8.3
-    pk_local_poly = [
-        (-212.0, 22.0),
-        (-148.0, 22.0),
-        (-131.0, 35.5),
-        (-131.0, 65.0),
-        (-212.0, 65.0),
-    ]
-    pk_world_poly = [_rot_pt(x, y, pk_cx, pk_cy, pk_rot) for x, y in pk_local_poly]
-    pk_cut_poly = [_rot_pt(x, y, pk_cx, pk_cy, pk_rot) for x, y in [
-        (-215.0, 19.0), (-147.0, 19.0), (-129.0, 34.0), (-129.0, 67.0), (-215.0, 67.0),
-    ]]
-    pk_z_roof = -2.85
+    _, _, _, _, pk_cut_poly, pk_z_roof = get_post_knox_spec()
 
     grid_z: list[list[float]] = []
     nat_z: list[list[float]] = []
@@ -775,6 +835,24 @@ def build_site_terrain(scene):
     for k in range(len(perim_b)):
         add_tri(mesh, pc_b, perim_b[(k + 1) % len(perim_b)], perim_b[k], MATERIALS["hill_earth"])
 
+    build_library_sitework(mesh)
+    build_campus_roads_and_walks(mesh)
+    build_hero_campus_buildings(mesh)
+    return grp
+
+
+def build_library_sitework(mesh, *, ground_z_fn: Callable[[float, float], float] | None = None) -> None:
+    """Build Alvar Aalto Library sitework (South Plaza, West/East flank stairs & retaining walls)."""
+    G = AaltoGeometry
+
+    def _as_post(m: dict) -> dict:
+        return {**m, "post_site": True}
+
+    with use_ground_z_fn(ground_z_fn):
+        _build_library_sitework_impl(mesh, G, _as_post)
+
+
+def _build_library_sitework_impl(mesh, G, _as_post) -> None:
     # =========================================================================
     # LIBRARY POST-CONSTRUCTION SITEWORK (HIDDEN IN `bareHill` MODE)
     # =========================================================================
@@ -803,7 +881,7 @@ def build_site_terrain(scene):
     add_wall_strip_ft(mesh, [(-92.0, -68.5), (-30.0, -68.5)], 1.4, 0.36, 0.95, brick_post)
 
     # Post-construction sitework materials (hidden cleanly in `bareHill` mode)
-    charcoal_conc = _as_post({"color": (0.19, 0.20, 0.22), "roughness": 0.86, "metallic": 0.06})
+    charcoal_conc = _as_post({"color": (0.15, 0.16, 0.18), "roughness": 0.86, "metallic": 0.04})
     pipe_rail = _as_post({"color": (0.58, 0.56, 0.48), "roughness": 0.42, "metallic": 0.58})
     flagstone_post = _as_post({"color": (0.52, 0.51, 0.49), "roughness": 0.88, "metallic": 0.04})
     asphalt_post = _as_post(MATERIALS["concrete_dark"])
@@ -998,11 +1076,11 @@ def build_site_terrain(scene):
         4.8, plaza_post, conc_post, z_lift_m=0.14, thickness_m=0.80,
     )
     # Recessed steel storm drainage trench grate crossing garden path (visible center-frame in Photos 131318 & 131350)
-    z_grate = natural_hillside_z_m(75.5, 17.6) + 0.155
+    z_grate = _sample_ground_z_m(75.5, 17.6) + 0.155
     add_oriented_box_ft(mesh, (75.5, 17.6), 4.8, 2.4, 34.5, z_grate - 0.12, z_grate, grate_post)
     # Lower NE Bluff Concrete Stair Flight descending from garden path toward East Service Drive
-    z_ne_top = natural_hillside_z_m(106.5, 39.0) + 0.14
-    z_ne_bot = natural_hillside_z_m(124.5, 55.0) + 0.14
+    z_ne_top = _sample_ground_z_m(106.5, 39.0) + 0.14
+    z_ne_bot = _sample_ground_z_m(124.5, 55.0) + 0.14
     _add_exterior_stair_flight_ft(
         mesh, (106.5, 39.0), (124.5, 55.0), 5.0, z_ne_top, z_ne_bot, 12,
         conc_post, charcoal_conc, pipe_rail,
@@ -1022,22 +1100,42 @@ def build_site_terrain(scene):
     ]
     add_extruded_polygon_ft(mesh, apron_pts, z_l1 - 1.50, z_l1 - 0.04, plaza_post, conc_post)
 
-    # Local material definitions for contextual Mount Angel campus architecture
-    buff_brick = MATERIALS["buff_brick"]
-    buff_brick_dark = MATERIALS["buff_brick_dark"]
-    limestone = {"color": (0.87, 0.85, 0.79), "roughness": 0.78, "metallic": 0.03}
-    concrete_plinth = {"color": (0.60, 0.60, 0.57), "roughness": 0.88, "metallic": 0.04}
-    basalt_stone = {"color": (0.26, 0.25, 0.24), "roughness": 0.92, "metallic": 0.04}
-    terracotta_roof = {"color": (0.72, 0.36, 0.25), "roughness": 0.78, "metallic": 0.05}
-    post_knox_roof = {"color": (0.68, 0.44, 0.35), "roughness": 0.84, "metallic": 0.05}
-    gravel_roof = {"color": (0.86, 0.85, 0.81), "roughness": 0.88, "metallic": 0.04}
-    slate_roof = {"color": (0.34, 0.37, 0.41), "roughness": 0.80, "metallic": 0.08}
-    window_dark = {"color": (0.16, 0.19, 0.22), "roughness": 0.24, "metallic": 0.35}
-    skylight_acrylic = {"color": (0.84, 0.89, 0.92), "roughness": 0.22, "metallic": 0.12}
-    copper_roof = MATERIALS["copper_roof"]
-    walk_paving = MATERIALS["plaza_paving"]
-    walk_edge = MATERIALS["concrete"]
-    road_asphalt = MATERIALS["concrete_dark"]
+
+def build_campus_roads_and_walks(
+    mesh,
+    *,
+    ground_z_fn: Callable[[float, float], float] | None = None,
+    drape_quad_walks: bool = False,
+) -> None:
+    """Build surveyed Abbey Drive, service drives & formal Quad walkways."""
+    with use_ground_z_fn(ground_z_fn):
+        _build_campus_roads_and_walks_impl(mesh, drape_quad_walks=drape_quad_walks)
+
+
+def _build_campus_roads_and_walks_impl(mesh, *, drape_quad_walks: bool = False) -> None:
+    mats = _campus_materials()
+    walk_paving = mats["walk_paving"]
+    walk_edge = mats["walk_edge"]
+    road_asphalt = mats["road_asphalt"]
+
+    def _walk_ribbon(pts, width_ft: float, z_fixed_top: float, z_fixed_bot: float) -> None:
+        if drape_quad_walks:
+            # Subdivide long straight chords (e.g. 344 ft Central Axis) every ~18 ft so ribbons
+            # hug real 1 m LiDAR hilltop convexity cleanly with zero terrain poke-through
+            dense_pts = [pts[0]]
+            for a, b in itertools.pairwise(pts):
+                seg_l = math.hypot(b[0] - a[0], b[1] - a[1])
+                n_sub = max(1, math.ceil(seg_l / 18.0))
+                for k in range(1, n_sub + 1):
+                    t = k / n_sub
+                    dense_pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+            _add_mitered_ribbon_ft(
+                mesh, dense_pts, width_ft, walk_paving, walk_edge, z_lift_m=0.16, thickness_m=0.50,
+            )
+        else:
+            _add_mitered_ribbon_ft(
+                mesh, pts, width_ft, walk_paving, walk_edge, z_fixed_top_m=z_fixed_top, z_fixed_bot_m=z_fixed_bot,
+            )
 
     # =========================================================================
     # SURVEYED ABBEY DRIVE, SERVICE ROADS & FORMAL QUAD WALKWAYS
@@ -1101,32 +1199,37 @@ def build_site_terrain(scene):
         (3.0, -454.0),
         (158.0, -462.0),
     ]
-    _add_mitered_ribbon_ft(mesh, south_drive_pts, 22.0, road_asphalt, z_fixed_top_m=0.22, z_fixed_bot_m=-0.25)
+    if drape_quad_walks:
+        _add_mitered_ribbon_ft(mesh, south_drive_pts, 22.0, road_asphalt, z_lift_m=0.14, thickness_m=0.55)
+    else:
+        _add_mitered_ribbon_ft(mesh, south_drive_pts, 22.0, road_asphalt, z_fixed_top_m=0.22, z_fixed_bot_m=-0.25)
 
     # 2. Central E-W Axial Quad Promenade (Y = -198 ft, 14 ft wide: Damian Center -> Abbey Church)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-372.0, -197.0), (-217.0, -197.0), (-116.0, -198.0), (228.0, -199.0)],
-        14.0, walk_paving, walk_edge, z_fixed_top_m=0.33, z_fixed_bot_m=0.02,
+        14.0, 0.33, 0.02,
     )
 
     # Damian Center East Entry Stone Plaza (framing west terminus of the Central Quad Axis)
+    z_dam_plaza = (_sample_ground_z_m(-358.0, -198.0) + 0.14) if drape_quad_walks else 0.34
     add_extruded_polygon_ft(
         mesh,
         [(-384.0, -172.0), (-332.0, -172.0), (-332.0, -224.0), (-384.0, -224.0)],
-        0.02, 0.34, walk_paving, walk_edge,
+        z_dam_plaza - 0.50 if drape_quad_walks else 0.02, z_dam_plaza, walk_paving, walk_edge,
     )
 
     # Semicircular Abbey Church Forecourt Plaza (center=(228.0, -199.0), R=54 ft, West semicircle)
     forecourt_arc = arc_pts((228.0, -199.0), 54.0, 90.0, 270.0, steps=20)
     forecourt_poly = [(228.0, -145.0)] + forecourt_arc + [(228.0, -253.0)]
-    add_extruded_polygon_ft(mesh, forecourt_poly, 0.02, 0.36, walk_paving, walk_edge)
+    z_fc = (_sample_ground_z_m(200.0, -199.0) + 0.14) if drape_quad_walks else 0.36
+    add_extruded_polygon_ft(mesh, forecourt_poly, z_fc - 0.55 if drape_quad_walks else 0.02, z_fc, walk_paving, walk_edge)
 
     # Square Crossing Node where the Curved Crescent Walk intersects the Central Axis (-116, -198)
+    z_node = (_sample_ground_z_m(-116.0, -198.0) + 0.13) if drape_quad_walks else 0.345
     add_extruded_polygon_ft(
         mesh,
         [(-130.0, -184.0), (-102.0, -184.0), (-102.0, -212.0), (-130.0, -212.0)],
-        0.02, 0.345, walk_paving, walk_edge,
+        z_node - 0.45 if drape_quad_walks else 0.02, z_node, walk_paving, walk_edge,
     )
 
     # 3. Signature Sweeping Curved Crescent Walk (HWY 178571417: Library South -> Central Node -> South Walk)
@@ -1144,71 +1247,82 @@ def build_site_terrain(scene):
         (-76.0, -337.0),
         (-61.2, -357.0),
     ]
-    _add_mitered_ribbon_ft(mesh, crescent_pts, 8.5, walk_paving, walk_edge, z_fixed_top_m=0.32, z_fixed_bot_m=0.02)
+    _walk_ribbon(crescent_pts, 8.5, 0.32, 0.02)
 
     # 4. West Formal N-S Cross-Walk (HWY 177081403: Anselm Hall -> Central Axis -> Annunciation Hall)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-217.0, -96.0), (-217.0, -197.0), (-218.5, -281.0), (-219.5, -338.0)],
-        9.0, walk_paving, walk_edge, z_fixed_top_m=0.32, z_fixed_bot_m=0.02,
+        9.0, 0.32, 0.02,
     )
 
     # 5. Secondary West E-W Lawn Walk (HWY 178571422 at Y = -281 ft)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-346.0, -280.5), (-218.5, -281.0), (-104.0, -280.9)],
-        7.5, walk_paving, walk_edge, z_fixed_top_m=0.315, z_fixed_bot_m=0.02,
+        7.5, 0.315, 0.02,
     )
 
     # West Damian Center North/South Sweeping Perimeter Walks (HWY 177081404 & 177081406)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-332.0, -197.0), (-336.0, -155.0), (-346.0, -125.0), (-365.0, -104.0)],
-        7.5, walk_paving, walk_edge, z_fixed_top_m=0.31, z_fixed_bot_m=0.02,
+        7.5, 0.31, 0.02,
     )
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-332.0, -197.0), (-344.0, -248.0), (-346.0, -281.0), (-356.0, -308.0)],
-        7.5, walk_paving, walk_edge, z_fixed_top_m=0.31, z_fixed_bot_m=0.02,
+        7.5, 0.31, 0.02,
     )
 
     # 6. North Perimeter Quad Walk (HWY 177081467: Anselm Hall -> Library Forecourt -> Aquinas Hall)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-162.0, -76.0), (-35.3, -77.2), (212.0, -78.0), (338.0, -80.0)],
-        9.5, walk_paving, walk_edge, z_fixed_top_m=0.325, z_fixed_bot_m=0.02,
+        9.5, 0.325, 0.02,
     )
 
     # 7. East Cloister N-S Walk (HWY 177081466 & 177081404: Aquinas Hall -> Church Forecourt -> Retreat Center)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(212.0, -40.0), (212.0, -78.0), (212.0, -199.0), (209.0, -357.0), (209.0, -402.0)],
-        10.0, walk_paving, walk_edge, z_fixed_top_m=0.325, z_fixed_bot_m=0.02,
+        10.0, 0.325, 0.02,
     )
 
     # 8. South Perimeter Quad Walk (Y = -357 ft: Annunciation East -> South Stair -> East Cloister Walk)
-    _add_mitered_ribbon_ft(
-        mesh,
+    _walk_ribbon(
         [(-142.0, -357.0), (-61.2, -357.0), (0.4, -357.1), (209.0, -357.0)],
-        9.5, walk_paving, walk_edge, z_fixed_top_m=0.32, z_fixed_bot_m=0.02,
+        9.5, 0.32, 0.02,
     )
     # South Quad Grand Approach Steps & Walk down to South Abbey Drive (HWY 177081803)
-    _add_mitered_ribbon_ft(
-        mesh,
-        [(0.4, -357.1), (3.0, -454.0)],
-        12.0, walk_paving, walk_edge, z_fixed_top_m=0.30, z_fixed_bot_m=0.00,
-    )
+    _walk_ribbon([(0.4, -357.1), (3.0, -454.0)], 12.0, 0.30, 0.00)
     # East Cloister South Spur to Monastery South Wing & Retreat Center (HWY 177081405)
-    _add_mitered_ribbon_ft(
-        mesh,
-        [(209.0, -339.0), (250.0, -339.0), (374.0, -339.0)],
-        8.5, walk_paving, walk_edge, z_fixed_top_m=0.315, z_fixed_bot_m=0.02,
-    )
-    _add_mitered_ribbon_ft(
-        mesh,
-        [(250.0, -339.0), (248.0, -392.0)],
-        9.0, walk_paving, walk_edge, z_fixed_top_m=0.315, z_fixed_bot_m=0.02,
-    )
+    _walk_ribbon([(209.0, -339.0), (250.0, -339.0), (374.0, -339.0)], 8.5, 0.315, 0.02)
+    _walk_ribbon([(250.0, -339.0), (248.0, -392.0)], 9.0, 0.315, 0.02)
+
+
+def build_hero_campus_buildings(
+    mesh,
+    *,
+    ground_z_fn: Callable[[float, float], float] | None = None,
+    extend_abbey_press: bool = False,
+) -> None:
+    """Build all 8 photo-matched Mount Angel Abbey hero campus buildings (LOD 2.5)."""
+    with use_ground_z_fn(ground_z_fn):
+        _build_hero_campus_buildings_impl(mesh, extend_abbey_press=extend_abbey_press)
+
+
+def _build_hero_campus_buildings_impl(mesh, *, extend_abbey_press: bool = False) -> None:
+    mats = _campus_materials()
+    buff_brick = mats["buff_brick"]
+    buff_brick_dark = mats["buff_brick_dark"]
+    limestone = mats["limestone"]
+    concrete_plinth = mats["concrete_plinth"]
+    basalt_stone = mats["basalt_stone"]
+    terracotta_roof = mats["terracotta_roof"]
+    post_knox_roof = mats["post_knox_roof"]
+    gravel_roof = mats["gravel_roof"]
+    slate_roof = mats["slate_roof"]
+    window_dark = mats["window_dark"]
+    skylight_acrylic = mats["skylight_acrylic"]
+    copper_roof = mats["copper_roof"]
+    walk_paving = mats["walk_paving"]
+    walk_edge = mats["walk_edge"]
+    pk_cx, pk_cy, pk_rot, pk_world_poly, _, pk_z_roof = get_post_knox_spec()
 
     # =========================================================================
     # SURVEYED CAMPUS ARCHITECTURE (CLEAN 2-MANIFOLD ARCHITECTURAL MASSING)
@@ -1266,22 +1380,24 @@ def build_site_terrain(scene):
     an_z_base = _terrain_min_z_m(-324.0, -142.0, -156.0, -10.0, an_rot, (an_cx, an_cy), margin_m=1.25)
     an_wings = [
         # (x0, y0, x1, y1, z_eave, z_ridge, axis, hip_ft)
-        (-310.0, -96.0, -162.0, -52.0, 10.60, 14.60, "X", 18.0),   # Main E-W spine
-        (-308.0, -140.0, -264.0, -96.0, 10.60, 14.60, "Y", 16.0),  # SW Wing
-        (-202.0, -52.0, -162.0, -12.0, 10.60, 14.60, "Y", 15.0),   # NE Wing toward Library
-        (-202.0, -112.0, -158.0, -96.0, 10.60, 14.20, "X", 12.0),  # SE Pavilion facing Quad
-        (-323.0, -92.0, -310.0, -56.0, 9.60, 12.60, "X", 0.0),     # West entry bay
+        (-310.0, -96.0, -162.0, -52.0, 10.60, 14.60, "X", 18.0),    # Main E-W spine
+        (-308.0, -140.0, -264.0, -95.2, 10.58, 14.58, "Y", 16.0),   # SW Wing (seated inside spine, zero coplanar seam)
+        (-202.0, -52.8, -162.08, -12.0, 10.56, 14.56, "Y", 15.0),   # NE Wing (24 mm inset from X=-162, zero coplanar wall)
+        (-202.0, -112.0, -158.0, -95.2, 10.54, 14.18, "X", 12.0),   # SE Pavilion facing Quad
+        (-323.0, -92.0, -309.2, -56.0, 9.60, 12.60, "X", 0.0),      # West entry bay
     ]
-    for wx0, wy0, wx1, wy1, ze, zr, ax, hft in an_wings:
+    for w_idx, (wx0, wy0, wx1, wy1, ze, zr, ax, hft) in enumerate(an_wings):
+        # Tiny 6 mm vertical staggering per wing eliminates Cycles BVH coplanar Z-fighting at junctions
+        dz = w_idx * 0.006
         # Exposed grey concrete basement plinth + pale limestone water-table belt + 3-story buff brick
-        _add_rotated_box_ft(mesh, wx0 - 0.35, wy0 - 0.35, wx1 + 0.35, wy1 + 0.35, an_z_base, 1.55, concrete_plinth, an_rot, (an_cx, an_cy))
-        _add_rotated_box_ft(mesh, wx0 - 0.55, wy0 - 0.55, wx1 + 0.55, wy1 + 0.55, 1.55, 1.82, limestone, an_rot, (an_cx, an_cy))
-        _add_rotated_box_ft(mesh, wx0, wy0, wx1, wy1, 1.82, ze, buff_brick, an_rot, (an_cx, an_cy))
-        _add_rotated_box_ft(mesh, wx0 - 0.55, wy0 - 0.55, wx1 + 0.55, wy1 + 0.55, ze - 0.28, ze + 0.04, limestone, an_rot, (an_cx, an_cy))
+        _add_rotated_box_ft(mesh, wx0 - 0.35, wy0 - 0.35, wx1 + 0.35, wy1 + 0.35, an_z_base + dz, 1.545 - dz, concrete_plinth, an_rot, (an_cx, an_cy))
+        _add_rotated_box_ft(mesh, wx0 - 0.55, wy0 - 0.55, wx1 + 0.55, wy1 + 0.55, 1.55 + dz, 1.815 - dz, limestone, an_rot, (an_cx, an_cy))
+        _add_rotated_box_ft(mesh, wx0, wy0, wx1, wy1, 1.82 + dz, ze - 0.005, buff_brick, an_rot, (an_cx, an_cy))
+        _add_rotated_box_ft(mesh, wx0 - 0.55, wy0 - 0.55, wx1 + 0.55, wy1 + 0.55, ze - 0.28 - dz, ze + 0.04 - dz, limestone, an_rot, (an_cx, an_cy))
         if ax == "X":
-            _add_hipped_roof_ft(mesh, wx0 - 1.5, wy0 - 1.5, wx1 + 1.5, wy1 + 1.5, ze, zr, terracotta_roof, hip_x_ft=hft, axis="X", rot_deg=an_rot, pivot=(an_cx, an_cy))
+            _add_hipped_roof_ft(mesh, wx0 - 1.5, wy0 - 1.5, wx1 + 1.5, wy1 + 1.5, ze + 0.045 - dz, zr, terracotta_roof, hip_x_ft=hft, axis="X", rot_deg=an_rot, pivot=(an_cx, an_cy))
         else:
-            _add_hipped_roof_ft(mesh, wx0 - 1.5, wy0 - 1.5, wx1 + 1.5, wy1 + 1.5, ze, zr, terracotta_roof, hip_y_ft=hft, axis="Y", rot_deg=an_rot, pivot=(an_cx, an_cy))
+            _add_hipped_roof_ft(mesh, wx0 - 1.5, wy0 - 1.5, wx1 + 1.5, wy1 + 1.5, ze + 0.045 - dz, zr, terracotta_roof, hip_y_ft=hft, axis="Y", rot_deg=an_rot, pivot=(an_cx, an_cy))
     # Signature triangular attic louver dormers on East & West hipped slopes (Photo 135101 & aerial_anselm_lib)
     _add_hipped_roof_ft(mesh, -172.0, -82.0, -160.0, -66.0, 11.40, 13.10, buff_brick_dark, hip_x_ft=0.0, axis="X", rot_deg=an_rot, pivot=(an_cx, an_cy))
     _add_hipped_roof_ft(mesh, -312.0, -124.0, -270.0, -110.0, 11.40, 13.10, buff_brick_dark, hip_x_ft=0.0, axis="X", rot_deg=an_rot, pivot=(an_cx, an_cy))
@@ -1314,19 +1430,19 @@ def build_site_terrain(scene):
     dm_cx, dm_cy, dm_rot = -426.0, -224.0, -2.1
     dm_z_bot = _terrain_min_z_m(-482.0, -306.0, -370.0, -140.0, dm_rot, (dm_cx, dm_cy), margin_m=1.25)
     # Main 2.5-story rectangular Romanesque block + concrete base + stone cornice
-    _add_rotated_box_ft(mesh, -464.5, -303.5, -383.5, -143.5, dm_z_bot, 1.05, concrete_plinth, dm_rot, (dm_cx, dm_cy))
-    _add_rotated_box_ft(mesh, -464.0, -303.0, -384.0, -144.0, 1.05, 8.80, buff_brick, dm_rot, (dm_cx, dm_cy))
+    _add_rotated_box_ft(mesh, -464.5, -303.5, -383.5, -143.5, dm_z_bot, 1.045, concrete_plinth, dm_rot, (dm_cx, dm_cy))
+    _add_rotated_box_ft(mesh, -464.0, -303.0, -384.0, -144.0, 1.05, 8.795, buff_brick, dm_rot, (dm_cx, dm_cy))
     _add_rotated_box_ft(mesh, -464.6, -303.6, -383.4, -143.4, 8.55, 8.85, limestone, dm_rot, (dm_cx, dm_cy))
-    _add_hipped_roof_ft(mesh, -465.8, -304.8, -382.2, -142.2, 8.80, 12.50, terracotta_roof, hip_y_ft=24.0, axis="Y", rot_deg=dm_rot, pivot=(dm_cx, dm_cy))
+    _add_hipped_roof_ft(mesh, -465.8, -304.8, -382.2, -142.2, 8.855, 12.50, terracotta_roof, hip_y_ft=24.0, axis="Y", rot_deg=dm_rot, pivot=(dm_cx, dm_cy))
     # Signature bright white/gravel flat cruciform center monitor deck + 3 roof ventilator curbs (aerial_damian.png)
     _add_rotated_box_ft(mesh, -442.0, -278.0, -406.0, -170.0, 11.95, 12.60, gravel_roof, dm_rot, (dm_cx, dm_cy))
-    _add_rotated_box_ft(mesh, -456.0, -240.0, -392.0, -206.0, 11.95, 12.60, gravel_roof, dm_rot, (dm_cx, dm_cy))
+    _add_rotated_box_ft(mesh, -456.0, -240.0, -392.0, -206.0, 11.97, 12.57, gravel_roof, dm_rot, (dm_cx, dm_cy))
     for vy_dm in (-254.0, -224.0, -194.0):
-        _add_rotated_box_ft(mesh, -427.0, vy_dm - 2.2, -421.0, vy_dm + 2.2, 12.60, 13.15, buff_brick, dm_rot, (dm_cx, dm_cy))
-    # Lower hipped corner side-wings (West side flank bays)
+        _add_rotated_box_ft(mesh, -427.0, vy_dm - 2.2, -421.0, vy_dm + 2.2, 12.605, 13.15, buff_brick, dm_rot, (dm_cx, dm_cy))
+    # Lower hipped corner side-wings (West side flank bays, seated into main block with zero coplanar wall)
     for wy0, wy1 in ((-302.0, -276.0), (-172.0, -146.0)):
-        _add_rotated_box_ft(mesh, -478.0, wy0, -464.0, wy1, dm_z_bot, 4.40, buff_brick, dm_rot, (dm_cx, dm_cy))
-        _add_hipped_roof_ft(mesh, -479.2, wy0 - 1.0, -463.5, wy1 + 1.0, 4.40, 6.20, terracotta_roof, hip_y_ft=8.0, axis="Y", rot_deg=dm_rot, pivot=(dm_cx, dm_cy))
+        _add_rotated_box_ft(mesh, -478.0, wy0, -463.2, wy1, dm_z_bot + 0.02, 4.395, buff_brick, dm_rot, (dm_cx, dm_cy))
+        _add_hipped_roof_ft(mesh, -479.2, wy0 - 1.0, -463.2, wy1 + 1.0, 4.40, 6.20, terracotta_roof, hip_y_ft=8.0, axis="Y", rot_deg=dm_rot, pivot=(dm_cx, dm_cy))
     # Central West Gabled Pavilion with monumental arched 2nd-floor window & recessed entry (aerial_damian.png)
     _add_rotated_box_ft(mesh, -471.0, -242.0, -463.5, -206.0, dm_z_bot, 9.10, buff_brick, dm_rot, (dm_cx, dm_cy))
     _add_hipped_roof_ft(mesh, -472.2, -243.0, -463.0, -205.0, 9.10, 11.95, terracotta_roof, hip_x_ft=0.0, axis="X", rot_deg=dm_rot, pivot=(dm_cx, dm_cy))
@@ -1356,27 +1472,27 @@ def build_site_terrain(scene):
     # twin projecting front-gabled South bays, 3-bay Romanesque arched stone-balustraded entry loggia,
     # arched 3rd-floor windows, crisp 3-story window rhythm, West steps & dark-slate north annex.
     aq_z_bot = _terrain_min_z_m(154.0, -48.0, 323.0, 56.0, margin_m=1.25)
-    add_box_m(mesh, m_ft(155.0), m_ft(-41.5), aq_z_bot, m_ft(322.0), m_ft(10.5), 1.00, concrete_plinth)
-    add_box_m(mesh, m_ft(154.7), m_ft(-41.8), 1.00, m_ft(322.3), m_ft(10.8), 1.24, limestone)
-    add_box_m(mesh, m_ft(155.5), m_ft(-41.0), 1.24, m_ft(321.5), m_ft(10.0), 10.45, buff_brick)
+    add_box_m(mesh, m_ft(155.0), m_ft(-41.5), aq_z_bot, m_ft(322.0), m_ft(10.5), 0.995, concrete_plinth)
+    add_box_m(mesh, m_ft(154.7), m_ft(-41.8), 1.00, m_ft(322.3), m_ft(10.8), 1.235, limestone)
+    add_box_m(mesh, m_ft(155.5), m_ft(-41.0), 1.24, m_ft(321.5), m_ft(10.0), 10.445, buff_brick)
     # Limestone floor stringcourses & cornice under terracotta hipped roof (Photo 131208)
     for z_sc in (4.15, 7.25, 10.22):
         add_box_m(mesh, m_ft(155.1), m_ft(-41.4), z_sc, m_ft(321.9), m_ft(10.4), z_sc + 0.18, limestone)
     _add_hipped_roof_ft(mesh, 154.0, -42.5, 323.0, 11.5, 10.45, 14.50, terracotta_roof, hip_x_ft=22.0, axis="X")
     # Twin projecting front-gabled pavilions on South Quad facade (Photo 131208)
     for gx0, gx1 in ((166.0, 198.0), (254.0, 292.0)):
-        add_box_m(mesh, m_ft(gx0), m_ft(-43.0), aq_z_bot, m_ft(gx1), m_ft(-40.5), 10.55, buff_brick)
+        add_box_m(mesh, m_ft(gx0), m_ft(-43.0), aq_z_bot + 0.02, m_ft(gx1), m_ft(-40.5), 10.545, buff_brick)
         _add_hipped_roof_ft(mesh, gx0 - 1.0, -43.8, gx1 + 1.0, -34.0, 10.55, 13.85, terracotta_roof, hip_y_ft=0.0, axis="Y")
         # 3rd-story round-arched windows in projecting gables (Photo 131208)
         _add_facade_windows_ft(mesh, (gx0, -43.0), (gx1, -43.0), [7.65], 3, 4.2, 2.00, window_dark, limestone, margin_ft=4.0, arched_top=True)
         _add_facade_windows_ft(mesh, (gx0, -43.0), (gx1, -43.0), [4.55], 3, 4.2, 1.95, window_dark, limestone, margin_ft=4.0)
     # Iconic 3-Bay Romanesque Arched Stone-Balustraded South Entry Loggia (Photo 131208 right)
-    add_box_m(mesh, m_ft(254.0), m_ft(-49.5), aq_z_bot, m_ft(292.0), m_ft(-42.5), 0.40, walk_paving)
+    add_box_m(mesh, m_ft(254.0), m_ft(-49.5), aq_z_bot + 0.03, m_ft(292.0), m_ft(-42.5), 0.395, walk_paving)
     _add_facade_arcade_ft(
-        mesh, (254.0, -49.5), (292.0, -49.5), 0.35, 3.85, 3, 7.0,
+        mesh, (254.0, -49.5), (292.0, -49.5), 0.40, 3.845, 3, 7.0,
         buff_brick, window_dark, limestone, pier_w_ft=2.2, arch_frac=0.80,
     )
-    add_box_m(mesh, m_ft(253.6), m_ft(-49.9), 3.85, m_ft(292.4), m_ft(-42.5), 4.15, limestone)
+    add_box_m(mesh, m_ft(253.6), m_ft(-49.9), 3.85, m_ft(292.4), m_ft(-42.5), 4.145, limestone)
     add_box_m(mesh, m_ft(254.2), m_ft(-49.3), 4.15, m_ft(291.8), m_ft(-48.6), 4.78, limestone)
     # Regular 3-story punched window bays across South, West & East facades
     _add_facade_windows_ft(mesh, (198.0, -41.0), (254.0, -41.0), [1.75, 4.65, 7.65], 5, 4.0, 1.85, window_dark, limestone, margin_ft=4.0)
@@ -1384,11 +1500,11 @@ def build_site_terrain(scene):
     _add_facade_windows_ft(mesh, (155.5, 10.0), (155.5, -41.0), [1.75, 4.65, 7.65], 4, 4.0, 1.85, window_dark, limestone, margin_ft=5.0)
     _add_facade_windows_ft(mesh, (321.5, -41.0), (321.5, 10.0), [1.75, 4.65, 7.65], 4, 4.0, 1.85, window_dark, limestone, margin_ft=5.0)
     # West lawn steps into Aquinas Hall (Sheet 02-A2 right margin)
-    add_box_m(mesh, m_ft(148.0), m_ft(-30.0), -0.60, m_ft(155.5), m_ft(-8.0), 0.35, walk_paving)
+    add_box_m(mesh, m_ft(148.0), m_ft(-30.0), -0.60, m_ft(155.45), m_ft(-8.0), 0.35, walk_paving)
     # Modern low dark-slate north rear service annex tucked deeply behind Aquinas Hall along bluff
-    aq_rear = [(175.0, 10.0), (298.0, 10.0), (298.0, 32.0), (192.0, 54.0), (175.0, 54.0)]
+    aq_rear = [(175.0, 10.08), (298.0, 10.08), (298.0, 32.0), (192.0, 54.0), (175.0, 54.0)]
     aq_rear_bot = _terrain_min_z_m(174.0, 9.0, 300.0, 56.0, margin_m=1.40)
-    add_extruded_polygon_ft(mesh, aq_rear, aq_rear_bot, 4.80, buff_brick, buff_brick)
+    add_extruded_polygon_ft(mesh, aq_rear, aq_rear_bot, 4.795, buff_brick, buff_brick)
     add_extruded_polygon_ft(mesh, aq_rear, 4.80, 5.45, slate_roof, slate_roof)
 
     # --- 5) Mount Angel Abbey Church, 110-ft Tower of the Visitation & Grand Monastery ---
@@ -1417,61 +1533,61 @@ def build_site_terrain(scene):
     _add_facade_windows_ft(mesh, (416.0, -84.0), (416.0, -166.0), [1.35, 4.65, 8.15], 7, 3.8, 1.90, window_dark, limestone, margin_ft=4.5)
     _add_facade_windows_ft(mesh, (416.0, -234.0), (416.0, -314.0), [1.35, 4.65, 8.15], 7, 3.8, 1.90, window_dark, limestone, margin_ft=4.5)
 
-    # North West-Projecting Monastery Wing (X=370..416, Y=-82..-38) with West gable & windows
-    add_box_m(mesh, m_ft(370.0), m_ft(-82.0), ch_z_bot, m_ft(416.0), m_ft(-38.0), 11.20, buff_brick)
-    _add_hipped_roof_ft(mesh, 368.5, -83.5, 418.0, -36.5, 11.20, 15.30, terracotta_roof, hip_x_ft=18.0, axis="X")
-    _add_hipped_roof_ft(mesh, 369.0, -76.0, 382.0, -44.0, 11.20, 14.30, terracotta_roof, hip_x_ft=0.0, axis="X")
-    _add_facade_windows_ft(mesh, (370.0, -38.0), (370.0, -82.0), [1.35, 4.65, 8.15], 3, 4.2, 1.95, window_dark, limestone, margin_ft=5.0)
-    # North-East Monastery Service Deck / Terrace Return (X=456..490, Y=-80..-38)
-    add_box_m(mesh, m_ft(456.0), m_ft(-80.0), ch_z_bot, m_ft(490.0), m_ft(-38.0), 6.20, buff_brick)
+    # North West-Projecting Monastery Wing (X=370..416.5, Y=-82..-38.08) with West gable & windows (zero coplanar seams)
+    add_box_m(mesh, m_ft(370.0), m_ft(-82.0), ch_z_bot + 0.02, m_ft(416.5), m_ft(-38.08), 11.19, buff_brick)
+    _add_hipped_roof_ft(mesh, 368.5, -83.5, 418.0, -36.58, 11.195, 15.28, terracotta_roof, hip_x_ft=18.0, axis="X")
+    _add_hipped_roof_ft(mesh, 369.0, -76.0, 382.0, -44.0, 11.205, 14.30, terracotta_roof, hip_x_ft=0.0, axis="X")
+    _add_facade_windows_ft(mesh, (370.0, -38.08), (370.0, -82.0), [1.35, 4.65, 8.15], 3, 4.2, 1.95, window_dark, limestone, margin_ft=5.0)
+    # North-East Monastery Service Deck / Terrace Return (X=456.06..490, Y=-80..-38.08)
+    add_box_m(mesh, m_ft(455.5), m_ft(-80.0), ch_z_bot + 0.02, m_ft(490.0), m_ft(-38.08), 6.195, buff_brick)
     add_box_m(mesh, m_ft(457.5), m_ft(-78.5), 6.20, m_ft(488.5), m_ft(-39.5), 6.45, gravel_roof)
 
-    # South West-Projecting Monastery Wing (X=372..416, Y=-356..-314) with West gable, porch & windows
-    add_box_m(mesh, m_ft(372.0), m_ft(-356.0), ch_z_bot, m_ft(416.0), m_ft(-314.0), 11.20, buff_brick)
-    _add_hipped_roof_ft(mesh, 370.5, -357.5, 418.0, -312.5, 11.20, 15.30, terracotta_roof, hip_x_ft=18.0, axis="X")
-    _add_hipped_roof_ft(mesh, 371.0, -350.0, 384.0, -320.0, 11.20, 14.30, terracotta_roof, hip_x_ft=0.0, axis="X")
-    _add_facade_windows_ft(mesh, (372.0, -314.0), (372.0, -356.0), [1.35, 4.65, 8.15], 3, 4.2, 1.95, window_dark, limestone, margin_ft=5.0)
-    add_box_m(mesh, m_ft(366.0), m_ft(-341.0), ch_z_bot, m_ft(372.5), m_ft(-329.0), 3.65, buff_brick)
+    # South West-Projecting Monastery Wing (X=372..416.5, Y=-355.92..-314) with West gable, porch & windows
+    add_box_m(mesh, m_ft(372.0), m_ft(-355.92), ch_z_bot + 0.02, m_ft(416.5), m_ft(-314.0), 11.19, buff_brick)
+    _add_hipped_roof_ft(mesh, 370.5, -357.42, 418.0, -312.5, 11.195, 15.28, terracotta_roof, hip_x_ft=18.0, axis="X")
+    _add_hipped_roof_ft(mesh, 371.0, -350.0, 384.0, -320.0, 11.205, 14.30, terracotta_roof, hip_x_ft=0.0, axis="X")
+    _add_facade_windows_ft(mesh, (372.0, -314.0), (372.0, -355.92), [1.35, 4.65, 8.15], 3, 4.2, 1.95, window_dark, limestone, margin_ft=5.0)
+    add_box_m(mesh, m_ft(366.0), m_ft(-341.0), ch_z_bot + 0.03, m_ft(372.5), m_ft(-329.0), 3.645, buff_brick)
     _add_hipped_roof_ft(mesh, 365.2, -341.8, 373.0, -328.2, 3.65, 5.05, terracotta_roof, hip_x_ft=0.0, axis="X")
     add_box_m(mesh, m_ft(365.5), m_ft(-338.2), 0.30, m_ft(366.5), m_ft(-331.8), 2.95, window_dark)
 
-    # East Choir / Apse Wing projecting East behind Church Nave (X=456..472, Y=-220..-180)
-    add_box_m(mesh, m_ft(456.0), m_ft(-220.0), ch_z_bot, m_ft(472.0), m_ft(-180.0), 10.00, buff_brick)
+    # East Choir / Apse Wing projecting East behind Church Nave (X=455.5..472, Y=-220..-180)
+    add_box_m(mesh, m_ft(455.5), m_ft(-220.0), ch_z_bot + 0.02, m_ft(472.0), m_ft(-180.0), 9.995, buff_brick)
     _add_hipped_roof_ft(mesh, 455.0, -221.0, 473.0, -179.0, 10.00, 12.80, terracotta_roof, hip_x_ft=6.0, axis="X")
 
     # Abbey Church Nave (X=252..436, Y=-217..-181, centered dead-on Y=-199 ft)
-    add_box_m(mesh, m_ft(252.0), m_ft(-217.0), ch_z_bot, m_ft(436.0), m_ft(-181.0), 13.60, buff_brick)
+    add_box_m(mesh, m_ft(252.0), m_ft(-217.0), ch_z_bot, m_ft(436.0), m_ft(-181.0), 13.595, buff_brick)
     _add_hipped_roof_ft(mesh, 250.5, -218.5, 437.5, -179.5, 13.60, 18.60, terracotta_roof, hip_x_ft=0.0, axis="X")
     # Monumental West Rose Window / Romanesque Arched Tracery Relief on Church Nave Gable (aerial_bell_tower_3x.png)
-    add_box_m(mesh, m_ft(251.3), m_ft(-206.2), 6.20, m_ft(252.1), m_ft(-191.8), 12.60, limestone)
-    add_box_m(mesh, m_ft(251.3), m_ft(-204.2), 12.60, m_ft(252.1), m_ft(-193.8), 13.45, limestone)
-    add_box_m(mesh, m_ft(251.3), m_ft(-201.8), 13.45, m_ft(252.1), m_ft(-196.2), 13.95, limestone)
-    add_box_m(mesh, m_ft(251.0), m_ft(-204.8), 6.50, m_ft(251.6), m_ft(-193.2), 12.40, window_dark)
-    add_box_m(mesh, m_ft(251.0), m_ft(-202.8), 12.40, m_ft(251.6), m_ft(-195.2), 13.30, window_dark)
+    add_box_m(mesh, m_ft(251.3), m_ft(-206.2), 6.20, m_ft(252.1), m_ft(-191.8), 12.595, limestone)
+    add_box_m(mesh, m_ft(251.32), m_ft(-204.2), 12.60, m_ft(252.1), m_ft(-193.8), 13.445, limestone)
+    add_box_m(mesh, m_ft(251.34), m_ft(-201.8), 13.45, m_ft(252.1), m_ft(-196.2), 13.95, limestone)
+    add_box_m(mesh, m_ft(251.0), m_ft(-204.8), 6.50, m_ft(251.6), m_ft(-193.2), 12.395, window_dark)
+    add_box_m(mesh, m_ft(251.02), m_ft(-202.8), 12.40, m_ft(251.6), m_ft(-195.2), 13.30, window_dark)
     # Stone vertical lancet mullions & central rose wheel bar inside window niche
     for my_r in (-201.8, -199.0, -196.2):
-        add_box_m(mesh, m_ft(250.85), m_ft(my_r - 0.32), 6.50, m_ft(251.25), m_ft(my_r + 0.32), 13.10, limestone)
-    add_box_m(mesh, m_ft(250.85), m_ft(-204.6), 9.65, m_ft(251.25), m_ft(-193.4), 9.95, limestone)
+        add_box_m(mesh, m_ft(250.85), m_ft(my_r - 0.32), 6.52, m_ft(251.25), m_ft(my_r + 0.32), 13.10, limestone)
+    add_box_m(mesh, m_ft(250.82), m_ft(-204.6), 9.65, m_ft(251.22), m_ft(-193.4), 9.95, limestone)
     # Small gable apex liturgical cross on West Nave gable
     add_box_m(mesh, m_ft(250.7), m_ft(-199.3), 18.55, m_ft(251.3), m_ft(-198.7), 19.85, copper_roof)
-    add_box_m(mesh, m_ft(250.7), m_ft(-200.4), 19.30, m_ft(251.3), m_ft(-197.6), 19.50, copper_roof)
+    add_box_m(mesh, m_ft(250.72), m_ft(-200.4), 19.30, m_ft(251.28), m_ft(-197.6), 19.50, copper_roof)
 
-    # Symmetrical Low Side Aisles flanking Church Nave with mono-pitch sloping terracotta roofs (X=252..416)
-    add_box_m(mesh, m_ft(252.0), m_ft(-181.0), ch_z_bot, m_ft(416.0), m_ft(-166.0), 7.20, buff_brick)
+    # Symmetrical Low Side Aisles flanking Church Nave with mono-pitch sloping terracotta roofs (X=252.12..416)
+    add_box_m(mesh, m_ft(252.12), m_ft(-181.0), ch_z_bot + 0.02, m_ft(416.5), m_ft(-166.0), 7.145, buff_brick)
     _add_shed_roof_ft(mesh, 251.0, -181.5, 417.0, -165.0, 7.15, 9.65, "N", terracotta_roof)
-    add_box_m(mesh, m_ft(252.0), m_ft(-232.0), ch_z_bot, m_ft(416.0), m_ft(-217.0), 7.20, buff_brick)
+    add_box_m(mesh, m_ft(252.12), m_ft(-232.0), ch_z_bot + 0.02, m_ft(416.5), m_ft(-217.0), 7.145, buff_brick)
     _add_shed_roof_ft(mesh, 251.0, -233.0, 417.0, -216.5, 7.15, 9.65, "S", terracotta_roof)
 
     # North & South Transept Chapels (X=306..344; South Transept meets east face behind Bell Tower)
-    add_box_m(mesh, m_ft(306.0), m_ft(-181.0), ch_z_bot, m_ft(344.0), m_ft(-148.0), 10.80, buff_brick)
+    add_box_m(mesh, m_ft(306.0), m_ft(-181.5), ch_z_bot + 0.03, m_ft(344.0), m_ft(-148.0), 10.795, buff_brick)
     _add_hipped_roof_ft(mesh, 305.0, -182.0, 345.0, -147.0, 10.80, 14.50, terracotta_roof, hip_y_ft=0.0, axis="Y")
-    add_box_m(mesh, m_ft(306.0), m_ft(-246.0), ch_z_bot, m_ft(344.0), m_ft(-217.0), 10.80, buff_brick)
+    add_box_m(mesh, m_ft(306.0), m_ft(-246.0), ch_z_bot + 0.03, m_ft(344.0), m_ft(-216.5), 10.795, buff_brick)
     _add_hipped_roof_ft(mesh, 305.0, -247.0, 345.0, -216.0, 10.80, 14.50, terracotta_roof, hip_y_ft=0.0, axis="Y")
 
     # Flat-Roofed Tower Elevator & Narthex Vestibule Link (between South Side Aisle & Bell Tower, aerial_bell_tower_3x.png)
-    add_box_m(mesh, m_ft(252.0), m_ft(-237.0), ch_z_bot, m_ft(274.0), m_ft(-224.0), 6.95, buff_brick)
-    add_box_m(mesh, m_ft(251.7), m_ft(-237.3), 6.95, m_ft(274.3), m_ft(-223.7), 7.35, limestone)
-    add_box_m(mesh, m_ft(253.0), m_ft(-236.0), 7.05, m_ft(273.0), m_ft(-225.0), 7.22, gravel_roof)
+    add_box_m(mesh, m_ft(252.18), m_ft(-237.0), ch_z_bot + 0.04, m_ft(274.0), m_ft(-224.0), 6.945, buff_brick)
+    add_box_m(mesh, m_ft(251.7), m_ft(-237.3), 6.95, m_ft(274.3), m_ft(-223.7), 7.345, limestone)
+    add_box_m(mesh, m_ft(253.0), m_ft(-236.0), 7.35, m_ft(273.0), m_ft(-225.0), 7.42, gravel_roof)
 
     # --- Iconic 110-ft (33.53 m) Abbey Bell Tower ("Tower of the Visitation", Soderstrom 2007) ---
     # Exact calibrated aerial footprint: X = [252.0..268.0], Y = [-253.0..-237.0] (16 x 16 ft square shaft),
@@ -1481,77 +1597,76 @@ def build_site_terrain(scene):
     bt_y0, bt_y1 = -253.0, -237.0
     bt_xm, bt_ym = 0.5 * (bt_x0 + bt_x1), 0.5 * (bt_y0 + bt_y1)
     # 1. Grounded masonry plinth base + projecting limestone belt course right above South Portico roof
-    add_box_m(mesh, m_ft(bt_x0 - 0.3), m_ft(bt_y0 - 0.3), ch_z_bot, m_ft(bt_x1 + 0.3), m_ft(bt_y1 + 0.3), 5.55, buff_brick)
-    add_box_m(mesh, m_ft(bt_x0 - 0.65), m_ft(bt_y0 - 0.65), 5.55, m_ft(bt_x1 + 0.65), m_ft(bt_y1 + 0.65), 5.90, limestone)
-    # 2. Main 16x16 ft brick shaft (5.90..24.40 m) with subtle projecting corner pilasters & recessed vertical panels
-    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_y0), 5.90, m_ft(bt_x1), m_ft(bt_y1), 24.45, buff_brick)
+    add_box_m(mesh, m_ft(bt_x0 - 0.3), m_ft(bt_y0 - 0.3), ch_z_bot, m_ft(bt_x1 + 0.3), m_ft(bt_y1 + 0.3), 5.545, buff_brick)
+    add_box_m(mesh, m_ft(bt_x0 - 0.65), m_ft(bt_y0 - 0.65), 5.55, m_ft(bt_x1 + 0.65), m_ft(bt_y1 + 0.65), 5.895, limestone)
+    # 2. Main 16x16 ft brick shaft (5.90..24.445 m) with subtle projecting corner pilasters & recessed vertical panels
+    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_y0), 5.90, m_ft(bt_x1), m_ft(bt_y1), 24.445, buff_brick)
     for px0, px1 in ((bt_x0 - 0.25, bt_x0 + 2.5), (bt_x1 - 2.5, bt_x1 + 0.25)):
         for py0, py1 in ((bt_y0 - 0.25, bt_y0 + 2.5), (bt_y1 - 2.5, bt_y1 + 0.25)):
-            add_box_m(mesh, m_ft(px0), m_ft(py0), 5.90, m_ft(px1), m_ft(py1), 24.45, buff_brick)
+            add_box_m(mesh, m_ft(px0), m_ft(py0), 5.92, m_ft(px1), m_ft(py1), 24.42, buff_brick)
     # Vertical recessed shaft shadow channels (3 slim flutes per face)
     for off_c in (-3.2, 0.0, 3.2):
         add_box_m(mesh, m_ft(bt_x0 - 0.14), m_ft(bt_ym + off_c - 0.8), 6.40, m_ft(bt_x0 + 0.10), m_ft(bt_ym + off_c + 0.8), 20.60, buff_brick_dark)
         add_box_m(mesh, m_ft(bt_x1 - 0.10), m_ft(bt_ym + off_c - 0.8), 6.40, m_ft(bt_x1 + 0.14), m_ft(bt_ym + off_c + 0.8), 20.60, buff_brick_dark)
         add_box_m(mesh, m_ft(bt_xm + off_c - 0.8), m_ft(bt_y0 - 0.14), 6.40, m_ft(bt_xm + off_c + 0.8), m_ft(bt_y0 + 0.10), 20.60, buff_brick_dark)
         add_box_m(mesh, m_ft(bt_xm + off_c - 0.8), m_ft(bt_y1 - 0.10), 6.40, m_ft(bt_xm + off_c + 0.8), m_ft(bt_y1 + 0.14), 20.60, buff_brick_dark)
-    # 3. Recessed Triple-Window Tier below upper cornice (z = 21.00..23.55 m, aerial_bell_tower_3x.png)
-    add_box_m(mesh, m_ft(bt_x0 - 0.38), m_ft(bt_y0 - 0.38), 20.82, m_ft(bt_x1 + 0.38), m_ft(bt_y1 + 0.38), 21.04, limestone)
+    # 3. Recessed Triple-Window Tier below upper cornice (z = 21.04..23.54 m, aerial_bell_tower_3x.png)
+    add_box_m(mesh, m_ft(bt_x0 - 0.38), m_ft(bt_y0 - 0.38), 20.82, m_ft(bt_x1 + 0.38), m_ft(bt_y1 + 0.38), 21.035, limestone)
     add_box_m(mesh, m_ft(bt_x0 - 0.38), m_ft(bt_y0 - 0.38), 23.55, m_ft(bt_x1 + 0.38), m_ft(bt_y1 + 0.38), 23.75, limestone)
     for off_w in (-3.3, 0.0, 3.3):
-        add_box_m(mesh, m_ft(bt_x0 - 0.20), m_ft(bt_ym + off_w - 0.95), 21.04, m_ft(bt_x0 + 0.08), m_ft(bt_ym + off_w + 0.95), 23.52, window_dark)
-        add_box_m(mesh, m_ft(bt_x1 - 0.08), m_ft(bt_ym + off_w - 0.95), 21.04, m_ft(bt_x1 + 0.20), m_ft(bt_ym + off_w + 0.95), 23.52, window_dark)
-        add_box_m(mesh, m_ft(bt_xm + off_w - 0.95), m_ft(bt_y0 - 0.20), 21.04, m_ft(bt_xm + off_w + 0.95), m_ft(bt_y0 + 0.08), 23.52, window_dark)
-        add_box_m(mesh, m_ft(bt_xm + off_w - 0.95), m_ft(bt_y1 - 0.08), 21.04, m_ft(bt_xm + off_w + 0.95), m_ft(bt_y1 + 0.20), 23.52, window_dark)
+        add_box_m(mesh, m_ft(bt_x0 - 0.20), m_ft(bt_ym + off_w - 0.95), 21.045, m_ft(bt_x0 + 0.08), m_ft(bt_ym + off_w + 0.95), 23.52, window_dark)
+        add_box_m(mesh, m_ft(bt_x1 - 0.08), m_ft(bt_ym + off_w - 0.95), 21.045, m_ft(bt_x1 + 0.20), m_ft(bt_ym + off_w + 0.95), 23.52, window_dark)
+        add_box_m(mesh, m_ft(bt_xm + off_w - 0.95), m_ft(bt_y0 - 0.20), 21.045, m_ft(bt_xm + off_w + 0.95), m_ft(bt_y0 + 0.08), 23.52, window_dark)
+        add_box_m(mesh, m_ft(bt_xm + off_w - 0.95), m_ft(bt_y1 - 0.08), 21.045, m_ft(bt_xm + off_w + 0.95), m_ft(bt_y1 + 0.20), 23.52, window_dark)
     # 4. Prominent Projecting Limestone Belfry Stringcourse & Balcony Cornice (z = 24.45..25.40 m)
-    add_box_m(mesh, m_ft(bt_x0 - 0.45), m_ft(bt_y0 - 0.45), 24.45, m_ft(bt_x1 + 0.45), m_ft(bt_y1 + 0.45), 24.85, limestone)
-    add_box_m(mesh, m_ft(bt_x0 - 0.90), m_ft(bt_y0 - 0.90), 24.85, m_ft(bt_x1 + 0.90), m_ft(bt_y1 + 0.90), 25.40, limestone)
-    # 5. Open Romanesque Paired Arched Belfry (z = 25.40..29.85 m, 2 tall arched openings on all 4 faces!)
-    # 4 sturdy corner brick piers + 4 slim central mullion piers + stepped arch spandrel heads
+    add_box_m(mesh, m_ft(bt_x0 - 0.45), m_ft(bt_y0 - 0.45), 24.45, m_ft(bt_x1 + 0.45), m_ft(bt_y1 + 0.45), 24.845, limestone)
+    add_box_m(mesh, m_ft(bt_x0 - 0.90), m_ft(bt_y0 - 0.90), 24.85, m_ft(bt_x1 + 0.90), m_ft(bt_y1 + 0.90), 25.395, limestone)
+    # 5. Open Romanesque Paired Arched Belfry (z = 25.40..29.85 m, piers cleanly stopped below spandrel lintel!)
     for px0, px1 in ((bt_x0, bt_x0 + 2.8), (bt_x1 - 2.8, bt_x1)):
         for py0, py1 in ((bt_y0, bt_y0 + 2.8), (bt_y1 - 2.8, bt_y1)):
-            add_box_m(mesh, m_ft(px0), m_ft(py0), 25.40, m_ft(px1), m_ft(py1), 29.85, buff_brick)
-    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_ym - 0.85), 25.40, m_ft(bt_x0 + 2.0), m_ft(bt_ym + 0.85), 29.85, buff_brick)
-    add_box_m(mesh, m_ft(bt_x1 - 2.0), m_ft(bt_ym - 0.85), 25.40, m_ft(bt_x1), m_ft(bt_ym + 0.85), 29.85, buff_brick)
-    add_box_m(mesh, m_ft(bt_xm - 0.85), m_ft(bt_y0), 25.40, m_ft(bt_xm + 0.85), m_ft(bt_y0 + 2.0), 29.85, buff_brick)
-    add_box_m(mesh, m_ft(bt_xm - 0.85), m_ft(bt_y1 - 2.0), 25.40, m_ft(bt_xm + 0.85), m_ft(bt_y1), 29.85, buff_brick)
+            add_box_m(mesh, m_ft(px0), m_ft(py0), 25.40, m_ft(px1), m_ft(py1), 29.145, buff_brick)
+    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_ym - 0.85), 25.40, m_ft(bt_x0 + 2.0), m_ft(bt_ym + 0.85), 29.145, buff_brick)
+    add_box_m(mesh, m_ft(bt_x1 - 2.0), m_ft(bt_ym - 0.85), 25.40, m_ft(bt_x1), m_ft(bt_ym + 0.85), 29.145, buff_brick)
+    add_box_m(mesh, m_ft(bt_xm - 0.85), m_ft(bt_y0), 25.40, m_ft(bt_xm + 0.85), m_ft(bt_y0 + 2.0), 29.145, buff_brick)
+    add_box_m(mesh, m_ft(bt_xm - 0.85), m_ft(bt_y1 - 2.0), 25.40, m_ft(bt_xm + 0.85), m_ft(bt_y1), 29.145, buff_brick)
     # Stepped arch spandrel lintels framing paired belfry arches
-    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_y0), 29.15, m_ft(bt_x1), m_ft(bt_y1), 29.85, buff_brick)
+    add_box_m(mesh, m_ft(bt_x0), m_ft(bt_y0), 29.15, m_ft(bt_x1), m_ft(bt_y1), 29.845, buff_brick)
     # Recessed dark inner belfry shaft + hanging bronze bell silhouette centered inside open belfry
-    add_box_m(mesh, m_ft(bt_x0 + 3.2), m_ft(bt_y0 + 3.2), 25.40, m_ft(bt_x1 - 3.2), m_ft(bt_y1 - 3.2), 29.15, window_dark)
+    add_box_m(mesh, m_ft(bt_x0 + 3.2), m_ft(bt_y0 + 3.2), 25.40, m_ft(bt_x1 - 3.2), m_ft(bt_y1 - 3.2), 29.14, window_dark)
     add_cylinder_ft(mesh, (bt_xm, bt_ym), 2.1, 26.50, 28.40, copper_roof, sides=12)
-    # 6. Belfry Attic Wall (29.85..30.35 m), Limestone Eave Cornice (30.35..30.65 m) & 110-ft Pyramidal Terracotta Roof (30.65..33.53 m)
-    add_box_m(mesh, m_ft(bt_x0 - 0.25), m_ft(bt_y0 - 0.25), 29.85, m_ft(bt_x1 + 0.25), m_ft(bt_y1 + 0.25), 30.35, buff_brick)
-    add_box_m(mesh, m_ft(bt_x0 - 0.65), m_ft(bt_y0 - 0.65), 30.35, m_ft(bt_x1 + 0.65), m_ft(bt_y1 + 0.65), 30.65, limestone)
+    # 6. Belfry Attic Wall (29.85..30.345 m), Limestone Eave Cornice (30.35..30.645 m) & 110-ft Pyramidal Terracotta Roof
+    add_box_m(mesh, m_ft(bt_x0 - 0.25), m_ft(bt_y0 - 0.25), 29.85, m_ft(bt_x1 + 0.25), m_ft(bt_y1 + 0.25), 30.345, buff_brick)
+    add_box_m(mesh, m_ft(bt_x0 - 0.65), m_ft(bt_y0 - 0.65), 30.35, m_ft(bt_x1 + 0.65), m_ft(bt_y1 + 0.65), 30.645, limestone)
     _add_pyramidal_roof_ft(mesh, bt_x0 - 0.80, bt_y0 - 0.80, bt_x1 + 0.80, bt_y1 + 0.80, 30.65, 33.53, terracotta_roof)
     # Liturgical copper finial cross crowning the 110-ft Bell Tower apex
     add_box_m(mesh, m_ft(bt_xm - 0.25), m_ft(bt_ym - 0.25), 33.48, m_ft(bt_xm + 0.25), m_ft(bt_ym + 0.25), 34.70, copper_roof)
-    add_box_m(mesh, m_ft(bt_xm - 0.25), m_ft(bt_ym - 1.05), 34.15, m_ft(bt_xm + 0.25), m_ft(bt_ym + 1.05), 34.35, copper_roof)
+    add_box_m(mesh, m_ft(bt_xm - 0.22), m_ft(bt_ym - 1.05), 34.15, m_ft(bt_xm + 0.22), m_ft(bt_ym + 1.05), 34.35, copper_roof)
 
     # Wide 1-Story Romanesque Arcaded West Narthex & Cloister Porticos (X=226..252, Y=-260..-144)
     # Central Raised Triple-Arch Entry Vestibule with iconic limestone balustraded parapet (aerial_bell_tower_3x.png)
-    add_box_m(mesh, m_ft(230.0), m_ft(-219.0), ch_z_bot, m_ft(252.0), m_ft(-179.0), 5.55, buff_brick)
+    add_box_m(mesh, m_ft(230.0), m_ft(-219.0), ch_z_bot, m_ft(252.0), m_ft(-179.0), 5.545, buff_brick)
     _add_facade_arcade_ft(
-        mesh, (226.5, -179.0), (226.5, -219.0), 0.30, 5.55, 3, 5.5,
+        mesh, (226.5, -179.0), (226.5, -219.0), 0.30, 5.545, 3, 5.5,
         buff_brick, window_dark, limestone, pier_w_ft=2.8, arch_frac=0.78,
     )
-    add_box_m(mesh, m_ft(226.0), m_ft(-219.5), 5.55, m_ft(252.2), m_ft(-178.5), 5.85, limestone)
-    add_box_m(mesh, m_ft(228.0), m_ft(-217.5), 5.55, m_ft(250.5), m_ft(-180.5), 5.75, gravel_roof)
+    add_box_m(mesh, m_ft(226.0), m_ft(-219.5), 5.55, m_ft(252.2), m_ft(-178.5), 5.845, limestone)
+    add_box_m(mesh, m_ft(228.0), m_ft(-217.5), 5.85, m_ft(250.5), m_ft(-180.5), 5.95, gravel_roof)
     # Pierced pale limestone balustrade parapet crowning Triple-Arch Entry Vestibule
     add_wall_strip_ft(
         mesh, [(251.5, -218.8), (226.8, -218.8), (226.8, -179.2), (251.5, -179.2)],
         1.1, 5.85, 6.42, limestone,
     )
     # North Arcaded Portico Wing (5 Romanesque bays + sloping terracotta shed roof)
-    add_box_m(mesh, m_ft(237.0), m_ft(-179.0), ch_z_bot, m_ft(252.0), m_ft(-144.0), 4.25, buff_brick)
+    add_box_m(mesh, m_ft(237.0), m_ft(-178.92), ch_z_bot + 0.02, m_ft(252.0), m_ft(-144.0), 4.245, buff_brick)
     _add_facade_arcade_ft(
-        mesh, (233.6, -144.0), (233.6, -179.0), 0.30, 4.25, 5, 4.2,
+        mesh, (233.6, -144.0), (233.6, -178.92), 0.30, 4.245, 5, 4.2,
         buff_brick, window_dark, limestone, pier_w_ft=1.6, arch_frac=0.76,
     )
     _add_shed_roof_ft(mesh, 232.6, -179.5, 252.5, -143.2, 4.25, 5.65, "W", terracotta_roof)
     # South Arcaded Portico Wing (6 Romanesque bays extending past Bell Tower to Y=-260 + sloping terracotta shed roof)
-    add_box_m(mesh, m_ft(237.0), m_ft(-260.0), ch_z_bot, m_ft(252.0), m_ft(-219.0), 4.25, buff_brick)
+    add_box_m(mesh, m_ft(237.0), m_ft(-260.0), ch_z_bot + 0.02, m_ft(252.0), m_ft(-219.08), 4.245, buff_brick)
     _add_facade_arcade_ft(
-        mesh, (233.6, -219.0), (233.6, -260.0), 0.30, 4.25, 6, 4.2,
+        mesh, (233.6, -219.08), (233.6, -260.0), 0.30, 4.245, 6, 4.2,
         buff_brick, window_dark, limestone, pier_w_ft=1.6, arch_frac=0.76,
     )
     _add_shed_roof_ft(mesh, 232.6, -260.8, 252.5, -218.5, 4.25, 5.65, "W", terracotta_roof)
@@ -1563,31 +1678,32 @@ def build_site_terrain(scene):
     ann_cx, ann_cy, ann_rot = -250.0, -360.0, 1.8
     ann_z_bot = _terrain_min_z_m(-362.0, -405.0, -136.0, -315.0, ann_rot, (ann_cx, ann_cy), margin_m=1.25)
     # West larger 2-story pavilion (108 x 86 ft) with stepped roof clerestory deck
-    _add_rotated_box_ft(mesh, -360.0, -402.0, -252.0, -316.0, ann_z_bot, 7.20, buff_brick, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -360.4, -402.4, -251.6, -315.6, 7.20, 7.52, limestone, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -358.2, -400.2, -253.8, -317.8, 7.20, 7.45, gravel_roof, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -360.0, -402.0, -252.0, -316.0, ann_z_bot, 7.195, buff_brick, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -360.4, -402.4, -251.6, -315.6, 7.20, 7.46, limestone, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -358.2, -400.2, -253.8, -317.8, 7.465, 7.54, gravel_roof, ann_rot, (ann_cx, ann_cy))
     # Raised south half penthouse roof & sloped sawtooth skylight monitors (aerial_annunciation.png)
-    _add_rotated_box_ft(mesh, -358.0, -400.0, -254.0, -358.0, 7.45, 8.20, buff_brick, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -358.4, -400.4, -253.6, -357.6, 8.20, 8.44, limestone, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -356.5, -398.5, -255.5, -359.5, 8.20, 8.38, gravel_roof, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -358.0, -400.0, -254.0, -358.0, 7.545, 8.195, buff_brick, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -358.4, -400.4, -253.6, -357.6, 8.20, 8.38, limestone, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -356.5, -398.5, -255.5, -359.5, 8.385, 8.45, gravel_roof, ann_rot, (ann_cx, ann_cy))
     for mx0, my0, mx1, my1, z_base_m in (
-        (-346.0, -346.0, -318.0, -334.0, 7.45),
-        (-302.0, -346.0, -274.0, -334.0, 7.45),
-        (-342.0, -384.0, -304.0, -372.0, 8.38),
-        (-290.0, -384.0, -264.0, -372.0, 8.38),
+        (-346.0, -346.0, -318.0, -334.0, 7.545),
+        (-302.0, -346.0, -274.0, -334.0, 7.545),
+        (-342.0, -384.0, -304.0, -372.0, 8.455),
+        (-290.0, -384.0, -264.0, -372.0, 8.455),
     ):
         _add_shed_roof_ft(mesh, mx0, my0, mx1, my1, z_base_m, z_base_m + 1.35, "S", skylight_acrylic, rot_deg=ann_rot, pivot=(ann_cx, ann_cy))
     # Link gallery between West & East pavilions with arched Quad entry portal (Photo 135115)
-    _add_rotated_box_ft(mesh, -252.0, -396.0, -224.0, -338.0, ann_z_bot, 6.20, buff_brick, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -252.4, -396.4, -223.6, -337.6, 6.20, 6.46, limestone, ann_rot, (ann_cx, ann_cy))
-    _add_rotated_box_ft(mesh, -250.8, -394.8, -225.2, -339.2, 6.20, 6.40, gravel_roof, ann_rot, (ann_cx, ann_cy))
-    # East stepped L-pavilion + roof skylight monitors
-    for ex0, ey0, ex1, ey1 in ((-224.0, -386.0, -142.0, -350.0), (-172.0, -350.0, -138.0, -318.0)):
-        _add_rotated_box_ft(mesh, ex0, ey0, ex1, ey1, ann_z_bot, 6.80, buff_brick, ann_rot, (ann_cx, ann_cy))
-        _add_rotated_box_ft(mesh, ex0 - 0.4, ey0 - 0.4, ex1 + 0.4, ey1 + 0.4, 6.80, 7.06, limestone, ann_rot, (ann_cx, ann_cy))
-        _add_rotated_box_ft(mesh, ex0 + 1.4, ey0 + 1.4, ex1 - 1.4, ey1 - 1.4, 6.80, 7.00, gravel_roof, ann_rot, (ann_cx, ann_cy))
-    _add_shed_roof_ft(mesh, -214.0, -374.0, -186.0, -362.0, 7.00, 8.15, "S", skylight_acrylic, rot_deg=ann_rot, pivot=(ann_cx, ann_cy))
-    _add_shed_roof_ft(mesh, -166.0, -342.0, -144.0, -328.0, 7.00, 8.15, "S", skylight_acrylic, rot_deg=ann_rot, pivot=(ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -252.0, -396.0, -224.0, -338.0, ann_z_bot + 0.02, 6.195, buff_brick, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -252.4, -396.4, -223.6, -337.6, 6.20, 6.40, limestone, ann_rot, (ann_cx, ann_cy))
+    _add_rotated_box_ft(mesh, -250.8, -394.8, -225.2, -339.2, 6.405, 6.46, gravel_roof, ann_rot, (ann_cx, ann_cy))
+    # East stepped L-pavilion + roof skylight monitors (6 mm wing stagger avoids coplanar roof/wall overlap)
+    for e_idx, (ex0, ey0, ex1, ey1) in enumerate(((-224.0, -386.0, -142.0, -350.0), (-172.0, -350.8, -138.0, -318.0))):
+        edz = e_idx * 0.008
+        _add_rotated_box_ft(mesh, ex0, ey0, ex1, ey1, ann_z_bot + 0.02 + edz, 6.795 - edz, buff_brick, ann_rot, (ann_cx, ann_cy))
+        _add_rotated_box_ft(mesh, ex0 - 0.4, ey0 - 0.4, ex1 + 0.4, ey1 + 0.4, 6.80 - edz, 7.00 - edz, limestone, ann_rot, (ann_cx, ann_cy))
+        _add_rotated_box_ft(mesh, ex0 + 1.4, ey0 + 1.4, ex1 - 1.4, ey1 - 1.4, 7.005 - edz, 7.06 - edz, gravel_roof, ann_rot, (ann_cx, ann_cy))
+    _add_shed_roof_ft(mesh, -214.0, -374.0, -186.0, -362.0, 7.065, 8.15, "S", skylight_acrylic, rot_deg=ann_rot, pivot=(ann_cx, ann_cy))
+    _add_shed_roof_ft(mesh, -166.0, -342.0, -144.0, -328.0, 7.065, 8.15, "S", skylight_acrylic, rot_deg=ann_rot, pivot=(ann_cx, ann_cy))
     # Articulated recessed window bays along North (Quad-facing) & East facades of Annunciation Hall
     for fa, fb, nb in (
         ((-252.0, -316.0), (-360.0, -316.0), 7),
@@ -1602,13 +1718,13 @@ def build_site_terrain(scene):
     # --- 7) Saint Benedict Guesthouse & Retreat Center (SE Quad, Post-1970) ---
     # Exact surveyed footprint X=[+195..+354], Y=[-446..-391] + gabled entry portico & West arrival plaza
     sb_z_bot = _terrain_min_z_m(194.0, -448.0, 356.0, -390.0, margin_m=1.25)
-    add_box_m(mesh, m_ft(194.6), m_ft(-445.9), sb_z_bot, m_ft(353.9), m_ft(-403.6), 0.90, concrete_plinth)
-    add_box_m(mesh, m_ft(195.0), m_ft(-445.5), 0.90, m_ft(353.5), m_ft(-404.0), 8.20, buff_brick)
+    add_box_m(mesh, m_ft(194.6), m_ft(-445.9), sb_z_bot, m_ft(353.9), m_ft(-403.6), 0.895, concrete_plinth)
+    add_box_m(mesh, m_ft(195.0), m_ft(-445.5), 0.90, m_ft(353.5), m_ft(-404.0), 8.195, buff_brick)
     add_box_m(mesh, m_ft(194.6), m_ft(-445.9), 4.35, m_ft(353.9), m_ft(-403.6), 4.55, limestone)
     add_box_m(mesh, m_ft(194.5), m_ft(-446.0), 8.00, m_ft(354.0), m_ft(-403.5), 8.24, limestone)
-    _add_hipped_roof_ft(mesh, 193.5, -447.0, 355.0, -402.5, 8.20, 10.80, terracotta_roof, hip_x_ft=14.0, axis="X")
+    _add_hipped_roof_ft(mesh, 193.5, -447.0, 355.0, -402.5, 8.245, 10.80, terracotta_roof, hip_x_ft=14.0, axis="X")
     # North projecting gabled entry lobby pavilion facing Quad
-    add_box_m(mesh, m_ft(230.0), m_ft(-404.0), sb_z_bot, m_ft(256.5), m_ft(-391.0), 6.20, buff_brick)
+    add_box_m(mesh, m_ft(230.0), m_ft(-404.4), sb_z_bot + 0.02, m_ft(256.5), m_ft(-391.0), 6.195, buff_brick)
     _add_hipped_roof_ft(mesh, 229.0, -404.5, 257.5, -390.0, 6.20, 8.20, terracotta_roof, hip_y_ft=0.0, axis="Y")
     add_box_m(mesh, m_ft(237.0), m_ft(-391.4), 0.30, m_ft(249.5), m_ft(-390.6), 3.60, window_dark)
     _add_facade_windows_ft(mesh, (353.5, -404.0), (256.5, -404.0), [1.35, 4.95], 6, 4.4, 1.90, window_dark, limestone, margin_ft=5.0)
@@ -1616,18 +1732,18 @@ def build_site_terrain(scene):
     # Terraced West arrival plaza flanking Retreat Center
     add_extruded_polygon_ft(
         mesh,
-        [(138.0, -408.0), (195.0, -408.0), (195.0, -444.0), (138.0, -444.0)],
+        [(138.0, -408.0), (194.5, -408.0), (194.5, -444.0), (138.0, -444.0)],
         -0.60, 0.34, walk_paving, walk_edge,
     )
 
     # --- 8) Abbey Press Building (Far NW Bluff Context, Pre-1970) ---
-    # Surveyed bar X=[-556..-396], Y=[+6..+63] grounded deeply into NW hillside
-    ap_z_bot = _terrain_min_z_m(-555.0, 5.5, -395.5, 64.0, margin_m=1.40)
-    add_box_m(mesh, m_ft(-554.4), m_ft(6.1), ap_z_bot, m_ft(-396.1), m_ft(63.4), 0.55, concrete_plinth)
-    add_box_m(mesh, m_ft(-554.0), m_ft(6.5), 0.55, m_ft(-396.5), m_ft(63.0), 4.65, buff_brick)
-    add_box_m(mesh, m_ft(-554.5), m_ft(6.0), 4.45, m_ft(-396.0), m_ft(63.5), 4.68, limestone)
-    _add_hipped_roof_ft(mesh, -555.5, 5.0, -395.0, 64.5, 4.65, 7.80, terracotta_roof, hip_x_ft=12.0, axis="X")
-    _add_facade_windows_ft(mesh, (-554.0, 6.5), (-396.5, 6.5), [1.45], 9, 5.2, 2.05, window_dark, limestone, margin_ft=7.0)
+    # Surveyed bar grounded deeply into NW hillside (extends to full OSIP NW wing in broad_lidar mode)
+    ap_x0 = -606.0 if extend_abbey_press else -554.0
+    ap_bays = 12 if extend_abbey_press else 9
+    ap_z_bot = _terrain_min_z_m(ap_x0 - 1.0, 5.5, -395.5, 64.0, margin_m=1.40)
+    add_box_m(mesh, m_ft(ap_x0 - 0.4), m_ft(6.1), ap_z_bot, m_ft(-396.1), m_ft(63.4), 0.545, concrete_plinth)
+    add_box_m(mesh, m_ft(ap_x0), m_ft(6.5), 0.55, m_ft(-396.5), m_ft(63.0), 4.645, buff_brick)
+    add_box_m(mesh, m_ft(ap_x0 - 0.5), m_ft(6.0), 4.45, m_ft(-396.0), m_ft(63.5), 4.68, limestone)
+    _add_hipped_roof_ft(mesh, ap_x0 - 1.5, 5.0, -395.0, 64.5, 4.685, 7.80, terracotta_roof, hip_x_ft=12.0, axis="X")
+    _add_facade_windows_ft(mesh, (ap_x0, 6.5), (-396.5, 6.5), [1.45], ap_bays, 5.2, 2.05, window_dark, limestone, margin_ft=7.0)
     _add_facade_windows_ft(mesh, (-396.5, 6.5), (-396.5, 63.0), [1.45], 4, 4.8, 2.05, window_dark, limestone, margin_ft=6.0)
-
-    return grp

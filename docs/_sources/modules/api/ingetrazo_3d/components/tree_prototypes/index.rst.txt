@@ -39,6 +39,7 @@ Attributes
    ingetrazo_3d.components.tree_prototypes.RGB
    ingetrazo_3d.components.tree_prototypes.UV
    ingetrazo_3d.components.tree_prototypes.SPECIES_LIST
+   ingetrazo_3d.components.tree_prototypes.BROAD_SPECIES_LIST
    ingetrazo_3d.components.tree_prototypes.SPECIES_CANONICAL_HR
    ingetrazo_3d.components.tree_prototypes.ATLAS_UV
 
@@ -60,6 +61,7 @@ Functions
    ingetrazo_3d.components.tree_prototypes.build_approach_b_prototype
    ingetrazo_3d.components.tree_prototypes.build_approach_c_prototype
    ingetrazo_3d.components.tree_prototypes.build_approach_d_hero_prototype
+   ingetrazo_3d.components.tree_prototypes.build_far_lod_tree_prototype
    ingetrazo_3d.components.tree_prototypes.build_web_tree_components
 
 
@@ -75,6 +77,11 @@ Module Contents
 .. py:data:: SPECIES_LIST
    :type:  tuple[str, ...]
    :value: ('giant_sequoia', 'cedar_lebanon', 'copper_beech', 'oak')
+
+
+.. py:data:: BROAD_SPECIES_LIST
+   :type:  tuple[str, ...]
+   :value: ('giant_sequoia', 'cedar_lebanon', 'copper_beech', 'oak', 'douglas_fir')
 
 
 .. py:data:: SPECIES_CANONICAL_HR
@@ -171,6 +178,15 @@ Module Contents
    Approach D — High-Detail Offline Cycles Hero Botanical Prototype (Canonical R=1.0, H=HR).
    Deep 3-level crooked 3D branching skeletons + 240-310 multi-scale isotropic arched
    botanical needle-plume / leaf-sprig clusters with natural asymmetry.
+
+
+.. py:function:: build_far_lod_tree_prototype(species: str) -> TreeMeshData
+
+   Lightweight Ring 3 Distant-Forest Prototype (~130-160 tris) for Valley & Far-Slope Trees (> 520 m).
+
+   Combines overlapping pitched canopy whorls with angled vertical crown fins sampling the
+   shared 1024x1024 foliage atlas so distant ridge conifers & broadleafs read as lush,
+   continuous Pacific Northwest silhouettes from high aerial angles with minimal BVH cost.
 
 
 .. py:function:: build_web_tree_components() -> dict[str, dict]

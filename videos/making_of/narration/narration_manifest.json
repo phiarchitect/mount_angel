@@ -1,0 +1,107 @@
+[
+  {
+    "id": "c01_cold_open_a",
+    "act": "act01_cold_open",
+    "text": "[style:resonant] Look at how daylight pours down Alvar Aalto's curved scoop, washes across three stories of buff brick, and opens out over the Willamette Valley.",
+    "wav": "narration/c01_cold_open_a.wav",
+    "duration_sec": 10.47
+  },
+  {
+    "id": "c02_cold_open_b",
+    "act": "act01_cold_open",
+    "text": "[style:resonant] Every brick, rail, and beam you see here was built from code. <short pause> The real question wasn't how to render it\u2014it was how to establish the exact information necessary to pull a building like this together.",
+    "wav": "narration/c02_cold_open_b.wav",
+    "duration_sec": 13.97
+  },
+  {
+    "id": "c03_fuzzy_start",
+    "act": "act02_fuzzy_drawings",
+    "text": "[style:resonant] We started where most architectural reconstructions begin: fuzzy, low-resolution scans of nineteen-sixty-seven construction sheets, a handful of photographs, and a rough parametric blockout.",
+    "wav": "narration/c03_fuzzy_start.wav",
+    "duration_sec": 14.0
+  },
+  {
+    "id": "c04_working_points",
+    "act": "act02_fuzzy_drawings",
+    "text": "[style:resonant] When dimensions were illegible, we anchored everything to Aalto's polycentric working points\u2014projecting vector overlays directly over his ink until walls, rays, and irregular H-columns locked to the millimeter.",
+    "wav": "narration/c04_working_points.wav",
+    "duration_sec": 15.83
+  },
+  {
+    "id": "c05_ingetrazo_mcp",
+    "act": "act03_iterating_code",
+    "text": "[style:resonant] From there, the library moved into IngeTrazo through a live MCP bridge. Instead of pushing vertices by hand, code built each layer, queried the live scene for watertight two-manifold solids, and snapped locked-camera sweeps.",
+    "wav": "narration/c05_ingetrazo_mcp.wav",
+    "duration_sec": 16.95
+  },
+  {
+    "id": "c06_stage_catches",
+    "act": "act03_iterating_code",
+    "text": "[style:resonant] Each iteration exposed what drawings alone hid\u2014roof step clashes, auditorium Z-fighting, and missing clerestory parapets\u2014growing cleanly from bare structural shell to full enclosure.",
+    "wav": "narration/c06_stage_catches.wav",
+    "duration_sec": 15.87
+  },
+  {
+    "id": "c07_field_survey",
+    "act": "act04_photo_match",
+    "text": "[style:resonant] Then came a full field survey\u2014hundreds of photographs mapped to exact camera stations. Real photography immediately corrected the drawings: three-legged Artek stools instead of four, custom mushroom lamps, a fifty-two-degree skylight scoop, and Aalto's cast-bronze door pull.",
+    "wav": "narration/c07_field_survey.wav",
+    "duration_sec": 20.19
+  },
+  {
+    "id": "c08_git_timelapse",
+    "act": "act04_photo_match",
+    "text": "[style:resonant] Keeping locked photo-match cameras across every git release lets us watch the model sharpen over time\u2014evolving from flat early blockouts to path-traced daylight that wipes directly into the real Oregon photographs.",
+    "wav": "narration/c08_git_timelapse.wav",
+    "duration_sec": 16.6
+  },
+  {
+    "id": "c09_sky_mountains_site",
+    "act": "act05_broad_site",
+    "text": "[style:resonant] A building doesn't float on a square plinth. Calibrating true north placed Mount Hood directly inside the reading room's alcove window\u2014and fusing one-meter Oregon LiDAR, twenty-centimeter aerials, twenty-nine surveyed campus buildings, and over a thousand trees dissolved Mount Angel Butte seamlessly into an eighteen-kilometer valley.",
+    "wav": "narration/c09_sky_mountains_site.wav",
+    "duration_sec": 24.45
+  },
+  {
+    "id": "c10_antiflicker_pbr",
+    "act": "act05_broad_site",
+    "text": "[style:resonant] At aerial scale, tiny flaws shimmer in motion. Eliminating coplanar seams on neighboring halls, zeroing flat-mesh shadow offsets, and crafting distance-filtered masonry, terracotta, and reflective glass brought quiet stability to every exterior surface.",
+    "wav": "narration/c10_antiflicker_pbr.wav",
+    "duration_sec": 20.32
+  },
+  {
+    "id": "c11_living_sections",
+    "act": "act06_comes_to_life",
+    "text": "[style:resonant] Once the model is truthful, it comes to life in ways static drawings never could. Real-time stencil-poche sections slice straight through the curved roof, revealing how Aalto sculpted north daylight down into the sunken reading well.",
+    "wav": "narration/c11_living_sections.wav",
+    "duration_sec": 16.96
+  },
+  {
+    "id": "c12_time_and_web",
+    "act": "act06_comes_to_life",
+    "text": "[style:resonant] We can compress twenty-four hours of solstice light into seconds\u2014watching June sun sweep across the desks into a true-latitude starry midnight\u2014glide down to a bronze door handle, or open the building in any browser to explore live at sixty frames a second.",
+    "wav": "narration/c12_time_and_web.wav",
+    "duration_sec": 18.5
+  },
+  {
+    "id": "c13_music_strategy",
+    "act": "act07_music_and_tools",
+    "text": "[style:resonant] Even the music followed the same structural discipline. Composed in code at sixty beats per minute in a contemplative D-modal Benedictine palette, each chord progression, harp pulse, and choral swell aligns directly to camera beats and transitions\u2014so image and sound breathe together.",
+    "wav": "narration/c13_music_strategy.wav",
+    "duration_sec": 20.12
+  },
+  {
+    "id": "c14_remote_gpus_fabrica",
+    "act": "act07_music_and_tools",
+    "text": "[style:resonant] Choreographing flights in a live Director App, dispatching path-traced Blender frames to remote Runpod and Colab GPUs\u2014benchmarking every chip from T4s and L4s to forty-nineties\u2014and distilling twenty craft lessons into Fabrica turned one reconstruction into a lasting studio.",
+    "wav": "narration/c14_remote_gpus_fabrica.wav",
+    "duration_sec": 22.15
+  },
+  {
+    "id": "c15_epilogue",
+    "act": "act08_epilogue",
+    "text": "[style:resonant] Fuzzy scans, patient iteration, truthful light, and tools built to endure. <short pause> Every commission leaves sharper craft behind\u2014and lets the architecture speak for itself.",
+    "wav": "narration/c15_epilogue.wav",
+    "duration_sec": 12.97
+  }
+]

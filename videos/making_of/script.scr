@@ -1,0 +1,45 @@
+=== act01_cold_open ===
+# c01_cold_open_a
+[style:resonant] Look at how daylight pours down Alvar Aalto's curved scoop, washes across three stories of buff brick, and opens out over the Willamette Valley.
+# c02_cold_open_b
+[style:resonant] Every brick, rail, and beam you see here was built from code. <short pause> The real question wasn't how to render it—it was how to establish the exact information necessary to pull a building like this together.
+
+=== act02_fuzzy_drawings ===
+# c03_fuzzy_start
+[style:resonant] We started where most architectural reconstructions begin: fuzzy, low-resolution scans of nineteen-sixty-seven construction sheets, a handful of photographs, and a rough parametric blockout.
+# c04_working_points
+[style:resonant] When dimensions were illegible, we anchored everything to Aalto's polycentric working points—projecting vector overlays directly over his ink until walls, rays, and irregular H-columns locked to the millimeter.
+
+=== act03_iterating_code ===
+# c05_ingetrazo_mcp
+[style:resonant] From there, the library moved into IngeTrazo through a live MCP bridge. Instead of pushing vertices by hand, code built each layer, queried the live scene for watertight two-manifold solids, and snapped locked-camera sweeps.
+# c06_stage_catches
+[style:resonant] Each iteration exposed what drawings alone hid—roof step clashes, auditorium Z-fighting, and missing clerestory parapets—growing cleanly from bare structural shell to full enclosure.
+
+=== act04_photo_match ===
+# c07_field_survey
+[style:resonant] Then came a full field survey—hundreds of photographs mapped to exact camera stations. Real photography immediately corrected the drawings: three-legged Artek stools instead of four, custom mushroom lamps, a fifty-two-degree skylight scoop, and Aalto's cast-bronze door pull.
+# c08_git_timelapse
+[style:resonant] Keeping locked photo-match cameras across every git release lets us watch the model sharpen over time—evolving from flat early blockouts to path-traced daylight that wipes directly into the real Oregon photographs.
+
+=== act05_broad_site ===
+# c09_sky_mountains_site
+[style:resonant] A building doesn't float on a square plinth. Calibrating true north placed Mount Hood directly inside the reading room's alcove window—and fusing one-meter Oregon LiDAR, twenty-centimeter aerials, twenty-nine surveyed campus buildings, and over a thousand trees dissolved Mount Angel Butte seamlessly into an eighteen-kilometer valley.
+# c10_antiflicker_pbr
+[style:resonant] At aerial scale, tiny flaws shimmer in motion. Eliminating coplanar seams on neighboring halls, zeroing flat-mesh shadow offsets, and crafting distance-filtered masonry, terracotta, and reflective glass brought quiet stability to every exterior surface.
+
+=== act06_comes_to_life ===
+# c11_living_sections
+[style:resonant] Once the model is truthful, it comes to life in ways static drawings never could. Real-time stencil-poche sections slice straight through the curved roof, revealing how Aalto sculpted north daylight down into the sunken reading well.
+# c12_time_and_web
+[style:resonant] We can compress twenty-four hours of solstice light into seconds—watching June sun sweep across the desks into a true-latitude starry midnight—glide down to a bronze door handle, or open the building in any browser to explore live at sixty frames a second.
+
+=== act07_music_and_tools ===
+# c13_music_strategy
+[style:resonant] Even the music followed the same structural discipline. Composed in code at sixty beats per minute in a contemplative D-modal Benedictine palette, each chord progression, harp pulse, and choral swell aligns directly to camera beats and transitions—so image and sound breathe together.
+# c14_remote_gpus_fabrica
+[style:resonant] Choreographing flights in a live Director App, dispatching path-traced Blender frames to remote Runpod and Colab GPUs—benchmarking every chip from T4s and L4s to forty-nineties—and distilling twenty craft lessons into Fabrica turned one reconstruction into a lasting studio.
+
+=== act08_epilogue ===
+# c15_epilogue
+[style:resonant] Fuzzy scans, patient iteration, truthful light, and tools built to endure. <short pause> Every commission leaves sharper craft behind—and lets the architecture speak for itself.
