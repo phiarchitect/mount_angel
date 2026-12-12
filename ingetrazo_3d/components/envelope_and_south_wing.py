@@ -36,6 +36,7 @@ from .primitives import (
     add_tri,
     add_wall_strip_ft,
     as_concrete,
+    as_steel,
     create_scene_group,
     m_ft,
     offset_polyline_right_ft,
@@ -46,6 +47,42 @@ from .primitives import (
 
 def _lerp2(a: tuple[float, float], b: tuple[float, float], t: float) -> tuple[float, float]:
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def _add_hpier_l2_solid_ft(
+    mesh_struct,
+    hp_poly_l2_ft: list[tuple[float, float]],
+    z_bot_m: float,
+    z_top_m: float,
+) -> None:
+    """
+    Build a watertight 2-manifold Level 2 H-Column solid (`45-s14` Row 3, `ST-12`):
+    inner pocket closed flush with `white_plaster` facing the Level 2 cubicle corridor,
+    outer fins & exterior legs in `buff_brick_dark`.
+    """
+    pts_m = [xy_m(p) for p in hp_poly_l2_ft]
+    if len(pts_m) < 8:
+        return
+    p_inner_a, p_inner_b = pts_m[6], pts_m[7]
+    ccw_pts, tris = triangulate_polygon_2d(pts_m)
+    brick_side = as_concrete(MATERIALS["buff_brick_dark"])
+    conc_cap = as_concrete(MATERIALS["concrete"])
+    plaster_in = as_concrete(MATERIALS["white_plaster"])
+
+    for i0, i1, i2 in tris:
+        a, b, c = ccw_pts[i0], ccw_pts[i1], ccw_pts[i2]
+        add_tri(mesh_struct, (*a, z_top_m), (*b, z_top_m), (*c, z_top_m), conc_cap)
+        add_tri(mesh_struct, (*a, z_bot_m), (*c, z_bot_m), (*b, z_bot_m), conc_cap)
+
+    m = len(ccw_pts)
+    for ei in range(m):
+        p0, p1 = ccw_pts[ei], ccw_pts[(ei + 1) % m]
+        is_inner_closure = (
+            (math.hypot(p0[0] - p_inner_a[0], p0[1] - p_inner_a[1]) < 1e-4 and math.hypot(p1[0] - p_inner_b[0], p1[1] - p_inner_b[1]) < 1e-4)
+            or (math.hypot(p0[0] - p_inner_b[0], p0[1] - p_inner_b[1]) < 1e-4 and math.hypot(p1[0] - p_inner_a[0], p1[1] - p_inner_a[1]) < 1e-4)
+        )
+        mat = plaster_in if is_inner_closure else brick_side
+        add_quad(mesh_struct, (*p0, z_bot_m), (*p1, z_bot_m), (*p1, z_top_m), (*p0, z_top_m), mat)
 
 
 def _add_hpier_solid_ft(
@@ -494,7 +531,7 @@ def build_envelope_and_south_wing(scene):
     z_canopy = m_ft(G.Z_CANOPY_FT)          #  +3.30 m (+10'-10")
     z_s_ceil = m_ft(G.Z_SOUTH_CEIL_FT)      #  +3.19 m (+10'-5 1/2")
     z_fan_ceil = m_ft(G.Z_FAN_CEIL_FT)      #  +3.45 m (+11'-4" / EL. +139'-10")
-    z_hb_bot = m_ft(G.Z_HEADER_BEAM_BOT_FT) #  +3.86 m (+12'-8" header beam soffit; 48-s17 Det. B)
+    z_hb_bot = m_ft(G.Z_HEADER_BEAM_BOT_FT) #  +4.013 m (+13'-2" header beam soffit; 48-s17 Det. B)
     z_s_par = m_ft(G.Z_SOUTH_PARAPET_FT)    #  +4.57 m (+15'-0" South Wing parapet)
     z_fan_high = m_ft(G.Z_FAN_ROOF_HIGH_FT) #  +4.93 m (+16'-2" outer North fan roof deck)
     z_aud_par = m_ft(G.Z_AUDITORIUM_PARAPET_FT)  # +5.88 m (+19'-3 3/8" Auditorium parapet)
@@ -517,7 +554,6 @@ def build_envelope_and_south_wing(scene):
 
     conc_mat = as_concrete(MATERIALS["concrete"])
     col_conc = as_concrete(MATERIALS["white_column"])
-    soffit_conc = as_concrete(MATERIALS["white_soffit"])
     brick_shear = as_concrete(MATERIALS["buff_brick"])
 
     # =========================================================================
@@ -554,13 +590,17 @@ def build_envelope_and_south_wing(scene):
     for u_poly in get_h_pier_polygons_ft(level=1):
         add_extruded_polygon_ft(ms, u_poly, z_crawl + 0.6, z_l2 - 0.30, conc_mat, conc_mat)
 
-    #   (b) Levels 2–Roof Splayed Irregular Buff-Brick H-Columns (with eye-level square Mt. Hood window in HPier_D!)
+    #   (b) Level 2 Solid-Faced Irregular H-Columns (`45-s14` Row 3, `ST-12`) closing flush to L2 cubicles
+    for hp_l2 in get_h_pier_polygons_ft(level=2):
+        _add_hpier_l2_solid_ft(ms, hp_l2, z_bot_m=z_l2 - 0.30, z_top_m=z_l3)
+
+    #   (c) Levels 3–Roof Splayed Irregular Buff-Brick H-Columns (with eye-level square Mt. Hood window in HPier_D!)
     for hp_idx, hp_poly in enumerate(get_h_pier_polygons_ft(level=3)):
         _add_hpier_solid_ft(
             ms,
             me,
             hp_poly,
-            z_bot_m=z_l2 - 0.30,
+            z_bot_m=z_l3,
             z_l3_m=z_l3,
             z_fan_low_m=z_fan_ceil,
             z_top_m=z_par_n + 0.01,
@@ -891,17 +931,16 @@ def build_envelope_and_south_wing(scene):
         brick_shear,
     )
 
-    # Helper for Aalto's Cruciform Steel + 4 Beveled Timber Stave Pergola Columns (`28-a27` Det. 3, `EX-12/13`)
+    # Helper for Aalto's Pure Welded Cruciform Steel + 4 Beveled Timber Stave Pergola Columns (`28-a27` Det. 3, `EX-12/13`)
     def _add_cruciform_canopy_column(pt_ft: tuple[float, float], z_bot: float, z_top: float) -> None:
         cx_p, cy_p = pt_ft
-        steel_c = MATERIALS["steel_pier"]
+        steel_c = as_steel(MATERIALS["steel_pier"])
         timber_c = MATERIALS["louver_wood"]
         # Square concrete pier footing pad
-        add_oriented_box_ft(me, (cx_p, cy_p), 0.92, 0.92, 0.0, z_bot, z_bot + 0.14, conc_mat)
-        # Central cylindrical steel downspout pipe + cruciform steel webs
-        add_cylinder_ft(me, (cx_p, cy_p), 0.22, z_bot + 0.14, z_top, steel_c, sides=12)
-        add_oriented_box_ft(me, (cx_p, cy_p), 0.66, 0.14, 0.0, z_bot + 0.14, z_top, steel_c)
-        add_oriented_box_ft(me, (cx_p, cy_p), 0.14, 0.66, 0.0, z_bot + 0.14, z_top, steel_c)
+        add_oriented_box_ft(ms, (cx_p, cy_p), 0.92, 0.92, 0.0, z_bot, z_bot + 0.14, conc_mat)
+        # Pure welded cruciform steel plates (no central cylinder protruding at base, per `EX-13`)
+        add_oriented_box_ft(ms, (cx_p, cy_p), 0.66, 0.14, 0.0, z_bot + 0.14, z_top, steel_c)
+        add_oriented_box_ft(ms, (cx_p, cy_p), 0.14, 0.66, 0.0, z_bot + 0.14, z_top, steel_c)
         # 4 beveled vertical dark-timber cladding staves stopping ~10" (0.26 m) above concrete pier (`EX-13`)
         z_stave_bot = z_bot + 0.40
         z_stave_top = z_top - 0.04
@@ -913,8 +952,8 @@ def build_envelope_and_south_wing(scene):
         ):
             add_oriented_box_ft(me, (cx_p + dx_s, cy_p + dy_s), sx_w, sy_w, 0.0, z_stave_bot, z_stave_top, timber_c)
 
-    # Central Solid Portico Marquee with Recessed Egg-Crate Coffered Soffit (`28-a27`, `EX-10`)
-    y_can_s = y_g2 - 15.3   # -66.97 ft
+    # Central Solid Portico Marquee with Recessed Egg-Crate Coffered Soffit (`28-a27`, `49-s18`, `EX-10`)
+    y_can_s = y_g2 - 16.8   # -68.47 ft (accommodates 49-s18 16'-6" N-S column spacing)
     z_col_base = z_lobby - 0.08  # +0.33 m
     canopy_poly = [(-19.5, y_g2), (1.5, y_g2), (1.5, y_can_s), (-19.5, y_can_s)]
     add_extruded_polygon_ft(
@@ -922,9 +961,9 @@ def build_envelope_and_south_wing(scene):
         canopy_poly,
         z_canopy - 0.14,
         z_canopy + 0.08,
-        as_concrete(MATERIALS["copper_roof"]),
+        MATERIALS["copper_roof"],
         MATERIALS["steel_pier"],
-        soffit_conc,
+        MATERIALS["white_soffit"],
     )
     # Recessed White Egg-Crate Coffered Grid Soffit + Dark Perimeter Steel Fascia (`EX-10`, `28-a27`)
     z_egg_b = z_canopy - 0.24
@@ -932,16 +971,22 @@ def build_envelope_and_south_wing(scene):
     add_wall_strip_ft(me, [(-19.5, y_g2), (1.5, y_g2), (1.5, y_can_s), (-19.5, y_can_s), (-19.5, y_g2)], 0.36, z_egg_b - 0.02, z_canopy + 0.08, MATERIALS["steel_pier"])
     for k_ex in range(1, 14):
         ex_ft = -19.2 + k_ex * (20.4 / 14.0)
-        add_oriented_box_ft(me, (ex_ft, 0.5 * (y_g2 + y_can_s)), 0.12, 14.7, 0.0, z_egg_b, z_egg_t, soffit_conc)
-    for k_ey in range(1, 10):
-        ey_ft = y_can_s + k_ey * (14.7 / 10.0)
-        add_oriented_box_ft(me, (-9.0, ey_ft), 20.4, 0.12, 0.0, z_egg_b, z_egg_t, soffit_conc)
+        add_oriented_box_ft(me, (ex_ft, 0.5 * (y_g2 + y_can_s)), 0.12, 16.2, 0.0, z_egg_b, z_egg_t, MATERIALS["white_soffit"])
+    for k_ey in range(1, 11):
+        ey_ft = y_can_s + k_ey * (16.2 / 11.0)
+        add_oriented_box_ft(me, (-9.0, ey_ft), 20.4, 0.12, 0.0, z_egg_b, z_egg_t, MATERIALS["white_soffit"])
     for sc_x in (-14.0, -4.0):
-        for sc_y in (y_g2 - 4.5, y_g2 - 11.0):
+        for sc_y in (y_g2 - 4.8, y_g2 - 11.8):
             add_cylinder_ft(me, (sc_x, sc_y), 0.42, z_egg_b - 0.06, z_egg_b, MATERIALS["steel_pier"], sides=12)
 
-    for cx_ft in (-18.0, -9.0, 0.0):
-        _add_cruciform_canopy_column((cx_ft, y_can_s + 1.0), z_col_base, z_egg_b)
+    # Sheet 49-s18: 2x2 (17'-0" E-W x 16'-6" N-S) grid of 5"Ø steel downspout pipe columns (`5_Structural_Frame`)
+    pipe_col_steel = as_steel(MATERIALS["steel_pier"])
+    for cx_ft in (-17.5, -0.5):
+        for cy_ft in (y_g2 - 0.5, y_g2 - 17.0):
+            # Footing pier pad at Lobby floor level for front row; flush with facade apron at back row
+            if cy_ft < y_g2 - 2.0:
+                add_oriented_box_ft(ms, (cx_ft, cy_ft), 0.85, 0.85, 0.0, z_col_base, z_col_base + 0.14, conc_mat)
+            add_cylinder_ft(ms, (cx_ft, cy_ft), 0.21, z_col_base + 0.14, z_egg_b, pipe_col_steel, sides=12)
 
     # Flanking Open Grey-Steel Pergola Trellises + Cruciform Timber-Clad Columns (`12-a12`, `28-a27`, `EX-11..13`)
     z_tr_b = z_canopy - 0.18

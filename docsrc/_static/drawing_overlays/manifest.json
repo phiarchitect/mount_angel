@@ -1,0 +1,514 @@
+{
+  "views": [
+    {
+      "id": "03-a3",
+      "sheet": "Sheet 03-a3",
+      "title": "Floor Plan Level #1 (Architectural)",
+      "category": "plan",
+      "mode": "plan_cut",
+      "default_preset": "all",
+      "drawing": "drawings/03-a3_gm-1135x700.jpg",
+      "svg": "drawing_overlays/03-a3.svg",
+      "proof": "drawing_overlays/proofs/03-a3_proof.png",
+      "width": 1135,
+      "height": 700,
+      "scale_x": 3.368,
+      "scale_y": 3.345,
+      "origin_x": 621.8,
+      "origin_y": 419.5,
+      "rot_deg": -0.12,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Level 1 retaining walls, lower stacks & hillside caisson piers against Sheet 03-a3.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 0
+        },
+        "concrete": {
+          "cut": 368,
+          "proj": 0
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "04-a4",
+      "sheet": "Sheet 04-a4",
+      "title": "Floor Plan Level #2 (Architectural)",
+      "category": "plan",
+      "mode": "plan_cut",
+      "default_preset": "all",
+      "drawing": "drawings/04-a4_gm-1144x700.jpg",
+      "svg": "drawing_overlays/04-a4.svg",
+      "proof": "drawing_overlays/proofs/04-a4_proof.png",
+      "width": 1144,
+      "height": 700,
+      "scale_x": 3.38,
+      "scale_y": 3.345,
+      "origin_x": 622.2,
+      "origin_y": 420.5,
+      "rot_deg": -0.1,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Level 2 H-piers, Reading Well curved wall, carrels & stairs against Sheet 04-a4.",
+      "counts": {
+        "arch": {
+          "cut": 1149,
+          "proj": 0
+        },
+        "concrete": {
+          "cut": 1004,
+          "proj": 0
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "05-a5",
+      "sheet": "Sheet 05-a5",
+      "title": "Floor Plan Level #3 \u2014 East Wall & Fan Check",
+      "category": "plan",
+      "mode": "plan_cut",
+      "default_preset": "all",
+      "drawing": "drawings/05-a5_gm-1145x700.jpg",
+      "svg": "drawing_overlays/05-a5.svg",
+      "proof": "drawing_overlays/proofs/05-a5_proof.png",
+      "width": 1145,
+      "height": 700,
+      "scale_x": 3.38,
+      "scale_y": 3.338,
+      "origin_x": 623.0,
+      "origin_y": 419.5,
+      "rot_deg": 0.02,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Primary East Wall focus: Ray E Diagonal, Periodical Lounge #324, East wall step into Auditorium & Lobby.",
+      "counts": {
+        "arch": {
+          "cut": 2559,
+          "proj": 0
+        },
+        "concrete": {
+          "cut": 738,
+          "proj": 0
+        },
+        "steel": {
+          "cut": 48,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "07-a7",
+      "sheet": "Sheet 07-a7",
+      "title": "Roof Plan & Skylights \u2014 Roof Geometry Check",
+      "category": "plan",
+      "mode": "plan_proj",
+      "default_preset": "all",
+      "drawing": "drawings/07-a7_gm-1145x700.jpg",
+      "svg": "drawing_overlays/07-a7.svg",
+      "proof": "drawing_overlays/proofs/07-a7_proof.png",
+      "width": 1145,
+      "height": 700,
+      "scale_x": 3.385,
+      "scale_y": 3.345,
+      "origin_x": 623.0,
+      "origin_y": 419.2,
+      "rot_deg": 0.05,
+      "cam_preset": "elev_east",
+      "focus_note": "Primary Roof focus: North Daylight Scoop arc, 14 Conical Lanterns, Fan parapet & Auditorium step vs. Sheet 07-a7.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 8357
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 611
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 3371
+        }
+      }
+    },
+    {
+      "id": "10-a10",
+      "sheet": "Sheet 10-a10",
+      "title": "Reflected Ceiling Plan Level #3",
+      "category": "plan",
+      "mode": "plan_proj",
+      "default_preset": "all",
+      "drawing": "drawings/10-a10_gm-1145x700.jpg",
+      "svg": "drawing_overlays/10-a10.svg",
+      "proof": "drawing_overlays/proofs/10-a10_proof.png",
+      "width": 1145,
+      "height": 700,
+      "scale_x": 3.04,
+      "scale_y": 2.866,
+      "origin_x": 595.0,
+      "origin_y": 378.0,
+      "rot_deg": 0.0,
+      "cam_preset": "control_plaza",
+      "focus_note": "Slatted R=22'-0\" drum, WP #3A oculus, daylight scoop coffer opening & South Lobby ceilings vs. Sheet 10-a10.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 8000
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 524
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 1347
+        }
+      }
+    },
+    {
+      "id": "33-s2",
+      "sheet": "Sheet 33-s2",
+      "title": "Level 1 Foundation & Framing Plan (Concrete)",
+      "category": "structural",
+      "mode": "plan_proj",
+      "default_preset": "conc",
+      "drawing": "drawings/33-s2_gm-1142x700.jpg",
+      "svg": "drawing_overlays/33-s2.svg",
+      "proof": "drawing_overlays/proofs/33-s2_proof.png",
+      "width": 1142,
+      "height": 700,
+      "scale_x": 3.368,
+      "scale_y": 3.352,
+      "origin_x": 622.5,
+      "origin_y": 420.0,
+      "rot_deg": -0.1,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Belled caissons, spread footings, Level 1 retaining walls & radial slabs against Sheet 33-s2.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 735
+        },
+        "concrete": {
+          "cut": 368,
+          "proj": 602
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "34-s3",
+      "sheet": "Sheet 34-s3",
+      "title": "Level 2 Framing & Foundation Plan (Concrete)",
+      "category": "structural",
+      "mode": "plan_proj",
+      "default_preset": "conc",
+      "drawing": "drawings/34-s3_gm-1139x700.jpg",
+      "svg": "drawing_overlays/34-s3.svg",
+      "proof": "drawing_overlays/proofs/34-s3_proof.png",
+      "width": 1139,
+      "height": 700,
+      "scale_x": 3.368,
+      "scale_y": 3.352,
+      "origin_x": 622.0,
+      "origin_y": 420.0,
+      "rot_deg": -0.1,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Level 2 concrete radial G2.x girders, ring girder, H-piers & Well columns against Sheet 34-s3.",
+      "counts": {
+        "arch": {
+          "cut": 65,
+          "proj": 1771
+        },
+        "concrete": {
+          "cut": 366,
+          "proj": 898
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "35-s4",
+      "sheet": "Sheet 35-s4",
+      "title": "Level 3 Framing Plan (Concrete)",
+      "category": "structural",
+      "mode": "plan_proj",
+      "default_preset": "conc",
+      "drawing": "drawings/35-s4_gm-1140x700.jpg",
+      "svg": "drawing_overlays/35-s4.svg",
+      "proof": "drawing_overlays/proofs/35-s4_proof.png",
+      "width": 1140,
+      "height": 700,
+      "scale_x": 3.3683,
+      "scale_y": 3.356,
+      "origin_x": 622.5,
+      "origin_y": 419.5,
+      "rot_deg": -0.095,
+      "cam_preset": "section_plan_l3",
+      "focus_note": "Level 3 concrete radial G3.x beams, Mezzanine opening & South beams against Sheet 35-s4.",
+      "counts": {
+        "arch": {
+          "cut": 86,
+          "proj": 2490
+        },
+        "concrete": {
+          "cut": 1183,
+          "proj": 1118
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 0
+        }
+      }
+    },
+    {
+      "id": "36-s5",
+      "sheet": "Sheet 36-s5",
+      "title": "Roof Level Framing Plan (Steel Superstructure)",
+      "category": "structural",
+      "mode": "plan_proj",
+      "default_preset": "conc_steel",
+      "drawing": "drawings/36-s5_gm-1140x700.jpg",
+      "svg": "drawing_overlays/36-s5.svg",
+      "proof": "drawing_overlays/proofs/36-s5_proof.png",
+      "width": 1140,
+      "height": 700,
+      "scale_x": 3.368,
+      "scale_y": 3.356,
+      "origin_x": 622.5,
+      "origin_y": 419.5,
+      "rot_deg": -0.095,
+      "cam_preset": "elev_north",
+      "focus_note": "Primary Steel Roof Plan: 24WF68 radial fan girders, F/S17 ring, D/S17 scoop trusses, AUD 21WF68 & South joists.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 6435
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 562
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 3324
+        }
+      }
+    },
+    {
+      "id": "13-a13_aa",
+      "sheet": "Sheet 13-a13 (A-A)",
+      "title": "Section A-A \u2014 Longitudinal North\u2013South Cut",
+      "category": "section",
+      "mode": "section_x",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/13-a13_aa.jpg",
+      "svg": "drawing_overlays/13-a13_aa.svg",
+      "proof": "drawing_overlays/proofs/13-a13_aa_proof.png",
+      "width": 765,
+      "height": 265,
+      "scale_x": 3.395,
+      "scale_y": 3.378,
+      "origin_x": 305.5,
+      "origin_y": 103.75,
+      "rot_deg": -0.1,
+      "cam_preset": "section_aa",
+      "focus_note": "Full Concrete-to-Steel vertical section cut (X = -11'-2\") overlaid on Aalto's Section A-A.",
+      "counts": {
+        "arch": {
+          "cut": 791,
+          "proj": 0
+        },
+        "concrete": {
+          "cut": 298,
+          "proj": 2281
+        },
+        "steel": {
+          "cut": 175,
+          "proj": 1706
+        }
+      }
+    },
+    {
+      "id": "13-a13_bb",
+      "sheet": "Sheet 13-a13 (B-B)",
+      "title": "Section B-B \u2014 Transverse East\u2013West Cut",
+      "category": "section",
+      "mode": "section_y",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/13-a13_bb.jpg",
+      "svg": "drawing_overlays/13-a13_bb.svg",
+      "proof": "drawing_overlays/proofs/13-a13_bb_proof.png",
+      "width": 810,
+      "height": 217,
+      "scale_x": 3.395,
+      "scale_y": 3.38,
+      "origin_x": 306.0,
+      "origin_y": 117.0,
+      "rot_deg": -0.1,
+      "cam_preset": "section_bb",
+      "focus_note": "East-to-West section (Y = -26'-5\") slicing Auditorium, Lobby, South conical lanterns & East Wall.",
+      "counts": {
+        "arch": {
+          "cut": 382,
+          "proj": 0
+        },
+        "concrete": {
+          "cut": 76,
+          "proj": 462
+        },
+        "steel": {
+          "cut": 353,
+          "proj": 298
+        }
+      }
+    },
+    {
+      "id": "11-a11_east",
+      "sheet": "Sheet 11-a11 (East)",
+      "title": "East Exterior Elevation \u2014 East Wall & Roof Focus",
+      "category": "elevation",
+      "mode": "elev_east",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/11-a11_east.jpg",
+      "svg": "drawing_overlays/11-a11_east.svg",
+      "proof": "drawing_overlays/proofs/11-a11_east_proof.png",
+      "width": 700,
+      "height": 245,
+      "scale_x": 3.05,
+      "scale_y": 3.05,
+      "origin_x": 310.0,
+      "origin_y": 121.0,
+      "rot_deg": 0.0,
+      "cam_preset": "elev_east",
+      "focus_note": "CRITICAL: Direct East Wall & Roof parapet silhouette vs. Periodical Lounge window & Auditorium step.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 1833
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 4462
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 2993
+        }
+      }
+    },
+    {
+      "id": "11-a11_west",
+      "sheet": "Sheet 11-a11 (West)",
+      "title": "West Exterior Elevation",
+      "category": "elevation",
+      "mode": "elev_west",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/11-a11_west.jpg",
+      "svg": "drawing_overlays/11-a11_west.svg",
+      "proof": "drawing_overlays/proofs/11-a11_west_proof.png",
+      "width": 680,
+      "height": 250,
+      "scale_x": 3.05,
+      "scale_y": 3.05,
+      "origin_x": 397.0,
+      "origin_y": 123.0,
+      "rot_deg": 0.0,
+      "cam_preset": "elev_west",
+      "focus_note": "West hillside massing, stair/elevator core & stepped West Fan curtain walls vs. Sheet 11-a11.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 3014
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 4462
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 2993
+        }
+      }
+    },
+    {
+      "id": "12-a12_south",
+      "sheet": "Sheet 12-a12 (South)",
+      "title": "South Entry Plaza Elevation",
+      "category": "elevation",
+      "mode": "elev_south",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/12-a12_south.jpg",
+      "svg": "drawing_overlays/12-a12_south.svg",
+      "proof": "drawing_overlays/proofs/12-a12_south_proof.png",
+      "width": 785,
+      "height": 190,
+      "scale_x": 3.05,
+      "scale_y": 3.05,
+      "origin_x": 463.0,
+      "origin_y": 103.0,
+      "rot_deg": 0.0,
+      "cam_preset": "elev_south",
+      "focus_note": "Entry Plaza marquee, West Cataloging wing, Auditorium brick corner & roof coping levels vs. Sheet 12-a12.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 1868
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 4797
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 3526
+        }
+      }
+    },
+    {
+      "id": "12-a12_north",
+      "sheet": "Sheet 12-a12 (North)",
+      "title": "North Panoramic Facade Elevation",
+      "category": "elevation",
+      "mode": "elev_north",
+      "default_preset": "all",
+      "drawing": "drawing_overlays/crops/12-a12_north.jpg",
+      "svg": "drawing_overlays/12-a12_north.svg",
+      "proof": "drawing_overlays/proofs/12-a12_north_proof.png",
+      "width": 860,
+      "height": 250,
+      "scale_x": 3.05,
+      "scale_y": 3.05,
+      "origin_x": 357.0,
+      "origin_y": 109.0,
+      "rot_deg": 0.0,
+      "cam_preset": "elev_north",
+      "focus_note": "4 North facade bays, exposed H-columns, timber slat screens & North Daylight Scoop silhouette.",
+      "counts": {
+        "arch": {
+          "cut": 0,
+          "proj": 5063
+        },
+        "concrete": {
+          "cut": 0,
+          "proj": 5079
+        },
+        "steel": {
+          "cut": 0,
+          "proj": 3526
+        }
+      }
+    }
+  ]
+}

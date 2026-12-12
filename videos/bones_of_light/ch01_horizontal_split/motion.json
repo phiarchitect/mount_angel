@@ -1,0 +1,77 @@
+{
+  "prefix": "ch01_horizontal_split",
+  "html": "../../../docs/library-3d.html",
+  "injected_js_file": "../../library_choreography.js",
+  "query_params": {
+    "studio": "1",
+    "hud": "0"
+  },
+  "width": 2560,
+  "height": 1440,
+  "duration_sec": 32.0,
+  "fps": 30,
+  "warmup_frames": 0,
+  "thumb_sec": 22.0,
+  "hideLayers": [
+    "0_Regulating_Grid"
+  ],
+  "caster": "cutaway",
+  "keyframes": [
+    {
+      "t": 0.0,
+      "tx": -1.85,
+      "ty": 7.05,
+      "tz": 1.0,
+      "yaw": -0.785,
+      "pitch": 0.615,
+      "dist": 62.0,
+      "fov": 42.0,
+      "doy": 172,
+      "hour": 10.25,
+      "structureMode": "off",
+      "comment": "SE Isometric overview of finished Aalto brick, copper & buff-tile Library"
+    },
+    {
+      "t": 8.0,
+      "tx": -1.0,
+      "ty": 7.2,
+      "tz": 2.2,
+      "yaw": -0.38,
+      "pitch": 0.56,
+      "dist": 52.0,
+      "fov": 42.0,
+      "doy": 172,
+      "hour": 10.5,
+      "structureMode": "hybrid",
+      "comment": "Strip exterior envelope & copper roofs -> expose ASTM A36 steel roof frame (`5b_Structural_Steel_Frame`)"
+    },
+    {
+      "t": 18.0,
+      "tx": 0.0,
+      "ty": 8.5,
+      "tz": 3.45,
+      "yaw": 0.25,
+      "pitch": 0.42,
+      "dist": 44.0,
+      "fov": 43.0,
+      "doy": 172,
+      "hour": 10.8,
+      "structureMode": "skeleton",
+      "comment": "Pure structural skeleton separating concrete gravity tiers below EL. +139'-10\" from steel superstructure above"
+    },
+    {
+      "t": 32.0,
+      "tx": 1.5,
+      "ty": 10.5,
+      "tz": 4.2,
+      "yaw": 0.95,
+      "pitch": 0.34,
+      "dist": 38.0,
+      "fov": 44.0,
+      "doy": 172,
+      "hour": 11.2,
+      "structureMode": "skeleton",
+      "comment": "Low NE oblique along the radial 24WF68 fan ring and curved North Scoop frame"
+    }
+  ]
+}

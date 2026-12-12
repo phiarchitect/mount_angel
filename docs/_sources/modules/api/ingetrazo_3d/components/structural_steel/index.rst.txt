@@ -1,0 +1,48 @@
+ingetrazo_3d.components.structural_steel
+========================================
+
+.. py:module:: ingetrazo_3d.components.structural_steel
+
+.. autoapi-nested-parse::
+
+   Layer 5b: ASTM A36 Structural Steel Superstructure (`5b_Structural_Steel_Frame`).
+
+   Constructs every primary structural steel roof and canopy assembly reconciled from
+   Stefan J. Medwadowski's structural drawings (`36-s5`, `47-s16`, `48-s17`, `49-s18`)
+   in canonical `WP #3` feet (`Z = 0.0` at Level 3 Finished Floor `EL. +128'-6"`):
+
+   - `D/S16`: Transverse `16WF36` transfer saddles spanning paired `18"Ø` concrete columns
+     on Rays B, C, D (`5'-4"` c/c, `47-s16` Detail D).
+   - `36-s5`: Radial `24WF68` cantilevered Fan Girders on Rays A–E (`T.O. EL. +143'-9 3/8"`).
+   - `F/S17`: Inner `24WF68` 4-facet chordal ring (`R = 41'-4"` around `WP #3A`),
+     concentric `16WF36`/`14B22` fan purlins (`~8'-0"` o.c.), and raised `+10"` North perimeter
+     `21WF96` edge beam (`T.O. EL. +144'-7 3/8"`).
+   - `G/S17`: Sloped `8WF17` cantilevered North eave rafters bracing the raised perimeter beam.
+   - `D/S17`: Curved radial North Daylight Scoop trusses (`L4x3` `19.5°` upper chord, rolled
+     concave `L3x3` `R = 7'-8 5/8"` lower chord, `6C10.5` ties, `52.4°` `L5x3` glazing chords)
+     + three `18WF50` radial header beams bearing on `Well_1/2/3`.
+   - `AUD_S5`: Five clear-span `21WF68` Auditorium girders (`~39'-6"` N–S span at `8'-0"` o.c.)
+     with `16WF36` Grid 1 clerestory spandrel.
+   - `A7/S16`: South Wing `16WF40`/`14B22` roof joists, perimeter `L3.5x3.5x3/8` wall ledgers,
+     and `4I7.7` circular conical skylight trimmer boxes around all 14 skylights.
+   - `CANOPY_S18`: South Entry Canopy `8C18.75` girders, `8C8.5` joists & `10C15.3` perimeter
+     fascia channels spanning the `17'-0" x 16'-6"` pipe-column grid.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   ingetrazo_3d.components.structural_steel.build_structural_steel_frame
+
+
+Module Contents
+---------------
+
+.. py:function:: build_structural_steel_frame(scene)
+
+   Build watertight 2-manifold (`unpaired = 0`) ASTM A36 structural steel frame layer.
+
+

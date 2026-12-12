@@ -11,6 +11,7 @@ from .regulating_lines import build_regulating_lines
 from .roof_and_skylights import build_roof_and_skylights
 from .site_terrain import build_site_terrain
 from .south_wing_interiors import populate_south_wing_interiors
+from .structural_steel import build_structural_steel_frame
 
 __all__ = [
     "FT_TO_M",
@@ -24,6 +25,7 @@ __all__ = [
     "build_regulating_lines",
     "build_roof_and_skylights",
     "build_site_terrain",
+    "build_structural_steel_frame",
     "m_ft",
     "populate_front_offices_and_ref",
     "populate_south_wing_interiors",

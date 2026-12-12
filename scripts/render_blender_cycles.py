@@ -128,6 +128,7 @@ MATERIALS_DB: dict[str, dict] = {
     "white_soffit": {"color": (0.92, 0.91, 0.88), "roughness": 0.76, "metallic": 0.0, "kind": "plaster"},
     "white_column": {"color": (0.93, 0.92, 0.89), "roughness": 0.54, "metallic": 0.03, "kind": "plaster"},
     "steel_pier": {"color": (0.22, 0.23, 0.25), "roughness": 0.44, "metallic": 0.75, "kind": "metal"},
+    "structural_steel": {"color": (0.24, 0.34, 0.46), "roughness": 0.40, "metallic": 0.82, "kind": "metal"},
     "floor_oatmeal": {"color": (0.71, 0.67, 0.60), "roughness": 0.90, "metallic": 0.0, "kind": "carpet"},
     "floor_lobby": {"color": (0.62, 0.58, 0.53), "roughness": 0.74, "metallic": 0.02, "kind": "paving"},
     "floor_lobby_tile": {"color": (0.30, 0.25, 0.22), "roughness": 0.30, "metallic": 0.04, "kind": "quarry_tile"},

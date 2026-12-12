@@ -26,6 +26,7 @@ Submodules
    /modules/api/ingetrazo_3d/components/roof_and_skylights/index
    /modules/api/ingetrazo_3d/components/site_terrain/index
    /modules/api/ingetrazo_3d/components/south_wing_interiors/index
+   /modules/api/ingetrazo_3d/components/structural_steel/index
    /modules/api/ingetrazo_3d/components/tree_prototypes/index
 
 
@@ -56,6 +57,7 @@ Functions
    ingetrazo_3d.components.build_roof_and_skylights
    ingetrazo_3d.components.build_site_terrain
    ingetrazo_3d.components.populate_south_wing_interiors
+   ingetrazo_3d.components.build_structural_steel_frame
 
 
 Package Contents
@@ -127,5 +129,10 @@ Package Contents
    Populate Layer 4 (`4_Level_3_Reading_Room`) with Alvar Aalto's South Wing
    interior architecture reconciled with Sheets 05-a5, 10-a10, 16-a16, 17-a17,
    23-a23, 24-a24, 28-a27, 30-f2 and Nov 20, 2026 site photos.
+
+
+.. py:function:: build_structural_steel_frame(scene)
+
+   Build watertight 2-manifold (`unpaired = 0`) ASTM A36 structural steel frame layer.
 
 

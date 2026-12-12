@@ -43,7 +43,6 @@ from .primitives import (
     add_quad,
     add_tri,
     add_wall_strip_ft,
-    as_concrete,
     create_scene_group,
     m_ft,
     mark_web_instance,
@@ -272,13 +271,15 @@ def build_roof_and_skylights(scene):
     r_sill_in = r_curb_top - 0.35       # 37.025 ft interior plaster face directly under glazing sill
     r_coffer_top = r_sill_in + ((z_curb - z_fan_low) / (z_curb - z_fan_ceil)) * (G.R_SCOOP_OUTER - r_sill_in)
 
-    scoop_cop_conc = as_concrete(MATERIALS["copper_roof"])
-    plaster_conc = as_concrete(MATERIALS["white_plaster"])
+    # Steel-framed roof shells & curved skylight acoustic plaster sit above `EL. +139'-10"` (`36-s5` / `48-s17`)
+    # and carry finish materials WITHOUT `concrete_struct` so `[S]` Structural modes strip them cleanly to reveal steel!
+    scoop_cop_conc = MATERIALS["copper_roof"]
+    plaster_conc = MATERIALS["white_plaster"]
     plaster_conc_smooth = {**plaster_conc, "smooth": True}
-    soffit_conc = as_concrete(MATERIALS["white_soffit"])
-    builtup_conc = as_concrete(MATERIALS["builtup_roof"])
-    aud_rf_conc = as_concrete(MATERIALS["auditorium_roof"])
-    brick_conc = as_concrete(MATERIALS["buff_brick"])
+    soffit_conc = MATERIALS["white_soffit"]
+    builtup_conc = MATERIALS["builtup_roof"]
+    aud_rf_conc = MATERIALS["auditorium_roof"]
+    brick_conc = MATERIALS["buff_brick"]
 
     # Closed CCW `(r_ft, z_m)` cross-section for the entire South-side Monitor Shell:
     # flat ceiling (21'-10"..28'-10") + recessed 1'-0"x10" PLASTER COVE + R=7'-4" circular concave vault +
@@ -882,22 +883,19 @@ def build_roof_and_skylights(scene):
     # 5. AUTHENTIC FLOATING TWO-ZONE SLATTED WOOD CEILING DRUM (`10-a10`, `RF-07..10`, `CD-04..05`)
     #    - Fine bookcase-rhythm hemlock battens (`0.072 ft` wide x `75 mm` deep on `~0.185 ft` pitch)
     #      registered as GPU `unit_box` instances for lightweight WebGL2 + full CAD/Cycles geometry.
-    #    - INNER ZONE (`R < 14.90 ft` continuing seamlessly South to Entry drop header `Y = -10.50 ft`):
-    #      dense PARALLEL North-South slats trimmed cleanly around both `R = 2'-2"` circular oculi
-    #      (`10-a10` Det. 16 & 20) and recessed dark-baffle downlights.
-    #    - OUTER CURVED COLLAR (`R = 15.10..19.20 ft`, `14°..180°`, ~4'-1" wide per `10-a10`):
-    #      dense RADIAL slats (`256` battens) with OPEN sawtooth tips (NO vertical birch fascia!),
-    #      separated from the inner parallel zone by a crisp dark circumferential reveal seam (`R = 15.0 ft`).
-    #    - Recessed smooth curved white plaster drum riser (`R = 17.20..17.55 ft`) + white curved cove lip
-    #      shielding the concealed continuous indirect fluorescent cove uplight (`10-a10` Det. 4, `RF-07..09`).
+    #    - Sheet `10-a10` Detail 12 (`"RADIUS TO WP #3 = 22'-0""`): centered on `WP #3 (0,0)` with outer
+    #      radius `r_drum_out = 22.00 ft`, 4'-1" radial collar (`17.95..22.00 ft`), and East sweep `deg_e = 0.0°`
+    #      crossing cleanly past the Bay 1/Bay 2 glazed partition into `Circ. Librarian #322` (`Shot 03`).
+    #    - INNER ZONE (`R <= 17.75 ft` continuing South to Entry drop header `Y = -10.50 ft`):
+    #      dense PARALLEL North-South slats trimmed around both `R = 2'-2"` circular oculi (`10-a10` Det. 16 & 20).
     # =========================================================================
-    wp_desk = G.WP_DESK
+    drum_ctr = G.WP3  # (0.0, 0.0) per Sheet 10-a10 Detail 12 ("RADIUS TO WP #3 = 22'-0\"")
     drum_skylights = [G.CONICAL_SKYLIGHTS[0][:2], G.CONICAL_SKYLIGHTS[1][:2]]  # (-10.8, 8.8), (+5.2, 8.8)
-    r_div_in = 14.90
-    r_div_out = 15.10
-    r_drum_out = 19.20
-    r_back_out = r_drum_out - 0.14  # 19.06 ft (recessed behind open sawtooth radial tips)
-    deg_e, deg_w = 14.0, 180.0
+    r_div_in = 17.75
+    r_div_out = 17.95
+    r_drum_out = 22.00
+    r_back_out = r_drum_out - 0.14  # 21.86 ft (recessed behind open sawtooth radial tips)
+    deg_e, deg_w = 0.0, 180.0
     y_entry_s = -10.50              # Straight drop header north of Entry skylights (`10-a10`, `CD-04`)
     x_in_w, x_in_e = -16.90, 17.85
 
@@ -909,34 +907,32 @@ def build_roof_and_skylights(scene):
     # Pre-compute authentic dark-baffle recessed downlight coordinates inside the inner parallel-slat zone
     # (ZERO downlights in the outer 4'-1" radial cantilever overhang, matching `RF-07..10`, `CD-04/05`!)
     drum_downlights: list[tuple[float, float]] = []
-    for a_dc in (32.0, 60.0, 88.0, 116.0, 144.0, 168.0):
-        pt_dc = polar_pt(wp_desk, 12.75, a_dc)
+    for a_dc in (24.0, 52.0, 80.0, 108.0, 136.0, 164.0):
+        pt_dc = polar_pt(drum_ctr, 15.20, a_dc)
         if all(math.hypot(pt_dc[0] - sx, pt_dc[1] - sy) > 3.1 for sx, sy in drum_skylights):
             drum_downlights.append(pt_dc)
     drum_downlights.extend(
         [
-            (-2.8, 8.8),
-            (-10.8, 3.2),
+            (-2.8, 10.5),
+            (-11.2, 3.2),
             (-2.8, 2.0),
-            (5.2, 3.2),
+            (5.6, 3.2),
             (-11.0, -3.5),
             (-2.8, -3.8),
-            (5.5, -3.5),
+            (5.6, -3.5),
             (-11.0, -8.2),
-            (5.5, -8.2),
+            (5.6, -8.2),
         ]
     )
 
     # A. Unified Dark Acoustic Plywood Backing Deck (`z = 2.895..2.935 m`) pierced cleanly at both `R = 2.12 ft` oculi
-    p_back_e = polar_pt(wp_desk, r_back_out, deg_e)
     backing_poly = [
         (x_in_w, y_entry_s),
         (x_in_e, y_entry_s),
-        (x_in_e, -5.00),
-        (16.70, -0.80),
-        (15.50, 3.60),
-        *arc_pts(wp_desk, r_back_out, deg_e, deg_w, 48),
-        (x_in_w, wp_desk[1]),
+        (18.20, -5.00),
+        (r_back_out, -5.00),
+        *arc_pts(drum_ctr, r_back_out, deg_e, deg_w, 48),
+        (x_in_w, drum_ctr[1]),
     ]
     plenum_holes = [
         [
@@ -957,19 +953,19 @@ def build_roof_and_skylights(scene):
         MATERIALS["black_linoleum"],
     )
 
-    # B. Smooth Recessed White Plaster Drum Riser (`R = 17.20..17.55 ft`, `z = 2.935..z_fan_ceil`),
+    # B. Smooth Recessed White Plaster Drum Riser (`R = 20.00..20.35 ft`, `z = 2.935..z_fan_ceil`),
     #    White Curved Cove Lip (`z = 2.935..3.010 m`) & Concealed Indirect Cove Uplight (`10-a10` Det. 4, `RF-07..09`)
     add_arc_band_ft(
-        mesh, wp_desk, 17.20, 17.55, deg_e, deg_w, z_back_top, z_fan_ceil, plaster_conc_smooth, steps=48
+        mesh, drum_ctr, 20.00, 20.35, deg_e, deg_w, z_back_top, z_fan_ceil, plaster_conc_smooth, steps=48
     )
     add_arc_band_ft(
-        mesh, wp_desk, 18.88, r_back_out, deg_e, deg_w, z_back_top, z_cove_lip_top, MATERIALS["white_plaster"], steps=48
+        mesh, drum_ctr, 21.68, r_back_out, deg_e, deg_w, z_back_top, z_cove_lip_top, MATERIALS["white_plaster"], steps=48
     )
     add_arc_band_ft(
         mesh,
-        wp_desk,
-        18.10,
-        18.65,
+        drum_ctr,
+        20.90,
+        21.45,
         deg_e + 1.0,
         deg_w - 1.0,
         z_back_top + 0.003,
@@ -977,17 +973,17 @@ def build_roof_and_skylights(scene):
         {**MATERIALS["lamp_glow"], "emissive": True},
         steps=48,
     )
-    # Clean radial white cove lip & plaster bulkhead end returns at East (`14°`) & West (`180°`) ends
+    # Clean radial white cove lip & plaster bulkhead end returns at East (`0°`) & West (`180°`) ends
     for a_end in (deg_e, deg_w):
         rad_e = math.radians(a_end)
-        mid_lip_r = 0.5 * (17.52 + r_back_out)
-        c_lip = (wp_desk[0] + mid_lip_r * math.cos(rad_e), wp_desk[1] + mid_lip_r * math.sin(rad_e))
-        add_oriented_box_ft(mesh, c_lip, r_back_out - 17.52, 0.20, a_end, z_back_top, z_cove_lip_top, MATERIALS["white_plaster"])
-    # West plaster riser return meeting West bullnose pier wall & East return meeting throat bulkhead
-    p_ris_e = polar_pt(wp_desk, 17.38, deg_e)
-    add_wall_strip_ft(mesh, [(15.50, 3.60), p_ris_e], 0.34, z_back_top, z_fan_ceil, plaster_conc)
-    p_ris_w = polar_pt(wp_desk, 17.38, deg_w)
-    add_wall_strip_ft(mesh, [p_ris_w, (x_in_w, wp_desk[1])], 0.34, z_back_top, z_fan_ceil, plaster_conc)
+        mid_lip_r = 0.5 * (20.32 + r_back_out)
+        c_lip = (drum_ctr[0] + mid_lip_r * math.cos(rad_e), drum_ctr[1] + mid_lip_r * math.sin(rad_e))
+        add_oriented_box_ft(mesh, c_lip, r_back_out - 20.32, 0.20, a_end, z_back_top, z_cove_lip_top, MATERIALS["white_plaster"])
+    # West plaster riser return meeting West bullnose pier wall & East return closing over Circ. Librarian #322
+    p_ris_e = polar_pt(drum_ctr, 20.18, deg_e)
+    add_wall_strip_ft(mesh, [(18.20, -5.00), (p_ris_e[0], -5.00), p_ris_e], 0.34, z_back_top, z_fan_ceil, plaster_conc)
+    p_ris_w = polar_pt(drum_ctr, 20.18, deg_w)
+    add_wall_strip_ft(mesh, [p_ris_w, (x_in_w, drum_ctr[1])], 0.34, z_back_top, z_fan_ceil, plaster_conc)
     # Straight South Entry drop plaster header at Y = -10.50 ft with dark linear slot return-air diffuser (`CD-04`)
     add_oriented_box_ft(
         mesh,
@@ -1010,35 +1006,33 @@ def build_roof_and_skylights(scene):
         MATERIALS["black_linoleum"],
     )
 
-    # C. Crisp Recessed Dark Circumferential Divider Seam (`R = 14.90..15.10 ft`, `14°..180°`, `RF-10`)
+    # C. Crisp Recessed Dark Circumferential Divider Seam (`R = 17.75..17.95 ft`, `0°..180°`, `RF-10`)
     add_arc_band_ft(
-        mesh, wp_desk, r_div_in, r_div_out, deg_e, deg_w, z_drum_bot + 0.040, z_back_bot + 0.002, MATERIALS["black_linoleum"], steps=48
+        mesh, drum_ctr, r_div_in, r_div_out, deg_e, deg_w, z_drum_bot + 0.040, z_back_bot + 0.002, MATERIALS["black_linoleum"], steps=48
     )
 
-    # D. Dense Outer Radial Hemlock Ceiling Slats (`256` battens, `0.072 ft` wide, OPEN sawtooth tips; `RF-09/10`)
+    # D. Dense Outer Radial Hemlock Ceiling Slats (`288` battens, `0.072 ft` wide, OPEN sawtooth tips; `RF-09/10`)
     slat_mat = MATERIALS["hemlock_slat"]
     w_slat = 0.072
-    n_rad_slats = 256
+    n_rad_slats = 288
     rad_slat_len = r_drum_out - r_div_out
     rad_slat_mid = 0.5 * (r_div_out + r_drum_out)
     for k in range(n_rad_slats):
         ang_deg = deg_e + (deg_w - deg_e) * (k / (n_rad_slats - 1))
         rad = math.radians(ang_deg)
-        c_pt = (wp_desk[0] + rad_slat_mid * math.cos(rad), wp_desk[1] + rad_slat_mid * math.sin(rad))
+        c_pt = (drum_ctr[0] + rad_slat_mid * math.cos(rad), drum_ctr[1] + rad_slat_mid * math.sin(rad))
         _add_instanced_slat_ft(mesh, c_pt, rad_slat_len, w_slat, ang_deg, z_drum_bot, z_back_bot, slat_mat)
 
     # E. Dense Inner PARALLEL North–South Hemlock Ceiling Slats (`0.185 ft` pitch, matching bookcase battens!)
-    #    Continuously spans the entire inner circular dome (`R <= 14.90 ft`) and South Entry Area to `Y = -10.50 ft`,
+    #    Continuously spans the inner circular dome (`R <= 17.75 ft`) and South Entry Area to `Y = -10.50 ft`,
     #    clipped cleanly around both circular `R = 2.14 ft` oculi (`10-a10` Det. 20) & recessed dark-baffle downlights!
     inner_slat_poly = [
         (x_in_w, y_entry_s),
         (x_in_e, y_entry_s),
-        (x_in_e, -5.00),
-        (16.70, -0.80),
-        (15.50, 3.60),
-        p_back_e,
-        *arc_pts(wp_desk, r_div_in, deg_e, deg_w, 48),
-        (x_in_w, wp_desk[1]),
+        (18.20, -5.00),
+        (r_div_in, -5.00),
+        *arc_pts(drum_ctr, r_div_in, deg_e, deg_w, 48),
+        (x_in_w, drum_ctr[1]),
     ]
     slat_cutouts = [
         *[(sx, sy, sr - 0.06) for sx, sy, sr in G.CONICAL_SKYLIGHTS[:2]],
@@ -1149,9 +1143,9 @@ def build_roof_and_skylights(scene):
     for pt_dc in drum_downlights:
         _add_dark_baffle_can_light(pt_dc, z_drum_bot + 0.002, z_back_bot, r_out_ft=0.26, r_in_ft=0.19)
 
-    # White plaster soffit crescent pinhole downlights outside the floating drum (`RF-07`, `RF-08`, `RF-10`, `10-a10`)
+    # White plaster soffit crescent pinhole downlights outside the floating R = 22'-0" drum (`RF-07`, `RF-08`, `RF-10`, `10-a10`)
     for a_sof in (42.0, 62.0, 82.0, 102.0, 122.0, 142.0, 162.0):
-        pt_sof = polar_pt(G.WP3A, 22.8, a_sof)
+        pt_sof = polar_pt(G.WP3A, 25.0, a_sof)
         add_cylinder_ft(mesh, pt_sof, 0.24, z_fan_ceil - 0.010, z_fan_ceil, can_baffle, sides=12)
         add_cylinder_ft(mesh, pt_sof, 0.15, z_fan_ceil - 0.012, z_fan_ceil - 0.004, can_glow, sides=12)
 

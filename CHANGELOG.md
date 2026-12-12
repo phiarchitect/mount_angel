@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.1.0] - 2026-12-12
+
+### Added
+- **Dr. Medwadowski Concealed ASTM A36 Roof Steel Layer (`ingetrazo_3d/components/structural_steel.py`, `5b_Structural_Steel_Frame`)**:
+  - Built 2-manifold AISC extruded structural sections (`add_wide_flange_beam_ft`, `add_steel_channel_ft`, `add_steel_angle_ft`, `add_steel_pipe_col_ft`), continuous `24WF68` fan girders, `16WF36` transfer saddles, curved `D/S17` daylight scoop trusses, five clear-span `21WF68` auditorium girders, conical skylight trimmer framing, and `5"Ø` entry canopy pipe columns (`352,825` total model faces, strict `unpaired = 0` clearance).
+- **5-Mode Structural `[S]` WebGL2 Explorer & 8-Sheet Detail Inspector (`docsrc/_extra/library-3d.{html,js}`)**:
+  - Upgraded structural toggle (`Off | Hybrid | Concrete + Steel | Concrete Only | Steel Only`), dual color-coded stencil section poché, 4 orthographic exterior elevation presets (`elev_east/west/north/south`), and synced 8-sheet cropped structural detail viewer (`scripts/extract_section_details.py`).
+- **Interactive Drawings-vs.-Model Overlay Lab (`scripts/build_drawing_overlays.py`, `docsrc/gallery/drawing-compare.rst`)**:
+  - Generated 15 registered vector-over-scan sheets partitioning Arch Shell, Reinforced Concrete, and ASTM A36 Steel, with cropped viewports on multi-drawing sheets (`11-a11`, `12-a12`, `13-a13`), vectorized NumPy Z-buffered HLR on exterior elevations, `1×–6×` pan/zoom, and Concrete-only defaults on S-series plans.
+- **6 Blender 5.2 Cycles Cross-Sections & Mid-Level / Mezzanine Swipe Showcase (`scripts/render_blender_sections.py`)**:
+  - Rendered 6 `1920×1080` (`80 spp`, OptiX) sealed-envelope and isolated Concrete/Steel plates (`sec_01_aa_arch`, `sec_02_aa_structure`, `sec_03_bb_arch`, `sec_04_well_mezz_arch`, `sec_05_l2_mezz_concrete`, `sec_06_l2_mezz_full_cut`) with pixel-locked Swipe sliders on `gallery/drawing-compare.html`.
+- **Interactive 12-Shot Photo-Match Calibrator Studio (`docsrc/_extra/photo-match-calibrator.html`, `docsrc/_extra/photo_match_shots.json`)**:
+  - Unified all archival (`01–08`) and November 2026 field-survey (`CD-13..AU-01`) poses into one canonical JSON manifest, added camera/target plan view and refreshed all 12 Cycles photo matches (repositioning Shot `05` clear of the left bookcase and tuning overcast daylight scoop WB).
+- **Public Launch Documentation & Video Hub (`docsrc/index.rst`, `README.md`, `docsrc/log/26.346-123000/`)**:
+  - Added prominent 5-film YouTube series & playlist (`PLayuoVMxHBKg`) navigation directly on the website homepage, GitHub `README.md`, and release log `26.346-123000`.
+
+---
+
 ## [2.0.0] - 2026-12-11
 
 ### Added

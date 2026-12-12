@@ -564,6 +564,14 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
                 p_R_bot_out, p_R_bot_in, p_wR_in,
                 p_wL_in, p_L_bot_in, p_L_bot_out,
             ])
+        elif level == 2:
+            # Sheet 45-s14 Row 3 (`SECT BETW. LEVEL-3 & LEVEL-2`): inner pocket closed flush
+            # with white plaster aligned to enclosed Level 2 cubicle corridor (`04-a4`, `ST-12`).
+            polys.append([
+                p_L_tip_out, p_L_tip_in, p_wL_out,
+                p_wR_out, p_R_tip_in, p_R_tip_out,
+                p_R_bot_out, p_L_bot_out,
+            ])
         else:
             polys.append([
                 p_L_tip_out, p_L_tip_in, p_wL_out,
@@ -774,7 +782,7 @@ def get_well_stairs_ft() -> list[list[tuple[float, float]]]:
                 (cx + r1 * ux + hw * nx, cy + r1 * uy + hw * ny),
                 (cx + r0 * ux + hw * nx, cy + r0 * uy + hw * ny),
             ])
-    # Also Stair #2 along SE diagonal wall (parallel to PT_LOUNGE_JUNC -> PT_E inside exterior wall)
+    # Also SE Stair #3 (Sheet 23-a23) along SE diagonal wall (parallel to PT_LOUNGE_JUNC -> PT_E inside exterior wall)
     dx_e = G.PT_E[0] - G.PT_LOUNGE_JUNC[0]
     dy_e = G.PT_E[1] - G.PT_LOUNGE_JUNC[1]
     L_e = math.hypot(dx_e, dy_e)

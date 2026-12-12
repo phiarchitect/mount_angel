@@ -5,7 +5,7 @@
 :github_url: https://github.com/phiarchitect/mount_angel
 :card_image: _static/medallion.svg
 :subtitle: Digital 3D reconstruction of Alvar Aalto's Mount Angel Abbey Library (1970)
-:description: Watertight 10-layer IngeTrazo 3D reconstruction built from Alvar Aalto's 47 original drawing sheets — pairing a static WebGL2 interactive 3D explorer, Blender 5.2 Cycles photo-vs-model comparisons, diurnal sun studies, field survey dispatches, and parametric Python modules.
+:description: Watertight 11-layer IngeTrazo 3D reconstruction built from Alvar Aalto's 47 original drawing sheets — pairing a 5-mode Concrete/Steel WebGL2 3D explorer, Blender 5.2 Cycles photo matches and cross-sections, archival blueprint vector overlays, 1 m LiDAR campus site, and 5 QHD films.
 
 .. container:: author-overline
 
@@ -25,8 +25,10 @@ Mount Angel Abbey Library
 
    <div class="ma-cta-bar">
      <a class="ma-btn-primary" href="library-3d.html">&#9670; Launch Interactive 3D Model</a>
+     <a class="ma-btn-secondary" href="gallery/drawing-compare.html">Drawings &amp; Cycles Sections &rarr;</a>
      <a class="ma-btn-secondary" href="gallery/photo-compare.html">Photo vs. Model (Cycles) &rarr;</a>
-     <a class="ma-btn-secondary" href="gallery/sun-study.html">Course of Light Sun Study &rarr;</a>
+     <a class="ma-btn-secondary" href="https://www.youtube.com/playlist?list=PLayuoVMxHBKg" target="_blank" rel="noopener">&#9654; Watch 5-Film Series (YouTube)</a>
+     <a class="ma-btn-secondary" href="broad-site-3d.html">Broad-Site 1 m LiDAR 3D &rarr;</a>
      <a class="ma-btn-secondary" href="visitor-guide.html">Printable Visitor Guide &rarr;</a>
    </div>
 
@@ -34,7 +36,23 @@ Mount Angel Abbey Library
    :alt: Blender 5.2 Cycles path-traced aerial view of Mount Angel Abbey Library on the north bluff beside the Abbey Quad and 110-foot Bell Tower
    :align: center
 
-   Mount Angel Abbey Library on the north bluff of St. Benedict, Oregon — reconstructed from Alvar Aalto's 47 original drawing sheets and rendered in Blender 5.2 Cycles (``331,272`` watertight faces, ``52`` surveyed hilltop trees, and exact True-North ``+26.81°`` solar alignment).
+   Mount Angel Abbey Library on the north bluff of St. Benedict, Oregon — reconstructed from Alvar Aalto's 47 original drawing sheets and rendered in Blender 5.2 Cycles (``11`` layers, ``352,825`` faces with concealed ASTM A36 roof steel, ``1 m`` DOGAMI LiDAR terrain, ``29`` campus buildings, and exact True-North ``+26.81°`` solar alignment).
+
+Watch the Film Series (5 QHD Films on YouTube)
+----------------------------------------------
+
+.. figure:: /_static/renders/flagship_v2_hero.jpg
+   :alt: North Fan Facade and 110-foot Abbey Bell Tower in Blender 5.2 Cycles (Flagship Broad-Site Film)
+   :target: https://youtu.be/suuugY6VWkE
+   :align: center
+
+   **Full YouTube Playlist (`Mount Angel Abbey Library — Alvar Aalto (1970)`)**: `youtube.com/playlist?list=PLayuoVMxHBKg <https://www.youtube.com/playlist?list=PLayuoVMxHBKg>`_
+
+1. **Mount Angel Abbey Library: Unfolding Light & Craft (Phase 2 Broad-Site)** (`4m 24s` QHD Flagship, Dawn Abbey Bells & transcript) — `youtu.be/suuugY6VWkE <https://youtu.be/suuugY6VWkE>`_
+2. **Building Architecture From Code | Making Of** (`5m 06s`, 15 technical chapters & transcript) — `youtu.be/C6iBJJkGxqQ <https://youtu.be/C6iBJJkGxqQ>`_
+3. **Summer Solstice: 24 Hours of Light** (`Jun 21`, `53s`) — `youtu.be/dLhKemSDCCw <https://youtu.be/dLhKemSDCCw>`_
+4. **Winter Solstice: 24 Hours of Light** (`Dec 21`, `53s`) — `youtu.be/bVKVGaQIJls <https://youtu.be/bVKVGaQIJls>`_
+5. **12 Commits to Reality | Evolving Through Git** (`1m 25s`, git snapshot archaeology) — `youtu.be/M5CRpGcLwO0 <https://youtu.be/M5CRpGcLwO0>`_
 
 Explore the Reconstruction
 --------------------------
@@ -56,6 +74,7 @@ Featured Galleries
    :sort: order
    :layout: cards
    :limit: 6
+   :recursive:
 
 Recent Dispatches
 -----------------
@@ -64,7 +83,9 @@ Recent Dispatches
    :type: log
    :sort: date
    :reverse:
+   :layout: cards
    :limit: 4
+   :recursive:
 
 .. toctree::
    :hidden:
