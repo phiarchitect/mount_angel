@@ -33,6 +33,7 @@ Functions
    ingetrazo_3d.components.primitives.m_ft
    ingetrazo_3d.components.primitives.xy_m
    ingetrazo_3d.components.primitives.as_concrete
+   ingetrazo_3d.components.primitives.as_steel
    ingetrazo_3d.components.primitives.create_scene_group
    ingetrazo_3d.components.primitives.mark_web_instance
    ingetrazo_3d.components.primitives.add_face
@@ -60,6 +61,10 @@ Functions
    ingetrazo_3d.components.primitives.add_aalto_door_pushbar_ft
    ingetrazo_3d.components.primitives.add_artek_stool_60
    ingetrazo_3d.components.primitives.add_artek_chair_69
+   ingetrazo_3d.components.primitives.add_wide_flange_beam_ft
+   ingetrazo_3d.components.primitives.add_steel_channel_ft
+   ingetrazo_3d.components.primitives.add_steel_angle_ft
+   ingetrazo_3d.components.primitives.add_steel_pipe_col_ft
    ingetrazo_3d.components.primitives.build_component_prototypes
 
 
@@ -86,6 +91,11 @@ Module Contents
 .. py:function:: as_concrete(mat: dict) -> dict
 
    Return a copy of material attributes tagged as primary cast-in-place concrete structure.
+
+
+.. py:function:: as_steel(mat: dict) -> dict
+
+   Return a copy of material attributes tagged as primary ASTM A36 structural steel.
 
 
 .. py:function:: create_scene_group(scene, name: str)
@@ -252,6 +262,26 @@ Module Contents
      - 2 front steam-bent birch L-legs
      - 2 rear splayed birch legs rising continuously into side-bolted backrest uprights
      - Curved steam-bent birch backrest rail hugging the reader's back.
+
+
+.. py:function:: add_wide_flange_beam_ft(mesh, p0_ft: tuple[float, float, float], p1_ft: tuple[float, float, float], depth_in: float, flange_w_in: float, web_t_in: float, flange_t_in: float, attrs: dict, *, up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0), top_align: bool = False) -> None
+
+   Build a watertight 12-vertex AISC wide-flange (WF / I) structural steel beam along `p0_ft -> p1_ft`.
+
+
+.. py:function:: add_steel_channel_ft(mesh, p0_ft: tuple[float, float, float], p1_ft: tuple[float, float, float], depth_in: float, flange_w_in: float, web_t_in: float, flange_t_in: float, attrs: dict, *, up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0), flip_x: bool = False, top_align: bool = False) -> None
+
+   Build a watertight 8-vertex AISC structural steel channel (C-section) along `p0_ft -> p1_ft`.
+
+
+.. py:function:: add_steel_angle_ft(mesh, p0_ft: tuple[float, float, float], p1_ft: tuple[float, float, float], leg_v_in: float, leg_h_in: float, thick_in: float, attrs: dict, *, up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0), flip_x: bool = False, flip_y: bool = False) -> None
+
+   Build a watertight 6-vertex AISC structural steel L-angle along `p0_ft -> p1_ft`.
+
+
+.. py:function:: add_steel_pipe_col_ft(mesh, pt_ft: tuple[float, float], outer_diam_in: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 12) -> None
+
+   Build a watertight vertical round steel pipe column (`outer_diam_in` inches).
 
 
 .. py:function:: build_component_prototypes() -> dict[str, object]

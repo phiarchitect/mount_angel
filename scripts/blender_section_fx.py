@@ -47,9 +47,12 @@ SECTION_BUILDING_LAYERS = {
     "3_Level_2_Middle",
     "4_Level_3_Reading_Room",
     "5_Structural_Frame",
+    "5b_Structural_Steel_Frame",
     "6_Envelope_And_South_Wing",
     "7_Roof_And_Daylight_Scoop",
     "Doors_Animated",
+    "Struct_Concrete_Only",
+    "Struct_Steel_Only",
 }
 SECTION_TERRAIN_LAYERS = {
     "1_Abbey_Hillside_Site",

@@ -1795,8 +1795,8 @@ def upgrade_material_for_broad_site(
         attach_aerial_perspective(nt, bsdf.outputs["BSDF"], out)
         return
 
-    # --- H. Brushed Oil-Rubbed Architectural Bronze (`mullion_bronze`, `railing_bronze`) ---
-    if mat_name in ("mullion_bronze", "railing_bronze"):
+    # --- H. Brushed Oil-Rubbed Architectural Bronze & ASTM A36 Structural Steel (`mullion_bronze`, `railing_bronze`, `structural_steel`) ---
+    if mat_name in ("mullion_bronze", "railing_bronze", "structural_steel"):
         nt.nodes.clear()
         out = nt.nodes.new("ShaderNodeOutputMaterial")
         out.location = (880, 0)

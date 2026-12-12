@@ -14,14 +14,30 @@ Nothing needs to be installed. The site works in any modern web browser.
 
 ---
 
+## Watch the 5-Film QHD Series on YouTube
+
+Browse the full **2560×1440 QHD playlist (`Mount Angel Abbey Library — Alvar Aalto (1970)`)**: **[youtube.com/playlist?list=PLayuoVMxHBKg](https://www.youtube.com/playlist?list=PLayuoVMxHBKg)**
+
+| # | Film | Runtime | Link |
+|---|---|---|---|
+| 1 | **Mount Angel Abbey Library: Unfolding Light & Craft (Phase 2 Broad-Site)** — Flagship film on 1 m LiDAR hilltop + 29 Abbey campus buildings | `4m 24s` | **[youtu.be/suuugY6VWkE](https://youtu.be/suuugY6VWkE)** |
+| 2 | **Building Architecture From Code \| Making Of** — Parametric Python/IngeTrazo workflow, Cycles lighting & cloud GPU orchestration | `5m 06s` | **[youtu.be/C6iBJJkGxqQ](https://youtu.be/C6iBJJkGxqQ)** |
+| 3 | **Summer Solstice: 24 Hours of Light** — Physical daylight study for June 21 at `45.06° N` | `53s` | **[youtu.be/dLhKemSDCCw](https://youtu.be/dLhKemSDCCw)** |
+| 4 | **Winter Solstice: 24 Hours of Light** — Physical daylight study for December 21 (`+21.5°` noon arc to 9 PM) | `53s` | **[youtu.be/bVKVGaQIJls](https://youtu.be/bVKVGaQIJls)** |
+| 5 | **12 Commits to Reality \| Evolving Through Git** — Time-lapse archaeology across 12 model commits | `1m 25s` | **[youtu.be/M5CRpGcLwO0](https://youtu.be/M5CRpGcLwO0)** |
+
+---
+
 ## What you will find
 
 | Page | What it is for |
 |---|---|
-| **[3D Model](https://phiarchitect.github.io/mount_angel/library-3d.html)** | Walk around and through the library in static WebGL2. Cut stencil sections, toggle lights (`L`), trees (`T`), and structure (`S`), and sweep the 45.06° N sun. Companion guide at **[Model Guide](https://phiarchitect.github.io/mount_angel/model/index.html)**. |
-| **[Galleries](https://phiarchitect.github.io/mount_angel/gallery/index.html)** | Blender 5.2 Cycles **[Photo vs. Model](https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html)**, **[Course of Light Sun Study](https://phiarchitect.github.io/mount_angel/gallery/sun-study.html)**, **[Campus & Bell Tower](https://phiarchitect.github.io/mount_angel/gallery/campus-site.html)**, **[20 Studio Renders](https://phiarchitect.github.io/mount_angel/gallery/studio-renders.html)**, **[Furniture & Lamps](https://phiarchitect.github.io/mount_angel/gallery/furniture.html)**, **[Field Survey](https://phiarchitect.github.io/mount_angel/gallery/field-survey.html)**, **[47 Blueprints](https://phiarchitect.github.io/mount_angel/gallery/blueprints.html)**, and **[Fr. Barnabas's 1966 Journey](https://phiarchitect.github.io/mount_angel/gallery/journey.html)**. |
-| **[Reconstruction Log](https://phiarchitect.github.io/mount_angel/log/index.html)** | Chronological dispatches from sub-pixel vector registration and 7 bug catches through the 109-photo field survey, forensic `52.4°` skylight & Dr. Medwadowski steel audits, and the Course-of-Light film. |
-| **[Code Modules](https://phiarchitect.github.io/mount_angel/modules/index.html)** | AutoAPI Python reference for `phiarchitect.mountangel` and all 12 watertight `ingetrazo_3d` 3D geometry builders. |
+| **[3D Model (`[S]` Concrete / Steel)](https://phiarchitect.github.io/mount_angel/library-3d.html)** | Walk around and through the library in static WebGL2. Cut stencil sections, cycle 5 structural modes (`S`: Off / Hybrid / Concrete+Steel / Concrete / Steel), inspect 8 engineering detail sheets, toggle lights (`L`) & trees (`T`), and sweep the `45.06° N` sun. Companion **[Broad-Site 1 m LiDAR 3D](https://phiarchitect.github.io/mount_angel/broad-site-3d.html)** & **[Model Guide](https://phiarchitect.github.io/mount_angel/model/index.html)**. |
+| **[Drawings vs. Model & Cycles Sections](https://phiarchitect.github.io/mount_angel/gallery/drawing-compare.html)** | Interactive `1×–6×` vector overlays across 15 registered archival plans, cropped HLR exterior elevations, and structural sheets paired with 6 rendered **Blender 5.2 Cycles** architectural & Concrete/Steel cross-sections (draggable Swipe comparisons). |
+| **[Photo vs. Model & Calibrator Studio](https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html)** | 12 archival and November 2026 field photographs paired interactively against path-traced Cycles broad-site renders — plus the live browser **[Photo-Match Calibrator Studio](https://phiarchitect.github.io/mount_angel/photo-match-calibrator.html)**. |
+| **[Galleries & Evolution](https://phiarchitect.github.io/mount_angel/gallery/index.html)** | **[Course of Light Sun Study](https://phiarchitect.github.io/mount_angel/gallery/sun-study.html)**, **[12-Commit Evolution Scrubber](https://phiarchitect.github.io/mount_angel/evolution.html)**, **[Campus & Bell Tower](https://phiarchitect.github.io/mount_angel/gallery/campus-site.html)**, **[20 Studio Renders](https://phiarchitect.github.io/mount_angel/gallery/studio-renders.html)**, **[Furniture & Lamps](https://phiarchitect.github.io/mount_angel/gallery/furniture.html)**, **[Field Survey](https://phiarchitect.github.io/mount_angel/gallery/field-survey.html)**, **[47 Blueprints](https://phiarchitect.github.io/mount_angel/gallery/blueprints.html)**, and **[Fr. Barnabas's 1966 Journey](https://phiarchitect.github.io/mount_angel/gallery/journey.html)**. |
+| **[Reconstruction Log](https://phiarchitect.github.io/mount_angel/log/index.html)** | Chronological dispatches from sub-pixel vector registration and 7 bug catches through the 109-photo field survey, forensic `52.4°` skylight & Dr. Medwadowski steel audits, Cycles cross-sections, and the QHD film series. |
+| **[Code Modules](https://phiarchitect.github.io/mount_angel/modules/index.html)** | AutoAPI Python reference for `phiarchitect.mountangel` and all `ingetrazo_3d` watertight geometry builders. |
 | **[Visitor Guide](https://phiarchitect.github.io/mount_angel/visitor-guide.html)** | Printable two-sided `4" × 9"` rack card and three `24" × 36"` lobby exhibition posters. |
 
 ## For the library and the Abbey
@@ -43,7 +59,7 @@ Corrections are welcome. If you notice anything in the model that doesn't match 
 
 All drawings and photographs remain the property of their owners. They are used here for study and documentation.
 
-Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 0.11.0.
+Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 2.1.0.
 
 ---
 
@@ -58,7 +74,7 @@ Everything below is for anyone updating the model or the website.
    - Seven sheets are registered: 03, 04, 05, 06, 07, 13 and S4.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
-   - Uses IngeTrazo (phi-WORKS) to build a watertight 10-layer model with 315,225 faces (`0` unpaired edges across all architectural layers and `9_Campus_Trees`) and 22,071 WebGL2 hardware instances (`19.77 MB` total). The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`).
+   - Uses IngeTrazo (phi-WORKS) to build a watertight 11-layer model with `352,825` faces (`0` unpaired edges across all architectural layers, concealed `5b_Structural_Steel_Frame`, and `9_Campus_Trees`) plus partitioned `concrete_verts` / `steel_verts` WebGL2 buffer slices. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`), alongside the `1 m` DOGAMI LiDAR campus scene (`broad_site/` → `docs/overlays/broad_site/`).
 3. **The website (`docsrc/` → `docs/`)**:
    - Built with `photon-platform/publish` (`publish build --repo . --jobs 4`) using the PHOTON **Foundation** Sphinx theme (`docsrc/conf.py`, conventional RST home, galleries, log dispatches, AutoAPI code modules, and about pages).
    - The zero-dependency WebGL2 3D explorer (`docsrc/_extra/library-3d.{html,css,js}` + `overlays/`) and printable `visitor-guide.html` live as static HTML in `docsrc/_extra/` (`html_extra_path`) and compile straight to `docs/library-3d.html` and `docs/visitor-guide.html`. GitHub Pages serves `docs/` directly from `main`.
@@ -76,6 +92,7 @@ Everything below is for anyone updating the model or the website.
 | `south_wing_interiors.py` | Lobby S-curved 56-batten coat-rack screen & Grid 4 glass partition, restrooms, rare-book vault 342, and Auditorium 327 (floating slatted ceiling canopy, flared stage shell, curved birch batten wall) |
 | `front_offices_and_ref.py` | Reference Area #315 double-inflected wavy plaster wall, carpeted ramp & Staff Door #323, complete West Front Offices (#300–#314) & Lobby-to-Corridor #306 glass screen, and East Circ. Librarian #322 curved wood-slat glass wall |
 | `envelope_and_south_wing.py` | Brick curtain walls, hemlock sun louvers, irregular H-columns (B, C, D), columns and the entry canopy |
+| `structural_steel.py` | Concealed ASTM A36 roof superstructure (`24WF68` fan girders, `16WF36` transfer saddles, curved `D/S17` scoop trusses, `21WF68` auditorium girders, `5"Ø` pipe canopy) with strict `unpaired = 0` clearance |
 | `roof_and_skylights.py` | The three roof tiers and parapets, the `+21'-4"` north daylight scoop, `18WF50` header beams, wood-slatted ceiling, 14 conical skylights and 3 outer-fan exhaust fans |
 | `primitives.py` | Shared mesh helpers and materials |
 

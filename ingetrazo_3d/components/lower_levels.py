@@ -25,6 +25,7 @@ import math
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry,
     get_carrel_alcoves_ft,
+    get_h_pier_polygons_ft,
     get_l1_inner_pentagon_ft,
     get_level1_envelope_ft,
     get_level2_envelope_ft,
@@ -40,6 +41,8 @@ from .primitives import (
     add_counter_wall_bracket,
     add_cylinder_ft,
     add_extruded_polygon_ft,
+    add_frustum_ft,
+    add_oriented_box_ft,
     add_polytube_m,
     add_stepped_stair_ft,
     add_wall_strip_ft,
@@ -127,6 +130,38 @@ def build_lower_levels(scene):
         conc_mat,
     )
 
+    # Belled Drilled Concrete Caissons (`33-s2`, `37-s6` Detail C/S6) & Radial Grade Beams under North Fan
+    caisson_mat = as_concrete(MATERIALS["concrete_dark"])
+    z_l1_bot = z_l1 - 0.38
+    z_shaft_bot = z_l1_bot - m_ft(8.0)
+    z_bell_bot = z_l1_bot - m_ft(10.5)
+    caisson_pts = [*G.PAIRED_COLS_FT.values(), *G.WELL_COLS_FT.values()]
+    for hp_u in get_h_pier_polygons_ft(level=1):
+        cx_h = sum(p[0] for p in hp_u) / len(hp_u)
+        cy_h = sum(p[1] for p in hp_u) / len(hp_u)
+        caisson_pts.append((cx_h, cy_h))
+    for cpt in caisson_pts:
+        add_cylinder_ft(m1, cpt, 1.0, z_shaft_bot, z_l1_bot, caisson_mat, sides=12)
+        add_frustum_ft(
+            m1,
+            cpt,
+            r0_ft=2.0,
+            r1_ft=1.0,
+            z0_m=z_bell_bot,
+            z1_m=z_shaft_bot,
+            attrs=caisson_mat,
+            sides=12,
+            cap_top=True,
+            cap_bottom=True,
+        )
+    # Radial concrete grade beams tying Well Columns -> Paired Columns -> H-Column footings along Rays B, C, D
+    for ray_deg_g, r_end_g in ((G.RAY_B_DEG, 81.5), (G.RAY_C_DEG, 83.5), (G.RAY_D_DEG, 90.0)):
+        p_g0 = polar_pt(G.WP3, 30.0, ray_deg_g)
+        p_g1 = polar_pt(G.WP3, r_end_g, ray_deg_g)
+        g_len = math.hypot(p_g1[0] - p_g0[0], p_g1[1] - p_g0[1])
+        g_mid = (0.5 * (p_g0[0] + p_g1[0]), 0.5 * (p_g0[1] + p_g1[1]))
+        add_oriented_box_ft(m1, g_mid, g_len, 1.33, ray_deg_g, z_l1_bot - m_ft(2.5), z_l1_bot, conc_mat)
+
     # Level 1 Archival Modular Steel Bookstacks (`Sheet 31-f3`: 2 concentric rings — 13 inner + 24 outer)
     # Clean utilitarian steel end frames (`end_slats="none"`) + continuous overhead stack light bars (`has_light_bar=True`).
     l1_inner_specs = [(42.0 + k * 10.0, 36.5, 48.5) for k in range(13)]
@@ -191,6 +226,22 @@ def build_lower_levels(scene):
         steps=36,
     )
 
+    # Cast-in-Place Radial Concrete Floor Girders `G2.1–G2.9` (`34-s3`, `150 psf`) & `G3.1–G3.12` (`35-s4`)
+    for ray_deg_f, r_end_f in ((G.RAY_B_DEG, 81.5), (G.RAY_C_DEG, 83.5), (G.RAY_D_DEG, 90.0)):
+        p_f0 = polar_pt(G.WP3, 30.0, ray_deg_f)
+        p_f1 = polar_pt(G.WP3, r_end_f, ray_deg_f)
+        f_len = math.hypot(p_f1[0] - p_f0[0], p_f1[1] - p_f0[1])
+        f_mid = (0.5 * (p_f0[0] + p_f1[0]), 0.5 * (p_f0[1] + p_f1[1]))
+        # Level 2 concrete girders below L2 slab (`z_l2 - 0.30`)
+        add_oriented_box_ft(m2, f_mid, f_len, 1.17, ray_deg_f, z_l2 - 0.30 - m_ft(1.8), z_l2 - 0.30, conc_mat)
+        # Level 3 radial concrete girders below L3 deck (`z_l3 - 0.28`, outside Reading Well `R >= 44 ft`)
+        p_l3_0 = polar_pt(G.WP3, 44.0, ray_deg_f)
+        l3_len = math.hypot(p_f1[0] - p_l3_0[0], p_f1[1] - p_l3_0[1])
+        l3_mid = (0.5 * (p_l3_0[0] + p_f1[0]), 0.5 * (p_l3_0[1] + p_f1[1]))
+        add_oriented_box_ft(m2, l3_mid, l3_len, 1.17, ray_deg_f, z_l3 - 0.28 - m_ft(1.8), z_l3 - 0.28, conc_mat)
+    # Inner Reading Well ring girder at R = 44'-0" under Level 3 floor slab edge (`35-s4`)
+    add_arc_band_ft(m2, G.WP3A, 43.2, 44.3, 40.0, 165.0, z_l3 - 0.28 - m_ft(1.4), z_l3 - 0.28, conc_mat, steps=36)
+
     # Level 2 Perimeter Study Carrel Partitions & Birch Desks (20 alcoves along Bays A-B..D-E)
     for c_box in get_carrel_alcoves_ft():
         add_wall_strip_ft(m2, [c_box[0], c_box[3]], 0.35, z_l2, z_l2 + 2.05, MATERIALS["white_plaster"])
@@ -219,7 +270,7 @@ def build_lower_levels(scene):
         (134.8, 57.0, 72.0), (129.3, 57.0, 72.0), (123.8, 57.0, 72.0), (118.3, 57.0, 72.0), (112.8, 57.0, 72.0), (107.3, 57.0, 72.0),
         # Bay C-D (6 ranges)
         (95.6, 57.0, 72.0), (90.5, 57.0, 72.0), (85.4, 57.0, 72.0), (80.3, 57.0, 72.0), (75.2, 57.0, 72.0), (70.1, 57.0, 72.0),
-        # Bay D-E (6 ranges: 4 main + 2 outer prow clearing SE Stair #2)
+        # Bay D-E (6 ranges: 4 main + 2 outer prow clearing SE Stair #3)
         (59.2, 60.0, 78.0), (54.6, 60.0, 78.0), (50.0, 60.0, 78.0), (45.4, 60.0, 78.0),
         (47.7, 81.0, 93.0), (42.7, 81.0, 93.0),
     ]
@@ -426,7 +477,7 @@ def build_lower_levels(scene):
     pe_x, pe_y = xy_m(polar_pt(G.WP3A, 32.15, 53.6))
     add_polytube_m(m2, [(pe_x, pe_y, z_gal + 0.58), (pe_x, pe_y, z_wr)], 0.012, rail_bronze, sides=6)
 
-    # SE Stair #2 tucked inside Axis E diagonal brick wall (connecting Level 3 0'-0" -> Level 2 -14'-0")
+    # SE Stair #3 (Sheet 23-a23) tucked inside Axis E diagonal brick wall (connecting Level 3 0'-0" -> Level 2 -14'-0")
     dx_e = G.PT_E[0] - G.PT_LOUNGE_JUNC[0]
     dy_e = G.PT_E[1] - G.PT_LOUNGE_JUNC[1]
     L_e = math.hypot(dx_e, dy_e)

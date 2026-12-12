@@ -503,21 +503,21 @@ def build_level3_reading_room(scene):
         add_cylinder_ft(mesh, b_pt, 0.04, z_l3 + 0.10, z_l3 + 0.87, birch_furn, sides=6)
 
     # Elevated South-West / South Nose Return built with exact compass arcs (`WP "X"`, Sheet `27-a26`)
-    # Sweeps seamlessly from Main Bulb West end across the 3 carpeted entry steps (`Y = -12.8..-8.8 ft`)!
-    wp_x = (-3.60, -5.80)
-    r_nose_in, r_nose_out = 5.20, 7.80
-    r_nose_mid = 0.5 * (r_nose_in + r_nose_out)  # 6.50 ft -> West tangent at (-10.10, -5.80), South apex at Y = -13.60 ft
-    nose_deg0, nose_deg1 = 180.0, 336.0
+    # Narrow ~9'-4" outer nose clears West & East carpeted entry passages (`CD-13`, `CD-10`).
+    wp_x = (-3.20, -7.80)
+    r_nose_in, r_nose_out = 2.35, 4.65
+    r_nose_mid = 0.5 * (r_nose_in + r_nose_out)  # 3.50 ft -> ~9'-4" overall South Nose width
+    nose_deg0, nose_deg1 = 180.0, 340.0
 
     # 1. West connecting cheek (Main Bulb West end -> South Nose West tangent)
-    p_w0 = polar_pt(G.WP_DESK, 0.5 * (r_desk_in + r_desk_out), desk_deg_w)  # (-10.85, +1.33)
-    p_w1 = polar_pt(wp_x, r_nose_mid, nose_deg0)                            # (-10.10, -5.80)
+    p_w0 = polar_pt(G.WP_DESK, 0.5 * (r_desk_in + r_desk_out), desk_deg_w)
+    p_w1 = polar_pt(wp_x, r_nose_mid, nose_deg0)
     wdx, wdy = p_w1[0] - p_w0[0], p_w1[1] - p_w0[1]
     wlen = math.hypot(wdx, wdy)
     wang = math.degrees(math.atan2(wdy, wdx))
     wmid = (0.5 * (p_w0[0] + p_w1[0]), 0.5 * (p_w0[1] + p_w1[1]))
-    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.60, wang, z_l3, z_l3 + 1.07, birch_furn)
-    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.98, wang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
+    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.30, wang, z_l3, z_l3 + 1.07, birch_furn)
+    add_oriented_box_ft(mesh, wmid, wlen + 0.35, 2.68, wang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
     add_oriented_box_ft(mesh, wmid, wlen, 0.14, wang, z_l3 + 1.24, z_l3 + 1.29, bronze_rail)
     for frac in (0.18, 0.55, 0.90):
         add_cylinder_ft(mesh, (p_w0[0] + frac * wdx, p_w0[1] + frac * wdy), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
@@ -526,25 +526,28 @@ def build_level3_reading_room(scene):
     add_arc_band_ft(mesh, wp_x, r_nose_in, r_nose_out, nose_deg0, nose_deg1, z_l3, z_l3 + 1.07, birch_furn, steps=28)
     add_arc_band_ft(mesh, wp_x, r_nose_in - 0.19, r_nose_out + 0.19, nose_deg0, nose_deg1, z_l3 + 1.07, z_l3 + 1.12, lino_furn, steps=28)
     add_arc_band_ft(mesh, wp_x, r_nose_mid - 0.07, r_nose_mid + 0.07, nose_deg0, nose_deg1, z_l3 + 1.24, z_l3 + 1.29, bronze_rail, steps=28)
-    for n_deg in (196.0, 224.0, 252.0, 280.0, 308.0, 332.0):
+    for n_deg in (198.0, 228.0, 258.0, 288.0, 318.0):
         add_cylinder_ft(mesh, polar_pt(wp_x, r_nose_mid, n_deg), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
 
     # 3. East return cheek (South Nose SE tangent -> NE Dutch Door threshold)
-    p_e0 = polar_pt(wp_x, r_nose_mid, nose_deg1)  # (+2.34, -8.44)
+    p_e0 = polar_pt(wp_x, r_nose_mid, nose_deg1)
     p_e1 = (7.90, -0.45)
     edx, edy = p_e1[0] - p_e0[0], p_e1[1] - p_e0[1]
     elen = math.hypot(edx, edy)
     eang = math.degrees(math.atan2(edy, edx))
     emid = (0.5 * (p_e0[0] + p_e1[0]), 0.5 * (p_e0[1] + p_e1[1]))
-    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.60, eang, z_l3, z_l3 + 1.07, birch_furn)
-    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.98, eang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
+    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.30, eang, z_l3, z_l3 + 1.07, birch_furn)
+    add_oriented_box_ft(mesh, emid, elen + 0.35, 2.68, eang, z_l3 + 1.07, z_l3 + 1.12, lino_furn)
     add_oriented_box_ft(mesh, emid, elen, 0.14, eang, z_l3 + 1.24, z_l3 + 1.29, bronze_rail)
     for frac in (0.20, 0.55, 0.88):
         add_cylinder_ft(mesh, (p_e0[0] + frac * edx, p_e0[1] + frac * edy), 0.055, z_l3 + 1.12, z_l3 + 1.25, bronze_rail, sides=8)
 
-    # Recessed BOOK RETURN chute on west cheek of South Nose (`CD-11`)
-    add_oriented_box_ft(mesh, (-11.65, -3.40), 2.15, 0.24, wang, z_l3 + 0.72, z_l3 + 0.96, lino_furn)
-    add_oriented_box_ft(mesh, (-11.75, -3.40), 1.65, 0.06, wang, z_l3 + 0.98, z_l3 + 1.05, MATERIALS["stack_label_white"])
+    # Recessed BOOK RETURN chute on west cheek outer face of South Nose (`CD-11`)
+    wnx, wny = -wdy / max(1e-4, wlen), wdx / max(1e-4, wlen)
+    if wnx > 0.0:
+        wnx, wny = -wnx, -wny
+    add_oriented_box_ft(mesh, (wmid[0] + 1.08 * wnx, wmid[1] + 1.08 * wny), 2.15, 0.24, wang, z_l3 + 0.72, z_l3 + 0.96, lino_furn)
+    add_oriented_box_ft(mesh, (wmid[0] + 1.18 * wnx, wmid[1] + 1.18 * wny), 1.65, 0.06, wang, z_l3 + 0.98, z_l3 + 1.05, MATERIALS["stack_label_white"])
     # NE Double-Acting Birch Dutch Door closing staff entry (`27-a26` Det. 12)
     p_dutch0 = p_e1
     p_dutch1 = polar_pt(G.WP_DESK, 0.5 * (r_desk_in + r_desk_out), desk_deg_e)

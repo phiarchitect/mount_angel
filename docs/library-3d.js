@@ -443,6 +443,66 @@
       section: { mode: "z", d: 2.25, flip: 1 },
       sun: { doy: 264, hour: 14.75, caster: "cutaway", heliodon: false },
       hideLayers: ["0_Regulating_Grid"]
+    },
+    elev_east: {
+      group: "section",
+      label: "\u2190 East Elevation (Sheet 11)",
+      title: "East Exterior Elevation — Periodical Lounge & Fan Step (Sheet 11-a11)",
+      desc: "True orthographic elevation looking West onto Aalto's stepped East facade: Auditorium brick wall, Periodical Lounge Mt. Hood window wall, Fan Roof parapet transition, and East Daylight Scoop cheek.",
+      target: [12.0, 2.0, -0.5],
+      yaw: 0.0,
+      pitch: 0.0,
+      dist: 48.0,
+      fov: 42,
+      ortho: true,
+      section: null,
+      sun: { doy: 172, hour: 9.0, caster: "envelope", heliodon: false },
+      hideLayers: ["0_Regulating_Grid"]
+    },
+    elev_west: {
+      group: "section",
+      label: "\u2192 West Elevation (Sheet 11)",
+      title: "West Exterior Elevation — Three-Tier Fan & Service Wing (Sheet 11-a11)",
+      desc: "True orthographic elevation looking East across the stepped West Hillside Wing, Level 1–3 Fan curtain walls, and curved Daylight Monitor end cheek.",
+      target: [-10.0, 2.0, -0.5],
+      yaw: Math.PI,
+      pitch: 0.0,
+      dist: 48.0,
+      fov: 42,
+      ortho: true,
+      section: null,
+      sun: { doy: 172, hour: 15.5, caster: "envelope", heliodon: false },
+      hideLayers: ["0_Regulating_Grid"]
+    },
+    elev_north: {
+      group: "section",
+      label: "\u2193 North Elevation (Sheet 12)",
+      title: "North Facade Elevation — Panoramic Fan Curtain Wall & Scoop (Sheet 12-a12)",
+      desc: "True orthographic elevation looking South across the 4 faceted North Reading Bays, 3 exposed board-formed H-columns, timber sun-screen slats, and 52.4\u00b0 North Daylight Monitor.",
+      target: [-3.5, 10.0, -1.5],
+      yaw: Math.PI / 2,
+      pitch: 0.0,
+      dist: 58.0,
+      fov: 42,
+      ortho: true,
+      section: null,
+      sun: { doy: 172, hour: 17.5, caster: "envelope", heliodon: false },
+      hideLayers: ["0_Regulating_Grid"]
+    },
+    elev_south: {
+      group: "section",
+      label: "\u2191 South Elevation (Sheet 12)",
+      title: "South Entry Plaza Elevation — Marquee, Brick Wings & Auditorium (Sheet 12-a12)",
+      desc: "True orthographic elevation looking North across the West Cataloging wing, South Entry Canopy pergola, Glazed Vestibule, 14 Conical Lantern peaks, and Auditorium.",
+      target: [-6.0, -8.0, 2.0],
+      yaw: -Math.PI / 2,
+      pitch: 0.0,
+      dist: 58.0,
+      fov: 42,
+      ortho: true,
+      section: null,
+      sun: { doy: 264, hour: 13.0, caster: "envelope", heliodon: false },
+      hideLayers: ["0_Regulating_Grid"]
     }
   };
 
@@ -452,6 +512,15 @@
   }
   if (params.get("hud") === "0") {
     document.body.classList.add("menus-hidden");
+  }
+  if (params.get("embed") === "1") {
+    document.body.classList.add("menus-hidden");
+    const hdr = document.querySelector(".suite-header-fixed");
+    if (hdr) hdr.style.display = "none";
+    const restoreBtn = document.getElementById("restoreUiBtn");
+    if (restoreBtn) restoreBtn.style.display = "none";
+    const hud = document.getElementById("hudCaption");
+    if (hud) hud.style.display = "none";
   }
 
   const canvas = document.getElementById("glCanvas");
@@ -1615,11 +1684,15 @@
 
   let gpuLayers = [];
   let layerVisible = {};
-  let structureOnly = false;
+  let structureMode = "off"; // "off" | "hybrid" | "skeleton" | "concrete" | "steel"
   let bareHill = false;
   let buildClipZ = 1e6;
   let preStructureSiteVisible = true;
+  let preStructureEnvVisible = true;
+  let preStructureRoofVisible = true;
   let preStructureTreeMode = "solid";
+  let structuralDetails = [];
+  let activeDetailId = null;
   let treeMode = "solid"; // "solid" | "ghost" | "off"
   let lightsOn = true;    // daytime interior artificial lights ON/OFF (Hotkey: L)
   const structureToggleBtn = document.getElementById("structureToggleBtn");
@@ -1900,28 +1973,63 @@
     gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
   }
 
-  function setStructureOnly(nextOn, preserveSite = false) {
-    const target = Boolean(nextOn);
-    if (target === structureOnly) return;
-    if (target) {
+  function setStructureMode(nextMode, preserveSite = false) {
+    const validModes = ["off", "hybrid", "skeleton", "concrete", "steel"];
+    const target = validModes.includes(nextMode) ? nextMode : "off";
+    if (target === structureMode) return;
+    if (structureMode === "off" && target !== "off") {
       preStructureSiteVisible = layerVisible["1_Abbey_Hillside_Site"] !== false;
+      preStructureEnvVisible = layerVisible["6_Envelope_And_South_Wing"] !== false;
+      preStructureRoofVisible = layerVisible["7_Roof_And_Daylight_Scoop"] !== false;
       preStructureTreeMode = treeMode;
-      structureOnly = true;
+    }
+    structureMode = target;
+    if (target === "hybrid") {
       if (!preserveSite) {
         layerVisible["1_Abbey_Hillside_Site"] = false;
         treeMode = "off";
         layerVisible["9_Campus_Trees"] = false;
       }
+      layerVisible["5_Structural_Frame"] = true;
+      layerVisible["5b_Structural_Steel_Frame"] = true;
+      layerVisible["6_Envelope_And_South_Wing"] = false;
+      layerVisible["7_Roof_And_Daylight_Scoop"] = false;
+    } else if (target === "skeleton" || target === "concrete" || target === "steel") {
+      if (!preserveSite) {
+        layerVisible["1_Abbey_Hillside_Site"] = false;
+        treeMode = "off";
+        layerVisible["9_Campus_Trees"] = false;
+      }
+      layerVisible["2_Level_1_Base"] = true;
+      layerVisible["3_Level_2_Middle"] = true;
+      layerVisible["4_Level_3_Reading_Room"] = true;
+      layerVisible["5_Structural_Frame"] = target !== "steel";
+      layerVisible["5b_Structural_Steel_Frame"] = target !== "concrete";
+      layerVisible["6_Envelope_And_South_Wing"] = true;
+      layerVisible["7_Roof_And_Daylight_Scoop"] = true;
     } else {
-      structureOnly = false;
       if (!preserveSite) {
         layerVisible["1_Abbey_Hillside_Site"] = preStructureSiteVisible;
         treeMode = preStructureTreeMode;
         layerVisible["9_Campus_Trees"] = treeMode !== "off";
       }
+      layerVisible["5_Structural_Frame"] = true;
+      layerVisible["5b_Structural_Steel_Frame"] = true;
+      layerVisible["6_Envelope_And_South_Wing"] = preStructureEnvVisible;
+      layerVisible["7_Roof_And_Daylight_Scoop"] = preStructureRoofVisible;
     }
     syncUiCheckboxes();
     requestRender();
+  }
+
+  function cycleStructureMode() {
+    const order = ["off", "hybrid", "skeleton", "concrete", "steel"];
+    const next = order[(order.indexOf(structureMode) + 1) % order.length];
+    setStructureMode(next);
+  }
+
+  function setStructureOnly(nextOn, preserveSite = false) {
+    setStructureMode(nextOn ? "skeleton" : "off", preserveSite);
   }
 
   function makeTriVao(posArr, nrmArr, colArr) {
@@ -2219,7 +2327,20 @@
       lightsToggleBtn.innerHTML = `&#128161; Lights: ${lightsOn ? "On" : "Off"} <span class="kbd-badge">L</span>`;
       lightsToggleBtn.classList.toggle("active", lightsOn);
     }
-    if (structureToggleBtn) structureToggleBtn.classList.toggle("active", structureOnly);
+    if (structureToggleBtn) {
+      const lblMap = {
+        off: "Structure: Off",
+        hybrid: "Structure: Hybrid",
+        skeleton: "Structure: Conc + Steel",
+        concrete: "Structure: Concrete Only",
+        steel: "Structure: Steel Only",
+      };
+      structureToggleBtn.innerHTML = `&#9638; ${lblMap[structureMode] || "Structure: Off"} <span class="kbd-badge">S</span>`;
+      structureToggleBtn.classList.toggle("active", structureMode !== "off");
+    }
+    document.querySelectorAll("#structModePills [data-smode]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.smode === structureMode);
+    });
     orthoBtn.classList.toggle("active", cam.ortho);
   }
 
@@ -2264,9 +2385,16 @@
         layerVisible[l.name] = !(p.hideLayers || []).includes(l.name);
       }
     });
-    if (structureOnly) {
+    if (structureMode === "skeleton" || structureMode === "concrete" || structureMode === "steel") {
       layerVisible["1_Abbey_Hillside_Site"] = false;
       layerVisible["9_Campus_Trees"] = false;
+      layerVisible["5_Structural_Frame"] = structureMode !== "steel";
+      layerVisible["5b_Structural_Steel_Frame"] = structureMode !== "concrete";
+    } else if (structureMode === "hybrid") {
+      layerVisible["1_Abbey_Hillside_Site"] = false;
+      layerVisible["9_Campus_Trees"] = false;
+      layerVisible["6_Envelope_And_South_Wing"] = false;
+      layerVisible["7_Roof_And_Daylight_Scoop"] = false;
     }
     syncUiCheckboxes();
     syncSectionUi();
@@ -2443,8 +2571,81 @@
 
   if (structureToggleBtn) {
     structureToggleBtn.addEventListener("click", () => {
-      setStructureOnly(!structureOnly);
+      cycleStructureMode();
     });
+  }
+
+  const detailCard = document.getElementById("detailInspectorCard");
+  const detailCardSheet = document.getElementById("detailCardSheet");
+  const detailCardTitle = document.getElementById("detailCardTitle");
+  const detailCardImg = document.getElementById("detailCardImg");
+  const detailCardNotes = document.getElementById("detailCardNotes");
+  const detailHybridBtn = document.getElementById("detailHybridBtn");
+  const detailSkelBtn = document.getElementById("detailSkelBtn");
+  const detailConcreteBtn = document.getElementById("detailConcreteBtn");
+  const detailSteelBtn = document.getElementById("detailSteelBtn");
+  const detailCloseBtn = document.getElementById("detailCloseBtn");
+
+  document.querySelectorAll("#structModePills [data-smode]").forEach(btn => {
+    btn.addEventListener("click", () => setStructureMode(btn.dataset.smode));
+  });
+
+  if (detailCloseBtn && detailCard) {
+    detailCloseBtn.addEventListener("click", () => {
+      detailCard.style.display = "none";
+      activeDetailId = null;
+      document.querySelectorAll("[data-detail-id]").forEach(b => b.classList.remove("active"));
+    });
+  }
+  if (detailHybridBtn) detailHybridBtn.addEventListener("click", () => setStructureMode("hybrid"));
+  if (detailSkelBtn) detailSkelBtn.addEventListener("click", () => setStructureMode("skeleton"));
+  if (detailConcreteBtn) detailConcreteBtn.addEventListener("click", () => setStructureMode("concrete"));
+  if (detailSteelBtn) detailSteelBtn.addEventListener("click", () => setStructureMode("steel"));
+
+  function focusStructuralDetail(detailId) {
+    const det = structuralDetails.find(d => d.id === detailId);
+    if (!det) return;
+    activeDetailId = det.id;
+    document.querySelectorAll("[data-detail-id]").forEach(b => {
+      b.classList.toggle("active", b.dataset.detailId === det.id);
+    });
+    const cp = det.camera_preset || {};
+    if (Array.isArray(cp.eye_ft) && Array.isArray(cp.target_ft)) {
+      const FT2M = 0.3048;
+      const tgt = cp.target_ft.map(v => v * FT2M);
+      const eye = cp.eye_ft.map(v => v * FT2M);
+      const dx = eye[0] - tgt[0], dy = eye[1] - tgt[1], dz = eye[2] - tgt[2];
+      const dist = Math.max(1.0, Math.hypot(dx, dy, dz));
+      cam.target = tgt;
+      cam.dist = dist;
+      cam.yaw = Math.atan2(dy, dx);
+      cam.pitch = Math.asin(Math.max(-0.98, Math.min(0.98, dz / dist)));
+      cam.fov = Number(cp.fov_deg || 52);
+      cam.ortho = false;
+      cam.shiftX = 0.0;
+      cam.shiftY = 0.0;
+    }
+    const sp = det.section_plane || {};
+    const nrm = sp.normal || [];
+    if (nrm.length === 3 && Math.abs(nrm[2]) > 0.92 && sp.offset_ft !== undefined) {
+      sec.mode = "z";
+      sec.d = Number(sp.offset_ft) * 0.3048;
+      sec.flip = 1;
+    } else {
+      sec.mode = "off";
+    }
+    syncSectionUi();
+    setStructureMode(det.id === "SUB_S2S4" ? "skeleton" : "hybrid");
+    if (detailCard) {
+      detailCardSheet.textContent = `${det.id} · ${String(det.sheet || "").replace(/_gm.*\.jpg$/, "").toUpperCase()}`;
+      detailCardTitle.textContent = det.title || det.id;
+      detailCardImg.src = `overlays/structural_details/crops/${det.id}.png`;
+      detailCardNotes.textContent = det.notes || "";
+      detailCard.style.display = "flex";
+    }
+    document.getElementById("camTitle").textContent = det.title || det.id;
+    document.getElementById("camDesc").textContent = det.notes || "";
+    requestRender();
   }
 
   // UI Panels ('m'), Structure ('s'), Trees ('t') & Fullscreen ('f') Controls + Hotkeys
@@ -2490,7 +2691,7 @@
       toggleMenus();
     } else if (key === "s") {
       e.preventDefault();
-      setStructureOnly(!structureOnly);
+      cycleStructureMode();
     } else if (key === "t") {
       e.preventDefault();
       cycleTreeMode();
@@ -2587,7 +2788,9 @@
     const valid = layersSubset.filter(l => {
       if (!l || !layerVisible[l.name]) return false;
       const hasInst = l.instBatches && l.instBatches.length > 0;
-      if (sliceMode === "concrete") return Boolean(l.opaque.vao) && l.concreteVerts > 0;
+      if (sliceMode === "concrete") return Boolean(l.opaque.vao) && l.structVerts > 0;
+      if (sliceMode === "concrete_only") return Boolean(l.opaque.vao) && l.concreteVerts > 0;
+      if (sliceMode === "steel_only") return Boolean(l.opaque.vao) && l.steelVerts > 0;
       if (sliceMode === "furn") return (Boolean(l.opaque.vao) && (l.opaque.count - l.pocheVerts) > 0) || hasInst;
       if (sliceMode === "struct") return Boolean(l.opaque.vao) && l.pocheVerts > 0;
       return (Boolean(l.opaque.vao) && l.opaque.count > 0) || hasInst;
@@ -2615,7 +2818,11 @@
         gl.uniform1i(locStInst, 0);
         gl.bindVertexArray(lyr.opaque.vao);
         if (sliceMode === "concrete") {
+          if (lyr.structVerts > 0) gl.drawArrays(gl.TRIANGLES, 0, lyr.structVerts);
+        } else if (sliceMode === "concrete_only") {
           if (lyr.concreteVerts > 0) gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
+        } else if (sliceMode === "steel_only") {
+          if (lyr.steelVerts > 0) gl.drawArrays(gl.TRIANGLES, lyr.concreteVerts, lyr.steelVerts);
         } else if (sliceMode === "furn") {
           const fc = lyr.opaque.count - lyr.pocheVerts;
           if (fc > 0) gl.drawArrays(gl.TRIANGLES, lyr.pocheVerts, fc);
@@ -2690,10 +2897,14 @@
       canvas.width = w; canvas.height = h;
     }
 
+    const skelOnly = (structureMode === "skeleton" || structureMode === "concrete" || structureMode === "steel");
+    const showConc = structureMode !== "steel";
+    const showSteel = structureMode !== "concrete";
+    const structCut = structureMode !== "off";
     const sunState = computeSunState();
     const clipEnabled = sec.mode !== "off" ? 1 : 0;
     const clipPlane = getClipPlaneVec4();
-    const cladActive = clad.mode !== "off" && !structureOnly;
+    const cladActive = clad.mode !== "off" && !skelOnly;
     const cladPlane = getCladPlaneVec4();
     const cladPlaneInv = [-cladPlane[0], -cladPlane[1], -cladPlane[2], -cladPlane[3]];
     const { lightMVP, texelWorld } = computeLightMatrix(sunState.dir);
@@ -2712,7 +2923,7 @@
       gl.polygonOffset(1.65, 3.2);
       gl.clear(gl.DEPTH_BUFFER_BIT);
 
-      const shadowClip = ((sun.caster === "cutaway" || structureOnly || cladActive || buildClipZ < 100.0) && clipEnabled) ? 1 : 0;
+      const shadowClip = ((sun.caster === "cutaway" || structCut || cladActive || buildClipZ < 100.0) && clipEnabled) ? 1 : 0;
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, foliageTex);
       gl.useProgram(progShadow);
@@ -2735,7 +2946,7 @@
         const isTrees = lyr.name === "9_Campus_Trees";
         if (isTrees && (!layerVisible[lyr.name] || treeMode !== "solid")) continue;
         const isBld = isBuildingLayer(lyr.name);
-        if ((sun.caster === "cutaway" || structureOnly || cladActive || bareHill || buildClipZ < 100.0) && !layerVisible[lyr.name]) continue;
+        if ((sun.caster === "cutaway" || structCut || cladActive || bareHill || buildClipZ < 100.0) && !layerVisible[lyr.name]) continue;
         gl.uniform1f(locShBuildZ, isBld ? buildClipZ : 1e6);
         if (cladActive && isBld) {
           gl.uniform1i(locShClip2En, 1);
@@ -2745,9 +2956,9 @@
             gl.bindVertexArray(lyr.opaque.vao);
             gl.uniform4fv(locShClip2Pl, cladPlane);
             gl.drawArrays(gl.TRIANGLES, 0, lyr.opaque.count);
-            if (lyr.concreteVerts > 0) {
+            if (lyr.structVerts > 0) {
               gl.uniform4fv(locShClip2Pl, cladPlaneInv);
-              gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
+              gl.drawArrays(gl.TRIANGLES, 0, lyr.structVerts);
             }
           }
           if (hasInst) {
@@ -2764,15 +2975,27 @@
         } else {
           gl.uniform1i(locShClip2En, 0);
           if (lyr.opaque.vao) {
-            const cnt = isBld ? (structureOnly ? lyr.concreteVerts : lyr.opaque.count) : siteVertCount(lyr);
-            if (cnt > 0) {
+            if (skelOnly && isBld) {
               gl.uniform1i(locShInst, 0);
               gl.uniform1i(locShAlphaTest, 0);
               gl.bindVertexArray(lyr.opaque.vao);
-              gl.drawArrays(gl.TRIANGLES, 0, cnt);
+              if (showConc && lyr.concreteVerts > 0) {
+                gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
+              }
+              if (showSteel && lyr.steelVerts > 0) {
+                gl.drawArrays(gl.TRIANGLES, lyr.concreteVerts, lyr.steelVerts);
+              }
+            } else {
+              const cnt = isBld ? lyr.opaque.count : siteVertCount(lyr);
+              if (cnt > 0) {
+                gl.uniform1i(locShInst, 0);
+                gl.uniform1i(locShAlphaTest, 0);
+                gl.bindVertexArray(lyr.opaque.vao);
+                gl.drawArrays(gl.TRIANGLES, 0, cnt);
+              }
             }
           }
-          if (hasInst && !(structureOnly && isBld)) {
+          if (hasInst && !(skelOnly && isBld)) {
             gl.uniform1i(locShInst, 1);
             for (const b of lyr.instBatches) {
               if (!b.triVao) continue;
@@ -2919,6 +3142,11 @@
             gl.uniform1i(locStructMode, 1);
             gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
           }
+          if (lyr.steelVerts > 0) {
+            gl.uniform4fv(locClip2Pl, cladPlaneInv);
+            gl.uniform1i(locStructMode, 0);
+            gl.drawArrays(gl.TRIANGLES, lyr.concreteVerts, lyr.steelVerts);
+          }
         }
         if (hasInst) {
           gl.uniform1i(locSolidInst, 1);
@@ -2934,18 +3162,29 @@
         }
       } else {
         gl.uniform1i(locClip2En, 0);
-        const useConc = structureOnly && isBld;
+        const useSkel = skelOnly && isBld;
         if (lyr.opaque.vao) {
-          const cnt = isBld ? (useConc ? lyr.concreteVerts : lyr.opaque.count) : siteVertCount(lyr);
-          if (cnt > 0) {
-            gl.uniform1i(locSolidInst, 0);
-            gl.uniform1i(locSolidAlphaTest, 0);
-            gl.uniform1i(locStructMode, useConc ? 1 : 0);
-            gl.bindVertexArray(lyr.opaque.vao);
-            gl.drawArrays(gl.TRIANGLES, 0, cnt);
+          gl.uniform1i(locSolidInst, 0);
+          gl.uniform1i(locSolidAlphaTest, 0);
+          gl.bindVertexArray(lyr.opaque.vao);
+          if (useSkel) {
+            if (showConc && lyr.concreteVerts > 0) {
+              gl.uniform1i(locStructMode, 1);
+              gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
+            }
+            if (showSteel && lyr.steelVerts > 0) {
+              gl.uniform1i(locStructMode, 0);
+              gl.drawArrays(gl.TRIANGLES, lyr.concreteVerts, lyr.steelVerts);
+            }
+          } else {
+            const cnt = isBld ? lyr.opaque.count : siteVertCount(lyr);
+            if (cnt > 0) {
+              gl.uniform1i(locStructMode, 0);
+              gl.drawArrays(gl.TRIANGLES, 0, cnt);
+            }
           }
         }
-        if (hasInst && !useConc) {
+        if (hasInst && !useSkel) {
           gl.uniform1i(locSolidInst, 1);
           gl.uniform1i(locStructMode, 0);
           for (const b of lyr.instBatches) {
@@ -2974,8 +3213,13 @@
         const buildingLayers = gpuLayers.filter(l => l && l.loaded && isBuildingLayer(l.name));
         const bCol = POCHE_PALETTE[sec.pocheTone] || POCHE_PALETTE.terracotta;
         drawStencilPochePass(mvp, clipPlane, terrainLayers, [0.30, 0.27, 0.23], true, -0.004, -0.00050, "all");
-        if (structureOnly) {
-          drawStencilPochePass(mvp, clipPlane, buildingLayers, bCol, false, 0.0, -0.00080, "concrete");
+        if (skelOnly) {
+          if (showConc) {
+            drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.16, 0.44, 0.78], false, 0.0, -0.00080, "concrete_only");
+          }
+          if (showSteel) {
+            drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.92, 0.36, 0.08], false, -0.0006, -0.00084, "steel_only");
+          }
         } else {
           drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.74, 0.57, 0.37], false, -0.001, -0.00065, "furn");
           drawStencilPochePass(mvp, clipPlane, buildingLayers, bCol, false, 0.0, -0.00080, "struct");
@@ -3028,8 +3272,17 @@
         }
       } else {
         gl.uniform1i(locEdClip2En, 0);
-        const useConc = structureOnly && isBld;
-        const eBuf = useConc ? lyr.concreteEdges : lyr.edges;
+        const useConc = skelOnly && isBld;
+        let eBuf = lyr.edges;
+        if (useConc) {
+          if (structureMode === "steel") {
+            eBuf = (lyr.steelVerts > 0) ? lyr.edges : null;
+          } else if (structureMode === "concrete") {
+            eBuf = (lyr.concreteVerts > 0) ? lyr.concreteEdges : null;
+          } else {
+            eBuf = (lyr.steelVerts > 0 && lyr.concreteVerts === 0) ? lyr.edges : lyr.concreteEdges;
+          }
+        }
         if (eBuf && eBuf.vao) {
           gl.uniform1i(locEdInst, 0);
           gl.bindVertexArray(eBuf.vao);
@@ -3067,7 +3320,7 @@
     }
 
     // 4. Translucent Windows, Skylight Glazing & Optional Ghost-Veil Campus Trees
-    if (!structureOnly) {
+    if (!skelOnly) {
       gl.depthMask(false);
       gl.useProgram(progSolid);
       gl.uniform1i(locSolidInst, 0);
@@ -3146,6 +3399,8 @@
         name,
         loaded: false,
         concreteVerts: 0,
+        steelVerts: 0,
+        structVerts: 0,
         pocheVerts: 0,
         opaque: { vao: null, count: 0 },
         trans: { vao: null, count: 0 },
@@ -3191,7 +3446,9 @@
       dirtySun = true;
     }
     if (params.has("structure")) {
-      setStructureOnly(params.get("structure") === "1", params.get("site") === "1");
+      const sv = params.get("structure").toLowerCase();
+      const sMode = sv === "1" ? "skeleton" : (sv === "0" ? "off" : sv);
+      setStructureMode(sMode, params.get("site") === "1");
       dirtySun = true;
     }
     if (params.has("shadows")) { sun.shadows = params.get("shadows") !== "0"; dirtySun = true; }
@@ -3238,10 +3495,14 @@
 
   function hydrateLayerSlot(idx, l, compCache, palette) {
     const opaque = makeTriVao(l.opaque_pos, l.opaque_nrm, l.opaque_col);
+    const concreteVerts = l.concrete_verts !== undefined ? l.concrete_verts : 0;
+    const steelVerts = l.steel_verts !== undefined ? l.steel_verts : 0;
     gpuLayers[idx] = {
       name: l.name,
       loaded: true,
-      concreteVerts: l.concrete_verts !== undefined ? l.concrete_verts : 0,
+      concreteVerts,
+      steelVerts,
+      structVerts: concreteVerts + steelVerts,
       pocheVerts: l.poche_verts !== undefined ? l.poche_verts : opaque.count,
       opaque,
       trans: makeTriVao(l.trans_pos, l.trans_nrm, l.trans_col),
@@ -3253,8 +3514,10 @@
     requestRender();
   }
 
+  const noStoreOpts = (params.get("embed") === "1" || params.has("_ts")) ? { cache: "no-store" } : undefined;
+
   // Load 1:1 Componentized IngeTrazo Scene Manifest + Reusable Furniture Components + Per-Layer JSONs
-  fetch("overlays/library_3d_scene.json")
+  fetch("overlays/library_3d_scene.json", noStoreOpts)
     .then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status} loading scene manifest`);
       return r.json();
@@ -3271,7 +3534,7 @@
         const compEntries = data.components || [];
         const compsReady = Promise.all(
           compEntries.map(c =>
-            fetch(`overlays/${c.file}`)
+            fetch(`overlays/${c.file}`, noStoreOpts)
               .then(r => {
                 if (!r.ok) throw new Error(`HTTP ${r.status} loading component ${c.id}`);
                 return r.json();
@@ -3283,7 +3546,7 @@
         );
 
         const loadLayerEntry = (entry, idx) =>
-          fetch(`overlays/${entry.file}`)
+          fetch(`overlays/${entry.file}`, noStoreOpts)
             .then(r => {
               if (!r.ok) throw new Error(`HTTP ${r.status} loading layer ${entry.name}`);
               return r.json();
@@ -3320,6 +3583,26 @@
       document.getElementById("camDesc").textContent = String(err);
     });
 
+  fetch("overlays/structural_details/details_manifest.json", noStoreOpts)
+    .then(r => (r.ok ? r.json() : null))
+    .then(manifest => {
+      if (!manifest || !Array.isArray(manifest.details)) return;
+      structuralDetails = manifest.details;
+      const box = document.getElementById("structDetailButtons");
+      if (!box) return;
+      box.innerHTML = "";
+      structuralDetails.forEach(det => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cam-btn steel-preset";
+        btn.dataset.detailId = det.id;
+        btn.textContent = `${det.id.replace(/_/g, "/")} — ${det.title.replace(/^Detail[s]?\s+[^:]+:\s*/i, "")}`;
+        btn.addEventListener("click", () => focusStructuralDetail(det.id));
+        box.appendChild(btn);
+      });
+    })
+    .catch(() => {});
+
   window.__mountAngelStudio = {
     canvas,
     gl,
@@ -3334,9 +3617,21 @@
     layerVisible,
     PRESETS,
     isLoaded: () => expectedLayerCount > 0 && loadedLayerCount >= expectedLayerCount && foliageAtlasLoaded,
-    getStructureOnly: () => structureOnly,
+    getStructureMode: () => structureMode,
+    getStructureOnly: () => structureMode === "skeleton",
     getTreeMode: () => treeMode,
+    getLightsOn: () => lightsOn,
+    setLightsOn: (v) => {
+      lightsOn = Boolean(v);
+      syncUiCheckboxes();
+      requestRender();
+    },
+    requestRender,
+    getCanvas: () => canvas,
+    setStructureMode,
+    cycleStructureMode,
     setStructureOnly,
+    focusStructuralDetail,
     setTreeMode,
     cycleTreeMode,
     setBareHill,

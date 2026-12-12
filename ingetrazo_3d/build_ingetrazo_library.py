@@ -41,17 +41,19 @@ from ingetrazo_3d.components import (
     build_regulating_lines,
     build_roof_and_skylights,
     build_site_terrain,
+    build_structural_steel_frame,
 )
 
 
 def build_mount_angel_scene(scene):
-    """Populate `scene` with all 10 architectural & landscape layers of Mount Angel Abbey Library."""
+    """Populate `scene` with all 11 architectural, structural & landscape layers of Mount Angel Abbey Library."""
     scene.clear()
     build_regulating_lines(scene)
     build_site_terrain(scene)
     build_lower_levels(scene)
     build_level3_reading_room(scene)
     build_envelope_and_south_wing(scene)
+    build_structural_steel_frame(scene)
     build_roof_and_skylights(scene)
     build_campus_trees(scene)
     scene.version += 1
@@ -69,6 +71,10 @@ def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edg
     conc_pos: list[float] = []
     conc_nrm: list[float] = []
     conc_col: list[float] = []
+
+    steel_pos: list[float] = []
+    steel_nrm: list[float] = []
+    steel_col: list[float] = []
 
     arch_pos: list[float] = []
     arch_nrm: list[float] = []
@@ -99,7 +105,12 @@ def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edg
         opacity = float(attrs.get("opacity", 1.0))
         emissive = 1.0 if attrs.get("emissive", False) else 0.0
         is_conc = bool(attrs.get("concrete_struct", False))
-        is_furn = (bool(attrs.get("furniture", False)) or bool(attrs.get("post_site", False))) and not is_conc
+        is_steel = bool(attrs.get("steel_struct", False)) and not is_conc
+        is_furn = (
+            (bool(attrs.get("furniture", False)) or bool(attrs.get("post_site", False)))
+            and not is_conc
+            and not is_steel
+        )
         is_smooth = bool(attrs.get("smooth", False))
         n = face.normal()
         fnx, fny, fnz = float(n.x()), float(n.y()), float(n.z())
@@ -121,14 +132,18 @@ def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edg
                     acc[1] += fny
                     acc[2] += fnz
 
-        face_records.append((col_key, opacity, emissive, is_conc, is_furn, is_smooth, r3(fnx), r3(fny), r3(fnz), fnx, fny, fnz, tri_pts))
+        face_records.append(
+            (col_key, opacity, emissive, is_conc, is_steel, is_furn, is_smooth, r3(fnx), r3(fny), r3(fnz), fnx, fny, fnz, tri_pts)
+        )
 
-    for col_key, opacity, emissive, is_conc, is_furn, is_smooth, nx, ny, nz, fnx, fny, fnz, tri_pts in face_records:
+    for col_key, opacity, emissive, is_conc, is_steel, is_furn, is_smooth, nx, ny, nz, fnx, fny, fnz, tri_pts in face_records:
         is_trans = opacity < 0.98
         if is_trans:
             t_pos, t_nrm, t_col = trans_pos, trans_nrm, trans_col
         elif is_conc:
             t_pos, t_nrm, t_col = conc_pos, conc_nrm, conc_col
+        elif is_steel:
+            t_pos, t_nrm, t_col = steel_pos, steel_nrm, steel_col
         elif is_furn:
             t_pos, t_nrm, t_col = furn_pos, furn_nrm, furn_col
         else:
@@ -159,7 +174,7 @@ def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edg
             for ek, cnt in face_edges.items():
                 if cnt == 1:
                     edge_adj.setdefault(ek, []).append((nx, ny, nz, col_key, is_trans, is_smooth))
-                    if is_conc and not is_trans:
+                    if (is_conc or is_steel) and not is_trans:
                         conc_edge_adj.setdefault(ek, []).append((nx, ny, nz, is_smooth))
 
     for ek, infos in edge_adj.items():
@@ -183,13 +198,15 @@ def _extract_mesh_buffers(mesh, *, skip_web_instanced: bool = False, extract_edg
         conc_edge_pos.extend((*ek[0], *ek[1]))
 
     concrete_verts = len(conc_pos) // 3
-    poche_verts = (len(conc_pos) + len(arch_pos)) // 3
+    steel_verts = len(steel_pos) // 3
+    poche_verts = (len(conc_pos) + len(steel_pos) + len(arch_pos)) // 3
     return {
         "concrete_verts": concrete_verts,
+        "steel_verts": steel_verts,
         "poche_verts": poche_verts,
-        "opaque_pos": conc_pos + arch_pos + furn_pos,
-        "opaque_nrm": conc_nrm + arch_nrm + furn_nrm,
-        "opaque_col": conc_col + arch_col + furn_col,
+        "opaque_pos": conc_pos + steel_pos + arch_pos + furn_pos,
+        "opaque_nrm": conc_nrm + steel_nrm + arch_nrm + furn_nrm,
+        "opaque_col": conc_col + steel_col + arch_col + furn_col,
         "trans_pos": trans_pos,
         "trans_nrm": trans_nrm,
         "trans_col": trans_col,

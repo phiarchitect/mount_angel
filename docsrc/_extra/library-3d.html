@@ -6,8 +6,8 @@
   <title>Mount Angel Abbey Library — Alvar Aalto Interactive 3D &amp; Section Viewer</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="suite.css" />
-  <link rel="stylesheet" href="library-3d.css" />
+  <link rel="stylesheet" href="suite.css?v=20261211p2" />
+  <link rel="stylesheet" href="library-3d.css?v=20261211p2" />
 </head>
 <body>
   <canvas id="glCanvas"></canvas>
@@ -29,7 +29,7 @@
       <button id="orthoToggleBtn" class="cutaway-btn" type="button" title="Switch between Perspective and Orthographic Projection">&#9645; Ortho</button>
       <button id="roofCutawayBtn" class="cutaway-btn" type="button" title="Toggle Roof &amp; Daylight Scoop Layer">&#9698; Cutaway</button>
       <button id="treesToggleBtn" class="cutaway-btn active" type="button" title="Cycle Monumental Campus Trees: Solid / Ghost Veil / Off (Hotkey: T)">&#127794; Trees: Solid <span class="kbd-badge">T</span></button>
-      <button id="structureToggleBtn" class="cutaway-btn" type="button" title="Isolate Cast-in-Place Concrete Structure (Hotkey: S)">&#9638; Structure <span class="kbd-badge">S</span></button>
+      <button id="structureToggleBtn" class="cutaway-btn" type="button" title="Cycle Structural System: Off -> Hybrid Concrete+Steel -> Pure Structural Skeleton (Hotkey: S)">&#9638; Structure: Off <span class="kbd-badge">S</span></button>
       <button id="menuToggleBtn" class="cutaway-btn" type="button" title="Hide or Show Menu Panels (Hotkey: M)">&#9707; Menus <span class="kbd-badge">M</span></button>
       <button id="fullscreenBtn" class="cutaway-btn" type="button" title="Toggle Fullscreen (Hotkey: F)">&#9974; Full <span class="kbd-badge">F</span></button>
     </div>
@@ -145,6 +145,21 @@
     </div>
 
     <div>
+      <div class="panel-heading">
+        <span>Structural Details</span>
+        <span style="font-size:0.65rem;color:#93c5fd;font-weight:600;">8 Mapped Sheets</span>
+      </div>
+      <div class="mode-pills" id="structModePills" style="grid-template-columns: repeat(5, 1fr); margin-top:6px;" title="Filter 3D Architecture, Concrete Frame &amp; ASTM A36 Structural Steel">
+        <button type="button" class="pill-btn active" data-smode="off">Off</button>
+        <button type="button" class="pill-btn" data-smode="hybrid">Hybrid</button>
+        <button type="button" class="pill-btn" data-smode="skeleton">Both</button>
+        <button type="button" class="pill-btn" data-smode="concrete">Concrete</button>
+        <button type="button" class="pill-btn" data-smode="steel">Steel</button>
+      </div>
+      <div class="preset-grid" id="structDetailButtons" style="margin-top:6px;"></div>
+    </div>
+
+    <div>
       <div class="panel-heading">IngeTrazo Model Layers</div>
       <div class="layer-list" id="layerList" style="margin-top:6px;"></div>
     </div>
@@ -158,12 +173,30 @@
     <span class="kbd-badge">M</span> Show Menus
   </button>
 
+  <div class="detail-inspector-card" id="detailInspectorCard" style="display:none;position:fixed;z-index:1250;">
+    <div class="detail-card-hdr">
+      <div>
+        <div class="detail-card-eyebrow" id="detailCardSheet">Sheet</div>
+        <h4 id="detailCardTitle">Structural Detail</h4>
+      </div>
+      <div class="detail-card-actions">
+        <button type="button" class="mini-btn" id="detailHybridBtn">Hybrid</button>
+        <button type="button" class="mini-btn" id="detailSkelBtn">Both</button>
+        <button type="button" class="mini-btn" id="detailConcreteBtn">Concrete</button>
+        <button type="button" class="mini-btn" id="detailSteelBtn">Steel</button>
+        <button type="button" class="mini-btn" id="detailCloseBtn" title="Close Detail Card">&times;</button>
+      </div>
+    </div>
+    <img id="detailCardImg" alt="Archival structural detail crop" />
+    <p id="detailCardNotes"></p>
+  </div>
+
   <div class="hud-caption" id="hudCaption">
     <h3 id="camTitle">Loading IngeTrazo 3D Scene...</h3>
     <p id="camDesc">Reconstructing Aalto's polycentric fan, dual daylight scoops, and three hillside tiers.</p>
     <div class="hud-sun-tag" id="hudSunTag">Mount Angel 45.06&deg; N &middot; Jun 21 &middot; 10:15 AM &middot; Plan N +26.8&deg;</div>
   </div>
 
-  <script src="library-3d.js"></script>
+  <script src="library-3d.js?v=20261212p3"></script>
 </body>
 </html>

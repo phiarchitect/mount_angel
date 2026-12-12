@@ -1,0 +1,78 @@
+{
+  "prefix": "ch05_auditorium_and_canopy",
+  "html": "../../../docs/library-3d.html",
+  "injected_js_file": "../../library_choreography.js",
+  "query_params": {
+    "studio": "1",
+    "hud": "0"
+  },
+  "width": 2560,
+  "height": 1440,
+  "duration_sec": 32.0,
+  "fps": 30,
+  "warmup_frames": 0,
+  "thumb_sec": 12.0,
+  "hideLayers": [
+    "0_Regulating_Grid"
+  ],
+  "caster": "cutaway",
+  "structureMode": "hybrid",
+  "keyframes": [
+    {
+      "t": 0.0,
+      "tx": 12.44,
+      "ty": -12.50,
+      "tz": 5.18,
+      "yaw": -2.35,
+      "pitch": 0.34,
+      "dist": 12.0,
+      "fov": 52.0,
+      "doy": 172,
+      "hour": 12.0,
+      "structureMode": "hybrid",
+      "comment": "AUD_S5: Five clear-span 21WF68 Auditorium girders spanning 39'-6\" N-S above suspended hemlock ceiling"
+    },
+    {
+      "t": 11.0,
+      "tx": -3.29,
+      "ty": 2.68,
+      "tz": 4.10,
+      "yaw": -2.05,
+      "pitch": 0.58,
+      "dist": 15.0,
+      "fov": 50.0,
+      "doy": 172,
+      "hour": 12.2,
+      "structureMode": "hybrid",
+      "comment": "A7_S16: Square 4I7.7 steel trimmer boxes framing all 14 circular conical roof skylights between 16WF40 joists"
+    },
+    {
+      "t": 22.0,
+      "tx": -2.74,
+      "ty": -18.14,
+      "tz": 3.05,
+      "yaw": -2.18,
+      "pitch": -0.25,
+      "dist": 9.2,
+      "fov": 54.0,
+      "doy": 172,
+      "hour": 12.4,
+      "structureMode": "skeleton",
+      "comment": "CANOPY_S18: Sheet 49-s18 2x2 (17'-0\" x 16'-6\") 5\"Ø pipe-column marquee grid & pure cruciform pergola posts"
+    },
+    {
+      "t": 32.0,
+      "tx": -2.74,
+      "ty": -18.14,
+      "tz": 3.25,
+      "yaw": -1.45,
+      "pitch": 0.24,
+      "dist": 13.0,
+      "fov": 50.0,
+      "doy": 172,
+      "hour": 12.6,
+      "structureMode": "skeleton",
+      "comment": "Low south framing across Lobby Grid 2 steel channels & skylight trimmers"
+    }
+  ]
+}

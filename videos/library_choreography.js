@@ -190,12 +190,23 @@
         st.layerVisible[name] = !activeHide.includes(name);
       }
 
-      // Unfolding & Tectonic Studio Controls (bareHill, structureOnly, buildClipZ, clad curtain, Aalto regulating sweep)
+      // Unfolding & Tectonic Studio Controls (bareHill, structureMode / structureOnly, buildClipZ, clad curtain, Aalto regulating sweep)
       const bareOn = Boolean(sampleSteppedProp(kfs, "bareHill", Boolean(cfg.bareHill), tSec));
       if (st.setBareHill) st.setBareHill(bareOn);
 
-      const structOn = Boolean(sampleSteppedProp(kfs, "structureOnly", Boolean(cfg.structureOnly), tSec));
-      if (st.setStructureOnly) st.setStructureOnly(structOn, true);
+      const sMode = sampleSteppedProp(kfs, "structureMode", cfg.structureMode, tSec);
+      if (sMode !== undefined && st.setStructureMode) {
+        st.setStructureMode(sMode, true);
+        if (sMode === "hybrid") {
+          st.layerVisible["5_Structural_Frame"] = true;
+          st.layerVisible["5b_Structural_Steel_Frame"] = true;
+          st.layerVisible["6_Envelope_And_South_Wing"] = false;
+          st.layerVisible["7_Roof_And_Daylight_Scoop"] = false;
+        }
+      } else {
+        const structOn = Boolean(sampleSteppedProp(kfs, "structureOnly", Boolean(cfg.structureOnly), tSec));
+        if (st.setStructureOnly) st.setStructureOnly(structOn, true);
+      }
 
       const bClipZ = sampleNumericProp(kfs, "buildClipZ", cfg.buildClipZ !== undefined ? cfg.buildClipZ : 1e6, tSec);
       if (st.setBuildClipZ) st.setBuildClipZ(bClipZ);

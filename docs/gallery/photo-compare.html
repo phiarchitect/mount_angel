@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html" />
-  <meta name="description" content="Seven archival photographs (1970–2014) paired side-by-side with path-traced Blender 5.2 Cycles renders calibrated for optical center, focal length, solar ephemeris, and True-North +26.81°…" />
+  <meta name="description" content="Interactive Swipe, Onion-Skin (Normal / Difference / Multiply), Flip, and Side-by-Side comparison across 12 calibrated photographs (7 archival + 5 November 20, 2026 field-survey shots) linked…" />
   <meta property="og:site_name" content="phi ARCHITECT" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Photo vs. Model — Photographic Matches — Mount Angel Abbey Library • phi ARCHITECT" />
-  <meta property="og:description" content="Seven archival photographs (1970–2014) paired side-by-side with path-traced Blender 5.2 Cycles renders calibrated for optical center, focal length, solar ephemeris, and True-North +26.81°…" />
+  <meta property="og:description" content="Interactive Swipe, Onion-Skin (Normal / Difference / Multiply), Flip, and Side-by-Side comparison across 12 calibrated photographs (7 archival + 5 November 20, 2026 field-survey shots) linked…" />
   <meta property="og:url" content="https://phiarchitect.github.io/mount_angel/gallery/photo-compare.html" />
   <meta property="og:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Photo vs. Model — Photographic Matches — Mount Angel Abbey Library • phi ARCHITECT" />
-  <meta name="twitter:description" content="Seven archival photographs (1970–2014) paired side-by-side with path-traced Blender 5.2 Cycles renders calibrated for optical center, focal length, solar ephemeris, and True-North +26.81°…" />
+  <meta name="twitter:description" content="Interactive Swipe, Onion-Skin (Normal / Difference / Multiply), Flip, and Side-by-Side comparison across 12 calibrated photographs (7 archival + 5 November 20, 2026 field-survey shots) linked…" />
   <meta name="twitter:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
   <meta name="twitter:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,161 +89,26 @@
           <div class="book-nav-center">
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="evolution.html" title="Evolution From Code — Commit Time-Lapses"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="drawing-compare.html" title="Drawings vs. Model — Plan &amp; Section Overlays"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </header>
       <div class="content body book-content" role="main">
         <section class="level-1" id="photo-vs-model-photographic-matches">
         <h1>Photo vs. Model — Photographic Matches<a class="headerlink" href="#photo-vs-model-photographic-matches" title="Link to this heading">¶</a></h1>
-        <p class="rubric">Verifying Alvar Aalto’s Constructive Geometry Against Archival Photography</p>
-        <p>Every plate pairs an archival photograph of <strong>Mount Angel Abbey Library</strong> against a path-traced <strong>Blender 5.2 Cycles</strong> render (<code class="docutils literal notranslate"><span class="pre">80</span></code> adaptive samples, OpenImageDenoise, <code class="docutils literal notranslate"><span class="pre">AgX</span> <span class="pre">-</span> <span class="pre">Medium</span> <span class="pre">High</span> <span class="pre">Contrast</span></code>, Approach D hero botanical trees, and 170 controllable architectural lights) aligned to optical center, FOV, pitch, aspect ratio, and <strong>True-North +26.81° NNE</strong> solar ephemeris. Click any image for full-screen inspection, or jump straight into the live WebGL2 camera.</p>
-        <section class="level-2" id="shot-01-campus-quad-approach-cantilevered-bluff-aerial">
-        <h2>Shot 01 — Campus Quad Approach &amp; Cantilevered Bluff Aerial<a class="headerlink" href="#shot-01-campus-quad-approach-cantilevered-bluff-aerial" title="Link to this heading">¶</a></h2>
-        <p><em>Exterior South-West Courtyard · Solar Sep 21, 3:15 PM</em> · <a class="reference external" href="../library-3d.html?cam=campus_aerial">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id7">
-        <img alt="Archival aerial photograph of Mount Angel Abbey Library and Quad approach" src="../_images/campus_quad_aerial.jpg" />
+        <p class="rubric">Interactive Swipe, Onion-Skin &amp; Flip Registration Lab (12 Calibrated Shots)</p>
+        <p>Every comparison card reads directly from canonical <code class="docutils literal notranslate"><span class="pre">photo_match_shots.json</span></code> across <strong>7 archival photographs (1970–2014)</strong> and <strong>5 EXIF-verified November 20, 2026 site-visit photographs</strong> (<code class="docutils literal notranslate"><span class="pre">Galaxy</span> <span class="pre">S25</span> <span class="pre">FE</span></code>, <code class="docutils literal notranslate"><span class="pre">23</span> <span class="pre">mm</span></code> eq). Switch globally or per shot between <strong>Swipe</strong>, <strong>Onion Skin</strong> (with <code class="docutils literal notranslate"><span class="pre">Difference</span></code> edge inspection), <strong>Flip</strong> (<code class="docutils literal notranslate"><span class="pre">Space</span></code> or click), and <strong>Side-by-Side</strong> full-resolution lightbox—or click <strong>Calibrate</strong> on any shot to adjust its camera pose and Target/Eye pins live on Aalto’s floor plans in the <a class="reference external" href="../photo-match-calibrator.html">Photo-Match Calibrator Studio</a>.</p>
+        <link rel="stylesheet" href="../_static/css/photo_compare_lab.css" />
+        <div id="pmCompareLab"></div>
+        <script src="../_static/js/photo_compare_lab.js"></script><section class="level-2" id="shot-onion-skin-edge-diagnostic-sheet">
+        <h2>12-Shot Onion-Skin &amp; Edge Diagnostic Sheet<a class="headerlink" href="#shot-onion-skin-edge-diagnostic-sheet" title="Link to this heading">¶</a></h2>
+        <p>For full-series optical auditing or offline Blender 5.2 Cycles Broad-Site batch re-rendering (via <code class="docutils literal notranslate"><span class="pre">scripts/render_blender_photo_matches.py</span> <span class="pre">--site-mode</span> <span class="pre">broad_lidar</span> <span class="pre">--shots</span> <span class="pre">all</span></code> or Colab <code class="docutils literal notranslate"><span class="pre">photo_matches_broad</span></code>), see <a class="reference internal" href="../log/26.345-102500/index.html"><span class="doc">Interactive 12-Shot Photo-Match Calibrator &amp; Phase 1 Structural / RCP Forensic Audit</span></a>.</p>
+        <figure class="align-default" id="id1">
+        <img alt="Twelve-shot photo-match onion-skin and red/cyan edge diagnostic sheet" src="../_images/photo_match_12shot_calibration.jpg" />
         <figcaption>
-        <p><span class="caption-text">Archival Photograph (<code class="docutils literal notranslate"><span class="pre">1024</span> <span class="pre">×</span> <span class="pre">665</span></code>)</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+        <p><span class="caption-text">Full 12-shot onion-skin (left) and red-photo vs. cyan-model edge alignment diagnostic sheet across Shots <code class="docutils literal notranslate"><span class="pre">01–08</span></code> and field-survey stations <code class="docutils literal notranslate"><span class="pre">CD-13</span></code>, <code class="docutils literal notranslate"><span class="pre">CD-10</span></code>, <code class="docutils literal notranslate"><span class="pre">ST-12</span></code>, <code class="docutils literal notranslate"><span class="pre">EX-10</span></code>, and <code class="docutils literal notranslate"><span class="pre">AU-01</span></code>.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
         </figcaption>
         </figure>
-        <figure class="align-default" id="id8">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 01 Campus Quad aerial" src="../_images/photo_match_01.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model (<code class="docutils literal notranslate"><span class="pre">1600</span> <span class="pre">×</span> <span class="pre">1040</span></code>)</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: South quad pedestrian walkway aligns dead-center on the main portico; the <code class="docutils literal notranslate"><span class="pre">32°</span></code> rotated entrance canopy projects cleanly onto the lawn; the three-tier roof hierarchy (Auditorium <code class="docutils literal notranslate"><span class="pre">+17'-10&quot;</span></code>, Main Fan <code class="docutils literal notranslate"><span class="pre">+15'-3&quot;</span></code>, Lobby <code class="docutils literal notranslate"><span class="pre">+13'-8&quot;</span></code>) and relocated <code class="docutils literal notranslate"><span class="pre">110</span> <span class="pre">ft</span></code> Bell Tower (<em>Tower of the Visitation</em>) lock onto the campus skyline.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-02-three-tier-roof-hierarchy-conical-lanterns-aerial">
-        <h2>Shot 02 — Three-Tier Roof Hierarchy &amp; Conical Lanterns Aerial<a class="headerlink" href="#shot-02-three-tier-roof-hierarchy-conical-lanterns-aerial" title="Link to this heading">¶</a></h2>
-        <p><em>Exterior Roofscape &amp; North Daylight Scoop</em> · <a class="reference external" href="../library-3d.html?cam=hillside_hero">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id9">
-        <img alt="Archival aerial photograph of Mount Angel Abbey Library roof tiers and conical skylights" src="../_images/roof_tiers_aerial.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id10">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 02 roof tiers aerial" src="../_images/photo_match_02.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: All 14 conical roof skylight lanterns, all 3 outer-fan rooftop exhaust fan hoods, the continuous <code class="docutils literal notranslate"><span class="pre">52.4°</span></code> steep North Daylight Scoop with <code class="docutils literal notranslate"><span class="pre">19.5°</span></code> copper back slope, and the repositioned brick clerestory step parapet with <code class="docutils literal notranslate"><span class="pre">2'-4&quot;</span></code> drainage gutter match the aerial view.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-03-control-peninsula-slatted-drum-glazed-offices">
-        <h2>Shot 03 — Control Peninsula, Slatted Drum &amp; Glazed Offices<a class="headerlink" href="#shot-03-control-peninsula-slatted-drum-glazed-offices" title="Link to this heading">¶</a></h2>
-        <p><em>Level 3 Circulation Throat · Solar Jun 21, 09:30 AM</em> · <a class="reference external" href="../library-3d.html?cam=control_glass_wall">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id11">
-        <img alt="Archival interior photograph of Level 3 Control Desk, wood slatted ceiling drum, and glazed offices" src="../_images/control_glass_wide.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id12">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 03 Control Desk and glazed offices" src="../_images/photo_match_03.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: The floating two-zone open-tip radial wood-slatted ceiling drum with concealed upward cove halo, curved birch Control Counter, cleared glazed Director’s Office wall (slim dark-bronze steel mullions, birch stops, zero slats on the Director’s Office), curved throat hemlock screen, and flat <code class="docutils literal notranslate"><span class="pre">+11'-4&quot;</span></code> East ceiling plane all lock onto the photograph.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-05-level-3-reading-workbench-vista-along-mezzanine-rim">
-        <h2>Shot 05 — Level 3 Reading Workbench Vista Along Mezzanine Rim<a class="headerlink" href="#shot-05-level-3-reading-workbench-vista-along-mezzanine-rim" title="Link to this heading">¶</a></h2>
-        <p><em>Level 3 Reading Room (0’-0”)</em> · <a class="reference external" href="../library-3d.html?cam=mezzanine_pov">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id13">
-        <img alt="Archival photograph along the Level 3 curved reading counter and Mezzanine rim" src="../_images/mezzaninewithdictionaryweb2-crop-1550026550-1867x934.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph (<code class="docutils literal notranslate"><span class="pre">1867</span> <span class="pre">×</span> <span class="pre">934</span></code>)</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id14">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 05 Level 3 reading workbench" src="../_images/photo_match_05.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: Continuous curved matte-black linoleum workbench with raised birch book-stop curb, parapet-mounted angled-arm mushroom reading lamps, three-legged backless Artek Stool 60 seating, 3-shelf Mezzanine Reference Bookwall below, and radial modular stacks stepping toward the faceted north curtain wall.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-06-mezzanine-upward-view-to-control-rail-scoop-drum">
-        <h2>Shot 06 — Mezzanine Upward View to Control Rail, Scoop &amp; Drum<a class="headerlink" href="#shot-06-mezzanine-upward-view-to-control-rail-scoop-drum" title="Link to this heading">¶</a></h2>
-        <p><em>Mezzanine Reading Gallery (-5’-4”)</em> · <a class="reference external" href="../library-3d.html?cam=sunken_well">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id15">
-        <img alt="Archival photograph from the Mezzanine looking up past the Control Peninsula rail to the North Daylight Scoop and slatted drum" src="../_images/MA-121713-578-web-1400x700.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph (<code class="docutils literal notranslate"><span class="pre">1400</span> <span class="pre">×</span> <span class="pre">700</span></code>)</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id16">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 06 Mezzanine upward view" src="../_images/photo_match_06.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id16" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: Standing eye height on the <code class="docutils literal notranslate"><span class="pre">-5'-4&quot;</span></code> Mezzanine datum looking up and east past the dark-bronze 3-rail peninsula guardrail, with the <code class="docutils literal notranslate"><span class="pre">52.4°</span></code> curved North Daylight Scoop framing upper left, the smooth <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">7'-4&quot;</span></code> concave plaster vault sweeping overhead, the flat <code class="docutils literal notranslate"><span class="pre">+11'-4&quot;</span></code> ceiling meeting the East glass offices cleanly, and the floating slatted drum filling upper right.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-07-central-well-west-stair-looking-up-to-oculus-bookwall">
-        <h2>Shot 07 — Central Well West Stair Looking Up to Oculus &amp; Bookwall<a class="headerlink" href="#shot-07-central-well-west-stair-looking-up-to-oculus-bookwall" title="Link to this heading">¶</a></h2>
-        <p><em>Level 2 Foot of West Stair (-14’-0”)</em> · <a class="reference external" href="../library-3d.html?cam=section_well">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id17">
-        <img alt="Archival photograph looking up the West reading well stair toward the Mezzanine bookwall and skylight oculus" src="../_images/mezzaninestairsweb-crop-1550397981-1401x701.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph (<code class="docutils literal notranslate"><span class="pre">1401</span> <span class="pre">×</span> <span class="pre">701</span></code>)</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id18">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 07 West stair upward view" src="../_images/photo_match_07.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id18" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: Exact West lower flight (16 risers along radial <code class="docutils literal notranslate"><span class="pre">151.3°</span></code>), overhead 10-riser upper return flight soffit and smooth white plaster stair-cheek wall on the right, cylindrical white structural column rising on the left, curved 3-shelf Mezzanine Reference Bookwall, and circular oculus above.</p></li>
-        </ul>
-        </section>
-        <section class="level-2" id="shot-08-curved-north-daylight-scoop-concave-reflector-vault">
-        <h2>Shot 08 — Curved North Daylight Scoop Concave Reflector Vault<a class="headerlink" href="#shot-08-curved-north-daylight-scoop-concave-reflector-vault" title="Link to this heading">¶</a></h2>
-        <p><em>East Side of Reading Well Looking Up &amp; West</em> · <a class="reference external" href="../library-3d.html?cam=sunken_well">Open Live 3D View</a></p>
-        <div class="ma-pair-grid docutils container">
-        <figure class="align-default" id="id19">
-        <img alt="Archival photograph of the curved North Daylight Scoop glazing, mullions, and concave white plaster vault" src="../_images/MA-121713-565web-1400x700.jpg" />
-        <figcaption>
-        <p><span class="caption-text">Archival Photograph (<code class="docutils literal notranslate"><span class="pre">1400</span> <span class="pre">×</span> <span class="pre">700</span></code>)</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        <figure class="align-default" id="id20">
-        <img alt="Blender 5.2 Cycles calibrated render matching Shot 08 North Daylight Scoop concave vault" src="../_images/photo_match_08.png" />
-        <figcaption>
-        <p><span class="caption-text">Blender 5.2 Cycles Path-Traced Model</span><a class="headerlink" href="#id20" title="Link to this image">¶</a></p>
-        </figcaption>
-        </figure>
-        </div>
-        <ul class="simple">
-        <li><p><strong>Verified Matches</strong>: Steep <code class="docutils literal notranslate"><span class="pre">52.4°</span></code> north-facing glazing ribbon with 19 radial mullions, narrow nearly-square glass proportions (<code class="docutils literal notranslate"><span class="pre">4'-0&quot;</span> <span class="pre">×</span> <span class="pre">4'-4&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">24WF68</span></code> plaster-cased header beams landing on the well columns, smooth <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">=</span> <span class="pre">7'-4&quot;</span></code> circular concave plaster reflector vault, and recessed <code class="docutils literal notranslate"><span class="pre">1'-0&quot;</span> <span class="pre">×</span> <span class="pre">10&quot;</span></code> uplight plaster cove washing the vault seam.</p></li>
-        </ul>
         </section>
         </section>
 
@@ -258,7 +123,7 @@
             <a class="book-toc-link" href="index.html">Galleries</a>
           </div>
           <div class="book-nav-next">
-            <a class="book-nav-btn" href="evolution.html" title="Evolution From Code — Commit Time-Lapses"><span class="nav-label">Next</span> &rarr;</a>
+            <a class="book-nav-btn" href="drawing-compare.html" title="Drawings vs. Model — Plan &amp; Section Overlays"><span class="nav-label">Next</span> &rarr;</a>
           </div>
         </div>
       </footer>
@@ -286,18 +151,20 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../log/26.346-123000/index.html">Release v2.1.0: Drawings vs. Model, Cycles Cross-Sections & Public 5-Film Series Hub</a></li>
+        <li><a href="../log/26.345-133000/index.html">Phase 2 Structural Steel Frame, Substructure Reveals, Audit Fixes & 3-State [S] 3D Inspector</a></li>
+        <li><a href="../log/26.345-102500/index.html">Interactive 12-Shot Photo-Match Calibrator & Phase 1 Structural / RCP Forensic Audit</a></li>
         <li><a href="../log/26.345-083500/index.html">Release v2.0.0: Phase 2 Broad-Site LiDAR, Exterior PBR & 5-Video YouTube Series</a></li>
         <li><a href="../log/26.342-192500/index.html">Release v1.0.0: Flagship 4m 16s QHD Cycles Film & Public YouTube Collection</a></li>
-        <li><a href="../log/26.341-090000/index.html">Relocated 110-ft Bell Tower, Flat Ceiling, Course of Light & PHOTON Sphinx Publication</a></li>
-        <li><a href="../log/26.340-190000/index.html">Forensic Audits: True North (+26.81°), 52.4° North Skylight & Dr. Medwadowski’s Hidden Steel</a></li>
-        <li><a href="../log/26.339-160000/index.html">Hybrid C+B+D Botanical Trees, Interior Lighting & Blender Cycles</a></li>
       </ul>
     </aside>
     <aside class="aside-tags">
       <h3>Tags</h3>
       <ul>
         <li><a href="../tags/2-manifold.html">2-manifold</a></li>
+        <li><a href="../tags/24wf68.html">24wf68</a></li>
         <li><a href="../tags/aalto.html">aalto</a></li>
+        <li><a href="../tags/astm-a36.html">astm-a36</a></li>
         <li><a href="../tags/auditorium.html">auditorium</a></li>
         <li><a href="../tags/bell-tower.html">bell-tower</a></li>
         <li><a href="../tags/benedictine-hours.html">benedictine-hours</a></li>
@@ -305,10 +172,16 @@
         <li><a href="../tags/blender-cycles.html">blender-cycles</a></li>
         <li><a href="../tags/bookcases.html">bookcases</a></li>
         <li><a href="../tags/broad-site.html">broad-site</a></li>
+        <li><a href="../tags/caissons.html">caissons</a></li>
+        <li><a href="../tags/calibrator.html">calibrator</a></li>
         <li><a href="../tags/choral-score.html">choral-score</a></li>
+        <li><a href="../tags/concrete.html">concrete</a></li>
         <li><a href="../tags/control-desk.html">control-desk</a></li>
+        <li><a href="../tags/cross-sections.html">cross-sections</a></li>
         <li><a href="../tags/cycles.html">cycles</a></li>
         <li><a href="../tags/door-handles.html">door-handles</a></li>
+        <li><a href="../tags/drawing-overlays.html">drawing-overlays</a></li>
+        <li><a href="../tags/entry-canopy.html">entry-canopy</a></li>
         <li><a href="../tags/evolution.html">evolution</a></li>
         <li><a href="../tags/exterior-steps.html">exterior-steps</a></li>
         <li><a href="../tags/flagship-film.html">flagship-film</a></li>
@@ -323,22 +196,28 @@
         <li><a href="../tags/overlays.html">overlays</a></li>
         <li><a href="../tags/pbr.html">pbr</a></li>
         <li><a href="../tags/photo-map.html">photo-map</a></li>
+        <li><a href="../tags/photo-match.html">photo-match</a></li>
         <li><a href="../tags/photography.html">photography</a></li>
+        <li><a href="../tags/playlist.html">playlist</a></li>
         <li><a href="../tags/polycentric.html">polycentric</a></li>
         <li><a href="../tags/publish.html">publish</a></li>
         <li><a href="../tags/python.html">python</a></li>
+        <li><a href="../tags/rcp.html">rcp</a></li>
         <li><a href="../tags/registration.html">registration</a></li>
         <li><a href="../tags/skylight.html">skylight</a></li>
+        <li><a href="../tags/slatted-drum.html">slatted-drum</a></li>
         <li><a href="../tags/solar-ephemeris.html">solar-ephemeris</a></li>
         <li><a href="../tags/sphinx.html">sphinx</a></li>
         <li><a href="../tags/starfield.html">starfield</a></li>
         <li><a href="../tags/steel.html">steel</a></li>
         <li><a href="../tags/stencil-poche.html">stencil-poche</a></li>
+        <li><a href="../tags/structural-steel.html">structural-steel</a></li>
         <li><a href="../tags/sun-study.html">sun-study</a></li>
         <li><a href="../tags/trees.html">trees</a></li>
         <li><a href="../tags/true-north.html">true-north</a></li>
         <li><a href="../tags/v1.0.html">v1.0</a></li>
         <li><a href="../tags/v2.0.html">v2.0</a></li>
+        <li><a href="../tags/v2.1.html">v2.1</a></li>
         <li><a href="../tags/watertight.html">watertight</a></li>
         <li><a href="../tags/wavy-wall.html">wavy-wall</a></li>
         <li><a href="../tags/webgl2.html">webgl2</a></li>
@@ -365,10 +244,12 @@
         <li><a href="../categories/interiors.html">interiors</a></li>
         <li><a href="../categories/lighting.html">lighting</a></li>
         <li><a href="../categories/millwork.html">millwork</a></li>
+        <li><a href="../categories/photography.html">photography</a></li>
         <li><a href="../categories/publishing.html">publishing</a></li>
         <li><a href="../categories/rendering.html">rendering</a></li>
         <li><a href="../categories/structural-engineering.html">structural-engineering</a></li>
         <li><a href="../categories/vectors.html">vectors</a></li>
+        <li><a href="../categories/webgl2.html">webgl2</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
@@ -399,7 +280,7 @@
 
   <script src="../_static/jquery.js?v=5d32c60e"></script>
   <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../_static/documentation_options.js?v=51b770b3"></script>
+  <script src="../_static/documentation_options.js?v=20623aea"></script>
   <script src="../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../_static/js/collection_controls.js?v=aec22690"></script>

@@ -14,160 +14,35 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import json
 import math
 import shutil
 import socketserver
 import subprocess
 import threading
+import time
 import urllib.parse
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
-RENDERS_DIR = DOCS_DIR / "renders"
+RENDERS_DIR = REPO_ROOT / "docsrc" / "_static" / "renders"
+SHOTS_JSON = REPO_ROOT / "docsrc" / "_extra" / "photo_match_shots.json"
 
-PHOTO_MATCH_SHOTS = [
-    {
-        "shot": 1,
-        "name": "Campus Quad Approach & Cantilevered Bluff Aerial",
-        "photo": "photos/campus_quad_aerial.jpg",
-        "render": "renders/photo_match_01.png",
-        "width": 2048,
-        "height": 1330,
-        "tx": 14.0,
-        "ty": -45.3,
-        "tz": 2.0,
-        "yaw": 3.1225,
-        "pitch": 0.236,
-        "dist": 436.0,
-        "fov": 15.8,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 264,
-        "hour": 15.25,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 2,
-        "name": "Three-Tier Roof Hierarchy & Conical Lanterns Aerial",
-        "photo": "photos/roof_tiers_aerial.jpg",
-        "render": "renders/photo_match_02.png",
-        "width": 2048,
-        "height": 1416,
-        "tx": 0.55,
-        "ty": 0.25,
-        "tz": 4.50,
-        "yaw": -1.115,
-        "pitch": 1.525,
-        "dist": 256.0,
-        "fov": 13.8,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 11.60,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 3,
-        "name": "Level 3 Control Peninsula, Slatted Drum & Glazed Offices",
-        "photo": "photos/control_glass_wide.jpg",
-        "render": "renders/photo_match_03.png",
-        "width": 2400,
-        "height": 1200,
-        "tx": 7.43,
-        "ty": 3.67,
-        "tz": 2.77,
-        "yaw": 2.660,
-        "pitch": -0.285,
-        "dist": 8.5,
-        "fov": 53.0,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 9.5,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 5,
-        "name": "Level 3 Reading Workbench Vista Along Mezzanine Rim",
-        "photo": "drawings/mezzaninewithdictionaryweb2-crop-1550026550-1867x934.jpg",
-        "render": "renders/photo_match_05.png",
-        "width": 2400,
-        "height": 1200,
-        "tx": 4.10,
-        "ty": 11.55,
-        "tz": 0.28,
-        "yaw": 2.98,
-        "pitch": 0.08,
-        "dist": 12.1,
-        "fov": 58.0,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 9.0,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 6,
-        "name": "Mezzanine Upward View to Control Peninsula Rail, Scoop & Drum",
-        "photo": "photos/MA-121713-578-web-1400x700.jpg",
-        "render": "renders/photo_match_06.png",
-        "width": 2400,
-        "height": 1200,
-        "tx": 1.73,
-        "ty": 6.98,
-        "tz": 3.44,
-        "yaw": 2.88,
-        "pitch": -0.61,
-        "dist": 6.0,
-        "fov": 60.0,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 10.5,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 7,
-        "name": "Central Well West Stair Looking Up to Oculus & Bookwall",
-        "photo": "drawings/mezzaninestairsweb-crop-1550397981-1401x701.jpg",
-        "render": "renders/photo_match_07.png",
-        "width": 2400,
-        "height": 1200,
-        "tx": -5.32,
-        "ty": 4.58,
-        "tz": 1.38,
-        "yaw": 2.720,
-        "pitch": -0.520,
-        "dist": 8.0,
-        "fov": 58.0,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 10.0,
-        "hide": "0_Regulating_Grid",
-    },
-    {
-        "shot": 8,
-        "name": "Curved North Daylight Scoop Concave Reflector Vault",
-        "photo": "drawings/MA-121713-565web-1400x700.jpg",
-        "render": "renders/photo_match_08.png",
-        "width": 2400,
-        "height": 1200,
-        "tx": -0.08,
-        "ty": 8.0,
-        "tz": 5.6,
-        "yaw": -0.460,
-        "pitch": -0.680,
-        "dist": 7.20,
-        "fov": 68.0,
-        "shiftx": 0.0,
-        "shifty": 0.0,
-        "doy": 172,
-        "hour": 11.5,
-        "hide": "0_Regulating_Grid",
-    },
-]
+
+def load_photo_match_shots(shots_json: Path = SHOTS_JSON) -> list[dict]:
+    """Load canonical calibrated photo-match shot specifications from disk."""
+    raw = json.loads(shots_json.read_text(encoding="utf-8"))
+    out: list[dict] = []
+    for item in raw:
+        entry = dict(item)
+        p = str(entry.get("photo", "")).removeprefix("_static/")
+        entry["photo"] = p
+        out.append(entry)
+    return out
+
+
+PHOTO_MATCH_SHOTS = load_photo_match_shots()
 
 
 def fmt_ft_in(metres: float) -> str:
@@ -203,12 +78,21 @@ def build_webgl_href(s: dict, include_wh: bool = False) -> str:
     q["hour"] = s["hour"]
     q["studio"] = 1
     if include_wh:
+        q["embed"] = 1
         q["hud"] = 0
-        q["w"] = s["width"]
-        q["h"] = s["height"]
+        q["_ts"] = int(time.time())
+        w, h = _capture_dimensions(s)
+        q["w"] = w
+        q["h"] = h
     if s.get("hide"):
         q["hide"] = s["hide"]
     return "library-3d.html?" + urllib.parse.urlencode(q)
+
+
+def _capture_dimensions(s: dict, scale: float = 1.0) -> tuple[int, int]:
+    w = int(s.get("cycles_width") or min(1600, s["width"]))
+    h = int(s.get("cycles_height") or round(s["height"] * (w / max(1, s["width"]))))
+    return max(64, round(w * scale / 2.0) * 2), max(64, round(h * scale / 2.0) * 2)
 
 
 def find_browser_bin() -> str | None:
@@ -226,16 +110,27 @@ def find_browser_bin() -> str | None:
     return browser_bin
 
 
-def capture_shots(selected_shots: list[int] | None = None, overlay_dir: Path | None = None):
+def format_shot_tag(shot_id: int | str) -> str:
+    return f"{shot_id:02d}" if isinstance(shot_id, int) else str(shot_id)
+
+
+def capture_shots(
+    selected_shots: list[str] | None = None,
+    overlay_dir: Path | None = None,
+    out_dir: Path = RENDERS_DIR,
+    scale: float = 1.0,
+):
     from PIL import Image
 
     browser_bin = find_browser_bin()
     if not browser_bin:
         raise RuntimeError("No headless Chromium binary found.")
 
-    RENDERS_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     if overlay_dir is not None:
         overlay_dir.mkdir(parents=True, exist_ok=True)
+
+    sel_norm = {str(x).lstrip("0") or "0" for x in selected_shots} if selected_shots else set()
 
     class QuietHandler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, format: str, *args) -> None:
@@ -252,12 +147,15 @@ def capture_shots(selected_shots: list[int] | None = None, overlay_dir: Path | N
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
         for s in PHOTO_MATCH_SHOTS:
-            if selected_shots and s["shot"] not in selected_shots:
+            sid_str = str(s["shot"]).lstrip("0") or "0"
+            if sel_norm and sid_str not in sel_norm and str(s.get("id", "")) not in selected_shots:
                 continue
 
-            w, h = s["width"], s["height"]
-            out_file = DOCS_DIR / s["render"]
-            rel_url = build_webgl_href(s, include_wh=True)
+            tag = format_shot_tag(s["shot"])
+            w, h = _capture_dimensions(s, scale=scale)
+            out_file = out_dir / Path(s["render"]).name
+            s_scaled = dict(s, cycles_width=w, cycles_height=h)
+            rel_url = build_webgl_href(s_scaled, include_wh=True)
             url = f"http://127.0.0.1:{port}/{rel_url}"
 
             cmd = [
@@ -270,7 +168,7 @@ def capture_shots(selected_shots: list[int] | None = None, overlay_dir: Path | N
                 "--use-gl=angle",
                 "--use-angle=swiftshader",
                 f"--window-size={w},{h + 160}",
-                "--virtual-time-budget=5500",
+                "--virtual-time-budget=8000",
                 f"--screenshot={out_file}",
                 url,
             ]
@@ -282,19 +180,21 @@ def capture_shots(selected_shots: list[int] | None = None, overlay_dir: Path | N
 
             ex, ey, ez = compute_eye(s)
             print(
-                f"[Shot {s['shot']:02d}] {out_file.relative_to(REPO_ROOT)} ({w}x{h}) | "
+                f"[Shot {tag}] {out_file.relative_to(REPO_ROOT)} ({w}x{h}) | "
                 f"Eye=({ex:+.1f}, {ey:+.1f}, {ez:+.1f} m) [{fmt_ft_in(ex)}, {fmt_ft_in(ey)}, {fmt_ft_in(ez)}] | "
                 f"FOV={s['fov']}° dist={s['dist']}m"
             )
             print(f"          WebGL: {build_webgl_href(s, include_wh=False)}")
 
             if overlay_dir is not None:
-                photo_path = DOCS_DIR / s["photo"]
+                photo_path = DOCS_DIR / "_static" / s["photo"]
+                if not photo_path.is_file():
+                    photo_path = DOCS_DIR / s["photo"]
                 if photo_path.is_file():
                     p_im = Image.open(photo_path).convert("RGBA").resize((w, h), Image.Resampling.LANCZOS)
                     r_im = Image.open(out_file).convert("RGBA")
                     blend = Image.blend(p_im, r_im, 0.50)
-                    blend_path = overlay_dir / f"shot_{s['shot']:02d}_onion.png"
+                    blend_path = overlay_dir / f"shot_{tag}_onion.png"
                     blend.save(blend_path)
                     print(f"          Onion: {blend_path}")
 
@@ -303,10 +203,12 @@ def capture_shots(selected_shots: list[int] | None = None, overlay_dir: Path | N
 
 def main():
     parser = argparse.ArgumentParser(description="Capture calibrated photo-match renders")
-    parser.add_argument("--shot", type=int, action="append", help="Capture specific shot number(s) 1..8")
+    parser.add_argument("--shot", type=str, action="append", help="Capture specific shot ID(s) e.g. 1, 3, CD-13")
+    parser.add_argument("--out-dir", type=Path, default=RENDERS_DIR, help="Output directory (default: docsrc/_static/renders)")
+    parser.add_argument("--scale", type=float, default=1.0, help="Resolution scale factor (default: 1.0)")
     parser.add_argument("--overlay-dir", type=Path, help="Optional directory to write 50/50 onion-skin overlays")
     args = parser.parse_args()
-    capture_shots(args.shot, args.overlay_dir)
+    capture_shots(args.shot, args.overlay_dir, out_dir=args.out_dir, scale=args.scale)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "project": "Mount Angel Abbey Library — Structural System & Section Details",
+  "coordinate_system": "WP #3 canonical architectural feet (+X East, +Y North, +Z Up; Z=0.0 at Level 3 EL. +128'-6\")",
+  "source_drawings_dir": "docsrc/_static/drawings",
+  "source_photos_dir": "references/photos/2026-11-20_visit",
+  "details": [
+    {
+      "id": "H_COL_L2",
+      "title": "Perimeter H-Columns (Level 2 Solid Inner Closure vs. Level 3 Alcoves)",
+      "sheet": "45-s14_gm-1139x700.jpg",
+      "cross_refs": [
+        "04-a4_gm-1144x700.jpg",
+        "05-a5_gm-1145x700.jpg",
+        "06-a6_gm-1149x700.jpg",
+        "17-a17_gm-1148x700.jpg",
+        "47-s16_gm-1139x700.jpg"
+      ],
+      "crop_norm": [0.16, 0.37, 0.75, 0.61],
+      "secondary_crops": [
+        {
+          "sheet": "45-s14_gm-1139x700.jpg",
+          "crop_norm": [0.76, 0.01, 0.94, 0.70],
+          "label": "F/S14 Typical Vertical H-Column Elevation"
+        },
+        {
+          "sheet": "04-a4_gm-1144x700.jpg",
+          "crop_norm": [0.35, 0.06, 0.80, 0.36],
+          "label": "04-a4 Level 2 Plan H-Cols & Cubicle Corridor"
+        }
+      ],
+      "anchor_ft": [-13.80, 84.50, -7.00],
+      "section_plane": {
+        "normal": [0.0, 0.0, 1.0],
+        "offset_ft": -7.00
+      },
+      "camera_preset": {
+        "eye_ft": [-18.0, 72.0, -7.5],
+        "target_ft": [-13.8, 84.5, -7.0],
+        "fov_deg": 55.0
+      },
+      "photos": [
+        "stacks-lower-rooms/20261120_124259.jpg",
+        "stacks-lower-rooms/20261120_124240.jpg",
+        "stacks-lower-rooms/20261120_123357.jpg",
+        "stacks-lower-rooms/20261120_123459.jpg"
+      ],
+      "notes": "H-Columns B (WP #5), C (WP #6/#7), and D (WP #8/#9) are cast-in-place reinforced concrete piers (#8/#10 vertical bars, #4 @ 12\" ties). On Level 2 (45-s14 Row 3), inner legs extend deeper (~8'-0\") and the inner pocket is closed flush with a white plaster chase wall aligned to the enclosed frosted-glass study cubicle corridor (04-a4, ST-12). Level 3 leaves the H-pocket open as reading alcoves (with Mt. Hood window in HPier_D, ST-05)."
+    },
+    {
+      "id": "D_S16",
+      "title": "Detail D/S16: 16WF36 Transfer Saddle on Paired 18\" Round Columns",
+      "sheet": "47-s16_gm-1139x700.jpg",
+      "cross_refs": [
+        "36-s5_gm-1140x700.jpg",
+        "06-a6_gm-1149x700.jpg",
+        "46-s15_gm-1140x700.jpg"
+      ],
+      "crop_norm": [0.47, 0.27, 0.76, 0.52],
+      "secondary_crops": [
+        {
+          "sheet": "36-s5_gm-1140x700.jpg",
+          "crop_norm": [0.27, 0.04, 0.80, 0.46],
+          "label": "36-s5 Fan Roof Framing Plan (24WF68 & 16WF36 Saddles)"
+        }
+      ],
+      "anchor_ft": [28.22, 59.25, 13.20],
+      "section_plane": {
+        "normal": [0.430, 0.903, 0.0],
+        "offset_ft": 65.62
+      },
+      "camera_preset": {
+        "eye_ft": [20.5, 45.0, 11.5],
+        "target_ft": [28.22, 59.25, 13.5],
+        "fov_deg": 48.0
+      },
+      "photos": [
+        "stacks-lower-rooms/20261120_123459.jpg",
+        "stacks-lower-rooms/20261120_123551.jpg"
+      ],
+      "notes": "Transverse 16WF36 saddle beam (bottom flange EL. +141'-2 1/2\" / +12'-8 1/2\" above L3) spanning across paired 18\"Ø spiral-formed concrete columns (5'-4\" c/c on Rays B, C, D) via 2-1\"Ø x 1'-6\" anchor bolts and grout beds, carrying the continuous radial 24WF68 girder (top of steel EL. +143'-9 3/8\") completely concealed inside the 3'-11 3/4\" (1.20 m) fan roof plenum."
+    },
+    {
+      "id": "D_S17",
+      "title": "Detail D/S17: Curved Daylight Scoop Truss (L3x3 R=7'-8 5/8\") & 18WF50 Header",
+      "sheet": "48-s17_gm-1141x700.jpg",
+      "cross_refs": [
+        "13-a13_gm-1150x700.jpg",
+        "18-a18_gm-1147x700.jpg",
+        "36-s5_gm-1140x700.jpg"
+      ],
+      "crop_norm": [0.05, 0.21, 0.67, 0.65],
+      "secondary_crops": [
+        {
+          "sheet": "18-a18_gm-1147x700.jpg",
+          "crop_norm": [0.41, 0.43, 0.94, 0.98],
+          "label": "18-a18 Section 4 Skylight Detail"
+        },
+        {
+          "sheet": "48-s17_gm-1141x700.jpg",
+          "crop_norm": [0.05, 0.00, 0.65, 0.23],
+          "label": "48-s17 Details A, B, C Header Beam Connections"
+        }
+      ],
+      "anchor_ft": [16.55, 34.76, 16.00],
+      "section_plane": {
+        "normal": [0.903, -0.430, 0.0],
+        "offset_ft": 0.0
+      },
+      "camera_preset": {
+        "eye_ft": [3.5, 29.0, 9.5],
+        "target_ft": [16.55, 34.76, 16.5],
+        "fov_deg": 55.0
+      },
+      "photos": [
+        "reference-area/20261120_123037.jpg",
+        "mezzanine/20261120_123521.jpg",
+        "mezzanine/20261120_124107.jpg",
+        "stacks-lower-rooms/20261120_124515.jpg"
+      ],
+      "notes": "Radial curved scoop trusses with L4x3x5/16 straight 19.5° upper chord, rolled concave L3x3x5/16 (R = 7'-8 5/8\") lower chord supporting R = 7'-4\" lath-and-plaster reflector vault, 6C10.5 ties, splayed north L5x3x5/16 glazing V-trusses (52.4° glass slope), and 18WF50/24WF68 radial header beams bearing on Well_1/2/3 via Detail A/S17 triangular welded haunches."
+    },
+    {
+      "id": "F_G_S17",
+      "title": "Details F & G/S17: Inner 24WF68 Ring & Cantilevered 8WF17 Eave Rafters",
+      "sheet": "48-s17_gm-1141x700.jpg",
+      "cross_refs": [
+        "36-s5_gm-1140x700.jpg",
+        "17-a17_gm-1148x700.jpg",
+        "18-a18_gm-1147x700.jpg"
+      ],
+      "crop_norm": [0.65, 0.22, 0.95, 0.72],
+      "secondary_crops": [
+        {
+          "sheet": "17-a17_gm-1148x700.jpg",
+          "crop_norm": [0.66, 0.00, 0.94, 0.40],
+          "label": "17-a17 Section 1 North Wall Upper Clerestory & Eave"
+        }
+      ],
+      "anchor_ft": [36.50, 77.50, 15.20],
+      "section_plane": {
+        "normal": [0.903, -0.430, 0.0],
+        "offset_ft": 0.0
+      },
+      "camera_preset": {
+        "eye_ft": [22.0, 68.0, 12.0],
+        "target_ft": [36.5, 77.5, 15.2],
+        "fov_deg": 52.0
+      },
+      "photos": [
+        "exterior/20261120_134842.jpg",
+        "exterior/20261120_134855.jpg",
+        "stacks-lower-rooms/20261120_123407.jpg"
+      ],
+      "notes": "Detail F/S17 specifies the moment/shear splice of the inner 4-facet polygonal 24WF68 chordal ring (bottom flange tie plate 1\"x8\"x1'-2\") into radial 24WF68 girders. Detail G/S17 specifies the sloped 8WF17 cantilevered eave rafters bracing the raised +10\" outer north 21WF96 edge beam (T.O. steel EL. +144'-7 3/8\") above the Level 3 clerestory fascia."
+    },
+    {
+      "id": "A7_S16",
+      "title": "Detail A7/S16: Circular Conical Roof Skylight Steel Trimmer Framing",
+      "sheet": "47-s16_gm-1139x700.jpg",
+      "cross_refs": [
+        "36-s5_gm-1140x700.jpg",
+        "07-a7_gm-1145x700.jpg",
+        "10-a10_gm-1145x700.jpg"
+      ],
+      "crop_norm": [0.44, 0.13, 0.77, 0.28],
+      "secondary_crops": [
+        {
+          "sheet": "36-s5_gm-1140x700.jpg",
+          "crop_norm": [0.24, 0.48, 0.62, 0.85],
+          "label": "36-s5 South Wing Roof Framing & Circular Skylight Openings"
+        }
+      ],
+      "anchor_ft": [-10.80, 8.80, 13.50],
+      "section_plane": {
+        "normal": [0.0, 0.0, 1.0],
+        "offset_ft": 13.50
+      },
+      "camera_preset": {
+        "eye_ft": [-18.0, -4.0, 16.5],
+        "target_ft": [-10.8, 8.8, 13.5],
+        "fov_deg": 50.0
+      },
+      "photos": [
+        "control-desk-entrance/20261120_121735.jpg",
+        "reference-area/20261120_123117.jpg",
+        "reference-area/20261120_123003.jpg"
+      ],
+      "notes": "Metal-deck opening trimmer assembly for the 14 conical roof skylight lanterns (4'-4\" nominal diameter): 4I7.7 / channel headers framing between 8'-0\" o.c. South Wing roof joists (16WF40 / 16WF36 / 14B22) with curved steel collar plates and continuous 3-1/2\"x3-1/2\"x3/8\" wall ledger angle."
+    },
+    {
+      "id": "AUD_S5",
+      "title": "Auditorium 327 Clear-Span 21WF68 Roof Girders & Clerestory Framing",
+      "sheet": "36-s5_gm-1140x700.jpg",
+      "cross_refs": [
+        "13-a13_gm-1150x700.jpg",
+        "42-s11_gm-1143x700.jpg",
+        "47-s16_gm-1139x700.jpg"
+      ],
+      "crop_norm": [0.53, 0.59, 0.79, 0.94],
+      "secondary_crops": [
+        {
+          "sheet": "13-a13_gm-1150x700.jpg",
+          "crop_norm": [0.11, 0.06, 0.42, 0.34],
+          "label": "13-a13 Section B-B Rare Book Vault & Auditorium Roof"
+        },
+        {
+          "sheet": "42-s11_gm-1143x700.jpg",
+          "crop_norm": [0.50, 0.00, 0.94, 0.20],
+          "label": "42-s11 Details D, E, F Auditorium / Rare Book Wall Elevations"
+        }
+      ],
+      "anchor_ft": [40.80, -41.00, 17.00],
+      "section_plane": {
+        "normal": [1.0, 0.0, 0.0],
+        "offset_ft": 40.80
+      },
+      "camera_preset": {
+        "eye_ft": [24.0, -55.0, 22.0],
+        "target_ft": [40.8, -41.0, 16.5],
+        "fov_deg": 55.0
+      },
+      "photos": [
+        "auditorium/20261120_121314.jpg",
+        "auditorium/20261120_121316.jpg",
+        "auditorium/20261120_121353.jpg",
+        "exterior/20261120_131335.jpg",
+        "exterior/20261120_131442.jpg"
+      ],
+      "notes": "Five clear-span 21WF68 wide-flange steel roof girders (~39'-6\" N–S span at 8'-0\" o.c., T.O. steel EL. +146'-1\") spanning column-free over Auditorium 327 between the Grid 4 reinforced concrete wall and Grid 1 South wall, with metal roof deck, 16WF36 clerestory spandrels, and suspended slatted-wood acoustic canopy below."
+    },
+    {
+      "id": "CANOPY_S18",
+      "title": "South Entry Canopy (17'-0\" x 16'-6\" Steel Grid) & Cruciform Pergola Columns",
+      "sheet": "49-s18_gm-1140x700.jpg",
+      "cross_refs": [
+        "28-a27_gm-1130x700.jpg",
+        "12-a12_gm-1143x700.jpg"
+      ],
+      "crop_norm": [0.03, 0.00, 0.44, 0.89],
+      "secondary_crops": [
+        {
+          "sheet": "28-a27_gm-1130x700.jpg",
+          "crop_norm": [0.04, 0.48, 0.62, 0.99],
+          "label": "28-a27 Entry Canopy Plan & Cruciform Timber-Stave Column Details"
+        }
+      ],
+      "anchor_ft": [-9.00, -59.50, 10.50],
+      "section_plane": {
+        "normal": [0.0, 0.0, 1.0],
+        "offset_ft": 10.50
+      },
+      "camera_preset": {
+        "eye_ft": [-22.0, -78.0, 6.0],
+        "target_ft": [-9.0, -59.5, 10.0],
+        "fov_deg": 55.0
+      },
+      "photos": [
+        "exterior/20261120_131453.jpg",
+        "exterior/20261120_131502.jpg",
+        "exterior/20261120_131511.jpg",
+        "exterior/20261120_131516.jpg"
+      ],
+      "notes": "Sheet 49-s18 specifies a 2x2 grid (17'-0\" E–W x 16'-6\" N–S) of 5\"Ø standard pipe columns (doubling as internal roof drains) supporting twin 8C18.75 steel channel girders, 8C8.5 joists, and a 10C15.3 perimeter fascia channel enclosing the white egg-crate soffit (EX-10). Flanking open pergolas use pure welded cruciform steel-plate posts clad in 4 beveled timber staves stopping ~10\" above square concrete pads (EX-12/13)."
+    },
+    {
+      "id": "SUB_S2S4",
+      "title": "Reinforced Concrete Substructure (Caissons, Grade Beams, Slabs & Stairs)",
+      "sheet": "37-s6_gm-1142x700.jpg",
+      "cross_refs": [
+        "33-s2_gm-1142x700.jpg",
+        "34-s3_gm-1139x700.jpg",
+        "35-s4_gm-1140x700.jpg",
+        "38-s7_gm-1142x700.jpg",
+        "39-s8-1_gm.jpg",
+        "40-s9_gm-1144x700.jpg",
+        "41-s10_gm-1142x700.jpg",
+        "44-s13_gm-1141x700.jpg"
+      ],
+      "crop_norm": [0.03, 0.00, 0.94, 0.50],
+      "secondary_crops": [
+        {
+          "sheet": "33-s2_gm-1142x700.jpg",
+          "crop_norm": [0.15, 0.05, 0.87, 0.85],
+          "label": "33-s2 Level 1 Framing & Caisson Foundation Plan"
+        },
+        {
+          "sheet": "35-s4_gm-1140x700.jpg",
+          "crop_norm": [0.14, 0.06, 0.86, 0.92],
+          "label": "35-s4 Level 3 Concrete Framing Plan (150 psf Radial Girders/Beams)"
+        },
+        {
+          "sheet": "44-s13_gm-1141x700.jpg",
+          "crop_norm": [0.05, 0.00, 0.94, 0.49],
+          "label": "44-s13 Monolithic Concrete Stairs No. 1 & No. 2"
+        }
+      ],
+      "anchor_ft": [-5.70, 34.54, -28.50],
+      "section_plane": {
+        "normal": [0.0, 1.0, 0.0],
+        "offset_ft": 34.54
+      },
+      "camera_preset": {
+        "eye_ft": [-45.0, 95.0, -18.0],
+        "target_ft": [0.0, 35.0, -24.0],
+        "fov_deg": 55.0
+      },
+      "photos": [
+        "exterior/20261120_134842.jpg",
+        "exterior/20261120_131310.jpg",
+        "mezzanine/20261120_123922.jpg",
+        "mezzanine/20261120_123948.jpg"
+      ],
+      "notes": "Cast-in-place reinforced concrete substructure (4,000 psi Class A / 3,000 psi Class B): belled drilled caissons on north hillside slope, deep grade beams and spread footings along South Wing, 5-sided Level 1 core retaining wall, 150 psf radial stack slabs (6-1/2\" typical slab on G2.x/B2.x and G3.x/B3.x girders/beams), and monolithic reinforced-concrete switchback stairs (Stairs 1, 2, 4, 5)."
+    }
+  ]
+}

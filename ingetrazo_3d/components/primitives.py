@@ -46,6 +46,7 @@ MATERIALS: dict[str, dict] = {
     "white_soffit": {"color": (0.92, 0.91, 0.88), "roughness": 0.75, "metallic": 0.02},
     "white_column": {"color": (0.93, 0.92, 0.89), "roughness": 0.58, "metallic": 0.06},
     "steel_pier": {"color": (0.22, 0.23, 0.25), "roughness": 0.46, "metallic": 0.72},
+    "structural_steel": {"color": (0.24, 0.34, 0.46), "roughness": 0.42, "metallic": 0.80},
     "floor_oatmeal": {"color": (0.71, 0.67, 0.60), "roughness": 0.80, "metallic": 0.03},
     "floor_lobby": {"color": (0.62, 0.58, 0.53), "roughness": 0.76, "metallic": 0.04},
     "floor_lobby_tile": {"color": (0.30, 0.25, 0.22), "roughness": 0.62, "metallic": 0.06},
@@ -94,6 +95,11 @@ MATERIALS: dict[str, dict] = {
 def as_concrete(mat: dict) -> dict:
     """Return a copy of material attributes tagged as primary cast-in-place concrete structure."""
     return {**mat, "concrete_struct": True}
+
+
+def as_steel(mat: dict) -> dict:
+    """Return a copy of material attributes tagged as primary ASTM A36 structural steel."""
+    return {**mat, "steel_struct": True}
 
 
 
@@ -1475,10 +1481,12 @@ def add_aalto_door_pull_ft(
             dw = r * math.sin(ang)
             ring0.append(_pt(uc + du, v0, wc + dw))
             ring1.append(_pt(uc + du, v1, wc + dw))
+        c0 = _pt(uc, v0, wc)
         c1 = _pt(uc, v1, wc)
         for k in range(sides):
             kn = (k + 1) % sides
             _q(ring0[k], ring1[k], ring1[kn], ring0[kn], mat)
+            _t(c0, ring0[k], ring0[kn], mat)
             _t(c1, ring1[kn], ring1[k], mat)
 
     # 1. Flat vertical mounting flange on dark-bronze stile + 3 domed mounting screws
@@ -1712,6 +1720,198 @@ def add_artek_chair_69(
 
     if not _baking_proto:
         mark_web_instance(mesh, start_idx, "artek_chair_69", cx, cy, z_floor_m, math.radians(facing_deg))
+
+
+def _add_extruded_section_3d_ft(
+    mesh,
+    profile_2d_ft: list[tuple[float, float]],
+    p0_ft: tuple[float, float, float],
+    p1_ft: tuple[float, float, float],
+    attrs: dict,
+    up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0),
+) -> None:
+    """
+    Extrude a closed 2D cross-section (`(u_ft, v_ft)` in local right/up feet)
+    strictly watertight (2-manifold, `unpaired = 0`) along the 3D segment `p0_ft -> p1_ft`.
+    """
+    p0 = (m_ft(p0_ft[0]), m_ft(p0_ft[1]), m_ft(p0_ft[2]))
+    p1 = (m_ft(p1_ft[0]), m_ft(p1_ft[1]), m_ft(p1_ft[2]))
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    seg_len = math.sqrt(dx * dx + dy * dy + dz * dz)
+    if seg_len < 1e-5:
+        return
+    fx, fy, fz = dx / seg_len, dy / seg_len, dz / seg_len
+
+    ux, uy, uz = up_vec
+    ul = math.sqrt(ux * ux + uy * uy + uz * uz)
+    if ul < 1e-6:
+        ux, uy, uz = 0.0, 0.0, 1.0
+    else:
+        ux, uy, uz = ux / ul, uy / ul, uz / ul
+
+    # right = fwd x up; if nearly collinear, fall back to +X world reference
+    rx = fy * uz - fz * uy
+    ry = fz * ux - fx * uz
+    rz = fx * uy - fy * ux
+    rl = math.sqrt(rx * rx + ry * ry + rz * rz)
+    if rl < 1e-4:
+        ux, uy, uz = 1.0, 0.0, 0.0
+        rx = fy * uz - fz * uy
+        ry = fz * ux - fx * uz
+        rz = fx * uy - fy * ux
+        rl = math.sqrt(rx * rx + ry * ry + rz * rz)
+    rx, ry, rz = rx / rl, ry / rl, rz / rl
+
+    # Orthonormal local up = right x fwd so (right, up, fwd) is strictly right-handed
+    vx = ry * fz - rz * fy
+    vy = rz * fx - rx * fz
+    vz = rx * fy - ry * fx
+
+    prof_m = [(m_ft(u), m_ft(v)) for u, v in profile_2d_ft]
+    ccw_pts, tris = triangulate_polygon_2d(prof_m)
+    if len(ccw_pts) < 3 or not tris:
+        return
+
+    ring0: list[tuple[float, float, float]] = []
+    ring1: list[tuple[float, float, float]] = []
+    for u_m, v_m in ccw_pts:
+        ox = u_m * rx + v_m * vx
+        oy = u_m * ry + v_m * vy
+        oz = u_m * rz + v_m * vz
+        ring0.append((p0[0] + ox, p0[1] + oy, p0[2] + oz))
+        ring1.append((p1[0] + ox, p1[1] + oy, p1[2] + oz))
+
+    for i0, i1, i2 in tris:
+        add_tri(mesh, ring0[i0], ring0[i2], ring0[i1], attrs)  # start cap (-fwd)
+        add_tri(mesh, ring1[i0], ring1[i1], ring1[i2], attrs)  # end cap (+fwd)
+
+    n = len(ccw_pts)
+    for i in range(n):
+        j = (i + 1) % n
+        add_quad(mesh, ring0[i], ring0[j], ring1[j], ring1[i], attrs)
+
+
+def add_wide_flange_beam_ft(
+    mesh,
+    p0_ft: tuple[float, float, float],
+    p1_ft: tuple[float, float, float],
+    depth_in: float,
+    flange_w_in: float,
+    web_t_in: float,
+    flange_t_in: float,
+    attrs: dict,
+    *,
+    up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0),
+    top_align: bool = False,
+) -> None:
+    """Build a watertight 12-vertex AISC wide-flange (WF / I) structural steel beam along `p0_ft -> p1_ft`."""
+    d = depth_in / 12.0
+    bf = flange_w_in / 12.0
+    tw = max(0.015, web_t_in / 12.0)
+    tf = max(0.02, min(d * 0.42, flange_t_in / 12.0))
+    hw = bf * 0.5
+    htw = tw * 0.5
+    v_top = 0.0 if top_align else d * 0.5
+    v_bot = -d if top_align else -d * 0.5
+    profile = [
+        (-hw, v_bot),
+        (hw, v_bot),
+        (hw, v_bot + tf),
+        (htw, v_bot + tf),
+        (htw, v_top - tf),
+        (hw, v_top - tf),
+        (hw, v_top),
+        (-hw, v_top),
+        (-hw, v_top - tf),
+        (-htw, v_top - tf),
+        (-htw, v_bot + tf),
+        (-hw, v_bot + tf),
+    ]
+    _add_extruded_section_3d_ft(mesh, profile, p0_ft, p1_ft, attrs, up_vec=up_vec)
+
+
+def add_steel_channel_ft(
+    mesh,
+    p0_ft: tuple[float, float, float],
+    p1_ft: tuple[float, float, float],
+    depth_in: float,
+    flange_w_in: float,
+    web_t_in: float,
+    flange_t_in: float,
+    attrs: dict,
+    *,
+    up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0),
+    flip_x: bool = False,
+    top_align: bool = False,
+) -> None:
+    """Build a watertight 8-vertex AISC structural steel channel (C-section) along `p0_ft -> p1_ft`."""
+    d = depth_in / 12.0
+    bf = flange_w_in / 12.0
+    tw = max(0.015, web_t_in / 12.0)
+    tf = max(0.02, min(d * 0.42, flange_t_in / 12.0))
+    hw = bf * 0.5
+    v_top = 0.0 if top_align else d * 0.5
+    v_bot = -d if top_align else -d * 0.5
+    profile = [
+        (-hw, v_bot),
+        (hw, v_bot),
+        (hw, v_bot + tf),
+        (-hw + tw, v_bot + tf),
+        (-hw + tw, v_top - tf),
+        (hw, v_top - tf),
+        (hw, v_top),
+        (-hw, v_top),
+    ]
+    if flip_x:
+        profile = [(-u, v) for u, v in reversed(profile)]
+    _add_extruded_section_3d_ft(mesh, profile, p0_ft, p1_ft, attrs, up_vec=up_vec)
+
+
+def add_steel_angle_ft(
+    mesh,
+    p0_ft: tuple[float, float, float],
+    p1_ft: tuple[float, float, float],
+    leg_v_in: float,
+    leg_h_in: float,
+    thick_in: float,
+    attrs: dict,
+    *,
+    up_vec: tuple[float, float, float] = (0.0, 0.0, 1.0),
+    flip_x: bool = False,
+    flip_y: bool = False,
+) -> None:
+    """Build a watertight 6-vertex AISC structural steel L-angle along `p0_ft -> p1_ft`."""
+    lv = leg_v_in / 12.0
+    lh = leg_h_in / 12.0
+    t = max(0.015, min(min(lv, lh) * 0.45, thick_in / 12.0))
+    u0 = -lh * 0.5
+    v0 = -lv * 0.5
+    profile = [
+        (u0, v0),
+        (u0 + lh, v0),
+        (u0 + lh, v0 + t),
+        (u0 + t, v0 + t),
+        (u0 + t, v0 + lv),
+        (u0, v0 + lv),
+    ]
+    if flip_x:
+        profile = [(-u, v) for u, v in reversed(profile)]
+    if flip_y:
+        profile = [(u, -v) for u, v in reversed(profile)]
+    _add_extruded_section_3d_ft(mesh, profile, p0_ft, p1_ft, attrs, up_vec=up_vec)
+
+
+def add_steel_pipe_col_ft(
+    mesh,
+    pt_ft: tuple[float, float],
+    outer_diam_in: float,
+    z0_m: float,
+    z1_m: float,
+    attrs: dict,
+    sides: int = 12,
+) -> None:
+    """Build a watertight vertical round steel pipe column (`outer_diam_in` inches)."""
+    add_cylinder_ft(mesh, pt_ft, outer_diam_in / 24.0, z0_m, z1_m, attrs, sides=sides)
 
 
 def build_component_prototypes() -> dict[str, object]:

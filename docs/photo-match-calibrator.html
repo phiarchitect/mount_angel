@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo-Match Calibrator · Mount Angel Abbey Library (Alvar Aalto, 1970)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #19202d;
+      --border: #283244;
+      --gold: #e6b25c;
+      --cyan: #6ec4e8;
+      --green: #6cc882;
+      --rose: #f472b6;
+      --text: #eef1f6;
+      --muted: #93a0b4;
+      --mono: ui-monospace, "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Fira Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    .app {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: 1fr 370px;
+      height: 100vh;
+    }
+
+    /* Top Header */
+    header {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 9px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-bar { width: 4px; height: 26px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+    .brand h1 { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+    .brand p { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hdr-btn, .hdr-link {
+      font-family: var(--mono); font-size: 0.74rem; padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      text-decoration: none; cursor: pointer; transition: 140ms; white-space: nowrap;
+    }
+    .hdr-btn:hover, .hdr-link:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hdr-btn.primary { border-color: rgba(230,178,92,0.55); background: rgba(230,178,92,0.14); color: var(--gold); }
+    .hdr-btn.primary:hover { background: rgba(230,178,92,0.24); }
+    .hdr-btn.good { border-color: rgba(108,200,130,0.55); background: rgba(108,200,130,0.12); color: var(--green); }
+
+    /* Shot Selector Strip */
+    .shot-bar {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 7px; padding: 8px 18px;
+      background: #0f131b; border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: thin;
+    }
+    .shot-group-lbl {
+      font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); padding: 0 4px; flex-shrink: 0;
+    }
+    .shot-chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); font-family: var(--mono); font-size: 0.73rem;
+      cursor: pointer; transition: 140ms; white-space: nowrap;
+    }
+    .shot-chip:hover { border-color: #4b5a75; color: var(--text); }
+    .shot-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(230,178,92,0.13); }
+    .shot-chip.visit.active { border-color: var(--cyan); color: var(--cyan); background: rgba(110,196,232,0.13); }
+    .shot-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: none; }
+    .shot-chip.dirty .dot { display: inline-block; }
+
+    /* Main Stage Area */
+    .stage-wrap {
+      position: relative; display: flex; flex-direction: column;
+      background: radial-gradient(circle at center, #141a24 0%, #090c11 100%);
+      overflow: hidden; min-width: 0; min-height: 0;
+    }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 7px 14px; background: rgba(19,24,34,0.92); border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.72rem;
+    }
+    .mode-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--muted); font-family: var(--mono); font-size: 0.71rem;
+      cursor: pointer; transition: 120ms;
+    }
+    .pill:hover { color: var(--text); border-color: #4b5a75; }
+    .pill.active { color: var(--gold); border-color: var(--gold); background: rgba(230,178,92,0.14); }
+    .pill.cyan.active { color: var(--cyan); border-color: var(--cyan); background: rgba(110,196,232,0.14); }
+
+    .stage-canvas-host {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 12px; min-height: 0; min-width: 0;
+    }
+    .aspect-box {
+      position: relative; background: #05070a; border: 1px solid #303b50;
+      border-radius: 6px; overflow: hidden; box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      width: 800px; height: 400px;
+    }
+    #glFrameWrap {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform-origin: center center;
+    }
+    #glFrame {
+      width: 100%; height: 100%; border: 0; display: block; background: #0c1018;
+    }
+    #photoLayer {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    #refPhoto {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: fill; transform-origin: center center;
+      opacity: 0.45; user-select: none; -webkit-user-drag: none;
+    }
+    #wipeLine {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--gold); box-shadow: 0 0 10px rgba(0,0,0,0.9);
+      pointer-events: auto; cursor: ew-resize; display: none; z-index: 6;
+    }
+    #wipeHandle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      padding: 4px 7px; border-radius: 99px; background: var(--gold); color: #11151d;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    #guideSvg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 5; display: none;
+    }
+    .stage-status {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 6px 14px; background: rgba(15,19,27,0.95); border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+    }
+    .badge-aspect { color: var(--cyan); font-weight: 600; }
+
+    /* Right Calibration Sidebar */
+    aside.controls {
+      background: var(--panel); border-left: 1px solid var(--border);
+      overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .section-card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px;
+    }
+    .sec-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; font-family: var(--mono); font-size: 0.71rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold);
+    }
+    .sec-sub { font-size: 0.66rem; color: var(--muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .ctrl-row { display: grid; grid-template-columns: 74px 1fr 66px; align-items: center; gap: 7px; margin-bottom: 6px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-row label { font-family: var(--mono); font-size: 0.71rem; color: var(--text); }
+    .ctrl-row input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .ctrl-row.cyan input[type="range"] { accent-color: var(--cyan); }
+    .ctrl-row input[type="number"], .ctrl-select {
+      width: 100%; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--border);
+      background: #0d1119; color: var(--text); font-family: var(--mono); font-size: 0.71rem;
+      text-align: right;
+    }
+    .ctrl-select { text-align: left; padding: 5px 7px; }
+    .row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .row-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .toggle-btn {
+      padding: 5px 7px; border-radius: 6px; border: 1px solid var(--border);
+      background: #0f141d; color: var(--muted); font-family: var(--mono); font-size: 0.7rem;
+      cursor: pointer; text-align: center;
+    }
+    .toggle-btn.on { border-color: var(--green); color: var(--green); background: rgba(108,200,130,0.12); }
+
+    .nudge-help {
+      font-family: var(--mono); font-size: 0.67rem; color: var(--muted); line-height: 1.5;
+    }
+    kbd {
+      display: inline-block; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border);
+      background: #0d1119; color: var(--text); font-family: var(--mono); font-size: 0.65rem;
+    }
+    pre.export-preview {
+      margin-top: 6px; padding: 8px; border-radius: 6px; background: #0a0d13;
+      border: 1px solid var(--border); color: #cbd5e1; font-family: var(--mono); font-size: 0.66rem;
+      max-height: 145px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+    }
+    .toast {
+      position: fixed; bottom: 16px; right: 390px; padding: 8px 13px; border-radius: 7px;
+      background: #141d29; border: 1px solid var(--gold); color: var(--gold);
+      font-family: var(--mono); font-size: 0.74rem; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none; transition: opacity 180ms; z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Interactive Plan View Widget */
+    .plan-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      margin-bottom: 7px; flex-wrap: wrap;
+    }
+    .plan-pills { display: flex; gap: 4px; }
+    .plan-pill {
+      padding: 3px 7px; border-radius: 5px; border: 1px solid var(--border);
+      background: #0d121b; color: var(--muted); font-family: var(--mono); font-size: 0.67rem;
+      cursor: pointer; transition: 120ms;
+    }
+    .plan-pill:hover { color: var(--text); border-color: #4b5a75; }
+    .plan-pill.active { color: var(--cyan); border-color: var(--cyan); background: rgba(110,196,232,0.14); }
+    .plan-stage {
+      position: relative; width: 100%; height: 240px; border-radius: 6px;
+      border: 1px solid var(--border); background: #070a0f; overflow: hidden;
+      touch-action: none; transition: height 180ms ease;
+    }
+    .plan-stage.expanded { height: 370px; }
+    #planSvg { width: 100%; height: 100%; display: block; cursor: grab; }
+    #planSvg.panning { cursor: grabbing; }
+    .plan-handle { cursor: grab; }
+    .plan-handle:active { cursor: grabbing; }
+    .plan-readout {
+      margin-top: 6px; font-family: var(--mono); font-size: 0.65rem;
+      color: var(--muted); line-height: 1.45;
+    }
+    .plan-readout .c-eye { color: var(--cyan); }
+    .plan-readout .c-tgt { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <!-- SVG filter matrix for live Kelvin + Magenta/Green Tint preview matching Blender white balance -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="wbFilter" color-interpolation-filters="sRGB">
+        <feColorMatrix id="wbMatrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-bar"></div>
+        <div>
+          <h1>Photo-Match Calibrator</h1>
+          <p id="activeShotSubtitle">Mount Angel Abbey Library · Live WebGL2 Optical &amp; Color Calibration</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <label class="hdr-btn" for="customPhotoInput" title="Load a local reference photograph">+ Load Photo</label>
+        <input id="customPhotoInput" type="file" accept="image/*" style="display:none;" />
+        <button id="copyShotBtn" class="hdr-btn primary" type="button">Copy Shot JSON</button>
+        <button id="copyAllBtn" class="hdr-btn good" type="button">Copy All Shots</button>
+        <button id="copyCliBtn" class="hdr-btn" type="button">Copy Cycles CLI</button>
+        <button id="reloadLatestBtn" class="hdr-btn" type="button" title="Reload latest photo_match_shots.json and uncached 3D geometry">Reload Latest</button>
+        <button id="resetShotBtn" class="hdr-btn" type="button">Reset Shot</button>
+        <a class="hdr-link" href="library-3d.html">3D Viewer</a>
+        <a class="hdr-link" href="gallery/photo-compare.html">Gallery</a>
+      </div>
+    </header>
+
+    <div class="shot-bar" id="shotBar"></div>
+
+    <main class="stage-wrap">
+      <div class="stage-toolbar">
+        <div class="mode-group">
+          <span style="color:var(--muted);">Overlay:</span>
+          <button type="button" class="pill active" data-overlay="opacity">Opacity</button>
+          <button type="button" class="pill" data-overlay="wipe">Split Wipe</button>
+          <button type="button" class="pill" data-overlay="diff">Difference</button>
+          <button type="button" class="pill" data-overlay="screen">Screen</button>
+          <button type="button" class="pill" data-overlay="model">Model Only</button>
+        </div>
+        <div class="mode-group">
+          <label style="color:var(--muted);" for="opacitySlider">Photo %</label>
+          <input id="opacitySlider" type="range" min="0" max="100" step="1" value="48" style="width:92px;accent-color:#e6b25c;" />
+          <span id="opacityVal" style="min-width:34px;color:var(--gold);">48%</span>
+          <button type="button" id="flickerBtn" class="pill cyan" title="Toggle photo on/off quickly (Space)">Flicker [Space]</button>
+          <button type="button" id="plumbBtn" class="pill cyan" title="Toggle optical center & plumb grid overlay">Plumb Grid</button>
+        </div>
+      </div>
+
+      <div class="stage-canvas-host" id="stageHost">
+        <div class="aspect-box" id="aspectBox">
+          <div id="glFrameWrap">
+            <iframe id="glFrame" title="Mount Angel WebGL2 Calibration Viewport"></iframe>
+          </div>
+          <div id="photoLayer">
+            <img id="refPhoto" alt="Reference Photograph Overlay" />
+          </div>
+          <svg id="guideSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(110,196,232,0.55)" stroke-width="0.22" stroke-dasharray="1.4 1.2" />
+            <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(110,196,232,0.55)" stroke-width="0.22" stroke-dasharray="1.4 1.2" />
+            <line x1="25" y1="0" x2="25" y2="100" stroke="rgba(230,178,92,0.28)" stroke-width="0.16" />
+            <line x1="75" y1="0" x2="75" y2="100" stroke="rgba(230,178,92,0.28)" stroke-width="0.16" />
+            <line x1="0" y1="33.33" x2="100" y2="33.33" stroke="rgba(230,178,92,0.28)" stroke-width="0.16" />
+            <line x1="0" y1="66.67" x2="100" y2="66.67" stroke="rgba(230,178,92,0.28)" stroke-width="0.16" />
+            <circle cx="50" cy="50" r="1.4" fill="none" stroke="rgba(230,178,92,0.85)" stroke-width="0.25" />
+          </svg>
+          <div id="wipeLine"><span id="wipeHandle">&#8644; 50%</span></div>
+        </div>
+      </div>
+
+      <div class="stage-status">
+        <div>
+          Aspect <span class="badge-aspect" id="aspectBadge">2400×1200 (2.000:1)</span>
+          &middot; Eye <span id="eyeReadout">(0.00, 0.00, 0.00) m</span>
+          &middot; <span id="sceneSyncBadge" style="color:var(--gold);">Loading WebGL2 scene...</span>
+        </div>
+        <div>Drag directly on canvas to Orbit &middot; Right/Shift+Drag Pan &middot; Scroll Zoom</div>
+      </div>
+    </main>
+
+    <aside class="controls">
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>Plan View &middot; Eye &amp; Target</span>
+          <span class="sec-sub">Drag Pins &middot; Shift = Both</span>
+        </div>
+        <div class="plan-toolbar">
+          <div class="plan-pills" id="planPills">
+            <button type="button" class="plan-pill active" data-plan="L3">L3</button>
+            <button type="button" class="plan-pill" data-plan="L2">L2</button>
+            <button type="button" class="plan-pill" data-plan="L1">L1</button>
+            <button type="button" class="plan-pill" data-plan="SITE">Site</button>
+          </div>
+          <div class="plan-pills">
+            <button type="button" class="plan-pill" id="planFitBtn" title="Center plan view around Eye & Target">Fit</button>
+            <button type="button" class="plan-pill" id="planExpandBtn" title="Toggle taller plan viewport">Expand</button>
+          </div>
+        </div>
+        <div class="plan-stage" id="planStage">
+          <svg id="planSvg" viewBox="120 40 900 620" preserveAspectRatio="xMidYMid meet">
+            <image id="planBgImg" x="0" y="0" width="1145" height="700" opacity="0.42" />
+            <g id="siteGridLayer" style="display:none;"></g>
+            <g id="planVecLayer" opacity="0.9"></g>
+            <polygon id="planFovCone" fill="rgba(110,196,232,0.16)" stroke="rgba(110,196,232,0.55)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" />
+            <line id="planSightLine" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
+            <g id="planTargetPin" class="plan-handle">
+              <circle r="14" fill="transparent" />
+              <circle r="5.5" fill="rgba(230,178,92,0.32)" stroke="#e6b25c" stroke-width="2" vector-effect="non-scaling-stroke" />
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#e6b25c" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#e6b25c" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+              <text id="planTargetLbl" x="9" y="-6" fill="#e6b25c" font-size="11" font-family="ui-monospace, monospace" font-weight="700" paint-order="stroke" stroke="#070a0f" stroke-width="3">TGT</text>
+            </g>
+            <g id="planEyePin" class="plan-handle">
+              <circle r="16" fill="transparent" />
+              <circle r="6.5" fill="#6ec4e8" fill-opacity="0.35" stroke="#6ec4e8" stroke-width="2.2" vector-effect="non-scaling-stroke" />
+              <circle r="2.2" fill="#ffffff" />
+              <text id="planEyeLbl" x="10" y="4" fill="#6ec4e8" font-size="11" font-family="ui-monospace, monospace" font-weight="700" paint-order="stroke" stroke="#070a0f" stroke-width="3">EYE</text>
+            </g>
+          </svg>
+        </div>
+        <div class="plan-readout" id="planReadout">
+          <span class="c-eye">Eye:</span> (0.00, 0.00, 0.00) m &middot; <span class="c-tgt">Tgt:</span> (0.00, 0.00, 0.00) m
+        </div>
+        <div class="ctrl-row cyan" style="margin-top:6px;">
+          <label for="eyeZSlider">Eye Z (m)</label>
+          <input id="eyeZSlider" type="range" min="-12" max="260" step="0.02" />
+          <input id="eyeZNum" type="number" step="0.02" />
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>Camera Target (meters)</span>
+          <span class="sec-sub">WP #3 Origin</span>
+        </div>
+        <div class="ctrl-row">
+          <label for="txSlider">Target X</label>
+          <input id="txSlider" type="range" min="-60" max="60" step="0.02" />
+          <input id="txNum" type="number" step="0.02" />
+        </div>
+        <div class="ctrl-row">
+          <label for="tySlider">Target Y</label>
+          <input id="tySlider" type="range" min="-120" max="80" step="0.02" />
+          <input id="tyNum" type="number" step="0.02" />
+        </div>
+        <div class="ctrl-row">
+          <label for="tzSlider">Target Z</label>
+          <input id="tzSlider" type="range" min="-10" max="25" step="0.02" />
+          <input id="tzNum" type="number" step="0.02" />
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>Orbit &amp; Optics</span>
+          <span class="sec-sub">35mm Eq &harr; FOV</span>
+        </div>
+        <div class="ctrl-row">
+          <label for="yawSlider">Yaw (rad)</label>
+          <input id="yawSlider" type="range" min="-3.1416" max="3.1416" step="0.002" />
+          <input id="yawNum" type="number" step="0.002" />
+        </div>
+        <div class="ctrl-row">
+          <label for="pitchSlider">Pitch (rad)</label>
+          <input id="pitchSlider" type="range" min="-1.45" max="1.56" step="0.002" />
+          <input id="pitchNum" type="number" step="0.002" />
+        </div>
+        <div class="ctrl-row">
+          <label for="distSlider">Dist (m)</label>
+          <input id="distSlider" type="range" min="1.5" max="700" step="0.05" />
+          <input id="distNum" type="number" step="0.05" />
+        </div>
+        <div class="ctrl-row cyan">
+          <label for="focalSlider">Focal (mm)</label>
+          <input id="focalSlider" type="range" min="10" max="180" step="0.1" />
+          <input id="focalNum" type="number" step="0.1" />
+        </div>
+        <div class="ctrl-row cyan">
+          <label for="fovSlider">V-FOV (&deg;)</label>
+          <input id="fovSlider" type="range" min="8" max="100" step="0.1" />
+          <input id="fovNum" type="number" step="0.1" />
+        </div>
+        <div class="ctrl-row">
+          <label for="shiftXSlider">Shift X</label>
+          <input id="shiftXSlider" type="range" min="-0.35" max="0.35" step="0.002" />
+          <input id="shiftXNum" type="number" step="0.002" />
+        </div>
+        <div class="ctrl-row">
+          <label for="shiftYSlider">Shift Y</label>
+          <input id="shiftYSlider" type="range" min="-0.35" max="0.35" step="0.002" />
+          <input id="shiftYNum" type="number" step="0.002" />
+        </div>
+        <div class="ctrl-row">
+          <label for="rollSlider">Photo Roll</label>
+          <input id="rollSlider" type="range" min="-5" max="5" step="0.05" />
+          <input id="rollNum" type="number" step="0.05" />
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>White Balance &amp; Exposure</span>
+          <span class="sec-sub">Cycles Parity</span>
+        </div>
+        <div class="ctrl-row cyan">
+          <label for="wbTempSlider">Temp (K)</label>
+          <input id="wbTempSlider" type="range" min="2800" max="9500" step="25" />
+          <input id="wbTempNum" type="number" step="25" />
+        </div>
+        <div class="ctrl-row cyan">
+          <label for="wbTintSlider">Tint (G/M)</label>
+          <input id="wbTintSlider" type="range" min="-50" max="50" step="1" />
+          <input id="wbTintNum" type="number" step="1" />
+        </div>
+        <div class="ctrl-row cyan">
+          <label for="expSlider">Exp (EV)</label>
+          <input id="expSlider" type="range" min="-2.5" max="2.5" step="0.05" />
+          <input id="expNum" type="number" step="0.05" />
+        </div>
+        <div style="margin-top:6px;">
+          <select id="lookSelect" class="ctrl-select" aria-label="Color Management Look">
+            <option value="AgX - Medium High Contrast">AgX - Medium High Contrast</option>
+            <option value="AgX - Base Contrast">AgX - Base Contrast</option>
+            <option value="AgX - High Contrast">AgX - High Contrast</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>Sun &amp; Scene Layers</span>
+          <span class="sec-sub">+26.81&deg; NNE True N</span>
+        </div>
+        <div class="ctrl-row">
+          <label for="doySlider">Day (DOY)</label>
+          <input id="doySlider" type="range" min="1" max="365" step="1" />
+          <input id="doyNum" type="number" step="1" />
+        </div>
+        <div class="ctrl-row">
+          <label for="hourSlider">Solar Hr</label>
+          <input id="hourSlider" type="range" min="4.5" max="20.5" step="0.05" />
+          <input id="hourNum" type="number" step="0.05" />
+        </div>
+        <div class="row-3col">
+          <button type="button" id="lightsBtn" class="toggle-btn on">Lights: On</button>
+          <button type="button" id="shadowsBtn" class="toggle-btn on">Shadows: On</button>
+          <button type="button" id="treesBtn" class="toggle-btn on">Trees: Solid</button>
+        </div>
+        <div class="row-2col">
+          <button type="button" id="casterBtn" class="toggle-btn on">Caster: Envelope</button>
+          <button type="button" id="structBtn" class="toggle-btn">Structure: Off</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="sec-hdr">
+          <span>Live Shot Payload</span>
+          <span class="sec-sub">Synced for Cycles &amp; Colab</span>
+        </div>
+        <div class="nudge-help">
+          <kbd>Space</kbd> Flicker photo &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> Yaw &middot;
+          <kbd>&uarr;</kbd><kbd>&darr;</kbd> Pitch &middot; <kbd>Q</kbd>/<kbd>E</kbd> Dist &middot;
+          <kbd>[</kbd>/<kbd>]</kbd> Focal (<kbd>Shift</kbd> 5&times;, <kbd>Alt</kbd> 0.2&times;)
+        </div>
+        <pre class="export-preview" id="exportPreview"></pre>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    (() => {
+      const FT_TO_M = 0.3048;
+
+      const FALLBACK_SHOTS = [
+        {
+          id: "03", group: "archival", shot: 3, kind: "interior", label: "03 · Control & Offices",
+          name: "Level 3 Control Peninsula, Slatted Drum & Glazed Offices",
+          photo: "_static/photos/control_glass_wide.jpg",
+          width: 2400, height: 1200,
+          tx: 7.565, ty: 4.639, tz: 4.069, yaw: 2.7835, pitch: -0.4345, dist: 9.05, fov: 53.0,
+          shiftx: 0.0, shifty: 0.0, roll: 0.0,
+          doy: 172, hour: 9.50, lights: true, shadows: true, trees: "solid", caster: "envelope", structure: false,
+          wb_temp: 6500, wb_tint: 0, exposure: 0.65, look: "AgX - Medium High Contrast"
+        }
+      ];
+
+      function normalizePhotoUrl(p) {
+        if (!p) return "";
+        if (p.startsWith("_static/") || p.startsWith("blob:") || p.startsWith("data:") || p.startsWith("http")) {
+          return p;
+        }
+        return `_static/${p}`;
+      }
+
+      function hashShot(s) {
+        return JSON.stringify([
+          s.tx, s.ty, s.tz, s.yaw, s.pitch, s.dist, s.fov, s.shiftx, s.shifty,
+          s.roll || 0, s.doy, s.hour, s.wb_temp, s.wb_tint, s.exposure, s.look
+        ]);
+      }
+
+      const STORAGE_KEY = "mountangel_pm_calibrator_v2";
+      let savedOverrides = {};
+      try {
+        savedOverrides = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (_) {
+        savedOverrides = {};
+      }
+
+      let BASE_SHOTS = [];
+      let shots = [];
+      let activeIdx = 0;
+      let overlayMode = "opacity";
+      let opacityPct = 48;
+      let flickerHidden = false;
+      let wipePct = 50;
+      let plumbVisible = false;
+      let studioRef = null;
+      let lastCamSnap = "";
+
+      const el = id => document.getElementById(id);
+      const glFrame = el("glFrame");
+      const glFrameWrap = el("glFrameWrap");
+      const aspectBox = el("aspectBox");
+      const stageHost = el("stageHost");
+      const refPhoto = el("refPhoto");
+      const photoLayer = el("photoLayer");
+      const wipeLine = el("wipeLine");
+      const wipeHandle = el("wipeHandle");
+      const guideSvg = el("guideSvg");
+      const wbMatrix = el("wbMatrix");
+      const exportPreview = el("exportPreview");
+
+      function currentShot() {
+        return shots[activeIdx];
+      }
+
+      function saveActiveState() {
+        const s = currentShot();
+        const base = BASE_SHOTS.find(b => b.id === s.id);
+        if (base) {
+          savedOverrides[s.id] = {
+            _baseHash: hashShot(base),
+            tx: s.tx, ty: s.ty, tz: s.tz, yaw: s.yaw, pitch: s.pitch, dist: s.dist, fov: s.fov,
+            shiftx: s.shiftx, shifty: s.shifty, roll: s.roll,
+            doy: s.doy, hour: s.hour, lights: s.lights, shadows: s.shadows,
+            trees: s.trees, caster: s.caster, structure: s.structure,
+            wb_temp: s.wb_temp, wb_tint: s.wb_tint, exposure: s.exposure, look: s.look
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedOverrides)); } catch (_) {}
+        }
+        renderShotBar();
+        updateExportPreview();
+      }
+
+      function isDirty(s) {
+        const base = BASE_SHOTS.find(b => b.id === s.id);
+        if (!base) return true;
+        const keys = ["tx", "ty", "tz", "yaw", "pitch", "dist", "fov", "shiftx", "shifty", "roll", "doy", "hour", "wb_temp", "wb_tint", "exposure"];
+        return keys.some(k => Math.abs((s[k] || 0) - (base[k] || 0)) > 1e-4) ||
+          s.lights !== base.lights || s.shadows !== base.shadows || s.trees !== base.trees || s.structure !== base.structure;
+      }
+
+      function fovToFocalMm(fovDeg, width, height) {
+        const aspect = width / Math.max(1, height);
+        const rad = (fovDeg * Math.PI) / 180;
+        const hFovHalfTan = aspect * Math.tan(rad / 2);
+        return hFovHalfTan > 1e-6 ? 18.0 / hFovHalfTan : 50.0;
+      }
+
+      function focalMmToFov(focalMm, width, height) {
+        const aspect = width / Math.max(1, height);
+        const tanV = 18.0 / (Math.max(4.0, focalMm) * aspect);
+        return (2.0 * Math.atan(tanV) * 180) / Math.PI;
+      }
+
+      function layoutStage() {
+        const s = currentShot();
+        if (!s) return;
+        const hostW = Math.max(240, stageHost.clientWidth - 24);
+        const hostH = Math.max(180, stageHost.clientHeight - 24);
+        const targetAspect = s.width / Math.max(1, s.height);
+        let boxW = hostW;
+        let boxH = boxW / targetAspect;
+        if (boxH > hostH) {
+          boxH = hostH;
+          boxW = boxH * targetAspect;
+        }
+        aspectBox.style.width = `${Math.round(boxW)}px`;
+        aspectBox.style.height = `${Math.round(boxH)}px`;
+        el("aspectBadge").textContent = `${s.width}×${s.height} (${targetAspect.toFixed(3)}:1)`;
+      }
+
+      function applyWhiteBalanceAndOverlay() {
+        const s = currentShot();
+        // Map Temp K (2800..9500 around 6500 neutral) & Tint (-50..+50) + Exposure EV to calibrated sRGB gain
+        const tempNorm = (s.wb_temp - 6500) / 3500;
+        const rTemp = Math.max(0.6, Math.min(1.45, 1.0 - tempNorm * 0.24));
+        const bTemp = Math.max(0.6, Math.min(1.45, 1.0 + tempNorm * 0.28));
+        const tintShift = (s.wb_tint || 0) / 50.0;
+        const gTint = Math.max(0.7, Math.min(1.3, 1.0 - tintShift * 0.16));
+        const evGain = Math.pow(2, (s.exposure || 0) * 0.35);
+        const r = (rTemp * (1 + tintShift * 0.06) * evGain).toFixed(4);
+        const g = (gTint * evGain).toFixed(4);
+        const b = (bTemp * (1 + tintShift * 0.06) * evGain).toFixed(4);
+        wbMatrix.setAttribute("values", `${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${b} 0 0  0 0 0 1 0`);
+
+        const lookContrast = s.look === "AgX - High Contrast" ? 1.12 : (s.look === "AgX - Base Contrast" ? 0.94 : 1.0);
+        glFrameWrap.style.filter = `url(#wbFilter) contrast(${lookContrast})`;
+
+        refPhoto.style.transform = `rotate(${s.roll || 0}deg) scale(${Math.abs(s.roll || 0) > 0.01 ? 1.03 : 1.0})`;
+        guideSvg.style.display = plumbVisible ? "block" : "none";
+
+        if (flickerHidden || overlayMode === "model") {
+          photoLayer.style.display = "none";
+          wipeLine.style.display = "none";
+          return;
+        }
+        photoLayer.style.display = "block";
+        if (overlayMode === "wipe") {
+          refPhoto.style.opacity = "1";
+          refPhoto.style.mixBlendMode = "normal";
+          photoLayer.style.clipPath = `inset(0 ${100 - wipePct}% 0 0)`;
+          wipeLine.style.display = "block";
+          wipeLine.style.left = `${wipePct}%`;
+          wipeHandle.innerHTML = `&#8644; ${Math.round(wipePct)}%`;
+        } else {
+          photoLayer.style.clipPath = "none";
+          wipeLine.style.display = "none";
+          refPhoto.style.opacity = String(opacityPct / 100);
+          refPhoto.style.mixBlendMode = overlayMode === "diff" ? "difference" : (overlayMode === "screen" ? "screen" : "normal");
+        }
+      }
+
+      function pushToStudio() {
+        if (!studioRef) return;
+        const s = currentShot();
+        studioRef.cam.target[0] = s.tx;
+        studioRef.cam.target[1] = s.ty;
+        studioRef.cam.target[2] = s.tz;
+        studioRef.cam.yaw = s.yaw;
+        studioRef.cam.pitch = s.pitch;
+        studioRef.cam.dist = s.dist;
+        studioRef.cam.fov = s.fov;
+        studioRef.cam.shiftX = s.shiftx;
+        studioRef.cam.shiftY = s.shifty;
+        studioRef.sun.doy = s.doy;
+        studioRef.sun.hour = s.hour;
+        studioRef.sun.shadows = s.shadows;
+        studioRef.sun.caster = s.caster;
+        studioRef.setLightsOn(s.lights);
+        studioRef.setTreeMode(s.trees);
+        if (studioRef.getStructureOnly() !== s.structure) {
+          studioRef.setStructureOnly(s.structure, false);
+        }
+        studioRef.syncSunUi();
+        studioRef.requestRender();
+        lastCamSnap = snapshotCam(studioRef.cam);
+      }
+
+      function snapshotCam(c) {
+        return `${c.target[0].toFixed(4)},${c.target[1].toFixed(4)},${c.target[2].toFixed(4)},${c.yaw.toFixed(4)},${c.pitch.toFixed(4)},${c.dist.toFixed(3)},${c.fov.toFixed(2)}`;
+      }
+
+      function syncSidebarInputs() {
+        const s = currentShot();
+        const focal = fovToFocalMm(s.fov, s.width, s.height);
+        const setPair = (key, val, dec) => {
+          el(`${key}Slider`).value = val;
+          el(`${key}Num`).value = Number(val).toFixed(dec);
+        };
+        setPair("tx", s.tx, 2);
+        setPair("ty", s.ty, 2);
+        setPair("tz", s.tz, 2);
+        setPair("yaw", s.yaw, 3);
+        setPair("pitch", s.pitch, 3);
+        setPair("dist", s.dist, 2);
+        setPair("focal", focal, 1);
+        setPair("fov", s.fov, 1);
+        setPair("shiftX", s.shiftx, 3);
+        setPair("shiftY", s.shifty, 3);
+        setPair("roll", s.roll || 0, 2);
+        setPair("wbTemp", s.wb_temp, 0);
+        setPair("wbTint", s.wb_tint, 0);
+        setPair("exp", s.exposure, 2);
+        setPair("doy", s.doy, 0);
+        setPair("hour", s.hour, 2);
+        el("lookSelect").value = s.look;
+
+        el("lightsBtn").textContent = `Lights: ${s.lights ? "On" : "Off"}`;
+        el("lightsBtn").classList.toggle("on", s.lights);
+        el("shadowsBtn").textContent = `Shadows: ${s.shadows ? "On" : "Off"}`;
+        el("shadowsBtn").classList.toggle("on", s.shadows);
+        el("treesBtn").textContent = `Trees: ${s.trees}`;
+        el("treesBtn").classList.toggle("on", s.trees !== "off");
+        el("casterBtn").textContent = `Caster: ${s.caster === "envelope" ? "Envelope" : "Cutaway"}`;
+        el("casterBtn").classList.toggle("on", s.caster === "envelope");
+        el("structBtn").textContent = `Structure: ${s.structure ? "Only" : "Off"}`;
+        el("structBtn").classList.toggle("on", s.structure);
+
+        const cp = Math.cos(s.pitch), sp = Math.sin(s.pitch);
+        const ex = s.tx + s.dist * cp * Math.cos(s.yaw);
+        const ey = s.ty + s.dist * cp * Math.sin(s.yaw);
+        const ez = s.tz + s.dist * sp;
+        setPair("eyeZ", ez, 2);
+        el("eyeReadout").textContent = `(${ex.toFixed(2)}, ${ey.toFixed(2)}, ${ez.toFixed(2)}) m`;
+        const hdg = ((Math.atan2(s.ty - ey, s.tx - ex) * 180) / Math.PI + 360) % 360;
+        el("planReadout").innerHTML = `<span class="c-eye">Eye:</span> (${ex.toFixed(2)}, ${ey.toFixed(2)}, ${ez.toFixed(2)}) m &middot; <span class="c-tgt">Tgt:</span> (${s.tx.toFixed(2)}, ${s.ty.toFixed(2)}, ${s.tz.toFixed(2)}) m &middot; Aim ${hdg.toFixed(1)}&deg;`;
+        renderPlanOverlay();
+        updateExportPreview();
+      }
+
+      function buildShotPayload(s) {
+        return {
+          shot: s.shot,
+          name: s.name,
+          photo: s.photo.replace(/^_static\//, ""),
+          width: s.width,
+          height: s.height,
+          tx: Number(s.tx.toFixed(3)),
+          ty: Number(s.ty.toFixed(3)),
+          tz: Number(s.tz.toFixed(3)),
+          yaw: Number(s.yaw.toFixed(4)),
+          pitch: Number(s.pitch.toFixed(4)),
+          dist: Number(s.dist.toFixed(2)),
+          fov: Number(s.fov.toFixed(2)),
+          focal_35mm_eq: Number(fovToFocalMm(s.fov, s.width, s.height).toFixed(1)),
+          shiftx: Number(s.shiftx.toFixed(4)),
+          shifty: Number(s.shifty.toFixed(4)),
+          roll_deg: Number((s.roll || 0).toFixed(2)),
+          doy: Math.round(s.doy),
+          hour: Number(s.hour.toFixed(2)),
+          white_balance: {
+            temperature: Math.round(s.wb_temp),
+            tint: Math.round(s.wb_tint),
+            exposure: Number(s.exposure.toFixed(2)),
+            look: s.look
+          }
+        };
+      }
+
+      function updateExportPreview() {
+        exportPreview.textContent = JSON.stringify(buildShotPayload(currentShot()), null, 2);
+      }
+
+      // Interactive 2D Plan View (L3 / L2 / L1 / Site) for Camera Eye & Target positioning
+      const PLAN_CONFIGS = {
+        L3:   { img: "_static/drawings/05-a5_gm-1145x700.jpg", svg: "overlays/sheet_05.svg", w: 1145, h: 700, wpX: 623.0, wpY: 419.5, pxPerM: 10.9505, defaultVb: [250, 70, 730, 580] },
+        L2:   { img: "_static/drawings/04-a4_gm-1144x700.jpg", svg: "overlays/sheet_04.svg", w: 1144, h: 700, wpX: 622.2, wpY: 420.5, pxPerM: 10.9747, defaultVb: [250, 70, 730, 580] },
+        L1:   { img: "_static/drawings/03-a3_gm-1135x700.jpg", svg: "overlays/sheet_03.svg", w: 1135, h: 700, wpX: 621.8, wpY: 419.5, pxPerM: 10.9742, defaultVb: [250, 70, 730, 580] },
+        SITE: { img: null, svg: null, w: 1200, h: 1200, wpX: 600.0, wpY: 600.0, pxPerM: 1.0, defaultVb: [0, 0, 1200, 1200] },
+      };
+      const planSvg = el("planSvg");
+      const planBgImg = el("planBgImg");
+      const planVecLayer = el("planVecLayer");
+      const siteGridLayer = el("siteGridLayer");
+      const planFovCone = el("planFovCone");
+      const planSightLine = el("planSightLine");
+      const planEyePin = el("planEyePin");
+      const planTargetPin = el("planTargetPin");
+      const planStage = el("planStage");
+
+      let activePlanKey = "L3";
+      let planVb = [...PLAN_CONFIGS.L3.defaultVb];
+      const planSvgCache = {};
+
+      function buildSiteGridSvg() {
+        if (siteGridLayer.dataset.built) return;
+        siteGridLayer.dataset.built = "1";
+        let html = "";
+        [100, 200, 300, 400, 500].forEach(r => {
+          html += `<circle cx="600" cy="600" r="${r}" fill="none" stroke="rgba(110,196,232,0.18)" stroke-width="1" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>`;
+          html += `<text x="604" y="${600 - r + 12}" fill="rgba(148,163,184,0.8)" font-size="14" font-family="ui-monospace, monospace">${r} m</text>`;
+        });
+        html += `<line x1="20" y1="600" x2="1180" y2="600" stroke="rgba(255,255,255,0.12)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+        html += `<line x1="600" y1="20" x2="600" y2="1180" stroke="rgba(255,255,255,0.12)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+        html += `<text x="606" y="34" fill="#94a3b8" font-size="16" font-family="ui-monospace, monospace">PLAN +N</text>`;
+        // Simplified library fan + south wing footprint in meters around WP #3 (600, 600)
+        html += `<polygon points="577,594 585,574 600,567 617,571 628,582 619,595 619,619 583,619" fill="rgba(230,178,92,0.22)" stroke="#e6b25c" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+        siteGridLayer.innerHTML = html;
+      }
+
+      function worldToPlanSvg(wx, wy) {
+        const cfg = PLAN_CONFIGS[activePlanKey];
+        return [cfg.wpX + wx * cfg.pxPerM, cfg.wpY - wy * cfg.pxPerM];
+      }
+
+      function planSvgToWorld(sx, sy) {
+        const cfg = PLAN_CONFIGS[activePlanKey];
+        return [(sx - cfg.wpX) / cfg.pxPerM, (cfg.wpY - sy) / cfg.pxPerM];
+      }
+
+      function computeShotEye(s) {
+        const cp = Math.cos(s.pitch), sp = Math.sin(s.pitch);
+        return [
+          s.tx + s.dist * cp * Math.cos(s.yaw),
+          s.ty + s.dist * cp * Math.sin(s.yaw),
+          s.tz + s.dist * sp,
+        ];
+      }
+
+      function applyPlanVb() {
+        planSvg.setAttribute("viewBox", planVb.map(v => v.toFixed(1)).join(" "));
+      }
+
+      function fitPlanToShot() {
+        const s = currentShot();
+        if (!s) return;
+        const cfg = PLAN_CONFIGS[activePlanKey];
+        if (activePlanKey === "SITE") {
+          const [ex, ey] = computeShotEye(s);
+          const [sxE, syE] = worldToPlanSvg(ex, ey);
+          const [sxT, syT] = worldToPlanSvg(s.tx, s.ty);
+          const minX = Math.min(sxE, sxT, 560) - 80;
+          const maxX = Math.max(sxE, sxT, 640) + 80;
+          const minY = Math.min(syE, syT, 560) - 80;
+          const maxY = Math.max(syE, syT, 640) + 80;
+          const span = Math.max(220, maxX - minX, maxY - minY);
+          const cx = 0.5 * (minX + maxX), cy = 0.5 * (minY + maxY);
+          planVb = [cx - span * 0.5, cy - span * 0.5, span, span];
+        } else {
+          planVb = [...cfg.defaultVb];
+        }
+        applyPlanVb();
+      }
+
+      async function setPlanMode(key, fit = true) {
+        activePlanKey = key;
+        document.querySelectorAll("#planPills [data-plan]").forEach(b => b.classList.toggle("active", b.dataset.plan === key));
+        const cfg = PLAN_CONFIGS[key];
+        if (key === "SITE") {
+          buildSiteGridSvg();
+          planBgImg.style.display = "none";
+          planVecLayer.style.display = "none";
+          siteGridLayer.style.display = "block";
+        } else {
+          siteGridLayer.style.display = "none";
+          planBgImg.style.display = "block";
+          planBgImg.setAttribute("width", String(cfg.w));
+          planBgImg.setAttribute("height", String(cfg.h));
+          planBgImg.setAttribute("href", cfg.img);
+          planVecLayer.style.display = "block";
+          if (!planSvgCache[key]) {
+            try {
+              const resp = await fetch(`${cfg.svg}?_ts=${Date.now()}`, { cache: "no-store" });
+              if (resp.ok) {
+                const doc = new DOMParser().parseFromString(await resp.text(), "image/svg+xml");
+                const inner = Array.from(doc.querySelectorAll("g.vec-layer")).map(g => g.outerHTML).join("");
+                planSvgCache[key] = inner;
+              }
+            } catch (_) {
+              planSvgCache[key] = "";
+            }
+          }
+          planVecLayer.innerHTML = planSvgCache[key] || "";
+        }
+        if (fit) fitPlanToShot();
+        renderPlanOverlay();
+      }
+
+      function autoSelectPlanForShot(s) {
+        const [, , ez] = computeShotEye(s);
+        const want = s.dist > 45 ? "SITE" : (ez < -0.5 ? "L2" : "L3");
+        setPlanMode(want, true);
+      }
+
+      function renderPlanOverlay() {
+        const s = currentShot();
+        if (!s || !planEyePin) return;
+        const [ex, ey] = computeShotEye(s);
+        const [sxE, syE] = worldToPlanSvg(ex, ey);
+        const [sxT, syT] = worldToPlanSvg(s.tx, s.ty);
+
+        planEyePin.setAttribute("transform", `translate(${sxE.toFixed(2)}, ${syE.toFixed(2)})`);
+        planTargetPin.setAttribute("transform", `translate(${sxT.toFixed(2)}, ${syT.toFixed(2)})`);
+        planSightLine.setAttribute("x1", sxE.toFixed(2));
+        planSightLine.setAttribute("y1", syE.toFixed(2));
+        planSightLine.setAttribute("x2", sxT.toFixed(2));
+        planSightLine.setAttribute("y2", syT.toFixed(2));
+
+        // Draw horizontal FOV cone extending from EYE through TGT
+        const dx = sxT - sxE, dy = syT - syE;
+        const dSvg = Math.hypot(dx, dy);
+        const coneLen = Math.max(dSvg * 1.35, activePlanKey === "SITE" ? 90 : 85);
+        const aspect = s.width / Math.max(1, s.height);
+        const halfHFov = Math.atan(aspect * Math.tan(((s.fov * Math.PI) / 180) * 0.5));
+        const baseAng = Math.atan2(dy, dx);
+        const a1 = baseAng - halfHFov;
+        const a2 = baseAng + halfHFov;
+        const p1x = sxE + coneLen * Math.cos(a1), p1y = syE + coneLen * Math.sin(a1);
+        const p2x = sxE + coneLen * Math.cos(a2), p2y = syE + coneLen * Math.sin(a2);
+        planFovCone.setAttribute(
+          "points",
+          `${sxE.toFixed(1)},${syE.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`
+        );
+      }
+
+      function selectShot(idx, autoPlan = true) {
+        activeIdx = Math.max(0, Math.min(shots.length - 1, idx));
+        const s = currentShot();
+        el("activeShotSubtitle").textContent = `${s.name} · FOV ${s.fov.toFixed(1)}° (${fovToFocalMm(s.fov, s.width, s.height).toFixed(1)}mm eq)`;
+        refPhoto.src = normalizePhotoUrl(s.photo);
+        layoutStage();
+        if (autoPlan) autoSelectPlanForShot(s);
+        syncSidebarInputs();
+        applyWhiteBalanceAndOverlay();
+        pushToStudio();
+        renderShotBar();
+      }
+
+      function renderShotBar() {
+        const bar = el("shotBar");
+        bar.innerHTML = "";
+        let lastGroup = "";
+        shots.forEach((s, idx) => {
+          if (s.group !== lastGroup) {
+            const lbl = document.createElement("span");
+            lbl.className = "shot-group-lbl";
+            lbl.textContent = s.group === "archival" ? "Archival (7)" : (s.group === "visit" ? "2026 Visit (5)" : "Custom");
+            bar.appendChild(lbl);
+            lastGroup = s.group;
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `shot-chip ${s.group === "visit" ? "visit" : ""} ${idx === activeIdx ? "active" : ""} ${isDirty(s) ? "dirty" : ""}`;
+          btn.innerHTML = `<span class="dot"></span><span>${s.label}</span>`;
+          btn.addEventListener("click", () => selectShot(idx));
+          bar.appendChild(btn);
+        });
+      }
+
+      function bindNumericSlider(key, onUpdate) {
+        const slider = el(`${key}Slider`);
+        const num = el(`${key}Num`);
+        const apply = rawVal => {
+          const val = parseFloat(rawVal);
+          if (!Number.isFinite(val)) return;
+          onUpdate(val);
+          syncSidebarInputs();
+          applyWhiteBalanceAndOverlay();
+          pushToStudio();
+          saveActiveState();
+        };
+        slider.addEventListener("input", () => apply(slider.value));
+        num.addEventListener("change", () => apply(num.value));
+      }
+
+      bindNumericSlider("tx", v => { currentShot().tx = v; });
+      bindNumericSlider("ty", v => { currentShot().ty = v; });
+      bindNumericSlider("tz", v => { currentShot().tz = v; });
+      bindNumericSlider("eyeZ", newEz => {
+        const s = currentShot();
+        const [ex, ey] = computeShotEye(s);
+        const dx = ex - s.tx, dy = ey - s.ty, dz = newEz - s.tz;
+        const d = Math.max(0.5, Math.min(700, Math.hypot(dx, dy, dz)));
+        s.dist = d;
+        s.yaw = Math.atan2(dy, dx);
+        s.pitch = Math.max(-1.45, Math.min(1.56, Math.asin(Math.max(-0.999, Math.min(0.999, dz / d)))));
+      });
+      bindNumericSlider("yaw", v => { currentShot().yaw = v; });
+      bindNumericSlider("pitch", v => { currentShot().pitch = v; });
+      bindNumericSlider("dist", v => { currentShot().dist = v; });
+      bindNumericSlider("fov", v => { currentShot().fov = Math.max(5, Math.min(115, v)); });
+      bindNumericSlider("focal", v => {
+        const s = currentShot();
+        s.fov = Math.max(5, Math.min(115, focalMmToFov(v, s.width, s.height)));
+      });
+      bindNumericSlider("shiftX", v => { currentShot().shiftx = v; });
+      bindNumericSlider("shiftY", v => { currentShot().shifty = v; });
+      bindNumericSlider("roll", v => { currentShot().roll = v; });
+      bindNumericSlider("wbTemp", v => { currentShot().wb_temp = v; });
+      bindNumericSlider("wbTint", v => { currentShot().wb_tint = v; });
+      bindNumericSlider("exp", v => { currentShot().exposure = v; });
+      bindNumericSlider("doy", v => { currentShot().doy = Math.round(v); });
+      bindNumericSlider("hour", v => { currentShot().hour = v; });
+
+      el("lookSelect").addEventListener("change", e => {
+        currentShot().look = e.target.value;
+        applyWhiteBalanceAndOverlay();
+        saveActiveState();
+      });
+
+      el("lightsBtn").addEventListener("click", () => { currentShot().lights = !currentShot().lights; syncSidebarInputs(); pushToStudio(); saveActiveState(); });
+      el("shadowsBtn").addEventListener("click", () => { currentShot().shadows = !currentShot().shadows; syncSidebarInputs(); pushToStudio(); saveActiveState(); });
+      el("treesBtn").addEventListener("click", () => {
+        const order = ["solid", "ghost", "off"];
+        currentShot().trees = order[(order.indexOf(currentShot().trees) + 1) % order.length];
+        syncSidebarInputs(); pushToStudio(); saveActiveState();
+      });
+      el("casterBtn").addEventListener("click", () => {
+        currentShot().caster = currentShot().caster === "envelope" ? "cutaway" : "envelope";
+        syncSidebarInputs(); pushToStudio(); saveActiveState();
+      });
+      el("structBtn").addEventListener("click", () => {
+        currentShot().structure = !currentShot().structure;
+        syncSidebarInputs(); pushToStudio(); saveActiveState();
+      });
+
+      document.querySelectorAll("[data-overlay]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-overlay]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          overlayMode = btn.dataset.overlay;
+          flickerHidden = false;
+          el("flickerBtn").classList.remove("active");
+          applyWhiteBalanceAndOverlay();
+        });
+      });
+
+      el("opacitySlider").addEventListener("input", e => {
+        opacityPct = parseInt(e.target.value, 10);
+        el("opacityVal").textContent = `${opacityPct}%`;
+        applyWhiteBalanceAndOverlay();
+      });
+
+      function toggleFlicker() {
+        flickerHidden = !flickerHidden;
+        el("flickerBtn").classList.toggle("active", flickerHidden);
+        applyWhiteBalanceAndOverlay();
+      }
+      el("flickerBtn").addEventListener("click", toggleFlicker);
+
+      el("plumbBtn").addEventListener("click", () => {
+        plumbVisible = !plumbVisible;
+        el("plumbBtn").classList.toggle("active", plumbVisible);
+        applyWhiteBalanceAndOverlay();
+      });
+
+      // Split-wipe vertical bar drag
+      let draggingWipe = false;
+      wipeLine.addEventListener("pointerdown", e => {
+        draggingWipe = true;
+        wipeLine.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      window.addEventListener("pointermove", e => {
+        if (!draggingWipe) return;
+        const rect = aspectBox.getBoundingClientRect();
+        wipePct = Math.max(2, Math.min(98, ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100));
+        applyWhiteBalanceAndOverlay();
+      });
+      window.addEventListener("pointerup", () => { draggingWipe = false; });
+
+      // Load local reference photo
+      el("customPhotoInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const base = currentShot();
+          const id = `CUSTOM-${shots.length + 1}`;
+          shots.push({
+            id, group: "custom", shot: id, label: file.name.slice(0, 18),
+            name: `Custom Photo: ${file.name}`,
+            photo: url, width: img.naturalWidth, height: img.naturalHeight,
+            tx: base.tx, ty: base.ty, tz: base.tz, yaw: base.yaw, pitch: base.pitch,
+            dist: base.dist, fov: base.fov, shiftx: 0, shifty: 0, roll: 0,
+            doy: 324, hour: 12.5, lights: true, shadows: true, trees: "solid",
+            caster: "envelope", structure: false, wb_temp: 5600, wb_tint: 0,
+            exposure: 0.0, look: "AgX - Medium High Contrast"
+          });
+          selectShot(shots.length - 1);
+          showToast(`Loaded ${file.name} (${img.naturalWidth}×${img.naturalHeight})`);
+        };
+        img.src = url;
+      });
+
+      // Export & Reset buttons
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copied ${label}`);
+        } catch (_) {
+          showToast(`${label} ready in JSON preview`);
+        }
+      }
+
+      el("copyShotBtn").addEventListener("click", () => {
+        copyText(JSON.stringify(buildShotPayload(currentShot()), null, 2), `${currentShot().id} JSON`);
+      });
+      el("copyAllBtn").addEventListener("click", () => {
+        copyText(JSON.stringify(shots.map(buildShotPayload), null, 2), `all ${shots.length} shots JSON`);
+      });
+      el("copyCliBtn").addEventListener("click", () => {
+        const s = currentShot();
+        const cli = typeof s.shot === "number"
+          ? `blender-5.2 --background --python scripts/render_blender_photo_matches.py -- --shot ${s.shot} --samples 80 --exp-overrides "${s.shot}:${s.exposure.toFixed(2)}"`
+          : `# Custom/Visit shot (${s.id}): tx=${s.tx.toFixed(3)}, ty=${s.ty.toFixed(3)}, tz=${s.tz.toFixed(3)}, yaw=${s.yaw.toFixed(4)}, pitch=${s.pitch.toFixed(4)}, dist=${s.dist.toFixed(2)}, fov=${s.fov.toFixed(2)}`;
+        copyText(cli, "Cycles CLI");
+      });
+      el("reloadLatestBtn").addEventListener("click", async () => {
+        savedOverrides = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        const prevId = currentShot() ? currentShot().id : "03";
+        await loadCanonicalShots(prevId);
+        el("sceneSyncBadge").textContent = "Reloading uncached 3D model...";
+        el("sceneSyncBadge").style.color = "var(--gold)";
+        attachFrameSync();
+        showToast("Reloaded latest shots & uncached WebGL2 geometry");
+      });
+
+      el("resetShotBtn").addEventListener("click", () => {
+        const s = currentShot();
+        const base = BASE_SHOTS.find(b => b.id === s.id);
+        if (!base) return;
+        Object.assign(s, JSON.parse(JSON.stringify(base)));
+        delete savedOverrides[s.id];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedOverrides)); } catch (_) {}
+        selectShot(activeIdx);
+        showToast(`Reset ${s.id} to defaults`);
+      });
+
+      // Keyboard micro-nudges (ignore when typing in inputs/selects)
+      window.addEventListener("keydown", e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "select" || tag === "textarea") return;
+        const mult = e.shiftKey ? 5.0 : (e.altKey ? 0.2 : 1.0);
+        const s = currentShot();
+        if (e.code === "Space") { e.preventDefault(); toggleFlicker(); return; }
+        if (e.code === "ArrowLeft")  { e.preventDefault(); s.yaw -= 0.005 * mult; }
+        else if (e.code === "ArrowRight") { e.preventDefault(); s.yaw += 0.005 * mult; }
+        else if (e.code === "ArrowUp")    { e.preventDefault(); s.pitch -= 0.005 * mult; }
+        else if (e.code === "ArrowDown")  { e.preventDefault(); s.pitch += 0.005 * mult; }
+        else if (e.key === "q" || e.key === "Q") { s.dist = Math.max(1.5, s.dist - 0.15 * mult); }
+        else if (e.key === "e" || e.key === "E") { s.dist = Math.min(500, s.dist + 0.15 * mult); }
+        else if (e.key === "[") { s.fov = Math.min(115, s.fov + 0.3 * mult); }
+        else if (e.key === "]") { s.fov = Math.max(5, s.fov - 0.3 * mult); }
+        else { return; }
+        syncSidebarInputs();
+        pushToStudio();
+        saveActiveState();
+      });
+
+      async function loadCanonicalShots(preferredId = "03") {
+        let loaded = FALLBACK_SHOTS;
+        try {
+          const resp = await fetch(`photo_match_shots.json?_ts=${Date.now()}`, { cache: "no-store" });
+          if (resp.ok) {
+            const arr = await resp.json();
+            if (Array.isArray(arr) && arr.length > 0) loaded = arr;
+          }
+        } catch (_) {}
+
+        BASE_SHOTS = loaded.map(s => Object.assign({}, s, { photo: normalizePhotoUrl(s.photo) }));
+        // Drop any stale localStorage override when repo base pose changed
+        let pruned = false;
+        Object.keys(savedOverrides).forEach(k => {
+          const base = BASE_SHOTS.find(b => b.id === k);
+          if (!base || savedOverrides[k]._baseHash !== hashShot(base)) {
+            delete savedOverrides[k];
+            pruned = true;
+          }
+        });
+        if (pruned) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedOverrides)); } catch (_) {}
+        }
+
+        const customShots = shots.filter(s => s.group === "custom");
+        shots = BASE_SHOTS.map(s => Object.assign({}, s, savedOverrides[s.id] || {})).concat(customShots);
+        const foundIdx = shots.findIndex(s => s.id === preferredId);
+        activeIdx = foundIdx >= 0 ? foundIdx : Math.min(2, shots.length - 1);
+        selectShot(activeIdx);
+      }
+
+      let bootPoll = null;
+      let camPoll = null;
+      function attachFrameSync() {
+        studioRef = null;
+        if (bootPoll) clearInterval(bootPoll);
+        if (camPoll) clearInterval(camPoll);
+        const sInit = currentShot();
+        glFrame.src = `library-3d.html?embed=1&hud=0&hide=0_Regulating_Grid&_ts=${Date.now()}&tx=${sInit.tx}&ty=${sInit.ty}&tz=${sInit.tz}&yaw=${sInit.yaw}&pitch=${sInit.pitch}&dist=${sInit.dist}&fov=${sInit.fov}&doy=${sInit.doy}&hour=${sInit.hour}`;
+        bootPoll = setInterval(() => {
+          try {
+            const st = glFrame.contentWindow && glFrame.contentWindow.__mountAngelStudio;
+            if (!st || !st.isLoaded()) return;
+            studioRef = st;
+            clearInterval(bootPoll);
+            bootPoll = null;
+            el("sceneSyncBadge").textContent = "Live WebGL2 synced";
+            el("sceneSyncBadge").style.color = "var(--green)";
+            pushToStudio();
+            camPoll = setInterval(() => {
+              if (!studioRef) return;
+              const snap = snapshotCam(studioRef.cam);
+              if (snap !== lastCamSnap) {
+                lastCamSnap = snap;
+                const s = currentShot();
+                s.tx = studioRef.cam.target[0];
+                s.ty = studioRef.cam.target[1];
+                s.tz = studioRef.cam.target[2];
+                s.yaw = studioRef.cam.yaw;
+                s.pitch = studioRef.cam.pitch;
+                s.dist = studioRef.cam.dist;
+                s.fov = studioRef.cam.fov;
+                syncSidebarInputs();
+                saveActiveState();
+              }
+            }, 120);
+          } catch (_) {}
+        }, 150);
+      }
+
+      // Plan View interactions (selector pills, Fit/Expand, wheel zoom, background pan, EYE & TGT drag)
+      document.querySelectorAll("#planPills [data-plan]").forEach(btn => {
+        btn.addEventListener("click", () => setPlanMode(btn.dataset.plan, true));
+      });
+      el("planFitBtn").addEventListener("click", fitPlanToShot);
+      el("planExpandBtn").addEventListener("click", () => {
+        const exp = planStage.classList.toggle("expanded");
+        el("planExpandBtn").classList.toggle("active", exp);
+      });
+
+      function clientToPlanSvg(clientX, clientY) {
+        const pt = planSvg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = planSvg.getScreenCTM();
+        return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+      }
+
+      let planDragMode = null; // "eye" | "tgt" | "pan"
+      let panStartClient = null;
+      let panStartVb = null;
+      let prevDragEye = null;
+
+      planEyePin.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        e.preventDefault();
+        planDragMode = "eye";
+        prevDragEye = computeShotEye(currentShot());
+        planSvg.setPointerCapture(e.pointerId);
+      });
+      planTargetPin.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        e.preventDefault();
+        planDragMode = "tgt";
+        planSvg.setPointerCapture(e.pointerId);
+      });
+      planSvg.addEventListener("pointerdown", e => {
+        if (planDragMode) return;
+        planDragMode = "pan";
+        panStartClient = [e.clientX, e.clientY];
+        panStartVb = [...planVb];
+        planSvg.classList.add("panning");
+        planSvg.setPointerCapture(e.pointerId);
+      });
+      planSvg.addEventListener("pointermove", e => {
+        if (!planDragMode) return;
+        if (planDragMode === "pan" && panStartClient) {
+          const rect = planSvg.getBoundingClientRect();
+          const dx = (e.clientX - panStartClient[0]) * (panStartVb[2] / Math.max(1, rect.width));
+          const dy = (e.clientY - panStartClient[1]) * (panStartVb[3] / Math.max(1, rect.height));
+          planVb = [panStartVb[0] - dx, panStartVb[1] - dy, panStartVb[2], panStartVb[3]];
+          applyPlanVb();
+          return;
+        }
+        const s = currentShot();
+        if (!s) return;
+        const svgPt = clientToPlanSvg(e.clientX, e.clientY);
+        const [wx, wy] = planSvgToWorld(svgPt.x, svgPt.y);
+        const [ex, ey, ez] = computeShotEye(s);
+        if (planDragMode === "eye") {
+          if (e.shiftKey && prevDragEye) {
+            s.tx += wx - ex;
+            s.ty += wy - ey;
+          } else {
+            const dx = wx - s.tx, dy = wy - s.ty, dz = ez - s.tz;
+            const d = Math.max(0.5, Math.min(700, Math.hypot(dx, dy, dz)));
+            s.dist = d;
+            s.yaw = Math.atan2(dy, dx);
+            s.pitch = Math.max(-1.45, Math.min(1.56, Math.asin(Math.max(-0.999, Math.min(0.999, dz / d)))));
+          }
+          prevDragEye = computeShotEye(s);
+        } else if (planDragMode === "tgt") {
+          s.tx = wx;
+          s.ty = wy;
+          const dx = ex - s.tx, dy = ey - s.ty, dz = ez - s.tz;
+          const d = Math.max(0.5, Math.min(700, Math.hypot(dx, dy, dz)));
+          s.dist = d;
+          s.yaw = Math.atan2(dy, dx);
+          s.pitch = Math.max(-1.45, Math.min(1.56, Math.asin(Math.max(-0.999, Math.min(0.999, dz / d)))));
+        }
+        syncSidebarInputs();
+        pushToStudio();
+        saveActiveState();
+      });
+      function stopPlanDrag() {
+        planDragMode = null;
+        panStartClient = null;
+        planSvg.classList.remove("panning");
+      }
+      planSvg.addEventListener("pointerup", stopPlanDrag);
+      planSvg.addEventListener("pointercancel", stopPlanDrag);
+      planSvg.addEventListener("wheel", e => {
+        e.preventDefault();
+        const factor = Math.exp(e.deltaY * 0.0014);
+        const svgPt = clientToPlanSvg(e.clientX, e.clientY);
+        const newW = Math.max(45, Math.min(1800, planVb[2] * factor));
+        const newH = Math.max(30, Math.min(1400, planVb[3] * factor));
+        const rx = (svgPt.x - planVb[0]) / Math.max(1e-6, planVb[2]);
+        const ry = (svgPt.y - planVb[1]) / Math.max(1e-6, planVb[3]);
+        planVb = [svgPt.x - rx * newW, svgPt.y - ry * newH, newW, newH];
+        applyPlanVb();
+      }, { passive: false });
+
+      const ro = new ResizeObserver(() => layoutStage());
+      ro.observe(stageHost);
+
+      (async () => {
+        const urlShot = new URLSearchParams(window.location.search).get("shot") || "03";
+        await loadCanonicalShots(urlShot);
+        attachFrameSync();
+      })();
+    })();
+  </script>
+</body>
+</html>
