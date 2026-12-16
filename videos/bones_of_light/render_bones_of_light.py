@@ -573,29 +573,29 @@ def render_chapter(chapter: dict[str, Any], seg_dir: Path) -> Path:
 
 
 def render_thumbnail() -> Path:
-    """Build crisp 1280x720 YouTube thumbnail (< 2 MB) splitting structural & finished Section A-A."""
-    img_l = G.fit_image_canvas(G.load_image_rgb(str(_p(SECTIONS / "sec_02_aa_structure.png"))), G.W, G.H, mode="cover")
-    img_r = G.fit_image_canvas(G.load_image_rgb(str(_p(SECTIONS / "sec_01_aa_arch.png"))), G.W, G.H, mode="cover")
-    split_x = int(G.W * 0.48)
+    """Build crisp 1280x720 YouTube thumbnail (< 2 MB) from CH06 Cycles skeleton frame."""
+    ch06_mp4 = BONES_DIR / "cycles_chapters" / "ch06_bones_of_light_reprise_qhd_video_only.mp4"
+    tmp_frame = Path("/tmp/bones_of_light_option1_qhd.png")
+    base_img: Image.Image | None = None
+    if ch06_mp4.exists():
+        try:
+            subprocess.run(
+                [FFMPEG, "-y", "-ss", "1.5", "-i", str(ch06_mp4), "-vframes", "1", str(tmp_frame)],
+                check=True,
+                capture_output=True,
+            )
+            if tmp_frame.exists():
+                base_img = G.fit_image_canvas(G.load_image_rgb(str(tmp_frame)), G.W, G.H, mode="cover")
+        finally:
+            tmp_frame.unlink(missing_ok=True)
+    if base_img is None:
+        img_l = G.fit_image_canvas(G.load_image_rgb(str(_p(SECTIONS / "sec_02_aa_structure.png"))), G.W, G.H, mode="cover")
+        img_r = G.fit_image_canvas(G.load_image_rgb(str(_p(SECTIONS / "sec_01_aa_arch.png"))), G.W, G.H, mode="cover")
+        split_x = int(G.W * 0.48)
+        base_img = img_l.copy()
+        base_img.paste(img_r.crop((split_x, 0, G.W, G.H)), (split_x, 0))
 
-    canvas = img_l.copy()
-    canvas.paste(img_r.crop((split_x, 0, G.W, G.H)), (split_x, 0))
-    base = canvas.convert("RGBA")
-    draw = ImageDraw.Draw(base)
-    draw.rectangle((split_x - 3, 0, split_x + 3, G.H), fill=(*G.ACCENT_GOLD, 245))
-
-    f_pill = G.get_font(G.FONT_MONO_BOLD, 30)
-    G._draw_pill(draw, (54, 46), "CONCRETE + STEEL", f_pill, fill=(12, 16, 23, 224), text_color=(*G.TEXT_MAIN, 255))
-    G._draw_pill(
-        draw,
-        (G.W - 54, 46),
-        "FINISHED BUILDING",
-        f_pill,
-        fill=(12, 16, 23, 224),
-        text_color=(*G.ACCENT_GOLD, 255),
-        outline=(*G.ACCENT_GOLD, 220),
-        anchor_right=True,
-    )
+    base = base_img.convert("RGBA")
 
     scrim = Image.new("RGBA", (G.W, G.H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scrim)
