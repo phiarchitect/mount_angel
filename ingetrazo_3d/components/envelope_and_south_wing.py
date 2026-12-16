@@ -572,18 +572,18 @@ def build_envelope_and_south_wing(scene):
     scoop_well_cols = {"Well_1_WNW", "Well_2_NNW", "Well_3_NNE"}
     for cname, cpt in G.WELL_COLS_FT.items():
         z_top = z_hb_bot if cname in scoop_well_cols else z_fan_ceil
-        add_cylinder_ft(ms, cpt, 0.78, z_l1, z_top, col_conc, sides=18)
+        add_cylinder_ft(ms, cpt, 0.78, z_l1, z_top, col_conc, sides=48)
 
     # 6 Paired Twin 18"Ø Columns straddling WP #3 Radial Axes B, C, D (5'-4" c/c, Sheet 06-a6 & Sheet 47-s16 Detail D):
     # Terminate cleanly at the flat fan ceiling soffit (`z_fan_ceil = +3.45 m`), below the 1.20 m 24WF68 roof plenum!
     for cpt in G.PAIRED_COLS_FT.values():
-        add_cylinder_ft(ms, cpt, 0.75, z_l1, z_fan_ceil, col_conc, sides=18)
+        add_cylinder_ft(ms, cpt, 0.75, z_l1, z_fan_ceil, col_conc, sides=48)
 
     # South Wing & Periodical Lounge Structural Columns (West throat col `(-19.0, 0.0)` rises to `z_fan_ceil`)
     for cpt in G.SOUTH_WING_COLS_FT:
         z_bot = z_l2 if cpt[1] > y_g3 - 0.5 else z_lobby - 0.8
         z_col_top = z_fan_ceil if cpt == (-19.0, 0.0) else z_s_ceil
-        add_cylinder_ft(ms, cpt, 0.68, z_bot, z_col_top, col_conc, sides=14)
+        add_cylinder_ft(ms, cpt, 0.68, z_bot, z_col_top, col_conc, sides=48)
 
     # 3 Distinct Irregular Perimeter H-Columns (B @ WP #5, C @ WP #6/#7, D @ WP #8/#9; Sheets 06-a6 & 45-s14):
     #   (a) Level 1 Stepped-Back Concrete U-Channel Piers (+1'-6" inner leg extension)
@@ -612,7 +612,7 @@ def build_envelope_and_south_wing(scene):
         ty = 0.5 * (hp_poly[1][1] + hp_poly[4][1]) - 0.5 * (hp_poly[2][1] + hp_poly[3][1])
         tl = max(1e-4, math.hypot(tx, ty))
         scup_pt = (wx + (tx / tl) * 0.42, wy + (ty / tl) * 0.42)
-        add_cylinder_ft(ms, scup_pt, 0.16, z_crawl + 0.6, z_par_n - 0.18, MATERIALS["copper_roof"], sides=12)
+        add_cylinder_ft(ms, scup_pt, 0.16, z_crawl + 0.6, z_par_n - 0.18, MATERIALS["copper_roof"], sides=24)
 
     # NOTE: Primary `24WF68` radial roof girders (`36-s5`, `48-s17`) sit concealed inside the 1.20 m Fan Roof
     # plenum above `z_fan_ceil` (+3.45 m); the finished Reading Room ceiling above the stacks is flat, flush
@@ -675,7 +675,7 @@ def build_envelope_and_south_wing(scene):
     soffit_outer = offset_polyline_right_ft([G.PT_A_INNER_JUNC, *get_north_perimeter_with_pockets_ft(level=3), G.PT_LOUNGE_JUNC], 0.42)
     soffit_inner = offset_polyline_right_ft([G.PT_A_INNER_JUNC, *l1_perim, (44.5, 25.0)], 0.85)
     cantilever_soffit_poly = [*soffit_outer, *reversed(soffit_inner)]
-    add_extruded_polygon_ft(me, cantilever_soffit_poly, z_l2 - 0.34, z_l2 - 0.28, conc_mat, conc_mat)
+    add_extruded_polygon_ft(me, cantilever_soffit_poly, z_l2 - 0.30, z_l2 - 0.25, conc_mat, conc_mat)
 
     # Exact Acute Mitered Buff-Brick Veneer Corners & Flank Walls (`Sheet 06-a6 Details 1 & 2`, `Sheet 11-a11`):
     b0_p0, b0_p1 = curtain_bays[0]
@@ -689,9 +689,9 @@ def build_envelope_and_south_wing(scene):
         [G.PT_A_INNER_JUNC, G.PT_A, jamb_A_pt],
         0.0,
         0.72,
-        z_l2 - 0.34,
+        z_l2 - 0.30,
         z_par_n + 0.01,
-        MATERIALS["buff_brick"],
+        brick_shear,
     )
     _add_mitered_strip_between_offsets_ft(
         me,
@@ -700,16 +700,16 @@ def build_envelope_and_south_wing(scene):
         1.12,
         z_fan_high - 0.02,
         z_par_n + 0.01,
-        MATERIALS["buff_brick"],
+        brick_shear,
     )
     _add_mitered_strip_between_offsets_ft(
         me,
         [(x_elev, y_g6), G.PT_A_INNER_JUNC],
         0.0,
         1.12,
-        z_l2 - 0.34,
+        z_l2 - 0.30,
         z_s_par,
-        MATERIALS["buff_brick"],
+        brick_shear,
     )
     for zb_pl, zt_pl in ((z_l2 + 0.01, z_l3 - 0.30), (z_l3 + 0.01, z_fan_ceil - 0.02)):
         _add_mitered_strip_between_offsets_ft(
@@ -728,9 +728,9 @@ def build_envelope_and_south_wing(scene):
         [jamb_E_pt, G.PT_E, G.PT_LOUNGE_JUNC],
         0.0,
         0.72,
-        z_l2 - 0.34,
+        z_l2 - 0.30,
         z_par_n + 0.01,
-        MATERIALS["buff_brick"],
+        brick_shear,
     )
     _add_mitered_strip_between_offsets_ft(
         me,
@@ -739,7 +739,7 @@ def build_envelope_and_south_wing(scene):
         1.12,
         z_fan_high - 0.02,
         z_par_n + 0.01,
-        MATERIALS["buff_brick"],
+        brick_shear,
     )
     for zb_pl, zt_pl in ((z_l2 + 0.01, z_l3 - 0.30), (z_l3 + 0.01, z_fan_ceil - 0.02)):
         _add_mitered_strip_between_offsets_ft(
@@ -756,10 +756,10 @@ def build_envelope_and_south_wing(scene):
     y_lng_top = G.PT_LOUNGE_JUNC[1]
     y_win_n = min(y_lng_top - 4.0, 30.0)
     y_win_s = -4.5
-    add_wall_strip_ft(me, [(x_lng_e, y_lng_top), (x_lng_e, y_win_n)], 1.25, z_l2 - 0.8, z_s_par, MATERIALS["buff_brick"], offset_mode="right")
-    add_wall_strip_ft(me, [(x_lng_e, y_win_s), (x_lng_e, y_g5)], 1.25, z_l2 - 0.8, z_s_par, MATERIALS["buff_brick"], offset_mode="right")
-    add_wall_strip_ft(me, [(x_lng_e, y_win_n), (x_lng_e, y_win_s)], 1.15, z_l2 - 0.8, z_l3 + 0.25, MATERIALS["buff_brick"], offset_mode="right")
-    add_wall_strip_ft(me, [(x_lng_e, y_win_n), (x_lng_e, y_win_s)], 1.15, z_s_ceil - 0.05, z_s_par, MATERIALS["buff_brick"], offset_mode="right")
+    add_wall_strip_ft(me, [(x_lng_e, y_lng_top), (x_lng_e, y_win_n)], 1.25, z_l2 - 0.30, z_s_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_lng_e, y_win_s), (x_lng_e, y_g5)], 1.25, z_l2 - 0.30, z_s_par, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_lng_e, y_win_n), (x_lng_e, y_win_s)], 1.15, z_l2 - 0.30, z_l3 + 0.25, brick_shear, offset_mode="right")
+    add_wall_strip_ft(me, [(x_lng_e, y_win_n), (x_lng_e, y_win_s)], 1.15, z_s_ceil - 0.05, z_s_par, brick_shear, offset_mode="right")
     # Tall Mt. Hood Picture Window (L3) & Louvers
     add_wall_strip_ft(me, [(x_lng_e, y_win_n), (x_lng_e, y_win_s)], 0.20, z_l3 + 0.25, z_s_ceil - 0.05, MATERIALS["glass_clear"])
     for wy in range(-4, int(y_win_n) + 1, 4):
@@ -774,7 +774,7 @@ def build_envelope_and_south_wing(scene):
         me,
         [(x_lng_e, y_g5), (x_aud_e, y_g5), (x_aud_e, y_g4)],
         1.35,
-        z_lobby - 0.55,
+        z_l2 - 0.30,
         z_s_par,
         brick_shear,
         offset_mode="right",
@@ -977,7 +977,7 @@ def build_envelope_and_south_wing(scene):
         add_oriented_box_ft(me, (-9.0, ey_ft), 20.4, 0.12, 0.0, z_egg_b, z_egg_t, MATERIALS["white_soffit"])
     for sc_x in (-14.0, -4.0):
         for sc_y in (y_g2 - 4.8, y_g2 - 11.8):
-            add_cylinder_ft(me, (sc_x, sc_y), 0.42, z_egg_b - 0.06, z_egg_b, MATERIALS["steel_pier"], sides=12)
+            add_cylinder_ft(me, (sc_x, sc_y), 0.42, z_egg_b - 0.06, z_egg_b, MATERIALS["steel_pier"], sides=32)
 
     # Sheet 49-s18: 2x2 (17'-0" E-W x 16'-6" N-S) grid of 5"Ø steel downspout pipe columns (`5_Structural_Frame`)
     pipe_col_steel = as_steel(MATERIALS["steel_pier"])
@@ -986,7 +986,7 @@ def build_envelope_and_south_wing(scene):
             # Footing pier pad at Lobby floor level for front row; flush with facade apron at back row
             if cy_ft < y_g2 - 2.0:
                 add_oriented_box_ft(ms, (cx_ft, cy_ft), 0.85, 0.85, 0.0, z_col_base, z_col_base + 0.14, conc_mat)
-            add_cylinder_ft(ms, (cx_ft, cy_ft), 0.21, z_col_base + 0.14, z_egg_b, pipe_col_steel, sides=12)
+            add_cylinder_ft(ms, (cx_ft, cy_ft), 0.21, z_col_base + 0.14, z_egg_b, pipe_col_steel, sides=32)
 
     # Flanking Open Grey-Steel Pergola Trellises + Cruciform Timber-Clad Columns (`12-a12`, `28-a27`, `EX-11..13`)
     z_tr_b = z_canopy - 0.18

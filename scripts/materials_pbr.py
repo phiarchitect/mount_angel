@@ -549,6 +549,66 @@ def build_preconstruction_meadow_material() -> bpy.types.Material:
     return mat
 
 
+def build_earth_pit_material() -> bpy.types.Material:
+    """Build compacted Oregon basalt-clay soil shader for excavated foundation cuts."""
+    existing = bpy.data.materials.get("MountAngel_Excavated_Earth_PBR")
+    if existing is not None:
+        return existing
+
+    mat = bpy.data.materials.new("MountAngel_Excavated_Earth_PBR")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (840, 0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (380, 0)
+    _set_input(bsdf, "Metallic", 0.0)
+    _set_input(bsdf, "Roughness", 0.92)
+    _set_input(bsdf, "Specular IOR Level", 0.18)
+
+    geom = nt.nodes.new("ShaderNodeNewGeometry")
+    geom.location = (-820, 0)
+
+    n_macro = nt.nodes.new("ShaderNodeTexNoise")
+    n_macro.location = (-560, 120)
+    n_macro.inputs["Scale"].default_value = 0.45
+    n_macro.inputs["Detail"].default_value = 6.0
+    n_macro.inputs["Roughness"].default_value = 0.72
+    nt.links.new(geom.outputs["Position"], n_macro.inputs["Vector"])
+
+    n_grit = nt.nodes.new("ShaderNodeTexNoise")
+    n_grit.location = (-560, -140)
+    n_grit.inputs["Scale"].default_value = 8.5
+    n_grit.inputs["Detail"].default_value = 8.0
+    n_grit.inputs["Roughness"].default_value = 0.80
+    nt.links.new(geom.outputs["Position"], n_grit.inputs["Vector"])
+
+    _, m_fac, m_a, m_b, m_res = _new_mix_rgba(nt, blend_type="MIX", clamp_factor=True, location=(-200, 100))
+    m_a.default_value = (0.145, 0.105, 0.072, 1.0)
+    m_b.default_value = (0.265, 0.195, 0.138, 1.0)
+    nt.links.new(n_macro.outputs["Fac"], m_fac)
+
+    _, g_fac, g_a, g_b, g_res = _new_mix_rgba(nt, blend_type="MIX", clamp_factor=True, location=(40, 100))
+    g_b.default_value = (0.110, 0.078, 0.055, 1.0)
+    nt.links.new(n_grit.outputs["Fac"], g_fac)
+    nt.links.new(m_res, g_a)
+    nt.links.new(g_res, bsdf.inputs["Base Color"])
+
+    mip_e = _add_mip_distance_fade(nt, 28.0, 95.0, location=(-260, -240))
+    b_str = _math_op(nt, "MULTIPLY", mip_e, 0.28, clamp=True, location=(0, -240))
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.location = (180, -200)
+    bump.inputs["Distance"].default_value = 0.022
+    nt.links.new(b_str, bump.inputs["Strength"])
+    nt.links.new(n_grit.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    attach_aerial_perspective(nt, bsdf.outputs["BSDF"], out)
+    return mat
+
+
 # =============================================================================
 # 3. SEAMLESS 18 KM WILLAMETTE VALLEY APRON MATERIAL
 # =============================================================================

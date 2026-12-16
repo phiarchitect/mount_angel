@@ -656,8 +656,8 @@ def build_level3_reading_room(scene):
 
     # 9. Periodical Lounge Reading Tables (East Flank facing Mt. Hood Picture Window)
     for py_ft in (4.0, 15.0, 26.0):
-        add_cylinder_ft(mesh, (39.0, py_ft), 2.4, z_l3 + 0.66, z_l3 + 0.72, birch_furn, sides=18)
-        add_cylinder_ft(mesh, (39.0, py_ft), 0.35, z_l3, z_l3 + 0.66, birch_furn, sides=10)
+        add_cylinder_ft(mesh, (39.0, py_ft), 2.4, z_l3 + 0.66, z_l3 + 0.72, birch_furn, sides=36)
+        add_cylinder_ft(mesh, (39.0, py_ft), 0.35, z_l3, z_l3 + 0.66, birch_furn, sides=24)
         for c_ang in (0, 90, 180, 270):
             sx = 39.0 + 3.4 * math.cos(math.radians(c_ang))
             sy = py_ft + 3.4 * math.sin(math.radians(c_ang))
@@ -857,7 +857,7 @@ def build_level3_reading_room(scene):
         add_cylinder_ft(mesh, (x_we, fy), 0.04, z_ap0 + 0.05, z_ap0 + 0.11, bronze_rail, sides=8)
         add_cylinder_ft(mesh, (x_we, fy), 0.04, z_ap1 - 0.11, z_ap1 - 0.05, bronze_rail, sides=8)
     # Rounded white plaster bullnose pier at north end (`CD-10`, `RF-01`)
-    add_cylinder_ft(mesh, (x_we, -4.35), 0.92, z_l3, z_wall_top, plaster_mat, sides=18)
+    add_cylinder_ft(mesh, (x_we, -4.35), 0.92, z_l3, z_wall_top, plaster_mat, sides=48)
 
     # 12. Hook for Reference Area Wavy Wall & Front Office Separations (`front_offices_and_ref.py`)
     from .front_offices_and_ref import populate_front_offices_and_ref

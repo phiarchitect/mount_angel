@@ -256,7 +256,7 @@ def build_roof_and_skylights(scene):
     #        19 mullions @ 4'-0" o.c. yielding nearly square 4'-0" x 4'-4" panes, CO-PLANAR
     #        with the sloped curb & outer splayed plaster coffer down to R = 41'-2" ceiling rim!
     # =========================================================================
-    n_scoop = 36
+    n_scoop = 72
     deg0, deg1 = 44.0, 159.0
     angles = [deg0 + (deg1 - deg0) * (i / n_scoop) for i in range(n_scoop + 1)]
     r_curb_top = G.R_SCOOP_GLASS_SILL   # 37'-4 1/2" (37.375 ft) skylight sill atop 52.4° curb
@@ -281,10 +281,42 @@ def build_roof_and_skylights(scene):
     aud_rf_conc = MATERIALS["auditorium_roof"]
     brick_conc = MATERIALS["buff_brick"]
 
-    # Closed CCW `(r_ft, z_m)` cross-section for the entire South-side Monitor Shell:
-    # flat ceiling (21'-10"..28'-10") + recessed 1'-0"x10" PLASTER COVE + R=7'-4" circular concave vault +
-    # tangent upper soffit + ridge cap + STRAIGHT 19.5° copper roof (34'-9"..24'-2") + 2'-4" roof gutter!
-    vault_shell_pts: list[tuple[float, float]] = [
+    # Split South-side Monitor Shell into two watertight thin shells leaving a hollow truss cavity inside:
+    #   - Shell 1A: Exterior 19.5° copper roof deck, south curb & 2'-4" gutter (~0.14–0.15 m thick)
+    #   - Shell 1B: Interior flat ceiling, 1'-0"x10" plaster cove trough & R=7'-4" concave reflector vault (~0.09 m thick)
+    copper_roof_shell_pts: list[tuple[float, float]] = [
+        (G.R_SCOOP_STEP_WALL, z_fan_low - 0.14),    #  0 ->  1: gutter soffit
+        (G.R_SCOOP_COPPER_IN + 0.45, z_fan_low - 0.14),  #  1 ->  2: curb cavity step
+        (G.R_SCOOP_COPPER_IN + 0.45, z_copper_low - 0.14),  #  2 ->  3: pitched copper roof underside
+        (G.R_SCOOP_RIDGE, z_ridge - 0.15),          #  3 ->  4: ridge fascia behind flashing
+        (G.R_SCOOP_RIDGE, z_ridge),                 #  4 ->  5: STRAIGHT 19.5° exterior copper roof deck
+        (G.R_SCOOP_COPPER_IN, z_copper_low),        #  5 ->  6: 9" vertical exterior copper south curb
+        (G.R_SCOOP_COPPER_IN, z_fan_low),           #  6 ->  7: flat 2'-4" built-up roof gutter
+        (G.R_SCOOP_STEP_WALL, z_fan_low),           #  7 ->  0: vertical parapet seat
+    ]
+    copper_roof_shell_mats: list[dict] = [
+        plaster_conc,    # 0 -> 1
+        plaster_conc,    # 1 -> 2
+        plaster_conc,    # 2 -> 3
+        scoop_cop_conc,  # 3 -> 4
+        scoop_cop_conc,  # 4 -> 5
+        scoop_cop_conc,  # 5 -> 6
+        builtup_conc,    # 6 -> 7
+        plaster_conc,    # 7 -> 0
+    ]
+    _add_revolved_profile_solid_ft(
+        mesh,
+        G.WP3A,
+        deg0,
+        deg1,
+        n_scoop,
+        copper_roof_shell_pts,
+        copper_roof_shell_mats,
+        cap0_attrs=plaster_conc,
+        cap1_attrs=plaster_conc,
+    )
+
+    plaster_vault_shell_pts: list[tuple[float, float]] = [
         (G.R_SCOOP_STEP_WALL, z_fan_ceil),          #  0 ->  1: flat ceiling + cove bottom soffit
         (G.R_SCOOP_INNER + 1.0, z_fan_ceil),        #  1 ->  2: front face of 10" cove lip
         (G.R_SCOOP_INNER + 1.0, z_cove_lip),        #  2 ->  3: 2" top edge of cove lip
@@ -300,33 +332,33 @@ def build_roof_and_skylights(scene):
         (31.030, 5.232),                            # 12 -> 13
         (31.766, 5.425),                            # 13 -> 14
         (32.579, 5.587),                            # 14 -> 15: upper TANGENT PT. -> straight soffit to ridge
-        (G.R_SCOOP_RIDGE, z_ridge_int),             # 15 -> 16: vertical ridge fascia behind flashing
-        (G.R_SCOOP_RIDGE, z_ridge),                 # 16 -> 17: STRAIGHT 19.5° exterior copper roof deck
-        (G.R_SCOOP_COPPER_IN, z_copper_low),        # 17 -> 18: 9" vertical exterior copper south curb
-        (G.R_SCOOP_COPPER_IN, z_fan_low),           # 18 -> 19: flat 2'-4" built-up roof gutter
-        (G.R_SCOOP_STEP_WALL, z_fan_low),           # 19 ->  0: vertical plenum face inside brick parapet
+        (G.R_SCOOP_RIDGE, z_ridge_int),             # 15 -> 16: ridge nose
+        (G.R_SCOOP_RIDGE - 0.12, z_ridge_int + 0.095),  # 16 -> 17: vault cavity back (~0.09 m shell thickness)
+        (32.50, 5.680),                             # 17 -> 18
+        (31.66, 5.515),                             # 18 -> 19
+        (30.90, 5.320),                             # 19 -> 20
+        (30.22, 5.095),                             # 20 -> 21
+        (29.65, 4.845),                             # 21 -> 22
+        (29.18, 4.572),                             # 22 -> 23
+        (28.83, 4.280),                             # 23 -> 24
+        (28.62, 3.972),                             # 24 -> 25
+        (G.R_SCOOP_INNER - 0.28, 3.650),            # 25 -> 26
+        (G.R_SCOOP_INNER - 0.28, z_cove_in + 0.14), # 26 -> 27
+        (G.R_SCOOP_INNER + 0.56, z_cove_in + 0.14), # 27 -> 28
+        (G.R_SCOOP_INNER + 0.56, z_cove_lip + 0.09),# 28 -> 29
+        (G.R_SCOOP_INNER + 1.24, z_cove_lip + 0.09),# 29 -> 30
+        (G.R_SCOOP_INNER + 1.24, z_fan_ceil + 0.09),# 30 -> 31
+        (G.R_SCOOP_STEP_WALL, z_fan_ceil + 0.09),   # 31 ->  0: rear closing rim at R = 21'-10"
     ]
-    vault_shell_mats: list[dict] = [
+    plaster_vault_shell_mats: list[dict] = [
         soffit_conc,          #  0 ->  1
         plaster_conc,         #  1 ->  2
         plaster_conc,         #  2 ->  3
         plaster_conc,         #  3 ->  4
         plaster_conc,         #  4 ->  5
         plaster_conc_smooth,  #  5 ->  6
-        plaster_conc_smooth,  #  6 ->  7
-        plaster_conc_smooth,  #  7 ->  8
-        plaster_conc_smooth,  #  8 ->  9
-        plaster_conc_smooth,  #  9 -> 10
-        plaster_conc_smooth,  # 10 -> 11
-        plaster_conc_smooth,  # 11 -> 12
-        plaster_conc_smooth,  # 12 -> 13
-        plaster_conc_smooth,  # 13 -> 14
-        plaster_conc_smooth,  # 14 -> 15
-        scoop_cop_conc,       # 15 -> 16
-        scoop_cop_conc,       # 16 -> 17
-        scoop_cop_conc,       # 17 -> 18
-        builtup_conc,         # 18 -> 19
-        plaster_conc,         # 19 ->  0
+        *[plaster_conc_smooth] * 10,  #  6 -> 16
+        *[plaster_conc] * 16,         # 16 ->  0
     ]
     _add_revolved_profile_solid_ft(
         mesh,
@@ -334,8 +366,8 @@ def build_roof_and_skylights(scene):
         deg0,
         deg1,
         n_scoop,
-        vault_shell_pts,
-        vault_shell_mats,
+        plaster_vault_shell_pts,
+        plaster_vault_shell_mats,
         cap0_attrs=plaster_conc,
         cap1_attrs=plaster_conc,
     )
@@ -372,7 +404,7 @@ def build_roof_and_skylights(scene):
             add_quad(mesh, (*rg1_xy, zr_t), (*cb1_xy, zc_t), (*cb1_xy, zc_b), (*rg1_xy, zr_b), MATERIALS["glass_skylight"])
 
     # Radial 3x5 Steel Tube Skylight Mullions along Steep North Glazing (19 closed bars @ 4'-0" o.c.; `07-a7` Det. 9/10)
-    for i in range(0, n_scoop + 1, 2):
+    for i in range(0, n_scoop + 1, 4):
         ang = angles[i] + (0.42 if i == 0 else (-0.42 if i == n_scoop else 0.0))
         m_top = xy_m(polar_pt(G.WP3A, G.R_SCOOP_RIDGE, ang))
         m_bot = xy_m(polar_pt(G.WP3A, r_curb_top, ang))
@@ -595,6 +627,9 @@ def build_roof_and_skylights(scene):
             raw_slices[i][5] = shared_r
             raw_slices[i + 1][4] = shared_r
 
+    t_roof = 0.18  # Built-up roof deck structural assembly thickness (leaves steel plenum hollow!)
+    t_ceil = 0.08  # Suspended acoustic plaster ceiling assembly thickness
+
     for i, (a0, a1, r_tin, r_bin, r_out0, r_out1, is_scoop) in enumerate(raw_slices):
         r_hinge0 = min(67.0, r_out0 - 1.2)
         r_hinge1 = min(67.0, r_out1 - 1.2)
@@ -610,42 +645,72 @@ def build_roof_and_skylights(scene):
         q_ou0 = xy_m(polar_pt(G.WP3A, r_out0, a0))
         q_ou1 = xy_m(polar_pt(G.WP3A, r_out1, a1))
 
-        # Zone A: Top Built-Up Roof from r_tin to r_hinge (Z = +4.65 m)
-        add_quad(mesh, (*q_tin0, z_fan_low), (*q_hg0, z_fan_low), (*q_hg1, z_fan_low), (*q_tin1, z_fan_low), builtup_conc)
-
-        # Zone B: Upward-Sweeping Perimeter Built-Up Roof (`Sheet 07-a7`) & Daylight-Scoop Plaster Soffit
-        zone_b_mat = builtup_conc
+        # --- SHELL 2A: TOP BUILT-UP ROOF DECK (`0.18 m` thick) ---
+        z_rt_in = z_fan_low
+        z_rb_in = z_fan_low - t_roof
+        add_quad(mesh, (*q_tin0, z_rt_in), (*q_hg0, z_rt_in), (*q_hg1, z_rt_in), (*q_tin1, z_rt_in), builtup_conc)
+        add_quad(mesh, (*q_tin0, z_rb_in), (*q_tin1, z_rb_in), (*q_hg1, z_rb_in), (*q_hg0, z_rb_in), soffit_conc)
+        add_quad(mesh, (*q_tin0, z_rb_in), (*q_tin0, z_rt_in), (*q_tin1, z_rt_in), (*q_tin1, z_rb_in), soffit_conc)
         if abs(zt_ou0 - zt_ou1) > 1e-5:
-            add_tri(mesh, (*q_hg0, z_fan_low), (*q_ou0, zt_ou0), (*q_ou1, zt_ou1), zone_b_mat)
-            add_tri(mesh, (*q_hg0, z_fan_low), (*q_ou1, zt_ou1), (*q_hg1, z_fan_low), zone_b_mat)
-            add_tri(mesh, (*q_hg0, z_fan_ceil), (*q_hg1, z_fan_ceil), (*q_ou1, zb_ou1), soffit_conc)
-            add_tri(mesh, (*q_hg0, z_fan_ceil), (*q_ou1, zb_ou1), (*q_ou0, zb_ou0), soffit_conc)
+            add_tri(mesh, (*q_hg0, z_rt_in), (*q_ou0, zt_ou0), (*q_ou1, zt_ou1), builtup_conc)
+            add_tri(mesh, (*q_hg0, z_rt_in), (*q_ou1, zt_ou1), (*q_hg1, z_rt_in), builtup_conc)
+            add_tri(mesh, (*q_hg0, z_rb_in), (*q_ou1, zt_ou1 - t_roof), (*q_ou0, zt_ou0 - t_roof), soffit_conc)
+            add_tri(mesh, (*q_hg0, z_rb_in), (*q_hg1, z_rb_in), (*q_ou1, zt_ou1 - t_roof), soffit_conc)
         else:
-            add_quad(mesh, (*q_hg0, z_fan_low), (*q_ou0, zt_ou0), (*q_ou1, zt_ou1), (*q_hg1, z_fan_low), zone_b_mat)
-            add_quad(mesh, (*q_hg0, z_fan_ceil), (*q_hg1, z_fan_ceil), (*q_ou1, zb_ou1), (*q_ou0, zb_ou0), soffit_conc)
+            add_quad(mesh, (*q_hg0, z_rt_in), (*q_ou0, zt_ou0), (*q_ou1, zt_ou1), (*q_hg1, z_rt_in), builtup_conc)
+            add_quad(mesh, (*q_hg0, z_rb_in), (*q_hg1, z_rb_in), (*q_ou1, zt_ou1 - t_roof), (*q_ou0, zt_ou0 - t_roof), soffit_conc)
+        add_quad(mesh, (*q_ou0, zt_ou0), (*q_ou0, zt_ou0 - t_roof), (*q_ou1, zt_ou1 - t_roof), (*q_ou1, zt_ou1), builtup_conc)
 
-        # Zone A: Bottom Horizontal Soffit from r_bin to r_hinge (Z = +3.45 m, 1.20 m plenum!)
-        add_quad(mesh, (*q_bin0, z_fan_ceil), (*q_bin1, z_fan_ceil), (*q_hg1, z_fan_ceil), (*q_hg0, z_fan_ceil), soffit_conc)
+        # --- SHELL 2B: BOTTOM SUSPENDED ACOUSTIC PLASTER CEILING & COFFER (`0.08 m` thick) ---
+        z_cb = z_fan_ceil
+        z_ct = z_fan_ceil + t_ceil
+        add_quad(mesh, (*q_bin0, z_ct), (*q_hg0, z_ct), (*q_hg1, z_ct), (*q_bin1, z_ct), plaster_conc)
+        add_quad(mesh, (*q_bin0, z_cb), (*q_bin1, z_cb), (*q_hg1, z_cb), (*q_hg0, z_cb), soffit_conc)
+        if abs(zb_ou0 - zb_ou1) > 1e-5:
+            add_tri(mesh, (*q_hg0, z_ct), (*q_ou0, zb_ou0 + t_ceil), (*q_ou1, zb_ou1 + t_ceil), plaster_conc)
+            add_tri(mesh, (*q_hg0, z_ct), (*q_ou1, zb_ou1 + t_ceil), (*q_hg1, z_ct), plaster_conc)
+            add_tri(mesh, (*q_hg0, z_cb), (*q_hg1, z_cb), (*q_ou1, zb_ou1), soffit_conc)
+            add_tri(mesh, (*q_hg0, z_cb), (*q_ou1, zb_ou1), (*q_ou0, zb_ou0), soffit_conc)
+        else:
+            add_quad(mesh, (*q_hg0, z_ct), (*q_ou0, zb_ou0 + t_ceil), (*q_ou1, zb_ou1 + t_ceil), (*q_hg1, z_ct), plaster_conc)
+            add_quad(mesh, (*q_hg0, z_cb), (*q_hg1, z_cb), (*q_ou1, zb_ou1), (*q_ou0, zb_ou0), soffit_conc)
+        add_quad(mesh, (*q_ou0, zb_ou0 + t_ceil), (*q_ou0, zb_ou0), (*q_ou1, zb_ou1), (*q_ou1, zb_ou1 + t_ceil), plaster_conc)
 
-        # Outer rim face at r_out (+r outward normal)
-        add_quad(mesh, (*q_ou0, zt_ou0), (*q_ou0, zb_ou0), (*q_ou1, zb_ou1), (*q_ou1, zt_ou1), zone_b_mat)
-
-        # Inner face: Smooth Diagonal Splayed Coffer (inside Scoop) or Vertical Rim (outside Scoop)
         if is_scoop:
-            add_quad(mesh, (*q_tin0, z_fan_low), (*q_tin1, z_fan_low), (*q_bin1, z_fan_ceil), (*q_bin0, z_fan_ceil), plaster_conc_smooth)
+            # 0.08 m splayed skylight coffer connecting ceiling lip (q_bin, z_cb) up to roof soffit (q_tin, z_rb_in)
+            q_cof0 = xy_m(polar_pt(G.WP3A, r_tin + 0.25, a0))
+            q_cof1 = xy_m(polar_pt(G.WP3A, r_tin + 0.25, a1))
+            add_quad(mesh, (*q_tin0, z_rb_in), (*q_tin1, z_rb_in), (*q_bin1, z_cb), (*q_bin0, z_cb), plaster_conc_smooth)
+            add_quad(mesh, (*q_bin0, z_ct), (*q_bin1, z_ct), (*q_cof1, z_rb_in), (*q_cof0, z_rb_in), plaster_conc)
+            add_quad(mesh, (*q_cof0, z_rb_in), (*q_cof1, z_rb_in), (*q_tin1, z_rb_in), (*q_tin0, z_rb_in), plaster_conc)
         else:
-            add_quad(mesh, (*q_tin0, z_fan_ceil), (*q_tin0, z_fan_low), (*q_tin1, z_fan_low), (*q_tin1, z_fan_ceil), soffit_conc)
+            # Outside monitor scoop: vertical plaster bulkhead closing perimeter wall down to ceiling soffit
+            add_quad(mesh, (*q_bin0, z_cb), (*q_bin0, z_ct), (*q_bin1, z_ct), (*q_bin1, z_cb), plaster_conc)
 
-        # Seal radial cheek rims at outer ends, sector transitions, or H-pocket radial steps
-        # (Use white plaster so interior skylight end-cheeks at 45° & 156° match the plaster well!)
-        cap_east = (i == 0) or (raw_slices[i][6] != raw_slices[i - 1][6]) or (raw_slices[i][4] != raw_slices[i - 1][5])
-        cap_west = (i == n_sl - 1) or (raw_slices[i][6] != raw_slices[i + 1][6]) or (raw_slices[i][5] != raw_slices[i + 1][4])
-        if cap_east:
-            add_quad(mesh, (*q_bin0, z_fan_ceil), (*q_hg0, z_fan_ceil), (*q_hg0, z_fan_low), (*q_tin0, z_fan_low), plaster_conc)
-            add_quad(mesh, (*q_hg0, z_fan_ceil), (*q_ou0, zb_ou0), (*q_ou0, zt_ou0), (*q_hg0, z_fan_low), plaster_conc)
-        if cap_west:
-            add_quad(mesh, (*q_tin1, z_fan_low), (*q_hg1, z_fan_low), (*q_hg1, z_fan_ceil), (*q_bin1, z_fan_ceil), plaster_conc)
-            add_quad(mesh, (*q_hg1, z_fan_low), (*q_ou1, zt_ou1), (*q_ou1, zb_ou1), (*q_hg1, z_fan_ceil), plaster_conc)
+        cap_east_scoop = (i == 0) or (raw_slices[i][6] != raw_slices[i - 1][6])
+        cap_west_scoop = (i == n_sl - 1) or (raw_slices[i][6] != raw_slices[i + 1][6])
+        cap_east_step = cap_east_scoop or (abs(raw_slices[i][4] - raw_slices[i - 1][5]) > 1e-4)
+        cap_west_step = cap_west_scoop or (abs(raw_slices[i][5] - raw_slices[i + 1][4]) > 1e-4)
+
+        if cap_east_scoop:
+            add_quad(mesh, (*q_tin0, z_rb_in), (*q_hg0, z_rb_in), (*q_hg0, z_rt_in), (*q_tin0, z_rt_in), plaster_conc)
+            add_quad(mesh, (*q_bin0, z_cb), (*q_hg0, z_cb), (*q_hg0, z_ct), (*q_bin0, z_ct), plaster_conc)
+            if is_scoop:
+                q_cof0 = xy_m(polar_pt(G.WP3A, r_tin + 0.25, a0))
+                add_quad(mesh, (*q_bin0, z_cb), (*q_bin0, z_ct), (*q_cof0, z_rb_in), (*q_tin0, z_rb_in), plaster_conc)
+        if cap_west_scoop:
+            add_quad(mesh, (*q_tin1, z_rt_in), (*q_hg1, z_rt_in), (*q_hg1, z_rb_in), (*q_tin1, z_rb_in), plaster_conc)
+            add_quad(mesh, (*q_bin1, z_ct), (*q_hg1, z_ct), (*q_hg1, z_cb), (*q_bin1, z_cb), plaster_conc)
+            if is_scoop:
+                q_cof1 = xy_m(polar_pt(G.WP3A, r_tin + 0.25, a1))
+                add_quad(mesh, (*q_tin1, z_rb_in), (*q_cof1, z_rb_in), (*q_bin1, z_ct), (*q_bin1, z_cb), plaster_conc)
+
+        if cap_east_step:
+            add_quad(mesh, (*q_hg0, z_rb_in), (*q_ou0, zt_ou0 - t_roof), (*q_ou0, zt_ou0), (*q_hg0, z_rt_in), plaster_conc)
+            add_quad(mesh, (*q_hg0, z_cb), (*q_ou0, zb_ou0), (*q_ou0, zb_ou0 + t_ceil), (*q_hg0, z_ct), plaster_conc)
+        if cap_west_step:
+            add_quad(mesh, (*q_hg1, z_rt_in), (*q_ou1, zt_ou1), (*q_ou1, zt_ou1 - t_roof), (*q_hg1, z_rb_in), plaster_conc)
+            add_quad(mesh, (*q_hg1, z_ct), (*q_ou1, zb_ou1 + t_ceil), (*q_ou1, zb_ou1), (*q_hg1, z_cb), plaster_conc)
 
     # Weathered Copper Parapet Fascia Cap mitering razor-sharp around ALL 3 H-Pockets & BOTH Acute Prows!
     add_wall_strip_ft(
@@ -665,7 +730,7 @@ def build_roof_and_skylights(scene):
         u_slope = max(0.0, min(1.0, (r_fan - 67.0) / 18.0))
         z_rf_here = z_fan_low + u_slope * (z_fan_high - z_fan_low)
         # Curb base + brushed aluminum spun-hood exhaust cap
-        add_arc_band_ft(mesh, (fx, fy), 0.10, fr * 0.72, 0.0, 360.0, z_rf_here - 0.04, z_rf_here + 0.36, MATERIALS["mullion_alum"], steps=16)
+        add_arc_band_ft(mesh, (fx, fy), 0.10, fr * 0.72, 0.0, 360.0, z_rf_here - 0.04, z_rf_here + 0.36, MATERIALS["mullion_alum"], steps=32)
         add_frustum_ft(
             mesh,
             (fx, fy),
@@ -674,7 +739,7 @@ def build_roof_and_skylights(scene):
             z0_m=z_rf_here + 0.34,
             z1_m=z_rf_here + 0.62,
             attrs=MATERIALS["white_column"],
-            sides=16,
+            sides=32,
             cap_top=True,
             cap_bottom=True,
         )
@@ -712,7 +777,7 @@ def build_roof_and_skylights(scene):
     add_extruded_polygon_ft(
         mesh,
         aud_slab_poly,
-        z_aud_rf - 0.64,
+        z_aud_rf - 0.12,
         z_aud_rf,
         aud_rf_conc,
         brick_conc,
@@ -778,7 +843,7 @@ def build_roof_and_skylights(scene):
         (x_step, y_g3),
         (x_w, y_g3),
     ]
-    sides_sky = 20
+    sides_sky = 48
     roof_skylight_holes = [
         [
             (
@@ -789,26 +854,48 @@ def build_roof_and_skylights(scene):
         ]
         for sx, sy, sr in G.CONICAL_SKYLIGHTS
     ]
-    # (A) Flat Reading-Room Crescent & East/West Throat Ceiling (`z_fan_ceil .. z_south_rf`) with 2 drum oculi
+    # (A) Flat Reading-Room Crescent: Top Roof Deck (`0.18 m`) + Suspended Plaster Ceiling (`0.08 m`)
     add_extruded_polygon_with_holes_ft(
         mesh,
         reading_crescent_roof_poly,
         roof_skylight_holes[:2],
-        z_fan_ceil,
+        z_south_rf - t_roof,
         z_south_rf,
         builtup_conc,
         plaster_conc,
         plaster_conc,
         soffit_conc,
     )
-    # (B) Lower South Wing, Entry, Public Catalogue & Periodical Lounge (`z_s_ceil .. z_south_rf`) with 12 oculi
+    add_extruded_polygon_with_holes_ft(
+        mesh,
+        reading_crescent_roof_poly,
+        roof_skylight_holes[:2],
+        z_fan_ceil,
+        z_fan_ceil + t_ceil,
+        plaster_conc,
+        plaster_conc,
+        plaster_conc,
+        soffit_conc,
+    )
+    # (B) Lower South Wing & Periodical Lounge: Top Roof Deck (`0.18 m`) + Suspended Ceiling (`0.08 m`)
+    add_extruded_polygon_with_holes_ft(
+        mesh,
+        south_wing_roof_poly,
+        roof_skylight_holes[2:],
+        z_south_rf - t_roof,
+        z_south_rf,
+        builtup_conc,
+        brick_conc,
+        plaster_conc,
+        soffit_conc,
+    )
     add_extruded_polygon_with_holes_ft(
         mesh,
         south_wing_roof_poly,
         roof_skylight_holes[2:],
         z_s_ceil,
-        z_south_rf,
-        builtup_conc,
+        z_s_ceil + t_ceil,
+        plaster_conc,
         brick_conc,
         plaster_conc,
         soffit_conc,
@@ -1070,8 +1157,26 @@ def build_roof_and_skylights(scene):
     # =========================================================================
     # 6. 14 SIGNATURE AALTO CONICAL ROOF SKYLIGHT LANTERNS (WATERTIGHT SHELLS)
     # =========================================================================
+    copper_mat = MATERIALS["copper_roof"]
+    copper_smooth = {**copper_mat, "smooth": True}
     for sx, sy, sr in G.CONICAL_SKYLIGHTS:
-        add_arc_band_ft(mesh, (sx, sy), sr - 0.10, sr + 0.28, 0.0, 360.0, z_south_rf, z_lantern - 0.22, MATERIALS["copper_roof"], steps=sides_sky)
+        cx_m, cy_m = xy_m((sx, sy))
+        rc_in, rc_out = m_ft(sr - 0.10), m_ft(sr + 0.28)
+        zc_bot, zc_top = z_south_rf, z_lantern - 0.22
+        c_in0, c_out0, c_in1, c_out1 = [], [], [], []
+        for s_i in range(sides_sky):
+            ang = 2.0 * math.pi * s_i / sides_sky
+            ca, sa = math.cos(ang), math.sin(ang)
+            c_in0.append((cx_m + rc_in * ca, cy_m + rc_in * sa, zc_bot))
+            c_out0.append((cx_m + rc_out * ca, cy_m + rc_out * sa, zc_bot))
+            c_in1.append((cx_m + rc_in * ca, cy_m + rc_in * sa, zc_top))
+            c_out1.append((cx_m + rc_out * ca, cy_m + rc_out * sa, zc_top))
+        for s_i in range(sides_sky):
+            s_j = (s_i + 1) % sides_sky
+            add_quad(mesh, c_out0[s_i], c_out0[s_j], c_out1[s_j], c_out1[s_i], copper_smooth)
+            add_quad(mesh, c_in0[s_j], c_in0[s_i], c_in1[s_i], c_in1[s_j], copper_smooth)
+            add_quad(mesh, c_in0[s_j], c_out0[s_j], c_out0[s_i], c_in0[s_i], copper_mat)
+            add_quad(mesh, c_in1[s_i], c_out1[s_i], c_out1[s_j], c_in1[s_j], copper_mat)
 
         add_frustum_ft(
             mesh,
@@ -1100,7 +1205,6 @@ def build_roof_and_skylights(scene):
             z_throat_top = z_south_rf + 0.04
             r0_in_ft, r0_out_ft = sr - 0.10, sr + 0.12
             r1_in_ft, r1_out_ft = sr - 0.36, sr - 0.10
-        cx_m, cy_m = xy_m((sx, sy))
         r0_in, r0_out = m_ft(r0_in_ft), m_ft(r0_out_ft)
         r1_in, r1_out = m_ft(r1_in_ft), m_ft(r1_out_ft)
         in0, out0, in1, out1 = [], [], [], []
@@ -1129,15 +1233,15 @@ def build_roof_and_skylights(scene):
     can_glow = {**MATERIALS["lamp_glow"], "emissive": True, "furniture": True}
 
     def _add_flush_can_light(pt_ft: tuple[float, float], z_ceil_m: float, r_ft: float = 0.42) -> None:
-        add_cylinder_ft(mesh, pt_ft, r_ft + 0.08, z_ceil_m - 0.014, z_ceil_m, can_trim, sides=12)
-        add_cylinder_ft(mesh, pt_ft, r_ft, z_ceil_m - 0.020, z_ceil_m - 0.008, can_glow, sides=12)
+        add_cylinder_ft(mesh, pt_ft, r_ft + 0.08, z_ceil_m - 0.014, z_ceil_m, can_trim, sides=24)
+        add_cylinder_ft(mesh, pt_ft, r_ft, z_ceil_m - 0.020, z_ceil_m - 0.008, can_glow, sides=24)
 
     def _add_dark_baffle_can_light(
         pt_ft: tuple[float, float], z_bot_m: float, z_top_m: float, r_out_ft: float = 0.26, r_in_ft: float = 0.19
     ) -> None:
         # Hollow dark-bronze recessed baffle collar flush with slat bottom + recessed warm glowing aperture inside
-        add_arc_band_ft(mesh, pt_ft, r_in_ft, r_out_ft, 0.0, 360.0, z_bot_m, z_top_m, can_baffle, steps=14)
-        add_cylinder_ft(mesh, pt_ft, r_in_ft - 0.005, z_bot_m + 0.028, z_bot_m + 0.048, can_glow, sides=14)
+        add_arc_band_ft(mesh, pt_ft, r_in_ft, r_out_ft, 0.0, 360.0, z_bot_m, z_top_m, can_baffle, steps=24)
+        add_cylinder_ft(mesh, pt_ft, r_in_ft - 0.005, z_bot_m + 0.028, z_bot_m + 0.048, can_glow, sides=24)
 
     # Control Desk inner slatted wood drum recessed dark-baffle pinholes (`RF-07..10`, `CD-04/05`, `10-a10`)
     for pt_dc in drum_downlights:
@@ -1146,8 +1250,8 @@ def build_roof_and_skylights(scene):
     # White plaster soffit crescent pinhole downlights outside the floating R = 22'-0" drum (`RF-07`, `RF-08`, `RF-10`, `10-a10`)
     for a_sof in (42.0, 62.0, 82.0, 102.0, 122.0, 142.0, 162.0):
         pt_sof = polar_pt(G.WP3A, 25.0, a_sof)
-        add_cylinder_ft(mesh, pt_sof, 0.24, z_fan_ceil - 0.010, z_fan_ceil, can_baffle, sides=12)
-        add_cylinder_ft(mesh, pt_sof, 0.15, z_fan_ceil - 0.012, z_fan_ceil - 0.004, can_glow, sides=12)
+        add_cylinder_ft(mesh, pt_sof, 0.24, z_fan_ceil - 0.010, z_fan_ceil, can_baffle, sides=24)
+        add_cylinder_ft(mesh, pt_sof, 0.15, z_fan_ceil - 0.012, z_fan_ceil - 0.004, can_glow, sides=24)
 
     # Main Fan Reading Room concentric radial ceiling downlights (`10-a10`, `ST-04`, `ST-07`)
     for r_fan, degs_fan in (

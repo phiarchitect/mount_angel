@@ -30,6 +30,7 @@ from collections.abc import Callable, Iterator
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry,
     arc_pts,
+    get_level1_envelope_ft,
     get_level2_envelope_ft,
     get_level3_envelope_ft,
     get_north_perimeter_with_pockets_ft,
@@ -722,31 +723,42 @@ def build_site_terrain(scene):
     mesh = grp.mesh
     G = AaltoGeometry
 
+    l1_env = get_level1_envelope_ft()
     l2_env = get_level2_envelope_ft()
     l3_env = get_level3_envelope_ft()
-    excav_z = m_ft(G.Z_L1_FT) - 0.45  # -9.14 m sub-slab footing datum inside building footprint
+    excav_l1_z = m_ft(G.Z_L1_FT) - 0.96      # -9.65 m deep L1 footing/grade-beam bench (caissons & wall footings seated in earth)
+    excav_l2_z = m_ft(G.Z_L2_FT) - 0.45      # -4.72 m stepped mid-level hillside cut under Level 2 Bindery/Mechanical
+    excav_l3_z = m_ft(G.Z_LOBBY_FT) - 0.45   # -0.04 m shallow crawl cut under South Wing
 
     # Expanded Hilltop Promontory Maquette Grid: X = [-560..+580] ft, Y = [-480..+240] ft
-    # Dense 10-ft spacing locked across Library footprint [-140..+115] x [-70..+110] ft
-    xs_west = [-560.0, -520.0, -480.0, -440.0, -400.0, -360.0, -320.0, -280.0, -245.0, -210.0, -175.0, -155.0]
-    xs_lib = [
-        -140.0, -130.0, -120.0, -110.0, -100.0, -90.0, -80.0, -70.0, -60.0, -50.0,
-        -40.0, -30.0, -20.0, -10.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0,
-        60.0, 70.0, 80.0, 90.0, 100.0, 115.0,
-    ]
-    xs_east = [135.0, 160.0, 190.0, 225.0, 260.0, 300.0, 340.0, 380.0, 420.0, 460.0, 500.0, 540.0, 580.0]
+    # Dense 5-ft resolution inside Library excavation [-110..+100] x [-45..+100] ft for smooth earth cut banks
+    xs_west = [-560.0, -520.0, -480.0, -440.0, -400.0, -360.0, -320.0, -280.0, -245.0, -210.0, -175.0, -155.0, -142.0]
+    xs_lib = [float(x) for x in range(-135, 105, 5)]
+    xs_east = [110.0, 120.0, 135.0, 160.0, 190.0, 225.0, 260.0, 300.0, 340.0, 380.0, 420.0, 460.0, 500.0, 540.0, 580.0]
     xs = xs_west + xs_lib + xs_east
 
-    ys_south = [-480.0, -455.0, -425.0, -395.0, -365.0, -330.0, -295.0, -260.0, -225.0, -195.0, -165.0, -135.0, -110.0, -88.0]
-    ys_lib = [
-        -70.0, -60.0, -50.0, -40.0, -30.0, -20.0, -10.0, 0.0, 10.0, 20.0,
-        30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0,
-    ]
-    ys_north = [125.0, 145.0, 168.0, 192.0, 216.0, 240.0]
+    ys_south = [-480.0, -455.0, -425.0, -395.0, -365.0, -330.0, -295.0, -260.0, -225.0, -195.0, -165.0, -135.0, -110.0, -88.0, -70.0]
+    ys_lib = [float(y) for y in range(-60, 105, 5)]
+    ys_north = [110.0, 125.0, 145.0, 168.0, 192.0, 216.0, 240.0]
     ys = ys_south + ys_lib + ys_north
 
     # Pre-1970 Post-Knox Boiler House footprint (chamfered SE corner, Sheet 02-A2 & Photo 134931)
     _, _, _, _, pk_cut_poly, pk_z_roof = get_post_knox_spec()
+
+    def _dist_to_poly_ft(pt: tuple[float, float], poly: list[tuple[float, float]]) -> float:
+        px, py = pt
+        best_sq = 1e18
+        n_p = len(poly)
+        for k_e in range(n_p):
+            ax, ay = poly[k_e]
+            bx, by = poly[(k_e + 1) % n_p]
+            dx, dy = bx - ax, by - ay
+            l2 = dx * dx + dy * dy
+            t = 0.0 if l2 < 1e-8 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
+            qx, qy = ax + t * dx, ay + t * dy
+            dsq = (px - qx) * (px - qx) + (py - qy) * (py - qy)
+            best_sq = min(best_sq, dsq)
+        return math.sqrt(best_sq)
 
     grid_z: list[list[float]] = []
     nat_z: list[list[float]] = []
@@ -759,11 +771,26 @@ def build_site_terrain(scene):
                 # Pre-1970 Post-Knox hillside cut keeps bluff grass cleanly below its flat skylight roof
                 nz = min(nz, pk_z_roof - 0.85)
             hz = nz
-            if _point_in_poly_2d((x, y), l2_env):
-                hz = min(hz, excav_z)
-            elif _point_in_poly_2d((x, y), l3_env):
-                # Under South Wing crawl space: keep below South Wing slab (+0.41 m)
-                hz = min(hz, m_ft(G.Z_LOBBY_FT) - 0.45)
+            pt_xy = (x, y)
+            # Outer-buffered over-excavation + 1:1 sloped cut earth banks so terrain never clips retaining walls
+            d_l3 = 0.0 if _point_in_poly_2d(pt_xy, l3_env) else _dist_to_poly_ft(pt_xy, l3_env)
+            if d_l3 <= 1.0:
+                hz = min(hz, excav_l3_z)
+            d_l2 = 0.0 if _point_in_poly_2d(pt_xy, l2_env) else _dist_to_poly_ft(pt_xy, l2_env)
+            if d_l2 <= 2.5:
+                hz = min(hz, excav_l2_z)
+            elif d_l2 < 8.5:
+                s2 = (d_l2 - 2.5) / 6.0
+                s2 = s2 * s2 * (3.0 - 2.0 * s2)
+                hz = min(hz, excav_l2_z + (nz - excav_l2_z) * s2)
+            d_l1 = 0.0 if _point_in_poly_2d(pt_xy, l1_env) else _dist_to_poly_ft(pt_xy, l1_env)
+            if d_l1 <= 3.5:
+                hz = min(hz, excav_l1_z)
+            elif d_l1 < 10.5:
+                s1 = (d_l1 - 3.5) / 7.0
+                s1 = s1 * s1 * (3.0 - 2.0 * s1)
+                outer_ref = min(nz, hz)
+                hz = min(hz, excav_l1_z + (outer_ref - excav_l1_z) * s1)
             col.append(hz)
             ncol.append(nz)
         grid_z.append(col)
@@ -771,9 +798,6 @@ def build_site_terrain(scene):
 
     grp_bare = create_scene_group(scene, "8_PreConstruction_Hill")
     mesh_bare = grp_bare.mesh
-
-    def _as_post(m: dict) -> dict:
-        return {**m, "post_site": True}
 
     for i in range(len(xs) - 1):
         for j in range(len(ys) - 1):
@@ -785,22 +809,23 @@ def build_site_terrain(scene):
             p01 = (*xy_m((x0, y1)), grid_z[i][j + 1])
 
             cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
-            in_l2_pit = _point_in_poly_2d((cx, cy), l2_env)
-            is_excav_cell = (
-                in_l2_pit
-                or abs(grid_z[i][j] - nat_z[i][j]) > 1e-4
-                or abs(grid_z[i + 1][j] - nat_z[i + 1][j]) > 1e-4
-                or abs(grid_z[i + 1][j + 1] - nat_z[i + 1][j + 1]) > 1e-4
-                or abs(grid_z[i][j + 1] - nat_z[i][j + 1]) > 1e-4
+            in_pit = _point_in_poly_2d((cx, cy), l1_env) or _point_in_poly_2d((cx, cy), l2_env)
+            is_cut_cell = (
+                in_pit
+                or abs(grid_z[i][j] - nat_z[i][j]) > 0.12
+                or abs(grid_z[i + 1][j] - nat_z[i + 1][j]) > 0.12
+                or abs(grid_z[i + 1][j + 1] - nat_z[i + 1][j + 1]) > 0.12
+                or abs(grid_z[i][j + 1] - nat_z[i][j + 1]) > 0.12
             )
-            mat = MATERIALS["concrete_dark"] if in_l2_pit else MATERIALS["hill_grass"]
-            add_quad(mesh, p00, p10, p11, p01, _as_post(mat) if is_excav_cell else mat)
+            # Keep solid stepped earth excavation ALWAYS present underneath `8_PreConstruction_Hill` (no hole to -22 m!)
+            mat = MATERIALS["hill_earth"] if is_cut_cell else MATERIALS["hill_grass"]
+            add_quad(mesh, p00, p10, p11, p01, mat)
 
-            if is_excav_cell:
-                n00 = (*xy_m((x0, y0)), nat_z[i][j])
-                n10 = (*xy_m((x1, y0)), nat_z[i + 1][j])
-                n11 = (*xy_m((x1, y1)), nat_z[i + 1][j + 1])
-                n01 = (*xy_m((x0, y1)), nat_z[i][j + 1])
+            if is_cut_cell:
+                n00 = (*xy_m((x0, y0)), nat_z[i][j] + 0.035)
+                n10 = (*xy_m((x1, y0)), nat_z[i + 1][j] + 0.035)
+                n11 = (*xy_m((x1, y1)), nat_z[i + 1][j + 1] + 0.035)
+                n01 = (*xy_m((x0, y1)), nat_z[i][j + 1] + 0.035)
                 add_quad(mesh_bare, n00, n10, n11, n01, MATERIALS["hill_grass"])
 
     # Thickened earthen plinth skirt around outer terrain perimeter (closed 2-manifold maquette block)

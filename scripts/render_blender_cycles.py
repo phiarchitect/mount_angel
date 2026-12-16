@@ -339,6 +339,12 @@ def match_material_spec(rgb: tuple[float, float, float], alpha_mode: str, layer_
         name = f"tree_foliage_{int(r * 100):02d}_{int(g * 100):02d}_{int(b * 100):02d}"
         return name, {"color": rgb, "roughness": 0.82, "metallic": 0.0, "kind": "foliage"}
 
+    if layer_hint == "5c_Concrete_Formwork":
+        if r < 0.45:
+            return "formwork_rebar", {"color": rgb, "roughness": 0.44, "metallic": 0.82, "kind": "metal"}
+        name = f"formwork_timber_{int(r * 100):02d}_{int(g * 100):02d}_{int(b * 100):02d}"
+        return name, {"color": rgb, "roughness": 0.78, "metallic": 0.02, "kind": "wood"}
+
     best_name = None
     best_dist = 1e9
     for name, spec in MATERIALS_DB.items():
@@ -2318,6 +2324,7 @@ def _build_npz_terrain_object(
     npz_path: Path,
     mat: bpy.types.Material,
     col: bpy.types.Collection,
+    earth_mat: bpy.types.Material | None = None,
 ) -> bpy.types.Object:
     """Load a compressed `.npz` quad terrain mesh with dual UVs and vertex attributes into Blender."""
     data = np.load(npz_path)
@@ -2368,6 +2375,12 @@ def _build_npz_terrain_object(
         col_attr.data.foreach_set("color", rgba.ravel())
 
     me.materials.append(mat)
+    if earth_mat is not None and "in_l2_pit" in data:
+        me.materials.append(earth_mat)
+        in_pit = np.asarray(data["in_l2_pit"], dtype=np.uint8)
+        pit_quads = np.any(in_pit[quads] > 0, axis=1).astype(np.int32)
+        me.polygons.foreach_set("material_index", pit_quads)
+
     obj = bpy.data.objects.new(name, me)
     obj.shadow_terminator_geometry_offset = 0.08
     obj.shadow_terminator_shading_offset = 0.05
@@ -2456,6 +2469,7 @@ def import_broad_site_overlay(
     """Import compiled Phase 2 LiDAR Butte, 18 km Valley Apron, 29 buildings & 3-ring forest."""
     from scripts.materials_pbr import (
         build_butte_terrain_material,
+        build_earth_pit_material,
         build_valley_apron_material,
     )
 
@@ -2475,12 +2489,14 @@ def import_broad_site_overlay(
     counts["layers"] += 1
 
     mat_butte = build_butte_terrain_material(broad_scene_dir / "textures")
+    mat_earth = build_earth_pit_material()
     mat_apron = build_valley_apron_material()
     _build_npz_terrain_object(
         "MountAngel_Butte_LiDAR",
         broad_scene_dir / "terrain_butte.npz",
         mat_butte,
         col_ter,
+        earth_mat=mat_earth,
     )
     _build_npz_terrain_object(
         "Willamette_Valley_Apron_18km",

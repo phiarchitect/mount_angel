@@ -140,6 +140,16 @@
       st.applyPreset(cfg.preset);
     }
     _preparedKfs = prepareKeyframes(cfg.keyframes || []);
+    if (st.ensureSecOverlayTexture) {
+      const ovIds = new Set();
+      if (cfg.secOverlayId && cfg.secOverlayId !== "off") ovIds.add(cfg.secOverlayId);
+      for (const k of _preparedKfs) {
+        if (k.secOverlayId && k.secOverlayId !== "off") ovIds.add(k.secOverlayId);
+      }
+      if (ovIds.size > 0) {
+        await Promise.all([...ovIds].map((id) => st.ensureSecOverlayTexture(id)));
+      }
+    }
     hideAllMenus();
     st.renderAtSize(width, height);
   };
@@ -190,26 +200,53 @@
         st.layerVisible[name] = !activeHide.includes(name);
       }
 
-      // Unfolding & Tectonic Studio Controls (bareHill, structureMode / structureOnly, buildClipZ, clad curtain, Aalto regulating sweep)
+      // Unfolding & Tectonic Studio Controls (bareHill, treeMode, structureMode / structureOnly, buildClipZ, clad curtain, Aalto regulating sweep)
       const bareOn = Boolean(sampleSteppedProp(kfs, "bareHill", Boolean(cfg.bareHill), tSec));
       if (st.setBareHill) st.setBareHill(bareOn);
 
+      const tMode = sampleSteppedProp(kfs, "treeMode", cfg.treeMode, tSec);
+      if (tMode !== undefined && st.setTreeMode) {
+        st.setTreeMode(tMode);
+      }
+
+      const preserveSite = Boolean(sampleSteppedProp(kfs, "preserveSite", cfg.preserveSite ?? true, tSec));
       const sMode = sampleSteppedProp(kfs, "structureMode", cfg.structureMode, tSec);
       if (sMode !== undefined && st.setStructureMode) {
-        st.setStructureMode(sMode, true);
+        st.setStructureMode(sMode, preserveSite);
         if (sMode === "hybrid") {
           st.layerVisible["5_Structural_Frame"] = true;
           st.layerVisible["5b_Structural_Steel_Frame"] = true;
           st.layerVisible["6_Envelope_And_South_Wing"] = false;
           st.layerVisible["7_Roof_And_Daylight_Scoop"] = false;
+        } else if (sMode === "concrete") {
+          st.layerVisible["5_Structural_Frame"] = true;
+          st.layerVisible["5b_Structural_Steel_Frame"] = false;
+        } else if (sMode === "steel") {
+          st.layerVisible["5_Structural_Frame"] = false;
+          st.layerVisible["5b_Structural_Steel_Frame"] = true;
+        } else if (sMode === "skeleton") {
+          st.layerVisible["5_Structural_Frame"] = true;
+          st.layerVisible["5b_Structural_Steel_Frame"] = true;
+        }
+        if (sMode !== "off" && !preserveSite) {
+          st.layerVisible["1_Abbey_Hillside_Site"] = false;
+          st.layerVisible["9_Campus_Trees"] = false;
+          if (st.setTreeMode) st.setTreeMode("off");
         }
       } else {
         const structOn = Boolean(sampleSteppedProp(kfs, "structureOnly", Boolean(cfg.structureOnly), tSec));
-        if (st.setStructureOnly) st.setStructureOnly(structOn, true);
+        if (st.setStructureOnly) st.setStructureOnly(structOn, preserveSite);
       }
 
       const bClipZ = sampleNumericProp(kfs, "buildClipZ", cfg.buildClipZ !== undefined ? cfg.buildClipZ : 1e6, tSec);
       if (st.setBuildClipZ) st.setBuildClipZ(bClipZ);
+
+      if (st.secOverlay) {
+        const ovId = sampleSteppedProp(kfs, "secOverlayId", cfg.secOverlayId || "off", tSec);
+        st.secOverlay.id = ovId;
+        st.secOverlay.alpha = ovId !== "off" ? sampleNumericProp(kfs, "secOverlayAlpha", cfg.secOverlayAlpha !== undefined ? cfg.secOverlayAlpha : 0.85, tSec) : 0.0;
+        st.secOverlay.radialDeg = sampleNumericProp(kfs, "secOverlayDeg", cfg.secOverlayDeg !== undefined ? cfg.secOverlayDeg : (st.sec.radialDeg !== undefined ? st.sec.radialDeg : 90.0), tSec);
+      }
 
       if (st.clad) {
         const cMode = sampleSteppedProp(kfs, "cladMode", cfg.cladMode || "off", tSec);

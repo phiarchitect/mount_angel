@@ -32,7 +32,8 @@ Project-specific conventions for the 7-segment architectural fly-through film of
 
 - **Narration (`studio speak`)**:
   - Voice: **Argon III-C** (`voice_xdhacg1pn1cq`, `[style:resonant]`).
-  - Pacing: Sparse — **1 concise sentence (`10–25` words) per segment**, leaving **`14–22 seconds` of pure visual flight and music**.
+  - **Plain Human Voice**: Write like an architect speaking calmly to a colleague. Avoid staccato lists of three, em-dash contrast pivots, overstated poetic adjectives, and reading raw spec-sheet strings aloud—let the on-screen drawing captions carry sheet numbers and member sizes while leaving generous breathing room (`12–20 s` per chapter) between spoken lines.
+  - Pacing: Sparse — **1–2 concise sentences (`10–25` words) per segment**, leaving **`12–20 seconds` of pure visual flight and music**.
   - **Segment 01 Lead-In**: Let animation and music establish the scene for **`4.5–5.5s` ( > 1 musical bar)** before speech enters.
 - **Tonal & Choral Score (`harmonic_resonance.midiator` + `timidity`)**:
   - Unified **`60 BPM` (`1 bar = 4.00s`) D-modal harmonic world**, with a distinct 4-chord rhythmic swell track per segment.

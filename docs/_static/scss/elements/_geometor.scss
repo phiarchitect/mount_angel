@@ -2313,7 +2313,7 @@ img.folio-initial-cap {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }
 
-.book-reading-pane .book-content figure:not(.photon-svg) {
+.book-reading-pane .book-content figure:not(.photon-svg):not(.book-cover-visual) {
   margin: 1.35rem auto;
   text-align: center;
   clear: both;
@@ -4567,44 +4567,56 @@ body.light-mode .home-actions a:hover {
 }
 
 /* ==========================================================================
-   Instructive Book Codex Cover Masthead (.book-cover-masthead)
+   Strategy C — Stacked & Centered 2026 Monograph Cover (.book-cover-masthead)
    ========================================================================== */
 .book-header.is-book-root {
   margin-bottom: 0.75rem;
 }
 
 .book-cover-masthead {
-  display: grid;
-  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
-  gap: 1.5rem 1.85rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  margin: 0.4rem 0 1.65rem 0;
-  padding: 1.45rem 1.6rem;
-  background: var(--book-surface, #232226);
-  border: 1px solid var(--book-border, #3d3934);
-  border-top: 3px solid var(--geom-accent, #e8b85a);
-  border-radius: 6px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-}
-
-.book-cover-masthead.is-text-only {
-  grid-template-columns: 1fr;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin: 0.5rem auto 2rem auto;
+  padding: 0.85rem 0 1.85rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--book-border, #3d3934);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .book-cover-visual {
-  margin: 0 !important;
-  padding: 0.65rem;
-  border-radius: 5px;
-  border: 1px solid rgba(232, 184, 90, 0.25);
-  background: #141417;
+  margin: 0 auto !important;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 195px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.book-cover-visual.plate-model {
+  border-radius: 0;
+  overflow: hidden;
+  background: transparent;
+
+  img {
+    border-radius: 0;
+    mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 56%, rgba(0, 0, 0, 0.72) 74%, transparent 98%);
+    -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 56%, rgba(0, 0, 0, 0.72) 74%, transparent 98%);
+  }
 }
 
 .book-cover-visual.plate-dark {
-  background: #121215;
+  background: transparent;
 
   img {
     mix-blend-mode: screen;
@@ -4612,84 +4624,90 @@ body.light-mode .home-actions a:hover {
 }
 
 .book-cover-visual.plate-matted {
-  background: #f4efe4;
+  background: transparent;
 }
 
 .book-cover-visual .book-cover-svg,
 .book-cover-visual svg {
   width: 100%;
   height: auto;
-  max-height: 250px;
+  max-height: 340px;
   display: block;
 }
 
 .book-cover-visual img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: 260px;
+  max-height: 360px;
   object-fit: contain;
-  margin: 0 !important;
+  margin: 0 auto !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .book-cover-meta {
   min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.book-cover-kicker {
+.book-cover-origin {
   font-family: var(--geom-font-sans, "Fira Sans Condensed", system-ui, sans-serif);
   font-size: 0.78rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--geom-accent, #e8b85a);
-  margin: 0 0 0.4rem 0 !important;
+  margin: 0 0 0.45rem 0 !important;
   text-indent: 0 !important;
-  text-align: left !important;
+  text-align: center !important;
 }
 
 h1.book-cover-title {
   font-family: "Noto Serif Display", "Noto Serif", Georgia, serif;
-  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
-  line-height: 1.15;
-  margin: 0 0 0.35rem 0 !important;
-  text-align: left !important;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  margin: 0 0 0.45rem 0 !important;
+  text-align: center !important;
 }
 
 .book-cover-subtitle {
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--book-text-muted, #bcb5aa);
-  margin: 0 0 0.55rem 0 !important;
+  margin: 0 0 0.6rem 0 !important;
   text-indent: 0 !important;
-  text-align: left !important;
+  text-align: center !important;
 }
 
 .book-cover-byline {
-  font-family: var(--geom-font-sans, "Fira Sans Condensed", system-ui, sans-serif);
-  font-size: 0.9rem;
+  font-family: var(--book-font-serif, Georgia, serif);
+  font-size: 1.02rem;
   color: var(--book-text, #ebe6dc);
-  margin: 0 0 0.8rem 0 !important;
+  margin: 0 0 0.85rem 0 !important;
   text-indent: 0 !important;
-  text-align: left !important;
-
-  .book-cover-sep {
-    opacity: 0.5;
-    margin: 0 0.35rem;
-  }
+  text-align: center !important;
 }
 
-.book-cover-synopsis {
-  font-size: 0.97rem;
-  line-height: 1.56;
-  margin: 0 0 1.05rem 0 !important;
+.book-cover-excerpt {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--book-text-muted, #bcb5aa);
+  max-width: 36rem;
+  margin: 0 0 1.25rem 0 !important;
   text-indent: 0 !important;
-  text-align: left !important;
-  max-width: 62ch;
+  text-align: center !important;
 }
 
 .book-cover-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.55rem 0.75rem;
   margin: 0 0 0.95rem 0;
 }
@@ -4697,13 +4715,15 @@ h1.book-cover-title {
 .book-cover-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.45rem 0.95rem;
+  padding: 0.48rem 1.05rem;
   border-radius: 4px;
   font-family: var(--geom-font-sans, "Fira Sans Condensed", system-ui, sans-serif);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none !important;
-  border: 1px solid rgba(232, 184, 90, 0.45) !important;
+  border: 1px solid rgba(232, 184, 90, 0.35) !important;
+  color: var(--book-text, #ebe6dc) !important;
+  background: transparent;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 
   &.is-primary {
@@ -4716,64 +4736,80 @@ h1.book-cover-title {
     filter: brightness(1.07);
   }
 
-  &.is-secondary {
-    background: rgba(232, 184, 90, 0.1);
+  &.is-secondary:hover,
+  &.is-witness:hover {
+    border-color: var(--geom-accent, #e8b85a) !important;
     color: var(--geom-accent, #e8b85a) !important;
   }
 
-  &.is-secondary:hover {
-    background: rgba(232, 184, 90, 0.2);
-    border-color: var(--geom-accent, #e8b85a) !important;
+  &.is-witness {
+    font-weight: 500;
+    border-style: dashed !important;
   }
 }
 
-.book-cover-guide {
+.book-cover-inline-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--book-border, #3d3934);
-}
-
-.book-cover-guide-group {
-  display: flex;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.45rem;
-}
-
-.book-cover-guide-label {
+  gap: 0.25rem 0.6rem;
   font-family: var(--geom-font-sans, "Fira Sans Condensed", system-ui, sans-serif);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
   color: var(--book-text-muted, #9c958a);
-  margin-right: 0.15rem;
+
+  a {
+    color: var(--book-text-muted, #bcb5aa);
+    text-decoration: none !important;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: var(--geom-accent, #e8b85a);
+      border-bottom-color: var(--geom-accent, #e8b85a);
+    }
+  }
+
+  strong.is-active {
+    color: var(--book-text, #f4efe6);
+    font-weight: 600;
+  }
+
+  .book-inline-sep {
+    opacity: 0.45;
+  }
+
+  .book-inline-dot {
+    opacity: 0.55;
+  }
 }
 
-.book-cover-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.4rem;
-}
-
-.book-cover-pill {
-  display: inline-block;
-  padding: 0.14rem 0.5rem;
-  border-radius: 3px;
-  font-size: 0.8rem;
-  border: 1px solid var(--book-border, #3d3934) !important;
-  background: rgba(255, 255, 255, 0.03);
-  text-decoration: none !important;
-
-  &.is-active {
-    border-color: var(--geom-accent, #e8b85a) !important;
+.book-world-nav {
+  .book-sidebar-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.5rem;
+    margin-bottom: 0.45rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
     color: var(--geom-accent, #e8b85a);
+  }
+
+  .book-sidebar-title {
+    font-family: var(--book-font-display, Georgia, serif);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--book-text, #ebe6dc);
+    padding: 0.25rem 0.5rem 0.45rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid var(--book-border, #3d3934);
+    line-height: 1.25;
   }
 }
 
 .book-witness-dossier {
-  margin: 0.85rem 0 1.25rem 0;
+  max-width: 56rem;
+  margin: 1.85rem auto 0 auto;
   padding: 0.65rem 1rem;
   border: 1px solid var(--book-border, #3d3934);
   border-left: 3px solid var(--geom-accent, #e8b85a);
@@ -4807,22 +4843,26 @@ h1.book-cover-title {
 
 body.light-mode {
   .book-cover-masthead {
-    background: var(--book-surface, #f6f2e9);
-    box-shadow: 0 3px 14px rgba(24, 28, 36, 0.07);
+    background: transparent;
+    box-shadow: none;
   }
 
   .book-cover-visual {
-    background: #fcfaf5;
-    border-color: rgba(154, 110, 28, 0.28);
+    background: transparent;
+    border: none;
   }
 
   .book-cover-visual.plate-dark {
-    background: #f3eee3;
+    background: transparent;
 
     img {
       filter: invert(1) contrast(1.06);
       mix-blend-mode: multiply;
     }
+  }
+
+  .book-cover-origin {
+    color: #8a5612;
   }
 
   .book-cover-subtitle {
@@ -4839,14 +4879,21 @@ body.light-mode {
     color: #ffffff !important;
   }
 
-  .book-cover-btn.is-secondary {
-    background: rgba(154, 110, 28, 0.08);
-    border-color: rgba(154, 110, 28, 0.42) !important;
-    color: #8a5612 !important;
-  }
+  .book-cover-inline-nav {
+    color: #575046;
 
-  .book-cover-pill {
-    background: rgba(0, 0, 0, 0.025);
+    a {
+      color: #575046;
+
+      &:hover {
+        color: #8a5612;
+        border-bottom-color: #8a5612;
+      }
+    }
+
+    strong.is-active {
+      color: #1c1917;
+    }
   }
 
   .book-witness-dossier {
@@ -4861,7 +4908,7 @@ body.light-mode {
 @media (max-width: 760px) {
   .book-cover-masthead {
     grid-template-columns: 1fr;
-    padding: 1.1rem;
+    padding: 0.5rem 0 1.4rem 0;
   }
 
   .book-cover-visual {

@@ -177,16 +177,37 @@ def sample_step(kfs: list[dict], prop: str, fallback, t: float):
     return val
 
 
+def _smooth01(a: float, b: float, x: float) -> float:
+    t = max(0.0, min(1.0, (x - a) / (b - a)))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _compute_auto_bones_exposure(elev_deg: float, pitch: float, dist: float, sec_mode: str) -> float:
+    """Nishita sky auto-exposure with shaded-underside & Section-Match skylight compensation."""
+    u_sm = _smooth01(4.0, 40.0, elev_deg)
+    base = -0.35 * (1.0 - u_sm) + (-1.60) * u_sm
+    up_pitch = _smooth01(-0.02, -0.22, pitch)
+    up_dist = _smooth01(22.0, 9.0, dist)
+    boost_up = 2.85 * up_pitch * up_dist
+    boost_sec = 0.55 if sec_mode.lower() == "radial" else 0.0
+    return base + boost_up + boost_sec
+
+
 def _sample_unfolding_dict(cfg: dict, kfs: list[dict], t_sec: float) -> dict:
     if not ufx.motion_uses_unfolding(cfg):
         return {}
+    clad_mode = str(sample_step(kfs, "cladMode", str(cfg.get("cladMode", "off")), t_sec))
+    clad_d_default = float(cfg.get("cladD", 0.0 if clad_mode.lower() == "radial" else 1000.0))
     return {
         "bareHill": bool(sample_step(kfs, "bareHill", bool(cfg.get("bareHill", False)), t_sec)),
         "structureOnly": bool(sample_step(kfs, "structureOnly", bool(cfg.get("structureOnly", False)), t_sec)),
+        "structureMode": str(sample_step(kfs, "structureMode", str(cfg.get("structureMode", "")), t_sec)),
+        "preserveSite": bool(sample_step(kfs, "preserveSite", bool(cfg.get("preserveSite", False)), t_sec)),
         "buildClipZ": float(sample_prop(kfs, "buildClipZ", float(cfg.get("buildClipZ", 1000.0)), t_sec)),
-        "cladMode": str(sample_step(kfs, "cladMode", str(cfg.get("cladMode", "off")), t_sec)),
-        "cladD": float(sample_prop(kfs, "cladD", float(cfg.get("cladD", 1000.0)), t_sec)),
+        "cladMode": clad_mode,
+        "cladD": float(sample_prop(kfs, "cladD", clad_d_default, t_sec)),
         "cladFlip": float(sample_step(kfs, "cladFlip", float(cfg.get("cladFlip", 1.0)), t_sec)),
+        "cladDeg": float(sample_prop(kfs, "cladDeg", float(cfg.get("cladDeg", 0.0)), t_sec)),
         "regActive": bool(sample_step(kfs, "regActive", bool(cfg.get("regActive", False)), t_sec)),
         "regAlpha": float(sample_prop(kfs, "regAlpha", float(cfg.get("regAlpha", 0.0)), t_sec)),
         "regWp": float(sample_prop(kfs, "regWp", float(cfg.get("regWp", 0.0)), t_sec)),
@@ -199,10 +220,20 @@ def _sample_unfolding_dict(cfg: dict, kfs: list[dict], t_sec: float) -> dict:
 def _sample_section_dict(cfg: dict, kfs: list[dict], t_sec: float) -> dict:
     if not sfx.motion_uses_section_or_heliodon(cfg):
         return {}
+    has_sec_alias = any("secMode" in k for k in kfs) or "secMode" in cfg
+    sec_mode_key = "secMode" if has_sec_alias else "sectionMode"
+    sec_d_key = "secD" if (any("secD" in k for k in kfs) or "secD" in cfg) else "sectionD"
+    sec_flip_key = "secFlip" if (any("secFlip" in k for k in kfs) or "secFlip" in cfg) else "sectionFlip"
+    sec_radial_deg = float(sample_prop(kfs, "secRadialDeg", float(cfg.get("secRadialDeg", 90.0)), t_sec))
     return {
-        "sectionMode": str(sample_step(kfs, "sectionMode", str(cfg.get("sectionMode", "off")), t_sec)),
-        "sectionD": float(sample_prop(kfs, "sectionD", float(cfg.get("sectionD", 1000.0)), t_sec)),
-        "sectionFlip": float(sample_step(kfs, "sectionFlip", float(cfg.get("sectionFlip", 1.0)), t_sec)),
+        "sectionMode": str(sample_step(kfs, sec_mode_key, str(cfg.get(sec_mode_key, "off")), t_sec)),
+        "sectionD": float(sample_prop(kfs, sec_d_key, float(cfg.get(sec_d_key, 1000.0)), t_sec)),
+        "sectionFlip": float(sample_step(kfs, sec_flip_key, float(cfg.get(sec_flip_key, 1.0)), t_sec)),
+        "secRadialDeg": sec_radial_deg,
+        "pocheTone": str(sample_step(kfs, "pocheTone", str(cfg.get("pocheTone", "terracotta")), t_sec)),
+        "secOverlayId": str(sample_step(kfs, "secOverlayId", str(cfg.get("secOverlayId", "off")), t_sec)),
+        "secOverlayAlpha": float(sample_prop(kfs, "secOverlayAlpha", float(cfg.get("secOverlayAlpha", 0.0)), t_sec)),
+        "secOverlayDeg": float(sample_prop(kfs, "secOverlayDeg", float(cfg.get("secOverlayDeg", sec_radial_deg)), t_sec)),
         "sunCaster": str(sample_step(kfs, "sunCaster", str(cfg.get("sunCaster", "envelope")), t_sec)),
         "heliodon": bool(sample_step(kfs, "heliodon", bool(cfg.get("heliodon", False)), t_sec)),
         "treeMode": str(sample_step(kfs, "treeMode", str(cfg.get("treeMode", "solid")), t_sec)),
@@ -260,8 +291,22 @@ def evaluate_clip_trajectory(
         elev_deg = math.degrees(elev_rad)
         az_deg = math.degrees(az_rad)
 
+        doors_state = {
+            ch: max(0.0, min(1.0, sample_prop(kfs, ch, 0.0, t_sec)))
+            for ch in door_channels
+        }
+        unfolding_state = _sample_unfolding_dict(cfg, kfs, t_sec)
+        section_state = _sample_section_dict(cfg, kfs, t_sec)
+
         if exposure_mode == "keyframed":
             exposure = sample_prop(kfs, "exposure", 0.0, t_sec)
+        elif exposure_mode == "auto_bones":
+            exposure = _compute_auto_bones_exposure(
+                elev_deg,
+                pitch,
+                dist,
+                str(section_state.get("sectionMode", "off")),
+            )
         elif exposure_mode == "exterior_auto":
             u = max(0.0, min(1.0, (elev_deg - 4.0) / 36.0))
             u_sm = u * u * (3.0 - 2.0 * u)
@@ -274,12 +319,6 @@ def evaluate_clip_trajectory(
                 u = (frac - 0.55) / 0.45
                 exposure = 0.68 - 0.30 * (u * u * (3.0 - 2.0 * u))
 
-        doors_state = {
-            ch: max(0.0, min(1.0, sample_prop(kfs, ch, 0.0, t_sec)))
-            for ch in door_channels
-        }
-        unfolding_state = _sample_unfolding_dict(cfg, kfs, t_sec)
-        section_state = _sample_section_dict(cfg, kfs, t_sec)
         lights_groups = _sample_lights_schedule(cfg, t_sec)
         star_boost = float(sample_prop(kfs, "starBoost", float(cfg.get("star_boost", 1.0)), t_sec))
 
@@ -626,10 +665,20 @@ def _evaluate_beat_stills(motion_path: Path, exposure_mode: str) -> tuple[dict, 
         doy = sample_prop(kfs, "doy", 172.0, t_sec)
         hour = sample_prop(kfs, "hour", 10.0, t_sec)
         elev_rad, az_rad = mab.solar_angles_at(doy, hour)
-        exposure = sample_prop(kfs, "exposure", 0.0, t_sec) if exposure_mode == "keyframed" else 0.0
         doors_state = {ch: max(0.0, min(1.0, sample_prop(kfs, ch, 0.0, t_sec))) for ch in door_channels}
         unfolding_state = _sample_unfolding_dict(cfg, kfs, t_sec)
         section_state = _sample_section_dict(cfg, kfs, t_sec)
+        if exposure_mode == "auto_bones":
+            exposure = _compute_auto_bones_exposure(
+                math.degrees(elev_rad),
+                pitch,
+                dist,
+                str(section_state.get("sectionMode", "off")),
+            )
+        elif exposure_mode == "keyframed":
+            exposure = sample_prop(kfs, "exposure", 0.0, t_sec)
+        else:
+            exposure = 0.0
         lights_groups = _sample_lights_schedule(cfg, t_sec)
         star_boost = float(sample_prop(kfs, "starBoost", float(cfg.get("star_boost", 1.0)), t_sec))
         samples.append(
@@ -706,7 +755,8 @@ def main() -> None:
     if args.motion_json is not None:
         mpath = args.motion_json.resolve()
         raw_cfg = json.loads(mpath.read_text(encoding="utf-8"))
-        exp_mode = str(raw_cfg.get("exposure_mode", "keyframed"))
+        default_exp_mode = "auto_bones" if mpath.parent.parent.name == "bones_of_light" else "keyframed"
+        exp_mode = str(raw_cfg.get("exposure_mode", default_exp_mode))
         lights_mode = str(raw_cfg.get("lights", "day_all"))
         lights_boost = float(raw_cfg.get("lights_boost", 1.0))
         clip_name = str(raw_cfg.get("prefix", mpath.parent.name))
@@ -852,7 +902,13 @@ def main() -> None:
             if fx_ctx is not None and smp.get("unfolding"):
                 ufx.apply_unfolding_state(fx_ctx, smp["unfolding"])
             if sec_ctx is not None and smp.get("section"):
-                sfx.apply_section_state(sec_ctx, smp["section"], smp["doy"], smp["hour"])
+                sfx.apply_section_state(
+                    sec_ctx,
+                    smp["section"],
+                    smp["doy"],
+                    smp["hour"],
+                    cam_eye=tuple(cobj.location),
+                )
             if smp.get("lights_groups"):
                 mab.set_lighting_mode(
                     light_cols,

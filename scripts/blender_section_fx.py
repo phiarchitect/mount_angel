@@ -27,6 +27,7 @@ Ports Mount Angel's real-time WebGL2 section cuts (`sectionMode`, `sectionD`, `s
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import bpy
 
@@ -42,12 +43,24 @@ HC = (-2.0, 3.0, 0.06)
 HR = 50.0
 WELL_FOCUS = (0.45, 2.2, 0.4)
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SEC_OVERLAY_SPECS = {
+    "scoop_18a18": {
+        "path": REPO_ROOT / "docs" / "overlays" / "section_match_scoop_18a18.png",
+        "r_min_ft": 20.05,
+        "r_max_ft": 44.05,
+        "z_min_ft": 9.70,
+        "z_max_ft": 21.70,
+    },
+}
+
 SECTION_BUILDING_LAYERS = {
     "2_Level_1_Base",
     "3_Level_2_Middle",
     "4_Level_3_Reading_Room",
     "5_Structural_Frame",
     "5b_Structural_Steel_Frame",
+    "5c_Concrete_Formwork",
     "6_Envelope_And_South_Wing",
     "7_Roof_And_Daylight_Scoop",
     "Doors_Animated",
@@ -66,8 +79,8 @@ SECTION_TERRAIN_LAYERS = {
 
 
 def motion_uses_section_or_heliodon(cfg: dict) -> bool:
-    """Return True if a motion.json drives sectionMode / heliodon / treeMode."""
-    keys = {"sectionMode", "sectionD", "heliodon", "treeMode"}
+    """Return True if a motion.json drives sectionMode / secMode / heliodon / treeMode / secOverlayId."""
+    keys = {"sectionMode", "sectionD", "secMode", "secD", "secRadialDeg", "pocheTone", "secOverlayId", "heliodon", "treeMode"}
     if any(k in cfg for k in keys):
         return True
     for kf in cfg.get("keyframes", []):
@@ -104,6 +117,8 @@ def _create_section_clip_group(name: str, *, mode_kind: str) -> tuple[bpy.types.
 
     ng = bpy.data.node_groups.new(name, "ShaderNodeTree")
     ng.interface.new_socket(name="Shader", in_out="INPUT", socket_type="NodeSocketShader")
+    sock_cut_col = ng.interface.new_socket(name="CutColor", in_out="INPUT", socket_type="NodeSocketColor")
+    sock_cut_col.default_value = (0.58, 0.54, 0.48, 1.0)
     ng.interface.new_socket(name="Shader", in_out="OUTPUT", socket_type="NodeSocketShader")
 
     nodes = ng.nodes
@@ -189,6 +204,7 @@ def _create_section_clip_group(name: str, *, mode_kind: str) -> tuple[bpy.types.
 
     # Base visible shader (optionally upgraded with poché backface + crisp cut-rim for camera rays)
     vis_shader_out = n_in.outputs["Shader"]
+    val_poche_mat = None
 
     if mode_kind in ("building", "terrain"):
         # Backfacing interior of cut solids -> terracotta poché (building) or hatched earth (terrain)
@@ -205,12 +221,28 @@ def _create_section_clip_group(name: str, *, mode_kind: str) -> tuple[bpy.types.
         links.new(n_lp.outputs["Is Camera Ray"], n_bf_cam.inputs[1])
 
         if mode_kind == "building":
-            # Terracotta architectural poché matching Sheet 13 WebGL2 stencil red (#9e2b1c)
+            # Terracotta architectural poché matching Sheet 13 WebGL2 stencil red (#9e2b1c),
+            # or real material-colored poché (`CutColor`) when `POCHE_MAT == 1.0`.
+            val_poche_mat = nodes.new("ShaderNodeValue")
+            val_poche_mat.name = "POCHE_MAT"
+            val_poche_mat.outputs[0].default_value = 0.0
+
             n_poche_bsdf = nodes.new("ShaderNodeBsdfPrincipled")
             n_poche_bsdf.inputs["Base Color"].default_value = (0.36, 0.045, 0.025, 1.0)
             n_poche_bsdf.inputs["Roughness"].default_value = 0.88
             n_poche_bsdf.inputs["Emission Color"].default_value = (0.48, 0.065, 0.035, 1.0)
             n_poche_bsdf.inputs["Emission Strength"].default_value = 0.55
+
+            n_mat_poche_bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+            n_mat_poche_bsdf.inputs["Roughness"].default_value = 0.88
+            n_mat_poche_bsdf.inputs["Emission Strength"].default_value = 0.72
+            links.new(n_in.outputs["CutColor"], n_mat_poche_bsdf.inputs["Base Color"])
+            links.new(n_in.outputs["CutColor"], n_mat_poche_bsdf.inputs["Emission Color"])
+
+            n_choose_poche = nodes.new("ShaderNodeMixShader")
+            links.new(val_poche_mat.outputs[0], n_choose_poche.inputs["Fac"])
+            links.new(n_poche_bsdf.outputs["BSDF"], n_choose_poche.inputs[1])
+            links.new(n_mat_poche_bsdf.outputs["BSDF"], n_choose_poche.inputs[2])
 
             # Crisp rim band: (-0.055 < signed_dist <= 0.0) * SEC_ON * Is_Camera_Ray
             n_rim_hi = nodes.new("ShaderNodeMath")
@@ -246,7 +278,7 @@ def _create_section_clip_group(name: str, *, mode_kind: str) -> tuple[bpy.types.
             n_mix_poche = nodes.new("ShaderNodeMixShader")
             links.new(n_poche_fac.outputs[0], n_mix_poche.inputs["Fac"])
             links.new(vis_shader_out, n_mix_poche.inputs[1])
-            links.new(n_poche_bsdf.outputs["BSDF"], n_mix_poche.inputs[2])
+            links.new(n_choose_poche.outputs["Shader"], n_mix_poche.inputs[2])
             vis_shader_out = n_mix_poche.outputs["Shader"]
         else:
             # Drafted 45-degree diagonal hatched dark earth for cut hillside backfaces
@@ -291,7 +323,39 @@ def _create_section_clip_group(name: str, *, mode_kind: str) -> tuple[bpy.types.
         "d": val_d,
         "env": val_env,
     }
+    if val_poche_mat is not None:
+        controls["poche_mat"] = val_poche_mat
     return ng, controls
+
+
+def _extract_mat_cut_color(mat: bpy.types.Material) -> tuple[float, float, float, float]:
+    """Infer representative linear RGBA section cut color from a Cycles material."""
+    nt = mat.node_tree
+    if nt is not None:
+        for n in nt.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                bc = n.inputs.get("Base Color")
+                if bc is not None and not bc.is_linked:
+                    c = tuple(bc.default_value)
+                    return (float(c[0]), float(c[1]), float(c[2]), 1.0)
+                if bc is not None and bc.is_linked:
+                    src_node = bc.links[0].from_node
+                    for sock in src_node.inputs:
+                        if sock.type == "RGBA" and not sock.is_linked:
+                            c = tuple(sock.default_value)
+                            return (float(c[0]), float(c[1]), float(c[2]), 1.0)
+    mlow = mat.name.lower()
+    if "copper" in mlow:
+        return (0.34, 0.16, 0.10, 1.0)
+    if "brick" in mlow:
+        return (0.44, 0.23, 0.14, 1.0)
+    if "steel" in mlow or "mullion" in mlow or "dark" in mlow:
+        return (0.16, 0.19, 0.22, 1.0)
+    if "wood" in mlow or "birch" in mlow or "cedar" in mlow or "timber" in mlow:
+        return (0.42, 0.24, 0.11, 1.0)
+    if "plaster" in mlow:
+        return (0.76, 0.72, 0.65, 1.0)
+    return (0.56, 0.54, 0.50, 1.0)
 
 
 def _wrap_obj_with_section_group(
@@ -327,6 +391,8 @@ def _wrap_obj_with_section_group(
                 src_sock = out_node.inputs["Surface"].links[0].from_socket
                 grp = nt.nodes.new("ShaderNodeGroup")
                 grp.node_tree = target_ng
+                if "CutColor" in grp.inputs:
+                    grp.inputs["CutColor"].default_value = _extract_mat_cut_color(mat)
                 nt.links.new(src_sock, grp.inputs["Shader"])
                 nt.links.new(grp.outputs["Shader"], out_node.inputs["Surface"])
             cache[key] = cmat
@@ -682,10 +748,11 @@ def setup_section_scene(scene: bpy.types.Scene, light_cols: dict) -> dict:
                     light_objs.append(obj)
 
     hctx = _setup_heliodon_objects(scene)
+    ov_ctx = _setup_section_overlay_object(scene)
     print(
         f"[section-fx] Ready: bldg_objs={wrapped_bldg}, terr_objs={wrapped_terr}, "
         f"wrapped_mats={len(cloned_cache)}, trees={len(tree_objs)}, lights={len(light_objs)}, "
-        f"heliodon_objs={len(hctx['all_objs'])}",
+        f"heliodon_objs={len(hctx['all_objs'])}, overlay_ready={ov_ctx is not None}",
         flush=True,
     )
     return {
@@ -693,28 +760,128 @@ def setup_section_scene(scene: bpy.types.Scene, light_cols: dict) -> dict:
         "tree_objs": tree_objs,
         "light_objs": light_objs,
         "heliodon": hctx,
+        "overlay": ov_ctx,
     }
 
 
-def apply_section_state(ctx: dict, state: dict, doy: float, hour: float) -> None:
-    """Apply per-frame section plane, sealed-envelope shadows, tree toggle & 3D Sun Dome."""
-    sec_mode = str(state.get("sectionMode", "off")).lower()
-    sec_d = float(state.get("sectionD", 1000.0))
-    sec_flip = float(state.get("sectionFlip", 1.0))
+def _setup_section_overlay_object(scene: bpy.types.Scene) -> dict:
+    """Create unlit alpha-blended `SectionMatch_Overlay` plane matching WebGL2 `secImgVao`."""
+    ov_col = bpy.data.collections.new("SectionMatch_Overlay_FX")
+    scene.collection.children.link(ov_col)
+
+    mesh = bpy.data.meshes.new("SectionMatch_Overlay_Mesh")
+    mesh.from_pydata([(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 0.0, 1.0), (0.0, 0.0, 1.0)], [], [(0, 1, 2, 3)])
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    uvs = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+    for loop_idx, uv in enumerate(uvs):
+        uv_layer.data[loop_idx].uv = uv
+    mesh.update()
+
+    obj = bpy.data.objects.new("SectionMatch_Overlay", mesh)
+    obj.visible_shadow = False
+    obj.visible_diffuse = False
+    obj.visible_glossy = False
+    obj.visible_transmission = False
+    obj.hide_render = True
+    obj.hide_viewport = True
+    ov_col.objects.link(obj)
+
+    mat = bpy.data.materials.new("SectionMatch_Overlay_Mat")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    n_uv = nt.nodes.new("ShaderNodeUVMap")
+    n_uv.uv_map = "UVMap"
+    n_tex = nt.nodes.new("ShaderNodeTexImage")
+    n_tex.extension = "CLIP"
+    n_tex.interpolation = "Linear"
+    nt.links.new(n_uv.outputs["UV"], n_tex.inputs["Vector"])
+
+    val_alpha = nt.nodes.new("ShaderNodeValue")
+    val_alpha.name = "OV_ALPHA"
+    val_alpha.outputs[0].default_value = 0.0
+
+    n_lp = nt.nodes.new("ShaderNodeLightPath")
+    n_mul1 = nt.nodes.new("ShaderNodeMath")
+    n_mul1.operation = "MULTIPLY"
+    nt.links.new(n_tex.outputs["Alpha"], n_mul1.inputs[0])
+    nt.links.new(val_alpha.outputs[0], n_mul1.inputs[1])
+
+    n_mul_cam = nt.nodes.new("ShaderNodeMath")
+    n_mul_cam.operation = "MULTIPLY"
+    nt.links.new(n_mul1.outputs[0], n_mul_cam.inputs[0])
+    nt.links.new(n_lp.outputs["Is Camera Ray"], n_mul_cam.inputs[1])
+
+    n_em = nt.nodes.new("ShaderNodeEmission")
+    n_em.inputs["Strength"].default_value = 1.0
+    nt.links.new(n_tex.outputs["Color"], n_em.inputs["Color"])
+
+    n_trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+    n_mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(n_mul_cam.outputs[0], n_mix.inputs["Fac"])
+    nt.links.new(n_trans.outputs["BSDF"], n_mix.inputs[1])
+    nt.links.new(n_em.outputs["Emission"], n_mix.inputs[2])
+
+    n_out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(n_mix.outputs["Shader"], n_out.inputs["Surface"])
+    mesh.materials.append(mat)
+
+    images_cache: dict[str, bpy.types.Image] = {}
+    for oid, spec in SEC_OVERLAY_SPECS.items():
+        img_path = spec["path"]
+        if img_path.is_file():
+            img = bpy.data.images.load(str(img_path), check_existing=True)
+            img.colorspace_settings.name = "sRGB"
+            images_cache[oid] = img
+
+    return {
+        "obj": obj,
+        "mesh": mesh,
+        "tex_node": n_tex,
+        "alpha_val": val_alpha,
+        "images": images_cache,
+    }
+
+
+def apply_section_state(
+    ctx: dict,
+    state: dict,
+    doy: float,
+    hour: float,
+    cam_eye: tuple[float, float, float] | None = None,
+) -> None:
+    """Apply per-frame section plane, sealed-envelope shadows, Section-Match overlay, trees & 3D Sun Dome."""
+    raw_mode = state.get("secMode", state.get("sectionMode", "off"))
+    sec_mode = str(raw_mode).lower()
+    sec_d = float(state.get("secD", state.get("sectionD", 1000.0)))
+    sec_flip = float(state.get("secFlip", state.get("sectionFlip", 1.0)))
+    sec_radial_deg = float(state.get("secRadialDeg", 90.0))
+    poche_tone = str(state.get("pocheTone", "terracotta")).lower()
     sun_caster = str(state.get("sunCaster", "envelope")).lower()
     heliodon_on = bool(state.get("heliodon", False))
     tree_mode = str(state.get("treeMode", "solid")).lower()
 
-    sec_on = 1.0 if sec_mode in ("x", "y", "z") else 0.0
+    sec_on = 1.0 if sec_mode in ("x", "y", "z", "radial") else 0.0
     nx, ny, nz = 0.0, 0.0, 1.0
+    d_base = sec_d
     if sec_mode == "x":
-        nx, ny, nz = 1.0 * sec_flip, 0.0, 0.0
+        nx, ny, nz = 1.0, 0.0, 0.0
     elif sec_mode == "y":
-        nx, ny, nz = 0.0, 1.0 * sec_flip, 0.0
+        nx, ny, nz = 0.0, 1.0, 0.0
     elif sec_mode == "z":
-        nx, ny, nz = 0.0, 0.0, 1.0 * sec_flip
-    d_eff = sec_d * sec_flip
+        nx, ny, nz = 0.0, 0.0, 1.0
+    elif sec_mode == "radial":
+        rad = math.radians(sec_radial_deg)
+        nx, ny, nz = -math.sin(rad), math.cos(rad), 0.0
+        d_base = sec_d
+
+    nx *= sec_flip
+    ny *= sec_flip
+    nz *= sec_flip
+    d_eff = d_base * sec_flip
     env_flag = 1.0 if sun_caster == "envelope" else 0.0
+    poche_mat_flag = 1.0 if poche_tone == "material" else 0.0
 
     for ctrl in ctx["ctrls"]:
         ctrl["on"].outputs[0].default_value = sec_on
@@ -723,6 +890,8 @@ def apply_section_state(ctx: dict, state: dict, doy: float, hour: float) -> None
         ctrl["nz"].outputs[0].default_value = nz
         ctrl["d"].outputs[0].default_value = d_eff
         ctrl["env"].outputs[0].default_value = env_flag
+        if "poche_mat" in ctrl:
+            ctrl["poche_mat"].outputs[0].default_value = poche_mat_flag
 
     # Hide cut-side light squares from direct camera rays while keeping full room illumination
     for lobj in ctx["light_objs"]:
@@ -732,6 +901,44 @@ def apply_section_state(ctx: dict, state: dict, doy: float, hour: float) -> None
             lobj.visible_camera = sdist <= 0.0
         else:
             lobj.visible_camera = True
+
+    # Live Registered 3D Section-Match Archival Drawing Overlay on the radial cut plane
+    ov = ctx.get("overlay")
+    if ov is not None:
+        ov_id = str(state.get("secOverlayId", "off"))
+        ov_alpha = max(0.0, min(1.0, float(state.get("secOverlayAlpha", 0.0))))
+        if ov_id != "off" and ov_alpha > 0.01 and ov_id in ov["images"]:
+            spec = SEC_OVERLAY_SPECS[ov_id]
+            ov_deg = float(state.get("secOverlayDeg", sec_radial_deg))
+            rad = math.radians(ov_deg)
+            rx_u, ry_u = math.cos(rad), math.sin(rad)
+            n_x, n_y = -math.sin(rad), math.cos(rad)
+            wp3a_x, wp3a_y = 1.6123734 * 0.3048, 3.3856686 * 0.3048
+            if cam_eye is not None:
+                eye_side_n = n_x * (cam_eye[0] - wp3a_x) + n_y * (cam_eye[1] - wp3a_y)
+                off_sign = 1.0 if eye_side_n >= 0.0 else -1.0
+            else:
+                off_sign = -sec_flip
+            ox, oy = n_x * (0.035 * off_sign), n_y * (0.035 * off_sign)
+            r0_m = spec["r_min_ft"] * 0.3048
+            r1_m = spec["r_max_ft"] * 0.3048
+            z0_m = spec["z_min_ft"] * 0.3048
+            z1_m = spec["z_max_ft"] * 0.3048
+            x0, y0 = wp3a_x + r0_m * rx_u + ox, wp3a_y + r0_m * ry_u + oy
+            x1, y1 = wp3a_x + r1_m * rx_u + ox, wp3a_y + r1_m * ry_u + oy
+            coords = [(x0, y0, z0_m), (x1, y1, z0_m), (x1, y1, z1_m), (x0, y0, z1_m)]
+            for vi, co in enumerate(coords):
+                ov["mesh"].vertices[vi].co = co
+            ov["mesh"].update()
+            if ov["tex_node"].image != ov["images"][ov_id]:
+                ov["tex_node"].image = ov["images"][ov_id]
+            ov["alpha_val"].outputs[0].default_value = ov_alpha
+            ov["obj"].hide_render = False
+            ov["obj"].hide_viewport = False
+        else:
+            ov["alpha_val"].outputs[0].default_value = 0.0
+            ov["obj"].hide_render = True
+            ov["obj"].hide_viewport = True
 
     # Toggle campus trees cleanly (`solid` vs `off`)
     hide_trees = tree_mode == "off"

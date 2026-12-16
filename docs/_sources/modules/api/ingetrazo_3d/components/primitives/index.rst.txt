@@ -162,12 +162,12 @@ Module Contents
    Build a solid curved annular band (parapet, counter, drum, skylight curb).
 
 
-.. py:function:: add_cylinder_ft(mesh, center_ft: tuple[float, float], radius_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 16)
+.. py:function:: add_cylinder_ft(mesh, center_ft: tuple[float, float], radius_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 16, smooth_sides: bool = True)
 
    Add a vertical cylinder centered at `center_ft` with radius in feet and Z in metres.
 
 
-.. py:function:: add_frustum_ft(mesh, center_ft: tuple[float, float], r0_ft: float, r1_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 18, cap_top: bool = False, cap_bottom: bool = False, double_sided: bool = False)
+.. py:function:: add_frustum_ft(mesh, center_ft: tuple[float, float], r0_ft: float, r1_ft: float, z0_m: float, z1_m: float, attrs: dict, sides: int = 18, cap_top: bool = False, cap_bottom: bool = False, double_sided: bool = False, smooth_sides: bool = True)
 
    Add a conical frustum (for Aalto's conical skylight throats & dome lamps).
 

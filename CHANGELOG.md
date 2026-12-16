@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.2.0] - 2026-12-15
+
+### Added
+- **Episode 6 QHD Film — *Bones of Light* ([`youtu.be/ebMfOTUhJOk`](https://youtu.be/ebMfOTUhJOk))**:
+  - Produced and published the `3m 38s` (`218.000 s`, `2560×1440` QHD, `30/1` CFR) Cycles OptiX architectural-engineering documentary on `@phiarchitect` and inserted it at position `2` in playlist [`PLayuoVMxHBKg`](https://www.youtube.com/playlist?list=PLayuoVMxHBKg) immediately before *Summer Solstice*.
+  - Built strictly in ground-up chronological order paired sheet-by-sheet with Stefan J. Medwadowski's S-series structural blueprints (`37-S6`, `38-S7`, `N/S15`, `36-S5`, `D/S17`, `49-S18`), original Midiator chamber score, narration, and English `.srt` closed captions (`videos/bones_of_light/`).
+- **12th Model Layer — `5c_Concrete_Formwork` & Structural Frame Upgrades (`624,326` OBJ faces across `12` layers)**:
+  - Modeled shored timber columns, diagonal cross-bracing, open girder/rib trough beam boxes, `U`-stirrup steel rebar cages, and slab rebar mats for monolithic Level 2/Level 3 pours; added mid-span tangential girders `G2.1–G2.4`, full-height concrete piers flush to beam soffits, hillside retaining base & belled caissons, East wall geometry fix, real solid material colors in cuts, upgraded `72`-segment cylindrical columns & skylight wells, and whole-member steel drop-in animations (`scripts/blender_unfolding_fx.py`, `videos/library_choreography.js`).
+- **Section-Match Sheet `18-A18` Overlay & Structural Detail Crops**:
+  - Added `docsrc/_extra/overlays/section_match_scoop_18a18.png` (wired into `docsrc/_extra/library-3d.js`) alongside 7 cropped blueprint detail plates (`references/structural_details/crops/*.png`).
+- **Centralized Multi-Pod Runpod Fleet Shim (`scripts/runpod_fleet.py`, `scripts/runpod_bones_worker.py`)**:
+  - Migrated multi-GPU Cycles orchestration across 4× Secure Cloud RTX 4090 pods to `photon-platform/studio` `v0.4.0` (`studio fleet`) with automatic live progress dashboards.
+
+---
+
 ## [2.1.0] - 2026-12-12
 
 ### Added

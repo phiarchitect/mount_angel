@@ -6,7 +6,8 @@
   const POCHE_PALETTE = {
     terracotta: [0.56, 0.22, 0.17],
     ink:        [0.11, 0.14, 0.20],
-    slate:      [0.30, 0.34, 0.39]
+    slate:      [0.30, 0.34, 0.39],
+    material:   [0.64, 0.63, 0.60]
   };
 
   const PRESETS = {
@@ -542,6 +543,7 @@
     document.getElementById("camTitle").textContent = "WebGL2 Not Available";
     return;
   }
+  gl.vertexAttrib4f(7, 0.0, 0.0, 0.0, 1.0);
 
   const SHADOW_SIZE = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
   const shadowTex = gl.createTexture();
@@ -613,16 +615,77 @@
   };
   foliageImg.src = "overlays/scene/textures/foliage_atlas.webp";
 
+  // Shared directional build-clip GLSL helper (vertical walls/columns, linear beams, sectional slabs, temporary formwork, hillside excavation)
+  const GLSL_BUILD_CLIP = `
+    float buildThreshold(vec3 p, vec4 bp) {
+      float mode = bp.z;
+      if (mode < -0.5) {
+        float tz = p.z;
+        if (p.z <= -4.45) tz = mix(-7.44, -6.10, clamp((p.z + 7.45) / 3.00, 0.0, 1.0));
+        else if (p.z <= -3.35) tz = p.z;
+        else if (p.z <= -0.95) tz = mix(-2.80, -1.90, clamp((p.z + 3.35) / 2.40, 0.0, 1.0));
+        else if (p.z <= 0.25) tz = p.z;
+        else tz = mix(0.25, 3.50, clamp((p.z - 0.25) / 3.60, 0.0, 1.0));
+        return max(tz, bp.x);
+      }
+      if (mode < 0.5) {
+        return p.z;
+      }
+      if (mode < 1.5) {
+        return mix(bp.x, bp.y, clamp(bp.w, 0.0, 1.0));
+      }
+      if (mode < 2.5) {
+        float ang = atan(p.y, p.x);
+        float uFan = clamp((2.98 - ang) / 2.82, 0.0, 0.9999);
+        float nSec = max(1.0, abs(bp.w));
+        float bayIdx = floor(uFan * nSec);
+        float bayLocal = fract(uFan * nSec);
+        float tSlab;
+        if (bp.w > 0.0) {
+          float rNorm = clamp((length(p.xy) - 3.5) / 25.0, 0.0, 1.0);
+          tSlab = (bayIdx + 0.18 * bayLocal + 0.82 * rNorm) / nSec;
+        } else {
+          tSlab = (bayIdx + bayLocal) / nSec;
+        }
+        return mix(bp.x, bp.y, clamp(tSlab, 0.0, 1.0));
+      }
+      float uX = clamp((p.x - (-30.0)) / 52.0, 0.0, 0.9999);
+      float nSecR = max(1.0, abs(bp.w));
+      float bayIdxR = floor(uX * nSecR);
+      float yNorm = clamp((p.y - (-19.0)) / 20.0, 0.0, 1.0);
+      float tSlabR = (bayIdxR + 0.18 * fract(uX * nSecR) + 0.82 * yNorm) / nSecR;
+      return mix(bp.x, bp.y, clamp(tSlabR, 0.0, 1.0));
+    }
+
+    bool isBuildClipped(vec3 p, vec4 bp, float clipZ) {
+      float mode = bp.z;
+      if (mode >= 3.5 && mode < 4.5) {
+        if (clipZ > 50.0) return true;
+        return (clipZ < bp.x) || (clipZ > bp.y);
+      }
+      if (clipZ > 50.0) return false;
+      if (mode >= 4.5) {
+        float tExc = clamp((clipZ - bp.x) / max(0.01, bp.y - bp.x), 0.0, 1.0);
+        if (tExc <= 0.001) return false;
+        if (tExc >= 0.999) return true;
+        return p.z > mix(5.5, -13.0, tExc);
+      }
+      return buildThreshold(p, bp) > clipZ;
+    }
+  `;
+
   // --- Shaders (4096px Poisson PCF Solar Shadows + Dynamic Sky + Clip Plane + Stencil Poché + Heliodon) ---
   const VS_SHADOW = `#version 300 es
     layout(location=0) in vec3 aPos;
     layout(location=3) in vec4 aInstPosRot;
     layout(location=4) in vec4 aInstScale;
     layout(location=6) in vec2 aUv;
+    layout(location=7) in vec4 aBuildParam;
     uniform mat4 uLightMVP;
     uniform int uInstanced;
     out vec3 vPos;
     out vec2 vUv;
+    out vec4 vBuildParam;
     void main() {
       vec3 wPos = aPos;
       if (uInstanced == 1) {
@@ -630,6 +693,9 @@
         float s = sin(aInstPosRot.w);
         vec3 sp = aPos * aInstScale.xyz;
         wPos = vec3(c * sp.x - s * sp.y, s * sp.x + c * sp.y, sp.z) + aInstPosRot.xyz;
+        vBuildParam = vec4(0.0, 0.0, 0.0, 1.0);
+      } else {
+        vBuildParam = aBuildParam;
       }
       vPos = wPos;
       vUv = aUv;
@@ -641,6 +707,7 @@
     precision highp float;
     in vec3 vPos;
     in vec2 vUv;
+    in vec4 vBuildParam;
     uniform int uClipEnabled;
     uniform vec4 uClipPlane;
     uniform int uClip2Enabled;
@@ -648,6 +715,7 @@
     uniform float uBuildClipZ;
     uniform sampler2D uFoliageAtlas;
     uniform int uUseAlphaTest;
+    ${GLSL_BUILD_CLIP}
     void main() {
       if (uClipEnabled == 1 && dot(vPos, uClipPlane.xyz) > uClipPlane.w) {
         discard;
@@ -655,7 +723,7 @@
       if (uClip2Enabled == 1 && dot(vPos, uClip2Plane.xyz) > uClip2Plane.w) {
         discard;
       }
-      if (vPos.z > uBuildClipZ) {
+      if (isBuildClipped(vPos, vBuildParam, uBuildClipZ)) {
         discard;
       }
       if (uUseAlphaTest == 1 && vUv.x > 0.001) {
@@ -674,6 +742,7 @@
     layout(location=4) in vec4 aInstScale;
     layout(location=5) in vec4 aInstCol;
     layout(location=6) in vec2 aUv;
+    layout(location=7) in vec4 aBuildParam;
     uniform mat4 uMVP;
     uniform int uInstanced;
     out vec3 vPos;
@@ -681,6 +750,7 @@
     out vec4 vCol;
     out vec2 vUv;
     out float vInstRand;
+    out vec4 vBuildParam;
     void main() {
       vec3 wPos = aPos;
       vec3 wNrm = aNrm;
@@ -697,6 +767,9 @@
           wCol = aInstCol;
         }
         instRand = fract(sin(dot(aInstPosRot.xy, vec2(12.9898, 78.233))) * 43758.5453);
+        vBuildParam = vec4(0.0, 0.0, 0.0, 1.0);
+      } else {
+        vBuildParam = aBuildParam;
       }
       vPos = wPos;
       vNrm = wNrm;
@@ -714,6 +787,7 @@
     in vec4 vCol;
     in vec2 vUv;
     in float vInstRand;
+    in vec4 vBuildParam;
     uniform vec3 uEye;
     uniform int uClipEnabled;
     uniform vec4 uClipPlane;
@@ -778,6 +852,8 @@
       return acc * 0.0625;
     }
 
+    ${GLSL_BUILD_CLIP}
+
     void main() {
       if (uClipEnabled == 1 && dot(vPos, uClipPlane.xyz) > uClipPlane.w) {
         discard;
@@ -785,7 +861,7 @@
       if (uClip2Enabled == 1 && dot(vPos, uClip2Plane.xyz) > uClip2Plane.w) {
         discard;
       }
-      if (vPos.z > uBuildClipZ) {
+      if (isBuildClipped(vPos, vBuildParam, uBuildClipZ)) {
         discard;
       }
       vec3 base = vCol.rgb;
@@ -817,11 +893,19 @@
         vec3 vertConc = vec3(0.76, 0.74, 0.70) * lift;
         vec3 slabConc = vec3(0.67, 0.66, 0.62);
         base = mix(vertConc, slabConc, horiz);
+        if (uBuildClipZ < 50.0 && vBuildParam.z < 3.5) {
+          float wetCure = smoothstep(0.0, 0.35, uBuildClipZ - buildThreshold(vPos, vBuildParam));
+          base = mix(base * vec3(0.74, 0.73, 0.70), base, wetCure);
+        }
       }
       vec3 V = normalize(uEye - vPos);
       if (!gl_FrontFacing) {
         N = -N;
-        if (alpha >= 0.99 && !isFoliageCard) base *= 0.66;
+        if (uBuildClipZ < 50.0 && !isFoliageCard) {
+          base = vec3(0.62, 0.60, 0.57);
+        } else if (alpha >= 0.99 && !isFoliageCard) {
+          base *= 0.66;
+        }
       }
 
       vec3 sunDir = normalize(uSunDir);
@@ -876,12 +960,14 @@
     layout(location=0) in vec3 aPos;
     layout(location=3) in vec4 aInstPosRot;
     layout(location=4) in vec4 aInstScale;
+    layout(location=7) in vec4 aBuildParam;
     uniform mat4 uMVP;
     uniform vec3 uEye;
     uniform float uOrthoEdgeAlpha;
     uniform int uInstanced;
     out vec3 vPos;
     out float vDist;
+    out vec4 vBuildParam;
     void main() {
       vec3 wPos = aPos;
       if (uInstanced == 1) {
@@ -889,6 +975,9 @@
         float s = sin(aInstPosRot.w);
         vec3 sp = aPos * aInstScale.xyz;
         wPos = vec3(c * sp.x - s * sp.y, s * sp.x + c * sp.y, sp.z) + aInstPosRot.xyz;
+        vBuildParam = vec4(0.0, 0.0, 0.0, 1.0);
+      } else {
+        vBuildParam = aBuildParam;
       }
       vPos = wPos;
       vec3 toEye = uEye - wPos;
@@ -907,6 +996,7 @@
     precision highp float;
     in vec3 vPos;
     in float vDist;
+    in vec4 vBuildParam;
     uniform int uClipEnabled;
     uniform vec4 uClipPlane;
     uniform int uClip2Enabled;
@@ -914,6 +1004,8 @@
     uniform float uBuildClipZ;
     uniform float uOrthoEdgeAlpha;
     out vec4 fragColor;
+    ${GLSL_BUILD_CLIP}
+
     void main() {
       if (uClipEnabled == 1 && dot(vPos, uClipPlane.xyz) > uClipPlane.w) {
         discard;
@@ -921,7 +1013,7 @@
       if (uClip2Enabled == 1 && dot(vPos, uClip2Plane.xyz) > uClip2Plane.w) {
         discard;
       }
-      if (vPos.z > uBuildClipZ) {
+      if (isBuildClipped(vPos, vBuildParam, uBuildClipZ)) {
         discard;
       }
       float a = uOrthoEdgeAlpha > 0.0 ? uOrthoEdgeAlpha : clamp(0.34 - vDist * 0.0022, 0.08, 0.30);
@@ -1284,6 +1376,31 @@
     return p;
   }
 
+  const VS_SEC_IMG = `#version 300 es
+    layout(location=0) in vec3 aPos;
+    layout(location=1) in vec2 aUv;
+    uniform mat4 uMVP;
+    out vec2 vUv;
+    void main() {
+      gl_Position = uMVP * vec4(aPos, 1.0);
+      vUv = aUv;
+    }
+  `;
+
+  const FS_SEC_IMG = `#version 300 es
+    precision highp float;
+    in vec2 vUv;
+    uniform sampler2D uTex;
+    uniform float uAlpha;
+    out vec4 fragColor;
+    void main() {
+      vec4 tex = texture(uTex, vUv);
+      float a = tex.a * uAlpha;
+      if (a < 0.01) discard;
+      fragColor = vec4(tex.rgb, a);
+    }
+  `;
+
   const progShadow = compileProg(VS_SHADOW, FS_SHADOW);
   const progSolid = compileProg(VS_SOLID, FS_SOLID);
   const progEdge = compileProg(VS_EDGE, FS_EDGE);
@@ -1291,7 +1408,61 @@
   const progStencil = compileProg(VS_STENCIL, FS_STENCIL);
   const progCap = compileProg(VS_CAP, FS_CAP);
   const progSky = compileProg(VS_SKY, FS_SKY);
+  const progSecImg = compileProg(VS_SEC_IMG, FS_SEC_IMG);
   const emptyVao = gl.createVertexArray();
+
+  // Dynamic 3D textured quad VAO for live Section-Match archival drawing overlays
+  const secImgVao = gl.createVertexArray();
+  const secImgBuf = gl.createBuffer();
+  gl.bindVertexArray(secImgVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, secImgBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(30), gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+  gl.bindVertexArray(null);
+
+  const SEC_OVERLAY_SPECS = {
+    scoop_18a18: {
+      url: "overlays/section_match_scoop_18a18.png",
+      rMinFt: 20.05,
+      rMaxFt: 44.05,
+      zMinFt: 9.70,
+      zMaxFt: 21.70
+    }
+  };
+  const secOverlayCache = new Map();
+  let secOverlay = { id: "off", alpha: 0.0, radialDeg: 90.0 };
+
+  function ensureSecOverlayTexture(id) {
+    if (!id || id === "off" || !SEC_OVERLAY_SPECS[id]) return Promise.resolve(null);
+    const existing = secOverlayCache.get(id);
+    if (existing) return existing.promise;
+    const spec = SEC_OVERLAY_SPECS[id];
+    const tex = gl.createTexture();
+    const rec = { tex, loaded: false, promise: null };
+    rec.promise = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        rec.loaded = true;
+        requestRender();
+        resolve(rec);
+      };
+      img.onerror = () => resolve(null);
+      img.src = spec.url;
+    });
+    secOverlayCache.set(id, rec);
+    return rec.promise;
+  }
 
   // Dynamic 2-triangle quad VAO for the section poché cap plane
   const capVao = gl.createVertexArray();
@@ -2005,6 +2176,7 @@
       layerVisible["4_Level_3_Reading_Room"] = true;
       layerVisible["5_Structural_Frame"] = target !== "steel";
       layerVisible["5b_Structural_Steel_Frame"] = target !== "concrete";
+      layerVisible["5c_Concrete_Formwork"] = target !== "steel";
       layerVisible["6_Envelope_And_South_Wing"] = true;
       layerVisible["7_Roof_And_Daylight_Scoop"] = true;
     } else {
@@ -2032,7 +2204,7 @@
     setStructureMode(nextOn ? "skeleton" : "off", preserveSite);
   }
 
-  function makeTriVao(posArr, nrmArr, colArr) {
+  function makeTriVao(posArr, nrmArr, colArr, buildArr = null) {
     if (!posArr || posArr.length === 0) return { vao: null, count: 0 };
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
@@ -2055,11 +2227,19 @@
     gl.enableVertexAttribArray(2);
     gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 0, 0);
 
+    if (buildArr && buildArr.length === (posArr.length / 3) * 4) {
+      const bBuild = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bBuild);
+      gl.bufferData(gl.ARRAY_BUFFER, buildArr instanceof Float32Array ? buildArr : new Float32Array(buildArr), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(7);
+      gl.vertexAttribPointer(7, 4, gl.FLOAT, false, 0, 0);
+    }
+
     gl.bindVertexArray(null);
     return { vao, count: posArr.length / 3 };
   }
 
-  function makeEdgeVao(edgeArr) {
+  function makeEdgeVao(edgeArr, buildArr = null) {
     if (!edgeArr || edgeArr.length === 0) return { vao: null, count: 0 };
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
@@ -2068,6 +2248,13 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(edgeArr), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    if (buildArr && buildArr.length === (edgeArr.length / 3) * 4) {
+      const bBuild = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bBuild);
+      gl.bufferData(gl.ARRAY_BUFFER, buildArr instanceof Float32Array ? buildArr : new Float32Array(buildArr), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(7);
+      gl.vertexAttribPointer(7, 4, gl.FLOAT, false, 0, 0);
+    }
     gl.bindVertexArray(null);
     return { vao, count: edgeArr.length / 3 };
   }
@@ -2791,6 +2978,7 @@
       if (sliceMode === "concrete") return Boolean(l.opaque.vao) && l.structVerts > 0;
       if (sliceMode === "concrete_only") return Boolean(l.opaque.vao) && l.concreteVerts > 0;
       if (sliceMode === "steel_only") return Boolean(l.opaque.vao) && l.steelVerts > 0;
+      if (sliceMode === "arch_only") return Boolean(l.opaque.vao) && (l.pocheVerts > l.structVerts);
       if (sliceMode === "furn") return (Boolean(l.opaque.vao) && (l.opaque.count - l.pocheVerts) > 0) || hasInst;
       if (sliceMode === "struct") return Boolean(l.opaque.vao) && l.pocheVerts > 0;
       return (Boolean(l.opaque.vao) && l.opaque.count > 0) || hasInst;
@@ -2823,6 +3011,9 @@
           if (lyr.concreteVerts > 0) gl.drawArrays(gl.TRIANGLES, 0, lyr.concreteVerts);
         } else if (sliceMode === "steel_only") {
           if (lyr.steelVerts > 0) gl.drawArrays(gl.TRIANGLES, lyr.concreteVerts, lyr.steelVerts);
+        } else if (sliceMode === "arch_only") {
+          const ac = lyr.pocheVerts - lyr.structVerts;
+          if (ac > 0) gl.drawArrays(gl.TRIANGLES, lyr.structVerts, ac);
         } else if (sliceMode === "furn") {
           const fc = lyr.opaque.count - lyr.pocheVerts;
           if (fc > 0) gl.drawArrays(gl.TRIANGLES, lyr.pocheVerts, fc);
@@ -2943,11 +3134,14 @@
         const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
         if (!lyr.opaque.vao && !hasInst) continue;
         if (lyr.name === "8_PreConstruction_Hill" && !bareHill) continue;
+        const isFormwork = lyr.name === "5c_Concrete_Formwork";
+        if (isFormwork && buildClipZ >= 50.0) continue;
         const isTrees = lyr.name === "9_Campus_Trees";
         if (isTrees && (!layerVisible[lyr.name] || treeMode !== "solid")) continue;
         const isBld = isBuildingLayer(lyr.name);
         if ((sun.caster === "cutaway" || structCut || cladActive || bareHill || buildClipZ < 100.0) && !layerVisible[lyr.name]) continue;
-        gl.uniform1f(locShBuildZ, isBld ? buildClipZ : 1e6);
+        const bldClip = (isBld || lyr.name === "8_PreConstruction_Hill") ? buildClipZ : 1e6;
+        gl.uniform1f(locShBuildZ, bldClip);
         if (cladActive && isBld) {
           gl.uniform1i(locShClip2En, 1);
           if (lyr.opaque.vao) {
@@ -2975,7 +3169,7 @@
         } else {
           gl.uniform1i(locShClip2En, 0);
           if (lyr.opaque.vao) {
-            if (skelOnly && isBld) {
+            if (skelOnly && isBld && !isFormwork) {
               gl.uniform1i(locShInst, 0);
               gl.uniform1i(locShAlphaTest, 0);
               gl.bindVertexArray(lyr.opaque.vao);
@@ -3121,12 +3315,14 @@
     for (const lyr of gpuLayers) {
       if (!lyr || !lyr.loaded) continue;
       if (lyr.name === "8_PreConstruction_Hill" && !bareHill) continue;
+      const isFormwork = lyr.name === "5c_Concrete_Formwork";
+      if (isFormwork && buildClipZ >= 50.0) continue;
       const isTrees = lyr.name === "9_Campus_Trees";
       if (isTrees && treeMode !== "solid") continue;
       const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
       if (!layerVisible[lyr.name] || (!lyr.opaque.vao && !hasInst)) continue;
       const isBld = isBuildingLayer(lyr.name);
-      gl.uniform1f(locBuildZ, isBld ? buildClipZ : 1e6);
+      gl.uniform1f(locBuildZ, (isBld || lyr.name === "8_PreConstruction_Hill") ? buildClipZ : 1e6);
 
       if (cladActive && isBld) {
         gl.uniform1i(locClip2En, 1);
@@ -3162,7 +3358,7 @@
         }
       } else {
         gl.uniform1i(locClip2En, 0);
-        const useSkel = skelOnly && isBld;
+        const useSkel = skelOnly && isBld && !isFormwork;
         if (lyr.opaque.vao) {
           gl.uniform1i(locSolidInst, 0);
           gl.uniform1i(locSolidAlphaTest, 0);
@@ -3211,18 +3407,26 @@
       if (eyeSide > 0.02) {
         const terrainLayers = gpuLayers.filter(l => l && l.loaded && l.name === "1_Abbey_Hillside_Site");
         const buildingLayers = gpuLayers.filter(l => l && l.loaded && isBuildingLayer(l.name));
-        const bCol = POCHE_PALETTE[sec.pocheTone] || POCHE_PALETTE.terracotta;
-        drawStencilPochePass(mvp, clipPlane, terrainLayers, [0.30, 0.27, 0.23], true, -0.004, -0.00050, "all");
-        if (skelOnly) {
-          if (showConc) {
-            drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.16, 0.44, 0.78], false, 0.0, -0.00080, "concrete_only");
-          }
-          if (showSteel) {
-            drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.92, 0.36, 0.08], false, -0.0006, -0.00084, "steel_only");
-          }
+        if (sec.pocheTone === "material") {
+          drawStencilPochePass(mvp, clipPlane, terrainLayers, [0.34, 0.29, 0.24], true, -0.004, -0.00050, "all");
+          drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.76, 0.58, 0.36], false, -0.001, -0.00065, "furn");
+          drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.85, 0.81, 0.74], false, 0.0, -0.00075, "arch_only");
+          drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.64, 0.63, 0.60], false, 0.0, -0.00080, "concrete_only");
+          drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.24, 0.34, 0.46], false, -0.0006, -0.00084, "steel_only");
         } else {
-          drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.74, 0.57, 0.37], false, -0.001, -0.00065, "furn");
-          drawStencilPochePass(mvp, clipPlane, buildingLayers, bCol, false, 0.0, -0.00080, "struct");
+          const bCol = POCHE_PALETTE[sec.pocheTone] || POCHE_PALETTE.terracotta;
+          drawStencilPochePass(mvp, clipPlane, terrainLayers, [0.30, 0.27, 0.23], true, -0.004, -0.00050, "all");
+          if (skelOnly) {
+            if (showConc) {
+              drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.16, 0.44, 0.78], false, 0.0, -0.00080, "concrete_only");
+            }
+            if (showSteel) {
+              drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.92, 0.36, 0.08], false, -0.0006, -0.00084, "steel_only");
+            }
+          } else {
+            drawStencilPochePass(mvp, clipPlane, buildingLayers, [0.74, 0.57, 0.37], false, -0.001, -0.00065, "furn");
+            drawStencilPochePass(mvp, clipPlane, buildingLayers, bCol, false, 0.0, -0.00080, "struct");
+          }
         }
       }
     }
@@ -3243,11 +3447,14 @@
 
     for (const lyr of gpuLayers) {
       if (!lyr || !lyr.loaded || !layerVisible[lyr.name]) continue;
+      if (lyr.name === "8_PreConstruction_Hill" && !bareHill) continue;
+      const isFormwork = lyr.name === "5c_Concrete_Formwork";
+      if (isFormwork) continue;
       const isTrees = lyr.name === "9_Campus_Trees";
       if (isTrees && treeMode !== "ghost") continue;
       const isBld = isBuildingLayer(lyr.name);
       const hasInst = lyr.instBatches && lyr.instBatches.length > 0;
-      gl.uniform1f(locEdBuildZ, isBld ? buildClipZ : 1e6);
+      gl.uniform1f(locEdBuildZ, (isBld || lyr.name === "8_PreConstruction_Hill") ? buildClipZ : 1e6);
       if (cladActive && isBld) {
         gl.uniform1i(locEdClip2En, 1);
         gl.uniform1i(locEdInst, 0);
@@ -3272,7 +3479,7 @@
         }
       } else {
         gl.uniform1i(locEdClip2En, 0);
-        const useConc = skelOnly && isBld;
+        const useConc = skelOnly && isBld && !isFormwork;
         let eBuf = lyr.edges;
         if (useConc) {
           if (structureMode === "steel") {
@@ -3317,6 +3524,53 @@
       gl.bindVertexArray(regVao);
       gl.drawArrays(gl.TRIANGLES, 0, regVertCount);
       gl.depthMask(true);
+    }
+
+    // 3D. Live Registered 3D Section-Match Archival Drawing Overlay on the Section Cut Plane
+    if (secOverlay.id && secOverlay.id !== "off" && secOverlay.alpha > 0.01 && SEC_OVERLAY_SPECS[secOverlay.id]) {
+      const ovRec = secOverlayCache.get(secOverlay.id);
+      if (ovRec && ovRec.loaded) {
+        const spec = SEC_OVERLAY_SPECS[secOverlay.id];
+        const deg = (sec.mode === "radial" && secOverlay.radialDeg === undefined) ? sec.radialDeg : secOverlay.radialDeg;
+        const rad = (deg * Math.PI) / 180.0;
+        const rxU = Math.cos(rad), ryU = Math.sin(rad);
+        // Normal pointing toward visible eye side so overlay clears stencil cap without Z-fighting
+        const nX = -Math.sin(rad), nY = Math.cos(rad);
+        const wp3aX = 1.6123734 * 0.3048, wp3aY = 3.3856686 * 0.3048;
+        const eyeSideN = nX * (viewEye[0] - wp3aX) + nY * (viewEye[1] - wp3aY);
+        const offSign = eyeSideN >= 0.0 ? 1.0 : -1.0;
+        const ox = nX * (0.035 * offSign), oy = nY * (0.035 * offSign);
+        const r0m = spec.rMinFt * 0.3048, r1m = spec.rMaxFt * 0.3048;
+        const z0m = spec.zMinFt * 0.3048, z1m = spec.zMaxFt * 0.3048;
+        const x0 = wp3aX + r0m * rxU + ox, y0 = wp3aY + r0m * ryU + oy;
+        const x1 = wp3aX + r1m * rxU + ox, y1 = wp3aY + r1m * ryU + oy;
+        const qVerts = new Float32Array([
+          x0, y0, z0m, 0.0, 1.0,
+          x1, y1, z0m, 1.0, 1.0,
+          x1, y1, z1m, 1.0, 0.0,
+          x0, y0, z0m, 0.0, 1.0,
+          x1, y1, z1m, 1.0, 0.0,
+          x0, y0, z1m, 0.0, 0.0
+        ]);
+        gl.useProgram(progSecImg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(progSecImg, "uMVP"), false, mvp);
+        gl.uniform1f(gl.getUniformLocation(progSecImg, "uAlpha"), secOverlay.alpha);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, ovRec.tex);
+        gl.uniform1i(gl.getUniformLocation(progSecImg, "uTex"), 0);
+        gl.disable(gl.CULL_FACE);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER, secImgBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, qVerts);
+        gl.bindVertexArray(secImgVao);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.depthMask(true);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+      } else {
+        ensureSecOverlayTexture(secOverlay.id);
+      }
     }
 
     // 4. Translucent Windows, Skylight Glazing & Optional Ghost-Veil Campus Trees
@@ -3378,8 +3632,9 @@
     listEl.innerHTML = "";
     gpuLayers = layerNames.map(name => {
       const isPreHill = name === "8_PreConstruction_Hill";
+      const isFormwork = name === "5c_Concrete_Formwork";
       layerVisible[name] = !isPreHill;
-      if (!isPreHill) {
+      if (!isPreHill && !isFormwork) {
         const pretty = name.replace(/^\d+_/, "").replace(/_/g, " ");
         const lbl = document.createElement("label");
         lbl.className = "layer-item";
@@ -3493,10 +3748,343 @@
     }
   }
 
+  function computeStructuralBuildParams(layerName, posArr, concreteVerts, steelVerts, edgeArr, concEdgeArr, colArr = null) {
+    const totVerts = posArr ? (posArr.length / 3) : 0;
+    const triBuild = new Float32Array(totVerts * 4);
+    for (let i = 0; i < totVerts; i++) {
+      triBuild[i * 4 + 3] = 1.0; // default mode=0 (vertical p.z <= clipZ), w=1
+    }
+    const edgeBuild = (edgeArr && edgeArr.length > 0) ? new Float32Array((edgeArr.length / 3) * 4) : null;
+    const concEdgeBuild = (concEdgeArr && concEdgeArr.length > 0) ? new Float32Array((concEdgeArr.length / 3) * 4) : null;
+    for (const eb of [edgeBuild, concEdgeBuild]) {
+      if (!eb) continue;
+      for (let i = 0; i < eb.length; i += 4) eb[i + 3] = 1.0;
+    }
+
+    const isAllVerts = layerName === "5c_Concrete_Formwork" || layerName === "8_PreConstruction_Hill";
+    const structVerts = isAllVerts ? totVerts : Math.min(totVerts, concreteVerts + steelVerts);
+    const nTris = Math.floor(structVerts / 3);
+    if (nTris <= 0 || (!isBuildingLayer(layerName) && layerName !== "8_PreConstruction_Hill")) {
+      return { triBuild, edgeBuild, concEdgeBuild };
+    }
+
+    // Union-Find connected solids by quantized 1 mm vertex position
+    const parent = new Int32Array(nTris);
+    for (let i = 0; i < nTris; i++) parent[i] = i;
+    function find(x) {
+      while (parent[x] !== x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+      }
+      return x;
+    }
+    function union(a, b) {
+      const ra = find(a);
+      const rb = find(b);
+      if (ra !== rb) parent[ra] = rb;
+    }
+
+    const vKeys = new Array(structVerts);
+    const firstTri = new Map();
+    for (let ti = 0; ti < nTris; ti++) {
+      for (let k = 0; k < 3; k++) {
+        const vi = ti * 3 + k;
+        const p3 = vi * 3;
+        const key = `${Math.round(posArr[p3] * 1000)},${Math.round(posArr[p3 + 1] * 1000)},${Math.round(posArr[p3 + 2] * 1000)}`;
+        vKeys[vi] = key;
+        const prev = firstTri.get(key);
+        if (prev !== undefined) union(ti, prev);
+        else firstTri.set(key, ti);
+      }
+    }
+
+    const comps = new Map();
+    for (let ti = 0; ti < nTris; ti++) {
+      const root = find(ti);
+      let arr = comps.get(root);
+      if (!arr) {
+        arr = [];
+        comps.set(root, arr);
+      }
+      arr.push(ti);
+    }
+
+    const vParamMap = new Map();
+
+    for (const tis of comps.values()) {
+      const nv = tis.length * 3;
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      let sumX = 0, sumY = 0, sumZ = 0;
+
+      for (const ti of tis) {
+        for (let k = 0; k < 3; k++) {
+          const p3 = (ti * 3 + k) * 3;
+          const x = posArr[p3], y = posArr[p3 + 1], z = posArr[p3 + 2];
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+          if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+          sumX += x; sumY += y; sumZ += z;
+        }
+      }
+      const cx = sumX / nv, cy = sumY / nv, cz = sumZ / nv;
+      const dz = maxZ - minZ;
+
+      // 2D & 3D covariance around centroid
+      let axx = 0, axy = 0, ayy = 0, axz = 0, ayz = 0, azz = 0;
+      for (const ti of tis) {
+        for (let k = 0; k < 3; k++) {
+          const p3 = (ti * 3 + k) * 3;
+          const dx = posArr[p3] - cx, dy = posArr[p3 + 1] - cy, dzp = posArr[p3 + 2] - cz;
+          axx += dx * dx; axy += dx * dy; ayy += dy * dy;
+          axz += dx * dzp; ayz += dy * dzp; azz += dzp * dzp;
+        }
+      }
+
+      // Major 2D eigenvector (ux, uy)
+      const trace2 = axx + ayy;
+      const disc2 = Math.hypot(axx - ayy, 2.0 * axy);
+      const lam2 = 0.5 * (trace2 + disc2);
+      const v1x = lam2 - ayy, v1y = axy;
+      const v2x = axy, v2y = lam2 - axx;
+      let ux = 1.0, uy = 0.0;
+      if (Math.hypot(v1x, v1y) >= Math.hypot(v2x, v2y) && Math.hypot(v1x, v1y) > 1e-9) {
+        const l = Math.hypot(v1x, v1y);
+        ux = v1x / l; uy = v1y / l;
+      } else if (Math.hypot(v2x, v2y) > 1e-9) {
+        const l = Math.hypot(v2x, v2y);
+        ux = v2x / l; uy = v2y / l;
+      }
+
+      // 3D major eigenvector (vx, vy, vz) via 8 power iterations
+      let vx = ux, vy = uy, vz = azz > (axx + ayy) ? 1.0 : 0.05;
+      const vn0 = Math.hypot(vx, vy, vz) || 1.0;
+      vx /= vn0; vy /= vn0; vz /= vn0;
+      for (let it = 0; it < 8; it++) {
+        const nx = axx * vx + axy * vy + axz * vz;
+        const ny = axy * vx + ayy * vy + ayz * vz;
+        const nz = axz * vx + ayz * vy + azz * vz;
+        const nl = Math.hypot(nx, ny, nz);
+        if (nl > 1e-9) { vx = nx / nl; vy = ny / nl; vz = nz / nl; }
+      }
+
+      // Orient 2D & 3D axes consistently: radial beams outward from WP#3 (0,0), others W->E or S->N
+      const r = Math.hypot(cx, cy);
+      const rx = r > 1e-4 ? cx / r : 1.0;
+      const ry = r > 1e-4 ? cy / r : 0.0;
+      const rdot = ux * rx + uy * ry;
+      const isRadialDir = Math.abs(rdot) >= 0.766;
+      if (isRadialDir) {
+        if (rdot < 0) { ux = -ux; uy = -uy; }
+        if (vx * rx + vy * ry < 0) { vx = -vx; vy = -vy; vz = -vz; }
+      } else {
+        if (Math.abs(ux) >= 0.18 ? ux < 0 : uy < 0) { ux = -ux; uy = -uy; }
+        if (Math.abs(vx) >= 0.18 ? vx < 0 : (Math.abs(vy) >= 0.18 ? vy < 0 : vz < 0)) {
+          vx = -vx; vy = -vy; vz = -vz;
+        }
+      }
+
+      // Measure extents L, W (2D) & projections along 2D (ux,uy) and 3D (vx,vy,vz)
+      let pMin = Infinity, pMax = -Infinity, wMin = Infinity, wMax = -Infinity;
+      let p3Min = Infinity, p3Max = -Infinity;
+      for (const ti of tis) {
+        for (let k = 0; k < 3; k++) {
+          const p3 = (ti * 3 + k) * 3;
+          const x = posArr[p3], y = posArr[p3 + 1], z = posArr[p3 + 2];
+          const dx = x - cx, dy = y - cy;
+          const pr = dx * ux + dy * uy;
+          const pw = -dx * uy + dy * ux;
+          const pr3 = x * vx + y * vy + z * vz;
+          if (pr < pMin) pMin = pr; if (pr > pMax) pMax = pr;
+          if (pw < wMin) wMin = pw; if (pw > wMax) wMax = pw;
+          if (pr3 < p3Min) p3Min = pr3; if (pr3 > p3Max) p3Max = pr3;
+        }
+      }
+      const L = pMax - pMin;
+      const W = wMax - wMin;
+      const span2 = Math.max(1e-4, pMax - pMin);
+      const span3 = Math.max(1e-4, p3Max - p3Min);
+
+      // Classify construction mode, timeline datum window [zStart, zEnd], and axis projection rule
+      let mode = 0.0;
+      let zStart = 0.0;
+      let zEnd = 0.0;
+      let fixedW = 1.0;
+      let projKind = "std"; // "std" | "vert" | "line2" | "line3" | "slab"
+
+      if (layerName === "8_PreConstruction_Hill") {
+        mode = 5.0; zStart = -14.20; zEnd = -12.40;
+      } else if (layerName === "5c_Concrete_Formwork") {
+        mode = 4.0;
+        projKind = "std";
+        fixedW = 0.0;
+        const r0 = colArr ? colArr[(tis[0] * 3) * 4] : 0.7;
+        const isL2 = cz < -3.6;
+        const uFan = Math.max(0.0, Math.min(1.0, (2.98 - Math.atan2(cy, cx)) / 2.82));
+        const uRad = Math.max(0.0, Math.min(1.0, (Math.hypot(cx, cy) - 9.0) / 18.0));
+        // Deterministic carpentry ordering (West->East, inner->outer) so each rigid piece drops in & strips off rapidly one by one
+        const uOrder = Math.max(0.0, Math.min(1.0, 0.84 * uFan + 0.16 * uRad));
+        const uRev = 1.0 - uOrder;
+        if (r0 < 0.45) {
+          // Stage 5: Steel reinforcement (beam/girder cages first, then continuous 2-way slab mat; buried silently by concrete)
+          const isBeamCage = isL2 ? (minZ < -4.65) : (minZ < -0.35);
+          if (isL2) {
+            zStart = isBeamCage ? (-4.60 + uOrder * 0.07) : (-4.54 + uOrder * 0.07);
+            zEnd = -3.33;
+          } else {
+            zStart = isBeamCage ? (-1.08 + uOrder * 0.06) : (-1.02 + uOrder * 0.06);
+            zEnd = 0.27;
+          }
+        } else if (r0 < 0.61) {
+          // Stage 1: Whole 4x4 timber shore columns (drop in whole FIRST; dismantle LAST)
+          if (isL2) { zStart = -4.98 + uOrder * 0.10; zEnd = -2.92 + uRev * 0.09; }
+          else { zStart = -1.44 + uOrder * 0.09; zEnd = 0.72 + uRev * 0.09; }
+        } else if (r0 < 0.70) {
+          // Stage 2: Horizontal ledgers, diagonal X-braces & upper ties framing neighbors together
+          if (isL2) { zStart = -4.91 + uOrder * 0.11; zEnd = -3.02 + uRev * 0.10; }
+          else { zStart = -1.37 + uOrder * 0.10; zEnd = 0.60 + uRev * 0.12; }
+        } else if (r0 < 0.79) {
+          // Stage 3: Open wooden beam boxes & edge screed boards (box beams piece-by-piece; strip FIRST)
+          if (isL2) { zStart = -4.81 + uOrder * 0.11; zEnd = -3.26 + uRev * 0.12; }
+          else { zStart = -1.27 + uOrder * 0.10; zEnd = 0.34 + uRev * 0.13; }
+        } else {
+          // Stage 4: Individual 4'x8' plywood bay deck sheets (lay rapidly one sheet at a time; strip one sheet at a time)
+          if (isL2) { zStart = -4.70 + uOrder * 0.10; zEnd = -3.14 + uRev * 0.12; }
+          else { zStart = -1.17 + uOrder * 0.09; zEnd = 0.47 + uRev * 0.13; }
+        }
+      } else if (layerName === "2_Level_1_Base") {
+        if (dz > 2.0 && L < 2.0) {
+          mode = 1.0; zStart = -12.30; zEnd = -10.20; projKind = "vert";
+        } else if (dz <= 0.85 && L >= 2.0 && L > W * 2.5) {
+          mode = 1.0; zStart = -10.20; zEnd = -9.50; projKind = "line2";
+        } else if (dz > 2.0 && L >= 5.0) {
+          mode = 1.0; zStart = -9.50; zEnd = -8.60; projKind = "vert";
+        } else if (dz <= 0.65 && W >= 1.8 && L >= 3.5) {
+          mode = 2.0; zStart = -8.60; zEnd = -7.50; fixedW = 5.0; projKind = "slab";
+        }
+      } else if (layerName === "5_Structural_Frame") {
+        if (maxZ < -4.2) {
+          mode = 1.0; zStart = -7.44; zEnd = -6.10; projKind = "vert";
+        } else if (minZ >= -4.8 && maxZ <= 0.15 && cy > 0.5) {
+          mode = 1.0; zStart = -2.80; zEnd = -1.90; projKind = "vert";
+        } else if (minZ < -4.55 && maxZ > 0.0) {
+          mode = -1.0; zStart = -7.44;
+        }
+      } else if (layerName === "6_Envelope_And_South_Wing") {
+        if (maxZ < -5.0 && cy > 14.0 && cx > -18.0 && cx < 12.0) {
+          mode = 1.0; zStart = -5.60; zEnd = -5.00; projKind = "vert";
+        } else if (dz <= 0.6 && L > 4.0 && minZ < -4.6 && maxZ < -4.4) {
+          mode = 1.0; zStart = -4.45; zEnd = -3.35; projKind = "line2";
+        } else if (maxZ < -4.0 && !(dz < 0.15 && W >= 1.8 && L >= 3.5)) {
+          mode = 1.0; zStart = -9.40; zEnd = -8.50; projKind = "vert";
+        } else if (dz < 0.15 && W >= 1.8 && L >= 3.5) {
+          mode = 2.0; zStart = -4.45; zEnd = -3.35; fixedW = 5.0; projKind = "slab";
+        } else if (minZ >= -4.6 && maxZ <= 0.25 && cy < 26.0) {
+          mode = 1.0; zStart = -2.80; zEnd = -1.75; projKind = "vert";
+        }
+      } else if (layerName === "3_Level_2_Middle") {
+        if (maxZ < -4.0 && (dz <= 0.85 && (W >= 1.8 || L >= 2.0))) {
+          mode = 2.0; zStart = -4.45; zEnd = -3.35; fixedW = 5.0; projKind = "slab";
+        } else if (minZ > -2.2 && maxZ < -1.4 && dz <= 0.65 && W >= 1.8) {
+          mode = 2.0; zStart = -1.95; zEnd = -1.45; fixedW = -4.0; projKind = "slab";
+        } else if (minZ > -1.0 && (dz <= 0.85 && (W >= 1.8 || L >= 2.0))) {
+          mode = 2.0; zStart = -0.95; zEnd = 0.25; fixedW = 5.0; projKind = "slab";
+        }
+      } else if (layerName === "4_Level_3_Reading_Room") {
+        if (cy > 1.0 && dz <= 0.65 && W >= 1.8 && L >= 3.5) {
+          mode = 2.0; zStart = -0.95; zEnd = 0.25; fixedW = 5.0; projKind = "slab";
+        } else if (cy <= 1.0 && dz <= 0.65 && W >= 1.8 && L >= 3.5) {
+          mode = 3.0; zStart = -0.35; zEnd = 0.25; fixedW = 4.0; projKind = "slab";
+        }
+      } else if (layerName === "5b_Structural_Steel_Frame") {
+        mode = 1.0;
+        fixedW = 0.0;
+        projKind = "const";
+        const r3a = Math.hypot(cx - 0.49145, cy - 1.03195);
+        const uFan = Math.max(0.0, Math.min(1.0, (2.98 - Math.atan2(cy, cx)) / 2.82));
+        if (cy < -15.0 && maxZ < 3.6) {
+          const uCan = Math.max(0.0, Math.min(1.0, (cx + 6.0) / 8.0));
+          zStart = dz > 1.0 ? (5.95 + uCan * 0.18) : (6.16 + uCan * 0.18);
+        } else if (cy > 5.0 && r > 16.0 && minZ >= 3.40 && maxZ <= 4.10 && dz > 0.25 && L < 4.0) {
+          zStart = 3.58 + uFan * 0.40;
+        } else if (cy > 2.0 && minZ >= 3.90 && maxZ <= 4.70 && dz > 0.45) {
+          zStart = 4.03 + uFan * 0.48;
+        } else if (cy > 2.0 && r3a >= 6.8 && r3a <= 9.0 && minZ >= 4.15 && maxZ <= 4.65 && dz >= 0.24) {
+          const angR = Math.atan2(cy - 1.03195, cx - 0.49145);
+          const uAngR = Math.max(0.0, Math.min(1.0, (2.78 - angR) / 2.02));
+          zStart = 4.56 + uAngR * 0.42;
+        } else if (cy < 3.0 && dz < 0.16 && L < 2.0) {
+          const uX = Math.max(0.0, Math.min(1.0, (cx + 28.0) / 36.0));
+          zStart = 5.55 + uX * 0.45;
+        } else if (cy > 3.0 && r > 12.0 && maxZ <= 5.20 && dz <= 0.52) {
+          zStart = 4.56 + uFan * 0.46;
+        } else if (cy < -5.0 && minZ >= 4.60) {
+          const uAud = Math.max(0.0, Math.min(1.0, (cx - 6.0) / 13.0));
+          zStart = 5.30 + uAud * 0.65;
+        } else if (cy <= 3.0 && maxZ < 4.60) {
+          const uS = Math.max(0.0, Math.min(1.0, (cx + 39.0) / 56.0));
+          zStart = 5.30 + uS * 0.65;
+        } else {
+          const angC = Math.atan2(cy - 1.03195, cx - 0.49145);
+          const uAng = Math.max(0.0, Math.min(1.0, (2.78 - angC) / 2.02));
+          zStart = 5.08 + uAng * 0.68;
+        }
+        zEnd = zStart;
+      }
+
+      for (const ti of tis) {
+        for (let k = 0; k < 3; k++) {
+          const vi = ti * 3 + k;
+          const p3 = vi * 3;
+          const x = posArr[p3], y = posArr[p3 + 1], z = posArr[p3 + 2];
+          let pw = fixedW;
+          if (projKind === "vert") {
+            pw = Math.max(0.0, Math.min(1.0, (z - minZ) / Math.max(1e-4, dz)));
+          } else if (projKind === "form_fan") {
+            pw = Math.max(0.0, Math.min(1.0, (2.98 - Math.atan2(y, x)) / 2.82));
+          } else if (projKind === "line2") {
+            pw = Math.max(0.0, Math.min(1.0, (((x - cx) * ux + (y - cy) * uy) - pMin) / span2));
+          } else if (projKind === "line3") {
+            pw = Math.max(0.0, Math.min(1.0, ((x * vx + y * vy + z * vz) - p3Min) / span3));
+          }
+          const b4 = vi * 4;
+          triBuild[b4] = zStart;
+          triBuild[b4 + 1] = zEnd;
+          triBuild[b4 + 2] = mode;
+          triBuild[b4 + 3] = pw;
+          if (!vParamMap.has(vKeys[vi])) {
+            vParamMap.set(vKeys[vi], [zStart, zEnd, mode, pw]);
+          }
+        }
+      }
+    }
+
+    function fillEdgeArr(ePos, eOut) {
+      if (!ePos || !eOut) return;
+      const n = ePos.length / 3;
+      for (let i = 0; i < n; i++) {
+        const p3 = i * 3;
+        const key = `${Math.round(ePos[p3] * 1000)},${Math.round(ePos[p3 + 1] * 1000)},${Math.round(ePos[p3 + 2] * 1000)}`;
+        const bp = vParamMap.get(key);
+        if (bp) {
+          const b4 = i * 4;
+          eOut[b4] = bp[0];
+          eOut[b4 + 1] = bp[1];
+          eOut[b4 + 2] = bp[2];
+          eOut[b4 + 3] = bp[3];
+        }
+      }
+    }
+    fillEdgeArr(edgeArr, edgeBuild);
+    fillEdgeArr(concEdgeArr, concEdgeBuild);
+    return { triBuild, edgeBuild, concEdgeBuild };
+  }
+
   function hydrateLayerSlot(idx, l, compCache, palette) {
-    const opaque = makeTriVao(l.opaque_pos, l.opaque_nrm, l.opaque_col);
     const concreteVerts = l.concrete_verts !== undefined ? l.concrete_verts : 0;
     const steelVerts = l.steel_verts !== undefined ? l.steel_verts : 0;
+    const bp = computeStructuralBuildParams(l.name, l.opaque_pos, concreteVerts, steelVerts, l.edge_pos, l.concrete_edge_pos, l.opaque_col);
+    const opaque = makeTriVao(l.opaque_pos, l.opaque_nrm, l.opaque_col, bp.triBuild);
     gpuLayers[idx] = {
       name: l.name,
       loaded: true,
@@ -3506,8 +4094,8 @@
       pocheVerts: l.poche_verts !== undefined ? l.poche_verts : opaque.count,
       opaque,
       trans: makeTriVao(l.trans_pos, l.trans_nrm, l.trans_col),
-      edges: makeEdgeVao(l.edge_pos),
-      concreteEdges: makeEdgeVao(l.concrete_edge_pos),
+      edges: makeEdgeVao(l.edge_pos, bp.edgeBuild),
+      concreteEdges: makeEdgeVao(l.concrete_edge_pos, bp.concEdgeBuild),
       instBatches: buildInstancedBatches(l.instances, compCache, palette),
     };
     loadedLayerCount += 1;
@@ -3611,6 +4199,8 @@
     sec,
     clad,
     reg,
+    secOverlay,
+    ensureSecOverlayTexture,
     LAT_DEG,
     REF_NORTH_CW_DEG,
     solarVectorAt,

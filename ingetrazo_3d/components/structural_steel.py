@@ -66,8 +66,8 @@ def build_structural_steel_frame(scene):
 
     # Primary structural elevations in canonical WP #3 decimal feet (`Z = 0` at EL. +128'-6")
     z_to_wf_fan = 15.28       # EL. +143'-9 3/8" top of radial 24WF68 fan girders
-    z_to_eave = 16.35         # Top of sloped 8WF17 eave rafters inside +16'-7" roof & +15'-2" soffit
-    z_to_parapet_beam = 16.96 # T.O. 21WF96 North parapet perimeter beam (bot 15.20 > 15.16 soffit, top < 17.95 coping)
+    z_to_eave = 16.00         # Top of sloped 8WF17 eave rafters strictly below sloped copper deck
+    z_to_parapet_beam = 16.05 # T.O. perimeter edge beam strictly below sloped copper roof (min 16.19 ft along e0..e1)
     z_to_saddle = 13.31       # T.O. 16WF36 transfer saddle (bottom flange of 24WF68 is 15.28 - 1.976 = 13.304 ft)
     z_to_header = 14.85       # T.O. 18WF50 radial scoop header beams (bottom flange 13.35 ft inside +13'-2" casing)
     z_to_aud = 17.45          # T.O. 21WF68 Auditorium clear-span girders (inside +17'-10" roof slab)
@@ -114,11 +114,11 @@ def build_structural_steel_frame(scene):
         "E": polar_pt(G.WP2, 48.2, G.RAY_E_DEG),
     }
     outer_nodes: dict[str, tuple[float, float]] = {
-        "A": (G.PT_A[0] + 1.8, G.PT_A[1] - 0.5),
-        "B": polar_pt(G.WP3, 83.0, G.RAY_B_DEG),
-        "C": polar_pt(G.WP3, 85.0, G.RAY_C_DEG),
-        "D": polar_pt(G.WP3, 92.5, G.RAY_D_DEG),
-        "E": (G.PT_E[0] - 2.2, G.PT_E[1] - 1.6),
+        "A": (G.PT_A[0] + 2.4, G.PT_A[1] - 0.8),
+        "B": polar_pt(G.WP3, 81.8, G.RAY_B_DEG),
+        "C": polar_pt(G.WP3, 84.4, G.RAY_C_DEG),
+        "D": polar_pt(G.WP3, 92.2, G.RAY_D_DEG),
+        "E": (G.PT_E[0] - 2.8, G.PT_E[1] - 2.0),
     }
     # 2a. Five primary radial 24WF68 fan girders
     for key in ("A", "B", "C", "D", "E"):
@@ -167,11 +167,10 @@ def build_structural_steel_frame(scene):
             q1 = (a1[0] + frac * (b1[0] - a1[0]), a1[1] + frac * (b1[1] - a1[1]))
             add_wide_flange_beam_ft(ms, (*q0, z_to_wf_fan), (*q1, z_to_wf_fan), depth_in, bf_in, 0.30, 0.42, steel, top_align=True)
 
-        # Raised +10" Outer North `21WF96` Edge Beam (`48-s17` Detail G/S17) inset inside North brick parapet above soffit
-        # Interpolate cleanly along outer bay facet inset 1.6 ft inward toward WP #3
-        e0 = (b0[0] * 0.982, b0[1] * 0.982)
-        e1 = (b1[0] * 0.982, b1[1] * 0.982)
-        add_wide_flange_beam_ft(ms, (*e0, z_to_parapet_beam), (*e1, z_to_parapet_beam), 21.14, 9.04, 0.58, 0.94, steel, top_align=True)
+        # Raised +10" Outer North Perimeter Edge Beam (`48-s17` Detail G/S17) inset cleanly inside brick & below copper roof
+        e0 = (b0[0] * 0.976, b0[1] * 0.976)
+        e1 = (b1[0] * 0.976, b1[1] * 0.976)
+        add_wide_flange_beam_ft(ms, (*e0, z_to_parapet_beam), (*e1, z_to_parapet_beam), 10.00, 8.50, 0.50, 0.78, steel, top_align=True)
 
         # Detail G/S17: Sloped `8WF17` Cantilevered Eave Rafters every ~8'-0" climbing +10" to `21WF96` edge beam
         p_in_0 = (a0[0] + 0.80 * (b0[0] - a0[0]), a0[1] + 0.80 * (b0[1] - a0[1]))
@@ -194,9 +193,58 @@ def build_structural_steel_frame(scene):
             )
 
     # =========================================================================
-    # 3. DETAIL D/S17: CURVED NORTH DAYLIGHT SCOOP TRUSSES & `18WF50` HEADERS
+    # 3. DETAIL D/S17: CURVED NORTH DAYLIGHT SCOOP TRUSSES, `12WF27` PURLINS & `18WF50` HEADERS
     # =========================================================================
-    # 3a. Three `18WF50` radial header beams bridging `Well_1/2/3` (R = 32') to inner `24WF68` ring (R = 41.35')
+    # 3a. Inner 4-facet `24WF68` well-edge ring (`R = 22.8'` around WP #3A) & concentric `12WF27` support purlins
+    z_well_ring = 14.95
+    z_scoop_purlin = 15.05
+    well_ring_nodes = [_ray_wp3a_r(d, 22.80) for d in (G.RAY_A_DEG, G.RAY_B_DEG, G.RAY_C_DEG, G.RAY_D_DEG, G.RAY_E_DEG)]
+    for idx in range(len(well_ring_nodes) - 1):
+        add_wide_flange_beam_ft(
+            ms,
+            (*well_ring_nodes[idx], z_well_ring),
+            (*well_ring_nodes[idx + 1], z_well_ring),
+            23.71,
+            8.96,
+            0.42,
+            0.58,
+            steel,
+            top_align=True,
+        )
+
+    scoop_ang_knots = (44.55, 64.53, 104.10, 145.00, 158.45)
+    for r_purlin in (26.35, 28.15):
+        p_knots = [polar_pt(G.WP3A, r_purlin, ang) for ang in scoop_ang_knots]
+        for idx in range(len(p_knots) - 1):
+            add_wide_flange_beam_ft(
+                ms,
+                (*p_knots[idx], z_scoop_purlin),
+                (*p_knots[idx + 1], z_scoop_purlin),
+                11.96,
+                6.50,
+                0.24,
+                0.40,
+                steel,
+                top_align=True,
+            )
+
+    # Radial `12WF27` support stringers tying both `12WF27` purlins back into the inner `24WF68` well ring
+    for ang_str in scoop_ang_knots:
+        s0 = polar_pt(G.WP3A, 22.50, ang_str)
+        s1 = polar_pt(G.WP3A, 28.15, ang_str)
+        add_wide_flange_beam_ft(
+            ms,
+            (*s0, z_scoop_purlin),
+            (*s1, z_scoop_purlin),
+            11.96,
+            6.50,
+            0.24,
+            0.40,
+            steel,
+            top_align=True,
+        )
+
+    # 3b. Three `18WF50` radial header beams bridging `Well_1/2/3` (R = 32') to inner `24WF68` ring (R = 43.2')
     for well_k, ray_k in (("Well_1_WNW", "B"), ("Well_2_NNW", "C"), ("Well_3_NNE", "D")):
         w_pt = G.WELL_COLS_FT[well_k]
         i_pt = inner_nodes[ray_k]
@@ -212,9 +260,9 @@ def build_structural_steel_frame(scene):
             top_align=True,
         )
 
-    # 3b. 19 Curved Radial Daylight Scoop Trusses (`44.55°..158.45°` around `WP #3A`)
-    # Strictly inside the copper-to-plaster scoop cavity, mullions & curb (`48-s17` Detail D/S17)
-    upper_rz = [(24.45, 16.32), (34.45, 19.86)]
+    # 3c. 19 Curved Radial Daylight Scoop Trusses (`44.55°..158.45°` around `WP #3A`)
+    # Cantilevered off the two concentric `12WF27` support purlins with top `6C10.5` & bottom `L4x3` clamps (`48-s17` Detail D)
+    upper_rz = [(24.65, 15.92), (34.45, 19.86)]
     vault_rz = [
         (28.50, 12.10),
         (28.58, 13.05),
@@ -228,7 +276,6 @@ def build_structural_steel_frame(scene):
         (34.45, 19.72),
     ]
     mullion_rz = [(34.72, 20.20), (37.375, 16.88)]
-    curb_plenum_rz = [(37.375, 16.52), (38.00, 15.70), (38.60, 15.30), (42.50, 15.30)]
     for t_i in range(19):
         ang_d = 44.55 + (158.45 - 44.55) * (t_i / 18.0)
         # Straight 19.5° upper chord `L3.5x2.5x5/16`
@@ -244,30 +291,41 @@ def build_structural_steel_frame(scene):
             pv1 = polar_pt(G.WP3A, r1_v, ang_d)
             add_steel_angle_ft(ms, (*pv0, z0_v), (*pv1, z1_v), 3.0, 3.0, 0.35, steel)
 
-        # Horizontal `6C10.5` web ties strictly between upper chord & vault lower chord inside scoop cavity
-        for r_in_t, r_out_t, z_tie in ((26.20, 29.95, 16.80), (29.80, 31.40, 18.10)):
-            pt_a = polar_pt(G.WP3A, r_in_t, ang_d)
-            pt_b = polar_pt(G.WP3A, r_out_t, ang_d)
-            add_steel_channel_ft(ms, (*pt_a, z_tie), (*pt_b, z_tie), 6.0, 2.0, 0.31, 0.34, steel)
+        # Top cantilever clamp `6C10.5` seated on `12WF27` top flanges (`z=15.30`) + bottom tie angle `L4x3` under bottom flanges (`z=13.88`)
+        c_t0 = polar_pt(G.WP3A, 24.65, ang_d)
+        c_t1 = polar_pt(G.WP3A, 29.60, ang_d)
+        add_steel_channel_ft(ms, (*c_t0, 15.30), (*c_t1, 15.30), 6.0, 2.0, 0.31, 0.34, steel)
+        c_b0 = polar_pt(G.WP3A, 24.55, ang_d)
+        c_b1 = polar_pt(G.WP3A, 28.60, ang_d)
+        add_steel_angle_ft(ms, (*c_b0, 13.88), (*c_b1, 13.88), 4.0, 3.0, 0.35, steel)
+
+        # Vertical `L4x3` web strut & upper horizontal `6C10.5` web tie inside scoop cavity
+        p_st = polar_pt(G.WP3A, 28.45, ang_d)
+        add_steel_angle_ft(ms, (*p_st, 15.30), (*p_st, 17.45), 4.0, 3.0, 0.35, steel)
+        pt_a = polar_pt(G.WP3A, 29.80, ang_d)
+        pt_b = polar_pt(G.WP3A, 31.40, ang_d)
+        add_steel_channel_ft(ms, (*pt_a, 18.10), (*pt_b, 18.10), 6.0, 2.0, 0.31, 0.34, steel)
 
         # Splayed north `L2.5x2x5/16` mullion chord enclosed inside 3x5 skylight mullions
         pm0 = polar_pt(G.WP3A, mullion_rz[0][0], ang_d)
         pm1 = polar_pt(G.WP3A, mullion_rz[1][0], ang_d)
         add_steel_angle_ft(ms, (*pm0, mullion_rz[0][1]), (*pm1, mullion_rz[1][1]), 2.5, 2.0, 0.30, steel)
 
-        # Curb-to-plenum anchor chord strictly inside sloped sill curb and Fan Roof plenum
-        for k_g in range(len(curb_plenum_rz) - 1):
-            r0_g, z0_g = curb_plenum_rz[k_g]
-            r1_g, z1_g = curb_plenum_rz[k_g + 1]
-            pg0 = polar_pt(G.WP3A, r0_g, ang_d)
-            pg1 = polar_pt(G.WP3A, r1_g, ang_d)
-            add_steel_angle_ft(ms, (*pg0, z0_g), (*pg1, z1_g), 2.5, 2.0, 0.30, steel)
+        # Detail D/S17 North Sill & Coffer Hanger Bracket (`6C10.5` under-purlin hanger + `L5x3` coffer + `L3x3` V-brace)
+        h_n0 = polar_pt(G.WP3A, 39.20, ang_d)
+        h_n1 = polar_pt(G.WP3A, 44.80, ang_d)
+        add_steel_channel_ft(ms, (*h_n0, 13.15), (*h_n1, 13.15), 6.0, 2.0, 0.31, 0.34, steel)
+        s_n0 = polar_pt(G.WP3A, 37.55, ang_d)
+        s_n1 = polar_pt(G.WP3A, 41.25, ang_d)
+        add_steel_angle_ft(ms, (*s_n0, 16.45), (*s_n1, 11.75), 5.0, 3.0, 0.35, steel)
+        v_n1 = polar_pt(G.WP3A, 43.20, ang_d)
+        add_steel_angle_ft(ms, (*s_n1, 11.75), (*v_n1, 13.15), 3.0, 3.0, 0.35, steel)
 
     # =========================================================================
     # 4. AUD_S5: FIVE CLEAR-SPAN `21WF68` AUDITORIUM GIRDERS (`36-s5`)
     # =========================================================================
-    y_aud_n = G.GRID_Y["4"] + 0.3   # -21.2 ft (Grid 4 concrete shear wall)
-    y_aud_s = G.GRID_Y["1"] + 0.3   # -60.7 ft (Grid 1 South wall)
+    y_aud_n = G.GRID_Y["4"] - 0.85  # Inside Grid 4 concrete shear wall
+    y_aud_s = G.GRID_Y["1"] + 0.85  # Inside Grid 1 South wall
     for x_aud in (24.8, 32.8, 40.8, 48.8, 56.8):
         add_wide_flange_beam_ft(
             ms,

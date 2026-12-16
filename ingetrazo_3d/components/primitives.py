@@ -669,6 +669,7 @@ def add_cylinder_ft(
     z1_m: float,
     attrs: dict,
     sides: int = 16,
+    smooth_sides: bool = True,
 ):
     """Add a vertical cylinder centered at `center_ft` with radius in feet and Z in metres."""
     cx, cy = center_ft
@@ -676,7 +677,8 @@ def add_cylinder_ft(
         (cx + radius_ft * math.cos(2.0 * math.pi * i / sides), cy + radius_ft * math.sin(2.0 * math.pi * i / sides))
         for i in range(sides)
     ]
-    add_extruded_polygon_ft(mesh, poly, z0_m, z1_m, attrs)
+    side_attrs = {**attrs, "smooth": True} if smooth_sides else attrs
+    add_extruded_polygon_ft(mesh, poly, z0_m, z1_m, attrs, side_attrs=side_attrs, bottom_attrs=attrs)
 
 
 def add_frustum_ft(
@@ -691,6 +693,7 @@ def add_frustum_ft(
     cap_top: bool = False,
     cap_bottom: bool = False,
     double_sided: bool = False,
+    smooth_sides: bool = True,
 ):
     """Add a conical frustum (for Aalto's conical skylight throats & dome lamps)."""
     cx_m, cy_m = xy_m(center_ft)
@@ -703,11 +706,12 @@ def add_frustum_ft(
         ring0.append((cx_m + r0_m * ca, cy_m + r0_m * sa, z0_m))
         ring1.append((cx_m + r1_m * ca, cy_m + r1_m * sa, z1_m))
 
+    side_attrs = {**attrs, "smooth": True} if smooth_sides else attrs
     for i in range(sides):
         j = (i + 1) % sides
-        add_quad(mesh, ring0[i], ring0[j], ring1[j], ring1[i], attrs)
+        add_quad(mesh, ring0[i], ring0[j], ring1[j], ring1[i], side_attrs)
         if double_sided:
-            add_quad(mesh, ring0[j], ring0[i], ring1[i], ring1[j], attrs)
+            add_quad(mesh, ring0[j], ring0[i], ring1[i], ring1[j], side_attrs)
 
     if cap_top and r1_m > 1e-4:
         top_c = (cx_m, cy_m, z1_m)
@@ -1198,7 +1202,7 @@ def add_aalto_parapet_lamp(
         band_attrs=white_mat,
         bottom_attrs=glow_mat,
         top_attrs=white_mat,
-        sides=18,
+        sides=36,
     )
 
     # 4. Delicate off-center vertical pull-switch stem below diffuser
@@ -1277,7 +1281,7 @@ def add_aalto_linear_parapet_lamp(
         band_attrs=white_mat,
         bottom_attrs=glow_mat,
         top_attrs=white_mat,
-        sides=18,
+        sides=36,
     )
 
     sw_x = ox + (s_dome - 0.045) * ix
@@ -1638,8 +1642,8 @@ def add_artek_stool_60(
     birch = {**MATERIALS["birch_wood"], "furniture": True}
     lino = {**MATERIALS["black_linoleum"], "furniture": True}
 
-    add_cylinder_ft(mesh, pt_ft, 0.175 / FT_TO_M, z_floor_m + 0.422, z_floor_m + 0.448, birch, sides=14)
-    add_cylinder_ft(mesh, pt_ft, 0.168 / FT_TO_M, z_floor_m + 0.448, z_floor_m + 0.458, lino, sides=14)
+    add_cylinder_ft(mesh, pt_ft, 0.175 / FT_TO_M, z_floor_m + 0.422, z_floor_m + 0.448, birch, sides=32)
+    add_cylinder_ft(mesh, pt_ft, 0.168 / FT_TO_M, z_floor_m + 0.448, z_floor_m + 0.458, lino, sides=32)
 
     cx, cy = xy_m(pt_ft)
     # 3 steam-bent "Aalto knee" L-legs at 120° (the 4-legged E60 is a different model)
@@ -1678,8 +1682,8 @@ def add_artek_chair_69(
     cushion = {**MATERIALS["black_linoleum"], "furniture": True}
 
     # Seat frame & matte-black upholstered seat cushion
-    add_cylinder_ft(mesh, pt_ft, 0.205 / FT_TO_M, z_floor_m + 0.405, z_floor_m + 0.432, birch, sides=16)
-    add_cylinder_ft(mesh, pt_ft, 0.215 / FT_TO_M, z_floor_m + 0.432, z_floor_m + 0.465, cushion, sides=16)
+    add_cylinder_ft(mesh, pt_ft, 0.205 / FT_TO_M, z_floor_m + 0.405, z_floor_m + 0.432, birch, sides=32)
+    add_cylinder_ft(mesh, pt_ft, 0.215 / FT_TO_M, z_floor_m + 0.432, z_floor_m + 0.465, cushion, sides=32)
 
     cx, cy = xy_m(pt_ft)
     # 2 Front steam-bent birch L-legs (+/- 42 deg from facing direction)

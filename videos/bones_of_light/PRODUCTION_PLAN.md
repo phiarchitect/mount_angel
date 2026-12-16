@@ -1,19 +1,17 @@
-# Episode 6 — *Bones of Light*: Structural Steel & Reinforced Concrete Film (`videos/bones_of_light/`)
+# Episode 6 — *Bones of Light*: Chronological Hybrid Documentary (`videos/bones_of_light/`)
 
-Six-chapter (`3m 12s` / `5,760` frames @ `30.00 fps` CFR, `2560×1440` QHD) architectural engineering documentary tracing **Stefan J. Medwadowski** (Structural Engineer, Job No. `340`) and **Alvar Aalto / Vernon DeMars**'s hybrid tectonic split at **`EL. +139'-10"`** (`+11'-4"` above Level 3).
+Local WebGL2 + Hybrid Technical Documentary (`2560×1440 @ 30.00 fps` CFR, zero cloud GPU spin-up) tracing **Stefan J. Medwadowski** (Structural Engineer, Job No. `340`) and **Alvar Aalto / Vernon DeMars**'s structural frame rising **strictly in chronological ground-up order** from basalt hillside caissons through the finished building.
 
-- **Score & Narration**: Unified `60 BPM` (`1 bar = 4.00 s`) D-modal choral & cello/harp/vibraphone suite paired with sparse **Argon III-C** (`[style:resonant]`) narration (1 concise sentence per chapter, following `videos/STUDIO.md`).
-- **Detail Registry Source**: `references/structural_details/details_manifest.json` (`H_COL_L2`, `D_S16`, `D_S17`, `F_G_S17`, `A7_S16`, `AUD_S5`, `CANOPY_S18`, `SUB_S2S4`).
+- **Narrative Tone**: Sparse, plain-spoken architectural explanation (`~185` words across 12 beats in `script.scr`, Argon III-C `[style:resonant]`) leaving generous musical and visual breathing room (`60 BPM` / `120 BPM` bar-aligned D-modal score), while on-screen blueprint plates carry sheet numbers and member callouts.
+- **Chronological Construction Sequence (Ch 1 → Ch 6)**:
+  1. **`ch01_horizontal_split` (`30.0 s`)**: Belled concrete caissons → Level 1 footings & retaining base (`buildClipZ: -12.2 → -4.6 m`, `concrete`) + Cycles Section A-A wipe (`sec_01_aa_arch.png` ↔ `sec_02_aa_structure.png`) + `33-s2_proof.png` & `SUB_S2S4.png`.
+  2. **`ch02_hillside_concrete` (`32.0 s`)**: Level 2 `G2.x` girders → Mezzanine horseshoe & Level 2 solid-faced H-piers (`buildClipZ: -4.6 → -0.45 m`, `concrete`) + `34-s3_proof.png` + Cycles Mid-Level & Mezzanine wipe (`sec_06_l2_mezz_full_cut.png` ↔ `sec_05_l2_mezz_concrete.png`) + `H_COL_L2.png` paired with `visit_st12.jpg`.
+  3. **`ch03_transfer_saddles` (`32.0 s`)**: Level 3 slab & paired `18"Ø` concrete shafts (`buildClipZ: -0.45 → +3.45 m`, `concrete`) → `EL. +139'-10"` handoff into `16WF36` saddles & 5 radial `24WF68` fan girders (`buildClipZ: +3.45 → +4.65 m`, `skeleton`) + `D_S16.png` / `36-s5_proof.png`.
+  4. **`ch04_scoop_and_ring` (`34.0 s`)**: Curved `D/S17` scoop trusses, `24WF68` inner ring & raised `+10"` perimeter eave (`buildClipZ: +4.3 → +6.8 m`, `skeleton → steel`) + moving Section X sweep (`secD: +12.0 → -3.41 m`, `hybrid`) + `D_S17.png` / `F_G_S17.png` + `photo_match_{06,08}.png`.
+  5. **`ch05_auditorium_and_canopy` (`32.0 s`)**: Clear-span `21WF68` Auditorium girders & `4I7.7` conical lobby trimmers (`buildClipZ: +3.4 → +6.8 m`, `skeleton`) + moving Section Y sweep (`secD: -18.0 → -4.0 m`, `hybrid`) + `49-s18` Entry Canopy (`skeleton`) + `sec_03_bb_arch.png` + `AUD_S5.png`/`A7_S16.png`/`CANOPY_S18.png` paired with `visit_au01.jpg` & `visit_ex10.jpg`.
+  6. **`ch06_bones_of_light_reprise` (`30.0 s`)**: Full completed skeleton → radial cladding curtain (`cladMode="radial"`, `cladDeg: -10° → 145°`) closing brick, copper, and interior millwork under June noon light + `sec_04_well_mezz_arch.png` + project web & repo card.
 
-| Chapter | Folder | Duration | Detail IDs | Mode Arc | Musical Focus |
-| :--- | :--- | :---: | :--- | :--- | :--- |
-| **1. Horizontal Split (`EL. +139'-10"`)** | `ch01_horizontal_split/` | `32.0 s` | Overview | `off -> hybrid -> skeleton` | Opening D-dorian unison + cello ostinato |
-| **2. Hillside Concrete & H-Columns** | `ch02_hillside_concrete/` | `32.0 s` | `SUB_S2S4`, `H_COL_L2` | `skeleton` (`Z` / radial reveals) | Deep contrabass/cello fifths, sparse chimes |
-| **3. Paired Columns & `16WF36` Saddles** | `ch03_transfer_saddles/` | `32.0 s` | `D_S16` | `hybrid` | Ascending harp arpeggios + muted swell |
-| **4. Scoop Trusses & `24WF68` Ring** | `ch04_scoop_and_ring/` | `32.0 s` | `D_S17`, `F_G_S17` | `hybrid` | Warm choir sustained fifths over curves |
-| **5. Clear-Span Auditorium & Entry Grid** | `ch05_auditorium_and_canopy/` | `32.0 s` | `AUD_S5`, `A7_S16`, `CANOPY_S18` | `hybrid -> skeleton` | Rhythmic vibraphone span + brass accents |
-| **6. Bones of Light Reprise** | `ch06_bones_of_light_reprise/` | `32.0 s` | Integrated Hall | `skeleton -> hybrid -> off` | Full D-modal choir resolution + noon light |
-
-## Production Workflow (Next)
-1. Validate all 6 `motion.json` flight paths (`videos/check_clearance.py`) and inspect 5 diagnostic QHD frames (`--test-frames`) with `studio motion` or Blender Cycles `--site-mode broad_lidar`.
-2. Add per-chapter `score.py` and root `assemble_film.py` generating `mount_angel_bones_of_light_qhd.mp4` + playlist entry (`Episode 6` in `videos/unfolding_blender/youtube.json`).
+## Pipeline Scripts
+1. `build_narration.py` — Synthesizes the 12 sparse Argon III-C cues via `studio speak` and writes `narration/narration_manifest.json`.
+2. `score.py` — Aligns `120 BPM` (`2.00 s` bar grid) D-modal choral/cello/harp/vibraphone score + ducked narration into `bones_of_light_master.wav`, `timeline_audio.json`, and `mount_angel_bones_of_light_qhd.srt`.
+3. `render_bones_of_light.py` — Hybrid compositor weaving the 6 local WebGL2 chapter MP4s, Cycles cross-section wipes, registered S-series overlays, structural detail crops, and site photography into `mount_angel_bones_of_light_qhd.mp4` (`2560×1440 @ 30.00 fps` CFR).

@@ -14,7 +14,7 @@ Nothing needs to be installed. The site works in any modern web browser.
 
 ---
 
-## Watch the 5-Film QHD Series on YouTube
+## Watch the 6-Film QHD Series on YouTube
 
 Browse the full **2560×1440 QHD playlist (`Mount Angel Abbey Library — Alvar Aalto (1970)`)**: **[youtube.com/playlist?list=PLayuoVMxHBKg](https://www.youtube.com/playlist?list=PLayuoVMxHBKg)**
 
@@ -22,9 +22,10 @@ Browse the full **2560×1440 QHD playlist (`Mount Angel Abbey Library — Alvar 
 |---|---|---|---|
 | 1 | **Mount Angel Abbey Library: Unfolding Light & Craft (Phase 2 Broad-Site)** — Flagship film on 1 m LiDAR hilltop + 29 Abbey campus buildings | `4m 24s` | **[youtu.be/suuugY6VWkE](https://youtu.be/suuugY6VWkE)** |
 | 2 | **Building Architecture From Code \| Making Of** — Parametric Python/IngeTrazo workflow, Cycles lighting & cloud GPU orchestration | `5m 06s` | **[youtu.be/C6iBJJkGxqQ](https://youtu.be/C6iBJJkGxqQ)** |
-| 3 | **Summer Solstice: 24 Hours of Light** — Physical daylight study for June 21 at `45.06° N` | `53s` | **[youtu.be/dLhKemSDCCw](https://youtu.be/dLhKemSDCCw)** |
-| 4 | **Winter Solstice: 24 Hours of Light** — Physical daylight study for December 21 (`+21.5°` noon arc to 9 PM) | `53s` | **[youtu.be/bVKVGaQIJls](https://youtu.be/bVKVGaQIJls)** |
-| 5 | **12 Commits to Reality \| Evolving Through Git** — Time-lapse archaeology across 12 model commits | `1m 25s` | **[youtu.be/M5CRpGcLwO0](https://youtu.be/M5CRpGcLwO0)** |
+| 3 | **Bones of Light \| The Structural Frame of Alvar Aalto's Mount Angel Abbey Library** — Ground-up concrete formwork, caissons, transfer saddles & ASTM A36 roof steel in Cycles | `3m 38s` | **[youtu.be/ebMfOTUhJOk](https://youtu.be/ebMfOTUhJOk)** |
+| 4 | **Summer Solstice: 24 Hours of Light** — Physical daylight study for June 21 at `45.06° N` | `53s` | **[youtu.be/dLhKemSDCCw](https://youtu.be/dLhKemSDCCw)** |
+| 5 | **Winter Solstice: 24 Hours of Light** — Physical daylight study for December 21 (`+21.5°` noon arc to 9 PM) | `53s` | **[youtu.be/bVKVGaQIJls](https://youtu.be/bVKVGaQIJls)** |
+| 6 | **12 Commits to Reality \| Evolving Through Git** — Time-lapse archaeology across 12 model commits | `1m 25s` | **[youtu.be/M5CRpGcLwO0](https://youtu.be/M5CRpGcLwO0)** |
 
 ---
 
@@ -59,7 +60,7 @@ Corrections are welcome. If you notice anything in the model that doesn't match 
 
 All drawings and photographs remain the property of their owners. They are used here for study and documentation.
 
-Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 2.1.0.
+Made by **phi ARCHITECT**. Release history is in the [CHANGELOG](CHANGELOG.md). This is version 2.2.0.
 
 ---
 
@@ -74,7 +75,7 @@ Everything below is for anyone updating the model or the website.
    - Seven sheets are registered: 03, 04, 05, 06, 07, 13 and S4.
    - The script writes vector overlays (`docs/overlays/sheet_*.svg`) and proof images (`docs/overlays/proofs/`).
 2. **Building the 3D model**: [`ingetrazo_3d/`](ingetrazo_3d/)
-   - Uses IngeTrazo (phi-WORKS) to build a watertight 11-layer model with `352,825` faces (`0` unpaired edges across all architectural layers, concealed `5b_Structural_Steel_Frame`, and `9_Campus_Trees`) plus partitioned `concrete_verts` / `steel_verts` WebGL2 buffer slices. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`), alongside the `1 m` DOGAMI LiDAR campus scene (`broad_site/` → `docs/overlays/broad_site/`).
+   - Uses IngeTrazo (phi-WORKS) to build a watertight 12-layer model with `624,326` faces (`0` unpaired edges across all architectural layers, `5b_Structural_Steel_Frame`, `5c_Concrete_Formwork`, and `9_Campus_Trees`) plus partitioned `concrete_verts` / `steel_verts` WebGL2 buffer slices. The outputs are `mount_angel_library.igz`, `.obj` and `.mtl`, plus the componentized web scene manifest `docs/overlays/library_3d_scene.json` referencing reusable furniture & Hybrid `C + B` tree prototypes (`docs/overlays/scene/components/*.json`), `docs/overlays/scene/textures/foliage_atlas.webp`, `docs/overlays/scene/campus_trees_meta.json`, and per-layer JSONs (`docs/overlays/scene/layers/*.json`), alongside the `1 m` DOGAMI LiDAR campus scene (`broad_site/` → `docs/overlays/broad_site/`).
 3. **The website (`docsrc/` → `docs/`)**:
    - Built with `photon-platform/publish` (`publish build --repo . --jobs 4`) using the PHOTON **Foundation** Sphinx theme (`docsrc/conf.py`, conventional RST home, galleries, log dispatches, AutoAPI code modules, and about pages).
    - The zero-dependency WebGL2 3D explorer (`docsrc/_extra/library-3d.{html,css,js}` + `overlays/`) and printable `visitor-guide.html` live as static HTML in `docsrc/_extra/` (`html_extra_path`) and compile straight to `docs/library-3d.html` and `docs/visitor-guide.html`. GitHub Pages serves `docs/` directly from `main`.

@@ -1,13 +1,13 @@
 # Roadmap — Mount Angel Abbey Library (`phiarchitect/mountangel`)
 
-> [!IMPORTANT]
-> **Execution Guardrail**: All three projects below are scheduled to begin **after** the active Phase 2 Broad-Site LiDAR + v2 Procedural Books video renders finish and roll up on `feat/broad-site-lidar-integration`. No geometry, script, or documentation changes for these projects will be made while Phase 2 GPU renders are in flight.
-
 ---
 
-## Project 1 — Full Structural Model Upgrade & Structural-Reveal Film
+## Project 1 — Full Structural Model Upgrade & Structural-Reveal Film *(Completed in `v2.1.0`–`v2.2.0`)*
 
-**Branch:** `feat/structural-steel-model-and-film`  
+> [!NOTE]
+> **Completed (`v2.1.0`–`v2.2.0`)**: Shipped watertight ASTM A36 roof steel (`5b_Structural_Steel_Frame`), concrete formwork (`5c_Concrete_Formwork`), 5-mode `[S]` WebGL2 inspection (`library-3d.html`), 6 Cycles cross-sections (`gallery/drawing-compare.html`), and Episode 6 QHD documentary ***Bones of Light*** ([`youtu.be/ebMfOTUhJOk`](https://youtu.be/ebMfOTUhJOk)).
+
+**Branch:** `feat/structural-steel-model-and-film` → `feat/bones-of-light-documentary` (`merged in v2.2.0`)  
 **Audit Basis:** All 18 structural sheets (`32-s1`–`49-s18`, Stefan J. Medwadowski, Ph.D., Job No. `340`), architectural details (`13-a13`, `17-a17`, `18-a18`, `21-a21`–`24-a24`, `28-a27`), and November 20, 2026 site photos (`ST-12`, `EX-10`–`13`).
 
 ### 1.1 Concrete Substructure Upgrades (`S-2`–`S-15`)
@@ -78,12 +78,37 @@ An interactive patron and catalog integration linking Library of Congress call n
 
 ---
 
-## Project 4 — Interactive Photo-Match Camera, Focal-Length & White-Balance Calibration App
+## Project 4 — Interactive Photo-Match Camera, Focal-Length & White-Balance Calibration App *(Completed in `v2.1.0`)*
 
-**Branch:** `feat/photo-match-calibrator`  
+> [!NOTE]
+> **Completed (`v2.1.0`)**: Live browser [`photo-match-calibrator.html`](docs/photo-match-calibrator.html) unified with `PHOTO_MATCH_SHOTS` and Cycles `scene.view_settings` exports.
+
+**Branch:** `feat/photo-match-calibrator` (`merged in v2.1.0`)  
 **Audit Basis:** [`scripts/capture_photo_matches.py`](scripts/capture_photo_matches.py) (`PHOTO_MATCH_SHOTS`: shots `1`, `2`, `3`, `5`, `6`, `7`, `8`) and [`scripts/render_blender_photo_matches.py`](scripts/render_blender_photo_matches.py).
 
 - **Browser Overlay Calibration Studio** (`docsrc/_extra/photo-match-calibrator.html` or an integrated calibration mode in `library-3d.html`): Load any reference photograph from `PHOTO_MATCH_SHOTS` (plus November 20, 2026 field-survey shots) directly over the live WebGL2 3D viewport with toggleable **Opacity slider**, **Split-Screen Wipe**, **Edge-Outline / Difference Blend**, and **Grid / Plumb-Line Guides**.
 - **Precision Optical & Camera Controls**: Fine sliders, arrow-key micro-nudges, and numeric inputs for target/position `(tx, ty, tz)`, orientation `(yaw, pitch, roll, dist)`, **focal length (`mm` / vertical `fov`)**, and **optical-center lens shift (`shiftx`, `shifty`)** to dial in cropped or tilt-shifted architectural photographs.
 - **Sun & White-Balance Calibration**: Live sun `doy`/`hour` controls paired with a live CSS/canvas white-balance preview (**Color Temperature `K`**, **Green–Magenta Tint**, **Exposure `EV`**, and **AgX Contrast Look**) that maps directly to Blender 5.2 Cycles `scene.view_settings` (`use_white_balance`, `white_balance_temperature`, `white_balance_tint`, `exposure`, `look`) in `scripts/render_blender_photo_matches.py`.
 - **One-Click Round-Trip Export**: Copy or download the updated `PHOTO_MATCH_SHOTS` JSON block plus a ready-to-run `render_blender_photo_matches.py --shots <id>` command for instant high-resolution Cycles re-verification.
+
+---
+
+## Project 5 — Architectural Scriptorium: Repeatable Reconstruction Methodology
+
+Formalizes the Mount Angel lessons into a repeatable 5-phase workflow—mirroring our Digital Scriptorium `Ink-to-Vector` book pipeline—to reconstruct any historical or contemporary building as a living, physically verified 3D work rather than a blind outer shell:
+
+1. **Archival Ingestion & Sheet Calibration**
+   - Ingest every plan, section, elevation, reflected ceiling plan, structural schedule, and dated site photograph into a single manifest.
+   - Lock master Working Points, datum elevations, and per-sheet `(px/ft, rotation, origin)` calibration before authoring any 3D geometry.
+2. **Semantic Vector Tracing (`Ink-to-Vector`) + Scale-Constrained Dimension Capture *(First Modeling Step)***
+   - Trace regulating geometry, column axes, bearing/retaining walls, slab openings, curved vaults, and steel truss centerlines into semantic SVGs and canonical vector JSON **before** generating meshes.
+   - **Scale-Constrained Dimension Capture**: Measure witness-line spans directly in calibrated vector space to constrain blurred or weathered ink callouts to a tight physical candidate set (e.g., `±2"`), then verify and lock exact nominal dimensions (`span`, `radius`, `EL.`) as machine-readable constraints.
+3. **Parametric Living-Building Modeling (`ingetrazo`)**
+   - Synthesize every component layer in true construction sequence from canonical vector constraints: site excavation → caissons/footings & retaining walls → temporary timber formwork & monolithic concrete pours → bearing walls & columns → structural steel & clamps → real-thickness multi-shell envelopes leaving steel plenums hollow → interior millwork, stacks, lighting & foliage.
+4. **Tri-Modal Overlay Vetting (Plan · Section · Photo Match)**
+   - **Plan Match**: Cut horizontal orthographic plans (`±Z`) directly against calibrated structural and architectural plan sheets.
+   - **Section Match**: Slice any radial or rectilinear section with **real-material-color cut caps** (replacing flat terracotta poché with earth clay, cast concrete, A36 slate steel, birch, and brick/plaster) and **project the registered archival section drawing (`18-a18`, `48-s17`) directly onto the 3D cut plane**, backed by a browser **Section-Match Calibrator** (plane position/angle, ink opacity, and `(R/X, Z)` alignment).
+   - **Photo Match**: Calibrate virtual camera position, focal length, lens shift, solar ephemeris, and AgX white balance against historical and current site photos (`photo-match-calibrator.html`).
+5. **Tectonic Construction Films & Interactive Codex**
+   - Produce construction-order films anchored on the real site with temporary shoring/formwork, low-level and underside inspection cameras, live 3D Section-Match cuts, and side-by-side detail plates alongside the interactive WebGL2 Sphinx codex.
+

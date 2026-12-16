@@ -33,6 +33,7 @@ import numpy as np
 from ingetrazo_3d.components.site_terrain import get_post_knox_spec
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry,
+    get_level1_envelope_ft,
     get_level2_envelope_ft,
     get_level3_envelope_ft,
 )
@@ -46,6 +47,30 @@ from .geodesy import (
 )
 
 EARTH_RADIUS_M = 6_371_000.0
+
+
+def _dist_to_poly_edges_vec(
+    xs: np.ndarray,
+    ys: np.ndarray,
+    poly: list[tuple[float, float]],
+) -> np.ndarray:
+    """Vectorized 2D Euclidean distance from grid `(xs, ys)` to polygon edges."""
+    best_sq = np.full(xs.shape, 1e18, dtype=np.float64)
+    n = len(poly)
+    for k in range(n):
+        ax, ay = poly[k]
+        bx, by = poly[(k + 1) % n]
+        dx, dy = bx - ax, by - ay
+        l2 = dx * dx + dy * dy
+        if l2 < 1e-8:
+            dsq = (xs - ax) ** 2 + (ys - ay) ** 2
+        else:
+            t = np.clip(((xs - ax) * dx + (ys - ay) * dy) / l2, 0.0, 1.0)
+            qx = ax + t * dx
+            qy = ay + t * dy
+            dsq = (xs - qx) ** 2 + (ys - qy) ** 2
+        best_sq = np.minimum(best_sq, dsq)
+    return np.sqrt(best_sq)
 
 
 def _points_in_poly_vec(
@@ -163,14 +188,17 @@ def build_butte_and_valley_meshes(
     x_lib_ft = x_lib_m / FT_TO_M
     y_lib_ft = y_lib_m / FT_TO_M
 
-    # 2. Apply surgical architectural excavation & plaza collar smoothing (strictly local!)
+    # 2. Apply surgical stepped architectural excavation & plaza collar smoothing (strictly local!)
     G = AaltoGeometry
+    l1_env = get_level1_envelope_ft()
     l2_env = get_level2_envelope_ft()
     l3_env = get_level3_envelope_ft()
     _, _, _, _, pk_cut_poly, pk_z_roof = get_post_knox_spec()
-    excav_z = G.Z_L1_FT * FT_TO_M - 0.45  # -9.14 m
-    crawl_z = G.Z_LOBBY_FT * FT_TO_M - 0.45  # -0.04 m
+    excav_l1_z = G.Z_L1_FT * FT_TO_M - 0.96  # -9.65 m deep L1 footing/grade-beam bench
+    excav_l2_z = G.Z_L2_FT * FT_TO_M - 0.45  # -4.72 m stepped Level 2 hillside cut
+    crawl_z = G.Z_LOBBY_FT * FT_TO_M - 0.45   # -0.04 m shallow crawl cut under South Wing
 
+    in_l1 = _points_in_poly_vec(x_lib_ft, y_lib_ft, l1_env)
     in_l2 = _points_in_poly_vec(x_lib_ft, y_lib_ft, l2_env)
     in_l3 = _points_in_poly_vec(x_lib_ft, y_lib_ft, l3_env)
     in_pk = _points_in_poly_vec(x_lib_ft, y_lib_ft, pk_cut_poly)
@@ -182,13 +210,25 @@ def build_butte_and_valley_meshes(
     plaza_dist_ft = np.hypot(plaza_dx, plaza_dy)
     plaza_w = 1.0 - _smoothstep_arr(0.0, 16.0, plaza_dist_ft)
     z_grid = z_grid * (1.0 - plaza_w) + 0.22 * plaza_w
+    z_orig = z_grid.copy()
 
     # Keep Post-Knox hillside cut cleanly below Post-Knox flat roof (-2.85 m)
     z_grid = np.where(in_pk, np.minimum(z_grid, pk_z_roof - 0.85), z_grid)
-    # Carve South Wing crawlspace & full Level 1/2 foundation pit
-    z_grid = np.where(in_l3 & (~in_l2), np.minimum(z_grid, crawl_z), z_grid)
-    z_grid = np.where(in_l2, np.minimum(z_grid, excav_z), z_grid)
+    # Carve South Wing crawlspace & stepped Level 2 / Level 1 foundation pits with sloped earth banks
+    d_l3 = np.where(in_l3, 0.0, _dist_to_poly_edges_vec(x_lib_ft, y_lib_ft, l3_env))
+    z_grid = np.where(d_l3 <= 1.0, np.minimum(z_grid, crawl_z), z_grid)
 
+    d_l2 = np.where(in_l2, 0.0, _dist_to_poly_edges_vec(x_lib_ft, y_lib_ft, l2_env))
+    s2 = _smoothstep_arr(2.5, 8.5, d_l2)
+    z_l2_cut = excav_l2_z + (z_orig - excav_l2_z) * s2
+    z_grid = np.where(d_l2 <= 2.5, np.minimum(z_grid, excav_l2_z), np.where(d_l2 < 8.5, np.minimum(z_grid, z_l2_cut), z_grid))
+
+    d_l1 = np.where(in_l1, 0.0, _dist_to_poly_edges_vec(x_lib_ft, y_lib_ft, l1_env))
+    s1 = _smoothstep_arr(3.5, 10.5, d_l1)
+    z_l1_cut = excav_l1_z + (z_grid - excav_l1_z) * s1
+    z_grid = np.where(d_l1 <= 3.5, np.minimum(z_grid, excav_l1_z), np.where(d_l1 < 10.5, np.minimum(z_grid, z_l1_cut), z_grid))
+
+    is_cut = (z_grid < (z_orig - 0.12)) & (~in_pk)
     # Dual UV coordinates + smooth OSIP blend weight (`1.0` inside OSIP interior, `0.0` outside)
     u_esri = (e_grid - gis.e0) / (gis.e1 - gis.e0)
     v_esri = (n_grid - gis.n0) / (gis.n1 - gis.n0)
@@ -206,7 +246,7 @@ def build_butte_and_valley_meshes(
     uv_esri_flat = np.stack([u_esri, v_esri], axis=-1).reshape(-1, 2).astype(np.float32)
     uv_osip_flat = np.stack([u_osip, v_osip], axis=-1).reshape(-1, 2).astype(np.float32)
     osip_w_flat = osip_weight.reshape(-1).astype(np.float32)
-    excav_flat = in_l2.reshape(-1).astype(np.uint8)
+    excav_flat = is_cut.reshape(-1).astype(np.uint8)
 
     jj, ii = np.meshgrid(np.arange(ny - 1, dtype=np.int32), np.arange(nx - 1, dtype=np.int32), indexing="ij")
     v00 = jj * nx + ii
@@ -225,6 +265,7 @@ def build_butte_and_valley_meshes(
         uv_osip=uv_osip_flat,
         osip_weight=osip_w_flat,
         in_l2_pit=excav_flat,
+        z_orig=z_orig.reshape(-1).astype(np.float32),
     )
 
     # 3. Seamless Radial Willamette Valley Apron stitched vertex-for-vertex onto Butte perimeter!
