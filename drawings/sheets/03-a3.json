@@ -109,7 +109,10 @@
       "px_per_ft_x": 27.0,
       "px_per_ft_y": 27.0,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        215.0,
+        690.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
@@ -118,7 +121,7 @@
       "parent_refs": [
         "PLAN/A3"
       ],
-      "status": "segmented"
+      "status": "traced"
     },
     {
       "detail_id": "WALL_DET/A3",
@@ -1309,28 +1312,28 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -81.433,
+          -81.333,
           12.1
         ],
         [
-          -81.433,
-          -21.8
+          -81.333,
+          -22.4
         ],
         [
-          -80.233,
-          -21.8
+          -80.333,
+          -22.4
         ],
         [
-          -80.233,
+          -80.333,
           12.1
         ]
       ],
       "closed": true,
-      "thickness_in": 14.4,
+      "thickness_in": 12.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Level 1 West Concrete Retaining Wall",
+      "notes": "Level 1 West Concrete Retaining Wall (plumb on X_ELEV_E)",
       "label": null
     },
     {
@@ -1339,19 +1342,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -80.833,
+          -81.333,
           -22.4
         ],
         [
-          -66.5,
+          -65.95,
           -22.4
         ],
         [
-          -66.5,
+          -65.95,
           -21.2
         ],
         [
-          -80.833,
+          -81.333,
           -21.2
         ]
       ],
@@ -1360,7 +1363,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Level 1 Stair #4 / Elect South Retaining Wall",
+      "notes": "Level 1 Stair #4 / Elect South Retaining Wall (plumb)",
       "label": null
     },
     {
@@ -1580,27 +1583,27 @@
       "points_ft": [
         [
           52.167,
-          -8.4
+          -8.375
         ],
         [
           62.417,
-          -8.4
+          -8.375
         ],
         [
           62.417,
-          -7.2
+          -7.225
         ],
         [
           52.167,
-          -7.2
+          -7.225
         ]
       ],
       "closed": true,
-      "thickness_in": 14.4,
+      "thickness_in": 13.8,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Grid 5 East Retaining Step",
+      "notes": "Grid 5 East Retaining Step (plumb)",
       "label": null
     },
     {
@@ -1609,24 +1612,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          62.354,
-          -7.8
-        ],
-        [
-          62.354,
+          62.474,
           -21.8
         ],
         [
-          63.604,
-          -21.8
+          62.474,
+          -7.23
         ],
         [
-          63.604,
-          -7.8
+          61.324,
+          -7.23
+        ],
+        [
+          61.324,
+          -21.8
         ]
       ],
       "closed": true,
-      "thickness_in": 15.0,
+      "thickness_in": 13.8,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -1634,7 +1637,127 @@
       "label": null
     },
     {
-      "id": "a3-053-l1-above-west",
+      "id": "a3-053-l1-jan-w",
+      "detail_id": "PLAN/A3",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -74.55,
+          0.4
+        ],
+        [
+          -74.55,
+          8.5
+        ],
+        [
+          -75.05,
+          8.5
+        ],
+        [
+          -75.05,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Toilet/Janitor west partition",
+      "label": null
+    },
+    {
+      "id": "a3-054-l1-jan-n",
+      "detail_id": "PLAN/A3",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -74.8,
+          8.25
+        ],
+        [
+          -66.5,
+          8.25
+        ],
+        [
+          -66.5,
+          8.75
+        ],
+        [
+          -74.8,
+          8.75
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Janitor north partition",
+      "label": null
+    },
+    {
+      "id": "a3-055-l1-toilet-s",
+      "detail_id": "PLAN/A3",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -74.8,
+          1.25
+        ],
+        [
+          -66.5,
+          1.25
+        ],
+        [
+          -66.5,
+          1.75
+        ],
+        [
+          -74.8,
+          1.75
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Toilet/Utility divider",
+      "label": null
+    },
+    {
+      "id": "a3-056-l1-elect-n",
+      "detail_id": "PLAN/A3",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -74.8,
+          -5.05
+        ],
+        [
+          -66.5,
+          -5.05
+        ],
+        [
+          -66.5,
+          -4.55
+        ],
+        [
+          -74.8,
+          -4.55
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Electrical/Stair #4 vestibule partition",
+      "label": null
+    },
+    {
+      "id": "a3-057-l1-above-west",
       "detail_id": "PLAN/A3",
       "kind": "datum_line",
       "points_ft": [
@@ -1664,7 +1787,7 @@
       "label": null
     },
     {
-      "id": "a3-054-l1-above-south",
+      "id": "a3-058-l1-above-south",
       "detail_id": "PLAN/A3",
       "kind": "datum_line",
       "points_ft": [
@@ -1686,7 +1809,7 @@
       "label": null
     },
     {
-      "id": "a3-055-sw2-w-nw",
+      "id": "a3-059-sw2-w-nw",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1716,7 +1839,7 @@
       "label": null
     },
     {
-      "id": "a3-056-sw2-w-ne",
+      "id": "a3-060-sw2-w-ne",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1746,7 +1869,7 @@
       "label": null
     },
     {
-      "id": "a3-057-sw2-w-end",
+      "id": "a3-061-sw2-w-end",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1776,7 +1899,7 @@
       "label": null
     },
     {
-      "id": "a3-058-sw2-w-mid",
+      "id": "a3-062-sw2-w-mid",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1806,7 +1929,7 @@
       "label": null
     },
     {
-      "id": "a3-059-sw2-w-s",
+      "id": "a3-063-sw2-w-s",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1836,7 +1959,7 @@
       "label": null
     },
     {
-      "id": "a3-060-sw2-e-nw",
+      "id": "a3-064-sw2-e-nw",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1866,7 +1989,7 @@
       "label": null
     },
     {
-      "id": "a3-061-sw2-e-ne",
+      "id": "a3-065-sw2-e-ne",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1896,7 +2019,7 @@
       "label": null
     },
     {
-      "id": "a3-062-sw2-e-end",
+      "id": "a3-066-sw2-e-end",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1926,7 +2049,7 @@
       "label": null
     },
     {
-      "id": "a3-063-sw2-e-mid",
+      "id": "a3-067-sw2-e-mid",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1956,7 +2079,7 @@
       "label": null
     },
     {
-      "id": "a3-064-sw2-e-s",
+      "id": "a3-068-sw2-e-s",
       "detail_id": "PLAN/A3",
       "kind": "structural_wall",
       "points_ft": [
@@ -1986,7 +2109,7 @@
       "label": null
     },
     {
-      "id": "a3-065-stair-well-w1",
+      "id": "a3-069-stair-well-w1",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2016,7 +2139,7 @@
       "label": null
     },
     {
-      "id": "a3-066-stair-well-w2",
+      "id": "a3-070-stair-well-w2",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2046,7 +2169,7 @@
       "label": null
     },
     {
-      "id": "a3-067-stair-well-e1",
+      "id": "a3-071-stair-well-e1",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2076,7 +2199,7 @@
       "label": null
     },
     {
-      "id": "a3-068-stair-well-e2",
+      "id": "a3-072-stair-well-e2",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2106,7 +2229,7 @@
       "label": null
     },
     {
-      "id": "a3-069-stair4-tread-1",
+      "id": "a3-073-stair4-tread-1",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2128,7 +2251,7 @@
       "label": null
     },
     {
-      "id": "a3-070-stair4-tread-2",
+      "id": "a3-074-stair4-tread-2",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2150,7 +2273,7 @@
       "label": null
     },
     {
-      "id": "a3-071-stair4-tread-3",
+      "id": "a3-075-stair4-tread-3",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2172,7 +2295,7 @@
       "label": null
     },
     {
-      "id": "a3-072-stair4-tread-4",
+      "id": "a3-076-stair4-tread-4",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2194,7 +2317,7 @@
       "label": null
     },
     {
-      "id": "a3-073-stair4-tread-5",
+      "id": "a3-077-stair4-tread-5",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2216,7 +2339,7 @@
       "label": null
     },
     {
-      "id": "a3-074-stair4-tread-6",
+      "id": "a3-078-stair4-tread-6",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2238,7 +2361,7 @@
       "label": null
     },
     {
-      "id": "a3-075-stair4-tread-7",
+      "id": "a3-079-stair4-tread-7",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2260,7 +2383,7 @@
       "label": null
     },
     {
-      "id": "a3-076-stair4-tread-8",
+      "id": "a3-080-stair4-tread-8",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2282,7 +2405,7 @@
       "label": null
     },
     {
-      "id": "a3-077-stair4-tread-9",
+      "id": "a3-081-stair4-tread-9",
       "detail_id": "PLAN/A3",
       "kind": "stair_flight",
       "points_ft": [
@@ -2304,7 +2427,7 @@
       "label": null
     },
     {
-      "id": "a3-078-col-well_w_south",
+      "id": "a3-082-col-well_w_south",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2390,7 +2513,7 @@
       "label": null
     },
     {
-      "id": "a3-079-col-well_1_wnw",
+      "id": "a3-083-col-well_1_wnw",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2476,7 +2599,7 @@
       "label": null
     },
     {
-      "id": "a3-080-col-well_2_nnw",
+      "id": "a3-084-col-well_2_nnw",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2562,7 +2685,7 @@
       "label": null
     },
     {
-      "id": "a3-081-col-well_3_nne",
+      "id": "a3-085-col-well_3_nne",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2648,7 +2771,7 @@
       "label": null
     },
     {
-      "id": "a3-082-col-well_4_ene",
+      "id": "a3-086-col-well_4_ene",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2734,7 +2857,7 @@
       "label": null
     },
     {
-      "id": "a3-083-col-south_w1",
+      "id": "a3-087-col-south_w1",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2820,7 +2943,7 @@
       "label": null
     },
     {
-      "id": "a3-084-col-pair_b_l",
+      "id": "a3-088-col-pair_b_l",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2906,7 +3029,7 @@
       "label": null
     },
     {
-      "id": "a3-085-col-pair_b_r",
+      "id": "a3-089-col-pair_b_r",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -2992,7 +3115,7 @@
       "label": null
     },
     {
-      "id": "a3-086-col-pair_c_l",
+      "id": "a3-090-col-pair_c_l",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -3078,7 +3201,7 @@
       "label": null
     },
     {
-      "id": "a3-087-col-pair_c_r",
+      "id": "a3-091-col-pair_c_r",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -3164,7 +3287,7 @@
       "label": null
     },
     {
-      "id": "a3-088-col-pair_d_l",
+      "id": "a3-092-col-pair_d_l",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -3250,7 +3373,7 @@
       "label": null
     },
     {
-      "id": "a3-089-col-pair_d_r",
+      "id": "a3-093-col-pair_d_r",
       "detail_id": "PLAN/A3",
       "kind": "column_round",
       "points_ft": [
@@ -3561,6 +3684,134 @@
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-ELEV-MASONRY",
       "notes": "Brick courser joint line",
+      "label": null
+    },
+    {
+      "id": "a3d2-001-corner-brick-left",
+      "detail_id": "2/A3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          3.0,
+          0.0
+        ],
+        [
+          3.0,
+          5.2
+        ],
+        [
+          0.0,
+          5.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Split-faced brick pier return & concrete cap",
+      "label": null
+    },
+    {
+      "id": "a3d2-002-corner-pier-mid",
+      "detail_id": "2/A3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          4.1,
+          0.0
+        ],
+        [
+          7.6,
+          0.0
+        ],
+        [
+          7.0,
+          4.4
+        ],
+        [
+          4.1,
+          4.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Stepped split-brick corner wing batter",
+      "label": null
+    },
+    {
+      "id": "a3d2-003-corner-pier-right",
+      "detail_id": "2/A3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          8.5,
+          0.0
+        ],
+        [
+          14.4,
+          0.0
+        ],
+        [
+          14.4,
+          2.2
+        ],
+        [
+          12.8,
+          2.2
+        ],
+        [
+          12.2,
+          4.4
+        ],
+        [
+          8.5,
+          4.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Main corner concrete cap & brick facade step",
+      "label": null
+    },
+    {
+      "id": "a3d2-004-corner-conc-end",
+      "detail_id": "2/A3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          14.8,
+          0.0
+        ],
+        [
+          16.9,
+          0.0
+        ],
+        [
+          16.9,
+          3.8
+        ],
+        [
+          14.8,
+          3.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Exposed concrete corner pier & reveal",
       "label": null
     },
     {

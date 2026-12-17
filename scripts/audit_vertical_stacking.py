@@ -74,31 +74,32 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "status": "ok" if max_d <= 0.01 else "drift",
         })
 
-    def check_x_group(group: str, item_name: str, sheet_suffixes: dict[str, tuple[str, ...]]) -> None:
-        x_by_sheet: dict[str, float] = {}
+    def check_axis_group(axis: str, group: str, item_name: str, sheet_suffixes: dict[str, tuple[str, ...]]) -> None:
+        axis_idx = 0 if axis == "x" else 1
+        vals_by_sheet: dict[str, float] = {}
         for sid, sufs in sheet_suffixes.items():
             prim = _find_by_suffixes(records[sid]["primitives"], sufs)
             if prim is None:
                 checks.append({
                     "group": group,
                     "item": item_name,
-                    "mode": "x",
+                    "mode": axis,
                     "sheets": list(sheet_suffixes.keys()),
                     "max_drift_ft": None,
                     "status": "missing",
                     "detail": f"Missing {item_name} on {sid}",
                 })
                 return
-            cx, _ = _centroid(prim["points_ft"])
-            x_by_sheet[sid] = round(cx, 4)
+            cxy = _centroid(prim["points_ft"])
+            vals_by_sheet[sid] = round(cxy[axis_idx], 4)
 
-        vals = list(x_by_sheet.values())
+        vals = list(vals_by_sheet.values())
         max_d = max(vals) - min(vals)
         checks.append({
             "group": group,
             "item": item_name,
-            "mode": "x",
-            "x_ft": x_by_sheet,
+            "mode": axis,
+            f"{axis}_ft": vals_by_sheet,
             "max_drift_ft": round(max_d, 5),
             "status": "ok" if max_d <= 0.01 else "drift",
         })
@@ -138,7 +139,8 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             },
         )
 
-    check_x_group(
+    check_axis_group(
+        "x",
         "stair_1_4_shaft",
         "stair14-west-wall-x",
         {
@@ -147,7 +149,8 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "05-a5": ("-stair1-w",),
         },
     )
-    check_x_group(
+    check_axis_group(
+        "x",
         "stair_1_4_shaft",
         "stair14-east-wall-x",
         {
@@ -155,7 +158,8 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "04-a4": ("-l2-stair1-e",),
         },
     )
-    check_x_group(
+    check_axis_group(
+        "x",
         "stair_1_4_shaft",
         "stair14-mid-divider-x",
         {
@@ -167,7 +171,8 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     for flt in ("stair-well-w1", "stair-well-w2", "stair-well-e1", "stair-well-e2"):
         check_xy_group("switchback_stairs", flt, {sid: (f"-{flt}",) for sid in all_4})
 
-    check_x_group(
+    check_axis_group(
+        "x",
         "bearing_walls",
         "lounge-east-wall-x",
         {
@@ -176,6 +181,84 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "04-a4": ("-benedictina-e",),
             "03-a3": ("-l1-east-ret-n",),
         },
+    )
+    check_axis_group(
+        "x",
+        "bearing_walls",
+        "aud-east-x",
+        {
+            "05-a5": ("-aud-east",),
+            "04-a4": ("-east-ret-wing",),
+            "03-a3": ("-l1-east-ret-s",),
+        },
+    )
+    check_axis_group(
+        "x",
+        "bearing_walls",
+        "west-elev-wall-x",
+        {
+            "06-a6": ("-west-elev-wall",),
+            "05-a5": ("-west-elev-north",),
+            "04-a4": ("-west-elev-north",),
+            "03-a3": ("-l1-west-stair-ret",),
+        },
+    )
+    check_axis_group(
+        "y",
+        "bearing_walls",
+        "east-step-g5-y",
+        {
+            "05-a5": ("-east-step-g5",),
+            "04-a4": ("-east-step-g5",),
+            "03-a3": ("-l1-east-ret-step",),
+        },
+    )
+    check_axis_group(
+        "y",
+        "bearing_walls",
+        "grid4-retaining-y",
+        {
+            "04-a4": ("-mech-south-g4",),
+            "03-a3": ("-l1-core-s",),
+        },
+    )
+    check_axis_group(
+        "y",
+        "bearing_walls",
+        "west-wing-north-y",
+        {"05-a5": ("-west-wing-north",), "04-a4": ("-west-wing-north",)},
+    )
+    check_axis_group(
+        "x",
+        "bearing_walls",
+        "west-wing-west-x",
+        {"05-a5": ("-west-wing-west",), "04-a4": ("-west-wing-west",)},
+    )
+    check_axis_group(
+        "y",
+        "bearing_walls",
+        "west-wing-south-y",
+        {"05-a5": ("-west-wing-south",), "04-a4": ("-west-wing-south",)},
+    )
+    check_xy_group(
+        "bearing_walls",
+        "east-diag-wall",
+        {"05-a5": ("-east-diag-wall",), "04-a4": ("-east-diag-wall",)},
+    )
+    for b_idx in range(1, 4):
+        check_xy_group(
+            "north_curtain_bays",
+            f"north-bay-{b_idx}",
+            {
+                "06-a6": (f"-bay-wall-{b_idx}",),
+                "05-a5": (f"-north-bay-{b_idx}",),
+                "04-a4": (f"-north-bay-{b_idx}",),
+            },
+        )
+    check_xy_group(
+        "north_curtain_bays",
+        "north-bay-4",
+        {"05-a5": ("-north-bay-4",), "04-a4": ("-north-bay-4",)},
     )
 
     failures = [c for c in checks if c["status"] != "ok"]

@@ -422,7 +422,7 @@ def test_vertical_items_stack_plumb_across_plans() -> None:
     audit_path = REPO_ROOT / "drawings" / "vertical_stack_audit.json"
     assert audit_path.exists()
     report = json.loads(audit_path.read_text(encoding="utf-8"))
-    assert report["check_count"] >= 30
+    assert report["check_count"] >= 42
     assert report["failure_count"] == 0
     assert report["failures"] == []
     assert report["max_drift_ft"] <= 0.01
@@ -431,6 +431,16 @@ def test_vertical_items_stack_plumb_across_plans() -> None:
     assert (REPO_ROOT / "docsrc" / "_static" / "scriptorium" / "proofs" / "vertical_stack_audit.png").exists()
 
     by_item = {c["item"]: c for c in report["checks"]}
-    for item in ("elev-w", "stair-well-w1", "stair-well-e1", "inner-well-pier-3", "well-bot-w"):
+    for item in (
+        "elev-w",
+        "stair-well-w1",
+        "stair-well-e1",
+        "inner-well-pier-3",
+        "well-bot-w",
+        "aud-east-x",
+        "west-elev-wall-x",
+        "grid4-retaining-y",
+        "north-bay-1",
+    ):
         assert item in by_item
         assert by_item[item]["max_drift_ft"] <= 0.005
