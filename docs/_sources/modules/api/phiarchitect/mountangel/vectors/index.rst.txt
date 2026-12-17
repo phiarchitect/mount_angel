@@ -445,7 +445,9 @@ Module Contents
 .. py:function:: get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]
 
    Construct the 3 distinct irregular Perimeter H-Columns (`B` @ WP #5, `C` @ WP #6/#7, `D` @ WP #8/#9):
-     - `level >= 2` (Levels 2, 3 & Roof): 12-vertex irregular H-polygon with radial splayed legs
+     - `level >= 4` (Roof parapet `SECTION @ ROOF`, Sheet 45-s14 B1/C1/D1): 8-vertex outer U-channel
+       comprising the 8" outer fins and 8" recessed web (no inner legs protruding past the web).
+     - `level in (2, 3)` (Levels 2 & 3): 12-vertex irregular H-polygon with radial splayed legs
        pointing directly to WP #3 ("TO W.P. #3" on Sheet 45-s14), stepped leg thickness (8" outer fin
        -> 1'-0" inner column leg), mitered outer tips flush with adjacent 47'-0" / 50'-11" faceted bays,
        and 8" recessed concrete web (perpendicular to Ray B/C for B & C; parallel to Bay 4 for D).

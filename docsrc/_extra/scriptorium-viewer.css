@@ -416,6 +416,16 @@ body.sv-body {
   cursor: grabbing;
 }
 
+.sv-canvas-viewport.is-drawing,
+.sv-canvas-viewport.is-drawing:active {
+  cursor: crosshair;
+}
+
+.sv-canvas-viewport.is-drawing #detailBoxesLayer,
+.sv-canvas-viewport.is-drawing #semanticVectorsLayer {
+  pointer-events: none;
+}
+
 #stageSvg {
   width: 100%;
   height: 100%;
@@ -482,7 +492,7 @@ body.sv-body {
 
 .sv-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-bottom: 1px solid var(--suite-border);
   background: #0e1420;
 }
@@ -616,4 +626,111 @@ body.sv-body {
   .sv-workspace {
     grid-template-columns: 230px minmax(0, 1fr) 300px;
   }
+}
+
+/* Interactive Draw / Clarify Sketch Workbench */
+.sv-trace-bar {
+  padding: 5px 12px;
+  background: #090e18;
+  border-bottom: 1px solid var(--suite-border);
+  gap: 6px;
+}
+
+.sv-tool-btn {
+  appearance: none;
+  border: 1px solid var(--suite-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--suite-text);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sv-tool-btn:hover {
+  border-color: rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.sv-tool-btn.active {
+  border-color: #ef4444;
+  background: rgba(220, 38, 38, 0.28);
+  color: #fef2f2;
+}
+
+.sv-sync-pill {
+  margin-left: auto;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--suite-border);
+  color: var(--suite-muted);
+}
+
+.sv-sync-pill.is-live {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+}
+
+.sv-sync-pill.is-local {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+}
+
+.sv-user-shape,
+.sv-user-shape * {
+  vector-effect: non-scaling-stroke;
+}
+
+.sv-user-shape {
+  cursor: pointer;
+}
+
+.sv-user-shape.is-selected * {
+  stroke: #facc15 !important;
+}
+
+.sv-trace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.sv-trace-card {
+  border-left: 3px solid #ef4444;
+}
+
+.sv-trace-input {
+  width: 100%;
+  background: #0b0f17;
+  color: var(--suite-cream);
+  border: 1px solid var(--suite-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.sv-trace-note {
+  width: 100%;
+  min-height: 46px;
+  background: #0b0f17;
+  color: var(--suite-text);
+  border: 1px solid var(--suite-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.69rem;
+  resize: vertical;
+  margin-top: 4px;
+  font-family: inherit;
 }

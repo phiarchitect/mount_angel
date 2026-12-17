@@ -126,30 +126,37 @@
   <line x1="550.4" y1="608.0" x2="578.4" y2="608.0" stroke="#f59e0b" stroke-width="2" />
   <line x1="564.4" y1="594.0" x2="564.4" y2="622.0" stroke="#f59e0b" stroke-width="2" />
   <g id="layer-concrete_board_formed">
-    <polygon id="s14d-001-hcol-d-l3" points="430.6,610.1 450.6,609.8 415.9,690.8 618.9,745.4 660.4,670.2 678.5,675.1 585.1,844.5 562.5,832.0 602.8,758.9 416.4,708.7 372.7,811.0 348.9,800.9" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
-    <polygon id="s14d-004-hcol-d-l2" points="430.6,1151.9 450.6,1151.6 415.9,1232.6 618.9,1287.2 660.4,1212.0 678.5,1216.9 566.4,1420.2 543.8,1407.7 602.8,1300.7 416.4,1250.5 357.4,1388.4 333.7,1378.3" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
-    <polygon id="s14d-007-hcol-d-l1" points="373.8,1820.0 606.6,1882.6 566.4,1955.5 543.8,1943.1 568.1,1899.0 388.7,1850.7 357.4,1923.8 333.7,1913.6" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="s14d-001-hcol-d-roof" points="430.6,73.5 450.6,73.2 415.9,154.1 618.9,208.7 660.4,133.5 678.5,138.4 628.5,229.1 391.3,165.3" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="s14d-004-hcol-d-l3" points="430.6,610.1 450.6,609.8 415.9,690.8 618.9,745.4 660.4,670.2 678.5,675.1 585.1,844.5 562.5,832.0 602.8,758.9 416.4,708.7 372.7,811.0 348.9,800.9" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="s14d-007-hcol-d-l2" points="430.6,1151.9 450.6,1151.6 415.9,1232.6 618.9,1287.2 660.4,1212.0 678.5,1216.9 566.4,1420.2 543.8,1407.7 602.8,1300.7 416.4,1250.5 357.4,1388.4 333.7,1378.3" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="s14d-010-hcol-d-l1" points="373.8,1820.0 606.6,1882.6 566.4,1955.5 543.8,1943.1 568.1,1899.0 388.7,1850.7 357.4,1923.8 333.7,1913.6" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
   </g>
   <g id="layer-datum">
-    <g id="s14d-002-wp-d-l3">
+    <g id="s14d-002-wp-d-roof">
+      <circle cx="564.4" cy="71.4" r="6.2" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="2.00" />
+      <line x1="553.2" y1="71.4" x2="575.7" y2="71.4" stroke="#b45309" stroke-width="1.75" />
+      <line x1="564.4" y1="60.1" x2="564.4" y2="82.6" stroke="#b45309" stroke-width="1.75" />
+    </g>
+    <polyline id="s14d-003-ray-d-roof" points="564.4,71.4 440.4,326.6" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <g id="s14d-005-wp-d-l3">
       <circle cx="564.4" cy="608.0" r="6.2" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="2.00" />
       <line x1="553.2" y1="608.0" x2="575.7" y2="608.0" stroke="#b45309" stroke-width="1.75" />
       <line x1="564.4" y1="596.8" x2="564.4" y2="619.2" stroke="#b45309" stroke-width="1.75" />
       <text x="578.7" y="605.0" fill="#78350f" font-family="monospace" font-size="11.9" font-weight="700">WP8</text>
     </g>
-    <polyline id="s14d-003-ray-d-l3" points="564.4,608.0 440.4,863.3" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
-    <g id="s14d-005-wp-d-l2">
+    <polyline id="s14d-006-ray-d-l3" points="564.4,608.0 440.4,863.3" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <g id="s14d-008-wp-d-l2">
       <circle cx="564.4" cy="1149.8" r="6.2" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="2.00" />
       <line x1="553.2" y1="1149.8" x2="575.7" y2="1149.8" stroke="#b45309" stroke-width="1.75" />
       <line x1="564.4" y1="1138.5" x2="564.4" y2="1161.0" stroke="#b45309" stroke-width="1.75" />
     </g>
-    <polyline id="s14d-006-ray-d-l2" points="564.4,1149.8 440.4,1405.1" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
-    <g id="s14d-008-wp-d-l1">
+    <polyline id="s14d-009-ray-d-l2" points="564.4,1149.8 440.4,1405.1" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <g id="s14d-011-wp-d-l1">
       <circle cx="564.4" cy="1685.2" r="6.2" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="2.00" />
       <line x1="553.2" y1="1685.2" x2="575.7" y2="1685.2" stroke="#b45309" stroke-width="1.75" />
       <line x1="564.4" y1="1673.9" x2="564.4" y2="1696.4" stroke="#b45309" stroke-width="1.75" />
     </g>
-    <polyline id="s14d-009-ray-d-l1" points="564.4,1685.2 440.4,1940.4" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <polyline id="s14d-012-ray-d-l1" points="564.4,1685.2 440.4,1940.4" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.62" stroke-opacity="0.92" stroke-dasharray="8,4" />
   </g>
   <g id="material-legend">
     <rect x="48.0" y="2304" width="12" height="12" fill="#3b82f6" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.5" rx="2" />

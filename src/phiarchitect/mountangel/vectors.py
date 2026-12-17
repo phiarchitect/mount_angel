@@ -269,14 +269,14 @@ class AaltoGeometry:
         "South_W1":     polar_pt(_WP2, ft(60, 2.5), _RAY_A_DEG),
     }
 
-    # 6 Paired Twin 18"Ø Columns symmetrically straddling WP #3 Rays B, C, D at ±2'-8" (5'-4" c/c; Sheet 06-a6)
+    # 6 Paired Twin 18"Ø Columns symmetrically straddling WP #3 Rays B, C, D at ±2'-6" (5'-0" c/c; Sheet 06-a6)
     PAIRED_COLS_FT = {
-        "Pair_B_L": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 7), -ft(2, 8)),
-        "Pair_B_R": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 5), +ft(2, 8)),
-        "Pair_C_L": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 2), -ft(2, 8)),
-        "Pair_C_R": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 9), +ft(2, 8)),
-        "Pair_D_L": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(65, 3), -ft(2, 8)),
-        "Pair_D_R": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(66, 0), +ft(2, 8)),
+        "Pair_B_L": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 6), -ft(2, 6)),
+        "Pair_B_R": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 6), +ft(2, 6)),
+        "Pair_C_L": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 4), -ft(2, 6)),
+        "Pair_C_R": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 11), +ft(2, 6)),
+        "Pair_D_L": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(65, 3), -ft(2, 6)),
+        "Pair_D_R": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(66, 0), +ft(2, 6)),
     }
 
     SOUTH_WING_COLS_FT = [
@@ -486,7 +486,9 @@ CALIBRATED_SHEETS: dict[int, SheetCalibration] = {
 def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
     """
     Construct the 3 distinct irregular Perimeter H-Columns (`B` @ WP #5, `C` @ WP #6/#7, `D` @ WP #8/#9):
-      - `level >= 2` (Levels 2, 3 & Roof): 12-vertex irregular H-polygon with radial splayed legs
+      - `level >= 4` (Roof parapet `SECTION @ ROOF`, Sheet 45-s14 B1/C1/D1): 8-vertex outer U-channel
+        comprising the 8" outer fins and 8" recessed web (no inner legs protruding past the web).
+      - `level in (2, 3)` (Levels 2 & 3): 12-vertex irregular H-polygon with radial splayed legs
         pointing directly to WP #3 ("TO W.P. #3" on Sheet 45-s14), stepped leg thickness (8" outer fin
         -> 1'-0" inner column leg), mitered outer tips flush with adjacent 47'-0" / 50'-11" faceted bays,
         and 8" recessed concrete web (perpendicular to Ray B/C for B & C; parallel to Bay 4 for D).
@@ -570,7 +572,23 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
         p_R_bot_out = _local_leg_pt(p_R_tip_out, deg_R, -len_R, 0.0)
         p_R_bot_in = _local_leg_pt(p_R_tip_out, deg_R, -len_R, -t_in)
 
-        if level == 1:
+        if level >= 4:
+            p_rL_in = _line_intersect_2d(
+                _local_leg_pt(p_L_tip_out, deg_L, -25.0, 0.0),
+                _local_leg_pt(p_L_tip_out, deg_L, +10.0, 0.0),
+                w_in_a, w_in_b,
+            )
+            p_rR_in = _line_intersect_2d(
+                _local_leg_pt(p_R_tip_out, deg_R, -25.0, 0.0),
+                _local_leg_pt(p_R_tip_out, deg_R, +10.0, 0.0),
+                w_in_a, w_in_b,
+            )
+            polys.append([
+                p_L_tip_out, p_L_tip_in, p_wL_out,
+                p_wR_out, p_R_tip_in, p_R_tip_out,
+                p_rR_in, p_rL_in,
+            ])
+        elif level == 1:
             p_uL_out = _line_intersect_2d(
                 _local_leg_pt(p_L_tip_out, deg_L, -25.0, 0.0),
                 _local_leg_pt(p_L_tip_out, deg_L, +10.0, 0.0),
@@ -965,7 +983,7 @@ def build_sheet_svg(sheet_id: int) -> str:
             svg.add_circle_world("regulating", wp_pt, 0.55, sc, "#fde047", width=1.8, fill="#fde047", fill_opacity=0.4)
             svg.add_label("regulating", wp_pt, wp_lbl, "#fde047", size=9, dx=6, dy=-4)
         # Callouts for Paired Twin Columns & the 3 distinct irregular H-Columns
-        svg.add_label("structure", G.PAIRED_COLS_FT["Pair_B_R"], "PAIRED 18\"Ø COLS (5'-4\" c/c)", "#fda4af", size=10, dx=8, dy=-6)
+        svg.add_label("structure", G.PAIRED_COLS_FT["Pair_B_R"], "PAIRED 18\"Ø COLS (5'-0\" c/c)", "#fda4af", size=10, dx=8, dy=-6)
         for hp, hp_poly in zip(G.H_PIERS, get_h_pier_polygons_ft(level=3)):
             svg.add_label("structure", hp_poly[5], hp["label"], "#fecdd3", size=10, dx=6, dy=-6)
 

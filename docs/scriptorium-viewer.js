@@ -7,6 +7,16 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const STORAGE_KEY = "ma_scriptorium_reviews_v1";
+  const TRACES_STORAGE_KEY = "ma_scriptorium_user_traces_v1";
+
+  const DRAW_TOOLS = [
+    { id: "pan", label: "Pan", key: "1" },
+    { id: "polyline", label: "Line", key: "2" },
+    { id: "polygon", label: "Polygon", key: "3" },
+    { id: "circle", label: "Circle", key: "4" },
+    { id: "freehand", label: "Freehand", key: "5" },
+    { id: "callout", label: "Callout", key: "6" },
+  ];
 
   const KIND_GROUPS = [
     {
@@ -81,7 +91,34 @@
     panZoom: { scale: 1, tx: 0, ty: 0 },
     reviews: loadReviews(),
     wfDraft: null,
+    drawTool: "pan",
+    showUserTraces: true,
+    userTraces: loadLocalTraces(),
+    draftPointsPx: [],
+    draftHoverPx: null,
+    selectedTraceId: null,
+    traceSyncMode: "checking",
+    traceSyncMsg: "Checking repo link...",
+    showAllSheetTraces: false,
   };
+
+  function loadLocalTraces() {
+    try {
+      const raw = localStorage.getItem(TRACES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalTraces() {
+    try {
+      localStorage.setItem(TRACES_STORAGE_KEY, JSON.stringify(state.userTraces));
+    } catch {
+      /* ignore quota errors */
+    }
+  }
 
   function loadReviews() {
     try {
@@ -136,6 +173,227 @@
     const rx = ptFt[0] * Math.cos(rad) - ptFt[1] * Math.sin(rad);
     const ry = ptFt[0] * Math.sin(rad) + ptFt[1] * Math.cos(rad);
     return [o[0] + rx * px, o[1] - ry * py];
+  }
+
+  function sheetPxToFt(ptPx, detail) {
+    if (!detail || !detail.origin_px || !detail.px_per_ft_x || !detail.px_per_ft_y) return null;
+    const o = detail.origin_px;
+    const px = detail.px_per_ft_x;
+    const py = detail.px_per_ft_y;
+    const rx = (ptPx[0] - o[0]) / px;
+    const ry = -(ptPx[1] - o[1]) / py;
+    const rad = ((detail.rot_deg || 0) * Math.PI) / 180;
+    const c = Math.cos(rad);
+    const s = Math.sin(rad);
+    return [Number((rx * c + ry * s).toFixed(4)), Number((-rx * s + ry * c).toFixed(4))];
+  }
+
+  function resolveDetailForPx(sheet, ptPx) {
+    if (!sheet) return null;
+    const act = getActiveDetail(sheet);
+    if (act && act.origin_px && act.px_per_ft_x && act.px_per_ft_y) return act;
+    const dets = (sheet.details || []).filter((d) => d.origin_px && d.px_per_ft_x && d.px_per_ft_y);
+    if (ptPx && dets.length) {
+      const hit = dets.find((d) => {
+        const b = d.bbox_px;
+        return b && ptPx[0] >= b[0] && ptPx[0] <= b[2] && ptPx[1] >= b[1] && ptPx[1] <= b[3];
+      });
+      if (hit) return hit;
+    }
+    return dets[0] || act || null;
+  }
+
+  function computeTraceMetrics(trace, sheet) {
+    const det = resolveDetailForPx(sheet, (trace.points_px || [])[0]);
+    const ptsPx = trace.points_px || [];
+    const ptsFt = det ? ptsPx.map((p) => sheetPxToFt(p, det)).filter(Boolean) : [];
+    const segAngles = [];
+    let lengthFt = 0;
+
+    if (trace.kind === "circle" && ptsPx.length >= 2) {
+      const [cx, cy] = ptsPx[0];
+      const [ex, ey] = ptsPx[1];
+      const radPx = Math.hypot(ex - cx, ey - cy);
+      if (ptsFt.length >= 2) {
+        const radFt = Math.hypot(ptsFt[1][0] - ptsFt[0][0], ptsFt[1][1] - ptsFt[0][1]);
+        return {
+          detail_id: det ? det.detail_id : trace.detail_id || null,
+          points_ft: ptsFt,
+          center_ft: ptsFt[0],
+          radius_ft: Number(radFt.toFixed(4)),
+          diameter_in: Number((radFt * 24).toFixed(2)),
+          radius_px: Number(radPx.toFixed(2)),
+        };
+      }
+      return {
+        detail_id: det ? det.detail_id : trace.detail_id || null,
+        points_ft: [],
+        radius_px: Number(radPx.toFixed(2)),
+      };
+    }
+
+    const nSeg = trace.kind === "polygon" && ptsFt.length >= 3 ? ptsFt.length : Math.max(0, ptsFt.length - 1);
+    for (let i = 0; i < nSeg; i++) {
+      const a = ptsFt[i];
+      const b = ptsFt[(i + 1) % ptsFt.length];
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      lengthFt += Math.hypot(dx, dy);
+      segAngles.push(Number(((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(2)));
+    }
+    return {
+      detail_id: det ? det.detail_id : trace.detail_id || null,
+      points_ft: ptsFt,
+      length_ft: Number(lengthFt.toFixed(4)),
+      segment_angles_deg: segAngles,
+    };
+  }
+
+  function renderTraceToolBar() {
+    const bar = document.getElementById("traceToolBar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const lbl = document.createElement("span");
+    lbl.className = "sv-kind-label";
+    lbl.textContent = "REDLINE:";
+    bar.appendChild(lbl);
+
+    DRAW_TOOLS.forEach((tool) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `sv-tool-btn ${state.drawTool === tool.id ? "active" : ""}`;
+      btn.title = `${tool.label} (Key: ${tool.key})`;
+      btn.textContent = `${tool.key}:${tool.label}`;
+      btn.addEventListener("click", () => setDrawTool(tool.id));
+      bar.appendChild(btn);
+    });
+
+    const visLbl = document.createElement("label");
+    visLbl.className = "sv-chk";
+    const visChk = document.createElement("input");
+    visChk.type = "checkbox";
+    visChk.checked = state.showUserTraces;
+    visChk.addEventListener("change", () => {
+      state.showUserTraces = visChk.checked;
+      renderUserTracesLayer();
+    });
+    visLbl.append(visChk, document.createTextNode("Show Redlines"));
+    bar.appendChild(visLbl);
+
+    const syncPill = document.createElement("span");
+    syncPill.id = "traceSyncStatus";
+    syncPill.className = `sv-sync-pill ${state.traceSyncMode === "repo" ? "is-live" : "is-local"}`;
+    syncPill.textContent = state.traceSyncMsg;
+    bar.appendChild(syncPill);
+
+    const vp = document.getElementById("canvasViewport");
+    if (vp) vp.classList.toggle("is-drawing", state.drawTool !== "pan");
+  }
+
+  function setDrawTool(toolId) {
+    state.drawTool = toolId;
+    state.draftPointsPx = [];
+    state.draftHoverPx = null;
+    renderTraceToolBar();
+    renderUserDraftLayer();
+    const hud = document.getElementById("stageHud");
+    if (hud) {
+      const hints = {
+        pan: "Drag to pan · Scroll to zoom · Click any detail box to focus",
+        polyline: "Click vertices · Double-click or Enter to finish · Backspace undo · Esc cancel · Shift+Drag pan",
+        polygon: "Click vertices · Click start or Double-click/Enter to close · Shift+Drag pan",
+        circle: "Click circle center, then click edge radius · Esc cancel · Shift+Drag pan",
+        freehand: "Press & drag red pencil · Release to finish & add comment · Shift+Drag pan",
+        callout: "Click target arrow tip, then click comment anchor · Esc cancel · Shift+Drag pan",
+      };
+      hud.textContent = hints[toolId] || hints.pan;
+    }
+  }
+
+  async function syncTracesFromRepo() {
+    try {
+      const resp = await fetch("/api/user-traces", { cache: "no-store" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      if (data && Array.isArray(data.traces)) {
+        if (data.traces.length > 0 || state.userTraces.length === 0) {
+          state.userTraces = data.traces;
+          saveLocalTraces();
+        }
+        state.traceSyncMode = "repo";
+        state.traceSyncMsg = `Repo JSON synced (${state.userTraces.length})`;
+      }
+    } catch {
+      state.traceSyncMode = "local";
+      state.traceSyncMsg = "Browser storage only";
+    }
+    renderTraceToolBar();
+    renderUserTracesLayer();
+    renderInspector(getActiveSheet());
+  }
+
+  async function persistUserTraces() {
+    saveLocalTraces();
+    if (state.traceSyncMode !== "repo") {
+      renderTraceToolBar();
+      return;
+    }
+    const payload = {
+      version: 1,
+      updated_at: new Date().toISOString(),
+      traces: state.userTraces,
+    };
+    try {
+      const resp = await fetch("/api/user-traces", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      state.traceSyncMsg = `Saved to drawings/user_traces.json (${state.userTraces.length})`;
+    } catch {
+      state.traceSyncMode = "local";
+      state.traceSyncMsg = "Repo save failed (saved locally)";
+    }
+    const el = document.getElementById("traceSyncStatus");
+    if (el) {
+      el.className = `sv-sync-pill ${state.traceSyncMode === "repo" ? "is-live" : "is-local"}`;
+      el.textContent = state.traceSyncMsg;
+    }
+  }
+
+  function addCommittedUserTrace(kind, ptsPx) {
+    const sheet = getActiveSheet();
+    if (!sheet) return;
+    const roundedPx = ptsPx.map(([x, y]) => [Number(x.toFixed(2)), Number(y.toFixed(2))]);
+    const sheetCount = state.userTraces.filter((t) => t.sheet_id === sheet.sheet_id).length + 1;
+    const det = resolveDetailForPx(sheet, roundedPx[0]);
+    const trace = {
+      id: `ut-${sheet.sheet_id}-${Date.now().toString(36)}`,
+      sheet_id: sheet.sheet_id,
+      detail_id: det ? det.detail_id : null,
+      kind,
+      label: `Redline ${kind} #${sheetCount}`,
+      comment: "",
+      note: "",
+      points_px: roundedPx,
+      created_at: new Date().toISOString(),
+    };
+    trace.metrics = computeTraceMetrics(trace, sheet);
+    state.userTraces.push(trace);
+    state.selectedTraceId = trace.id;
+    state.activeTab = "traces";
+    state.draftPointsPx = [];
+    state.draftHoverPx = null;
+    renderUserTracesLayer();
+    renderUserDraftLayer();
+    renderInspector(sheet);
+    persistUserTraces();
+    const cmtInput = document.querySelector(`[data-trace-comment="${trace.id}"]`);
+    if (cmtInput) {
+      cmtInput.focus();
+      cmtInput.select();
+    }
   }
 
   function chooseGridStepFt(pxPerFt) {
@@ -616,6 +874,156 @@
 
     const scopeTxt = focusDet ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})` : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)`;
     document.getElementById("activeScopeBadge").textContent = scopeTxt;
+
+    renderUserTracesLayer();
+    renderUserDraftLayer();
+  }
+
+  function renderUserTracesLayer() {
+    const layer = document.getElementById("userTracesLayer");
+    if (!layer) return;
+    layer.innerHTML = "";
+    if (!state.showUserTraces) return;
+    const sheet = getActiveSheet();
+    if (!sheet) return;
+    const vb = computeStageViewBox(sheet);
+    const symScale = Math.max(0.14, Math.min(1.0, vb.w / 1050));
+
+    state.userTraces
+      .filter((t) => t.sheet_id === sheet.sheet_id)
+      .forEach((tr) => {
+        const pts = tr.points_px || [];
+        if (!pts.length) return;
+        const isSel = tr.id === state.selectedTraceId;
+        const col = isSel ? "#facc15" : "#ef4444";
+        const grp = svgEl("g", { class: `sv-user-shape ${isSel ? "is-selected" : ""}` });
+        let anchorPx = pts[0];
+
+        if (tr.kind === "point") {
+          const [px, py] = pts[0];
+          const r = 4.2 * symScale;
+          grp.appendChild(svgEl("circle", { cx: px, cy: py, r, fill: col, "fill-opacity": "0.35", stroke: col, "stroke-width": "1.6" }));
+          grp.appendChild(svgEl("line", { x1: px - r * 1.6, y1: py, x2: px + r * 1.6, y2: py, stroke: col, "stroke-width": "1.4" }));
+          grp.appendChild(svgEl("line", { x1: px, y1: py - r * 1.6, x2: px, y2: py + r * 1.6, stroke: col, "stroke-width": "1.4" }));
+        } else if (tr.kind === "circle" && pts.length >= 2) {
+          const [cx, cy] = pts[0];
+          const r = Math.hypot(pts[1][0] - cx, pts[1][1] - cy);
+          grp.appendChild(svgEl("circle", { cx, cy, r, fill: col, "fill-opacity": "0.14", stroke: col, "stroke-width": "1.9" }));
+          grp.appendChild(svgEl("circle", { cx, cy, r: 2.3 * symScale, fill: col }));
+          anchorPx = [cx + r * 0.72, cy - r * 0.72];
+        } else if (tr.kind === "callout" && pts.length >= 2) {
+          const [ax, ay] = pts[0];
+          const [bx, by] = pts[1];
+          grp.appendChild(svgEl("line", { x1: bx, y1: by, x2: ax, y2: ay, stroke: col, "stroke-width": "1.9", "stroke-linecap": "round" }));
+          const ang = Math.atan2(ay - by, ax - bx);
+          const headLen = 8.5 * symScale;
+          const a1 = ang + Math.PI * 0.82;
+          const a2 = ang - Math.PI * 0.82;
+          grp.appendChild(svgEl("polygon", {
+            points: `${ax},${ay} ${(ax + headLen * Math.cos(a1)).toFixed(2)},${(ay + headLen * Math.sin(a1)).toFixed(2)} ${(ax + headLen * Math.cos(a2)).toFixed(2)},${(ay + headLen * Math.sin(a2)).toFixed(2)}`,
+            fill: col,
+            stroke: col,
+            "stroke-width": "1.0",
+          }));
+          grp.appendChild(svgEl("circle", { cx: bx, cy: by, r: 2.2 * symScale, fill: col }));
+          anchorPx = [bx, by];
+        } else if (pts.length >= 2) {
+          const ptsAttr = pts.map(([x, y]) => `${x},${y}`).join(" ");
+          const tag = tr.kind === "polygon" && pts.length >= 3 ? "polygon" : "polyline";
+          grp.appendChild(svgEl(tag, {
+            points: ptsAttr,
+            fill: tag === "polygon" ? col : "none",
+            "fill-opacity": tag === "polygon" ? "0.14" : "0",
+            stroke: col,
+            "stroke-width": "1.9",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round",
+          }));
+          if (tr.kind !== "freehand") {
+            pts.forEach(([vx, vy]) => {
+              grp.appendChild(svgEl("circle", { cx: vx, cy: vy, r: 2.2 * symScale, fill: col }));
+            });
+          }
+          const midIdx = Math.floor(pts.length / 2);
+          anchorPx = pts.length === 2
+            ? [0.5 * (pts[0][0] + pts[1][0]), 0.5 * (pts[0][1] + pts[1][1])]
+            : pts[midIdx];
+        }
+
+        const displayTxt = (tr.comment || tr.note || tr.label || "").trim();
+        if (displayTxt) {
+          const [lx, ly] = anchorPx;
+          const txt = svgEl("text", {
+            x: lx + 6 * symScale,
+            y: ly - 5 * symScale,
+            fill: "#dc2626",
+            stroke: "#ffffff",
+            "stroke-width": "2.6",
+            "paint-order": "stroke",
+            "font-family": "monospace",
+            "font-size": 8.8 * symScale,
+            "font-weight": "700",
+          });
+          txt.textContent = displayTxt;
+          grp.appendChild(txt);
+        }
+
+        grp.addEventListener("click", (ev) => {
+          if (state.drawTool !== "pan") return;
+          ev.stopPropagation();
+          state.selectedTraceId = tr.id;
+          state.activeTab = "traces";
+          renderUserTracesLayer();
+          renderInspector(sheet);
+        });
+        layer.appendChild(grp);
+      });
+  }
+
+  function renderUserDraftLayer() {
+    const layer = document.getElementById("userDraftLayer");
+    if (!layer) return;
+    layer.innerHTML = "";
+    if (state.drawTool === "pan") return;
+    const sheet = getActiveSheet();
+    if (!sheet) return;
+    const vb = computeStageViewBox(sheet);
+    const symScale = Math.max(0.14, Math.min(1.0, vb.w / 1050));
+
+    const pts = [...state.draftPointsPx];
+    if (state.draftHoverPx) pts.push(state.draftHoverPx);
+
+    if (state.drawTool === "circle" && state.draftPointsPx.length === 1 && state.draftHoverPx) {
+      const [cx, cy] = state.draftPointsPx[0];
+      const [hx, hy] = state.draftHoverPx;
+      const r = Math.hypot(hx - cx, hy - cy);
+      layer.appendChild(svgEl("circle", {
+        cx, cy, r,
+        fill: "#ef4444", "fill-opacity": "0.14",
+        stroke: "#ef4444", "stroke-width": "1.7", "stroke-dasharray": "4,3",
+        "vector-effect": "non-scaling-stroke",
+      }));
+    } else if (pts.length >= 2) {
+      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      layer.appendChild(svgEl("polyline", {
+        points: ptsAttr,
+        fill: "none",
+        stroke: "#ef4444", "stroke-width": "1.7",
+        "stroke-dasharray": state.drawTool === "freehand" ? "none" : "4,3",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "vector-effect": "non-scaling-stroke",
+      }));
+    }
+    if (state.drawTool !== "freehand") {
+      state.draftPointsPx.forEach(([vx, vy], idx) => {
+        layer.appendChild(svgEl("circle", {
+          cx: vx, cy: vy, r: (idx === 0 ? 3.2 : 2.2) * symScale,
+          fill: idx === 0 ? "#facc15" : "#ef4444",
+          stroke: "#111827", "stroke-width": "0.8", "vector-effect": "non-scaling-stroke",
+        }));
+      });
+    }
   }
 
   function setHoveredPrim(primId) {
@@ -682,10 +1090,13 @@
     document.getElementById("cntFacts").textContent = String(facts.length);
     const n3d = det ? (det.has_3d_placement ? 1 : 0) : (sheet.details || []).filter((d) => d.has_3d_placement).length;
     document.getElementById("cnt3d").textContent = String(n3d);
+    const sheetTraces = state.userTraces.filter((t) => t.sheet_id === sheet.sheet_id);
+    const cntTrEl = document.getElementById("cntTraces");
+    if (cntTrEl) cntTrEl.textContent = String(sheetTraces.length);
 
     document.querySelectorAll(".sv-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.activeTab));
     document.querySelectorAll(".sv-tab-body").forEach((el) => el.classList.remove("active"));
-    const tabId = { vectors: "tabVectors", facts: "tabFacts", space3d: "tabSpace3d", review: "tabReview" }[state.activeTab];
+    const tabId = { vectors: "tabVectors", facts: "tabFacts", space3d: "tabSpace3d", traces: "tabTraces", review: "tabReview" }[state.activeTab];
     document.getElementById(tabId).classList.add("active");
 
     // 1. Vectors Tab
@@ -847,7 +1258,150 @@
       updatePreview();
     }
 
-    // 4. Review Tab
+    // 4. Sketch / Clarify User Traces Tab
+    const tBox = document.getElementById("tabTraces");
+    if (tBox) {
+      tBox.innerHTML = "";
+      const actionBar = document.createElement("div");
+      actionBar.className = "sv-trace-actions";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "sv-btn sv-btn-accent";
+      saveBtn.textContent = "Save to Repo";
+      saveBtn.addEventListener("click", () => persistUserTraces());
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "sv-btn";
+      copyBtn.textContent = "Copy JSON";
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(JSON.stringify({ version: 1, traces: state.userTraces }, null, 2));
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy JSON"; }, 1200);
+      });
+
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "sv-btn";
+      dlBtn.textContent = "Download JSON";
+      dlBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ version: 1, traces: state.userTraces }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "user_traces.json";
+        a.click();
+      });
+
+      const clrBtn = document.createElement("button");
+      clrBtn.type = "button";
+      clrBtn.className = "sv-btn";
+      clrBtn.textContent = "Clear Sheet";
+      clrBtn.addEventListener("click", () => {
+        state.userTraces = state.userTraces.filter((t) => t.sheet_id !== sheet.sheet_id);
+        state.selectedTraceId = null;
+        renderUserTracesLayer();
+        renderInspector(sheet);
+        persistUserTraces();
+      });
+
+      const allLbl = document.createElement("label");
+      allLbl.className = "sv-chk";
+      const allChk = document.createElement("input");
+      allChk.type = "checkbox";
+      allChk.checked = state.showAllSheetTraces;
+      allChk.addEventListener("change", () => {
+        state.showAllSheetTraces = allChk.checked;
+        renderInspector(sheet);
+      });
+      allLbl.append(allChk, document.createTextNode("All Sheets"));
+
+      actionBar.append(saveBtn, copyBtn, dlBtn, clrBtn, allLbl);
+      tBox.appendChild(actionBar);
+
+      const shown = state.showAllSheetTraces ? state.userTraces : sheetTraces;
+      if (shown.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "sv-card";
+        empty.innerHTML = `<div class="sv-card-meta">Pick a tool in the <strong>REDLINE</strong> bar (Line, Polygon, Circle, Freehand, or Callout), trace directly on the drawing, and type your comment right on the redline.</div>`;
+        tBox.appendChild(empty);
+      } else {
+        shown.forEach((tr) => {
+          const tSheet = state.bundle.sheets.find((s) => s.sheet_id === tr.sheet_id) || sheet;
+          const m = tr.metrics || computeTraceMetrics(tr, tSheet);
+          const card = document.createElement("div");
+          card.className = `sv-card sv-trace-card ${tr.id === state.selectedTraceId ? "is-highlighted" : ""}`;
+
+          let metricSummary = `${(tr.points_px || []).length} pts px`;
+          if (tr.kind === "circle" && m.diameter_in !== undefined) {
+            metricSummary = `Center (${m.center_ft[0].toFixed(2)}', ${m.center_ft[1].toFixed(2)}') · Dia ${m.diameter_in}" (${(m.radius_ft * 2).toFixed(2)}')`;
+          } else if (m.length_ft !== undefined && (m.points_ft || []).length > 0) {
+            const angStr = (m.segment_angles_deg || []).slice(0, 3).map((a) => `${a}°`).join(", ");
+            metricSummary = `Len ${m.length_ft.toFixed(2)}' (${formatFtTick(m.length_ft)})` + (angStr ? ` · ∠ ${angStr}` : "");
+          }
+          const cmtVal = tr.comment !== undefined ? tr.comment : (tr.note || "");
+
+          card.innerHTML = `
+            <div class="sv-card-hdr">
+              <span class="sv-tag">${tr.kind}</span>
+              <span class="sv-card-meta">${tr.sheet_id}${m.detail_id ? `:${m.detail_id}` : ""}</span>
+              <button type="button" class="sv-btn-sm" data-del-trace="${tr.id}" title="Delete redline">✕</button>
+            </div>
+            <input type="text" class="sv-trace-input" data-trace-comment="${tr.id}" value="${cmtVal.replace(/"/g, "&quot;")}" placeholder="Comment on this redline (shows live on plan)..." />
+            <div class="sv-card-meta">${metricSummary}</div>
+            <textarea class="sv-trace-note" placeholder="Extra detail note for vector analysis...">${tr.note || ""}</textarea>
+          `;
+
+          card.addEventListener("click", (ev) => {
+            if (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA" || ev.target.tagName === "BUTTON") return;
+            state.selectedTraceId = tr.id;
+            if (tr.sheet_id !== sheet.sheet_id) {
+              selectSheet(tr.sheet_id, null, "full");
+              state.activeTab = "traces";
+            } else {
+              renderUserTracesLayer();
+              renderInspector(sheet);
+            }
+          });
+
+          const cmtEl = card.querySelector("[data-trace-comment]");
+          cmtEl.addEventListener("input", (ev) => {
+            tr.comment = ev.target.value;
+            renderUserTracesLayer();
+          });
+          cmtEl.addEventListener("change", (ev) => {
+            tr.comment = ev.target.value;
+            renderUserTracesLayer();
+            persistUserTraces();
+          });
+          cmtEl.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter") {
+              ev.preventDefault();
+              tr.comment = ev.target.value;
+              renderUserTracesLayer();
+              persistUserTraces();
+              cmtEl.blur();
+            }
+          });
+          card.querySelector(".sv-trace-note").addEventListener("change", (ev) => {
+            tr.note = ev.target.value;
+            renderUserTracesLayer();
+            persistUserTraces();
+          });
+          card.querySelector("[data-del-trace]").addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            state.userTraces = state.userTraces.filter((x) => x.id !== tr.id);
+            if (state.selectedTraceId === tr.id) state.selectedTraceId = null;
+            renderUserTracesLayer();
+            renderInspector(sheet);
+            persistUserTraces();
+          });
+          tBox.appendChild(card);
+        });
+      }
+    }
+
+    // 5. Review Tab
     const rBox = document.getElementById("tabReview");
     const rev = getSheetReview(sheet.sheet_id);
     rBox.innerHTML = `
@@ -923,6 +1477,8 @@
     state.selectedPrimId = null;
     state.viewMode = detailId ? viewMode : "full";
     state.wfDraft = null;
+    state.draftPointsPx = [];
+    state.draftHoverPx = null;
     resetPanZoom();
     renderAllPanels();
     renderStage();
@@ -934,6 +1490,8 @@
     state.selectedPrimId = null;
     if (zoomIn) state.viewMode = "detail";
     state.wfDraft = null;
+    state.draftPointsPx = [];
+    state.draftHoverPx = null;
     resetPanZoom();
     renderAllPanels();
     renderStage();
@@ -950,6 +1508,7 @@
   function setupInteractions() {
     const vp = document.getElementById("canvasViewport");
     let dragging = false;
+    let freehandActive = false;
     let startX = 0;
     let startY = 0;
 
@@ -968,25 +1527,133 @@
       };
     }
 
+    function clientToSheetPx(clientX, clientY) {
+      const grp = document.getElementById("stageTransformGroup");
+      const ctm = grp ? grp.getScreenCTM() : null;
+      if (ctm) {
+        const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+        return [pt.x, pt.y];
+      }
+      const sp = clientToSvgPt(clientX, clientY);
+      return [
+        (sp.x - state.panZoom.tx) / state.panZoom.scale,
+        (sp.y - state.panZoom.ty) / state.panZoom.scale,
+      ];
+    }
+
     vp.addEventListener("pointerdown", (ev) => {
-      if (ev.target.closest(".sv-bbox-group") || ev.target.closest(".sv-vec-shape")) return;
+      const panOverride = ev.button === 1 || ev.shiftKey;
+      if (state.drawTool !== "pan" && !panOverride && ev.button === 0) {
+        const sheet = getActiveSheet();
+        if (!sheet) return;
+        const ptPx = clientToSheetPx(ev.clientX, ev.clientY);
+        if (state.drawTool === "freehand") {
+          freehandActive = true;
+          state.draftPointsPx = [ptPx];
+          state.draftHoverPx = ptPx;
+          renderUserDraftLayer();
+        } else if (state.drawTool === "circle" || state.drawTool === "callout") {
+          if (state.draftPointsPx.length === 0) {
+            state.draftPointsPx = [ptPx];
+            state.draftHoverPx = ptPx;
+            renderUserDraftLayer();
+          } else {
+            addCommittedUserTrace(state.drawTool, [state.draftPointsPx[0], ptPx]);
+          }
+        } else if (state.drawTool === "polyline" || state.drawTool === "polygon") {
+          if (state.drawTool === "polygon" && state.draftPointsPx.length >= 3) {
+            const p0 = state.draftPointsPx[0];
+            const distScreenPx = Math.hypot(ptPx[0] - p0[0], ptPx[1] - p0[1]) * state.panZoom.scale;
+            if (distScreenPx < 6) {
+              addCommittedUserTrace("polygon", state.draftPointsPx);
+              return;
+            }
+          }
+          state.draftPointsPx.push(ptPx);
+          state.draftHoverPx = ptPx;
+          renderUserDraftLayer();
+        }
+        return;
+      }
+
+      if (ev.target.closest(".sv-bbox-group") || ev.target.closest(".sv-vec-shape") || ev.target.closest(".sv-user-shape")) return;
       dragging = true;
       startX = ev.clientX;
       startY = ev.clientY;
     });
 
-    window.addEventListener("pointermove", (ev) => {
-      if (!dragging) return;
-      const p0 = clientToSvgPt(startX, startY);
-      const p1 = clientToSvgPt(ev.clientX, ev.clientY);
-      startX = ev.clientX;
-      startY = ev.clientY;
-      state.panZoom.tx += p1.x - p0.x;
-      state.panZoom.ty += p1.y - p0.y;
-      updateTransformGroup();
+    vp.addEventListener("dblclick", (ev) => {
+      if (state.drawTool === "polyline" && state.draftPointsPx.length >= 2) {
+        ev.preventDefault();
+        addCommittedUserTrace("polyline", state.draftPointsPx);
+      } else if (state.drawTool === "polygon" && state.draftPointsPx.length >= 3) {
+        ev.preventDefault();
+        addCommittedUserTrace("polygon", state.draftPointsPx);
+      }
     });
 
-    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointermove", (ev) => {
+      if (dragging) {
+        const p0 = clientToSvgPt(startX, startY);
+        const p1 = clientToSvgPt(ev.clientX, ev.clientY);
+        startX = ev.clientX;
+        startY = ev.clientY;
+        state.panZoom.tx += p1.x - p0.x;
+        state.panZoom.ty += p1.y - p0.y;
+        updateTransformGroup();
+        return;
+      }
+      if (freehandActive) {
+        const ptPx = clientToSheetPx(ev.clientX, ev.clientY);
+        const prev = state.draftPointsPx[state.draftPointsPx.length - 1];
+        if (!prev || Math.hypot(ptPx[0] - prev[0], ptPx[1] - prev[1]) >= 2.5) {
+          state.draftPointsPx.push(ptPx);
+          state.draftHoverPx = ptPx;
+          renderUserDraftLayer();
+        }
+        return;
+      }
+      if (state.drawTool !== "pan") {
+        const ptPx = clientToSheetPx(ev.clientX, ev.clientY);
+        state.draftHoverPx = ptPx;
+        if (state.draftPointsPx.length > 0) renderUserDraftLayer();
+
+        const sheet = getActiveSheet();
+        const det = resolveDetailForPx(sheet, ptPx);
+        const ptFt = det ? sheetPxToFt(ptPx, det) : null;
+        let hudTxt = `px (${ptPx[0].toFixed(1)}, ${ptPx[1].toFixed(1)})`;
+        if (ptFt) hudTxt += ` · ft (${ptFt[0].toFixed(2)}', ${ptFt[1].toFixed(2)}')`;
+        if (state.draftPointsPx.length > 0 && det) {
+          const pPrev = state.draftPointsPx[state.draftPointsPx.length - 1];
+          const prevFt = sheetPxToFt(pPrev, det);
+          if (prevFt && ptFt) {
+            const dFt = Math.hypot(ptFt[0] - prevFt[0], ptFt[1] - prevFt[1]);
+            const ang = (Math.atan2(ptFt[1] - prevFt[1], ptFt[0] - prevFt[0]) * 180) / Math.PI;
+            if (state.drawTool === "circle") {
+              hudTxt += ` · Dia ${(dFt * 24).toFixed(1)}" (${(dFt * 2).toFixed(2)}')`;
+            } else {
+              hudTxt += ` · Seg ${formatFtTick(dFt)} (${dFt.toFixed(2)}') @ ${ang.toFixed(1)}°`;
+            }
+          }
+        }
+        const hud = document.getElementById("stageHud");
+        if (hud) hud.textContent = hudTxt;
+      }
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+      if (freehandActive) {
+        freehandActive = false;
+        if (state.draftPointsPx.length >= 2) {
+          addCommittedUserTrace("freehand", state.draftPointsPx);
+        } else {
+          state.draftPointsPx = [];
+          state.draftHoverPx = null;
+          renderUserDraftLayer();
+        }
+      }
+    });
 
     vp.addEventListener("wheel", (ev) => {
       ev.preventDefault();
@@ -1085,9 +1752,35 @@
 
     window.addEventListener("keydown", (ev) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-      if (ev.key === "[" || ev.key === "ArrowLeft" || ev.key === "h") stepSheet(-1);
+      if (ev.key === "1") setDrawTool("pan");
+      else if (ev.key === "2") setDrawTool("polyline");
+      else if (ev.key === "3") setDrawTool("polygon");
+      else if (ev.key === "4") setDrawTool("circle");
+      else if (ev.key === "5") setDrawTool("freehand");
+      else if (ev.key === "6") setDrawTool("callout");
+      else if (ev.key === "Enter" && state.drawTool !== "pan") {
+        if (state.drawTool === "polyline" && state.draftPointsPx.length >= 2) {
+          addCommittedUserTrace("polyline", state.draftPointsPx);
+        } else if (state.drawTool === "polygon" && state.draftPointsPx.length >= 3) {
+          addCommittedUserTrace("polygon", state.draftPointsPx);
+        }
+      } else if (ev.key === "Backspace" && state.drawTool !== "pan" && state.draftPointsPx.length > 0) {
+        ev.preventDefault();
+        state.draftPointsPx.pop();
+        renderUserDraftLayer();
+      } else if (ev.key === "[" || ev.key === "ArrowLeft" || ev.key === "h") stepSheet(-1);
       else if (ev.key === "]" || ev.key === "ArrowRight" || ev.key === "l") stepSheet(1);
       else if (ev.key === "Escape") {
+        if (state.drawTool !== "pan") {
+          if (state.draftPointsPx.length > 0) {
+            state.draftPointsPx = [];
+            state.draftHoverPx = null;
+            renderUserDraftLayer();
+          } else {
+            setDrawTool("pan");
+          }
+          return;
+        }
         state.viewMode = "full";
         resetPanZoom();
         renderAllPanels();
@@ -1120,9 +1813,11 @@
     applyFilterList();
     renderMaterialBar();
     renderKindBar();
+    renderTraceToolBar();
     setupInteractions();
     renderAllPanels();
     renderStage();
+    syncTracesFromRepo();
   }
 
   boot().catch((err) => {

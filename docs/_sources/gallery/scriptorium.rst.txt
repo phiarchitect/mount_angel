@@ -37,7 +37,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 299 (76 calibrated)
-- **Constructive Vector Primitives:** 1123
+- **Constructive Vector Primitives:** 1156
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -56,7 +56,7 @@ Primary drawing-vs-model refinements logged from the 47-sheet Scriptorium audit:
 
 - **REC-01 (HIGH)** — Replace the 3-column canopy approximation with the exact 17'-0" E-W x 16'-6" N-S 2x2 grid of 5"Ø extra-strong steel pipe columns framed by twin 8C18.75 girders, 8C8.5 joists @ 2'-9" O.C., and 10C15.3 perimeter fascia channels. *(Sources: ``49-s18:A1_B1_CANOPY/S18``, ``28-a27:CANOPY_RCP/A27``)*
 - **REC-02 (HIGH)** — Reconcile curved daylight scoop truss chord spring/peak (+8'-4" steel rise), +10" upward north eave step-up on 8WF17 rafters to 21WF96 edge beam, radial 3-1/2" fir ceiling expansion battens @ WP3, and 2'-0"x4'-0" acoustic tile joints. *(Sources: ``10-a10:PLAN/A10``, ``10-a10:19/A10``, ``18-a18:4/A18``, ``48-s17:D/S17``, ``48-s17:G/S17``)*
-- **REC-03 (HIGH)** — Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles spanning 5'-4" C/C twin 18"Ø interior columns (D/S16). *(Sources: ``45-s14:F/S14``, ``45-s14:HC_B_D/S14``, ``47-s16:D_S16/S16``)*
+- **REC-03 (HIGH)** — Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles spanning 5'-0" C/C twin 18"Ø interior columns (D/S16). *(Sources: ``45-s14:F/S14``, ``45-s14:HC_B_D/S14``, ``47-s16:D_S16/S16``)*
 - **REC-04 (MEDIUM)** — Model the Auditorium 24x angled laminated birch wall baffles (7'-11 1/4" high), suspended curved birch acoustic ceiling baffle ribs, and rear projection booth glazing. *(Sources: ``27-a26:PLAN/A26``, ``27-a26:SECT_CC/A26``, ``10-a10:RCP_AUD/A10``)*
 - **REC-05 (MEDIUM)** — Align L1/L2 radial bookstack ranges to exact 4'-6" O.C. spacing (4'-0" aisles, 7'-6" tall birch stacks), peripheral study carrel desks, and Periodical Lounge seating. *(Sources: ``29-f1:PLAN/F1``, ``30-f2:PLAN/F2``, ``31-f3:PLAN/F3``)*
 
@@ -329,7 +329,7 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    .. figure:: /_static/scriptorium/proofs/45-s14_proof.png
       :alt: Sheet 45-s14 — H-COLUMN DETAILS (6 viewports, 5 facts)
 
-      ``45-s14`` — H-COLUMN DETAILS · **6 viewports** (1 calibrated) · **31 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/45-s14>`
+      ``45-s14`` — H-COLUMN DETAILS · **6 viewports** (1 calibrated) · **64 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/45-s14>`
 
    .. figure:: /_static/scriptorium/proofs/46-s15_proof.png
       :alt: Sheet 46-s15 — COLUMN & MISCELLANEOUS DETAILS (6 viewports, 5 facts)

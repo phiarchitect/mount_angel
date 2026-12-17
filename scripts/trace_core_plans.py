@@ -17,7 +17,9 @@ from phiarchitect.mountangel.vectors import (
     AaltoGeometry as G,
 )
 from phiarchitect.mountangel.vectors import (
+    _line_intersect_2d,
     arc_pts,
+    ft,
     get_faceted_curtain_bays_ft,
     get_h_pier_polygons_ft,
     get_l1_inner_pentagon_ft,
@@ -1194,19 +1196,82 @@ def build_08_a8(record: dict[str, Any]) -> None:
     record["primitives"] = tb.items
 
 
+def _col_a_corner_poly_rel(level: int) -> list[tuple[float, float]]:
+    """Corner Wall @ WP #4 (COL_A_WP4/S14) in feet relative to WP #4 across Roof (4), L3 (3), L2 (2), and L1 (1)."""
+    ra = math.radians(G.RAY_A_DEG - 180.0)
+    ux, uy = math.cos(ra), math.sin(ra)
+    nx, ny = uy, -ux
+    b1 = math.atan2(G.WP5[1] - G.WP4[1], G.WP5[0] - G.WP4[0])
+    bx, by = math.cos(b1), math.sin(b1)
+    jx, jy = 10.10 * ux, 10.10 * uy
+    t = ft(0, 8) if level >= 3 else (ft(0, 10) if level == 2 else ft(1, 0))
+    t_s = ft(0, 10) if level >= 3 else ft(1, 0)
+    stub_s = 2.8 if level >= 4 else 3.2
+    if level == 1:
+        d_step = ft(5, 11)
+        p0 = (d_step * ux, d_step * uy)
+        bnx, bny = by, -bx
+        p_b_top_out = (p0[0] + 5.5 * bx, p0[1] + 5.5 * by)
+        p_b_top_in = (p_b_top_out[0] + t * bnx, p_b_top_out[1] + t * bny)
+        p_b_junc = _line_intersect_2d(p_b_top_in, (p_b_top_in[0] - 10.0 * bx, p_b_top_in[1] - 10.0 * by), (0.0, 0.0), (jx, jy))
+        p_j_out = (jx, jy)
+        p_j_in = _line_intersect_2d((p0[0] + t * nx, p0[1] + t * ny), (jx + t * nx, jy + t * ny), (jx - t_s, jy), (jx - t_s, jy - 10.0))
+        p_s_out = (jx, jy - stub_s)
+        p_s_in = (jx - t_s, jy - stub_s)
+        p_sw = _line_intersect_2d(p0, p_b_top_out, (p0[0] + t * nx, p0[1] + t * ny), (jx + t * nx, jy + t * ny))
+        return [p_b_top_out, p_b_top_in, p_b_junc, p_j_out, p_s_out, p_s_in, p_j_in, p_sw]
+    p_tip_out = (0.0, 0.0)
+    p_tip_in = _line_intersect_2d((0.0, 0.0), (-bx, -by), (t * nx, t * ny), (jx + t * nx, jy + t * ny))
+    p_j_out = (jx, jy)
+    p_j_in = _line_intersect_2d((t * nx, t * ny), (jx + t * nx, jy + t * ny), (jx - t_s, jy), (jx - t_s, jy - 10.0))
+    p_s_out = (jx, jy - stub_s)
+    p_s_in = (jx - t_s, jy - stub_s)
+    return [p_tip_out, p_j_out, p_s_out, p_s_in, p_j_in, p_tip_in]
+
+
+def _col_e_corner_poly_rel(level: int) -> list[tuple[float, float]]:
+    """Corner Wall @ WP #10 (COL_E_WP10/S14) in feet relative to WP #10 across Roof (4), L3 (3), L2 (2), and L1 (1)."""
+    re = math.radians(G.RAY_E_DEG - 180.0)
+    ux, uy = math.cos(re), math.sin(re)
+    nx, ny = uy, -ux
+    b4 = math.atan2(G.WP9[1] - G.WP10[1], G.WP9[0] - G.WP10[0])
+    bx, by = math.cos(b4), math.sin(b4)
+    t = ft(0, 8) if level >= 3 else (ft(0, 10) if level == 2 else ft(1, 0))
+    if level == 1:
+        d_step = ft(7, 4)
+        p0 = (d_step * ux, d_step * uy)
+        p1 = ((d_step + 5.6) * ux, (d_step + 5.6) * uy)
+        bnx, bny = -by, bx
+        p_ret_out = (p0[0] + 1.4 * bx, p0[1] + 1.4 * by)
+        p_ret_in = (p_ret_out[0] + t * bnx, p_ret_out[1] + t * bny)
+        p_j_in = _line_intersect_2d(p_ret_in, (p_ret_in[0] - 10.0 * bx, p_ret_in[1] - 10.0 * by), (p0[0] + t * nx, p0[1] + t * ny), (p1[0] + t * nx, p1[1] + t * ny))
+        p_e_in = (p1[0] + t * nx, p1[1] + t * ny)
+        return [p_ret_out, p0, p1, p_e_in, p_j_in, p_ret_in]
+    p0 = (0.0, 0.0)
+    p1 = (13.0 * ux, 13.0 * uy)
+    p0_in = _line_intersect_2d((0.0, 0.0), (bx, by), (t * nx, t * ny), (p1[0] + t * nx, p1[1] + t * ny))
+    p1_in = (p1[0] + t * nx, p1[1] + t * ny)
+    return [p0, p1, p1_in, p0_in]
+
+
 def build_45_s14(record: dict[str, Any]) -> None:
-    """Calibrate and trace 1/4\"=1'-0\" H-Column details HCOL_B/C/D on Sheet 45-s14."""
-    detail_specs = [
-        ("HCOL_B_WP5/S14", 0, "b", G.WP5, "WP5", G.RAY_B_DEG, [276.8, 152.4], 6.655, -0.35, -20.25, -40.20),
-        ("HCOL_C_WP67/S14", 1, "c", G.WP6, "WP6", G.RAY_C_DEG, [484.8, 142.2], 6.647, -0.35, -20.90, -40.65),
-        ("HCOL_D_WP89/S14", 2, "d", G.WP8, "WP8", G.RAY_D_DEG, [693.1, 143.0], 6.45, -0.45, -21.00, -41.75),
-    ]
+    """Calibrate and trace all 20 plan sections across Columns A–E on Sheet 45-s14."""
     det_by_id = {d["detail_id"]: d for d in record["details"]}
+    if "COL_E_WP10/S14" in det_by_id:
+        det_by_id["COL_E_WP10/S14"]["bbox_px"] = [744, 0, 898, 560]
+    if "F/S14" in det_by_id:
+        det_by_id["F/S14"]["bbox_px"] = [900, 0, 1066, 560]
+
+    hcol_specs = [
+        ("HCOL_B_WP5/S14", 0, "b", G.WP5, "WP5", G.RAY_B_DEG, [276.8, 152.4], 6.655, -0.35, +20.25, -20.25, -40.20),
+        ("HCOL_C_WP67/S14", 1, "c", G.WP6, "WP6", G.RAY_C_DEG, [484.8, 142.2], 6.647, -0.35, +20.25, -20.90, -40.65),
+        ("HCOL_D_WP89/S14", 2, "d", G.WP8, "WP8", G.RAY_D_DEG, [693.1, 143.0], 6.45, -0.45, +20.80, -21.00, -41.75),
+    ]
     new_prims: list[dict[str, Any]] = [
         p for p in record.get("primitives", []) if p.get("detail_id") == "F/S14"
     ]
 
-    for did, idx, tag, wp, wp_lbl, ray_deg, origin_px, sc_ft, rot_deg, dy_l2, dy_l1 in detail_specs:
+    for did, idx, tag, wp, wp_lbl, ray_deg, origin_px, sc_ft, rot_deg, dy_roof, dy_l2, dy_l1 in hcol_specs:
         det = det_by_id[did]
         det["px_per_ft_x"] = sc_ft
         det["px_per_ft_y"] = sc_ft
@@ -1216,15 +1281,16 @@ def build_45_s14(record: dict[str, Any]) -> None:
 
         rot_rad = math.radians(rot_deg)
         tb = TraceBuilder(f"s14{tag}", did)
-        for row_tag, lvl, dy in [("l3", 3, 0.0), ("l2", 2, dy_l2), ("l1", 1, dy_l1)]:
+        for row_tag, lvl, dy in [("roof", 4, dy_roof), ("l3", 3, 0.0), ("l2", 2, dy_l2), ("l1", 1, dy_l1)]:
             dx_row = dy * math.sin(rot_rad)
             dy_row = dy * math.cos(rot_rad)
             poly = get_h_pier_polygons_ft(level=lvl)[idx]
             rel_poly = _pts_r([(p[0] - wp[0] + dx_row, p[1] - wp[1] + dy_row) for p in poly])
+            lvl_lbl = "Roof" if lvl == 4 else f"Level {lvl}"
             tb.wall_poly(
                 f"hcol-{tag}-{row_tag}",
                 rel_poly,
-                f"45-s14 H-Column {tag.upper()} Level {lvl} section",
+                f"45-s14 H-Column {tag.upper()} {lvl_lbl} section",
                 mat=MAT_CONC,
                 kind="h_column",
                 thick_in=14.0,
@@ -1244,6 +1310,57 @@ def build_45_s14(record: dict[str, Any]) -> None:
                 _pts_r([(dx_row, dy_row), r_end]),
                 ingetrazo_layer="L-ANNO-REGL",
                 notes=f"Ray {tag.upper()} to WP #3",
+            )
+        new_prims.extend(tb.items)
+
+    corner_specs = [
+        (
+            "COL_A_WP4/S14", "a", "cola", "WP4", G.RAY_A_DEG - 180.0, 12.0,
+            [103.5, 183.5], 6.65, -0.35, +20.20, -20.55, -40.70, _col_a_corner_poly_rel, "Ray A to WP #2",
+        ),
+        (
+            "COL_E_WP10/S14", "e", "cole", "WP10", G.RAY_E_DEG - 180.0, 14.5,
+            [885.5, 162.5], 6.45, -0.35, +20.90, -21.20, -42.50, _col_e_corner_poly_rel, "Ray E to WP #2",
+        ),
+    ]
+    for did, tag, poly_pref, wp_lbl, ray_in_deg, ray_len, origin_px, sc_ft, rot_deg, dy_roof, dy_l2, dy_l1, poly_fn, ray_note in corner_specs:
+        det = det_by_id[did]
+        det["px_per_ft_x"] = sc_ft
+        det["px_per_ft_y"] = sc_ft
+        det["origin_px"] = origin_px
+        det["rot_deg"] = rot_deg
+        det["status"] = "traced"
+
+        rot_rad = math.radians(rot_deg)
+        tb = TraceBuilder(f"s14{tag}", did)
+        for row_tag, lvl, dy in [("roof", 4, dy_roof), ("l3", 3, 0.0), ("l2", 2, dy_l2), ("l1", 1, dy_l1)]:
+            dx_row = dy * math.sin(rot_rad)
+            dy_row = dy * math.cos(rot_rad)
+            rel_poly = _pts_r([(p[0] + dx_row, p[1] + dy_row) for p in poly_fn(lvl)])
+            lvl_lbl = "Roof" if lvl == 4 else f"Level {lvl}"
+            tb.wall_poly(
+                f"{poly_pref}-{row_tag}",
+                rel_poly,
+                f"45-s14 Corner Wall @ {wp_lbl} {lvl_lbl} section",
+                mat=MAT_CONC,
+                kind="structural_wall",
+                thick_in=10.0,
+            )
+            tb.add(
+                f"wp-{tag}-{row_tag}",
+                "working_point",
+                [[_r(dx_row), _r(dy_row)]],
+                ingetrazo_layer="L-ANNO-WP",
+                notes=f"{wp_lbl} ({row_tag.upper()})",
+                label=wp_lbl if row_tag == "l3" else None,
+            )
+            r_end = polar_pt((dx_row, dy_row), ray_len, ray_in_deg)
+            tb.add(
+                f"ray-{tag}-{row_tag}",
+                "regulating_ray",
+                _pts_r([(dx_row, dy_row), r_end]),
+                ingetrazo_layer="L-ANNO-REGL",
+                notes=ray_note,
             )
         new_prims.extend(tb.items)
 

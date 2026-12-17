@@ -6,8 +6,8 @@
   <title>Architectural Scriptorium Viewer — Mount Angel Abbey Library &bull; phi ARCHITECT</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="suite.css?v=20261217" />
-  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261217" />
+  <link rel="stylesheet" href="suite.css?v=20261217c" />
+  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261217c" />
 </head>
 <body class="sv-body">
   <header class="suite-header">
@@ -108,6 +108,7 @@
 
       <div class="sv-material-bar" id="materialFilterBar"></div>
       <div class="sv-material-bar sv-kind-bar" id="kindFilterBar"></div>
+      <div class="sv-material-bar sv-trace-bar" id="traceToolBar"></div>
 
       <div class="sv-canvas-viewport" id="canvasViewport">
         <svg id="stageSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -116,6 +117,8 @@
             <g id="imperialGridLayer"></g>
             <g id="detailBoxesLayer"></g>
             <g id="semanticVectorsLayer"></g>
+            <g id="userTracesLayer"></g>
+            <g id="userDraftLayer"></g>
             <g id="originMarkerLayer"></g>
           </g>
         </svg>
@@ -123,22 +126,24 @@
       </div>
     </section>
 
-    <!-- Right Inspector: Vectors / Facts / 3D Space / Review -->
+    <!-- Right Inspector: Vectors / Facts / 3D Space / Sketch / Review -->
     <aside class="sv-inspector">
       <div class="sv-tabs" id="inspectorTabs">
         <button type="button" class="sv-tab active" data-tab="vectors">Vectors <span class="sv-cnt" id="cntVectors">0</span></button>
         <button type="button" class="sv-tab" data-tab="facts">Facts <span class="sv-cnt" id="cntFacts">0</span></button>
-        <button type="button" class="sv-tab" data-tab="space3d">3D Space <span class="sv-cnt" id="cnt3d">0</span></button>
+        <button type="button" class="sv-tab" data-tab="space3d">3D <span class="sv-cnt" id="cnt3d">0</span></button>
+        <button type="button" class="sv-tab" data-tab="traces">Redline <span class="sv-cnt" id="cntTraces">0</span></button>
         <button type="button" class="sv-tab" data-tab="review">Review</button>
       </div>
 
       <div class="sv-tab-body active" id="tabVectors"></div>
       <div class="sv-tab-body" id="tabFacts"></div>
       <div class="sv-tab-body" id="tabSpace3d"></div>
+      <div class="sv-tab-body" id="tabTraces"></div>
       <div class="sv-tab-body" id="tabReview"></div>
     </aside>
   </main>
 
-  <script src="scriptorium-viewer.js?v=20261217"></script>
+  <script src="scriptorium-viewer.js?v=20261217c"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ FABRICA_PARAMS_PATH = REPO_ROOT / "drawings" / "fabrica_parameters.json"
 AUDIT_REPORT_PATH = REPO_ROOT / "drawings" / "audit_report.json"
 
 ARCH_DATUM_EL_FT = 128.5
-PAIR_COL_OFFSET_FT = 5.0 + 4.0 / 12.0
+PAIR_COL_OFFSET_FT = 5.0
 
 
 def _resolve_numeric_binding(
@@ -143,7 +143,7 @@ def _model_reconciliation_queue() -> list[dict[str, Any]]:
             "summary": (
                 "Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, "
                 "the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles "
-                "spanning 5'-4\" C/C twin 18\"Ø interior columns (D/S16)."
+                "spanning 5'-0\" C/C twin 18\"Ø interior columns (D/S16)."
             ),
         },
         {
