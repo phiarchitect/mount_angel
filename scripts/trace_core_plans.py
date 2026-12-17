@@ -34,6 +34,7 @@ SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 
 MAT_CONC = "concrete_board_formed"
 MAT_BRICK = "brick_fired_clay"
+MAT_STEEL = "steel_a36"
 MAT_GLASS = "glass_architectural"
 MAT_GYPSUM = "clt_plywood_laminated"
 MAT_CASEWORK = "timber_douglas_fir"
@@ -1654,6 +1655,420 @@ def build_02_a2(record: dict[str, Any]) -> None:
     record["primitives"] = tb.items
 
 
+def _ray_wp3a_r(ray_deg: float, r_wp3a_ft: float) -> tuple[float, float]:
+    """Point along radial axis from WP #3 at distance ``r_wp3a_ft`` from WP #3A."""
+    rad = math.radians(ray_deg)
+    ux, uy = math.cos(rad), math.sin(rad)
+    dx, dy = -G.WP3A[0], -G.WP3A[1]
+    b = 2.0 * (ux * dx + uy * dy)
+    c = dx * dx + dy * dy - r_wp3a_ft * r_wp3a_ft
+    disc = max(0.0, b * b - 4.0 * c)
+    t = 0.5 * (-b + math.sqrt(disc))
+    return (t * ux, t * uy)
+
+
+def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
+    """Emit Level 2 or Level 3 polygonal concrete girders & radial T-beams across Bays 1–4."""
+    bays = get_faceted_curtain_bays_ft()
+    # Edge girders along North Bays 1–4 + West/East flank walls
+    for b_idx, (p0, p1) in enumerate(bays, start=1):
+        tb.wall_poly(
+            f"edge-girder-b{b_idx}",
+            thick_wall_poly(p0, p1, 0.9, offset_ratio=-0.5),
+            f"Level {level} North Perimeter Edge Girder Bay #{b_idx}",
+            mat=MAT_CONC,
+            kind="structural_member",
+            thick_in=11.0,
+        )
+    tb.wall_poly("edge-girder-w", thick_wall_poly(G.PT_A, G.PT_A_INNER_JUNC, 0.9, offset_ratio=-0.5), f"Level {level} West Edge Girder", mat=MAT_CONC, kind="structural_member", thick_in=11.0)
+    tb.wall_poly("edge-girder-e", thick_wall_poly(G.PT_LOUNGE_JUNC, G.PT_E, 0.9, offset_ratio=-0.5), f"Level {level} East Diagonal Edge Girder", mat=MAT_CONC, kind="structural_member", thick_in=11.0)
+
+    # Intermediate polygonal girder ring through South_W1, Paired Cols B/C/D, and SE node (60.0, 44.5)
+    p_sw1 = G.WELL_COLS_FT["South_W1"]
+    p_bl, p_br = G.PAIRED_COLS_FT["Pair_B_L"], G.PAIRED_COLS_FT["Pair_B_R"]
+    p_cl, p_cr = G.PAIRED_COLS_FT["Pair_C_L"], G.PAIRED_COLS_FT["Pair_C_R"]
+    p_dl, p_dr = G.PAIRED_COLS_FT["Pair_D_L"], G.PAIRED_COLS_FT["Pair_D_R"]
+    p_se = (60.0, 44.5)
+    mid_ring_spans = [
+        ("g-mid-1", p_sw1, p_bl),
+        ("g-mid-saddle-b", p_bl, p_br),
+        ("g-mid-2", p_br, p_cl),
+        ("g-mid-saddle-c", p_cl, p_cr),
+        ("g-mid-3", p_cr, p_dl),
+        ("g-mid-saddle-d", p_dl, p_dr),
+        ("g-mid-4", p_dr, p_se),
+    ]
+    for slug, g0, g1 in mid_ring_spans:
+        tb.wall_poly(slug, thick_wall_poly(g0, g1, 1.15), f"Level {level} Intermediate Concrete Girder {slug}", mat=MAT_CONC, kind="structural_member", thick_in=14.0)
+
+    # Radial T-beams across Bays 1–4 outer zone + middle zone
+    w_pts = [
+        G.WELL_COLS_FT["Well_W_South"],
+        G.WELL_COLS_FT["Well_1_WNW"],
+        G.WELL_COLS_FT["Well_2_NNW"],
+        G.WELL_COLS_FT["Well_3_NNE"],
+        G.WELL_COLS_FT["Well_4_ENE"],
+    ]
+    for idx in range(len(w_pts) - 1):
+        tb.wall_poly(
+            f"g-well-{idx+1}",
+            thick_wall_poly(w_pts[idx], w_pts[idx + 1], 1.1),
+            f"Level {level} Inner Well Polygonal Concrete Girder #{idx+1}",
+            mat=MAT_CONC,
+            kind="structural_member",
+            thick_in=13.0,
+        )
+
+    outer_spans = [
+        (p_sw1, p_bl, G.PT_A, bays[0][1]),
+        (p_br, p_cl, bays[1][0], bays[1][1]),
+        (p_cr, p_dl, bays[2][0], bays[2][1]),
+        (p_dr, p_se, bays[3][0], G.PT_E),
+    ]
+    bm_idx = 0
+    for (i0, i1, o0, o1) in outer_spans:
+        for k in range(1, 5):
+            t = k / 5.0
+            a = (i0[0] + t * (i1[0] - i0[0]), i0[1] + t * (i1[1] - i0[1]))
+            b = (o0[0] + t * (o1[0] - o0[0]), o0[1] + t * (o1[1] - o0[1]))
+            bm_idx += 1
+            tb.wall_poly(f"bm-outer-{bm_idx:02d}", thick_wall_poly(a, b, 0.72), f"Level {level} Outer Fan Concrete T-Beam #{bm_idx}", mat=MAT_CONC, kind="structural_member", thick_in=9.0)
+
+    mid_spans = [
+        (w_pts[0], w_pts[1], p_sw1, p_bl),
+        (w_pts[1], w_pts[2], p_br, p_cl),
+        (w_pts[2], w_pts[3], p_cr, p_dl),
+        (w_pts[3], w_pts[4], p_dr, p_se),
+    ]
+    mid_idx = 0
+    for (i0, i1, o0, o1) in mid_spans:
+        for k in range(1, 3):
+            t = k / 3.0
+            a = (i0[0] + t * (i1[0] - i0[0]), i0[1] + t * (i1[1] - i0[1]))
+            b = (o0[0] + t * (o1[0] - o0[0]), o0[1] + t * (o1[1] - o0[1]))
+            mid_idx += 1
+            tb.wall_poly(f"bm-mid-{mid_idx:02d}", thick_wall_poly(a, b, 0.68), f"Level {level} Middle Fan Concrete Beam #{mid_idx}", mat=MAT_CONC, kind="structural_member", thick_in=8.0)
+
+
+def build_07_a7(record: dict[str, Any]) -> None:
+    """Calibrate and trace Architectural Roof Plan 07-a7."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/A7":
+            det["bbox_px"] = [182, 116, 862, 635]
+            det["origin_px"] = [622.6, 419.4]
+            det["px_per_ft_x"] = 3.374
+            det["px_per_ft_y"] = 3.354
+            det["rot_deg"] = 0.0
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/A7", 3.374, 3.354)
+
+    tb = TraceBuilder("a7", "PLAN/A7")
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=100.0, include_all_wps=True)
+    tb.add("sec-aa", "section_cut", _pts_r([(-14.0, 98.0), (-14.0, -64.0)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut A-A (Roof)", label="A-A")
+    tb.add("sec-bb", "section_cut", _pts_r([(-134.0, -24.5), (67.0, -24.5)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut B-B (Roof)", label="B-B")
+
+    # Roof H-Column parapet U-channels & 5" brick veneer wraps
+    for idx, poly in enumerate(get_h_pier_polygons_ft(level=4), start=1):
+        tb.wall_poly(f"h-col-{idx}", poly, f"Roof Parapet H-Column U-Channel #{idx}", mat=MAT_CONC, kind="h_column", thick_in=8.0)
+    for idx, bpoly in enumerate(get_h_pier_brick_veneer_polygons_ft(), start=1):
+        tb.wall_poly(f"h-col-brick-{idx}", bpoly, f"Roof H-Column #{idx} 5\" Brick Veneer Wrap", mat=MAT_BRICK, kind="structural_wall", thick_in=5.0)
+
+    # Full Roof Parapet Perimeter (North faceted bays + South/West/East stepped envelope)
+    for b_idx, (p0, p1) in enumerate(get_faceted_curtain_bays_ft(), start=1):
+        tb.wall_poly(f"north-parapet-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.10), f"North Roof Parapet Bay #{b_idx}", mat=MAT_BRICK, thick_in=12.5)
+
+    V = VERTICAL_STACK
+    perim_segs = [
+        ("parapet-w-ret", G.PT_A, G.PT_A_INNER_JUNC),
+        ("parapet-w-g6", G.PT_A_INNER_JUNC, (V["x_west_wing"] - 1.0, 0.0)),
+        ("parapet-w-west", (V["x_west_wing"], 0.0), (V["x_west_wing"], V["y_grid3_wall"])),
+        ("parapet-w-g3", (V["x_west_wing"], V["y_grid3_wall"]), (V["x_south_step"], V["y_grid3_wall"])),
+        ("parapet-s-step", (V["x_south_step"], V["y_grid3_wall"]), (V["x_south_step"], V["y_grid2_wall"])),
+        ("parapet-s-g2", (V["x_south_step"], V["y_grid2_wall"]), (17.5, V["y_grid2_wall"])),
+        ("parapet-aud-sw", (17.5, V["y_grid2_wall"]), (19.17, V["y_grid1_wall"])),
+        ("parapet-aud-g1", (19.17, V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid1_wall"])),
+        ("parapet-aud-e", (V["x_aud_e"], V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid5_wall"])),
+        ("parapet-e-g5", (V["x_aud_e"], V["y_grid5_wall"]), (V["x_lounge_e"], V["y_grid5_wall"])),
+        ("parapet-lounge-e", (V["x_lounge_e"], V["y_grid5_wall"]), G.PT_LOUNGE_JUNC),
+        ("parapet-se-diag", G.PT_LOUNGE_JUNC, G.PT_E),
+    ]
+    for slug, p0, p1 in perim_segs:
+        tb.wall_poly(slug, thick_wall_poly(p0, p1, 1.0), f"Roof Parapet {slug}", mat=MAT_BRICK, thick_in=12.0)
+
+    # Curved North Daylight Scoop Monitor & Radial Glazing Mullions along exact roof curb radii
+    for r_ft, name in ((G.R_SCOOP_COPPER_IN, "scoop-copper-in"), (G.R_SCOOP_RIDGE, "scoop-ridge"), (G.R_SCOOP_CURB_TOE, "scoop-curb-toe")):
+        tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, 18.0, 162.0, steps=36)), ingetrazo_layer="L-WELL-ARC", notes=f"Daylight Scoop Roof Curb R={r_ft:.2f}'")
+    for m_i in range(13):
+        ang = 18.0 + (162.0 - 18.0) * (m_i / 12.0)
+        q0 = polar_pt(G.WP3A, G.R_SCOOP_RIDGE, ang)
+        q1 = polar_pt(G.WP3A, G.R_SCOOP_CURB_TOE, ang)
+        tb.add(f"scoop-mullion-{m_i+1:02d}", "curtain_glazing", _pts_r([q0, q1]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="Daylight Scoop Skylight Glazing Mullion")
+
+    # 14 Conical Dome Skylights & 3 Fan Roof Exhaust Fans
+    for s_i, (cx, cy, rad) in enumerate(G.CONICAL_SKYLIGHTS, start=1):
+        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, rad, n=16), closed=True, thickness_in=4.0, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes=f"Conical Dome Skylight #{s_i}")
+    for f_i, (fx, fy, rad) in enumerate(G.FAN_ROOF_EXHAUST_FANS, start=1):
+        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Fan Roof Exhaust Curb #{f_i}")
+
+    # Roof drainage valleys to scuppers & South Mechanical Vault penthouse parapet
+    for ray_k, wp_out in (("b", G.WP5), ("c", G.WP6), ("d", G.WP8)):
+        r_start = polar_pt(G.WP3A, G.R_SCOOP_OUTER, G.RAY_B_DEG if ray_k == "b" else (G.RAY_C_DEG if ray_k == "c" else G.RAY_D_DEG))
+        tb.add(f"drain-valley-{ray_k}", "datum_line", _pts_r([r_start, wp_out]), ingetrazo_layer="L-ANNO-REF", notes=f"Fan Roof Drainage Valley to H-Col {ray_k.upper()} Scupper")
+    tb.wall_poly("vault-roof-parapet", [[12.8, V["y_grid5_wall"]], [62.4, V["y_grid5_wall"]], [62.4, -20.5], [12.8, -20.5]], "South Vault / Workroom Higher Roof Step", mat=MAT_CONC, kind="structural_wall", thick_in=10.0)
+
+    record["primitives"] = tb.items
+
+
+def build_33_s2(record: dict[str, Any]) -> None:
+    """Calibrate and trace Level 1 Framing & Foundation Plan 33-s2."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/S2":
+            det["origin_px"] = [622.5, 420.0]
+            det["px_per_ft_x"] = 3.368
+            det["px_per_ft_y"] = 3.352
+            det["rot_deg"] = -0.10
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/S2", 3.368, 3.352)
+
+    tb = TraceBuilder("s2", "PLAN/S2")
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
+    _add_grid_lines(tb, -135.0, 68.0, [("6", 0.0), ("4", -21.5), ("3", -30.5)])
+
+    # Level 1 H-Pier U-channels & stepped north concrete retaining perimeter
+    for idx, poly in enumerate(get_h_pier_polygons_ft(level=1), start=1):
+        tb.wall_poly(f"h-col-l1-{idx}", poly, f"Level 1 Concrete H-Pier Footing U-Channel #{idx}", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+
+    l1_bays, l1_pockets = _l1_north_bay_segments()
+    for idx, (q0, q1) in enumerate(l1_bays, start=1):
+        tb.wall_poly(f"l1-north-seg-{idx}", thick_wall_poly(q0, q1, 1.1, offset_ratio=-0.5), f"Level 1 North Retaining Grade Wall Bay #{idx}", mat=MAT_CONC, thick_in=13.0)
+        # Perimeter foundation caissons spaced evenly along each north bay
+        for k in range(1, 5):
+            t = k / 5.0
+            cpt = (q0[0] + t * (q1[0] - q0[0]), q0[1] + t * (q1[1] - q0[1]))
+            tb.add(f"caisson-b{idx}-{k}", "column_round", circle_poly(cpt[0], cpt[1], 0.72, n=14), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Bay #{idx} Foundation Caisson Pier #{k}")
+    for idx, (pk0, pk1) in enumerate(l1_pockets, start=1):
+        tb.wall_poly(f"l1-north-pocket-{idx}", thick_wall_poly(pk0, pk1, 1.0, offset_ratio=-0.5), f"Level 1 H-Column #{idx} Pocket Footing Wall", mat=MAT_CONC, thick_in=12.0)
+
+    pent = get_l1_inner_pentagon_ft()
+    for idx in range(len(pent) - 1):
+        tb.wall_poly(f"l1-pent-{idx+1}", thick_wall_poly(pent[idx], pent[idx + 1], 1.1), f"Level 1 Pentagonal Core Retaining Wall #{idx+1}", mat=MAT_CONC, thick_in=13.0)
+    tb.wall_poly("l1-pent-close", thick_wall_poly(pent[-1], (10.8, 0.5), 1.1), "Pentagonal Core SE Wall to Grid 6", mat=MAT_CONC, thick_in=13.0)
+    tb.wall_poly("l1-pent-south", thick_wall_poly((10.8, 0.5), pent[0], 1.1), "Pentagonal Core South Wall along Grid 6", mat=MAT_CONC, thick_in=13.0)
+
+    V = VERTICAL_STACK
+    st = V["stair14"]
+    _add_elevator_shaft(tb, "l1-elev", mat=MAT_CONC)
+    tb.part_seg("l1-west-stair-ret", (V["x_elev_e"], 12.1), (V["x_elev_e"], st["y_s"]), 1.0, "Level 1 West Retaining Wall", mat=MAT_CONC)
+    tb.part_seg("l1-core-s", (V["x_elev_e"], st["y_s"]), (st["x_e"], st["y_s"]), 1.15, "Level 1 Stair #4 South Retaining Wall", mat=MAT_CONC)
+    tb.part_seg("l1-core-e", (st["x_e"], st["y_s"]), (st["x_e"], 9.5), 1.1, "Level 1 Stair #4 East Wall", mat=MAT_CONC)
+    tb.part_seg("l1-se-diag", (33.28, 19.92), (88.5, 68.5), 1.2, "Level 1 SE Diagonal Retaining Wall", mat=MAT_CONC)
+    _add_inner_well_piers(tb, note_prefix="Foundation ")
+    _add_switchback_stairs(tb, stair_mat=MAT_CONC, include_walls=True, include_flights=False, note_prefix="Foundation ")
+
+    # Foundation column piers & radial grade beams
+    for cname, pt in G.WELL_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.78, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Foundation Well Pier {cname}")
+    for cname, pt in G.PAIRED_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Foundation Paired Caisson {cname}")
+
+    for tag, w_k, wp_out in (("b", "Well_1_WNW", G.WP5), ("c", "Well_2_NNW", G.WP6), ("d", "Well_3_NNE", G.WP8)):
+        tb.wall_poly(f"grade-beam-{tag}", thick_wall_poly(G.WELL_COLS_FT[w_k], wp_out, 1.15), f"Radial Foundation Grade Beam along Ray {tag.upper()}", mat=MAT_CONC, kind="structural_member", thick_in=14.0)
+
+    # Dashed "LINE OF BLDG ABOVE" reference envelope
+    tb.add("l1-bldg-above", "datum_line", _pts_r(get_level3_envelope_ft()), closed=True, ingetrazo_layer="L-ANNO-REF", notes="Line of Building Above (Level 3 Overhang Reference)")
+
+    record["primitives"] = tb.items
+
+
+def build_34_s3(record: dict[str, Any]) -> None:
+    """Calibrate and trace Level 2 Framing & Foundation Plan 34-s3."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/S3":
+            det["origin_px"] = [622.0, 420.0]
+            det["px_per_ft_x"] = 3.368
+            det["px_per_ft_y"] = 3.352
+            det["rot_deg"] = -0.10
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/S3", 3.368, 3.352)
+
+    tb = TraceBuilder("s3", "PLAN/S3")
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
+    _add_grid_lines(tb, -135.0, 68.0, [("6", 0.0), ("4", -21.5), ("3", -30.5)])
+
+    for idx, poly in enumerate(get_h_pier_polygons_ft(level=2), start=1):
+        tb.wall_poly(f"h-col-l2-{idx}", poly, f"Level 2 Concrete H-Column Pier #{idx}", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+
+    _add_fan_concrete_framing(tb, level=2)
+
+    V = VERTICAL_STACK
+    st = V["stair14"]
+    _add_elevator_shaft(tb, "l2-elev", mat=MAT_CONC)
+    tb.wall_poly("l2-west-ret", thick_wall_poly((V["x_west_wing"], 0.0), (V["x_west_wing"], V["y_grid3_wall"]), 1.1, offset_ratio=-0.45), "Level 2 West Wing West Retaining Wall", mat=MAT_CONC, thick_in=13.0)
+    tb.wall_poly("l2-west-g3", thick_wall_poly((V["x_west_wing"], V["y_grid3_wall"]), (V["x_elev_e"], V["y_grid3_wall"]), 1.1, offset_ratio=-0.45), "Level 2 Grid 3 Receiving Retaining Wall", mat=MAT_CONC, thick_in=13.0)
+    tb.wall_poly("l2-mech-g4", thick_wall_poly((V["x_elev_e"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"]), 1.15), "Level 2 Grid 4 South Mechanical Retaining Wall", mat=MAT_CONC, thick_in=14.0)
+    tb.wall_poly("l2-stair1-w", thick_wall_poly((st["x_w"], st["y_n"]), (st["x_w"], st["y_s"]), 0.75), "Stair #1 West Concrete Wall", mat=MAT_CONC, thick_in=9.0)
+    tb.wall_poly("l2-stair1-e", thick_wall_poly((st["x_e"], st["y_n"]), (st["x_e"], st["y_s"]), 0.75), "Stair #1 East Concrete Wall", mat=MAT_CONC, thick_in=9.0)
+    _add_switchback_stairs(tb, stair_mat=MAT_CONC, include_walls=True, include_flights=False, note_prefix="Level 2 Framing: ")
+
+    for cname, pt in G.WELL_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 2 Well Column {cname}")
+    for cname, pt in G.PAIRED_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 2 Paired Column {cname}")
+    _add_l2_inner_cols(tb)
+
+    tb.add("l2-bldg-above", "datum_line", _pts_r(get_level3_envelope_ft()), closed=True, ingetrazo_layer="L-ANNO-REF", notes="Line of Building Above (South Lobby & Auditorium)")
+
+    record["primitives"] = tb.items
+
+
+def build_35_s4(record: dict[str, Any]) -> None:
+    """Calibrate and trace Level 3 Framing & Foundation Plan 35-s4."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/S4":
+            det["origin_px"] = [622.5, 419.5]
+            det["px_per_ft_x"] = 3.3683
+            det["px_per_ft_y"] = 3.356
+            det["rot_deg"] = -0.095
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/S4", 3.3683, 3.356)
+
+    tb = TraceBuilder("s4", "PLAN/S4")
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
+    _add_grid_lines(tb, -135.0, 68.0, [("6", 0.0), ("5", -8.833), ("4", -21.5), ("3", -30.5), ("2", -51.667), ("1", -61.0)])
+
+    for idx, poly in enumerate(get_h_pier_polygons_ft(level=3), start=1):
+        tb.wall_poly(f"h-col-{idx}", poly, f"Level 3 Concrete H-Column Pier #{idx}", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+
+    _add_fan_concrete_framing(tb, level=3)
+    tb.add("well-edge-beam", "construction_arc", _pts_r(arc_pts(G.WP3A, G.R_WELL_L2_WALL, 8.0, 172.0, steps=40)), ingetrazo_layer="L-WELL-ARC", notes="Curved Reading Well Concrete Edge Beam R=31'-10\"")
+
+    # South Wing perimeter grade beams & concrete joists
+    V = VERTICAL_STACK
+    _add_elevator_shaft(tb, "l3-elev", mat=MAT_CONC)
+    grade_segs = [
+        ("gbeam-w-g6", (V["x_elev_e"], 0.0), (V["x_west_wing"], 0.0)),
+        ("gbeam-w-west", (V["x_west_wing"], 0.0), (V["x_west_wing"], V["y_grid3_wall"])),
+        ("gbeam-w-g3", (V["x_west_wing"], V["y_grid3_wall"]), (V["x_south_step"], V["y_grid3_wall"])),
+        ("gbeam-s-step", (V["x_south_step"], V["y_grid3_wall"]), (V["x_south_step"], V["y_grid2_wall"])),
+        ("gbeam-s-g2", (V["x_south_step"], V["y_grid2_wall"]), (17.5, V["y_grid2_wall"])),
+        ("gbeam-aud-g1", (19.17, V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid1_wall"])),
+        ("gbeam-aud-e", (V["x_aud_e"], V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid5_wall"])),
+        ("gbeam-g5-step", (V["x_aud_e"], V["y_grid5_wall"]), (V["x_lounge_e"], V["y_grid5_wall"])),
+        ("gbeam-lounge-e", (V["x_lounge_e"], V["y_grid5_wall"]), G.PT_LOUNGE_JUNC),
+        ("gbeam-g4", (V["x_elev_e"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"])),
+    ]
+    for slug, g0, g1 in grade_segs:
+        tb.wall_poly(slug, thick_wall_poly(g0, g1, 1.0), f"Level 3 Grade / Perimeter Beam {slug}", mat=MAT_CONC, kind="structural_member", thick_in=12.0)
+
+    for jx in range(-124, -84, 8):
+        tb.wall_poly(f"joist-w-{abs(jx)}", thick_wall_poly((float(jx), 0.0), (float(jx), V["y_grid3_wall"]), 0.5), "Level 3 West Wing Concrete Slab Joist", mat=MAT_CONC, kind="structural_member", thick_in=6.0)
+    for jx in range(-84, 16, 8):
+        tb.wall_poly(f"joist-s-{abs(jx)}", thick_wall_poly((float(jx), 0.0), (float(jx), V["y_grid2_wall"]), 0.5), "Level 3 South Lobby Concrete Slab Joist", mat=MAT_CONC, kind="structural_member", thick_in=6.0)
+
+    for cname, pt in G.WELL_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 Well Column {cname}")
+    for cname, pt in G.PAIRED_COLS_FT.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 Paired Column {cname}")
+    for idx, pt in enumerate(G.SOUTH_WING_COLS_FT, start=1):
+        tb.add(f"col-south-{idx}", "column_round", circle_poly(pt[0], pt[1], 0.68, n=14), closed=True, thickness_in=16.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 South Wing Column #{idx}")
+
+    record["primitives"] = tb.items
+
+
+def build_36_s5(record: dict[str, Any]) -> None:
+    """Calibrate and trace Roof Level Structural Steel Framing Plan 36-s5."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/S5":
+            det["bbox_px"] = [52, 104, 1066, 695]
+            det["origin_px"] = [622.5, 419.5]
+            det["px_per_ft_x"] = 3.368
+            det["px_per_ft_y"] = 3.356
+            det["rot_deg"] = -0.095
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/S5", 3.368, 3.356)
+
+    tb = TraceBuilder("s5", "PLAN/S5")
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
+    _add_grid_lines(tb, -135.0, 68.0, [("6", 0.0), ("4", -21.5), ("2", -51.667), ("1", -61.0)])
+
+    for idx, poly in enumerate(get_h_pier_polygons_ft(level=4), start=1):
+        tb.wall_poly(f"h-col-{idx}", poly, f"Roof Parapet H-Column Bearing Pocket #{idx}", mat=MAT_CONC, kind="h_column", thick_in=8.0)
+
+    # Primary 24WF68 radial steel girders on Rays A-E
+    inner_nodes = {
+        "A": _ray_wp3a_r(G.RAY_A_DEG, 43.20),
+        "B": _ray_wp3a_r(G.RAY_B_DEG, 43.20),
+        "C": _ray_wp3a_r(G.RAY_C_DEG, 43.20),
+        "D": _ray_wp3a_r(G.RAY_D_DEG, 43.20),
+        "E": polar_pt(G.WP2, 48.2, G.RAY_E_DEG),
+    }
+    outer_nodes = {
+        "A": G.PT_A,
+        "B": G.WP5,
+        "C": G.WP6,
+        "D": G.WP8,
+        "E": G.PT_E,
+    }
+    for key in ("A", "B", "C", "D", "E"):
+        tb.add(f"girder-24wf68-{key.lower()}", "structural_member", thick_wall_poly(inner_nodes[key], outer_nodes[key], 0.78), closed=True, thickness_in=9.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Primary Radial 24WF68 Steel Girder on Ray {key}")
+
+    # Twin-column 16WF36 steel transfer saddles (Detail D/S16)
+    for tag, kl, kr in (("b", "Pair_B_L", "Pair_B_R"), ("c", "Pair_C_L", "Pair_C_R"), ("d", "Pair_D_L", "Pair_D_R")):
+        tb.add(f"saddle-16wf36-{tag}", "structural_member", thick_wall_poly(G.PAIRED_COLS_FT[kl], G.PAIRED_COLS_FT[kr], 0.7), closed=True, thickness_in=8.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"16WF36 Transfer Saddle on Ray {tag.upper()}")
+
+    # Inner 24WF68 chordal skylight ring + 21WF96 north perimeter edge beams + concentric steel purlins
+    bay_pairs = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "E")]
+    for idx, ((k0, k1), bay) in enumerate(zip(bay_pairs, get_faceted_curtain_bays_ft()), start=1):
+        a0, b0 = inner_nodes[k0], outer_nodes[k0]
+        a1, b1 = inner_nodes[k1], outer_nodes[k1]
+        tb.add(f"ring-24wf68-{idx}", "structural_member", thick_wall_poly(a0, a1, 0.75), closed=True, thickness_in=9.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Inner 24WF68 Chordal Skylight Ring Bay #{idx}")
+        tb.add(f"eave-21wf96-{idx}", "structural_member", thick_wall_poly(bay[0], bay[1], 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Perimeter 21WF96 Edge Beam Bay #{idx}")
+        for p_i, frac in enumerate((0.22, 0.42, 0.62, 0.80), start=1):
+            q0 = (a0[0] + frac * (b0[0] - a0[0]), a0[1] + frac * (b0[1] - a0[1]))
+            q1 = (a1[0] + frac * (b1[0] - a1[0]), a1[1] + frac * (b1[1] - a1[1]))
+            tb.add(f"purlin-b{idx}-{p_i}", "structural_member", thick_wall_poly(q0, q1, 0.55), closed=True, thickness_in=6.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Fan Roof Steel Purlin Bay #{idx}-{p_i}")
+        # Sloped 8WF17 cantilevered eave rafters
+        p_in_0 = (a0[0] + 0.80 * (b0[0] - a0[0]), a0[1] + 0.80 * (b0[1] - a0[1]))
+        p_in_1 = (a1[0] + 0.80 * (b1[0] - a1[0]), a1[1] + 0.80 * (b1[1] - a1[1]))
+        for r_i in range(1, 6):
+            u_r = r_i / 6.0
+            rs = (p_in_0[0] + u_r * (p_in_1[0] - p_in_0[0]), p_in_0[1] + u_r * (p_in_1[1] - p_in_0[1]))
+            re = (bay[0][0] + u_r * (bay[1][0] - bay[0][0]), bay[0][1] + u_r * (bay[1][1] - bay[0][1]))
+            tb.add(f"rafter-8wf17-b{idx}-{r_i}", "structural_member", thick_wall_poly(rs, re, 0.42), closed=True, thickness_in=5.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Cantilevered 8WF17 North Eave Rafter")
+
+    # Daylight scoop inner well-edge steel ring, 12WF27 support purlins, and 18WF50 radial headers
+    well_ring = [_ray_wp3a_r(d, 22.80) for d in (G.RAY_A_DEG, G.RAY_B_DEG, G.RAY_C_DEG, G.RAY_D_DEG, G.RAY_E_DEG)]
+    for idx in range(len(well_ring) - 1):
+        tb.add(f"well-ring-24wf68-{idx+1}", "structural_member", thick_wall_poly(well_ring[idx], well_ring[idx + 1], 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Inner Reading Well 24WF68 Edge Ring")
+    for w_k, r_k in (("Well_1_WNW", "B"), ("Well_2_NNW", "C"), ("Well_3_NNE", "D")):
+        tb.add(f"header-18wf50-{r_k.lower()}", "structural_member", thick_wall_poly(G.WELL_COLS_FT[w_k], inner_nodes[r_k], 0.65), closed=True, thickness_in=7.8, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"18WF50 Radial Skylight Header on Ray {r_k}")
+
+    # Auditorium 21WF68 clear-span steel girders + South Wing steel roof joists
+    V = VERTICAL_STACK
+    for x_aud in (24.8, 32.8, 40.8, 48.8, 56.8):
+        tb.add(f"aud-21wf68-{int(x_aud)}", "structural_member", thick_wall_poly((x_aud, V["y_grid4_wall"]), (x_aud, V["y_grid1_wall"]), 0.7), closed=True, thickness_in=8.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Auditorium Clear-Span 21WF68 Roof Girder")
+    for x_w in range(-124, -82, 8):
+        tb.add(f"joist-w-{abs(x_w)}", "structural_member", thick_wall_poly((float(x_w), V["y_grid3_wall"]), (float(x_w), 0.0), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="West Wing 16WF40 Roof Joist")
+    for x_s in range(-84, 18, 8):
+        tb.add(f"joist-s-{abs(x_s)}", "structural_member", thick_wall_poly((float(x_s), V["y_grid2_wall"]), (float(x_s), -1.0), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="South Wing 16WF40 Roof Joist")
+    for gname, g0, g1 in (
+        ("girder-g4", (V["x_south_step"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"])),
+        ("girder-g2", (V["x_south_step"], V["y_grid2_wall"]), (18.5, V["y_grid2_wall"])),
+        ("girder-g1", (19.17, V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid1_wall"])),
+    ):
+        tb.add(gname, "structural_member", thick_wall_poly(g0, g1, 0.68), closed=True, thickness_in=8.2, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"South Wing Steel Roof Girder {gname}")
+
+    # Conical skylights, exhaust fans & columns
+    for s_i, (cx, cy, rad) in enumerate(G.CONICAL_SKYLIGHTS, start=1):
+        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Conical Skylight Steel Curb #{s_i}")
+    for f_i, (fx, fy, rad) in enumerate(G.FAN_ROOF_EXHAUST_FANS, start=1):
+        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=12), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Exhaust Fan Framing #{f_i}")
+    for cname, pt in {**G.WELL_COLS_FT, **G.PAIRED_COLS_FT}.items():
+        tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.72, n=14), closed=True, thickness_in=17.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Roof Bearing Column {cname}")
+
+    record["primitives"] = tb.items
+
+
 def main() -> None:
     builders = {
         "02-a2": build_02_a2,
@@ -1661,9 +2076,14 @@ def main() -> None:
         "05-a5": build_05_a5,
         "04-a4": build_04_a4,
         "03-a3": build_03_a3,
+        "07-a7": build_07_a7,
         "08-a8": build_08_a8,
         "09-a9": build_09_a9,
         "10-a10": build_10_a10,
+        "33-s2": build_33_s2,
+        "34-s3": build_34_s3,
+        "35-s4": build_35_s4,
+        "36-s5": build_36_s5,
         "45-s14": build_45_s14,
     }
     for sid, fn in builders.items():

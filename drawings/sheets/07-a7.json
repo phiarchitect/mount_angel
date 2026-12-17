@@ -13,14 +13,22 @@
       "callout_number": "PLAN",
       "title": "Roof Plan & Skylights",
       "view_type": "plan",
-      "bbox_px": [182, 130, 862, 635],
+      "bbox_px": [
+        182,
+        116,
+        862,
+        635
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
-      "px_per_ft_x": 3.385,
-      "px_per_ft_y": 3.345,
+      "px_per_ft_x": 3.374,
+      "px_per_ft_y": 3.354,
       "scale_source": "calibrated",
-      "origin_px": [623.0, 419.2],
-      "rot_deg": 0.05,
+      "origin_px": [
+        622.6,
+        419.4
+      ],
+      "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
         "elevation_ft": 15.75,
@@ -30,14 +38,38 @@
         "origin_wp": "WP #3"
       },
       "parent_refs": [],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          16.6
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Architectural Roof Plan, Parapets, Skylight Monitor & 14 Conical Domes anchored on WP #3 (0, 0) @ Z = +16'-7\""
+      }
     },
     {
       "detail_id": "9/A7",
       "callout_number": "9",
-      "title": "Head Detail — Skylight",
+      "title": "Head Detail \u2014 Skylight",
       "view_type": "detail_section",
-      "bbox_px": [50, 0, 214, 165],
+      "bbox_px": [
+        50,
+        0,
+        214,
+        165
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -49,15 +81,23 @@
         "plane": "radial_section",
         "subject": "North Skylight Ridge Flashing & Aluminum Frame Head"
       },
-      "parent_refs": ["PLAN/A7", "18-a18:4/A18"],
+      "parent_refs": [
+        "PLAN/A7",
+        "18-a18:4/A18"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "10/A7",
       "callout_number": "10",
-      "title": "Vertical Mullion — Skylight",
+      "title": "Vertical Mullion \u2014 Skylight",
       "view_type": "detail_plan",
-      "bbox_px": [216, 0, 310, 145],
+      "bbox_px": [
+        216,
+        0,
+        310,
+        145
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -69,15 +109,23 @@
         "plane": "radial_plan",
         "subject": "Aluminum Skylight Mullion & Wire Glass Pocket"
       },
-      "parent_refs": ["PLAN/A7", "9/A7"],
+      "parent_refs": [
+        "PLAN/A7",
+        "9/A7"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "11/A7",
       "callout_number": "11",
-      "title": "Curb Detail — Dome Skylight & Steel Screen",
+      "title": "Curb Detail \u2014 Dome Skylight & Steel Screen",
       "view_type": "detail_section",
-      "bbox_px": [312, 0, 520, 175],
+      "bbox_px": [
+        312,
+        0,
+        520,
+        175
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -89,7 +137,10 @@
         "plane": "vertical_detail",
         "subject": "Circular Conical Skylight Curb & Diffuser Throat"
       },
-      "parent_refs": ["PLAN/A7", "47-s16"],
+      "parent_refs": [
+        "PLAN/A7",
+        "47-s16"
+      ],
       "status": "segmented"
     },
     {
@@ -97,7 +148,12 @@
       "callout_number": "12",
       "title": "Overflow Scupper Detail",
       "view_type": "detail_section",
-      "bbox_px": [524, 0, 815, 118],
+      "bbox_px": [
+        524,
+        0,
+        815,
+        118
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -109,15 +165,22 @@
         "plane": "vertical_detail",
         "subject": "Parapet Overflow Scupper & Copper Flashing"
       },
-      "parent_refs": ["PLAN/A7"],
+      "parent_refs": [
+        "PLAN/A7"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "1/A7",
       "callout_number": "1",
-      "title": "Parapet Detail — North Wall & 1A Parapet Wall Section",
+      "title": "Parapet Detail \u2014 North Wall & 1A Parapet Wall Section",
       "view_type": "detail_section",
-      "bbox_px": [820, 0, 1068, 305],
+      "bbox_px": [
+        820,
+        0,
+        1068,
+        305
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -129,15 +192,23 @@
         "plane": "vertical_detail",
         "subject": "North Wall Copper Parapet Cap, Cant Strip & Continuous Flashing"
       },
-      "parent_refs": ["PLAN/A7", "17-a17"],
+      "parent_refs": [
+        "PLAN/A7",
+        "17-a17"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "8/A7",
       "callout_number": "8",
-      "title": "Sill Detail — Skylight (52.4° Sloped Curb)",
+      "title": "Sill Detail \u2014 Skylight (52.4\u00b0 Sloped Curb)",
       "view_type": "detail_section",
-      "bbox_px": [50, 168, 222, 345],
+      "bbox_px": [
+        50,
+        168,
+        222,
+        345
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -147,9 +218,12 @@
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
-        "subject": "52.4° Aluminum Skylight Sill atop Lightweight Concrete Curb"
+        "subject": "52.4\u00b0 Aluminum Skylight Sill atop Lightweight Concrete Curb"
       },
-      "parent_refs": ["PLAN/A7", "18-a18:4/A18"],
+      "parent_refs": [
+        "PLAN/A7",
+        "18-a18:4/A18"
+      ],
       "status": "segmented"
     },
     {
@@ -157,7 +231,12 @@
       "callout_number": "13",
       "title": "Section Thru Parapet & Window Washer's Support",
       "view_type": "detail_section",
-      "bbox_px": [50, 348, 244, 515],
+      "bbox_px": [
+        50,
+        348,
+        244,
+        515
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -169,15 +248,22 @@
         "plane": "vertical_detail",
         "subject": "Trolley Beam & Roof Tie-Back Davit Socket (Det. A & B)"
       },
-      "parent_refs": ["PLAN/A7"],
+      "parent_refs": [
+        "PLAN/A7"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "14/A7",
       "callout_number": "14",
-      "title": "Section — Roof Board Walk",
+      "title": "Section \u2014 Roof Board Walk",
       "view_type": "detail_section",
-      "bbox_px": [730, 265, 860, 340],
+      "bbox_px": [
+        730,
+        265,
+        860,
+        340
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -189,7 +275,9 @@
         "plane": "vertical_detail",
         "subject": "Pressure-Treated Duckboard Roof Maintenance Walkway"
       },
-      "parent_refs": ["PLAN/A7"],
+      "parent_refs": [
+        "PLAN/A7"
+      ],
       "status": "segmented"
     },
     {
@@ -197,7 +285,12 @@
       "callout_number": "2",
       "title": "Parapet Detail (Typical Condition) & 3 Fascia Detail",
       "view_type": "detail_section",
-      "bbox_px": [864, 310, 1068, 698],
+      "bbox_px": [
+        864,
+        310,
+        1068,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -209,7 +302,9 @@
         "plane": "vertical_detail",
         "subject": "Typical Copper Parapet & Brick Clerestory Fascia"
       },
-      "parent_refs": ["PLAN/A7"],
+      "parent_refs": [
+        "PLAN/A7"
+      ],
       "status": "segmented"
     },
     {
@@ -217,7 +312,12 @@
       "callout_number": "DET",
       "title": "Sloped Skylight Back Eave & Bottom Flashing Details",
       "view_type": "detail_section",
-      "bbox_px": [50, 518, 244, 698],
+      "bbox_px": [
+        50,
+        518,
+        244,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -227,9 +327,12 @@
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
-        "subject": "19.5° Standing-Seam Copper Roofing Back Curb"
+        "subject": "19.5\u00b0 Standing-Seam Copper Roofing Back Curb"
       },
-      "parent_refs": ["PLAN/A7", "18-a18:4/A18"],
+      "parent_refs": [
+        "PLAN/A7",
+        "18-a18:4/A18"
+      ],
       "status": "segmented"
     },
     {
@@ -237,7 +340,12 @@
       "callout_number": "MISC",
       "title": "Roof Scupper, Pipe Anchor & Control Joint Details",
       "view_type": "detail_section",
-      "bbox_px": [250, 610, 845, 698],
+      "bbox_px": [
+        250,
+        610,
+        845,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -249,100 +357,3302 @@
         "plane": "vertical_detail",
         "subject": "Pipe Anchor Hood, Scupper & Roof Control Joint"
       },
-      "parent_refs": ["PLAN/A7"],
+      "parent_refs": [
+        "PLAN/A7"
+      ],
       "status": "segmented"
     }
   ],
   "primitives": [
     {
-      "id": "V-A7-RAY-B",
+      "id": "a7-001-ray-a",
       "detail_id": "PLAN/A7",
       "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-63.5833, 59.3333]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray B from WP #3 to WP #5"
-    },
-    {
-      "id": "V-A7-RAY-C",
-      "detail_id": "PLAN/A7",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-14.75, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray C from WP #3 to WP #6"
-    },
-    {
-      "id": "V-A7-RAY-D",
-      "detail_id": "PLAN/A7",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [42.5833, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray D from WP #3 through WP #3A to WP #8"
-    },
-    {
-      "id": "V-A7-SCOOP-RIDGE",
-      "detail_id": "PLAN/A7",
-      "kind": "roof_ridge_arc",
       "points_ft": [
-        [-31.23, 14.37],
-        [-25.18, 25.73],
-        [-16.12, 33.42],
-        [-5.18, 37.46],
-        [6.57, 37.78],
-        [17.95, 34.34],
-        [27.83, 27.47],
-        [34.12, 16.51]
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
       ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_COPPER",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "R = 34'-9\" Daylight Scoop copper ridge peak centered at WP #3A"
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
     },
     {
-      "id": "V-A7-SCOOP-OUTER",
+      "id": "a7-002-ray-b",
       "detail_id": "PLAN/A7",
-      "kind": "roof_curb_arc",
+      "kind": "regulating_ray",
       "points_ft": [
-        [-33.78, 15.1],
-        [-27.14, 27.51],
-        [-17.45, 35.89],
-        [-5.61, 40.32],
-        [7.08, 40.69],
-        [19.32, 36.96],
-        [29.97, 29.5],
-        [36.73, 17.57]
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
       ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_MEMBRANE",
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "a7-003-ray-c",
+      "detail_id": "PLAN/A7",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -16.496,
+          100.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "a7-004-ray-d",
+      "detail_id": "PLAN/A7",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          47.623,
+          100.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "a7-005-ray-e",
+      "detail_id": "PLAN/A7",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          110.0,
+          85.584
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "a7-006-wp3",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "a7-007-wp3a",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "a7-008-wp4",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "a7-009-wp5",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "a7-010-wp6",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "a7-011-wp8",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "a7-012-wp1",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "a7-013-wp2",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "a7-014-wp10",
+      "detail_id": "PLAN/A7",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    },
+    {
+      "id": "a7-015-sec-aa",
+      "detail_id": "PLAN/A7",
+      "kind": "section_cut",
+      "points_ft": [
+        [
+          -14.0,
+          98.0
+        ],
+        [
+          -14.0,
+          -64.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-SEC",
+      "notes": "Section Cut A-A (Roof)",
+      "label": "A-A"
+    },
+    {
+      "id": "a7-016-sec-bb",
+      "detail_id": "PLAN/A7",
+      "kind": "section_cut",
+      "points_ft": [
+        [
+          -134.0,
+          -24.5
+        ],
+        [
+          67.0,
+          -24.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-SEC",
+      "notes": "Section Cut B-B (Roof)",
+      "label": "B-B"
+    },
+    {
+      "id": "a7-017-h-col-1",
+      "detail_id": "PLAN/A7",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -56.58185954534422,
+          59.20226281284763
+        ],
+        [
+          -62.85973491469967,
+          52.47470816844003
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "R = 38'-1 1/2\" outer sloped skylight curb toe on flat Fan Roof"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column U-Channel #1",
+      "label": null
     },
     {
-      "id": "V-A7-SOUTH-GRID1",
+      "id": "a7-018-h-col-2",
       "detail_id": "PLAN/A7",
-      "kind": "grid_line",
-      "points_ft": [[19.1667, -61.0], [62.4167, -61.0]],
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -9.208730465616924,
+          84.49247929273331
+        ],
+        [
+          -18.33702788291922,
+          82.98669304589036
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column U-Channel #2",
+      "label": null
+    },
+    {
+      "id": "a7-019-h-col-3",
+      "detail_id": "PLAN/A7",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          45.11548888525122,
+          83.320818284401
+        ],
+        [
+          35.902083659237,
+          85.72240222903537
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column U-Channel #3",
+      "label": null
+    },
+    {
+      "id": "a7-020-h-col-brick-1",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -66.29344346552523,
+          55.341135371554316
+        ],
+        [
+          -65.73470934191658,
+          56.34018124723752
+        ],
+        [
+          -62.923945071257265,
+          53.99378199764995
+        ],
+        [
+          -58.1003774113308,
+          59.16285801523973
+        ],
+        [
+          -60.529215618828694,
+          61.70417989906615
+        ],
+        [
+          -59.54973162485762,
+          62.307582154737766
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof H-Column #1 5\" Brick Veneer Wrap",
+      "label": null
+    },
+    {
+      "id": "a7-021-h-col-brick-2",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -19.252994321406035,
+          87.13202271198354
+        ],
+        [
+          -18.238898884380664,
+          87.75674703411009
+        ],
+        [
+          -17.459489313689648,
+          84.22942389248944
+        ],
+        [
+          -10.437959440281125,
+          85.38768184923994
+        ],
+        [
+          -10.783277053544676,
+          88.55606009605967
+        ],
+        [
+          -9.654559663319745,
+          88.58307727425196
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof H-Column #2 5\" Brick Veneer Wrap",
+      "label": null
+    },
+    {
+      "id": "a7-022-h-col-brick-3",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          37.573643878674545,
+          89.71353986997873
+        ],
+        [
+          38.805677801143474,
+          89.74303005087837
+        ],
+        [
+          37.42445006863085,
+          86.44511117853229
+        ],
+        [
+          44.525603405914126,
+          84.59411087789924
+        ],
+        [
+          46.11079316750895,
+          87.52169320795163
+        ],
+        [
+          47.231892919384286,
+          87.22946518819242
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          37.397318759555205,
+          89.29253330869685
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof H-Column #3 5\" Brick Veneer Wrap",
+      "label": null
+    },
+    {
+      "id": "a7-023-north-parapet-1",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.492,
+          13.505
+        ],
+        [
+          -65.418,
+          54.762
+        ],
+        [
+          -66.335,
+          55.274
+        ],
+        [
+          -89.408,
+          14.018
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Roof Parapet Bay #1",
+      "label": null
+    },
+    {
+      "id": "a7-024-north-parapet-2",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -58.925,
+          61.463
+        ],
+        [
+          -18.827,
+          86.165
+        ],
+        [
+          -19.378,
+          87.059
+        ],
+        [
+          -59.476,
+          62.357
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Roof Parapet Bay #2",
+      "label": null
+    },
+    {
+      "id": "a7-025-north-parapet-3",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.594,
+          87.538
+        ],
+        [
+          37.412,
+          88.663
+        ],
+        [
+          37.387,
+          89.712
+        ],
+        [
+          -9.619,
+          88.587
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Roof Parapet Bay #3",
+      "label": null
+    },
+    {
+      "id": "a7-026-north-parapet-4",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          46.869,
+          86.243
+        ],
+        [
+          96.174,
+          73.39
+        ],
+        [
+          96.439,
+          74.406
+        ],
+        [
+          47.134,
+          87.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Roof Parapet Bay #4",
+      "label": null
+    },
+    {
+      "id": "a7-027-parapet-w-ret",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -89.143,
+          13.323
+        ],
+        [
+          -80.935,
+          11.62
+        ],
+        [
+          -80.732,
+          12.599
+        ],
+        [
+          -88.94,
+          14.302
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-w-ret",
+      "label": null
+    },
+    {
+      "id": "a7-028-parapet-w-g6",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.952,
+          12.595
+        ],
+        [
+          -130.535,
+          0.486
+        ],
+        [
+          -130.298,
+          -0.486
+        ],
+        [
+          -80.715,
+          11.624
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-w-g6",
+      "label": null
+    },
+    {
+      "id": "a7-029-parapet-w-west",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -129.917,
+          0.0
+        ],
+        [
+          -129.917,
+          -30.7
+        ],
+        [
+          -128.917,
+          -30.7
+        ],
+        [
+          -128.917,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-w-west",
+      "label": null
+    },
+    {
+      "id": "a7-030-parapet-w-g3",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -129.417,
+          -31.2
+        ],
+        [
+          -91.167,
+          -31.2
+        ],
+        [
+          -91.167,
+          -30.2
+        ],
+        [
+          -129.417,
+          -30.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-w-g3",
+      "label": null
+    },
+    {
+      "id": "a7-031-parapet-s-step",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -91.667,
+          -30.7
+        ],
+        [
+          -91.667,
+          -51.667
+        ],
+        [
+          -90.667,
+          -51.667
+        ],
+        [
+          -90.667,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-s-step",
+      "label": null
+    },
+    {
+      "id": "a7-032-parapet-s-g2",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -91.167,
+          -52.167
+        ],
+        [
+          17.5,
+          -52.167
+        ],
+        [
+          17.5,
+          -51.167
+        ],
+        [
+          -91.167,
+          -51.167
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-s-g2",
+      "label": null
+    },
+    {
+      "id": "a7-033-parapet-aud-sw",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          17.008,
+          -51.755
+        ],
+        [
+          18.678,
+          -61.088
+        ],
+        [
+          19.662,
+          -60.912
+        ],
+        [
+          17.992,
+          -51.579
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-aud-sw",
+      "label": null
+    },
+    {
+      "id": "a7-034-parapet-aud-g1",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          19.17,
+          -61.5
+        ],
+        [
+          62.417,
+          -61.5
+        ],
+        [
+          62.417,
+          -60.5
+        ],
+        [
+          19.17,
+          -60.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-aud-g1",
+      "label": null
+    },
+    {
+      "id": "a7-035-parapet-aud-e",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.917,
+          -61.0
+        ],
+        [
+          62.917,
+          -7.8
+        ],
+        [
+          61.917,
+          -7.8
+        ],
+        [
+          61.917,
+          -61.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-aud-e",
+      "label": null
+    },
+    {
+      "id": "a7-036-parapet-e-g5",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.417,
+          -7.3
+        ],
+        [
+          52.167,
+          -7.3
+        ],
+        [
+          52.167,
+          -8.3
+        ],
+        [
+          62.417,
+          -8.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-e-g5",
+      "label": null
+    },
+    {
+      "id": "a7-037-parapet-lounge-e",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.667,
+          -7.8
+        ],
+        [
+          52.667,
+          36.565
+        ],
+        [
+          51.667,
+          36.565
+        ],
+        [
+          51.667,
+          -7.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-lounge-e",
+      "label": null
+    },
+    {
+      "id": "a7-038-parapet-se-diag",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.49,
+          36.183
+        ],
+        [
+          96.657,
+          73.619
+        ],
+        [
+          96.01,
+          74.381
+        ],
+        [
+          51.843,
+          36.946
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Parapet parapet-se-diag",
+      "label": null
+    },
+    {
+      "id": "a7-039-scoop-copper-in",
+      "detail_id": "PLAN/A7",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          24.596,
+          10.854
+        ],
+        [
+          24.019,
+          12.439
+        ],
+        [
+          23.333,
+          13.98
+        ],
+        [
+          22.541,
+          15.469
+        ],
+        [
+          21.647,
+          16.899
+        ],
+        [
+          20.656,
+          18.264
+        ],
+        [
+          19.572,
+          19.556
+        ],
+        [
+          18.4,
+          20.77
+        ],
+        [
+          17.146,
+          21.898
+        ],
+        [
+          15.817,
+          22.937
+        ],
+        [
+          14.419,
+          23.88
+        ],
+        [
+          12.958,
+          24.724
+        ],
+        [
+          11.442,
+          25.463
+        ],
+        [
+          9.878,
+          26.095
+        ],
+        [
+          8.274,
+          26.616
+        ],
+        [
+          6.637,
+          27.024
+        ],
+        [
+          4.976,
+          27.317
+        ],
+        [
+          3.298,
+          27.493
+        ],
+        [
+          1.612,
+          27.552
+        ],
+        [
+          -0.073,
+          27.493
+        ],
+        [
+          -1.751,
+          27.317
+        ],
+        [
+          -3.412,
+          27.024
+        ],
+        [
+          -5.049,
+          26.616
+        ],
+        [
+          -6.653,
+          26.095
+        ],
+        [
+          -8.217,
+          25.463
+        ],
+        [
+          -9.733,
+          24.724
+        ],
+        [
+          -11.194,
+          23.88
+        ],
+        [
+          -12.592,
+          22.937
+        ],
+        [
+          -13.922,
+          21.898
+        ],
+        [
+          -15.175,
+          20.77
+        ],
+        [
+          -16.347,
+          19.556
+        ],
+        [
+          -17.431,
+          18.264
+        ],
+        [
+          -18.423,
+          16.899
+        ],
+        [
+          -19.317,
+          15.469
+        ],
+        [
+          -20.108,
+          13.98
+        ],
+        [
+          -20.795,
+          12.439
+        ],
+        [
+          -21.371,
+          10.854
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Auditorium South Parapet along Grid 1 (Y = -61'-0\")"
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Daylight Scoop Roof Curb R=24.17'",
+      "label": null
+    },
+    {
+      "id": "a7-040-scoop-ridge",
+      "detail_id": "PLAN/A7",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          34.662,
+          14.124
+        ],
+        [
+          33.832,
+          16.403
+        ],
+        [
+          32.845,
+          18.619
+        ],
+        [
+          31.707,
+          20.761
+        ],
+        [
+          30.421,
+          22.818
+        ],
+        [
+          28.996,
+          24.78
+        ],
+        [
+          27.437,
+          26.638
+        ],
+        [
+          25.752,
+          28.383
+        ],
+        [
+          23.949,
+          30.006
+        ],
+        [
+          22.038,
+          31.499
+        ],
+        [
+          20.027,
+          32.855
+        ],
+        [
+          17.927,
+          34.068
+        ],
+        [
+          15.746,
+          35.131
+        ],
+        [
+          13.498,
+          36.04
+        ],
+        [
+          11.191,
+          36.79
+        ],
+        [
+          8.837,
+          37.376
+        ],
+        [
+          6.449,
+          37.797
+        ],
+        [
+          4.036,
+          38.051
+        ],
+        [
+          1.612,
+          38.136
+        ],
+        [
+          -0.812,
+          38.051
+        ],
+        [
+          -3.224,
+          37.797
+        ],
+        [
+          -5.613,
+          37.376
+        ],
+        [
+          -7.966,
+          36.79
+        ],
+        [
+          -10.273,
+          36.04
+        ],
+        [
+          -12.522,
+          35.131
+        ],
+        [
+          -14.702,
+          34.068
+        ],
+        [
+          -16.802,
+          32.855
+        ],
+        [
+          -18.813,
+          31.499
+        ],
+        [
+          -20.724,
+          30.006
+        ],
+        [
+          -22.527,
+          28.383
+        ],
+        [
+          -24.212,
+          26.638
+        ],
+        [
+          -25.771,
+          24.78
+        ],
+        [
+          -27.197,
+          22.818
+        ],
+        [
+          -28.482,
+          20.761
+        ],
+        [
+          -29.621,
+          18.619
+        ],
+        [
+          -30.607,
+          16.403
+        ],
+        [
+          -31.437,
+          14.124
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Daylight Scoop Roof Curb R=34.75'",
+      "label": null
+    },
+    {
+      "id": "a7-041-scoop-curb-toe",
+      "detail_id": "PLAN/A7",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          37.871,
+          15.167
+        ],
+        [
+          36.961,
+          17.668
+        ],
+        [
+          35.879,
+          20.099
+        ],
+        [
+          34.63,
+          22.448
+        ],
+        [
+          33.219,
+          24.705
+        ],
+        [
+          31.655,
+          26.858
+        ],
+        [
+          29.945,
+          28.896
+        ],
+        [
+          28.096,
+          30.81
+        ],
+        [
+          26.119,
+          32.591
+        ],
+        [
+          24.022,
+          34.229
+        ],
+        [
+          21.816,
+          35.718
+        ],
+        [
+          19.511,
+          37.048
+        ],
+        [
+          17.119,
+          38.215
+        ],
+        [
+          14.652,
+          39.211
+        ],
+        [
+          12.121,
+          40.034
+        ],
+        [
+          9.539,
+          40.678
+        ],
+        [
+          6.918,
+          41.14
+        ],
+        [
+          4.272,
+          41.418
+        ],
+        [
+          1.612,
+          41.511
+        ],
+        [
+          -1.047,
+          41.418
+        ],
+        [
+          -3.694,
+          41.14
+        ],
+        [
+          -6.314,
+          40.678
+        ],
+        [
+          -8.896,
+          40.034
+        ],
+        [
+          -11.427,
+          39.211
+        ],
+        [
+          -13.894,
+          38.215
+        ],
+        [
+          -16.286,
+          37.048
+        ],
+        [
+          -18.591,
+          35.718
+        ],
+        [
+          -20.797,
+          34.229
+        ],
+        [
+          -22.894,
+          32.591
+        ],
+        [
+          -24.871,
+          30.81
+        ],
+        [
+          -26.72,
+          28.896
+        ],
+        [
+          -28.431,
+          26.858
+        ],
+        [
+          -29.995,
+          24.705
+        ],
+        [
+          -31.405,
+          22.448
+        ],
+        [
+          -32.654,
+          20.099
+        ],
+        [
+          -33.737,
+          17.668
+        ],
+        [
+          -34.647,
+          15.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Daylight Scoop Roof Curb R=38.12'",
+      "label": null
+    },
+    {
+      "id": "a7-042-scoop-mullion-01",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          34.662,
+          14.124
+        ],
+        [
+          37.871,
+          15.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-043-scoop-mullion-02",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          31.707,
+          20.761
+        ],
+        [
+          34.63,
+          22.448
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-044-scoop-mullion-03",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          27.437,
+          26.638
+        ],
+        [
+          29.945,
+          28.896
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-045-scoop-mullion-04",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          22.038,
+          31.499
+        ],
+        [
+          24.022,
+          34.229
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-046-scoop-mullion-05",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          15.746,
+          35.131
+        ],
+        [
+          17.119,
+          38.215
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-047-scoop-mullion-06",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          8.837,
+          37.376
+        ],
+        [
+          9.539,
+          40.678
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-048-scoop-mullion-07",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          1.612,
+          38.136
+        ],
+        [
+          1.612,
+          41.511
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-049-scoop-mullion-08",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -5.613,
+          37.376
+        ],
+        [
+          -6.314,
+          40.678
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-050-scoop-mullion-09",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -12.522,
+          35.131
+        ],
+        [
+          -13.894,
+          38.215
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-051-scoop-mullion-10",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -18.813,
+          31.499
+        ],
+        [
+          -20.797,
+          34.229
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-052-scoop-mullion-11",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -24.212,
+          26.638
+        ],
+        [
+          -26.72,
+          28.896
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-053-scoop-mullion-12",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -28.482,
+          20.761
+        ],
+        [
+          -31.405,
+          22.448
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-054-scoop-mullion-13",
+      "detail_id": "PLAN/A7",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -31.437,
+          14.124
+        ],
+        [
+          -34.647,
+          15.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Daylight Scoop Skylight Glazing Mullion",
+      "label": null
+    },
+    {
+      "id": "a7-055-skylight-01",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -8.6,
+          8.8
+        ],
+        [
+          -8.767,
+          9.642
+        ],
+        [
+          -9.244,
+          10.356
+        ],
+        [
+          -9.958,
+          10.833
+        ],
+        [
+          -10.8,
+          11.0
+        ],
+        [
+          -11.642,
+          10.833
+        ],
+        [
+          -12.356,
+          10.356
+        ],
+        [
+          -12.833,
+          9.642
+        ],
+        [
+          -13.0,
+          8.8
+        ],
+        [
+          -12.833,
+          7.958
+        ],
+        [
+          -12.356,
+          7.244
+        ],
+        [
+          -11.642,
+          6.767
+        ],
+        [
+          -10.8,
+          6.6
+        ],
+        [
+          -9.958,
+          6.767
+        ],
+        [
+          -9.244,
+          7.244
+        ],
+        [
+          -8.767,
+          7.958
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #1",
+      "label": null
+    },
+    {
+      "id": "a7-056-skylight-02",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          7.4,
+          8.8
+        ],
+        [
+          7.233,
+          9.642
+        ],
+        [
+          6.756,
+          10.356
+        ],
+        [
+          6.042,
+          10.833
+        ],
+        [
+          5.2,
+          11.0
+        ],
+        [
+          4.358,
+          10.833
+        ],
+        [
+          3.644,
+          10.356
+        ],
+        [
+          3.167,
+          9.642
+        ],
+        [
+          3.0,
+          8.8
+        ],
+        [
+          3.167,
+          7.958
+        ],
+        [
+          3.644,
+          7.244
+        ],
+        [
+          4.358,
+          6.767
+        ],
+        [
+          5.2,
+          6.6
+        ],
+        [
+          6.042,
+          6.767
+        ],
+        [
+          6.756,
+          7.244
+        ],
+        [
+          7.233,
+          7.958
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #2",
+      "label": null
+    },
+    {
+      "id": "a7-057-skylight-03",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          2.0
+        ],
+        [
+          -74.467,
+          2.842
+        ],
+        [
+          -74.944,
+          3.556
+        ],
+        [
+          -75.658,
+          4.033
+        ],
+        [
+          -76.5,
+          4.2
+        ],
+        [
+          -77.342,
+          4.033
+        ],
+        [
+          -78.056,
+          3.556
+        ],
+        [
+          -78.533,
+          2.842
+        ],
+        [
+          -78.7,
+          2.0
+        ],
+        [
+          -78.533,
+          1.158
+        ],
+        [
+          -78.056,
+          0.444
+        ],
+        [
+          -77.342,
+          -0.033
+        ],
+        [
+          -76.5,
+          -0.2
+        ],
+        [
+          -75.658,
+          -0.033
+        ],
+        [
+          -74.944,
+          0.444
+        ],
+        [
+          -74.467,
+          1.158
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #3",
+      "label": null
+    },
+    {
+      "id": "a7-058-skylight-04",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          -12.0
+        ],
+        [
+          -74.467,
+          -11.158
+        ],
+        [
+          -74.944,
+          -10.444
+        ],
+        [
+          -75.658,
+          -9.967
+        ],
+        [
+          -76.5,
+          -9.8
+        ],
+        [
+          -77.342,
+          -9.967
+        ],
+        [
+          -78.056,
+          -10.444
+        ],
+        [
+          -78.533,
+          -11.158
+        ],
+        [
+          -78.7,
+          -12.0
+        ],
+        [
+          -78.533,
+          -12.842
+        ],
+        [
+          -78.056,
+          -13.556
+        ],
+        [
+          -77.342,
+          -14.033
+        ],
+        [
+          -76.5,
+          -14.2
+        ],
+        [
+          -75.658,
+          -14.033
+        ],
+        [
+          -74.944,
+          -13.556
+        ],
+        [
+          -74.467,
+          -12.842
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #4",
+      "label": null
+    },
+    {
+      "id": "a7-059-skylight-05",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -38.8,
+          -12.0
+        ],
+        [
+          -38.967,
+          -11.158
+        ],
+        [
+          -39.444,
+          -10.444
+        ],
+        [
+          -40.158,
+          -9.967
+        ],
+        [
+          -41.0,
+          -9.8
+        ],
+        [
+          -41.842,
+          -9.967
+        ],
+        [
+          -42.556,
+          -10.444
+        ],
+        [
+          -43.033,
+          -11.158
+        ],
+        [
+          -43.2,
+          -12.0
+        ],
+        [
+          -43.033,
+          -12.842
+        ],
+        [
+          -42.556,
+          -13.556
+        ],
+        [
+          -41.842,
+          -14.033
+        ],
+        [
+          -41.0,
+          -14.2
+        ],
+        [
+          -40.158,
+          -14.033
+        ],
+        [
+          -39.444,
+          -13.556
+        ],
+        [
+          -38.967,
+          -12.842
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #5",
+      "label": null
+    },
+    {
+      "id": "a7-060-skylight-06",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -25.3,
+          -12.0
+        ],
+        [
+          -25.467,
+          -11.158
+        ],
+        [
+          -25.944,
+          -10.444
+        ],
+        [
+          -26.658,
+          -9.967
+        ],
+        [
+          -27.5,
+          -9.8
+        ],
+        [
+          -28.342,
+          -9.967
+        ],
+        [
+          -29.056,
+          -10.444
+        ],
+        [
+          -29.533,
+          -11.158
+        ],
+        [
+          -29.7,
+          -12.0
+        ],
+        [
+          -29.533,
+          -12.842
+        ],
+        [
+          -29.056,
+          -13.556
+        ],
+        [
+          -28.342,
+          -14.033
+        ],
+        [
+          -27.5,
+          -14.2
+        ],
+        [
+          -26.658,
+          -14.033
+        ],
+        [
+          -25.944,
+          -13.556
+        ],
+        [
+          -25.467,
+          -12.842
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #6",
+      "label": null
+    },
+    {
+      "id": "a7-061-skylight-07",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -9.8,
+          -14.5
+        ],
+        [
+          -9.967,
+          -13.658
+        ],
+        [
+          -10.444,
+          -12.944
+        ],
+        [
+          -11.158,
+          -12.467
+        ],
+        [
+          -12.0,
+          -12.3
+        ],
+        [
+          -12.842,
+          -12.467
+        ],
+        [
+          -13.556,
+          -12.944
+        ],
+        [
+          -14.033,
+          -13.658
+        ],
+        [
+          -14.2,
+          -14.5
+        ],
+        [
+          -14.033,
+          -15.342
+        ],
+        [
+          -13.556,
+          -16.056
+        ],
+        [
+          -12.842,
+          -16.533
+        ],
+        [
+          -12.0,
+          -16.7
+        ],
+        [
+          -11.158,
+          -16.533
+        ],
+        [
+          -10.444,
+          -16.056
+        ],
+        [
+          -9.967,
+          -15.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #7",
+      "label": null
+    },
+    {
+      "id": "a7-062-skylight-08",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          6.2,
+          -14.5
+        ],
+        [
+          6.033,
+          -13.658
+        ],
+        [
+          5.556,
+          -12.944
+        ],
+        [
+          4.842,
+          -12.467
+        ],
+        [
+          4.0,
+          -12.3
+        ],
+        [
+          3.158,
+          -12.467
+        ],
+        [
+          2.444,
+          -12.944
+        ],
+        [
+          1.967,
+          -13.658
+        ],
+        [
+          1.8,
+          -14.5
+        ],
+        [
+          1.967,
+          -15.342
+        ],
+        [
+          2.444,
+          -16.056
+        ],
+        [
+          3.158,
+          -16.533
+        ],
+        [
+          4.0,
+          -16.7
+        ],
+        [
+          4.842,
+          -16.533
+        ],
+        [
+          5.556,
+          -16.056
+        ],
+        [
+          6.033,
+          -15.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #8",
+      "label": null
+    },
+    {
+      "id": "a7-063-skylight-09",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -109.8,
+          -26.5
+        ],
+        [
+          -109.967,
+          -25.658
+        ],
+        [
+          -110.444,
+          -24.944
+        ],
+        [
+          -111.158,
+          -24.467
+        ],
+        [
+          -112.0,
+          -24.3
+        ],
+        [
+          -112.842,
+          -24.467
+        ],
+        [
+          -113.556,
+          -24.944
+        ],
+        [
+          -114.033,
+          -25.658
+        ],
+        [
+          -114.2,
+          -26.5
+        ],
+        [
+          -114.033,
+          -27.342
+        ],
+        [
+          -113.556,
+          -28.056
+        ],
+        [
+          -112.842,
+          -28.533
+        ],
+        [
+          -112.0,
+          -28.7
+        ],
+        [
+          -111.158,
+          -28.533
+        ],
+        [
+          -110.444,
+          -28.056
+        ],
+        [
+          -109.967,
+          -27.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #9",
+      "label": null
+    },
+    {
+      "id": "a7-064-skylight-10",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -92.0,
+          -26.5
+        ],
+        [
+          -92.167,
+          -25.658
+        ],
+        [
+          -92.644,
+          -24.944
+        ],
+        [
+          -93.358,
+          -24.467
+        ],
+        [
+          -94.2,
+          -24.3
+        ],
+        [
+          -95.042,
+          -24.467
+        ],
+        [
+          -95.756,
+          -24.944
+        ],
+        [
+          -96.233,
+          -25.658
+        ],
+        [
+          -96.4,
+          -26.5
+        ],
+        [
+          -96.233,
+          -27.342
+        ],
+        [
+          -95.756,
+          -28.056
+        ],
+        [
+          -95.042,
+          -28.533
+        ],
+        [
+          -94.2,
+          -28.7
+        ],
+        [
+          -93.358,
+          -28.533
+        ],
+        [
+          -92.644,
+          -28.056
+        ],
+        [
+          -92.167,
+          -27.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #10",
+      "label": null
+    },
+    {
+      "id": "a7-065-skylight-11",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          -26.5
+        ],
+        [
+          -74.467,
+          -25.658
+        ],
+        [
+          -74.944,
+          -24.944
+        ],
+        [
+          -75.658,
+          -24.467
+        ],
+        [
+          -76.5,
+          -24.3
+        ],
+        [
+          -77.342,
+          -24.467
+        ],
+        [
+          -78.056,
+          -24.944
+        ],
+        [
+          -78.533,
+          -25.658
+        ],
+        [
+          -78.7,
+          -26.5
+        ],
+        [
+          -78.533,
+          -27.342
+        ],
+        [
+          -78.056,
+          -28.056
+        ],
+        [
+          -77.342,
+          -28.533
+        ],
+        [
+          -76.5,
+          -28.7
+        ],
+        [
+          -75.658,
+          -28.533
+        ],
+        [
+          -74.944,
+          -28.056
+        ],
+        [
+          -74.467,
+          -27.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #11",
+      "label": null
+    },
+    {
+      "id": "a7-066-skylight-12",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -56.6,
+          -26.5
+        ],
+        [
+          -56.767,
+          -25.658
+        ],
+        [
+          -57.244,
+          -24.944
+        ],
+        [
+          -57.958,
+          -24.467
+        ],
+        [
+          -58.8,
+          -24.3
+        ],
+        [
+          -59.642,
+          -24.467
+        ],
+        [
+          -60.356,
+          -24.944
+        ],
+        [
+          -60.833,
+          -25.658
+        ],
+        [
+          -61.0,
+          -26.5
+        ],
+        [
+          -60.833,
+          -27.342
+        ],
+        [
+          -60.356,
+          -28.056
+        ],
+        [
+          -59.642,
+          -28.533
+        ],
+        [
+          -58.8,
+          -28.7
+        ],
+        [
+          -57.958,
+          -28.533
+        ],
+        [
+          -57.244,
+          -28.056
+        ],
+        [
+          -56.767,
+          -27.342
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #12",
+      "label": null
+    },
+    {
+      "id": "a7-067-skylight-13",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -9.8,
+          -26.0
+        ],
+        [
+          -9.967,
+          -25.158
+        ],
+        [
+          -10.444,
+          -24.444
+        ],
+        [
+          -11.158,
+          -23.967
+        ],
+        [
+          -12.0,
+          -23.8
+        ],
+        [
+          -12.842,
+          -23.967
+        ],
+        [
+          -13.556,
+          -24.444
+        ],
+        [
+          -14.033,
+          -25.158
+        ],
+        [
+          -14.2,
+          -26.0
+        ],
+        [
+          -14.033,
+          -26.842
+        ],
+        [
+          -13.556,
+          -27.556
+        ],
+        [
+          -12.842,
+          -28.033
+        ],
+        [
+          -12.0,
+          -28.2
+        ],
+        [
+          -11.158,
+          -28.033
+        ],
+        [
+          -10.444,
+          -27.556
+        ],
+        [
+          -9.967,
+          -26.842
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #13",
+      "label": null
+    },
+    {
+      "id": "a7-068-skylight-14",
+      "detail_id": "PLAN/A7",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          6.2,
+          -26.0
+        ],
+        [
+          6.033,
+          -25.158
+        ],
+        [
+          5.556,
+          -24.444
+        ],
+        [
+          4.842,
+          -23.967
+        ],
+        [
+          4.0,
+          -23.8
+        ],
+        [
+          3.158,
+          -23.967
+        ],
+        [
+          2.444,
+          -24.444
+        ],
+        [
+          1.967,
+          -25.158
+        ],
+        [
+          1.8,
+          -26.0
+        ],
+        [
+          1.967,
+          -26.842
+        ],
+        [
+          2.444,
+          -27.556
+        ],
+        [
+          3.158,
+          -28.033
+        ],
+        [
+          4.0,
+          -28.2
+        ],
+        [
+          4.842,
+          -28.033
+        ],
+        [
+          5.556,
+          -27.556
+        ],
+        [
+          6.033,
+          -26.842
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "Conical Dome Skylight #14",
+      "label": null
+    },
+    {
+      "id": "a7-069-exhaust-fan-1",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -52.7,
+          49.0
+        ],
+        [
+          -52.878,
+          49.781
+        ],
+        [
+          -53.378,
+          50.407
+        ],
+        [
+          -54.099,
+          50.755
+        ],
+        [
+          -54.901,
+          50.755
+        ],
+        [
+          -55.622,
+          50.407
+        ],
+        [
+          -56.122,
+          49.781
+        ],
+        [
+          -56.3,
+          49.0
+        ],
+        [
+          -56.122,
+          48.219
+        ],
+        [
+          -55.622,
+          47.593
+        ],
+        [
+          -54.901,
+          47.245
+        ],
+        [
+          -54.099,
+          47.245
+        ],
+        [
+          -53.378,
+          47.593
+        ],
+        [
+          -52.878,
+          48.219
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Fan Roof Exhaust Curb #1",
+      "label": null
+    },
+    {
+      "id": "a7-070-exhaust-fan-2",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.7,
+          75.0
+        ],
+        [
+          -8.878,
+          75.781
+        ],
+        [
+          -9.378,
+          76.407
+        ],
+        [
+          -10.099,
+          76.755
+        ],
+        [
+          -10.901,
+          76.755
+        ],
+        [
+          -11.622,
+          76.407
+        ],
+        [
+          -12.122,
+          75.781
+        ],
+        [
+          -12.3,
+          75.0
+        ],
+        [
+          -12.122,
+          74.219
+        ],
+        [
+          -11.622,
+          73.593
+        ],
+        [
+          -10.901,
+          73.245
+        ],
+        [
+          -10.099,
+          73.245
+        ],
+        [
+          -9.378,
+          73.593
+        ],
+        [
+          -8.878,
+          74.219
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Fan Roof Exhaust Curb #2",
+      "label": null
+    },
+    {
+      "id": "a7-071-exhaust-fan-3",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          40.3,
+          75.0
+        ],
+        [
+          40.122,
+          75.781
+        ],
+        [
+          39.622,
+          76.407
+        ],
+        [
+          38.901,
+          76.755
+        ],
+        [
+          38.099,
+          76.755
+        ],
+        [
+          37.378,
+          76.407
+        ],
+        [
+          36.878,
+          75.781
+        ],
+        [
+          36.7,
+          75.0
+        ],
+        [
+          36.878,
+          74.219
+        ],
+        [
+          37.378,
+          73.593
+        ],
+        [
+          38.099,
+          73.245
+        ],
+        [
+          38.901,
+          73.245
+        ],
+        [
+          39.622,
+          73.593
+        ],
+        [
+          40.122,
+          74.219
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Fan Roof Exhaust Curb #3",
+      "label": null
+    },
+    {
+      "id": "a7-072-drain-valley-b",
+      "detail_id": "PLAN/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -28.485,
+          31.472
+        ],
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Fan Roof Drainage Valley to H-Col B Scupper",
+      "label": null
+    },
+    {
+      "id": "a7-073-drain-valley-c",
+      "detail_id": "PLAN/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.088,
+          44.003
+        ],
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Fan Roof Drainage Valley to H-Col C Scupper",
+      "label": null
+    },
+    {
+      "id": "a7-074-drain-valley-d",
+      "detail_id": "PLAN/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          19.313,
+          40.553
+        ],
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Fan Roof Drainage Valley to H-Col D Scupper",
+      "label": null
+    },
+    {
+      "id": "a7-075-vault-roof-parapet",
+      "detail_id": "PLAN/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          12.8,
+          -7.8
+        ],
+        [
+          62.4,
+          -7.8
+        ],
+        [
+          62.4,
+          -20.5
+        ],
+        [
+          12.8,
+          -20.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "South Vault / Workroom Higher Roof Step",
+      "label": null
     }
   ],
   "facts": [
@@ -356,13 +3666,16 @@
       "nominal_value": 34.75,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 117.63,
-      "measured_ft": 34.7504,
-      "residual_in": 0.004,
+      "measured_px": 117.25,
+      "measured_ft": 34.751,
+      "residual_in": 0.012,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.R_SCOOP_RIDGE",
-      "cross_refs": ["18-a18:4/A18", "48-s17"]
+      "cross_refs": [
+        "18-a18:4/A18",
+        "48-s17"
+      ]
     },
     {
       "fact_id": "F-A7-PLAN-002",
@@ -374,13 +3687,16 @@
       "nominal_value": 24.1667,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 81.8,
-      "measured_ft": 24.1654,
-      "residual_in": 0.015,
+      "measured_px": 81.54,
+      "measured_ft": 24.1672,
+      "residual_in": 0.006,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.R_SCOOP_COPPER_IN",
-      "cross_refs": ["18-a18:4/A18", "48-s17"]
+      "cross_refs": [
+        "18-a18:4/A18",
+        "48-s17"
+      ]
     },
     {
       "fact_id": "F-A7-PLAN-003",
@@ -392,13 +3708,16 @@
       "nominal_value": 38.125,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 129.05,
-      "measured_ft": 38.1241,
-      "residual_in": 0.011,
+      "measured_px": 128.63,
+      "measured_ft": 38.1239,
+      "residual_in": -0.013,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.R_SCOOP_CURB_TOE",
-      "cross_refs": ["07-a7:8/A7", "18-a18:4/A18"]
+      "cross_refs": [
+        "07-a7:8/A7",
+        "18-a18:4/A18"
+      ]
     },
     {
       "fact_id": "F-A7-PLAN-004",
@@ -415,7 +3734,11 @@
       "verification": "verified_ink",
       "fabrica_material_id": "glass_architectural",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["10-a10", "36-s5", "47-s16"]
+      "cross_refs": [
+        "10-a10",
+        "36-s5",
+        "47-s16"
+      ]
     },
     {
       "fact_id": "F-A7-DET8-001",
@@ -432,7 +3755,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "glass_architectural",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["18-a18:4/A18", "07-a7:9/A7"]
+      "cross_refs": [
+        "18-a18:4/A18",
+        "07-a7:9/A7"
+      ]
     },
     {
       "fact_id": "F-A7-DET1-001",
@@ -449,7 +3775,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "brick_fired_clay",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["17-a17", "18-a18:6/A18"]
+      "cross_refs": [
+        "17-a17",
+        "18-a18:6/A18"
+      ]
     }
   ],
   "notes": "Roof Plan & Details (07-a7) calibrated at 1/8\" = 1'-0\" with 12 composed viewports covering skylight head/mullion/sill/curb, scupper, parapet, fascia, boardwalk, and window-washer davit."

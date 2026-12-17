@@ -144,9 +144,9 @@ def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
         if len(pts) < 2:
             continue
 
-        if prim.get("closed") and len(pts) >= 3:
+        if prim.get("closed") and len(pts) >= 3 and not st["dasharray"]:
             alpha = round(float(st["fill_opacity"]) * 255)
-            draw.polygon(pts, fill=(*f_rgb, alpha), outline=(*s_rgb, 240), width=w)
+            draw.polygon(pts, fill=((*f_rgb, alpha) if alpha > 0 else None), outline=(*s_rgb, 240), width=w)
         else:
             if prim.get("closed"):
                 pts.append(pts[0])

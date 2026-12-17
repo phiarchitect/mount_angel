@@ -13,13 +13,21 @@
       "callout_number": "PLAN",
       "title": "Level Two Framing & Foundation Plan (Concrete Girders G2.x, Radial Beams & South Footings)",
       "view_type": "plan",
-      "bbox_px": [48, 12, 1066, 695],
+      "bbox_px": [
+        48,
+        12,
+        1066,
+        695
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.368,
       "px_per_ft_y": 3.352,
       "scale_source": "calibrated",
-      "origin_px": [622.0, 420.0],
+      "origin_px": [
+        622.0,
+        420.0
+      ],
       "rot_deg": -0.1,
       "anchor": {
         "plane": "XY",
@@ -29,100 +37,3610 @@
         "z_max_m": -1.5,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["04-a4:PLAN/A4", "38-s7"],
-      "status": "traced"
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "38-s7"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          -14.3
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -3.8,
+          "flip": false
+        },
+        "placement_note": "Level 2 Monolithic Concrete Girders & Radial T-Beams Plan S3 anchored on WP #3 (0, 0) @ Z = -14'-4\""
+      }
     }
   ],
   "primitives": [
     {
-      "id": "V-S3-RAY-A",
+      "id": "s3-001-ray-a",
       "detail_id": "PLAN/S3",
       "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [-89.0417, 13.8125]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray A from WP #2 to WP #4"
-    },
-    {
-      "id": "V-S3-RAY-B",
-      "detail_id": "PLAN/S3",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-63.5833, 59.3333]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray B from WP #3 to WP #5"
-    },
-    {
-      "id": "V-S3-RAY-C",
-      "detail_id": "PLAN/S3",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-14.75, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray C from WP #3 to WP #6"
-    },
-    {
-      "id": "V-S3-RAY-D",
-      "detail_id": "PLAN/S3",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [42.5833, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray D from WP #3 to WP #8"
-    },
-    {
-      "id": "V-S3-RAY-E",
-      "detail_id": "PLAN/S3",
-      "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [96.3333, 74.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray E from WP #2 to WP #10"
-    },
-    {
-      "id": "V-S3-GRID-6",
-      "detail_id": "PLAN/S3",
-      "kind": "grid_line",
-      "points_ft": [[-129.4167, 0.0], [62.4167, 0.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Grid Line 6 (Y = 0'-0\")"
-    },
-    {
-      "id": "V-S3-G2-RING",
-      "detail_id": "PLAN/S3",
-      "kind": "structural_girder_polyline",
       "points_ft": [
-        [-64.7, 17.5],
-        [-42.7, 45.8],
-        [-9.9, 60.4],
-        [27.4, 57.6],
-        [61.2, 43.2]
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
       ],
       "closed": false,
-      "thickness_in": 18.0,
-      "material_id": "CONCRETE_GIRDER",
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
+    },
+    {
+      "id": "s3-002-ray-b",
+      "detail_id": "PLAN/S3",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "s3-003-ray-c",
+      "detail_id": "PLAN/S3",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.321,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "s3-004-ray-d",
+      "detail_id": "PLAN/S3",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          50.005,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "s3-005-ray-e",
+      "detail_id": "PLAN/S3",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          108.0,
+          83.889
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "s3-006-wp3",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "s3-007-wp3a",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "s3-008-wp4",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "s3-009-wp5",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "s3-010-wp6",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "s3-011-wp8",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "s3-012-wp1",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "s3-013-wp2",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "s3-014-wp10",
+      "detail_id": "PLAN/S3",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    },
+    {
+      "id": "s3-015-grid-6",
+      "detail_id": "PLAN/S3",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          0.0
+        ],
+        [
+          68.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 6 (y=0.00')",
+      "label": "6"
+    },
+    {
+      "id": "s3-016-grid-4",
+      "detail_id": "PLAN/S3",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -21.5
+        ],
+        [
+          68.0,
+          -21.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 4 (y=-21.50')",
+      "label": "4"
+    },
+    {
+      "id": "s3-017-grid-3",
+      "detail_id": "PLAN/S3",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -30.5
+        ],
+        [
+          68.0,
+          -30.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 3 (y=-30.50')",
+      "label": "3"
+    },
+    {
+      "id": "s3-018-h-col-l2-1",
+      "detail_id": "PLAN/S3",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -52.74911166860948,
+          55.19201378750424
+        ],
+        [
+          -53.47203643330107,
+          54.50108702973927
+        ],
+        [
+          -57.2652267671966,
+          58.46994653437381
+        ],
+        [
+          -62.176442769015026,
+          53.2069439930993
+        ],
+        [
+          -58.09824217058417,
+          49.80250096537391
+        ],
+        [
+          -58.73908649576327,
+          49.034830104336606
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Approximate chordal path of G2.1-G2.4 continuous two-span tangential girders on 18\" round columns"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Concrete H-Column Pier #1",
+      "label": null
+    },
+    {
+      "id": "s3-019-h-col-l2-2",
+      "detail_id": "PLAN/S3",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -8.634128471382159,
+          79.22035765982028
+        ],
+        [
+          -9.628241590678991,
+          79.1120105046111
+        ],
+        [
+          -10.196886568867487,
+          84.32947497747202
+        ],
+        [
+          -17.348922528079274,
+          83.1496889897922
+        ],
+        [
+          -16.203576432086674,
+          77.96627074413504
+        ],
+        [
+          -17.180023069980262,
+          77.75051170412442
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Concrete H-Column Pier #2",
+      "label": null
+    },
+    {
+      "id": "s3-020-h-col-l2-3",
+      "detail_id": "PLAN/S3",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          42.74225207664201,
+          78.93784388332735
+        ],
+        [
+          41.862886657030465,
+          79.41399140121588
+        ],
+        [
+          44.118955772473214,
+          83.58057652418695
+        ],
+        [
+          36.87953768114006,
+          85.46761718180954
+        ],
+        [
+          34.63369119563379,
+          80.10527226605134
+        ],
+        [
+          33.71132031056747,
+          80.49157778035574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Concrete H-Column Pier #3",
+      "label": null
+    },
+    {
+      "id": "s3-021-edge-girder-b1",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -88.256,
+          13.373
+        ],
+        [
+          -65.182,
+          54.63
+        ],
+        [
+          -65.968,
+          55.069
+        ],
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 North Perimeter Edge Girder Bay #1",
+      "label": null
+    },
+    {
+      "id": "s3-022-edge-girder-b2",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -58.783,
+          61.233
+        ],
+        [
+          -18.686,
+          85.935
+        ],
+        [
+          -19.158,
+          86.701
+        ],
+        [
+          -59.255,
+          62.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 North Perimeter Edge Girder Bay #2",
+      "label": null
+    },
+    {
+      "id": "s3-023-edge-girder-b3",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -9.588,
+          87.268
+        ],
+        [
+          37.419,
+          88.393
+        ],
+        [
+          37.397,
+          89.293
+        ],
+        [
+          -9.609,
+          88.167
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 North Perimeter Edge Girder Bay #3",
+      "label": null
+    },
+    {
+      "id": "s3-024-edge-girder-b4",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          46.801,
+          85.981
+        ],
+        [
+          96.106,
+          73.129
+        ],
+        [
+          96.333,
+          74.0
+        ],
+        [
+          47.028,
+          86.852
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 North Perimeter Edge Girder Bay #4",
+      "label": null
+    },
+    {
+      "id": "s3-025-edge-girder-w",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -89.225,
+          12.931
+        ],
+        [
+          -81.016,
+          11.228
+        ],
+        [
+          -80.833,
+          12.109
+        ],
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 West Edge Girder",
+      "label": null
+    },
+    {
+      "id": "s3-026-edge-girder-e",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          52.749,
+          35.878
+        ],
+        [
+          96.915,
+          73.313
+        ],
+        [
+          96.333,
+          74.0
+        ],
+        [
+          52.167,
+          36.565
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 East Diagonal Edge Girder",
+      "label": null
+    },
+    {
+      "id": "s3-027-g-mid-1",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -55.587,
+          6.765
+        ],
+        [
+          -43.212,
+          37.185
+        ],
+        [
+          -44.278,
+          37.618
+        ],
+        [
+          -56.652,
+          7.198
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-1",
+      "label": null
+    },
+    {
+      "id": "s3-028-g-mid-saddle-b",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -43.325,
+          37.009
+        ],
+        [
+          -39.913,
+          40.665
+        ],
+        [
+          -40.754,
+          41.449
+        ],
+        [
+          -44.165,
+          37.794
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-saddle-b",
+      "label": null
+    },
+    {
+      "id": "s3-029-g-mid-2",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -40.036,
+          40.565
+        ],
+        [
+          -11.826,
+          57.643
+        ],
+        [
+          -12.421,
+          58.627
+        ],
+        [
+          -40.631,
+          41.549
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-2",
+      "label": null
+    },
+    {
+      "id": "s3-030-g-mid-saddle-c",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -11.965,
+          57.583
+        ],
+        [
+          -7.127,
+          58.972
+        ],
+        [
+          -7.444,
+          60.077
+        ],
+        [
+          -12.282,
+          58.688
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-saddle-c",
+      "label": null
+    },
+    {
+      "id": "s3-031-g-mid-3",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -7.277,
+          58.95
+        ],
+        [
+          25.806,
+          59.411
+        ],
+        [
+          25.79,
+          60.56
+        ],
+        [
+          -7.293,
+          60.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-3",
+      "label": null
+    },
+    {
+      "id": "s3-032-g-mid-saddle-d",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          25.631,
+          59.435
+        ],
+        [
+          30.467,
+          57.963
+        ],
+        [
+          30.802,
+          59.063
+        ],
+        [
+          25.966,
+          60.536
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-saddle-d",
+      "label": null
+    },
+    {
+      "id": "s3-033-g-mid-4",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          30.387,
+          57.994
+        ],
+        [
+          59.752,
+          43.981
+        ],
+        [
+          60.248,
+          45.019
+        ],
+        [
+          30.883,
+          59.032
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Intermediate Concrete Girder g-mid-4",
+      "label": null
+    },
+    {
+      "id": "s3-034-g-well-1",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -30.631,
+          1.623
+        ],
+        [
+          -23.556,
+          22.289
+        ],
+        [
+          -24.597,
+          22.645
+        ],
+        [
+          -31.672,
+          1.979
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Inner Well Polygonal Concrete Girder #1",
+      "label": null
+    },
+    {
+      "id": "s3-035-g-well-2",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -23.774,
+          22.007
+        ],
+        [
+          -5.396,
+          34.08
+        ],
+        [
+          -6.0,
+          34.999
+        ],
+        [
+          -24.378,
+          22.927
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Inner Well Polygonal Concrete Girder #2",
+      "label": null
+    },
+    {
+      "id": "s3-036-g-well-3",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -5.756,
+          33.993
+        ],
+        [
+          15.313,
+          31.73
+        ],
+        [
+          15.43,
+          32.824
+        ],
+        [
+          -5.639,
+          35.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Inner Well Polygonal Concrete Girder #3",
+      "label": null
+    },
+    {
+      "id": "s3-037-g-well-4",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          15.059,
+          31.824
+        ],
+        [
+          32.964,
+          19.471
+        ],
+        [
+          33.588,
+          20.377
+        ],
+        [
+          15.684,
+          32.729
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Inner Well Polygonal Concrete Girder #4",
+      "label": null
+    },
+    {
+      "id": "s3-038-bm-outer-01",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -53.544,
+          13.411
+        ],
+        [
+          -84.326,
+          22.409
+        ],
+        [
+          -84.528,
+          21.718
+        ],
+        [
+          -53.746,
+          12.72
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #1",
+      "label": null
+    },
+    {
+      "id": "s3-039-bm-outer-02",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -51.039,
+          19.485
+        ],
+        [
+          -79.681,
+          30.651
+        ],
+        [
+          -79.943,
+          29.98
+        ],
+        [
+          -51.3,
+          18.814
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #2",
+      "label": null
+    },
+    {
+      "id": "s3-040-bm-outer-03",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -48.533,
+          25.555
+        ],
+        [
+          -75.036,
+          38.888
+        ],
+        [
+          -75.359,
+          38.245
+        ],
+        [
+          -48.857,
+          24.912
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #3",
+      "label": null
+    },
+    {
+      "id": "s3-041-bm-outer-04",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -46.027,
+          31.621
+        ],
+        [
+          -70.389,
+          47.122
+        ],
+        [
+          -70.776,
+          46.514
+        ],
+        [
+          -46.413,
+          31.014
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #4",
+      "label": null
+    },
+    {
+      "id": "s3-042-bm-outer-05",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -34.402,
+          44.686
+        ],
+        [
+          -50.946,
+          67.153
+        ],
+        [
+          -51.526,
+          66.726
+        ],
+        [
+          -34.982,
+          44.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #5",
+      "label": null
+    },
+    {
+      "id": "s3-043-bm-outer-06",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -28.74,
+          48.071
+        ],
+        [
+          -42.906,
+          72.063
+        ],
+        [
+          -43.526,
+          71.697
+        ],
+        [
+          -29.36,
+          47.705
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #6",
+      "label": null
+    },
+    {
+      "id": "s3-044-bm-outer-07",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -23.081,
+          51.455
+        ],
+        [
+          -34.87,
+          76.972
+        ],
+        [
+          -35.524,
+          76.67
+        ],
+        [
+          -23.734,
+          51.153
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #7",
+      "label": null
+    },
+    {
+      "id": "s3-045-bm-outer-08",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -17.426,
+          54.838
+        ],
+        [
+          -26.837,
+          81.879
+        ],
+        [
+          -27.517,
+          81.643
+        ],
+        [
+          -18.106,
+          54.601
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #8",
+      "label": null
+    },
+    {
+      "id": "s3-046-bm-outer-09",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.309,
+          59.611
+        ],
+        [
+          0.152,
+          88.387
+        ],
+        [
+          -0.568,
+          88.398
+        ],
+        [
+          -1.029,
+          59.623
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #9",
+      "label": null
+    },
+    {
+      "id": "s3-047-bm-outer-10",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          6.306,
+          59.669
+        ],
+        [
+          9.551,
+          88.577
+        ],
+        [
+          8.836,
+          88.658
+        ],
+        [
+          5.59,
+          59.749
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #10",
+      "label": null
+    },
+    {
+      "id": "s3-048-bm-outer-11",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          12.917,
+          59.728
+        ],
+        [
+          18.947,
+          88.769
+        ],
+        [
+          18.242,
+          88.916
+        ],
+        [
+          12.212,
+          59.874
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #11",
+      "label": null
+    },
+    {
+      "id": "s3-049-bm-outer-12",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          19.526,
+          59.789
+        ],
+        [
+          28.341,
+          88.963
+        ],
+        [
+          27.651,
+          89.172
+        ],
+        [
+          18.837,
+          59.997
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #12",
+      "label": null
+    },
+    {
+      "id": "s3-050-bm-outer-13",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          36.801,
+          55.501
+        ],
+        [
+          57.182,
+          84.073
+        ],
+        [
+          56.596,
+          84.491
+        ],
+        [
+          36.215,
+          55.919
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #13",
+      "label": null
+    },
+    {
+      "id": "s3-051-bm-outer-14",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          42.656,
+          52.675
+        ],
+        [
+          67.025,
+          81.479
+        ],
+        [
+          66.475,
+          81.944
+        ],
+        [
+          42.106,
+          53.14
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #14",
+      "label": null
+    },
+    {
+      "id": "s3-052-bm-outer-15",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          48.512,
+          49.854
+        ],
+        [
+          76.869,
+          78.889
+        ],
+        [
+          76.353,
+          79.392
+        ],
+        [
+          47.996,
+          50.357
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #15",
+      "label": null
+    },
+    {
+      "id": "s3-053-bm-outer-16",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          54.369,
+          47.036
+        ],
+        [
+          86.714,
+          76.303
+        ],
+        [
+          86.231,
+          76.837
+        ],
+        [
+          53.885,
+          47.57
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Outer Fan Concrete T-Beam #16",
+      "label": null
+    },
+    {
+      "id": "s3-054-bm-mid-01",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -28.677,
+          9.009
+        ],
+        [
+          -51.878,
+          17.441
+        ],
+        [
+          -52.111,
+          16.802
+        ],
+        [
+          -28.909,
+          8.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #1",
+      "label": null
+    },
+    {
+      "id": "s3-055-bm-mid-02",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -26.272,
+          15.877
+        ],
+        [
+          -47.707,
+          27.56
+        ],
+        [
+          -48.033,
+          26.963
+        ],
+        [
+          -26.597,
+          15.28
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #2",
+      "label": null
+    },
+    {
+      "id": "s3-056-bm-mid-03",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -17.664,
+          26.675
+        ],
+        [
+          -30.644,
+          46.933
+        ],
+        [
+          -31.217,
+          46.566
+        ],
+        [
+          -18.236,
+          26.308
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #3",
+      "label": null
+    },
+    {
+      "id": "s3-057-bm-mid-04",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -11.513,
+          30.653
+        ],
+        [
+          -21.216,
+          52.58
+        ],
+        [
+          -21.838,
+          52.305
+        ],
+        [
+          -12.135,
+          30.378
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #4",
+      "label": null
+    },
+    {
+      "id": "s3-058-bm-mid-05",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.664,
+          33.754
+        ],
+        [
+          4.081,
+          59.647
+        ],
+        [
+          3.404,
+          59.71
+        ],
+        [
+          0.987,
+          33.817
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #5",
+      "label": null
+    },
+    {
+      "id": "s3-059-bm-mid-06",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          8.679,
+          32.952
+        ],
+        [
+          15.101,
+          59.753
+        ],
+        [
+          14.44,
+          59.911
+        ],
+        [
+          8.018,
+          33.11
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #6",
+      "label": null
+    },
+    {
+      "id": "s3-060-bm-mid-07",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          21.612,
+          27.956
+        ],
+        [
+          40.696,
+          53.639
+        ],
+        [
+          40.15,
+          54.045
+        ],
+        [
+          21.067,
+          28.362
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #7",
+      "label": null
+    },
+    {
+      "id": "s3-061-bm-mid-08",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          27.559,
+          23.812
+        ],
+        [
+          50.463,
+          48.942
+        ],
+        [
+          49.96,
+          49.4
+        ],
+        [
+          27.057,
+          24.27
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Middle Fan Concrete Beam #8",
+      "label": null
+    },
+    {
+      "id": "s3-062-l2-elev-w",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.625,
+          0.4
+        ],
+        [
+          -87.625,
+          -8.0
+        ],
+        [
+          -86.775,
+          -8.0
+        ],
+        [
+          -86.775,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft west wall",
+      "label": null
+    },
+    {
+      "id": "s3-063-l2-elev-s",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -8.425
+        ],
+        [
+          -80.833,
+          -8.425
+        ],
+        [
+          -80.833,
+          -7.575
+        ],
+        [
+          -87.2,
+          -7.575
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft south wall",
+      "label": null
+    },
+    {
+      "id": "s3-064-l2-elev-e",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.258,
+          0.4
+        ],
+        [
+          -81.258,
+          -8.0
+        ],
+        [
+          -80.408,
+          -8.0
+        ],
+        [
+          -80.408,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft east wall",
+      "label": null
+    },
+    {
+      "id": "s3-065-l2-elev-n",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -0.025
+        ],
+        [
+          -80.833,
+          -0.025
+        ],
+        [
+          -80.833,
+          0.825
+        ],
+        [
+          -87.2,
+          0.825
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft north wall",
+      "label": null
+    },
+    {
+      "id": "s3-066-l2-west-ret",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.462,
+          0.0
+        ],
+        [
+          -130.462,
+          -30.7
+        ],
+        [
+          -129.362,
+          -30.7
+        ],
+        [
+          -129.362,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 West Wing West Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s3-067-l2-west-g3",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -129.417,
+          -31.745
+        ],
+        [
+          -80.833,
+          -31.745
+        ],
+        [
+          -80.833,
+          -30.645
+        ],
+        [
+          -129.417,
+          -30.645
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Grid 3 Receiving Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s3-068-l2-mech-g4",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          -22.375
+        ],
+        [
+          62.417,
+          -22.375
+        ],
+        [
+          62.417,
+          -21.225
+        ],
+        [
+          -80.833,
+          -21.225
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Grid 4 South Mechanical Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s3-069-l2-stair1-w",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -75.175,
+          0.4
+        ],
+        [
+          -75.175,
+          -21.8
+        ],
+        [
+          -74.425,
+          -21.8
+        ],
+        [
+          -74.425,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair #1 West Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s3-070-l2-stair1-e",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -66.875,
+          0.4
+        ],
+        [
+          -66.875,
+          -21.8
+        ],
+        [
+          -66.125,
+          -21.8
+        ],
+        [
+          -66.125,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair #1 East Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s3-071-sw2-w-nw",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -46.14,
+          22.725
+        ],
+        [
+          -38.14,
+          19.725
+        ],
+        [
+          -37.86,
+          20.475
+        ],
+        [
+          -45.86,
+          23.475
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-w-nw",
+      "label": null
+    },
+    {
+      "id": "s3-072-sw2-w-ne",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -35.141,
+          18.526
+        ],
+        [
+          -26.641,
+          15.326
+        ],
+        [
+          -26.359,
+          16.074
+        ],
+        [
+          -34.859,
+          19.274
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-w-ne",
+      "label": null
+    },
+    {
+      "id": "s3-073-sw2-w-end",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -46.377,
+          23.233
+        ],
+        [
+          -48.177,
+          18.133
+        ],
+        [
+          -47.423,
+          17.867
+        ],
+        [
+          -45.623,
+          22.967
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-w-end",
+      "label": null
+    },
+    {
+      "id": "s3-074-sw2-w-mid",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -47.94,
+          17.625
+        ],
+        [
+          -32.14,
+          11.725
+        ],
+        [
+          -31.86,
+          12.475
+        ],
+        [
+          -47.66,
+          18.375
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-w-mid",
+      "label": null
+    },
+    {
+      "id": "s3-075-sw2-w-s",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -49.341,
+          12.826
+        ],
+        [
+          -33.641,
+          6.926
+        ],
+        [
+          -33.359,
+          7.674
+        ],
+        [
+          -49.059,
+          13.574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-w-s",
+      "label": null
+    },
+    {
+      "id": "s3-076-sw2-e-nw",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          21.272,
+          28.406
+        ],
+        [
+          29.272,
+          35.806
+        ],
+        [
+          28.728,
+          36.394
+        ],
+        [
+          20.728,
+          28.994
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-e-nw",
+      "label": null
+    },
+    {
+      "id": "s3-077-sw2-e-ne",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          31.783,
+          38.217
+        ],
+        [
+          38.283,
+          44.717
+        ],
+        [
+          37.717,
+          45.283
+        ],
+        [
+          31.217,
+          38.783
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-e-ne",
+      "label": null
+    },
+    {
+      "id": "s3-078-sw2-e-end",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          37.328,
+          45.106
+        ],
+        [
+          41.328,
+          41.406
+        ],
+        [
+          41.872,
+          41.994
+        ],
+        [
+          37.872,
+          45.694
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-e-end",
+      "label": null
+    },
+    {
+      "id": "s3-079-sw2-e-mid",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          29.668,
+          30.403
+        ],
+        [
+          41.868,
+          41.403
+        ],
+        [
+          41.332,
+          41.997
+        ],
+        [
+          29.132,
+          30.997
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-e-mid",
+      "label": null
+    },
+    {
+      "id": "s3-080-sw2-e-s",
+      "detail_id": "PLAN/S3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          33.373,
+          26.807
+        ],
+        [
+          45.173,
+          37.807
+        ],
+        [
+          44.627,
+          38.393
+        ],
+        [
+          32.827,
+          27.393
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Framing: Switchback stair concrete wall sw2-e-s",
+      "label": null
+    },
+    {
+      "id": "s3-081-col-well_w_south",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.401,
+          1.801
+        ],
+        [
+          -30.458,
+          2.088
+        ],
+        [
+          -30.621,
+          2.332
+        ],
+        [
+          -30.864,
+          2.494
+        ],
+        [
+          -31.151,
+          2.551
+        ],
+        [
+          -31.438,
+          2.494
+        ],
+        [
+          -31.682,
+          2.332
+        ],
+        [
+          -31.844,
+          2.088
+        ],
+        [
+          -31.901,
+          1.801
+        ],
+        [
+          -31.844,
+          1.514
+        ],
+        [
+          -31.682,
+          1.271
+        ],
+        [
+          -31.438,
+          1.108
+        ],
+        [
+          -31.151,
+          1.051
+        ],
+        [
+          -30.864,
+          1.108
+        ],
+        [
+          -30.621,
+          1.271
+        ],
+        [
+          -30.458,
+          1.514
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column Well_W_South",
+      "label": null
+    },
+    {
+      "id": "s3-082-col-well_1_wnw",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.326,
+          22.467
+        ],
+        [
+          -23.383,
+          22.754
+        ],
+        [
+          -23.546,
+          22.997
+        ],
+        [
+          -23.789,
+          23.16
+        ],
+        [
+          -24.076,
+          23.217
+        ],
+        [
+          -24.363,
+          23.16
+        ],
+        [
+          -24.607,
+          22.997
+        ],
+        [
+          -24.769,
+          22.754
+        ],
+        [
+          -24.826,
+          22.467
+        ],
+        [
+          -24.769,
+          22.18
+        ],
+        [
+          -24.607,
+          21.937
+        ],
+        [
+          -24.363,
+          21.774
+        ],
+        [
+          -24.076,
+          21.717
+        ],
+        [
+          -23.789,
+          21.774
+        ],
+        [
+          -23.546,
+          21.937
+        ],
+        [
+          -23.383,
+          22.18
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "s3-083-col-well_2_nnw",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -4.948,
+          34.54
+        ],
+        [
+          -5.005,
+          34.827
+        ],
+        [
+          -5.167,
+          35.07
+        ],
+        [
+          -5.411,
+          35.232
+        ],
+        [
+          -5.698,
+          35.29
+        ],
+        [
+          -5.985,
+          35.232
+        ],
+        [
+          -6.228,
+          35.07
+        ],
+        [
+          -6.39,
+          34.827
+        ],
+        [
+          -6.448,
+          34.54
+        ],
+        [
+          -6.39,
+          34.253
+        ],
+        [
+          -6.228,
+          34.009
+        ],
+        [
+          -5.985,
+          33.847
+        ],
+        [
+          -5.698,
+          33.79
+        ],
+        [
+          -5.411,
+          33.847
+        ],
+        [
+          -5.167,
+          34.009
+        ],
+        [
+          -5.005,
+          34.253
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "s3-084-col-well_3_nne",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.121,
+          32.277
+        ],
+        [
+          16.064,
+          32.564
+        ],
+        [
+          15.902,
+          32.807
+        ],
+        [
+          15.658,
+          32.97
+        ],
+        [
+          15.371,
+          33.027
+        ],
+        [
+          15.084,
+          32.97
+        ],
+        [
+          14.841,
+          32.807
+        ],
+        [
+          14.678,
+          32.564
+        ],
+        [
+          14.621,
+          32.277
+        ],
+        [
+          14.678,
+          31.99
+        ],
+        [
+          14.841,
+          31.746
+        ],
+        [
+          15.084,
+          31.584
+        ],
+        [
+          15.371,
+          31.527
+        ],
+        [
+          15.658,
+          31.584
+        ],
+        [
+          15.902,
+          31.746
+        ],
+        [
+          16.064,
+          31.99
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "s3-085-col-well_4_ene",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          34.026,
+          19.924
+        ],
+        [
+          33.969,
+          20.211
+        ],
+        [
+          33.806,
+          20.454
+        ],
+        [
+          33.563,
+          20.617
+        ],
+        [
+          33.276,
+          20.674
+        ],
+        [
+          32.989,
+          20.617
+        ],
+        [
+          32.746,
+          20.454
+        ],
+        [
+          32.583,
+          20.211
+        ],
+        [
+          32.526,
+          19.924
+        ],
+        [
+          32.583,
+          19.637
+        ],
+        [
+          32.746,
+          19.393
+        ],
+        [
+          32.989,
+          19.231
+        ],
+        [
+          33.276,
+          19.174
+        ],
+        [
+          33.563,
+          19.231
+        ],
+        [
+          33.806,
+          19.393
+        ],
+        [
+          33.969,
+          19.637
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "s3-086-col-south_w1",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.369,
+          6.982
+        ],
+        [
+          -55.427,
+          7.269
+        ],
+        [
+          -55.589,
+          7.512
+        ],
+        [
+          -55.832,
+          7.675
+        ],
+        [
+          -56.119,
+          7.732
+        ],
+        [
+          -56.406,
+          7.675
+        ],
+        [
+          -56.65,
+          7.512
+        ],
+        [
+          -56.812,
+          7.269
+        ],
+        [
+          -56.869,
+          6.982
+        ],
+        [
+          -56.812,
+          6.695
+        ],
+        [
+          -56.65,
+          6.451
+        ],
+        [
+          -56.406,
+          6.289
+        ],
+        [
+          -56.119,
+          6.232
+        ],
+        [
+          -55.832,
+          6.289
+        ],
+        [
+          -55.589,
+          6.451
+        ],
+        [
+          -55.427,
+          6.695
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Well Column South_W1",
+      "label": null
+    },
+    {
+      "id": "s3-087-col-pair_b_l",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -42.995,
+          37.402
+        ],
+        [
+          -43.052,
+          37.689
+        ],
+        [
+          -43.215,
+          37.932
+        ],
+        [
+          -43.458,
+          38.094
+        ],
+        [
+          -43.745,
+          38.152
+        ],
+        [
+          -44.032,
+          38.094
+        ],
+        [
+          -44.275,
+          37.932
+        ],
+        [
+          -44.438,
+          37.689
+        ],
+        [
+          -44.495,
+          37.402
+        ],
+        [
+          -44.438,
+          37.115
+        ],
+        [
+          -44.275,
+          36.871
+        ],
+        [
+          -44.032,
+          36.709
+        ],
+        [
+          -43.745,
+          36.652
+        ],
+        [
+          -43.458,
+          36.709
+        ],
+        [
+          -43.215,
+          36.871
+        ],
+        [
+          -43.052,
+          37.115
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "s3-088-col-pair_b_r",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.584,
+          41.057
+        ],
+        [
+          -39.641,
+          41.344
+        ],
+        [
+          -39.803,
+          41.588
+        ],
+        [
+          -40.047,
+          41.75
+        ],
+        [
+          -40.334,
+          41.807
+        ],
+        [
+          -40.621,
+          41.75
+        ],
+        [
+          -40.864,
+          41.588
+        ],
+        [
+          -41.027,
+          41.344
+        ],
+        [
+          -41.084,
+          41.057
+        ],
+        [
+          -41.027,
+          40.77
+        ],
+        [
+          -40.864,
+          40.527
+        ],
+        [
+          -40.621,
+          40.364
+        ],
+        [
+          -40.334,
+          40.307
+        ],
+        [
+          -40.047,
+          40.364
+        ],
+        [
+          -39.803,
+          40.527
+        ],
+        [
+          -39.641,
+          40.77
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "s3-089-col-pair_c_l",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.374,
+          58.135
+        ],
+        [
+          -11.431,
+          58.422
+        ],
+        [
+          -11.593,
+          58.666
+        ],
+        [
+          -11.837,
+          58.828
+        ],
+        [
+          -12.124,
+          58.885
+        ],
+        [
+          -12.411,
+          58.828
+        ],
+        [
+          -12.654,
+          58.666
+        ],
+        [
+          -12.817,
+          58.422
+        ],
+        [
+          -12.874,
+          58.135
+        ],
+        [
+          -12.817,
+          57.848
+        ],
+        [
+          -12.654,
+          57.605
+        ],
+        [
+          -12.411,
+          57.442
+        ],
+        [
+          -12.124,
+          57.385
+        ],
+        [
+          -11.837,
+          57.442
+        ],
+        [
+          -11.593,
+          57.605
+        ],
+        [
+          -11.431,
+          57.848
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "s3-090-col-pair_c_r",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.535,
+          59.525
+        ],
+        [
+          -6.592,
+          59.812
+        ],
+        [
+          -6.755,
+          60.055
+        ],
+        [
+          -6.998,
+          60.218
+        ],
+        [
+          -7.285,
+          60.275
+        ],
+        [
+          -7.572,
+          60.218
+        ],
+        [
+          -7.816,
+          60.055
+        ],
+        [
+          -7.978,
+          59.812
+        ],
+        [
+          -8.035,
+          59.525
+        ],
+        [
+          -7.978,
+          59.238
+        ],
+        [
+          -7.816,
+          58.994
+        ],
+        [
+          -7.572,
+          58.832
+        ],
+        [
+          -7.285,
+          58.775
+        ],
+        [
+          -6.998,
+          58.832
+        ],
+        [
+          -6.755,
+          58.994
+        ],
+        [
+          -6.592,
+          59.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "s3-091-col-pair_d_l",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.548,
+          59.986
+        ],
+        [
+          26.491,
+          60.273
+        ],
+        [
+          26.329,
+          60.516
+        ],
+        [
+          26.085,
+          60.678
+        ],
+        [
+          25.798,
+          60.736
+        ],
+        [
+          25.511,
+          60.678
+        ],
+        [
+          25.268,
+          60.516
+        ],
+        [
+          25.105,
+          60.273
+        ],
+        [
+          25.048,
+          59.986
+        ],
+        [
+          25.105,
+          59.699
+        ],
+        [
+          25.268,
+          59.455
+        ],
+        [
+          25.511,
+          59.293
+        ],
+        [
+          25.798,
+          59.236
+        ],
+        [
+          26.085,
+          59.293
+        ],
+        [
+          26.329,
+          59.455
+        ],
+        [
+          26.491,
+          59.699
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "s3-092-col-pair_d_r",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.385,
+          58.513
+        ],
+        [
+          31.328,
+          58.8
+        ],
+        [
+          31.165,
+          59.043
+        ],
+        [
+          30.922,
+          59.206
+        ],
+        [
+          30.635,
+          59.263
+        ],
+        [
+          30.348,
+          59.206
+        ],
+        [
+          30.105,
+          59.043
+        ],
+        [
+          29.942,
+          58.8
+        ],
+        [
+          29.885,
+          58.513
+        ],
+        [
+          29.942,
+          58.226
+        ],
+        [
+          30.105,
+          57.983
+        ],
+        [
+          30.348,
+          57.82
+        ],
+        [
+          30.635,
+          57.763
+        ],
+        [
+          30.922,
+          57.82
+        ],
+        [
+          31.165,
+          57.983
+        ],
+        [
+          31.328,
+          58.226
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Level 2 Paired Column Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "s3-093-well-bot-w",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -2.417,
+          2.2
+        ],
+        [
+          -2.452,
+          2.399
+        ],
+        [
+          -2.553,
+          2.575
+        ],
+        [
+          -2.708,
+          2.705
+        ],
+        [
+          -2.899,
+          2.774
+        ],
+        [
+          -3.101,
+          2.774
+        ],
+        [
+          -3.292,
+          2.705
+        ],
+        [
+          -3.447,
+          2.575
+        ],
+        [
+          -3.548,
+          2.399
+        ],
+        [
+          -3.583,
+          2.2
+        ],
+        [
+          -3.548,
+          2.001
+        ],
+        [
+          -3.447,
+          1.825
+        ],
+        [
+          -3.292,
+          1.695
+        ],
+        [
+          -3.101,
+          1.626
+        ],
+        [
+          -2.899,
+          1.626
+        ],
+        [
+          -2.709,
+          1.695
+        ],
+        [
+          -2.553,
+          1.825
+        ],
+        [
+          -2.452,
+          2.001
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "14\" dia Level-2 inner reading well column",
+      "label": null
+    },
+    {
+      "id": "s3-094-well-bot-e",
+      "detail_id": "PLAN/S3",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          12.183,
+          2.2
+        ],
+        [
+          12.148,
+          2.399
+        ],
+        [
+          12.047,
+          2.575
+        ],
+        [
+          11.891,
+          2.705
+        ],
+        [
+          11.701,
+          2.774
+        ],
+        [
+          11.499,
+          2.774
+        ],
+        [
+          11.309,
+          2.705
+        ],
+        [
+          11.153,
+          2.575
+        ],
+        [
+          11.052,
+          2.399
+        ],
+        [
+          11.017,
+          2.2
+        ],
+        [
+          11.052,
+          2.001
+        ],
+        [
+          11.153,
+          1.825
+        ],
+        [
+          11.308,
+          1.695
+        ],
+        [
+          11.499,
+          1.626
+        ],
+        [
+          11.701,
+          1.626
+        ],
+        [
+          11.891,
+          1.695
+        ],
+        [
+          12.047,
+          1.825
+        ],
+        [
+          12.148,
+          2.001
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "14\" dia Level-2 inner reading well column",
+      "label": null
+    },
+    {
+      "id": "s3-095-l2-bldg-above",
+      "detail_id": "PLAN/S3",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ],
+        [
+          -65.968,
+          55.069
+        ],
+        [
+          -65.616,
+          55.698
+        ],
+        [
+          -62.888,
+          53.421
+        ],
+        [
+          -57.527,
+          59.166
+        ],
+        [
+          -59.872,
+          61.62
+        ],
+        [
+          -59.255,
+          62.0
+        ],
+        [
+          -19.158,
+          86.701
+        ],
+        [
+          -18.519,
+          87.095
+        ],
+        [
+          -17.781,
+          83.754
+        ],
+        [
+          -9.981,
+          85.041
+        ],
+        [
+          -10.32,
+          88.15
+        ],
+        [
+          -9.609,
+          88.167
+        ],
+        [
+          37.397,
+          89.293
+        ],
+        [
+          38.173,
+          89.311
+        ],
+        [
+          36.855,
+          86.163
+        ],
+        [
+          44.737,
+          84.109
+        ],
+        [
+          46.322,
+          87.036
+        ],
+        [
+          47.028,
+          86.852
+        ],
+        [
+          96.333,
+          74.0
+        ],
+        [
+          52.167,
+          36.565
+        ],
+        [
+          52.167,
+          -8.833
+        ],
+        [
+          62.417,
+          -8.833
+        ],
+        [
+          62.417,
+          -61.0
+        ],
+        [
+          19.167,
+          -61.0
+        ],
+        [
+          17.5,
+          -51.667
+        ],
+        [
+          -91.167,
+          -51.667
+        ],
+        [
+          -91.167,
+          -29.0
+        ],
+        [
+          -129.417,
+          -29.0
+        ],
+        [
+          -129.417,
+          0.0
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -80.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Line of Building Above (South Lobby & Auditorium)",
+      "label": null
     }
   ],
   "facts": [
@@ -141,7 +3659,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L2_FT",
-      "cross_refs": ["04-a4:PLAN/A4", "38-s7"]
+      "cross_refs": [
+        "04-a4:PLAN/A4",
+        "38-s7"
+      ]
     },
     {
       "fact_id": "F-S3-PLAN-002",
@@ -153,13 +3674,15 @@
       "nominal_value": 191.8333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 646.1,
-      "measured_ft": 191.8349,
-      "residual_in": 0.019,
+      "measured_px": 646.09,
+      "measured_ft": 191.8319,
+      "residual_in": -0.017,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
-      "cross_refs": ["04-a4:PLAN/A4"]
+      "cross_refs": [
+        "04-a4:PLAN/A4"
+      ]
     },
     {
       "fact_id": "F-S3-PLAN-003",
@@ -176,7 +3699,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["38-s7"]
+      "cross_refs": [
+        "38-s7"
+      ]
     },
     {
       "fact_id": "F-S3-PLAN-004",
@@ -193,7 +3718,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["37-s6"]
+      "cross_refs": [
+        "37-s6"
+      ]
     },
     {
       "fact_id": "F-S3-PLAN-005",
@@ -210,7 +3737,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_REF_GALLERY_FT",
-      "cross_refs": ["46-s15", "04-a4:PLAN/A4"]
+      "cross_refs": [
+        "46-s15",
+        "04-a4:PLAN/A4"
+      ]
     }
   ],
   "notes": "Level Two Structural Framing & Foundation Plan (34-s3) calibrated at 1/8\" = 1'-0\", detailing G2.x tangential girders, radial T-beams, Mezzanine slab, and crawl space."

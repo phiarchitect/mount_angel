@@ -13,13 +13,21 @@
       "callout_number": "PLAN",
       "title": "Roof Level Framing Plan (24WF68 Radial Steel, Saddles, Purlins & 21WF68 Auditorium)",
       "view_type": "plan",
-      "bbox_px": [52, 108, 1066, 695],
+      "bbox_px": [
+        52,
+        104,
+        1066,
+        695
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.368,
       "px_per_ft_y": 3.356,
       "scale_source": "calibrated",
-      "origin_px": [622.5, 419.5],
+      "origin_px": [
+        622.5,
+        419.5
+      ],
       "rot_deg": -0.095,
       "anchor": {
         "plane": "XY",
@@ -29,15 +37,43 @@
         "z_max_m": 7.5,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["07-a7:PLAN/A7", "47-s16", "48-s17"],
-      "status": "traced"
+      "parent_refs": [
+        "07-a7:PLAN/A7",
+        "47-s16",
+        "48-s17"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          15.28
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Roof Level ASTM A36 Steel Framing Plan S5 (24WF68, 16WF36 Saddles, 8WF17 Rafters) @ EL. +143'-9 3/8\""
+      }
     },
     {
       "detail_id": "A/S5",
       "callout_number": "A/S5",
       "title": "Beam BR.1 Elevation",
       "view_type": "detail_elevation",
-      "bbox_px": [58, 0, 265, 105],
+      "bbox_px": [
+        58,
+        0,
+        265,
+        105
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -49,7 +85,9 @@
         "plane": "vertical_detail",
         "subject": "Bridge Steel Girder BR.1 Framing Elevation"
       },
-      "parent_refs": ["PLAN/S5"],
+      "parent_refs": [
+        "PLAN/S5"
+      ],
       "status": "segmented"
     },
     {
@@ -57,7 +95,12 @@
       "callout_number": "B/S5",
       "title": "Beam BR.2 Elevation",
       "view_type": "detail_elevation",
-      "bbox_px": [268, 0, 445, 105],
+      "bbox_px": [
+        268,
+        0,
+        445,
+        105
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -69,7 +112,9 @@
         "plane": "vertical_detail",
         "subject": "Bridge Steel Girder BR.2 Step Framing"
       },
-      "parent_refs": ["PLAN/S5"],
+      "parent_refs": [
+        "PLAN/S5"
+      ],
       "status": "segmented"
     },
     {
@@ -77,7 +122,12 @@
       "callout_number": "C/S5",
       "title": "Pedestal & Roof Terrace Details (Elevation & Plan)",
       "view_type": "detail_section",
-      "bbox_px": [448, 0, 735, 110],
+      "bbox_px": [
+        448,
+        0,
+        735,
+        110
+      ],
       "scale_label": "1\" = 1'-0\"",
       "scale_ratio": 12.0,
       "px_per_ft_x": 27.0,
@@ -89,7 +139,9 @@
         "plane": "vertical_detail",
         "subject": "Roof Steel Pipe Support Pedestal, Flashing & Grout Pad"
       },
-      "parent_refs": ["PLAN/S5"],
+      "parent_refs": [
+        "PLAN/S5"
+      ],
       "status": "segmented"
     },
     {
@@ -97,7 +149,12 @@
       "callout_number": "DET",
       "title": "Rare Book Vault Ceiling Concrete Framing Plan",
       "view_type": "detail_plan",
-      "bbox_px": [855, 440, 1062, 622],
+      "bbox_px": [
+        855,
+        440,
+        1062,
+        622
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -111,78 +168,5096 @@
         "datum_el_ft": 139.8333,
         "subject": "8\" Security Concrete Ceiling Slab over Rare Book Vault 342"
       },
-      "parent_refs": ["PLAN/S5"],
+      "parent_refs": [
+        "PLAN/S5"
+      ],
       "status": "segmented"
     }
   ],
   "primitives": [
     {
-      "id": "V-S5-RAY-B",
+      "id": "s5-001-ray-a",
       "detail_id": "PLAN/S5",
       "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-63.5833, 59.3333]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": "STEEL_24WF68",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Radial 24WF68 steel girder along Ray B (WP #3 -> Pair_B -> H-Col B)"
-    },
-    {
-      "id": "V-S5-RAY-C",
-      "detail_id": "PLAN/S5",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-14.75, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": "STEEL_24WF68",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Radial 24WF68 steel girder along Ray C (WP #3 -> Pair_C -> H-Col C)"
-    },
-    {
-      "id": "V-S5-RAY-D",
-      "detail_id": "PLAN/S5",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [42.5833, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": "STEEL_24WF68",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Radial 24WF68 steel girder along Ray D (WP #3 -> Pair_D -> H-Col D)"
-    },
-    {
-      "id": "V-S5-SCOOP-CURB-ARC",
-      "detail_id": "PLAN/S5",
-      "kind": "steel_ring_arc",
       "points_ft": [
-        [-38.58, 11.49],
-        [-31.11, 27.14],
-        [-19.72, 38.79],
-        [-4.68, 44.52],
-        [11.33, 43.39],
-        [25.92, 36.11],
-        [38.28, 18.54]
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
       ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "STEEL_RING",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "R = 41'-2\" outer Daylight Scoop steel truss ring centered at WP #3A"
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
     },
     {
-      "id": "V-S5-AUD-GRID1",
+      "id": "s5-002-ray-b",
       "detail_id": "PLAN/S5",
-      "kind": "grid_line",
-      "points_ft": [[19.1667, -61.0], [62.4167, -61.0]],
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "STEEL_16WF36",
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "s5-003-ray-c",
+      "detail_id": "PLAN/S5",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.321,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "s5-004-ray-d",
+      "detail_id": "PLAN/S5",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          50.005,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "s5-005-ray-e",
+      "detail_id": "PLAN/S5",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          108.0,
+          83.889
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "s5-006-wp3",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "s5-007-wp3a",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "s5-008-wp4",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "s5-009-wp5",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "s5-010-wp6",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "s5-011-wp8",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "s5-012-wp1",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "s5-013-wp2",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "s5-014-wp10",
+      "detail_id": "PLAN/S5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    },
+    {
+      "id": "s5-015-grid-6",
+      "detail_id": "PLAN/S5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          0.0
+        ],
+        [
+          68.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 6 (y=0.00')",
+      "label": "6"
+    },
+    {
+      "id": "s5-016-grid-4",
+      "detail_id": "PLAN/S5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -21.5
+        ],
+        [
+          68.0,
+          -21.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 4 (y=-21.50')",
+      "label": "4"
+    },
+    {
+      "id": "s5-017-grid-2",
+      "detail_id": "PLAN/S5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -51.667
+        ],
+        [
+          68.0,
+          -51.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 2 (y=-51.67')",
+      "label": "2"
+    },
+    {
+      "id": "s5-018-grid-1",
+      "detail_id": "PLAN/S5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -61.0
+        ],
+        [
+          68.0,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 1 (y=-61.00')",
+      "label": "1"
+    },
+    {
+      "id": "s5-019-h-col-1",
+      "detail_id": "PLAN/S5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -56.58185954534422,
+          59.20226281284763
+        ],
+        [
+          -62.85973491469967,
+          52.47470816844003
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column Bearing Pocket #1",
+      "label": null
+    },
+    {
+      "id": "s5-020-h-col-2",
+      "detail_id": "PLAN/S5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -9.208730465616924,
+          84.49247929273331
+        ],
+        [
+          -18.33702788291922,
+          82.98669304589036
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column Bearing Pocket #2",
+      "label": null
+    },
+    {
+      "id": "s5-021-h-col-3",
+      "detail_id": "PLAN/S5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          45.11548888525122,
+          83.320818284401
+        ],
+        [
+          35.902083659237,
+          85.72240222903537
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Roof Parapet H-Column Bearing Pocket #3",
+      "label": null
+    },
+    {
+      "id": "s5-022-girder-24wf68-a",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -41.234,
+          8.952
+        ],
+        [
+          -88.999,
+          14.2
+        ],
+        [
+          -89.084,
+          13.425
+        ],
+        [
+          -41.319,
+          8.176
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Auditorium Grid 1 South 16WF36 Clerestory Spandrel (Y = -61'-0\")"
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Primary Radial 24WF68 Steel Girder on Ray A",
+      "label": null
+    },
+    {
+      "id": "s5-023-girder-24wf68-b",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -32.037,
+          30.429
+        ],
+        [
+          -63.317,
+          59.618
+        ],
+        [
+          -63.849,
+          59.048
+        ],
+        [
+          -32.569,
+          29.859
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Primary Radial 24WF68 Steel Girder on Ray B",
+      "label": null
+    },
+    {
+      "id": "s5-024-girder-24wf68-c",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -7.139,
+          45.672
+        ],
+        [
+          -14.365,
+          89.48
+        ],
+        [
+          -15.135,
+          89.353
+        ],
+        [
+          -7.908,
+          45.545
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Primary Radial 24WF68 Steel Girder on Ray C",
+      "label": null
+    },
+    {
+      "id": "s5-025-girder-24wf68-d",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          20.539,
+          42.221
+        ],
+        [
+          42.935,
+          89.249
+        ],
+        [
+          42.231,
+          89.584
+        ],
+        [
+          19.835,
+          42.556
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Primary Radial 24WF68 Steel Girder on Ray D",
+      "label": null
+    },
+    {
+      "id": "s5-026-girder-24wf68-e",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          39.855,
+          25.618
+        ],
+        [
+          96.586,
+          73.702
+        ],
+        [
+          96.081,
+          74.298
+        ],
+        [
+          39.35,
+          26.213
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Primary Radial 24WF68 Steel Girder on Ray E",
+      "label": null
+    },
+    {
+      "id": "s5-027-saddle-16wf36-b",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -43.489,
+          37.163
+        ],
+        [
+          -40.078,
+          40.818
+        ],
+        [
+          -40.59,
+          41.296
+        ],
+        [
+          -44.001,
+          37.64
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "16WF36 Transfer Saddle on Ray B",
+      "label": null
+    },
+    {
+      "id": "s5-028-saddle-16wf36-c",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -12.027,
+          57.799
+        ],
+        [
+          -7.189,
+          59.188
+        ],
+        [
+          -7.382,
+          59.861
+        ],
+        [
+          -12.22,
+          58.472
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "16WF36 Transfer Saddle on Ray C",
+      "label": null
+    },
+    {
+      "id": "s5-029-saddle-16wf36-d",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          25.696,
+          59.651
+        ],
+        [
+          30.533,
+          58.178
+        ],
+        [
+          30.737,
+          58.848
+        ],
+        [
+          25.9,
+          60.32
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "16WF36 Transfer Saddle on Ray D",
+      "label": null
+    },
+    {
+      "id": "s5-030-ring-24wf68-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -40.93,
+          8.42
+        ],
+        [
+          -31.957,
+          30.0
+        ],
+        [
+          -32.649,
+          30.288
+        ],
+        [
+          -41.622,
+          8.708
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner 24WF68 Chordal Skylight Ring Bay #1",
+      "label": null
+    },
+    {
+      "id": "s5-031-eave-21wf96-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -88.727,
+          13.637
+        ],
+        [
+          -65.654,
+          54.894
+        ],
+        [
+          -66.282,
+          55.245
+        ],
+        [
+          -89.356,
+          13.988
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Perimeter 21WF96 Edge Beam Bay #1",
+      "label": null
+    },
+    {
+      "id": "s5-032-purlin-b1-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -51.536,
+          9.602
+        ],
+        [
+          -38.936,
+          36.449
+        ],
+        [
+          -39.434,
+          36.682
+        ],
+        [
+          -52.033,
+          9.836
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #1-1",
+      "label": null
+    },
+    {
+      "id": "s5-033-purlin-b1-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -61.092,
+          10.645
+        ],
+        [
+          -45.195,
+          42.28
+        ],
+        [
+          -45.686,
+          42.527
+        ],
+        [
+          -61.583,
+          10.892
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #1-2",
+      "label": null
+    },
+    {
+      "id": "s5-034-purlin-b1-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -70.647,
+          11.69
+        ],
+        [
+          -51.453,
+          48.113
+        ],
+        [
+          -51.94,
+          48.369
+        ],
+        [
+          -71.134,
+          11.946
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #1-3",
+      "label": null
+    },
+    {
+      "id": "s5-035-purlin-b1-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -79.247,
+          12.631
+        ],
+        [
+          -57.086,
+          53.364
+        ],
+        [
+          -57.569,
+          53.627
+        ],
+        [
+          -79.73,
+          12.894
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #1-4",
+      "label": null
+    },
+    {
+      "id": "s5-036-rafter-8wf17-b1-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -75.77,
+          19.76
+        ],
+        [
+          -85.171,
+          20.897
+        ],
+        [
+          -85.221,
+          20.48
+        ],
+        [
+          -75.82,
+          19.343
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-037-rafter-8wf17-b1-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -72.074,
+          26.549
+        ],
+        [
+          -81.323,
+          27.773
+        ],
+        [
+          -81.378,
+          27.357
+        ],
+        [
+          -72.129,
+          26.132
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-038-rafter-8wf17-b1-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -68.378,
+          33.337
+        ],
+        [
+          -77.475,
+          34.649
+        ],
+        [
+          -77.535,
+          34.233
+        ],
+        [
+          -68.438,
+          32.921
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-039-rafter-8wf17-b1-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -64.682,
+          40.125
+        ],
+        [
+          -73.627,
+          41.525
+        ],
+        [
+          -73.692,
+          41.11
+        ],
+        [
+          -64.747,
+          39.71
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-040-rafter-8wf17-b1-5",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -60.986,
+          46.914
+        ],
+        [
+          -69.779,
+          48.4
+        ],
+        [
+          -69.849,
+          47.986
+        ],
+        [
+          -61.056,
+          46.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-041-ring-24wf68-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -32.104,
+          29.826
+        ],
+        [
+          -7.325,
+          45.29
+        ],
+        [
+          -7.722,
+          45.927
+        ],
+        [
+          -32.501,
+          30.462
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner 24WF68 Chordal Skylight Ring Bay #2",
+      "label": null
+    },
+    {
+      "id": "s5-042-eave-21wf96-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -59.067,
+          61.693
+        ],
+        [
+          -18.969,
+          86.395
+        ],
+        [
+          -19.347,
+          87.008
+        ],
+        [
+          -59.444,
+          62.306
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Perimeter 21WF96 Edge Beam Bay #2",
+      "label": null
+    },
+    {
+      "id": "s5-043-purlin-b2-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -39.039,
+          36.332
+        ],
+        [
+          -8.968,
+          55.013
+        ],
+        [
+          -9.258,
+          55.48
+        ],
+        [
+          -39.33,
+          36.799
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #2-1",
+      "label": null
+    },
+    {
+      "id": "s5-044-purlin-b2-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -45.296,
+          42.17
+        ],
+        [
+          -10.414,
+          63.774
+        ],
+        [
+          -10.703,
+          64.242
+        ],
+        [
+          -45.585,
+          42.637
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #2-2",
+      "label": null
+    },
+    {
+      "id": "s5-045-purlin-b2-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -51.552,
+          48.007
+        ],
+        [
+          -11.859,
+          72.536
+        ],
+        [
+          -12.148,
+          73.004
+        ],
+        [
+          -51.841,
+          48.475
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #2-3",
+      "label": null
+    },
+    {
+      "id": "s5-046-purlin-b2-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -57.183,
+          53.261
+        ],
+        [
+          -13.16,
+          80.421
+        ],
+        [
+          -13.449,
+          80.889
+        ],
+        [
+          -57.472,
+          53.729
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #2-4",
+      "label": null
+    },
+    {
+      "id": "s5-047-rafter-8wf17-b2-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -49.79,
+          58.086
+        ],
+        [
+          -52.372,
+          66.18
+        ],
+        [
+          -52.772,
+          66.053
+        ],
+        [
+          -50.19,
+          57.958
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-048-rafter-8wf17-b2-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -42.46,
+          62.63
+        ],
+        [
+          -45.696,
+          70.315
+        ],
+        [
+          -46.083,
+          70.152
+        ],
+        [
+          -42.847,
+          62.467
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-049-rafter-8wf17-b2-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -35.131,
+          67.174
+        ],
+        [
+          -39.021,
+          74.449
+        ],
+        [
+          -39.392,
+          74.251
+        ],
+        [
+          -35.501,
+          66.976
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-050-rafter-8wf17-b2-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -27.804,
+          71.718
+        ],
+        [
+          -32.349,
+          78.583
+        ],
+        [
+          -32.699,
+          78.351
+        ],
+        [
+          -28.154,
+          71.486
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-051-rafter-8wf17-b2-5",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -20.478,
+          76.26
+        ],
+        [
+          -25.677,
+          82.716
+        ],
+        [
+          -26.004,
+          82.453
+        ],
+        [
+          -20.805,
+          75.997
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-052-ring-24wf68-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -7.567,
+          45.236
+        ],
+        [
+          20.144,
+          42.016
+        ],
+        [
+          20.23,
+          42.761
+        ],
+        [
+          -7.48,
+          45.981
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner 24WF68 Chordal Skylight Ring Bay #3",
+      "label": null
+    },
+    {
+      "id": "s5-053-eave-21wf96-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -9.601,
+          87.807
+        ],
+        [
+          37.406,
+          88.933
+        ],
+        [
+          37.389,
+          89.652
+        ],
+        [
+          -9.618,
+          88.527
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Perimeter 21WF96 Edge Beam Bay #3",
+      "label": null
+    },
+    {
+      "id": "s5-054-purlin-b3-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -9.133,
+          54.972
+        ],
+        [
+          25.094,
+          52.46
+        ],
+        [
+          25.134,
+          53.009
+        ],
+        [
+          -9.093,
+          55.521
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #3-1",
+      "label": null
+    },
+    {
+      "id": "s5-055-purlin-b3-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -10.571,
+          63.733
+        ],
+        [
+          29.581,
+          61.866
+        ],
+        [
+          29.606,
+          62.415
+        ],
+        [
+          -10.546,
+          64.283
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #3-2",
+      "label": null
+    },
+    {
+      "id": "s5-056-purlin-b3-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -12.011,
+          72.495
+        ],
+        [
+          34.065,
+          71.271
+        ],
+        [
+          34.08,
+          71.821
+        ],
+        [
+          -11.997,
+          73.045
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #3-3",
+      "label": null
+    },
+    {
+      "id": "s5-057-purlin-b3-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -13.308,
+          80.38
+        ],
+        [
+          38.101,
+          79.736
+        ],
+        [
+          38.107,
+          80.286
+        ],
+        [
+          -13.301,
+          80.93
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #3-4",
+      "label": null
+    },
+    {
+      "id": "s5-058-rafter-8wf17-b3-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.54,
+          80.473
+        ],
+        [
+          -1.578,
+          88.28
+        ],
+        [
+          -1.971,
+          88.429
+        ],
+        [
+          -4.933,
+          80.622
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-059-rafter-8wf17-b3-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          4.034,
+          80.385
+        ],
+        [
+          6.262,
+          88.487
+        ],
+        [
+          5.857,
+          88.598
+        ],
+        [
+          3.629,
+          80.496
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-060-rafter-8wf17-b3-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          12.606,
+          80.296
+        ],
+        [
+          14.101,
+          88.693
+        ],
+        [
+          13.687,
+          88.767
+        ],
+        [
+          12.193,
+          80.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-061-rafter-8wf17-b3-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          21.177,
+          80.207
+        ],
+        [
+          21.938,
+          88.899
+        ],
+        [
+          21.519,
+          88.936
+        ],
+        [
+          20.759,
+          80.244
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-062-rafter-8wf17-b3-5",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          29.746,
+          80.118
+        ],
+        [
+          29.773,
+          89.104
+        ],
+        [
+          29.353,
+          89.106
+        ],
+        [
+          29.326,
+          80.119
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-063-ring-24wf68-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          19.944,
+          42.103
+        ],
+        [
+          39.36,
+          25.629
+        ],
+        [
+          39.845,
+          26.201
+        ],
+        [
+          20.43,
+          42.675
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner 24WF68 Chordal Skylight Ring Bay #4",
+      "label": null
+    },
+    {
+      "id": "s5-064-eave-21wf96-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          46.937,
+          86.504
+        ],
+        [
+          96.243,
+          73.652
+        ],
+        [
+          96.424,
+          74.348
+        ],
+        [
+          47.118,
+          87.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Perimeter 21WF96 Edge Beam Bay #4",
+      "label": null
+    },
+    {
+      "id": "s5-065-purlin-b4-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          24.972,
+          52.499
+        ],
+        [
+          51.941,
+          36.258
+        ],
+        [
+          52.225,
+          36.729
+        ],
+        [
+          25.256,
+          52.97
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #4-1",
+      "label": null
+    },
+    {
+      "id": "s5-066-purlin-b4-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          29.476,
+          61.892
+        ],
+        [
+          63.312,
+          45.862
+        ],
+        [
+          63.547,
+          46.359
+        ],
+        [
+          29.711,
+          62.389
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #4-2",
+      "label": null
+    },
+    {
+      "id": "s5-067-purlin-b4-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          33.973,
+          71.29
+        ],
+        [
+          74.676,
+          55.471
+        ],
+        [
+          74.875,
+          55.984
+        ],
+        [
+          34.172,
+          71.802
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #4-3",
+      "label": null
+    },
+    {
+      "id": "s5-068-purlin-b4-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          38.017,
+          79.75
+        ],
+        [
+          84.9,
+          64.122
+        ],
+        [
+          85.074,
+          64.644
+        ],
+        [
+          38.191,
+          80.272
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Fan Roof Steel Purlin Bay #4-4",
+      "label": null
+    },
+    {
+      "id": "s5-069-rafter-8wf17-b4-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          46.047,
+          77.241
+        ],
+        [
+          55.375,
+          84.545
+        ],
+        [
+          55.116,
+          84.875
+        ],
+        [
+          45.788,
+          77.572
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-070-rafter-8wf17-b4-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          53.863,
+          74.638
+        ],
+        [
+          63.594,
+          82.404
+        ],
+        [
+          63.332,
+          82.732
+        ],
+        [
+          53.601,
+          74.966
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-071-rafter-8wf17-b4-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          61.678,
+          72.034
+        ],
+        [
+          71.813,
+          80.263
+        ],
+        [
+          71.548,
+          80.589
+        ],
+        [
+          61.413,
+          72.36
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-072-rafter-8wf17-b4-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          69.493,
+          69.43
+        ],
+        [
+          80.032,
+          78.122
+        ],
+        [
+          79.764,
+          78.446
+        ],
+        [
+          69.226,
+          69.754
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-073-rafter-8wf17-b4-5",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          77.308,
+          66.827
+        ],
+        [
+          88.25,
+          75.981
+        ],
+        [
+          87.981,
+          76.303
+        ],
+        [
+          77.039,
+          67.149
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Cantilevered 8WF17 North Eave Rafter",
+      "label": null
+    },
+    {
+      "id": "s5-074-well-ring-24wf68-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -20.824,
+          4.279
+        ],
+        [
+          -16.948,
+          16.022
+        ],
+        [
+          -17.632,
+          16.247
+        ],
+        [
+          -21.507,
+          4.504
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner Reading Well 24WF68 Edge Ring",
+      "label": null
+    },
+    {
+      "id": "s5-075-well-ring-24wf68-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -17.082,
+          15.841
+        ],
+        [
+          -3.987,
+          25.14
+        ],
+        [
+          -4.404,
+          25.727
+        ],
+        [
+          -17.499,
+          16.428
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner Reading Well 24WF68 Edge Ring",
+      "label": null
+    },
+    {
+      "id": "s5-076-well-ring-24wf68-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.229,
+          25.075
+        ],
+        [
+          11.382,
+          23.612
+        ],
+        [
+          11.449,
+          24.329
+        ],
+        [
+          -4.162,
+          25.792
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner Reading Well 24WF68 Edge Ring",
+      "label": null
+    },
+    {
+      "id": "s5-077-well-ring-24wf68-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          11.186,
+          23.693
+        ],
+        [
+          19.732,
+          16.641
+        ],
+        [
+          20.19,
+          17.197
+        ],
+        [
+          11.645,
+          24.248
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Inner Reading Well 24WF68 Edge Ring",
+      "label": null
+    },
+    {
+      "id": "s5-078-header-18wf50-b",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -23.855,
+          22.705
+        ],
+        [
+          -32.081,
+          30.381
+        ],
+        [
+          -32.525,
+          29.906
+        ],
+        [
+          -24.298,
+          22.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.8,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "18WF50 Radial Skylight Header on Ray B",
+      "label": null
+    },
+    {
+      "id": "s5-079-header-18wf50-c",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -5.377,
+          34.592
+        ],
+        [
+          -7.203,
+          45.661
+        ],
+        [
+          -7.844,
+          45.556
+        ],
+        [
+          -6.018,
+          34.487
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.8,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "18WF50 Radial Skylight Header on Ray C",
+      "label": null
+    },
+    {
+      "id": "s5-080-header-18wf50-d",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          15.665,
+          32.137
+        ],
+        [
+          20.48,
+          42.249
+        ],
+        [
+          19.893,
+          42.528
+        ],
+        [
+          15.078,
+          32.416
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.8,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "18WF50 Radial Skylight Header on Ray D",
+      "label": null
+    },
+    {
+      "id": "s5-081-aud-21wf68-24",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          24.45,
+          -21.8
+        ],
+        [
+          24.45,
+          -61.0
+        ],
+        [
+          25.15,
+          -61.0
+        ],
+        [
+          25.15,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Auditorium Clear-Span 21WF68 Roof Girder",
+      "label": null
+    },
+    {
+      "id": "s5-082-aud-21wf68-32",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          32.45,
+          -21.8
+        ],
+        [
+          32.45,
+          -61.0
+        ],
+        [
+          33.15,
+          -61.0
+        ],
+        [
+          33.15,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Auditorium Clear-Span 21WF68 Roof Girder",
+      "label": null
+    },
+    {
+      "id": "s5-083-aud-21wf68-40",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          40.45,
+          -21.8
+        ],
+        [
+          40.45,
+          -61.0
+        ],
+        [
+          41.15,
+          -61.0
+        ],
+        [
+          41.15,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Auditorium Clear-Span 21WF68 Roof Girder",
+      "label": null
+    },
+    {
+      "id": "s5-084-aud-21wf68-48",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          48.45,
+          -21.8
+        ],
+        [
+          48.45,
+          -61.0
+        ],
+        [
+          49.15,
+          -61.0
+        ],
+        [
+          49.15,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Auditorium Clear-Span 21WF68 Roof Girder",
+      "label": null
+    },
+    {
+      "id": "s5-085-aud-21wf68-56",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          56.45,
+          -21.8
+        ],
+        [
+          56.45,
+          -61.0
+        ],
+        [
+          57.15,
+          -61.0
+        ],
+        [
+          57.15,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Auditorium Clear-Span 21WF68 Roof Girder",
+      "label": null
+    },
+    {
+      "id": "s5-086-joist-w-124",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -123.775,
+          -30.7
+        ],
+        [
+          -123.775,
+          0.0
+        ],
+        [
+          -124.225,
+          0.0
+        ],
+        [
+          -124.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-087-joist-w-116",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -115.775,
+          -30.7
+        ],
+        [
+          -115.775,
+          0.0
+        ],
+        [
+          -116.225,
+          0.0
+        ],
+        [
+          -116.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-088-joist-w-108",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -107.775,
+          -30.7
+        ],
+        [
+          -107.775,
+          0.0
+        ],
+        [
+          -108.225,
+          0.0
+        ],
+        [
+          -108.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-089-joist-w-100",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -99.775,
+          -30.7
+        ],
+        [
+          -99.775,
+          0.0
+        ],
+        [
+          -100.225,
+          0.0
+        ],
+        [
+          -100.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-090-joist-w-92",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -91.775,
+          -30.7
+        ],
+        [
+          -91.775,
+          0.0
+        ],
+        [
+          -92.225,
+          0.0
+        ],
+        [
+          -92.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-091-joist-w-84",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -83.775,
+          -30.7
+        ],
+        [
+          -83.775,
+          0.0
+        ],
+        [
+          -84.225,
+          0.0
+        ],
+        [
+          -84.225,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "West Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-092-joist-s-84",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -83.775,
+          -51.667
+        ],
+        [
+          -83.775,
+          -1.0
+        ],
+        [
+          -84.225,
+          -1.0
+        ],
+        [
+          -84.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-093-joist-s-76",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -75.775,
+          -51.667
+        ],
+        [
+          -75.775,
+          -1.0
+        ],
+        [
+          -76.225,
+          -1.0
+        ],
+        [
+          -76.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-094-joist-s-68",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -67.775,
+          -51.667
+        ],
+        [
+          -67.775,
+          -1.0
+        ],
+        [
+          -68.225,
+          -1.0
+        ],
+        [
+          -68.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-095-joist-s-60",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -59.775,
+          -51.667
+        ],
+        [
+          -59.775,
+          -1.0
+        ],
+        [
+          -60.225,
+          -1.0
+        ],
+        [
+          -60.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-096-joist-s-52",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -51.775,
+          -51.667
+        ],
+        [
+          -51.775,
+          -1.0
+        ],
+        [
+          -52.225,
+          -1.0
+        ],
+        [
+          -52.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-097-joist-s-44",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -43.775,
+          -51.667
+        ],
+        [
+          -43.775,
+          -1.0
+        ],
+        [
+          -44.225,
+          -1.0
+        ],
+        [
+          -44.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-098-joist-s-36",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -35.775,
+          -51.667
+        ],
+        [
+          -35.775,
+          -1.0
+        ],
+        [
+          -36.225,
+          -1.0
+        ],
+        [
+          -36.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-099-joist-s-28",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -27.775,
+          -51.667
+        ],
+        [
+          -27.775,
+          -1.0
+        ],
+        [
+          -28.225,
+          -1.0
+        ],
+        [
+          -28.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-100-joist-s-20",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -19.775,
+          -51.667
+        ],
+        [
+          -19.775,
+          -1.0
+        ],
+        [
+          -20.225,
+          -1.0
+        ],
+        [
+          -20.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-101-joist-s-12",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -11.775,
+          -51.667
+        ],
+        [
+          -11.775,
+          -1.0
+        ],
+        [
+          -12.225,
+          -1.0
+        ],
+        [
+          -12.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-102-joist-s-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -3.775,
+          -51.667
+        ],
+        [
+          -3.775,
+          -1.0
+        ],
+        [
+          -4.225,
+          -1.0
+        ],
+        [
+          -4.225,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-103-joist-s-4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          4.225,
+          -51.667
+        ],
+        [
+          4.225,
+          -1.0
+        ],
+        [
+          3.775,
+          -1.0
+        ],
+        [
+          3.775,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-104-joist-s-12",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          12.225,
+          -51.667
+        ],
+        [
+          12.225,
+          -1.0
+        ],
+        [
+          11.775,
+          -1.0
+        ],
+        [
+          11.775,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing 16WF40 Roof Joist",
+      "label": null
+    },
+    {
+      "id": "s5-105-girder-g4",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -91.167,
+          -22.14
+        ],
+        [
+          62.417,
+          -22.14
+        ],
+        [
+          62.417,
+          -21.46
+        ],
+        [
+          -91.167,
+          -21.46
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing Steel Roof Girder girder-g4",
+      "label": null
+    },
+    {
+      "id": "s5-106-girder-g2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -91.167,
+          -52.007
+        ],
+        [
+          18.5,
+          -52.007
+        ],
+        [
+          18.5,
+          -51.327
+        ],
+        [
+          -91.167,
+          -51.327
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing Steel Roof Girder girder-g2",
+      "label": null
+    },
+    {
+      "id": "s5-107-girder-g1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          19.17,
+          -61.34
+        ],
+        [
+          62.417,
+          -61.34
+        ],
+        [
+          62.417,
+          -60.66
+        ],
+        [
+          19.17,
+          -60.66
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "South Wing Steel Roof Girder girder-g1",
+      "label": null
+    },
+    {
+      "id": "s5-108-skylight-01",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -8.6,
+          8.8
+        ],
+        [
+          -8.818,
+          9.755
+        ],
+        [
+          -9.428,
+          10.52
+        ],
+        [
+          -10.31,
+          10.945
+        ],
+        [
+          -11.29,
+          10.945
+        ],
+        [
+          -12.172,
+          10.52
+        ],
+        [
+          -12.782,
+          9.755
+        ],
+        [
+          -13.0,
+          8.8
+        ],
+        [
+          -12.782,
+          7.845
+        ],
+        [
+          -12.172,
+          7.08
+        ],
+        [
+          -11.29,
+          6.655
+        ],
+        [
+          -10.31,
+          6.655
+        ],
+        [
+          -9.428,
+          7.08
+        ],
+        [
+          -8.818,
+          7.845
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #1",
+      "label": null
+    },
+    {
+      "id": "s5-109-skylight-02",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          7.4,
+          8.8
+        ],
+        [
+          7.182,
+          9.755
+        ],
+        [
+          6.572,
+          10.52
+        ],
+        [
+          5.69,
+          10.945
+        ],
+        [
+          4.71,
+          10.945
+        ],
+        [
+          3.828,
+          10.52
+        ],
+        [
+          3.218,
+          9.755
+        ],
+        [
+          3.0,
+          8.8
+        ],
+        [
+          3.218,
+          7.845
+        ],
+        [
+          3.828,
+          7.08
+        ],
+        [
+          4.71,
+          6.655
+        ],
+        [
+          5.69,
+          6.655
+        ],
+        [
+          6.572,
+          7.08
+        ],
+        [
+          7.182,
+          7.845
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #2",
+      "label": null
+    },
+    {
+      "id": "s5-110-skylight-03",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          2.0
+        ],
+        [
+          -74.518,
+          2.955
+        ],
+        [
+          -75.128,
+          3.72
+        ],
+        [
+          -76.01,
+          4.145
+        ],
+        [
+          -76.99,
+          4.145
+        ],
+        [
+          -77.872,
+          3.72
+        ],
+        [
+          -78.482,
+          2.955
+        ],
+        [
+          -78.7,
+          2.0
+        ],
+        [
+          -78.482,
+          1.045
+        ],
+        [
+          -77.872,
+          0.28
+        ],
+        [
+          -76.99,
+          -0.145
+        ],
+        [
+          -76.01,
+          -0.145
+        ],
+        [
+          -75.128,
+          0.28
+        ],
+        [
+          -74.518,
+          1.045
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #3",
+      "label": null
+    },
+    {
+      "id": "s5-111-skylight-04",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          -12.0
+        ],
+        [
+          -74.518,
+          -11.045
+        ],
+        [
+          -75.128,
+          -10.28
+        ],
+        [
+          -76.01,
+          -9.855
+        ],
+        [
+          -76.99,
+          -9.855
+        ],
+        [
+          -77.872,
+          -10.28
+        ],
+        [
+          -78.482,
+          -11.045
+        ],
+        [
+          -78.7,
+          -12.0
+        ],
+        [
+          -78.482,
+          -12.955
+        ],
+        [
+          -77.872,
+          -13.72
+        ],
+        [
+          -76.99,
+          -14.145
+        ],
+        [
+          -76.01,
+          -14.145
+        ],
+        [
+          -75.128,
+          -13.72
+        ],
+        [
+          -74.518,
+          -12.955
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #4",
+      "label": null
+    },
+    {
+      "id": "s5-112-skylight-05",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -38.8,
+          -12.0
+        ],
+        [
+          -39.018,
+          -11.045
+        ],
+        [
+          -39.628,
+          -10.28
+        ],
+        [
+          -40.51,
+          -9.855
+        ],
+        [
+          -41.49,
+          -9.855
+        ],
+        [
+          -42.372,
+          -10.28
+        ],
+        [
+          -42.982,
+          -11.045
+        ],
+        [
+          -43.2,
+          -12.0
+        ],
+        [
+          -42.982,
+          -12.955
+        ],
+        [
+          -42.372,
+          -13.72
+        ],
+        [
+          -41.49,
+          -14.145
+        ],
+        [
+          -40.51,
+          -14.145
+        ],
+        [
+          -39.628,
+          -13.72
+        ],
+        [
+          -39.018,
+          -12.955
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #5",
+      "label": null
+    },
+    {
+      "id": "s5-113-skylight-06",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -25.3,
+          -12.0
+        ],
+        [
+          -25.518,
+          -11.045
+        ],
+        [
+          -26.128,
+          -10.28
+        ],
+        [
+          -27.01,
+          -9.855
+        ],
+        [
+          -27.99,
+          -9.855
+        ],
+        [
+          -28.872,
+          -10.28
+        ],
+        [
+          -29.482,
+          -11.045
+        ],
+        [
+          -29.7,
+          -12.0
+        ],
+        [
+          -29.482,
+          -12.955
+        ],
+        [
+          -28.872,
+          -13.72
+        ],
+        [
+          -27.99,
+          -14.145
+        ],
+        [
+          -27.01,
+          -14.145
+        ],
+        [
+          -26.128,
+          -13.72
+        ],
+        [
+          -25.518,
+          -12.955
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #6",
+      "label": null
+    },
+    {
+      "id": "s5-114-skylight-07",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -9.8,
+          -14.5
+        ],
+        [
+          -10.018,
+          -13.545
+        ],
+        [
+          -10.628,
+          -12.78
+        ],
+        [
+          -11.51,
+          -12.355
+        ],
+        [
+          -12.49,
+          -12.355
+        ],
+        [
+          -13.372,
+          -12.78
+        ],
+        [
+          -13.982,
+          -13.545
+        ],
+        [
+          -14.2,
+          -14.5
+        ],
+        [
+          -13.982,
+          -15.455
+        ],
+        [
+          -13.372,
+          -16.22
+        ],
+        [
+          -12.49,
+          -16.645
+        ],
+        [
+          -11.51,
+          -16.645
+        ],
+        [
+          -10.628,
+          -16.22
+        ],
+        [
+          -10.018,
+          -15.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #7",
+      "label": null
+    },
+    {
+      "id": "s5-115-skylight-08",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          6.2,
+          -14.5
+        ],
+        [
+          5.982,
+          -13.545
+        ],
+        [
+          5.372,
+          -12.78
+        ],
+        [
+          4.49,
+          -12.355
+        ],
+        [
+          3.51,
+          -12.355
+        ],
+        [
+          2.628,
+          -12.78
+        ],
+        [
+          2.018,
+          -13.545
+        ],
+        [
+          1.8,
+          -14.5
+        ],
+        [
+          2.018,
+          -15.455
+        ],
+        [
+          2.628,
+          -16.22
+        ],
+        [
+          3.51,
+          -16.645
+        ],
+        [
+          4.49,
+          -16.645
+        ],
+        [
+          5.372,
+          -16.22
+        ],
+        [
+          5.982,
+          -15.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #8",
+      "label": null
+    },
+    {
+      "id": "s5-116-skylight-09",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -109.8,
+          -26.5
+        ],
+        [
+          -110.018,
+          -25.545
+        ],
+        [
+          -110.628,
+          -24.78
+        ],
+        [
+          -111.51,
+          -24.355
+        ],
+        [
+          -112.49,
+          -24.355
+        ],
+        [
+          -113.372,
+          -24.78
+        ],
+        [
+          -113.982,
+          -25.545
+        ],
+        [
+          -114.2,
+          -26.5
+        ],
+        [
+          -113.982,
+          -27.455
+        ],
+        [
+          -113.372,
+          -28.22
+        ],
+        [
+          -112.49,
+          -28.645
+        ],
+        [
+          -111.51,
+          -28.645
+        ],
+        [
+          -110.628,
+          -28.22
+        ],
+        [
+          -110.018,
+          -27.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #9",
+      "label": null
+    },
+    {
+      "id": "s5-117-skylight-10",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -92.0,
+          -26.5
+        ],
+        [
+          -92.218,
+          -25.545
+        ],
+        [
+          -92.828,
+          -24.78
+        ],
+        [
+          -93.71,
+          -24.355
+        ],
+        [
+          -94.69,
+          -24.355
+        ],
+        [
+          -95.572,
+          -24.78
+        ],
+        [
+          -96.182,
+          -25.545
+        ],
+        [
+          -96.4,
+          -26.5
+        ],
+        [
+          -96.182,
+          -27.455
+        ],
+        [
+          -95.572,
+          -28.22
+        ],
+        [
+          -94.69,
+          -28.645
+        ],
+        [
+          -93.71,
+          -28.645
+        ],
+        [
+          -92.828,
+          -28.22
+        ],
+        [
+          -92.218,
+          -27.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #10",
+      "label": null
+    },
+    {
+      "id": "s5-118-skylight-11",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -74.3,
+          -26.5
+        ],
+        [
+          -74.518,
+          -25.545
+        ],
+        [
+          -75.128,
+          -24.78
+        ],
+        [
+          -76.01,
+          -24.355
+        ],
+        [
+          -76.99,
+          -24.355
+        ],
+        [
+          -77.872,
+          -24.78
+        ],
+        [
+          -78.482,
+          -25.545
+        ],
+        [
+          -78.7,
+          -26.5
+        ],
+        [
+          -78.482,
+          -27.455
+        ],
+        [
+          -77.872,
+          -28.22
+        ],
+        [
+          -76.99,
+          -28.645
+        ],
+        [
+          -76.01,
+          -28.645
+        ],
+        [
+          -75.128,
+          -28.22
+        ],
+        [
+          -74.518,
+          -27.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #11",
+      "label": null
+    },
+    {
+      "id": "s5-119-skylight-12",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -56.6,
+          -26.5
+        ],
+        [
+          -56.818,
+          -25.545
+        ],
+        [
+          -57.428,
+          -24.78
+        ],
+        [
+          -58.31,
+          -24.355
+        ],
+        [
+          -59.29,
+          -24.355
+        ],
+        [
+          -60.172,
+          -24.78
+        ],
+        [
+          -60.782,
+          -25.545
+        ],
+        [
+          -61.0,
+          -26.5
+        ],
+        [
+          -60.782,
+          -27.455
+        ],
+        [
+          -60.172,
+          -28.22
+        ],
+        [
+          -59.29,
+          -28.645
+        ],
+        [
+          -58.31,
+          -28.645
+        ],
+        [
+          -57.428,
+          -28.22
+        ],
+        [
+          -56.818,
+          -27.455
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #12",
+      "label": null
+    },
+    {
+      "id": "s5-120-skylight-13",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -9.8,
+          -26.0
+        ],
+        [
+          -10.018,
+          -25.045
+        ],
+        [
+          -10.628,
+          -24.28
+        ],
+        [
+          -11.51,
+          -23.855
+        ],
+        [
+          -12.49,
+          -23.855
+        ],
+        [
+          -13.372,
+          -24.28
+        ],
+        [
+          -13.982,
+          -25.045
+        ],
+        [
+          -14.2,
+          -26.0
+        ],
+        [
+          -13.982,
+          -26.955
+        ],
+        [
+          -13.372,
+          -27.72
+        ],
+        [
+          -12.49,
+          -28.145
+        ],
+        [
+          -11.51,
+          -28.145
+        ],
+        [
+          -10.628,
+          -27.72
+        ],
+        [
+          -10.018,
+          -26.955
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #13",
+      "label": null
+    },
+    {
+      "id": "s5-121-skylight-14",
+      "detail_id": "PLAN/S5",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          6.2,
+          -26.0
+        ],
+        [
+          5.982,
+          -25.045
+        ],
+        [
+          5.372,
+          -24.28
+        ],
+        [
+          4.49,
+          -23.855
+        ],
+        [
+          3.51,
+          -23.855
+        ],
+        [
+          2.628,
+          -24.28
+        ],
+        [
+          2.018,
+          -25.045
+        ],
+        [
+          1.8,
+          -26.0
+        ],
+        [
+          2.018,
+          -26.955
+        ],
+        [
+          2.628,
+          -27.72
+        ],
+        [
+          3.51,
+          -28.145
+        ],
+        [
+          4.49,
+          -28.145
+        ],
+        [
+          5.372,
+          -27.72
+        ],
+        [
+          5.982,
+          -26.955
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Conical Skylight Steel Curb #14",
+      "label": null
+    },
+    {
+      "id": "s5-122-exhaust-fan-1",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -52.7,
+          49.0
+        ],
+        [
+          -52.941,
+          49.9
+        ],
+        [
+          -53.6,
+          50.559
+        ],
+        [
+          -54.5,
+          50.8
+        ],
+        [
+          -55.4,
+          50.559
+        ],
+        [
+          -56.059,
+          49.9
+        ],
+        [
+          -56.3,
+          49.0
+        ],
+        [
+          -56.059,
+          48.1
+        ],
+        [
+          -55.4,
+          47.441
+        ],
+        [
+          -54.5,
+          47.2
+        ],
+        [
+          -53.6,
+          47.441
+        ],
+        [
+          -52.941,
+          48.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Roof Exhaust Fan Framing #1",
+      "label": null
+    },
+    {
+      "id": "s5-123-exhaust-fan-2",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.7,
+          75.0
+        ],
+        [
+          -8.941,
+          75.9
+        ],
+        [
+          -9.6,
+          76.559
+        ],
+        [
+          -10.5,
+          76.8
+        ],
+        [
+          -11.4,
+          76.559
+        ],
+        [
+          -12.059,
+          75.9
+        ],
+        [
+          -12.3,
+          75.0
+        ],
+        [
+          -12.059,
+          74.1
+        ],
+        [
+          -11.4,
+          73.441
+        ],
+        [
+          -10.5,
+          73.2
+        ],
+        [
+          -9.6,
+          73.441
+        ],
+        [
+          -8.941,
+          74.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Roof Exhaust Fan Framing #2",
+      "label": null
+    },
+    {
+      "id": "s5-124-exhaust-fan-3",
+      "detail_id": "PLAN/S5",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          40.3,
+          75.0
+        ],
+        [
+          40.059,
+          75.9
+        ],
+        [
+          39.4,
+          76.559
+        ],
+        [
+          38.5,
+          76.8
+        ],
+        [
+          37.6,
+          76.559
+        ],
+        [
+          36.941,
+          75.9
+        ],
+        [
+          36.7,
+          75.0
+        ],
+        [
+          36.941,
+          74.1
+        ],
+        [
+          37.6,
+          73.441
+        ],
+        [
+          38.5,
+          73.2
+        ],
+        [
+          39.4,
+          73.441
+        ],
+        [
+          40.059,
+          74.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-MECH",
+      "notes": "Roof Exhaust Fan Framing #3",
+      "label": null
+    },
+    {
+      "id": "s5-125-col-well_w_south",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.431,
+          1.801
+        ],
+        [
+          -30.503,
+          2.114
+        ],
+        [
+          -30.702,
+          2.364
+        ],
+        [
+          -30.991,
+          2.503
+        ],
+        [
+          -31.311,
+          2.503
+        ],
+        [
+          -31.6,
+          2.364
+        ],
+        [
+          -31.8,
+          2.114
+        ],
+        [
+          -31.871,
+          1.801
+        ],
+        [
+          -31.8,
+          1.489
+        ],
+        [
+          -31.6,
+          1.238
+        ],
+        [
+          -31.311,
+          1.099
+        ],
+        [
+          -30.991,
+          1.099
+        ],
+        [
+          -30.702,
+          1.238
+        ],
+        [
+          -30.503,
+          1.489
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Well_W_South",
+      "label": null
+    },
+    {
+      "id": "s5-126-col-well_1_wnw",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.356,
+          22.467
+        ],
+        [
+          -23.428,
+          22.779
+        ],
+        [
+          -23.627,
+          23.03
+        ],
+        [
+          -23.916,
+          23.169
+        ],
+        [
+          -24.236,
+          23.169
+        ],
+        [
+          -24.525,
+          23.03
+        ],
+        [
+          -24.725,
+          22.779
+        ],
+        [
+          -24.796,
+          22.467
+        ],
+        [
+          -24.725,
+          22.155
+        ],
+        [
+          -24.525,
+          21.904
+        ],
+        [
+          -24.236,
+          21.765
+        ],
+        [
+          -23.916,
+          21.765
+        ],
+        [
+          -23.627,
+          21.904
+        ],
+        [
+          -23.428,
+          22.155
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "s5-127-col-well_2_nnw",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -4.978,
+          34.54
+        ],
+        [
+          -5.049,
+          34.852
+        ],
+        [
+          -5.249,
+          35.102
+        ],
+        [
+          -5.537,
+          35.242
+        ],
+        [
+          -5.858,
+          35.242
+        ],
+        [
+          -6.146,
+          35.102
+        ],
+        [
+          -6.346,
+          34.852
+        ],
+        [
+          -6.418,
+          34.54
+        ],
+        [
+          -6.346,
+          34.227
+        ],
+        [
+          -6.146,
+          33.977
+        ],
+        [
+          -5.858,
+          33.838
+        ],
+        [
+          -5.537,
+          33.838
+        ],
+        [
+          -5.249,
+          33.977
+        ],
+        [
+          -5.049,
+          34.227
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "s5-128-col-well_3_nne",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.091,
+          32.277
+        ],
+        [
+          16.02,
+          32.589
+        ],
+        [
+          15.82,
+          32.84
+        ],
+        [
+          15.532,
+          32.979
+        ],
+        [
+          15.211,
+          32.979
+        ],
+        [
+          14.922,
+          32.84
+        ],
+        [
+          14.723,
+          32.589
+        ],
+        [
+          14.651,
+          32.277
+        ],
+        [
+          14.723,
+          31.964
+        ],
+        [
+          14.922,
+          31.714
+        ],
+        [
+          15.211,
+          31.575
+        ],
+        [
+          15.532,
+          31.575
+        ],
+        [
+          15.82,
+          31.714
+        ],
+        [
+          16.02,
+          31.964
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "s5-129-col-well_4_ene",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          33.996,
+          19.924
+        ],
+        [
+          33.925,
+          20.236
+        ],
+        [
+          33.725,
+          20.487
+        ],
+        [
+          33.436,
+          20.626
+        ],
+        [
+          33.116,
+          20.626
+        ],
+        [
+          32.827,
+          20.487
+        ],
+        [
+          32.627,
+          20.236
+        ],
+        [
+          32.556,
+          19.924
+        ],
+        [
+          32.627,
+          19.611
+        ],
+        [
+          32.827,
+          19.361
+        ],
+        [
+          33.116,
+          19.222
+        ],
+        [
+          33.436,
+          19.222
+        ],
+        [
+          33.725,
+          19.361
+        ],
+        [
+          33.925,
+          19.611
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "s5-130-col-south_w1",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.399,
+          6.982
+        ],
+        [
+          -55.471,
+          7.294
+        ],
+        [
+          -55.671,
+          7.545
+        ],
+        [
+          -55.959,
+          7.684
+        ],
+        [
+          -56.28,
+          7.684
+        ],
+        [
+          -56.568,
+          7.545
+        ],
+        [
+          -56.768,
+          7.294
+        ],
+        [
+          -56.839,
+          6.982
+        ],
+        [
+          -56.768,
+          6.669
+        ],
+        [
+          -56.568,
+          6.419
+        ],
+        [
+          -56.28,
+          6.28
+        ],
+        [
+          -55.959,
+          6.28
+        ],
+        [
+          -55.671,
+          6.419
+        ],
+        [
+          -55.471,
+          6.669
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column South_W1",
+      "label": null
+    },
+    {
+      "id": "s5-131-col-pair_b_l",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -43.025,
+          37.402
+        ],
+        [
+          -43.096,
+          37.714
+        ],
+        [
+          -43.296,
+          37.964
+        ],
+        [
+          -43.585,
+          38.104
+        ],
+        [
+          -43.905,
+          38.104
+        ],
+        [
+          -44.194,
+          37.964
+        ],
+        [
+          -44.394,
+          37.714
+        ],
+        [
+          -44.465,
+          37.402
+        ],
+        [
+          -44.394,
+          37.089
+        ],
+        [
+          -44.194,
+          36.839
+        ],
+        [
+          -43.905,
+          36.7
+        ],
+        [
+          -43.585,
+          36.7
+        ],
+        [
+          -43.296,
+          36.839
+        ],
+        [
+          -43.096,
+          37.089
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "s5-132-col-pair_b_r",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.614,
+          41.057
+        ],
+        [
+          -39.685,
+          41.37
+        ],
+        [
+          -39.885,
+          41.62
+        ],
+        [
+          -40.174,
+          41.759
+        ],
+        [
+          -40.494,
+          41.759
+        ],
+        [
+          -40.783,
+          41.62
+        ],
+        [
+          -40.982,
+          41.37
+        ],
+        [
+          -41.054,
+          41.057
+        ],
+        [
+          -40.982,
+          40.745
+        ],
+        [
+          -40.783,
+          40.494
+        ],
+        [
+          -40.494,
+          40.355
+        ],
+        [
+          -40.174,
+          40.355
+        ],
+        [
+          -39.885,
+          40.494
+        ],
+        [
+          -39.685,
+          40.745
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "s5-133-col-pair_c_l",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.404,
+          58.135
+        ],
+        [
+          -11.475,
+          58.448
+        ],
+        [
+          -11.675,
+          58.698
+        ],
+        [
+          -11.963,
+          58.837
+        ],
+        [
+          -12.284,
+          58.837
+        ],
+        [
+          -12.573,
+          58.698
+        ],
+        [
+          -12.772,
+          58.448
+        ],
+        [
+          -12.844,
+          58.135
+        ],
+        [
+          -12.772,
+          57.823
+        ],
+        [
+          -12.573,
+          57.572
+        ],
+        [
+          -12.284,
+          57.433
+        ],
+        [
+          -11.963,
+          57.433
+        ],
+        [
+          -11.675,
+          57.572
+        ],
+        [
+          -11.475,
+          57.823
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "s5-134-col-pair_c_r",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.565,
+          59.525
+        ],
+        [
+          -6.637,
+          59.837
+        ],
+        [
+          -6.836,
+          60.088
+        ],
+        [
+          -7.125,
+          60.227
+        ],
+        [
+          -7.445,
+          60.227
+        ],
+        [
+          -7.734,
+          60.088
+        ],
+        [
+          -7.934,
+          59.837
+        ],
+        [
+          -8.005,
+          59.525
+        ],
+        [
+          -7.934,
+          59.212
+        ],
+        [
+          -7.734,
+          58.962
+        ],
+        [
+          -7.445,
+          58.823
+        ],
+        [
+          -7.125,
+          58.823
+        ],
+        [
+          -6.836,
+          58.962
+        ],
+        [
+          -6.637,
+          59.212
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "s5-135-col-pair_d_l",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.518,
+          59.986
+        ],
+        [
+          26.447,
+          60.298
+        ],
+        [
+          26.247,
+          60.548
+        ],
+        [
+          25.958,
+          60.687
+        ],
+        [
+          25.638,
+          60.687
+        ],
+        [
+          25.349,
+          60.548
+        ],
+        [
+          25.149,
+          60.298
+        ],
+        [
+          25.078,
+          59.986
+        ],
+        [
+          25.149,
+          59.673
+        ],
+        [
+          25.349,
+          59.423
+        ],
+        [
+          25.638,
+          59.284
+        ],
+        [
+          25.958,
+          59.284
+        ],
+        [
+          26.247,
+          59.423
+        ],
+        [
+          26.447,
+          59.673
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "s5-136-col-pair_d_r",
+      "detail_id": "PLAN/S5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.355,
+          58.513
+        ],
+        [
+          31.284,
+          58.825
+        ],
+        [
+          31.084,
+          59.076
+        ],
+        [
+          30.795,
+          59.215
+        ],
+        [
+          30.475,
+          59.215
+        ],
+        [
+          30.186,
+          59.076
+        ],
+        [
+          29.986,
+          58.825
+        ],
+        [
+          29.915,
+          58.513
+        ],
+        [
+          29.986,
+          58.2
+        ],
+        [
+          30.186,
+          57.95
+        ],
+        [
+          30.475,
+          57.811
+        ],
+        [
+          30.795,
+          57.811
+        ],
+        [
+          31.084,
+          57.95
+        ],
+        [
+          31.284,
+          58.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 17.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Roof Bearing Column Pair_D_R",
+      "label": null
     }
   ],
   "facts": [
@@ -201,7 +5276,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_HEADER_BEAM_TOP_FT",
-      "cross_refs": ["47-s16", "48-s17"]
+      "cross_refs": [
+        "47-s16",
+        "48-s17"
+      ]
     },
     {
       "fact_id": "F-S5-PLAN-002",
@@ -218,7 +5296,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["47-s16", "48-s17"]
+      "cross_refs": [
+        "47-s16",
+        "48-s17"
+      ]
     },
     {
       "fact_id": "F-S5-PLAN-003",
@@ -235,7 +5316,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["13-a13", "42-s11"]
+      "cross_refs": [
+        "13-a13",
+        "42-s11"
+      ]
     },
     {
       "fact_id": "F-S5-PLAN-004",
@@ -247,13 +5331,16 @@
       "nominal_value": 12.3333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 41.55,
-      "measured_ft": 12.3367,
-      "residual_in": 0.041,
+      "measured_px": 41.54,
+      "measured_ft": 12.3337,
+      "residual_in": 0.005,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
-      "cross_refs": ["10-a10:PLAN/A10", "18-a18:4/A18"]
+      "cross_refs": [
+        "10-a10:PLAN/A10",
+        "18-a18:4/A18"
+      ]
     },
     {
       "fact_id": "F-S5-VAULT-001",
@@ -270,7 +5357,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["30-f2:PLAN/F2"]
+      "cross_refs": [
+        "30-f2:PLAN/F2"
+      ]
     }
   ],
   "notes": "Roof Level Framing Plan (36-s5) calibrated at 1/8\" = 1'-0\", capturing ASTM A36 steel girders (24WF68, 21WF68, 16WF36, 8WF17), A/B/C/S5 details, and Vault Framing inset."

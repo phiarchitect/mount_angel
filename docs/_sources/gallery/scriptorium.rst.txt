@@ -23,12 +23,17 @@ All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have be
    scriptorium/04-a4
    scriptorium/05-a5
    scriptorium/06-a6
+   scriptorium/07-a7
    scriptorium/08-a8
    scriptorium/09-a9
    scriptorium/10-a10
    scriptorium/13-a13
    scriptorium/18-a18
    scriptorium/21-a21
+   scriptorium/33-s2
+   scriptorium/34-s3
+   scriptorium/35-s4
+   scriptorium/36-s5
    scriptorium/45-s14
    scriptorium/48-s17
    scriptorium/49-s18
@@ -38,7 +43,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 314 (96 calibrated)
-- **Constructive Vector Primitives:** 1190
+- **Constructive Vector Primitives:** 1675
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -47,7 +52,7 @@ Atomic Detail & 4× Vector Coverage
 ----------------------------------
 
 - **Atomic Sheets:** 27 / 47 (83 zoomed 4× detail proofs rendered)
-- **Completed 4× Atomic Detail Pages:** :doc:`02-a2 <scriptorium/02-a2>`, :doc:`03-a3 <scriptorium/03-a3>`, :doc:`04-a4 <scriptorium/04-a4>`, :doc:`05-a5 <scriptorium/05-a5>`, :doc:`06-a6 <scriptorium/06-a6>`, :doc:`08-a8 <scriptorium/08-a8>`, :doc:`09-a9 <scriptorium/09-a9>`, :doc:`10-a10 <scriptorium/10-a10>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`45-s14 <scriptorium/45-s14>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
+- **Completed 4× Atomic Detail Pages:** :doc:`02-a2 <scriptorium/02-a2>`, :doc:`03-a3 <scriptorium/03-a3>`, :doc:`04-a4 <scriptorium/04-a4>`, :doc:`05-a5 <scriptorium/05-a5>`, :doc:`06-a6 <scriptorium/06-a6>`, :doc:`07-a7 <scriptorium/07-a7>`, :doc:`08-a8 <scriptorium/08-a8>`, :doc:`09-a9 <scriptorium/09-a9>`, :doc:`10-a10 <scriptorium/10-a10>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`33-s2 <scriptorium/33-s2>`, :doc:`34-s3 <scriptorium/34-s3>`, :doc:`35-s4 <scriptorium/35-s4>`, :doc:`36-s5 <scriptorium/36-s5>`, :doc:`45-s14 <scriptorium/45-s14>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
 - **Stage 2 Grouped-Strip Queue (20 sheets):** ``02-a2``, ``07-a7``, ``11-a11``, ``12-a12``, ``13-a13``, ``15-a15``, ``19-a19``, ``20-a20``, ``23-a23``, ``24-a24``, ``27-a26``, ``38-s7``, ``39-s8``, ``40-s9``, ``41-s10``, ``42-s11``, ``43-s12``, ``44-s13``, ``46-s15``, ``47-s16``
 
 Model Reconciliation Queue
@@ -105,7 +110,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/07-a7_proof.png
       :alt: Sheet 07-a7 — ROOF PLAN & DETAILS (12 viewports, 6 facts)
 
-      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **6 vectors** · **6 facts**
+      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **75 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
 
    .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
       :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)
@@ -153,24 +158,24 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/33-s2_proof.png
       :alt: Sheet 33-s2 — LEVEL ONE FRAMING & FOUNDATION PLAN (2 viewports, 5 facts)
 
-      ``33-s2`` — LEVEL ONE FRAMING & FOUNDATION PLAN · **2 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+      ``33-s2`` — LEVEL ONE FRAMING & FOUNDATION PLAN · **2 viewports** (1 calibrated) · **88 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/33-s2>`
 
    .. figure:: /_static/scriptorium/proofs/34-s3_proof.png
       :alt: Sheet 34-s3 — LEVEL TWO FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
 
-      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **95 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/34-s3>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/35-s4_proof.png
       :alt: Sheet 35-s4 — LEVEL THREE FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
 
-      ``35-s4`` — LEVEL THREE FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **8 vectors** · **5 facts**
+      ``35-s4`` — LEVEL THREE FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **124 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/35-s4>`
 
    .. figure:: /_static/scriptorium/proofs/36-s5_proof.png
       :alt: Sheet 36-s5 — ROOF LEVEL FRAMING PLAN (5 viewports, 5 facts)
 
-      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **5 vectors** · **5 facts**
+      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **136 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
 
 Batch 2: Elevations & Longitudinal Sections (4 Sheets)
 ------------------------------------------------------

@@ -13,13 +13,21 @@
       "callout_number": "PLAN",
       "title": "Level One Framing & Foundation Plan (Belled Caissons, Core Walls & Footings)",
       "view_type": "plan",
-      "bbox_px": [52, 22, 1066, 695],
+      "bbox_px": [
+        52,
+        22,
+        1066,
+        695
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.368,
       "px_per_ft_y": 3.352,
       "scale_source": "calibrated",
-      "origin_px": [622.5, 420.0],
+      "origin_px": [
+        622.5,
+        420.0
+      ],
       "rot_deg": -0.1,
       "anchor": {
         "plane": "XY",
@@ -29,15 +37,46 @@
         "z_max_m": -4.5,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["03-a3:PLAN/A3", "32-s1:GENERAL_NOTES/S1"],
-      "status": "traced"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "32-s1:GENERAL_NOTES/S1"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          -28.8
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -8.2,
+          "flip": false
+        },
+        "placement_note": "Level 1 Foundation, Belled Caissons & Grade Beams Plan S2 anchored on WP #3 (0, 0) @ Z = -28'-10\""
+      }
     },
     {
       "detail_id": "A/S2",
       "callout_number": "A/S2",
       "title": "Dimension Layout at Column C-13",
       "view_type": "detail_plan",
-      "bbox_px": [52, 0, 292, 108],
+      "bbox_px": [
+        52,
+        0,
+        292,
+        108
+      ],
       "scale_label": "N.T.S.",
       "scale_ratio": null,
       "px_per_ft_x": null,
@@ -49,102 +88,3856 @@
         "plane": "XY",
         "subject": "Caisson/Column C-13 Geometric Tie to WP #3 / WP #2"
       },
-      "parent_refs": ["PLAN/S2"],
+      "parent_refs": [
+        "PLAN/S2"
+      ],
       "status": "segmented"
     }
   ],
   "primitives": [
     {
-      "id": "V-S2-RAY-A",
+      "id": "s2-001-ray-a",
       "detail_id": "PLAN/S2",
       "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [-89.0417, 13.8125]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray A from WP #2 to WP #4"
-    },
-    {
-      "id": "V-S2-RAY-B",
-      "detail_id": "PLAN/S2",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-63.5833, 59.3333]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray B from WP #3 to WP #5"
-    },
-    {
-      "id": "V-S2-RAY-C",
-      "detail_id": "PLAN/S2",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-14.75, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray C from WP #3 to WP #6"
-    },
-    {
-      "id": "V-S2-RAY-D",
-      "detail_id": "PLAN/S2",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [42.5833, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray D from WP #3 to WP #8"
-    },
-    {
-      "id": "V-S2-RAY-E",
-      "detail_id": "PLAN/S2",
-      "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [96.3333, 74.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray E from WP #2 to WP #10"
-    },
-    {
-      "id": "V-S2-GRID-6",
-      "detail_id": "PLAN/S2",
-      "kind": "grid_line",
-      "points_ft": [[-129.4167, 0.0], [62.4167, 0.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Grid Line 6 (Y = 0'-0\")"
-    },
-    {
-      "id": "V-S2-WELL-RING",
-      "detail_id": "PLAN/S2",
-      "kind": "column_arc",
       "points_ft": [
-        [-29.718, 9.886],
-        [-24.64, 21.825],
-        [-15.374, 30.79],
-        [-3.524, 35.335],
-        [9.018, 34.705],
-        [20.281, 28.994],
-        [30.288, 15.143]
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
       ],
       "closed": false,
-      "thickness_in": 24.0,
-      "material_id": "CONCRETE_CAISSON",
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
+    },
+    {
+      "id": "s2-002-ray-b",
+      "detail_id": "PLAN/S2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "s2-003-ray-c",
+      "detail_id": "PLAN/S2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.321,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "s2-004-ray-d",
+      "detail_id": "PLAN/S2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          50.005,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "s2-005-ray-e",
+      "detail_id": "PLAN/S2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          108.0,
+          83.889
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "s2-006-wp3",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "s2-007-wp3a",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "s2-008-wp4",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "s2-009-wp5",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "s2-010-wp6",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "s2-011-wp8",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "s2-012-wp1",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "s2-013-wp2",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "s2-014-wp10",
+      "detail_id": "PLAN/S2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    },
+    {
+      "id": "s2-015-grid-6",
+      "detail_id": "PLAN/S2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          0.0
+        ],
+        [
+          68.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 6 (y=0.00')",
+      "label": "6"
+    },
+    {
+      "id": "s2-016-grid-4",
+      "detail_id": "PLAN/S2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -21.5
+        ],
+        [
+          68.0,
+          -21.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 4 (y=-21.50')",
+      "label": "4"
+    },
+    {
+      "id": "s2-017-grid-3",
+      "detail_id": "PLAN/S2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -30.5
+        ],
+        [
+          68.0,
+          -30.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 3 (y=-30.50')",
+      "label": "3"
+    },
+    {
+      "id": "s2-018-h-col-l1-1",
+      "detail_id": "PLAN/S2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -61.418153302377476,
+          51.27128956493736
+        ],
+        [
+          -55.28425037753191,
+          57.84455913187157
+        ],
+        [
+          -52.74911166860948,
+          55.19201378750424
+        ],
+        [
+          -53.47203643330107,
+          54.50108702973927
+        ],
+        [
+          -55.27555937655105,
+          56.38813422354384
+        ],
+        [
+          -59.966017630120966,
+          51.36170213439517
+        ],
+        [
+          -58.09824217058417,
+          49.80250096537391
+        ],
+        [
+          -58.73908649576327,
+          49.034830104336606
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "R = 32'-0\" structural caisson/column arc outside 5-sided core"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Concrete H-Pier Footing U-Channel #1",
+      "label": null
+    },
+    {
+      "id": "s2-019-h-col-l1-2",
+      "detail_id": "PLAN/S2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -18.003914100853162,
+          81.47914169361141
+        ],
+        [
+          -9.041442993894968,
+          82.95757355375268
+        ],
+        [
+          -8.634128471382159,
+          79.22035765982028
+        ],
+        [
+          -9.628241590678991,
+          79.1120105046111
+        ],
+        [
+          -9.921088304677234,
+          81.79895470509857
+        ],
+        [
+          -16.79973494142983,
+          80.66426649008906
+        ],
+        [
+          -16.203576432086674,
+          77.96627074413504
+        ],
+        [
+          -17.180023069980262,
+          77.75051170412442
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Concrete H-Pier Footing U-Channel #2",
+      "label": null
+    },
+    {
+      "id": "s2-020-h-col-l1-3",
+      "detail_id": "PLAN/S2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          35.23608664212292,
+          84.13221975588795
+        ],
+        [
+          44.27857977132879,
+          81.77518608746199
+        ],
+        [
+          42.74225207664201,
+          78.93784388332735
+        ],
+        [
+          41.862886657030465,
+          79.41399140121588
+        ],
+        [
+          42.791695022361665,
+          81.12934625918112
+        ],
+        [
+          35.823327770407964,
+          82.94573428316123
+        ],
+        [
+          34.63369119563379,
+          80.10527226605134
+        ],
+        [
+          33.71132031056747,
+          80.49157778035574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Concrete H-Pier Footing U-Channel #3",
+      "label": null
+    },
+    {
+      "id": "s2-021-l1-north-seg-1",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -83.242,
+          9.996
+        ],
+        [
+          -60.458,
+          50.734
+        ],
+        [
+          -61.418,
+          51.271
+        ],
+        [
+          -84.202,
+          10.533
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 North Retaining Grade Wall Bay #1",
+      "label": null
+    },
+    {
+      "id": "s2-022-caisson-b1-1",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -78.925,
+          18.681
+        ],
+        [
+          -78.996,
+          18.993
+        ],
+        [
+          -79.196,
+          19.243
+        ],
+        [
+          -79.485,
+          19.382
+        ],
+        [
+          -79.805,
+          19.382
+        ],
+        [
+          -80.094,
+          19.243
+        ],
+        [
+          -80.294,
+          18.993
+        ],
+        [
+          -80.365,
+          18.681
+        ],
+        [
+          -80.294,
+          18.368
+        ],
+        [
+          -80.094,
+          18.118
+        ],
+        [
+          -79.805,
+          17.979
+        ],
+        [
+          -79.485,
+          17.979
+        ],
+        [
+          -79.196,
+          18.118
+        ],
+        [
+          -78.996,
+          18.368
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #1 Foundation Caisson Pier #1",
+      "label": null
+    },
+    {
+      "id": "s2-023-caisson-b1-2",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -74.368,
+          26.828
+        ],
+        [
+          -74.44,
+          27.141
+        ],
+        [
+          -74.639,
+          27.391
+        ],
+        [
+          -74.928,
+          27.53
+        ],
+        [
+          -75.249,
+          27.53
+        ],
+        [
+          -75.537,
+          27.391
+        ],
+        [
+          -75.737,
+          27.141
+        ],
+        [
+          -75.808,
+          26.828
+        ],
+        [
+          -75.737,
+          26.516
+        ],
+        [
+          -75.537,
+          26.265
+        ],
+        [
+          -75.249,
+          26.126
+        ],
+        [
+          -74.928,
+          26.126
+        ],
+        [
+          -74.639,
+          26.265
+        ],
+        [
+          -74.44,
+          26.516
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #1 Foundation Caisson Pier #2",
+      "label": null
+    },
+    {
+      "id": "s2-024-caisson-b1-3",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -69.812,
+          34.976
+        ],
+        [
+          -69.883,
+          35.288
+        ],
+        [
+          -70.083,
+          35.539
+        ],
+        [
+          -70.371,
+          35.678
+        ],
+        [
+          -70.692,
+          35.678
+        ],
+        [
+          -70.981,
+          35.539
+        ],
+        [
+          -71.18,
+          35.288
+        ],
+        [
+          -71.252,
+          34.976
+        ],
+        [
+          -71.18,
+          34.664
+        ],
+        [
+          -70.981,
+          34.413
+        ],
+        [
+          -70.692,
+          34.274
+        ],
+        [
+          -70.371,
+          34.274
+        ],
+        [
+          -70.083,
+          34.413
+        ],
+        [
+          -69.883,
+          34.664
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #1 Foundation Caisson Pier #3",
+      "label": null
+    },
+    {
+      "id": "s2-025-caisson-b1-4",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -65.255,
+          43.124
+        ],
+        [
+          -65.326,
+          43.436
+        ],
+        [
+          -65.526,
+          43.687
+        ],
+        [
+          -65.815,
+          43.826
+        ],
+        [
+          -66.135,
+          43.826
+        ],
+        [
+          -66.424,
+          43.687
+        ],
+        [
+          -66.624,
+          43.436
+        ],
+        [
+          -66.695,
+          43.124
+        ],
+        [
+          -66.624,
+          42.811
+        ],
+        [
+          -66.424,
+          42.561
+        ],
+        [
+          -66.135,
+          42.422
+        ],
+        [
+          -65.815,
+          42.422
+        ],
+        [
+          -65.526,
+          42.561
+        ],
+        [
+          -65.326,
+          42.811
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #1 Foundation Caisson Pier #4",
+      "label": null
+    },
+    {
+      "id": "s2-026-l1-north-seg-2",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -54.695,
+          56.916
+        ],
+        [
+          -17.415,
+          80.55
+        ],
+        [
+          -18.004,
+          81.479
+        ],
+        [
+          -55.284,
+          57.845
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 North Retaining Grade Wall Bay #2",
+      "label": null
+    },
+    {
+      "id": "s2-027-caisson-b2-1",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -47.108,
+          62.571
+        ],
+        [
+          -47.179,
+          62.884
+        ],
+        [
+          -47.379,
+          63.134
+        ],
+        [
+          -47.668,
+          63.273
+        ],
+        [
+          -47.988,
+          63.273
+        ],
+        [
+          -48.277,
+          63.134
+        ],
+        [
+          -48.477,
+          62.884
+        ],
+        [
+          -48.548,
+          62.571
+        ],
+        [
+          -48.477,
+          62.259
+        ],
+        [
+          -48.277,
+          62.009
+        ],
+        [
+          -47.988,
+          61.87
+        ],
+        [
+          -47.668,
+          61.87
+        ],
+        [
+          -47.379,
+          62.009
+        ],
+        [
+          -47.179,
+          62.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #2 Foundation Caisson Pier #1",
+      "label": null
+    },
+    {
+      "id": "s2-028-caisson-b2-2",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.652,
+          67.298
+        ],
+        [
+          -39.723,
+          67.611
+        ],
+        [
+          -39.923,
+          67.861
+        ],
+        [
+          -40.212,
+          68.0
+        ],
+        [
+          -40.532,
+          68.0
+        ],
+        [
+          -40.821,
+          67.861
+        ],
+        [
+          -41.021,
+          67.611
+        ],
+        [
+          -41.092,
+          67.298
+        ],
+        [
+          -41.021,
+          66.986
+        ],
+        [
+          -40.821,
+          66.735
+        ],
+        [
+          -40.532,
+          66.596
+        ],
+        [
+          -40.212,
+          66.596
+        ],
+        [
+          -39.923,
+          66.735
+        ],
+        [
+          -39.723,
+          66.986
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #2 Foundation Caisson Pier #2",
+      "label": null
+    },
+    {
+      "id": "s2-029-caisson-b2-3",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -32.196,
+          72.025
+        ],
+        [
+          -32.267,
+          72.338
+        ],
+        [
+          -32.467,
+          72.588
+        ],
+        [
+          -32.756,
+          72.727
+        ],
+        [
+          -33.076,
+          72.727
+        ],
+        [
+          -33.365,
+          72.588
+        ],
+        [
+          -33.565,
+          72.338
+        ],
+        [
+          -33.636,
+          72.025
+        ],
+        [
+          -33.565,
+          71.713
+        ],
+        [
+          -33.365,
+          71.462
+        ],
+        [
+          -33.076,
+          71.323
+        ],
+        [
+          -32.756,
+          71.323
+        ],
+        [
+          -32.467,
+          71.462
+        ],
+        [
+          -32.267,
+          71.713
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #2 Foundation Caisson Pier #3",
+      "label": null
+    },
+    {
+      "id": "s2-030-caisson-b2-4",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -24.74,
+          76.752
+        ],
+        [
+          -24.811,
+          77.065
+        ],
+        [
+          -25.011,
+          77.315
+        ],
+        [
+          -25.3,
+          77.454
+        ],
+        [
+          -25.62,
+          77.454
+        ],
+        [
+          -25.909,
+          77.315
+        ],
+        [
+          -26.109,
+          77.065
+        ],
+        [
+          -26.18,
+          76.752
+        ],
+        [
+          -26.109,
+          76.44
+        ],
+        [
+          -25.909,
+          76.189
+        ],
+        [
+          -25.62,
+          76.05
+        ],
+        [
+          -25.3,
+          76.05
+        ],
+        [
+          -25.011,
+          76.189
+        ],
+        [
+          -24.811,
+          76.44
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #2 Foundation Caisson Pier #4",
+      "label": null
+    },
+    {
+      "id": "s2-031-l1-north-seg-3",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.012,
+          81.858
+        ],
+        [
+          35.265,
+          83.033
+        ],
+        [
+          35.236,
+          84.132
+        ],
+        [
+          -9.041,
+          82.958
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 North Retaining Grade Wall Bay #3",
+      "label": null
+    },
+    {
+      "id": "s2-032-caisson-b3-1",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          0.534,
+          83.193
+        ],
+        [
+          0.463,
+          83.505
+        ],
+        [
+          0.263,
+          83.755
+        ],
+        [
+          -0.026,
+          83.894
+        ],
+        [
+          -0.346,
+          83.894
+        ],
+        [
+          -0.635,
+          83.755
+        ],
+        [
+          -0.835,
+          83.505
+        ],
+        [
+          -0.906,
+          83.193
+        ],
+        [
+          -0.835,
+          82.88
+        ],
+        [
+          -0.635,
+          82.63
+        ],
+        [
+          -0.346,
+          82.491
+        ],
+        [
+          -0.026,
+          82.491
+        ],
+        [
+          0.263,
+          82.63
+        ],
+        [
+          0.463,
+          82.88
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #3 Foundation Caisson Pier #1",
+      "label": null
+    },
+    {
+      "id": "s2-033-caisson-b3-2",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          9.39,
+          83.427
+        ],
+        [
+          9.318,
+          83.74
+        ],
+        [
+          9.118,
+          83.99
+        ],
+        [
+          8.83,
+          84.129
+        ],
+        [
+          8.509,
+          84.129
+        ],
+        [
+          8.221,
+          83.99
+        ],
+        [
+          8.021,
+          83.74
+        ],
+        [
+          7.95,
+          83.427
+        ],
+        [
+          8.021,
+          83.115
+        ],
+        [
+          8.221,
+          82.865
+        ],
+        [
+          8.509,
+          82.725
+        ],
+        [
+          8.83,
+          82.725
+        ],
+        [
+          9.118,
+          82.865
+        ],
+        [
+          9.318,
+          83.115
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #3 Foundation Caisson Pier #2",
+      "label": null
+    },
+    {
+      "id": "s2-034-caisson-b3-3",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          18.245,
+          83.662
+        ],
+        [
+          18.174,
+          83.975
+        ],
+        [
+          17.974,
+          84.225
+        ],
+        [
+          17.685,
+          84.364
+        ],
+        [
+          17.365,
+          84.364
+        ],
+        [
+          17.076,
+          84.225
+        ],
+        [
+          16.876,
+          83.975
+        ],
+        [
+          16.805,
+          83.662
+        ],
+        [
+          16.876,
+          83.35
+        ],
+        [
+          17.076,
+          83.099
+        ],
+        [
+          17.365,
+          82.96
+        ],
+        [
+          17.685,
+          82.96
+        ],
+        [
+          17.974,
+          83.099
+        ],
+        [
+          18.174,
+          83.35
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #3 Foundation Caisson Pier #3",
+      "label": null
+    },
+    {
+      "id": "s2-035-caisson-b3-4",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          27.101,
+          83.897
+        ],
+        [
+          27.029,
+          84.21
+        ],
+        [
+          26.829,
+          84.46
+        ],
+        [
+          26.541,
+          84.599
+        ],
+        [
+          26.22,
+          84.599
+        ],
+        [
+          25.932,
+          84.46
+        ],
+        [
+          25.732,
+          84.21
+        ],
+        [
+          25.661,
+          83.897
+        ],
+        [
+          25.732,
+          83.585
+        ],
+        [
+          25.932,
+          83.334
+        ],
+        [
+          26.22,
+          83.195
+        ],
+        [
+          26.541,
+          83.195
+        ],
+        [
+          26.829,
+          83.334
+        ],
+        [
+          27.029,
+          83.585
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #3 Foundation Caisson Pier #4",
+      "label": null
+    },
+    {
+      "id": "s2-036-l1-north-seg-4",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          44.001,
+          80.711
+        ],
+        [
+          94.642,
+          67.511
+        ],
+        [
+          94.919,
+          68.575
+        ],
+        [
+          44.279,
+          81.775
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 North Retaining Grade Wall Bay #4",
+      "label": null
+    },
+    {
+      "id": "s2-037-caisson-b4-1",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          55.127,
+          79.135
+        ],
+        [
+          55.055,
+          79.448
+        ],
+        [
+          54.856,
+          79.698
+        ],
+        [
+          54.567,
+          79.837
+        ],
+        [
+          54.247,
+          79.837
+        ],
+        [
+          53.958,
+          79.698
+        ],
+        [
+          53.758,
+          79.448
+        ],
+        [
+          53.687,
+          79.135
+        ],
+        [
+          53.758,
+          78.823
+        ],
+        [
+          53.958,
+          78.572
+        ],
+        [
+          54.247,
+          78.433
+        ],
+        [
+          54.567,
+          78.433
+        ],
+        [
+          54.856,
+          78.572
+        ],
+        [
+          55.055,
+          78.823
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #4 Foundation Caisson Pier #1",
+      "label": null
+    },
+    {
+      "id": "s2-038-caisson-b4-2",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          65.255,
+          76.495
+        ],
+        [
+          65.184,
+          76.808
+        ],
+        [
+          64.984,
+          77.058
+        ],
+        [
+          64.695,
+          77.197
+        ],
+        [
+          64.375,
+          77.197
+        ],
+        [
+          64.086,
+          77.058
+        ],
+        [
+          63.886,
+          76.808
+        ],
+        [
+          63.815,
+          76.495
+        ],
+        [
+          63.886,
+          76.183
+        ],
+        [
+          64.086,
+          75.932
+        ],
+        [
+          64.375,
+          75.793
+        ],
+        [
+          64.695,
+          75.793
+        ],
+        [
+          64.984,
+          75.932
+        ],
+        [
+          65.184,
+          76.183
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #4 Foundation Caisson Pier #2",
+      "label": null
+    },
+    {
+      "id": "s2-039-caisson-b4-3",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          75.383,
+          73.855
+        ],
+        [
+          75.312,
+          74.168
+        ],
+        [
+          75.112,
+          74.418
+        ],
+        [
+          74.823,
+          74.557
+        ],
+        [
+          74.503,
+          74.557
+        ],
+        [
+          74.214,
+          74.418
+        ],
+        [
+          74.014,
+          74.168
+        ],
+        [
+          73.943,
+          73.855
+        ],
+        [
+          74.014,
+          73.543
+        ],
+        [
+          74.214,
+          73.292
+        ],
+        [
+          74.503,
+          73.153
+        ],
+        [
+          74.823,
+          73.153
+        ],
+        [
+          75.112,
+          73.292
+        ],
+        [
+          75.312,
+          73.543
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #4 Foundation Caisson Pier #3",
+      "label": null
+    },
+    {
+      "id": "s2-040-caisson-b4-4",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          85.511,
+          71.215
+        ],
+        [
+          85.44,
+          71.528
+        ],
+        [
+          85.24,
+          71.778
+        ],
+        [
+          84.951,
+          71.917
+        ],
+        [
+          84.631,
+          71.917
+        ],
+        [
+          84.342,
+          71.778
+        ],
+        [
+          84.142,
+          71.528
+        ],
+        [
+          84.071,
+          71.215
+        ],
+        [
+          84.142,
+          70.903
+        ],
+        [
+          84.342,
+          70.652
+        ],
+        [
+          84.631,
+          70.513
+        ],
+        [
+          84.951,
+          70.513
+        ],
+        [
+          85.24,
+          70.652
+        ],
+        [
+          85.44,
+          70.903
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Bay #4 Foundation Caisson Pier #4",
+      "label": null
+    },
+    {
+      "id": "s2-041-l1-north-pocket-1",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -60.687,
+          50.589
+        ],
+        [
+          -54.553,
+          57.162
+        ],
+        [
+          -55.284,
+          57.845
+        ],
+        [
+          -61.418,
+          51.271
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 H-Column #1 Pocket Footing Wall",
+      "label": null
+    },
+    {
+      "id": "s2-042-l1-north-pocket-2",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -17.841,
+          80.492
+        ],
+        [
+          -8.879,
+          81.971
+        ],
+        [
+          -9.041,
+          82.958
+        ],
+        [
+          -18.004,
+          81.479
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 H-Column #2 Pocket Footing Wall",
+      "label": null
+    },
+    {
+      "id": "s2-043-l1-north-pocket-3",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          34.984,
+          83.165
+        ],
+        [
+          44.026,
+          80.808
+        ],
+        [
+          44.279,
+          81.775
+        ],
+        [
+          35.236,
+          84.132
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 H-Column #3 Pocket Footing Wall",
+      "label": null
+    },
+    {
+      "id": "s2-044-l1-pent-1",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -30.631,
+          1.623
+        ],
+        [
+          -23.556,
+          22.289
+        ],
+        [
+          -24.597,
+          22.645
+        ],
+        [
+          -31.672,
+          1.979
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Pentagonal Core Retaining Wall #1",
+      "label": null
+    },
+    {
+      "id": "s2-045-l1-pent-2",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -23.774,
+          22.007
+        ],
+        [
+          -5.396,
+          34.08
+        ],
+        [
+          -6.0,
+          34.999
+        ],
+        [
+          -24.378,
+          22.927
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Pentagonal Core Retaining Wall #2",
+      "label": null
+    },
+    {
+      "id": "s2-046-l1-pent-3",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.756,
+          33.993
+        ],
+        [
+          15.313,
+          31.73
+        ],
+        [
+          15.43,
+          32.824
+        ],
+        [
+          -5.639,
+          35.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Pentagonal Core Retaining Wall #3",
+      "label": null
+    },
+    {
+      "id": "s2-047-l1-pent-4",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          15.059,
+          31.824
+        ],
+        [
+          32.964,
+          19.471
+        ],
+        [
+          33.588,
+          20.377
+        ],
+        [
+          15.684,
+          32.729
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Pentagonal Core Retaining Wall #4",
+      "label": null
+    },
+    {
+      "id": "s2-048-l1-pent-close",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          32.916,
+          20.34
+        ],
+        [
+          10.44,
+          0.916
+        ],
+        [
+          11.16,
+          0.084
+        ],
+        [
+          33.636,
+          19.508
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Pentagonal Core SE Wall to Grid 6",
+      "label": null
+    },
+    {
+      "id": "s2-049-l1-pent-south",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          10.817,
+          1.05
+        ],
+        [
+          -31.134,
+          2.351
+        ],
+        [
+          -31.168,
+          1.251
+        ],
+        [
+          10.783,
+          -0.05
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Pentagonal Core South Wall along Grid 6",
+      "label": null
+    },
+    {
+      "id": "s2-050-l1-elev-w",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.625,
+          0.4
+        ],
+        [
+          -87.625,
+          -8.0
+        ],
+        [
+          -86.775,
+          -8.0
+        ],
+        [
+          -86.775,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft west wall",
+      "label": null
+    },
+    {
+      "id": "s2-051-l1-elev-s",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -8.425
+        ],
+        [
+          -80.833,
+          -8.425
+        ],
+        [
+          -80.833,
+          -7.575
+        ],
+        [
+          -87.2,
+          -7.575
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft south wall",
+      "label": null
+    },
+    {
+      "id": "s2-052-l1-elev-e",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.258,
+          0.4
+        ],
+        [
+          -81.258,
+          -8.0
+        ],
+        [
+          -80.408,
+          -8.0
+        ],
+        [
+          -80.408,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft east wall",
+      "label": null
+    },
+    {
+      "id": "s2-053-l1-elev-n",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -0.025
+        ],
+        [
+          -80.833,
+          -0.025
+        ],
+        [
+          -80.833,
+          0.825
+        ],
+        [
+          -87.2,
+          0.825
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft north wall",
+      "label": null
+    },
+    {
+      "id": "s2-054-l1-west-stair-ret",
+      "detail_id": "PLAN/S2",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -81.333,
+          12.1
+        ],
+        [
+          -81.333,
+          -21.8
+        ],
+        [
+          -80.333,
+          -21.8
+        ],
+        [
+          -80.333,
+          12.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 West Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s2-055-l1-core-s",
+      "detail_id": "PLAN/S2",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -80.833,
+          -22.375
+        ],
+        [
+          -66.5,
+          -22.375
+        ],
+        [
+          -66.5,
+          -21.225
+        ],
+        [
+          -80.833,
+          -21.225
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Stair #4 South Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s2-056-l1-core-e",
+      "detail_id": "PLAN/S2",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -65.95,
+          -21.8
+        ],
+        [
+          -65.95,
+          9.5
+        ],
+        [
+          -67.05,
+          9.5
+        ],
+        [
+          -67.05,
+          -21.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 Stair #4 East Wall",
+      "label": null
+    },
+    {
+      "id": "s2-057-l1-se-diag",
+      "detail_id": "PLAN/S2",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          33.676,
+          19.47
+        ],
+        [
+          88.896,
+          68.05
+        ],
+        [
+          88.104,
+          68.95
+        ],
+        [
+          32.884,
+          20.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.4,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 1 SE Diagonal Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "s2-058-inner-well-pier-1",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -18.668,
+          10.129
+        ],
+        [
+          -15.868,
+          9.129
+        ],
+        [
+          -15.532,
+          10.071
+        ],
+        [
+          -18.332,
+          11.071
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Inner Radial Concrete Well Pier #1",
+      "label": null
+    },
+    {
+      "id": "s2-059-inner-well-pier-2",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -12.194,
+          19.792
+        ],
+        [
+          -10.394,
+          17.492
+        ],
+        [
+          -9.606,
+          18.108
+        ],
+        [
+          -11.406,
+          20.408
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Inner Radial Concrete Well Pier #2",
+      "label": null
+    },
+    {
+      "id": "s2-060-inner-well-pier-3",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.396,
+          24.434
+        ],
+        [
+          -1.996,
+          21.434
+        ],
+        [
+          -1.004,
+          21.566
+        ],
+        [
+          -1.404,
+          24.566
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Inner Radial Concrete Well Pier #3",
+      "label": null
+    },
+    {
+      "id": "s2-061-inner-well-pier-4",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          8.322,
+          23.748
+        ],
+        [
+          7.422,
+          20.848
+        ],
+        [
+          8.378,
+          20.552
+        ],
+        [
+          9.278,
+          23.452
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Inner Radial Concrete Well Pier #4",
+      "label": null
+    },
+    {
+      "id": "s2-062-inner-well-pier-5",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          17.273,
+          17.878
+        ],
+        [
+          15.073,
+          15.978
+        ],
+        [
+          15.727,
+          15.222
+        ],
+        [
+          17.927,
+          17.122
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Inner Radial Concrete Well Pier #5",
+      "label": null
+    },
+    {
+      "id": "s2-063-sw2-w-nw",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -46.14,
+          22.725
+        ],
+        [
+          -38.14,
+          19.725
+        ],
+        [
+          -37.86,
+          20.475
+        ],
+        [
+          -45.86,
+          23.475
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-w-nw",
+      "label": null
+    },
+    {
+      "id": "s2-064-sw2-w-ne",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -35.141,
+          18.526
+        ],
+        [
+          -26.641,
+          15.326
+        ],
+        [
+          -26.359,
+          16.074
+        ],
+        [
+          -34.859,
+          19.274
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-w-ne",
+      "label": null
+    },
+    {
+      "id": "s2-065-sw2-w-end",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -46.377,
+          23.233
+        ],
+        [
+          -48.177,
+          18.133
+        ],
+        [
+          -47.423,
+          17.867
+        ],
+        [
+          -45.623,
+          22.967
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-w-end",
+      "label": null
+    },
+    {
+      "id": "s2-066-sw2-w-mid",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -47.94,
+          17.625
+        ],
+        [
+          -32.14,
+          11.725
+        ],
+        [
+          -31.86,
+          12.475
+        ],
+        [
+          -47.66,
+          18.375
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-w-mid",
+      "label": null
+    },
+    {
+      "id": "s2-067-sw2-w-s",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -49.341,
+          12.826
+        ],
+        [
+          -33.641,
+          6.926
+        ],
+        [
+          -33.359,
+          7.674
+        ],
+        [
+          -49.059,
+          13.574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-w-s",
+      "label": null
+    },
+    {
+      "id": "s2-068-sw2-e-nw",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          21.272,
+          28.406
+        ],
+        [
+          29.272,
+          35.806
+        ],
+        [
+          28.728,
+          36.394
+        ],
+        [
+          20.728,
+          28.994
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-e-nw",
+      "label": null
+    },
+    {
+      "id": "s2-069-sw2-e-ne",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          31.783,
+          38.217
+        ],
+        [
+          38.283,
+          44.717
+        ],
+        [
+          37.717,
+          45.283
+        ],
+        [
+          31.217,
+          38.783
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-e-ne",
+      "label": null
+    },
+    {
+      "id": "s2-070-sw2-e-end",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          37.328,
+          45.106
+        ],
+        [
+          41.328,
+          41.406
+        ],
+        [
+          41.872,
+          41.994
+        ],
+        [
+          37.872,
+          45.694
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-e-end",
+      "label": null
+    },
+    {
+      "id": "s2-071-sw2-e-mid",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          29.668,
+          30.403
+        ],
+        [
+          41.868,
+          41.403
+        ],
+        [
+          41.332,
+          41.997
+        ],
+        [
+          29.132,
+          30.997
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-e-mid",
+      "label": null
+    },
+    {
+      "id": "s2-072-sw2-e-s",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          33.373,
+          26.807
+        ],
+        [
+          45.173,
+          37.807
+        ],
+        [
+          44.627,
+          38.393
+        ],
+        [
+          32.827,
+          27.393
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Foundation Switchback stair concrete wall sw2-e-s",
+      "label": null
+    },
+    {
+      "id": "s2-073-col-well_w_south",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.371,
+          1.801
+        ],
+        [
+          -30.431,
+          2.1
+        ],
+        [
+          -30.6,
+          2.353
+        ],
+        [
+          -30.853,
+          2.522
+        ],
+        [
+          -31.151,
+          2.581
+        ],
+        [
+          -31.45,
+          2.522
+        ],
+        [
+          -31.703,
+          2.353
+        ],
+        [
+          -31.872,
+          2.1
+        ],
+        [
+          -31.931,
+          1.801
+        ],
+        [
+          -31.872,
+          1.503
+        ],
+        [
+          -31.703,
+          1.25
+        ],
+        [
+          -31.45,
+          1.081
+        ],
+        [
+          -31.151,
+          1.021
+        ],
+        [
+          -30.853,
+          1.081
+        ],
+        [
+          -30.6,
+          1.25
+        ],
+        [
+          -30.431,
+          1.503
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier Well_W_South",
+      "label": null
+    },
+    {
+      "id": "s2-074-col-well_1_wnw",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.296,
+          22.467
+        ],
+        [
+          -23.356,
+          22.765
+        ],
+        [
+          -23.525,
+          23.018
+        ],
+        [
+          -23.778,
+          23.188
+        ],
+        [
+          -24.076,
+          23.247
+        ],
+        [
+          -24.375,
+          23.188
+        ],
+        [
+          -24.628,
+          23.018
+        ],
+        [
+          -24.797,
+          22.765
+        ],
+        [
+          -24.856,
+          22.467
+        ],
+        [
+          -24.797,
+          22.168
+        ],
+        [
+          -24.628,
+          21.915
+        ],
+        [
+          -24.375,
+          21.746
+        ],
+        [
+          -24.076,
+          21.687
+        ],
+        [
+          -23.778,
+          21.746
+        ],
+        [
+          -23.525,
+          21.915
+        ],
+        [
+          -23.356,
+          22.168
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "s2-075-col-well_2_nnw",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -4.918,
+          34.54
+        ],
+        [
+          -4.977,
+          34.838
+        ],
+        [
+          -5.146,
+          35.091
+        ],
+        [
+          -5.399,
+          35.26
+        ],
+        [
+          -5.698,
+          35.32
+        ],
+        [
+          -5.996,
+          35.26
+        ],
+        [
+          -6.249,
+          35.091
+        ],
+        [
+          -6.418,
+          34.838
+        ],
+        [
+          -6.478,
+          34.54
+        ],
+        [
+          -6.418,
+          34.241
+        ],
+        [
+          -6.249,
+          33.988
+        ],
+        [
+          -5.996,
+          33.819
+        ],
+        [
+          -5.698,
+          33.76
+        ],
+        [
+          -5.399,
+          33.819
+        ],
+        [
+          -5.146,
+          33.988
+        ],
+        [
+          -4.977,
+          34.241
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "s2-076-col-well_3_nne",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.151,
+          32.277
+        ],
+        [
+          16.092,
+          32.575
+        ],
+        [
+          15.923,
+          32.828
+        ],
+        [
+          15.67,
+          32.997
+        ],
+        [
+          15.371,
+          33.057
+        ],
+        [
+          15.073,
+          32.997
+        ],
+        [
+          14.82,
+          32.828
+        ],
+        [
+          14.651,
+          32.575
+        ],
+        [
+          14.591,
+          32.277
+        ],
+        [
+          14.651,
+          31.978
+        ],
+        [
+          14.82,
+          31.725
+        ],
+        [
+          15.073,
+          31.556
+        ],
+        [
+          15.371,
+          31.497
+        ],
+        [
+          15.67,
+          31.556
+        ],
+        [
+          15.923,
+          31.725
+        ],
+        [
+          16.092,
+          31.978
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "s2-077-col-well_4_ene",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          34.056,
+          19.924
+        ],
+        [
+          33.997,
+          20.222
+        ],
+        [
+          33.828,
+          20.475
+        ],
+        [
+          33.575,
+          20.644
+        ],
+        [
+          33.276,
+          20.704
+        ],
+        [
+          32.978,
+          20.644
+        ],
+        [
+          32.725,
+          20.475
+        ],
+        [
+          32.555,
+          20.222
+        ],
+        [
+          32.496,
+          19.924
+        ],
+        [
+          32.555,
+          19.625
+        ],
+        [
+          32.725,
+          19.372
+        ],
+        [
+          32.978,
+          19.203
+        ],
+        [
+          33.276,
+          19.144
+        ],
+        [
+          33.575,
+          19.203
+        ],
+        [
+          33.828,
+          19.372
+        ],
+        [
+          33.997,
+          19.625
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "s2-078-col-south_w1",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.339,
+          6.982
+        ],
+        [
+          -55.399,
+          7.28
+        ],
+        [
+          -55.568,
+          7.533
+        ],
+        [
+          -55.821,
+          7.702
+        ],
+        [
+          -56.119,
+          7.762
+        ],
+        [
+          -56.418,
+          7.702
+        ],
+        [
+          -56.671,
+          7.533
+        ],
+        [
+          -56.84,
+          7.28
+        ],
+        [
+          -56.899,
+          6.982
+        ],
+        [
+          -56.84,
+          6.683
+        ],
+        [
+          -56.671,
+          6.43
+        ],
+        [
+          -56.418,
+          6.261
+        ],
+        [
+          -56.119,
+          6.202
+        ],
+        [
+          -55.821,
+          6.261
+        ],
+        [
+          -55.568,
+          6.43
+        ],
+        [
+          -55.399,
+          6.683
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Well Pier South_W1",
+      "label": null
+    },
+    {
+      "id": "s2-079-col-pair_b_l",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -42.995,
+          37.402
+        ],
+        [
+          -43.052,
+          37.689
+        ],
+        [
+          -43.215,
+          37.932
+        ],
+        [
+          -43.458,
+          38.094
+        ],
+        [
+          -43.745,
+          38.152
+        ],
+        [
+          -44.032,
+          38.094
+        ],
+        [
+          -44.275,
+          37.932
+        ],
+        [
+          -44.438,
+          37.689
+        ],
+        [
+          -44.495,
+          37.402
+        ],
+        [
+          -44.438,
+          37.115
+        ],
+        [
+          -44.275,
+          36.871
+        ],
+        [
+          -44.032,
+          36.709
+        ],
+        [
+          -43.745,
+          36.652
+        ],
+        [
+          -43.458,
+          36.709
+        ],
+        [
+          -43.215,
+          36.871
+        ],
+        [
+          -43.052,
+          37.115
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "s2-080-col-pair_b_r",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.584,
+          41.057
+        ],
+        [
+          -39.641,
+          41.344
+        ],
+        [
+          -39.803,
+          41.588
+        ],
+        [
+          -40.047,
+          41.75
+        ],
+        [
+          -40.334,
+          41.807
+        ],
+        [
+          -40.621,
+          41.75
+        ],
+        [
+          -40.864,
+          41.588
+        ],
+        [
+          -41.027,
+          41.344
+        ],
+        [
+          -41.084,
+          41.057
+        ],
+        [
+          -41.027,
+          40.77
+        ],
+        [
+          -40.864,
+          40.527
+        ],
+        [
+          -40.621,
+          40.364
+        ],
+        [
+          -40.334,
+          40.307
+        ],
+        [
+          -40.047,
+          40.364
+        ],
+        [
+          -39.803,
+          40.527
+        ],
+        [
+          -39.641,
+          40.77
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "s2-081-col-pair_c_l",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.374,
+          58.135
+        ],
+        [
+          -11.431,
+          58.422
+        ],
+        [
+          -11.593,
+          58.666
+        ],
+        [
+          -11.837,
+          58.828
+        ],
+        [
+          -12.124,
+          58.885
+        ],
+        [
+          -12.411,
+          58.828
+        ],
+        [
+          -12.654,
+          58.666
+        ],
+        [
+          -12.817,
+          58.422
+        ],
+        [
+          -12.874,
+          58.135
+        ],
+        [
+          -12.817,
+          57.848
+        ],
+        [
+          -12.654,
+          57.605
+        ],
+        [
+          -12.411,
+          57.442
+        ],
+        [
+          -12.124,
+          57.385
+        ],
+        [
+          -11.837,
+          57.442
+        ],
+        [
+          -11.593,
+          57.605
+        ],
+        [
+          -11.431,
+          57.848
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "s2-082-col-pair_c_r",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.535,
+          59.525
+        ],
+        [
+          -6.592,
+          59.812
+        ],
+        [
+          -6.755,
+          60.055
+        ],
+        [
+          -6.998,
+          60.218
+        ],
+        [
+          -7.285,
+          60.275
+        ],
+        [
+          -7.572,
+          60.218
+        ],
+        [
+          -7.816,
+          60.055
+        ],
+        [
+          -7.978,
+          59.812
+        ],
+        [
+          -8.035,
+          59.525
+        ],
+        [
+          -7.978,
+          59.238
+        ],
+        [
+          -7.816,
+          58.994
+        ],
+        [
+          -7.572,
+          58.832
+        ],
+        [
+          -7.285,
+          58.775
+        ],
+        [
+          -6.998,
+          58.832
+        ],
+        [
+          -6.755,
+          58.994
+        ],
+        [
+          -6.592,
+          59.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "s2-083-col-pair_d_l",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.548,
+          59.986
+        ],
+        [
+          26.491,
+          60.273
+        ],
+        [
+          26.329,
+          60.516
+        ],
+        [
+          26.085,
+          60.678
+        ],
+        [
+          25.798,
+          60.736
+        ],
+        [
+          25.511,
+          60.678
+        ],
+        [
+          25.268,
+          60.516
+        ],
+        [
+          25.105,
+          60.273
+        ],
+        [
+          25.048,
+          59.986
+        ],
+        [
+          25.105,
+          59.699
+        ],
+        [
+          25.268,
+          59.455
+        ],
+        [
+          25.511,
+          59.293
+        ],
+        [
+          25.798,
+          59.236
+        ],
+        [
+          26.085,
+          59.293
+        ],
+        [
+          26.329,
+          59.455
+        ],
+        [
+          26.491,
+          59.699
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "s2-084-col-pair_d_r",
+      "detail_id": "PLAN/S2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.385,
+          58.513
+        ],
+        [
+          31.328,
+          58.8
+        ],
+        [
+          31.165,
+          59.043
+        ],
+        [
+          30.922,
+          59.206
+        ],
+        [
+          30.635,
+          59.263
+        ],
+        [
+          30.348,
+          59.206
+        ],
+        [
+          30.105,
+          59.043
+        ],
+        [
+          29.942,
+          58.8
+        ],
+        [
+          29.885,
+          58.513
+        ],
+        [
+          29.942,
+          58.226
+        ],
+        [
+          30.105,
+          57.983
+        ],
+        [
+          30.348,
+          57.82
+        ],
+        [
+          30.635,
+          57.763
+        ],
+        [
+          30.922,
+          57.82
+        ],
+        [
+          31.165,
+          57.983
+        ],
+        [
+          31.328,
+          58.226
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Foundation Paired Caisson Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "s2-085-grade-beam-b",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -23.684,
+          22.887
+        ],
+        [
+          -63.191,
+          59.754
+        ],
+        [
+          -63.976,
+          58.913
+        ],
+        [
+          -24.469,
+          22.047
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Radial Foundation Grade Beam along Ray B",
+      "label": null
+    },
+    {
+      "id": "s2-086-grade-beam-c",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -5.13,
+          34.633
+        ],
+        [
+          -14.183,
+          89.51
+        ],
+        [
+          -15.317,
+          89.323
+        ],
+        [
+          -6.265,
+          34.446
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Radial Foundation Grade Beam along Ray C",
+      "label": null
+    },
+    {
+      "id": "s2-087-grade-beam-d",
+      "detail_id": "PLAN/S2",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          15.89,
+          32.029
+        ],
+        [
+          43.102,
+          89.169
+        ],
+        [
+          42.064,
+          89.664
+        ],
+        [
+          14.852,
+          32.524
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Radial Foundation Grade Beam along Ray D",
+      "label": null
+    },
+    {
+      "id": "s2-088-l1-bldg-above",
+      "detail_id": "PLAN/S2",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ],
+        [
+          -65.968,
+          55.069
+        ],
+        [
+          -65.616,
+          55.698
+        ],
+        [
+          -62.888,
+          53.421
+        ],
+        [
+          -57.527,
+          59.166
+        ],
+        [
+          -59.872,
+          61.62
+        ],
+        [
+          -59.255,
+          62.0
+        ],
+        [
+          -19.158,
+          86.701
+        ],
+        [
+          -18.519,
+          87.095
+        ],
+        [
+          -17.781,
+          83.754
+        ],
+        [
+          -9.981,
+          85.041
+        ],
+        [
+          -10.32,
+          88.15
+        ],
+        [
+          -9.609,
+          88.167
+        ],
+        [
+          37.397,
+          89.293
+        ],
+        [
+          38.173,
+          89.311
+        ],
+        [
+          36.855,
+          86.163
+        ],
+        [
+          44.737,
+          84.109
+        ],
+        [
+          46.322,
+          87.036
+        ],
+        [
+          47.028,
+          86.852
+        ],
+        [
+          96.333,
+          74.0
+        ],
+        [
+          52.167,
+          36.565
+        ],
+        [
+          52.167,
+          -8.833
+        ],
+        [
+          62.417,
+          -8.833
+        ],
+        [
+          62.417,
+          -61.0
+        ],
+        [
+          19.167,
+          -61.0
+        ],
+        [
+          17.5,
+          -51.667
+        ],
+        [
+          -91.167,
+          -51.667
+        ],
+        [
+          -91.167,
+          -29.0
+        ],
+        [
+          -129.417,
+          -29.0
+        ],
+        [
+          -129.417,
+          0.0
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -80.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Line of Building Above (Level 3 Overhang Reference)",
+      "label": null
     }
   ],
   "facts": [
@@ -163,7 +3956,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
-      "cross_refs": ["03-a3:PLAN/A3", "32-s1:GENERAL_NOTES/S1"]
+      "cross_refs": [
+        "03-a3:PLAN/A3",
+        "32-s1:GENERAL_NOTES/S1"
+      ]
     },
     {
       "fact_id": "F-S2-PLAN-002",
@@ -175,13 +3971,15 @@
       "nominal_value": 89.4167,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 299.7,
-      "measured_ft": 89.4093,
-      "residual_in": 0.088,
+      "measured_px": 299.72,
+      "measured_ft": 89.4153,
+      "residual_in": -0.017,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.WP6",
-      "cross_refs": ["06-a6:PLAN/A6"]
+      "cross_refs": [
+        "06-a6:PLAN/A6"
+      ]
     },
     {
       "fact_id": "F-S2-PLAN-003",
@@ -198,7 +3996,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["37-s6", "32-s1:E/S1"]
+      "cross_refs": [
+        "37-s6",
+        "32-s1:E/S1"
+      ]
     },
     {
       "fact_id": "F-S2-PLAN-004",
@@ -215,7 +4016,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["37-s6", "03-a3:PLAN/A3"]
+      "cross_refs": [
+        "37-s6",
+        "03-a3:PLAN/A3"
+      ]
     },
     {
       "fact_id": "F-S2-DETA-001",
@@ -232,7 +4036,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["34-s3:PLAN/S3", "46-s15"]
+      "cross_refs": [
+        "34-s3:PLAN/S3",
+        "46-s15"
+      ]
     }
   ],
   "notes": "Level One Framing & Foundation Plan (33-s2) calibrated at 1/8\" = 1'-0\", capturing drilled belled caissons, 5-sided core retaining walls, and Det. A/S2 Col. C-13."

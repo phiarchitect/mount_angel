@@ -1542,10 +1542,25 @@
     );
   }
 
+  function isPlanPlacement(p) {
+    const planKeys = new Set([
+      "33-s2:PLAN/S2",
+      "03-a3:PLAN/A3",
+      "34-s3:PLAN/S3",
+      "04-a4:PLAN/A4",
+      "35-s4:PLAN/S4",
+      "05-a5:PLAN/A5",
+      "36-s5:PLAN/S5",
+      "07-a7:PLAN/A7",
+    ]);
+    return p && planKeys.has(p.key);
+  }
+
   function getVisibleScriptoriumPlacements() {
     if (scriptoriumState.mode === "off") return [];
     if (scriptoriumState.mode === "all") return scriptoriumPlacements;
     if (scriptoriumState.mode === "hcols") return scriptoriumPlacements.filter(isHColPlacement);
+    if (scriptoriumState.mode === "plans") return scriptoriumPlacements.filter(isPlanPlacement);
     return scriptoriumPlacements.filter(p => p.key === scriptoriumState.activeKey);
   }
 
@@ -3927,7 +3942,7 @@
     if (params.get("poche") && POCHE_PALETTE[params.get("poche")]) {
       sec.pocheTone = params.get("poche");
     }
-    if (scriptoriumState.mode !== "hcols" && scriptoriumState.mode !== "active") {
+    if (scriptoriumState.mode !== "hcols" && scriptoriumState.mode !== "plans" && scriptoriumState.mode !== "active") {
       applyPreset(initialCam);
     }
 
@@ -4514,6 +4529,18 @@
       syncSectionUi();
       document.getElementById("camTitle").textContent = "H-Columns & Corner Piers (45-s14 + 06-a6 Jambs)";
       document.getElementById("camDesc").textContent = "21 H-Column cuts across Roof, L3, L2, L1 + F/S14 Spine + 1/A6–3/A6 Brick Jambs";
+    } else if (mode === "plans") {
+      cam.target = [-8.0, 5.0, -2.0];
+      cam.dist = 78.0;
+      cam.yaw = 0.85;
+      cam.pitch = 0.42;
+      cam.ortho = false;
+      cam.shiftX = 0.0;
+      cam.shiftY = 0.0;
+      sec.mode = "off";
+      syncSectionUi();
+      document.getElementById("camTitle").textContent = "Stacked Floor, Framing & Roof Plans (S2–S5 & A3–A7)";
+      document.getElementById("camDesc").textContent = "8 full building plans aligned plumb on WP #3 from Level 1 Foundation (-28'-10\") to Roof (+16'-7\")";
     }
     rebuildScriptorium3DGeometry();
     syncScriptoriumUi();
@@ -4602,6 +4629,8 @@
         setScriptoriumMode("all");
       } else if (reqDetails === "hcols") {
         setScriptoriumMode("hcols");
+      } else if (reqDetails === "plans") {
+        setScriptoriumMode("plans");
       } else if (reqDetail) {
         focusScriptoriumDetail(reqDetail, false);
       }
