@@ -413,7 +413,7 @@
       "status": "traced",
       "sheet_file": "drawings/sheets/03-a3.json",
       "detail_count": 5,
-      "primitive_count": 7,
+      "primitive_count": 90,
       "fact_count": 6,
       "viewports": [
         {
@@ -436,7 +436,7 @@
             621.8,
             419.5
           ],
-          "rot_deg": -0.12,
+          "rot_deg": 0.12,
           "anchor": {
             "plane": "XY",
             "elevation_ft": -28.5,
@@ -446,7 +446,30 @@
             "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              0.0,
+              0.0,
+              -28.5
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": {
+              "mode": "z",
+              "pos_m": -8.2,
+              "flip": false
+            },
+            "placement_note": "Level 1 Subterranean Stacks & Retaining Core (+100'-0\" datum) anchored on WP #3 (0, 0)"
+          }
         },
         {
           "detail_id": "BOND/A3",
@@ -464,7 +487,10 @@
           "px_per_ft_x": 13.5,
           "px_per_ft_y": 13.5,
           "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "origin_px": [
+            84.0,
+            682.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
@@ -473,7 +499,7 @@
           "parent_refs": [
             "PLAN/A3"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "2/A3",
@@ -518,7 +544,10 @@
           "px_per_ft_x": 27.0,
           "px_per_ft_y": 27.0,
           "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "origin_px": [
+            706.0,
+            680.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
@@ -527,7 +556,7 @@
           "parent_refs": [
             "PLAN/A3"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "NOTES/A3",
@@ -571,7 +600,7 @@
       "status": "traced",
       "sheet_file": "drawings/sheets/04-a4.json",
       "detail_count": 2,
-      "primitive_count": 8,
+      "primitive_count": 176,
       "fact_count": 6,
       "viewports": [
         {
@@ -594,7 +623,7 @@
             622.2,
             420.5
           ],
-          "rot_deg": -0.1,
+          "rot_deg": 0.1,
           "anchor": {
             "plane": "XY",
             "elevation_ft": -14.0,
@@ -604,7 +633,30 @@
             "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              0.0,
+              0.0,
+              -14.0
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": {
+              "mode": "z",
+              "pos_m": -3.8,
+              "flip": false
+            },
+            "placement_note": "Level 2 Mezzanine, Enclosed Carrels & Mechanical Plan (+114'-6\" datum) anchored on WP #3 (0, 0)"
+          }
         },
         {
           "detail_id": "NOTES/A4",
@@ -648,7 +700,7 @@
       "status": "traced",
       "sheet_file": "drawings/sheets/05-a5.json",
       "detail_count": 2,
-      "primitive_count": 8,
+      "primitive_count": 219,
       "fact_count": 8,
       "viewports": [
         {
@@ -748,7 +800,7 @@
       "status": "traced",
       "sheet_file": "drawings/sheets/06-a6.json",
       "detail_count": 5,
-      "primitive_count": 7,
+      "primitive_count": 84,
       "fact_count": 6,
       "viewports": [
         {
@@ -764,14 +816,14 @@
           ],
           "scale_label": "1/4\" = 1'-0\"",
           "scale_ratio": 48.0,
-          "px_per_ft_x": 6.66,
-          "px_per_ft_y": 6.66,
+          "px_per_ft_x": 6.7271,
+          "px_per_ft_y": 6.7271,
           "scale_source": "calibrated",
           "origin_px": [
-            681.0,
-            682.5
+            692.86,
+            693.37
           ],
-          "rot_deg": 0.0,
+          "rot_deg": 0.321,
           "anchor": {
             "plane": "XY",
             "elevation_ft": 0.0,
@@ -779,7 +831,30 @@
             "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              0.0,
+              0.0,
+              0.25
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": {
+              "mode": "z",
+              "pos_m": 1.2,
+              "flip": false
+            },
+            "placement_note": "Basic Plan Layout (Polycentric WPs & Radial Grid @ +128'-6\" datum) anchored on WP #3 (0, 0)"
+          }
         },
         {
           "detail_id": "1/A6",
@@ -797,8 +872,11 @@
           "px_per_ft_x": 40.5,
           "px_per_ft_y": 40.5,
           "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
-          "rot_deg": 0.0,
+          "origin_px": [
+            116.0,
+            44.0
+          ],
+          "rot_deg": -27.0,
           "anchor": {
             "plane": "XY",
             "subject": "West Brick Jamb Courser & Anchor Plate @ WP #4"
@@ -806,7 +884,7 @@
           "parent_refs": [
             "PLAN/A6"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "2/A6",
@@ -824,8 +902,11 @@
           "px_per_ft_x": 40.5,
           "px_per_ft_y": 40.5,
           "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
-          "rot_deg": 0.0,
+          "origin_px": [
+            274.0,
+            34.0
+          ],
+          "rot_deg": 38.0,
           "anchor": {
             "plane": "XY",
             "subject": "East Brick Return & Saw-Cut Bricks @ WP #5/#6/#8"
@@ -833,7 +914,7 @@
           "parent_refs": [
             "PLAN/A6"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "3/A6",
@@ -851,8 +932,11 @@
           "px_per_ft_x": 40.5,
           "px_per_ft_y": 40.5,
           "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
-          "rot_deg": 0.0,
+          "origin_px": [
+            428.0,
+            48.0
+          ],
+          "rot_deg": -14.0,
           "anchor": {
             "plane": "XY",
             "subject": "Obtuse Angle Mortar Fill & Rough Concrete Jamb @ Level 2"
@@ -860,7 +944,7 @@
           "parent_refs": [
             "PLAN/A6"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "NOTES/A6",

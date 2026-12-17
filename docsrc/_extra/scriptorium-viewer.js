@@ -8,6 +8,50 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const STORAGE_KEY = "ma_scriptorium_reviews_v1";
 
+  const KIND_GROUPS = [
+    {
+      id: "walls",
+      label: "Walls & Cols",
+      color: "#dc2626",
+      kinds: ["structural_wall", "h_column", "column_round", "assembly_zone"],
+    },
+    {
+      id: "partitions",
+      label: "Partitions & Cores",
+      color: "#ea580c",
+      kinds: ["interior_partition"],
+    },
+    {
+      id: "glazing",
+      label: "Glazing & Millwork",
+      color: "#0891b2",
+      kinds: ["curtain_glazing", "window_opening", "stair_flight", "millwork_outline", "roof_outline"],
+    },
+    {
+      id: "guidelines",
+      label: "Guidelines & Grids",
+      color: "#0284c7",
+      kinds: ["grid_line", "datum_line", "regulating_ray", "construction_arc"],
+    },
+    {
+      id: "wps",
+      label: "Working Points",
+      color: "#f59e0b",
+      kinds: ["working_point"],
+    },
+    {
+      id: "sections",
+      label: "Section Cuts",
+      color: "#dc2626",
+      kinds: ["section_cut"],
+    },
+  ];
+
+  const KIND_TO_GROUP = {};
+  KIND_GROUPS.forEach((grp) => {
+    grp.kinds.forEach((k) => { KIND_TO_GROUP[k] = grp.id; });
+  });
+
   const state = {
     bundle: null,
     filteredSheets: [],
@@ -18,12 +62,14 @@
     searchQuery: "",
     activeTab: "vectors",
     scanOpacity: 0.85,
+    lastNonZeroScanOpacity: 0.85,
     vecOpacity: 0.95,
     showBoxes: true,
     showFills: true,
     showGrid: true,
     showOrigin: true,
     visibleMaterials: new Set(),
+    visibleKindGroups: new Set(KIND_GROUPS.map((g) => g.id)),
     hoveredPrimId: null,
     selectedPrimId: null,
     panZoom: { scale: 1, tx: 0, ty: 0 },
@@ -149,6 +195,93 @@
       chip.append(chk, sw, document.createTextNode(st.label));
       bar.appendChild(chip);
     });
+  }
+
+  function renderKindBar() {
+    const bar = document.getElementById("kindFilterBar");
+    if (!bar) return;
+    bar.innerHTML = "";
+    const lbl = document.createElement("span");
+    lbl.className = "sv-kind-label";
+    lbl.textContent = "CAD Layers:";
+    bar.appendChild(lbl);
+
+    KIND_GROUPS.forEach((grp) => {
+      const chip = document.createElement("label");
+      chip.className = "sv-mat-chip";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = state.visibleKindGroups.has(grp.id);
+      chk.addEventListener("change", () => {
+        if (chk.checked) state.visibleKindGroups.add(grp.id);
+        else state.visibleKindGroups.delete(grp.id);
+        renderStage();
+      });
+      const sw = document.createElement("span");
+      sw.className = "sv-swatch";
+      sw.style.background = grp.color;
+      sw.style.border = `1px solid ${grp.color}`;
+      chip.append(chk, sw, document.createTextNode(grp.label));
+      bar.appendChild(chip);
+    });
+  }
+
+  function resolvePrimCadStyle(prim, matStyles) {
+    const kind = prim.kind || "";
+    const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : null;
+    if (kind === "grid_line" || kind === "datum_line") {
+      return { stroke: "#0284c7", fill: "#0284c7", widthMul: 0.78, dash: "6,4", fillOp: 0, bubble: true };
+    }
+    if (kind === "regulating_ray") {
+      return { stroke: "#16a34a", fill: "#16a34a", widthMul: 0.85, dash: "8,4", fillOp: 0, bubble: true };
+    }
+    if (kind === "construction_arc") {
+      return { stroke: "#0ea5e9", fill: "#0ea5e9", widthMul: 0.75, dash: "4,4", fillOp: 0, bubble: false };
+    }
+    if (kind === "section_cut") {
+      return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.35, dash: "10,4,2,4", fillOp: 0, bubble: true };
+    }
+    if (kind === "working_point") {
+      return { stroke: "#b45309", fill: "#f59e0b", widthMul: 1.0, dash: null, fillOp: 0.28, bubble: false };
+    }
+    if (matKey) {
+      const st = matStyles[matKey];
+      const isHeavy = ["structural_wall", "h_column", "column_round", "assembly_zone"].includes(kind);
+      return { stroke: st.stroke, fill: st.fill, widthMul: isHeavy ? 1.2 : 0.9, dash: null, fillOp: isHeavy ? 0.28 : 0.20, bubble: false };
+    }
+    const fallback = {
+      structural_wall: "#dc2626",
+      h_column: "#dc2626",
+      column_round: "#dc2626",
+      interior_partition: "#ea580c",
+      curtain_glazing: "#0891b2",
+      window_opening: "#0891b2",
+      stair_flight: "#9333ea",
+      millwork_outline: "#9333ea",
+    }[kind] || "#e11d48";
+    return { stroke: fallback, fill: fallback, widthMul: 1.0, dash: null, fillOp: 0.16, bubble: false };
+  }
+
+  function setScanOpacity(val) {
+    const clamped = Math.max(0, Math.min(1, val));
+    if (clamped > 0.01) state.lastNonZeroScanOpacity = clamped;
+    state.scanOpacity = clamped;
+    const pct = Math.round(clamped * 100);
+    const slider = document.getElementById("scanOpacitySlider");
+    if (slider) slider.value = String(pct);
+    const valLbl = document.getElementById("scanOpacityVal");
+    if (valLbl) valLbl.textContent = `${pct}%`;
+    const pvBtn = document.getElementById("pureVectorBtn");
+    if (pvBtn) pvBtn.classList.toggle("active", pct === 0);
+  }
+
+  function togglePureVector() {
+    if (state.scanOpacity <= 0.01) {
+      setScanOpacity(state.lastNonZeroScanOpacity || 0.85);
+    } else {
+      setScanOpacity(0);
+    }
+    renderStage();
   }
 
   function renderSidebarTree() {
@@ -372,36 +505,88 @@
       if (state.viewMode === "detail" && focusDet && det.detail_id !== focusDet.detail_id) return;
       const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : "datum";
       if (!state.visibleMaterials.has(matKey)) return;
+      const grpKey = KIND_TO_GROUP[prim.kind] || "walls";
+      if (!state.visibleKindGroups.has(grpKey)) return;
 
       const pts = (prim.points_ft || []).map((pt) => ftToSheetPx(pt, det)).filter(Boolean);
-      if (pts.length < 2) return;
+      if (pts.length === 0) return;
 
-      const st = matStyles[matKey];
-      const strokeC = st ? st.stroke : (prim.kind === "regulating_ray" ? "#16a34a" : "#e11d48");
-      const fillC = (st && prim.closed && state.showFills) ? st.fill : "none";
-      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      const cad = resolvePrimCadStyle(prim, matStyles);
       const isHi = prim.id === state.hoveredPrimId || prim.id === state.selectedPrimId;
-
-      const shape = svgEl(prim.closed ? "polygon" : "polyline", {
-        points: ptsAttr,
-        fill: fillC,
-        "fill-opacity": (prim.closed && state.showFills) ? "0.28" : "0",
-        stroke: strokeC,
-        "stroke-width": sw,
-        class: `sv-vec-shape ${isHi ? "is-selected" : ""}`,
-      });
-      shape.dataset.primId = prim.id;
-      shape.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
-      shape.addEventListener("mouseleave", () => setHoveredPrim(null));
-      shape.addEventListener("click", (ev) => {
+      const baseSw = state.viewMode === "detail" ? Math.max(0.6, vb.w * 0.0055) : 1.6;
+      const handleSelect = (ev) => {
         ev.stopPropagation();
         state.selectedPrimId = prim.id;
         if (state.activeDetailId !== prim.detail_id) state.activeDetailId = prim.detail_id;
         state.activeTab = "vectors";
         renderAllPanels();
         renderStage();
-      });
+      };
+
+      if (prim.kind === "working_point") {
+        const [wx, wy] = pts[0];
+        const rWp = state.viewMode === "detail" ? Math.max(1.2, vb.w * 0.012) : 5;
+        const arm = rWp * 1.8;
+        const grp = svgEl("g", { class: `sv-vec-shape ${isHi ? "is-selected" : ""}` });
+        grp.dataset.primId = prim.id;
+        grp.appendChild(svgEl("circle", {
+          cx: wx, cy: wy, r: rWp,
+          fill: cad.fill, "fill-opacity": "0.28",
+          stroke: cad.stroke, "stroke-width": Math.max(0.4, baseSw * 0.9),
+        }));
+        grp.appendChild(svgEl("line", { x1: wx - arm, y1: wy, x2: wx + arm, y2: wy, stroke: cad.stroke, "stroke-width": Math.max(0.35, baseSw * 0.8) }));
+        grp.appendChild(svgEl("line", { x1: wx, y1: wy - arm, x2: wx, y2: wy + arm, stroke: cad.stroke, "stroke-width": Math.max(0.35, baseSw * 0.8) }));
+        if (prim.label) {
+          const t = svgEl("text", {
+            x: wx + arm + rWp * 0.5, y: wy - rWp * 0.4,
+            fill: "#92400e", "font-family": "monospace",
+            "font-size": state.viewMode === "detail" ? Math.max(3, vb.w * 0.018) : 9.5,
+            "font-weight": "700",
+          });
+          t.textContent = prim.label;
+          grp.appendChild(t);
+        }
+        grp.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
+        grp.addEventListener("mouseleave", () => setHoveredPrim(null));
+        grp.addEventListener("click", handleSelect);
+        vecLayer.appendChild(grp);
+        return;
+      }
+
+      if (pts.length < 2) return;
+      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      const shapeAttrs = {
+        points: ptsAttr,
+        fill: (prim.closed && state.showFills) ? cad.fill : "none",
+        "fill-opacity": (prim.closed && state.showFills) ? String(cad.fillOp) : "0",
+        stroke: cad.stroke,
+        "stroke-width": (baseSw * cad.widthMul).toFixed(2),
+        class: `sv-vec-shape ${isHi ? "is-selected" : ""}`,
+      };
+      if (cad.dash) shapeAttrs["stroke-dasharray"] = cad.dash;
+
+      const shape = svgEl(prim.closed ? "polygon" : "polyline", shapeAttrs);
+      shape.dataset.primId = prim.id;
+      shape.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
+      shape.addEventListener("mouseleave", () => setHoveredPrim(null));
+      shape.addEventListener("click", handleSelect);
       vecLayer.appendChild(shape);
+
+      if (prim.label && cad.bubble) {
+        const [bx, by] = pts[0];
+        const rB = state.viewMode === "detail" ? Math.max(2.5, vb.w * 0.018) : (prim.kind === "section_cut" ? 10.5 : 9);
+        const fSz = state.viewMode === "detail" ? Math.max(2.8, vb.w * 0.016) : 9;
+        vecLayer.appendChild(svgEl("circle", {
+          cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
+          stroke: cad.stroke, "stroke-width": Math.max(0.4, baseSw * 0.9),
+        }));
+        const bTxt = svgEl("text", {
+          x: bx, y: by + fSz * 0.35, fill: cad.stroke,
+          "font-family": "monospace", "font-size": fSz, "font-weight": "700", "text-anchor": "middle",
+        });
+        bTxt.textContent = prim.label;
+        vecLayer.appendChild(bTxt);
+      }
     });
 
     // 4. Origin Crosshairs
@@ -856,9 +1041,11 @@
       resetPanZoom();
     });
 
+    const pvBtn = document.getElementById("pureVectorBtn");
+    if (pvBtn) pvBtn.addEventListener("click", () => togglePureVector());
+
     document.getElementById("scanOpacitySlider").addEventListener("input", (ev) => {
-      state.scanOpacity = Number(ev.target.value) / 100;
-      document.getElementById("scanOpacityVal").textContent = `${ev.target.value}%`;
+      setScanOpacity(Number(ev.target.value) / 100);
       renderStage();
     });
 
@@ -898,6 +1085,8 @@
         renderStage();
       } else if (ev.key === "f") {
         resetPanZoom();
+      } else if (ev.key === "v" || ev.key === "V") {
+        togglePureVector();
       }
     });
   }
@@ -921,6 +1110,7 @@
 
     applyFilterList();
     renderMaterialBar();
+    renderKindBar();
     setupInteractions();
     renderAllPanels();
     renderStage();

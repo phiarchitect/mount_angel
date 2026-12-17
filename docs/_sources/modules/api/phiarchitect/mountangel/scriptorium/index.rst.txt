@@ -52,6 +52,7 @@ Functions
    phiarchitect.mountangel.scriptorium.save_sheet_record
    phiarchitect.mountangel.scriptorium.verify_dimension_fact
    phiarchitect.mountangel.scriptorium.validate_sheet_record
+   phiarchitect.mountangel.scriptorium.resolve_primitive_style
    phiarchitect.mountangel.scriptorium.render_sheet_segmentation_svg
    phiarchitect.mountangel.scriptorium.render_detail_proof_svg
    phiarchitect.mountangel.scriptorium.export_fabrica_parameters
@@ -277,6 +278,12 @@ Module Contents
 
 
 
+   .. py:attribute:: label
+      :type:  str | None
+      :value: None
+
+
+
    .. py:method:: to_dict() -> dict[str, Any]
 
       Serialize semantic vector primitive to a JSON-safe dictionary.
@@ -489,6 +496,11 @@ Module Contents
 .. py:function:: validate_sheet_record(record: dict[str, Any], repo_root: pathlib.Path | None = None, tolerance_in: float = 2.0) -> list[str]
 
    Validate sheet schema, image path, detail scales, fabrica tags, and dimension residuals.
+
+
+.. py:function:: resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]
+
+   Return consistent CAD stroke, fill, dash, width, and bubble style for a primitive.
 
 
 .. py:function:: render_sheet_segmentation_svg(record: dict[str, Any], image_href: str | None = None) -> str

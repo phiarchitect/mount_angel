@@ -219,6 +219,7 @@ class SemanticPrimitive:
     fabrica_material_id: str | None = None
     ingetrazo_layer: str | None = None
     notes: str = ""
+    label: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize semantic vector primitive to a JSON-safe dictionary."""
@@ -238,6 +239,7 @@ class SemanticPrimitive:
             fabrica_material_id=data.get("fabrica_material_id"),
             ingetrazo_layer=data.get("ingetrazo_layer"),
             notes=str(data.get("notes", "")),
+            label=str(data["label"]) if data.get("label") is not None else None,
         )
 
 
@@ -545,6 +547,210 @@ def _ft_to_px_pt(pt_ft: list[float], detail: dict[str, Any]) -> tuple[float, flo
     return float(origin[0]) + rx * float(px_x), float(origin[1]) - ry * float(px_y)
 
 
+def resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]:
+    """Return consistent CAD stroke, fill, dash, width, and bubble style for a primitive."""
+    kind = str(prim.get("kind") or "")
+    mat_id = str(prim.get("fabrica_material_id") or "")
+    mat_style = FABRICA_MATERIAL_STYLES.get(mat_id)
+    if kind in {"grid_line", "datum_line"}:
+        return {
+            "stroke": "#0284c7",
+            "fill": "#0284c7",
+            "stroke_width": 1.2,
+            "dasharray": "6,4",
+            "fill_opacity": 0.0,
+            "bubble": True,
+        }
+    if kind == "regulating_ray":
+        return {
+            "stroke": "#16a34a",
+            "fill": "#16a34a",
+            "stroke_width": 1.3,
+            "dasharray": "8,4",
+            "fill_opacity": 0.0,
+            "bubble": True,
+        }
+    if kind == "construction_arc":
+        return {
+            "stroke": "#0ea5e9",
+            "fill": "#0ea5e9",
+            "stroke_width": 1.15,
+            "dasharray": "4,4",
+            "fill_opacity": 0.0,
+            "bubble": False,
+        }
+    if kind == "section_cut":
+        return {
+            "stroke": "#dc2626",
+            "fill": "#dc2626",
+            "stroke_width": 2.1,
+            "dasharray": "10,4,2,4",
+            "fill_opacity": 0.0,
+            "bubble": True,
+        }
+    if kind == "working_point":
+        return {
+            "stroke": "#b45309",
+            "fill": "#f59e0b",
+            "stroke_width": 1.6,
+            "dasharray": None,
+            "fill_opacity": 0.9,
+            "bubble": False,
+        }
+    if mat_style:
+        stroke_w = 2.0 if kind in {"structural_wall", "h_column", "column_round", "assembly_zone"} else 1.4
+        fill_op = 0.28 if kind in {"structural_wall", "h_column", "column_round", "assembly_zone"} else 0.20
+        return {
+            "stroke": mat_style["stroke"],
+            "fill": mat_style["fill"],
+            "stroke_width": stroke_w,
+            "dasharray": None,
+            "fill_opacity": fill_op,
+            "bubble": False,
+        }
+    fallback_stroke = {
+        "structural_wall": "#dc2626",
+        "h_column": "#dc2626",
+        "column_round": "#dc2626",
+        "interior_partition": "#ea580c",
+        "curtain_glazing": "#0891b2",
+        "window_opening": "#0891b2",
+        "stair_flight": "#9333ea",
+        "millwork_outline": "#9333ea",
+    }.get(kind, "#e11d48")
+    return {
+        "stroke": fallback_stroke,
+        "fill": fallback_stroke,
+        "stroke_width": 1.6,
+        "dasharray": None,
+        "fill_opacity": 0.16,
+        "bubble": False,
+    }
+
+
+def _render_primitive_svg_elements(
+    parent: ET.Element,
+    prim: dict[str, Any],
+    valid_pts: list[tuple[float, float]],
+    *,
+    width_scale: float = 1.0,
+) -> None:
+    """Append CAD-styled SVG elements (shapes, markers, and callout bubbles) for a primitive."""
+    kind = str(prim.get("kind") or "")
+    style = resolve_primitive_style(prim)
+    stroke_c = style["stroke"]
+    fill_c = style["fill"]
+    label_txt = prim.get("label")
+
+    if kind == "working_point" and valid_pts:
+        wx, wy = valid_pts[0]
+        r = 5.0 * width_scale
+        arm = 9.0 * width_scale
+        grp = ET.SubElement(parent, "g", {"id": str(prim["id"])})
+        ET.SubElement(
+            grp,
+            "circle",
+            {
+                "cx": f"{wx:.1f}",
+                "cy": f"{wy:.1f}",
+                "r": f"{r:.1f}",
+                "fill": fill_c,
+                "fill-opacity": "0.25",
+                "stroke": stroke_c,
+                "stroke-width": f"{1.6 * width_scale:.2f}",
+            },
+        )
+        ET.SubElement(
+            grp,
+            "line",
+            {
+                "x1": f"{wx - arm:.1f}",
+                "y1": f"{wy:.1f}",
+                "x2": f"{wx + arm:.1f}",
+                "y2": f"{wy:.1f}",
+                "stroke": stroke_c,
+                "stroke-width": f"{1.4 * width_scale:.2f}",
+            },
+        )
+        ET.SubElement(
+            grp,
+            "line",
+            {
+                "x1": f"{wx:.1f}",
+                "y1": f"{wy - arm:.1f}",
+                "x2": f"{wx:.1f}",
+                "y2": f"{wy + arm:.1f}",
+                "stroke": stroke_c,
+                "stroke-width": f"{1.4 * width_scale:.2f}",
+            },
+        )
+        if label_txt:
+            t_el = ET.SubElement(
+                grp,
+                "text",
+                {
+                    "x": f"{wx + arm + 3:.1f}",
+                    "y": f"{wy - 3:.1f}",
+                    "fill": "#78350f",
+                    "font-family": "monospace",
+                    "font-size": f"{9.5 * width_scale:.1f}",
+                    "font-weight": "700",
+                },
+            )
+            t_el.text = str(label_txt)
+        return
+
+    if len(valid_pts) < 2:
+        return
+
+    pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in valid_pts)
+    closed = bool(prim.get("closed"))
+    tag = "polygon" if closed else "polyline"
+    attrs = {
+        "id": str(prim["id"]),
+        "points": pts_attr,
+        "fill": fill_c if closed else "none",
+        "fill-opacity": f"{style['fill_opacity']:.2f}" if closed else "0",
+        "stroke": stroke_c,
+        "stroke-width": f"{style['stroke_width'] * width_scale:.2f}",
+        "stroke-opacity": "0.92",
+    }
+    if style["dasharray"]:
+        attrs["stroke-dasharray"] = style["dasharray"]
+    ET.SubElement(parent, tag, attrs)
+
+    if label_txt and style["bubble"]:
+        bx, by = valid_pts[0]
+        r_b = (10.5 if kind == "section_cut" else 9.0) * width_scale
+        ET.SubElement(
+            parent,
+            "circle",
+            {
+                "cx": f"{bx:.1f}",
+                "cy": f"{by:.1f}",
+                "r": f"{r_b:.1f}",
+                "fill": "#ffffff",
+                "fill-opacity": "0.92",
+                "stroke": stroke_c,
+                "stroke-width": f"{1.6 * width_scale:.2f}",
+            },
+        )
+        t_el = ET.SubElement(
+            parent,
+            "text",
+            {
+                "x": f"{bx:.1f}",
+                "y": f"{by + 3.2 * width_scale:.1f}",
+                "fill": stroke_c,
+                "font-family": "monospace",
+                "font-size": f"{9.0 * width_scale:.1f}",
+                "font-weight": "700",
+                "text-anchor": "middle",
+            },
+        )
+        t_el.text = str(label_txt)
+
+
 def render_sheet_segmentation_svg(
     record: dict[str, Any],
     image_href: str | None = None,
@@ -659,34 +865,9 @@ def render_sheet_segmentation_svg(
             continue
         px_pts = [_ft_to_px_pt(pt, detail) for pt in prim.get("points_ft", [])]
         valid_pts = [pt for pt in px_pts if pt is not None]
-        if len(valid_pts) < 2:
+        if not valid_pts:
             continue
-        pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in valid_pts)
-        closed = bool(prim.get("closed"))
-        tag = "polygon" if closed else "polyline"
-        mat_id = str(prim.get("fabrica_material_id") or "")
-        style = FABRICA_MATERIAL_STYLES.get(mat_id)
-        if style:
-            stroke_c = style["stroke"]
-            fill_c = style["fill"] if closed else "none"
-            fill_op = "0.24" if closed else "0"
-        else:
-            stroke_c = "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
-            fill_c = "none"
-            fill_op = "0"
-        ET.SubElement(
-            layer_vecs,
-            tag,
-            {
-                "id": str(prim["id"]),
-                "points": pts_attr,
-                "fill": fill_c,
-                "fill-opacity": fill_op,
-                "stroke": stroke_c,
-                "stroke-width": "1.6",
-                "stroke-opacity": "0.9",
-            },
-        )
+        _render_primitive_svg_elements(layer_vecs, prim, valid_pts, width_scale=1.0)
 
     ET.indent(svg, space="  ")
     return ET.tostring(svg, encoding="unicode")
@@ -920,7 +1101,7 @@ def render_detail_proof_svg(
             continue
         px_pts = [_ft_to_px_pt(pt, detail) for pt in prim.get("points_ft", [])]
         valid_pts = [pt for pt in px_pts if pt is not None]
-        if len(valid_pts) < 2:
+        if not valid_pts:
             continue
 
         mat_id = str(prim.get("fabrica_material_id") or "")
@@ -931,31 +1112,7 @@ def render_detail_proof_svg(
                 used_materials.append(layer_key)
 
         z_pts = [(pad_l + (px - x0) * zoom, pad_t + (py - y0) * zoom) for px, py in valid_pts]
-        pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in z_pts)
-        closed = bool(prim.get("closed"))
-        tag = "polygon" if closed else "polyline"
-        style = FABRICA_MATERIAL_STYLES.get(mat_id)
-        if style:
-            stroke_c = style["stroke"]
-            fill_c = style["fill"] if closed else "none"
-            fill_op = "0.28" if closed else "0"
-        else:
-            stroke_c = "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
-            fill_c = "none"
-            fill_op = "0"
-        ET.SubElement(
-            mat_groups[layer_key],
-            tag,
-            {
-                "id": str(prim["id"]),
-                "points": pts_attr,
-                "fill": fill_c,
-                "fill-opacity": fill_op,
-                "stroke": stroke_c,
-                "stroke-width": "2.2",
-                "stroke-opacity": "0.95",
-            },
-        )
+        _render_primitive_svg_elements(mat_groups[layer_key], prim, z_pts, width_scale=1.25)
 
     legend_y = pad_t + zh + 28
     lx = float(pad_l)

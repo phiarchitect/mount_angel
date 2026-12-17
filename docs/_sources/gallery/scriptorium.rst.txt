@@ -18,7 +18,10 @@ All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have be
    :hidden:
    :maxdepth: 1
 
+   scriptorium/03-a3
+   scriptorium/04-a4
    scriptorium/05-a5
+   scriptorium/06-a6
    scriptorium/13-a13
    scriptorium/18-a18
    scriptorium/21-a21
@@ -30,7 +33,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 299 (76 calibrated)
-- **Constructive Vector Primitives:** 351
+- **Constructive Vector Primitives:** 890
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -38,8 +41,8 @@ Audit & Extraction Summary
 Atomic Detail & 4× Vector Coverage
 ----------------------------------
 
-- **Atomic Sheets:** 27 / 47 (71 zoomed 4× detail proofs rendered)
-- **Completed 4× Atomic Detail Pages:** :doc:`05-a5 <scriptorium/05-a5>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
+- **Atomic Sheets:** 27 / 47 (83 zoomed 4× detail proofs rendered)
+- **Completed 4× Atomic Detail Pages:** :doc:`03-a3 <scriptorium/03-a3>`, :doc:`04-a4 <scriptorium/04-a4>`, :doc:`05-a5 <scriptorium/05-a5>`, :doc:`06-a6 <scriptorium/06-a6>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
 - **Stage 2 Grouped-Strip Queue (20 sheets):** ``02-a2``, ``07-a7``, ``11-a11``, ``12-a12``, ``13-a13``, ``15-a15``, ``19-a19``, ``20-a20``, ``23-a23``, ``24-a24``, ``27-a26``, ``38-s7``, ``39-s8``, ``40-s9``, ``41-s10``, ``42-s11``, ``43-s12``, ``44-s13``, ``46-s15``, ``47-s16``
 
 Model Reconciliation Queue
@@ -73,24 +76,24 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/03-a3_proof.png
       :alt: Sheet 03-a3 — FLOOR PLAN LEVEL #1 (5 viewports, 6 facts)
 
-      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **7 vectors** · **6 facts**
+      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **90 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/03-a3>`
 
    .. figure:: /_static/scriptorium/proofs/04-a4_proof.png
       :alt: Sheet 04-a4 — FLOOR PLAN LEVEL TWO (2 viewports, 6 facts)
 
-      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **8 vectors** · **6 facts**
+      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **176 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/04-a4>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/05-a5_proof.png
       :alt: Sheet 05-a5 — FLOOR PLAN LEVEL #3 (2 viewports, 8 facts)
 
-      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **8 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/05-a5>`
+      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **219 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/05-a5>`
 
    .. figure:: /_static/scriptorium/proofs/06-a6_proof.png
       :alt: Sheet 06-a6 — BASIC PLAN LAYOUT (5 viewports, 6 facts)
 
-      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **7 vectors** · **6 facts**
+      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **84 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/06-a6>`
 
 .. container:: ma-pair-grid
 

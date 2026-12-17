@@ -11,6 +11,7 @@ from phiarchitect.mountangel.scriptorium import (
     DEFAULT_PX_PER_PAPER_IN,
     FABRICA_CORE_MATERIAL_IDS,
     FABRICA_MATERIAL_STYLES,
+    SemanticPrimitive,
     detail_slug,
     export_fabrica_parameters,
     parse_arch_scale,
@@ -343,3 +344,46 @@ def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
     for p in placements["placements"]:
         assert len(p["quad_corners_m"]) == 4
         assert p["crop_url"] is None or (REPO_ROOT / "docsrc" / p["crop_url"]).exists()
+
+
+def test_semantic_primitive_label_and_working_point_svg() -> None:
+    """SemanticPrimitive preserves label and renders 1-pt working_point + ray bubbles in SVG."""
+    wp = SemanticPrimitive(
+        id="wp-test",
+        detail_id="PLAN/A5",
+        kind="working_point",
+        points_ft=[[0.0, 0.0]],
+        label="WP3",
+    )
+    wp2 = SemanticPrimitive.from_dict(wp.to_dict())
+    assert wp2.label == "WP3"
+
+    r05 = json.loads((SHEETS_DIR / "05-a5.json").read_text(encoding="utf-8"))
+    svg_text = render_sheet_segmentation_svg(r05)
+    assert "WP3" in svg_text
+    assert ">A<" in svg_text or "A</text>" in svg_text
+    assert "A-A" in svg_text
+
+
+def test_core_floor_plans_rich_vector_capture_and_3d_placements() -> None:
+    """All 4 core floor plans (06-a6, 05-a5, 04-a4, 03-a3) carry full CAD traces & 3D anchors."""
+    expected_min = {
+        "06-a6": 70,
+        "05-a5": 180,
+        "04-a4": 150,
+        "03-a3": 75,
+    }
+    for sid, min_count in expected_min.items():
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        assert len(rec["primitives"]) >= min_count, f"{sid} too few primitives"
+        kinds = {p["kind"] for p in rec["primitives"]}
+        assert "column_round" in kinds
+        assert "working_point" in kinds
+        assert "regulating_ray" in kinds
+
+    placements = json.loads(
+        (REPO_ROOT / "docsrc" / "_static" / "scriptorium" / "placements_3d.json").read_text(encoding="utf-8")
+    )
+    keys = {p["key"] for p in placements["placements"]}
+    for plan_key in ("03-a3:PLAN/A3", "04-a4:PLAN/A4", "05-a5:PLAN/A5", "06-a6:PLAN/A6"):
+        assert plan_key in keys, f"Missing 3D floor plan placement {plan_key}"

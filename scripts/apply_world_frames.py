@@ -47,12 +47,33 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
     x_can_sw = -17.5
 
     specs: dict[tuple[str, str], dict[str, Any]] = {
+        ("03-a3", "PLAN/A3"): {
+            "origin_ft": [0.0, 0.0, -28.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -8.2, "flip": False},
+            "placement_note": "Level 1 Subterranean Stacks & Retaining Core (+100'-0\" datum) anchored on WP #3 (0, 0)",
+        },
+        ("04-a4", "PLAN/A4"): {
+            "origin_ft": [0.0, 0.0, -14.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -3.8, "flip": False},
+            "placement_note": "Level 2 Mezzanine, Enclosed Carrels & Mechanical Plan (+114'-6\" datum) anchored on WP #3 (0, 0)",
+        },
         ("05-a5", "PLAN/A5"): {
             "origin_ft": [0.0, 0.0, 0.15],
             "u_axis": [1.0, 0.0, 0.0],
             "v_axis": [0.0, 1.0, 0.0],
             "section_cut": {"mode": "z", "pos_m": 1.1, "flip": False},
             "placement_note": "Level 3 Master Plan (+128'-6\" datum) anchored on WP #3 (0, 0)",
+        },
+        ("06-a6", "PLAN/A6"): {
+            "origin_ft": [0.0, 0.0, 0.25],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.2, "flip": False},
+            "placement_note": "Basic Plan Layout (Polycentric WPs & Radial Grid @ +128'-6\" datum) anchored on WP #3 (0, 0)",
         },
         ("13-a13", "SEC_AA/A13"): {
             "origin_ft": [-11.1877, 0.0, 0.0],

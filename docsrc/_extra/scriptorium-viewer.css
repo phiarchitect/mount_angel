@@ -369,6 +369,20 @@ body.sv-body {
   font-size: 0.7rem;
 }
 
+.sv-kind-bar {
+  padding: 4px 12px;
+  background: #0b1019;
+}
+
+.sv-kind-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--suite-muted);
+  margin-right: 4px;
+}
+
 .sv-mat-chip {
   display: inline-flex;
   align-items: center;

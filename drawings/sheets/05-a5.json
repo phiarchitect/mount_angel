@@ -91,100 +91,266 @@
   ],
   "primitives": [
     {
-      "id": "V-A5-RAY-A",
+      "id": "a5-001-ray-a",
       "detail_id": "PLAN/A5",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          2.8333,
-          -5.25
+          -118.587,
+          18.358
         ],
         [
-          -89.0417,
-          13.8125
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray A from WP #2 (+2'-10\", -5'-3\") to WP #4 West Jamb (-89'-0 1/2\", +13'-9 3/4\")"
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #3 -> WP #4)",
+      "label": "A"
     },
     {
-      "id": "V-A5-RAY-B",
+      "id": "a5-002-ray-b",
       "detail_id": "PLAN/A5",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.0,
-          0.0
+          -89.807,
+          88.635
         ],
         [
-          -63.5833,
-          59.3333
+          1.612,
+          3.386
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray B from WP #3 (0, 0) to WP #5 (-63'-7\", +59'-4\")"
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3A -> WP #5)",
+      "label": "B"
     },
     {
-      "id": "V-A5-RAY-C",
+      "id": "a5-003-ray-c",
       "detail_id": "PLAN/A5",
       "kind": "regulating_ray",
       "points_ft": [
         [
+          -16.369,
+          112.0
+        ],
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3A -> WP #6/#7)",
+      "label": "C"
+    },
+    {
+      "id": "a5-004-ray-d",
+      "detail_id": "PLAN/A5",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          53.419,
+          112.0
+        ],
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3A -> WP #8/#9)",
+      "label": "D"
+    },
+    {
+      "id": "a5-005-ray-e",
+      "detail_id": "PLAN/A5",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          105.979,
+          80.895
+        ],
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #3A -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "a5-006-wp3",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
+        [
           0.0,
           0.0
-        ],
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "a5-007-wp3a",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "a5-008-wp4",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "a5-009-wp5",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "a5-010-wp6",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
         [
           -14.75,
-          89.4167
+          89.417
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray C from WP #3 (0, 0) to WP #6 (-14'-9\", +89'-5\")"
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
     },
     {
-      "id": "V-A5-RAY-D",
+      "id": "a5-011-wp8",
       "detail_id": "PLAN/A5",
-      "kind": "regulating_ray",
+      "kind": "working_point",
       "points_ft": [
         [
-          0.0,
-          0.0
-        ],
-        [
-          42.5833,
-          89.4167
+          42.583,
+          89.417
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray D from WP #3 (0, 0) through WP #3A to WP #8 (+42'-7\", +89'-5\")"
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
     },
     {
-      "id": "V-A5-RAY-E",
+      "id": "a5-012-wp1",
       "detail_id": "PLAN/A5",
-      "kind": "regulating_ray",
+      "kind": "working_point",
       "points_ft": [
         [
-          2.8333,
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "a5-013-wp2",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
           -5.25
-        ],
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "a5-014-wp10",
+      "detail_id": "PLAN/A5",
+      "kind": "working_point",
+      "points_ft": [
         [
-          96.3333,
+          96.333,
           74.0
         ]
       ],
@@ -192,20 +358,21 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray E from WP #2 (+2'-10\", -5'-3\") to WP #10 East Prow (+96'-4\", +74'-0\")"
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
     },
     {
-      "id": "V-A5-GRID-6",
+      "id": "a5-015-grid-6",
       "detail_id": "PLAN/A5",
       "kind": "grid_line",
       "points_ft": [
         [
-          -129.4167,
+          -135.0,
           0.0
         ],
         [
-          62.4167,
+          68.0,
           0.0
         ]
       ],
@@ -213,20 +380,109 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Grid Line 6 (Y = 0'-0\") through WP #3 from West Wing to East Auditorium"
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 6 (y=0.00')",
+      "label": "6"
     },
     {
-      "id": "V-A5-GRID-1",
+      "id": "a5-016-grid-5",
       "detail_id": "PLAN/A5",
       "kind": "grid_line",
       "points_ft": [
         [
-          -91.1667,
+          -135.0,
+          -8.833
+        ],
+        [
+          68.0,
+          -8.833
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 5 (y=-8.83')",
+      "label": "5"
+    },
+    {
+      "id": "a5-017-grid-4",
+      "detail_id": "PLAN/A5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -21.5
+        ],
+        [
+          68.0,
+          -21.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 4 (y=-21.50')",
+      "label": "4"
+    },
+    {
+      "id": "a5-018-grid-3",
+      "detail_id": "PLAN/A5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -30.5
+        ],
+        [
+          68.0,
+          -30.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 3 (y=-30.50')",
+      "label": "3"
+    },
+    {
+      "id": "a5-019-grid-2",
+      "detail_id": "PLAN/A5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -51.667
+        ],
+        [
+          68.0,
+          -51.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 2 (y=-51.67')",
+      "label": "2"
+    },
+    {
+      "id": "a5-020-grid-1",
+      "detail_id": "PLAN/A5",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
           -61.0
         ],
         [
-          62.4167,
+          68.0,
           -61.0
         ]
       ],
@@ -234,101 +490,7579 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Grid Line 1 (Y = -61'-0\") along South Auditorium / WP #1"
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 1 (y=-61.00')",
+      "label": "1"
     },
     {
-      "id": "V-A5-WELL-RING",
+      "id": "a5-021-sec-aa",
       "detail_id": "PLAN/A5",
-      "kind": "column_arc",
+      "kind": "section_cut",
       "points_ft": [
         [
-          -29.718,
-          9.886
+          -14.0,
+          98.0
         ],
         [
-          -28.567,
-          14.084
-        ],
-        [
-          -26.863,
-          18.088
-        ],
-        [
-          -24.64,
-          21.825
-        ],
-        [
-          -21.946,
-          25.228
-        ],
-        [
-          -18.836,
-          28.234
-        ],
-        [
-          -15.374,
-          30.79
-        ],
-        [
-          -11.622,
-          32.849
-        ],
-        [
-          -7.648,
-          34.374
-        ],
-        [
-          -3.524,
-          35.335
-        ],
-        [
-          0.678,
-          35.713
-        ],
-        [
-          4.883,
-          35.502
-        ],
-        [
-          9.018,
-          34.705
-        ],
-        [
-          13.01,
-          33.337
-        ],
-        [
-          16.787,
-          31.422
-        ],
-        [
-          20.281,
-          28.994
-        ],
-        [
-          23.431,
-          26.096
-        ],
-        [
-          26.18,
-          22.782
-        ],
-        [
-          28.479,
-          19.109
-        ],
-        [
-          30.288,
-          15.143
+          -14.0,
+          -64.0
         ]
       ],
       "closed": false,
-      "thickness_in": 18.0,
-      "material_id": "CONCRETE_ROUND_COLUMN",
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-SEC",
+      "notes": "Section Cut A-A (North-South)",
+      "label": "A-A"
+    },
+    {
+      "id": "a5-022-sec-bb",
+      "detail_id": "PLAN/A5",
+      "kind": "section_cut",
+      "points_ft": [
+        [
+          -134.0,
+          -24.5
+        ],
+        [
+          67.0,
+          -24.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-SEC",
+      "notes": "Section Cut B-B (East-West)",
+      "label": "B-B"
+    },
+    {
+      "id": "a5-023-h-col-1",
+      "detail_id": "PLAN/A5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.82053516496174,
+          55.333099289055056
+        ],
+        [
+          -65.42709439503928,
+          56.036591991412315
+        ],
+        [
+          -63.05191711124424,
+          54.039860725950014
+        ],
+        [
+          -57.89813445534925,
+          59.562804779949815
+        ],
+        [
+          -59.86427298281943,
+          61.624426825714764
+        ],
+        [
+          -59.17516430959211,
+          62.04894599130361
+        ],
+        [
+          -53.71147716117166,
+          56.31992043233669
+        ],
+        [
+          -54.43514354756748,
+          55.629770476746735
+        ],
+        [
+          -57.46440891696087,
+          58.80614903845946
+        ],
+        [
+          -62.270856591068274,
+          53.65541929780785
+        ],
+        [
+          -59.11720266769863,
+          51.00424903266509
+        ],
+        [
+          -59.76069368873587,
+          50.238795372510246
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "R = 32'-0\" circular column ring centered at WP #3A (+1'-7 3/8\", +3'-4 5/8\")"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #1 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "a5-024-h-col-2",
+      "detail_id": "PLAN/A5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.15816902374122,
+          86.7010540086964
+        ],
+        [
+          -18.44454740868075,
+          87.14067415039746
+        ],
+        [
+          -17.708205217543256,
+          83.80832835035885
+        ],
+        [
+          -10.067882525355333,
+          85.0686611709714
+        ],
+        [
+          -10.403535476200847,
+          88.14836364513424
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -8.760533485792868,
+          80.38015629899992
+        ],
+        [
+          -9.7546466050897,
+          80.27180914379075
+        ],
+        [
+          -10.183322719808952,
+          84.20502316079792
+        ],
+        [
+          -17.322284727227135,
+          83.02739382686222
+        ],
+        [
+          -16.491576960549494,
+          79.26799287080482
+        ],
+        [
+          -17.468022642135384,
+          79.05222950294025
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #2 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "a5-025-h-col-3",
+      "detail_id": "PLAN/A5",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.264305593885155,
+          89.3132856582188
+        ],
+        [
+          37.06472581348803,
+          86.44908252680632
+        ],
+        [
+          44.11337718783025,
+          83.09226905775799
+        ],
+        [
+          46.258777625418965,
+          87.05253009856489
+        ],
+        [
+          47.04773945284469,
+          86.84687778965251
+        ],
+        [
+          43.47528234590987,
+          80.25236869350965
+        ],
+        [
+          42.59601446642415,
+          80.72869630776763
+        ],
+        [
+          43.52755240524753,
+          82.448251008382
+        ],
+        [
+          36.930744009571086,
+          85.58988110175633
+        ],
+        [
+          34.907324268266066,
+          80.75861830963999
+        ],
+        [
+          33.98495338319975,
+          81.14492382394438
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #3 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "a5-026-north-bay-1",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.171,
+          13.326
+        ],
+        [
+          -64.95,
+          54.846
+        ],
+        [
+          -65.866,
+          55.359
+        ],
+        [
+          -89.087,
+          13.838
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Sill/Masonry Bay #1",
+      "label": null
+    },
+    {
+      "id": "a5-027-north-bay-2",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -58.652,
+          61.2
+        ],
+        [
+          -18.635,
+          85.852
+        ],
+        [
+          -19.186,
+          86.746
+        ],
+        [
+          -59.203,
+          62.094
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Sill/Masonry Bay #2",
+      "label": null
+    },
+    {
+      "id": "a5-028-north-bay-3",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.585,
+          87.17
+        ],
+        [
+          37.421,
+          88.295
+        ],
+        [
+          37.396,
+          89.345
+        ],
+        [
+          -9.611,
+          88.22
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Sill/Masonry Bay #3",
+      "label": null
+    },
+    {
+      "id": "a5-029-north-bay-4",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          46.796,
+          85.882
+        ],
+        [
+          96.082,
+          73.035
+        ],
+        [
+          96.347,
+          74.051
+        ],
+        [
+          47.061,
+          86.898
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Sill/Masonry Bay #4",
+      "label": null
+    },
+    {
+      "id": "a5-030-north-glaz-1",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -88.161,
+          14.466
+        ],
+        [
+          -65.916,
+          54.241
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-031-north-glaz-2",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -87.681,
+          14.197
+        ],
+        [
+          -65.436,
+          53.972
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-032-north-glaz-3",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -85.38,
+          19.438
+        ],
+        [
+          -84.9,
+          19.169
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-033-north-glaz-4",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -82.6,
+          24.409
+        ],
+        [
+          -82.12,
+          24.141
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-034-north-glaz-5",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -79.819,
+          29.381
+        ],
+        [
+          -79.339,
+          29.113
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-035-north-glaz-6",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -77.038,
+          34.353
+        ],
+        [
+          -76.558,
+          34.085
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-036-north-glaz-7",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -74.258,
+          39.325
+        ],
+        [
+          -73.778,
+          39.057
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-037-north-glaz-8",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -71.477,
+          44.297
+        ],
+        [
+          -70.997,
+          44.028
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-038-north-glaz-9",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -68.697,
+          49.269
+        ],
+        [
+          -68.216,
+          49.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-039-north-glaz-10",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -58.088,
+          62.19
+        ],
+        [
+          -19.774,
+          85.793
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-040-north-glaz-11",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -57.799,
+          61.722
+        ],
+        [
+          -19.485,
+          85.325
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-041-north-glaz-12",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -53.298,
+          65.141
+        ],
+        [
+          -53.01,
+          64.672
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-042-north-glaz-13",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -48.509,
+          68.091
+        ],
+        [
+          -48.221,
+          67.623
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-043-north-glaz-14",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -43.72,
+          71.041
+        ],
+        [
+          -43.431,
+          70.573
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-044-north-glaz-15",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -38.931,
+          73.992
+        ],
+        [
+          -38.642,
+          73.524
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-045-north-glaz-16",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -34.141,
+          76.942
+        ],
+        [
+          -33.853,
+          76.474
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-046-north-glaz-17",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -29.352,
+          79.893
+        ],
+        [
+          -29.064,
+          79.424
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-047-north-glaz-18",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -24.563,
+          82.843
+        ],
+        [
+          -24.274,
+          82.375
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-048-north-glaz-19",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -8.599,
+          87.741
+        ],
+        [
+          36.408,
+          88.819
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-049-north-glaz-20",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -8.586,
+          87.192
+        ],
+        [
+          36.422,
+          88.269
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-050-north-glaz-21",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -2.973,
+          87.876
+        ],
+        [
+          -2.96,
+          87.326
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-051-north-glaz-22",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          2.653,
+          88.011
+        ],
+        [
+          2.666,
+          87.461
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-052-north-glaz-23",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          8.279,
+          88.145
+        ],
+        [
+          8.292,
+          87.596
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-053-north-glaz-24",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          13.905,
+          88.28
+        ],
+        [
+          13.918,
+          87.73
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-054-north-glaz-25",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          19.531,
+          88.415
+        ],
+        [
+          19.544,
+          87.865
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-055-north-glaz-26",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          25.157,
+          88.549
+        ],
+        [
+          25.17,
+          88.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-056-north-glaz-27",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          30.782,
+          88.684
+        ],
+        [
+          30.796,
+          88.134
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-057-north-glaz-28",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          47.902,
+          86.159
+        ],
+        [
+          95.252,
+          73.817
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-058-north-glaz-29",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          47.763,
+          85.627
+        ],
+        [
+          95.113,
+          73.285
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-059-north-glaz-30",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          53.821,
+          84.616
+        ],
+        [
+          53.682,
+          84.084
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-060-north-glaz-31",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          59.739,
+          83.074
+        ],
+        [
+          59.601,
+          82.541
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-061-north-glaz-32",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          65.658,
+          81.531
+        ],
+        [
+          65.52,
+          80.999
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-062-north-glaz-33",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          71.577,
+          79.988
+        ],
+        [
+          71.438,
+          79.456
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-063-north-glaz-34",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          77.496,
+          78.445
+        ],
+        [
+          77.357,
+          77.913
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-064-north-glaz-35",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          83.415,
+          76.902
+        ],
+        [
+          83.276,
+          76.37
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-065-north-glaz-36",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          89.333,
+          75.36
+        ],
+        [
+          89.195,
+          74.827
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ",
+      "notes": "North Facade Glazing & Clerestory Mullions",
+      "label": null
+    },
+    {
+      "id": "a5-066-west-curtain",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.088,
+          13.279
+        ],
+        [
+          -62.63,
+          58.8
+        ],
+        [
+          -63.634,
+          59.361
+        ],
+        [
+          -89.092,
+          13.841
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Reading Wall (WP4 -> WP5)",
+      "label": null
+    },
+    {
+      "id": "a5-067-west-jamb-ret",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -89.234,
+          12.887
+        ],
+        [
+          -81.025,
+          11.184
+        ],
+        [
+          -80.812,
+          12.212
+        ],
+        [
+          -89.02,
+          13.915
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.6,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing North Jamb Return",
+      "label": null
+    },
+    {
+      "id": "a5-068-west-elev-north",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.948,
+          12.109
+        ],
+        [
+          -80.945,
+          -0.0
+        ],
+        [
+          -79.795,
+          0.0
+        ],
+        [
+          -79.798,
+          12.11
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Shaft North Exterior Wall",
+      "label": null
+    },
+    {
+      "id": "a5-069-west-wing-north",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.83,
+          1.092
+        ],
+        [
+          -129.42,
+          1.092
+        ],
+        [
+          -129.42,
+          -0.057
+        ],
+        [
+          -80.83,
+          -0.057
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing North Wall along Grid 6",
+      "label": null
+    },
+    {
+      "id": "a5-070-west-wing-west",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.512,
+          0.0
+        ],
+        [
+          -130.512,
+          -30.7
+        ],
+        [
+          -129.362,
+          -30.7
+        ],
+        [
+          -129.362,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing West Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a5-071-west-wing-south",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -129.42,
+          -31.793
+        ],
+        [
+          -91.17,
+          -31.793
+        ],
+        [
+          -91.17,
+          -30.642
+        ],
+        [
+          -129.42,
+          -30.642
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing South Wall near Grid 3",
+      "label": null
+    },
+    {
+      "id": "a5-072-south-step-w",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -92.263,
+          -30.7
+        ],
+        [
+          -92.263,
+          -51.67
+        ],
+        [
+          -91.112,
+          -51.67
+        ],
+        [
+          -91.112,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Office/Lounge West Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a5-073-south-grid2",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -91.17,
+          -51.727
+        ],
+        [
+          17.5,
+          -51.727
+        ],
+        [
+          17.5,
+          -50.578
+        ],
+        [
+          -91.17,
+          -50.578
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Facade Brick Wall along Grid 2",
+      "label": null
+    },
+    {
+      "id": "a5-074-aud-step-sw",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          17.443,
+          -51.68
+        ],
+        [
+          19.113,
+          -61.01
+        ],
+        [
+          20.245,
+          -60.808
+        ],
+        [
+          18.575,
+          -51.478
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book Room Entry Step",
+      "label": null
+    },
+    {
+      "id": "a5-075-aud-south-g1",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          19.17,
+          -61.057
+        ],
+        [
+          62.8,
+          -61.057
+        ],
+        [
+          62.8,
+          -59.907
+        ],
+        [
+          19.17,
+          -59.907
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book & Meeting Rm South Brick Wall (Grid 1)",
+      "label": null
+    },
+    {
+      "id": "a5-076-aud-east",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.857,
+          -61.0
+        ],
+        [
+          62.857,
+          -7.5
+        ],
+        [
+          61.707,
+          -7.5
+        ],
+        [
+          61.707,
+          -61.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book & Workroom East Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a5-077-east-step-g5",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.8,
+          -6.408
+        ],
+        [
+          52.5,
+          -6.408
+        ],
+        [
+          52.5,
+          -7.558
+        ],
+        [
+          62.8,
+          -7.558
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Grid 5 East Step Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a5-078-lounge-east",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.592,
+          -7.492
+        ],
+        [
+          53.259,
+          36.573
+        ],
+        [
+          52.109,
+          36.564
+        ],
+        [
+          52.443,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Periodical Lounge East Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a5-079-east-diag-wall",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.873,
+          35.731
+        ],
+        [
+          97.04,
+          73.167
+        ],
+        [
+          96.296,
+          74.044
+        ],
+        [
+          52.129,
+          36.608
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "SE Diagonal Brick Exterior Wall (Stair #3)",
+      "label": null
+    },
+    {
+      "id": "a5-080-col-well_w_south",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.481,
+          1.801
+        ],
+        [
+          -30.522,
+          2.03
+        ],
+        [
+          -30.638,
+          2.232
+        ],
+        [
+          -30.816,
+          2.381
+        ],
+        [
+          -31.035,
+          2.461
+        ],
+        [
+          -31.268,
+          2.461
+        ],
+        [
+          -31.486,
+          2.381
+        ],
+        [
+          -31.664,
+          2.232
+        ],
+        [
+          -31.781,
+          2.03
+        ],
+        [
+          -31.821,
+          1.801
+        ],
+        [
+          -31.781,
+          1.572
+        ],
+        [
+          -31.664,
+          1.371
+        ],
+        [
+          -31.486,
+          1.221
+        ],
+        [
+          -31.268,
+          1.141
+        ],
+        [
+          -31.035,
+          1.141
+        ],
+        [
+          -30.816,
+          1.221
+        ],
+        [
+          -30.638,
+          1.371
+        ],
+        [
+          -30.522,
+          1.572
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_W_South",
+      "label": null
+    },
+    {
+      "id": "a5-081-col-well_1_wnw",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.406,
+          22.467
+        ],
+        [
+          -23.447,
+          22.696
+        ],
+        [
+          -23.563,
+          22.898
+        ],
+        [
+          -23.741,
+          23.047
+        ],
+        [
+          -23.96,
+          23.127
+        ],
+        [
+          -24.193,
+          23.127
+        ],
+        [
+          -24.411,
+          23.047
+        ],
+        [
+          -24.589,
+          22.898
+        ],
+        [
+          -24.706,
+          22.696
+        ],
+        [
+          -24.746,
+          22.467
+        ],
+        [
+          -24.706,
+          22.238
+        ],
+        [
+          -24.589,
+          22.036
+        ],
+        [
+          -24.411,
+          21.887
+        ],
+        [
+          -24.193,
+          21.807
+        ],
+        [
+          -23.96,
+          21.807
+        ],
+        [
+          -23.741,
+          21.887
+        ],
+        [
+          -23.563,
+          22.036
+        ],
+        [
+          -23.447,
+          22.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "a5-082-col-well_2_nnw",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -5.028,
+          34.54
+        ],
+        [
+          -5.068,
+          34.769
+        ],
+        [
+          -5.184,
+          34.97
+        ],
+        [
+          -5.363,
+          35.12
+        ],
+        [
+          -5.581,
+          35.199
+        ],
+        [
+          -5.814,
+          35.199
+        ],
+        [
+          -6.033,
+          35.12
+        ],
+        [
+          -6.211,
+          34.97
+        ],
+        [
+          -6.327,
+          34.769
+        ],
+        [
+          -6.368,
+          34.54
+        ],
+        [
+          -6.327,
+          34.31
+        ],
+        [
+          -6.211,
+          34.109
+        ],
+        [
+          -6.033,
+          33.959
+        ],
+        [
+          -5.814,
+          33.88
+        ],
+        [
+          -5.581,
+          33.88
+        ],
+        [
+          -5.363,
+          33.959
+        ],
+        [
+          -5.184,
+          34.109
+        ],
+        [
+          -5.068,
+          34.31
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "a5-083-col-well_3_nne",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.041,
+          32.277
+        ],
+        [
+          16.001,
+          32.506
+        ],
+        [
+          15.885,
+          32.707
+        ],
+        [
+          15.706,
+          32.857
+        ],
+        [
+          15.488,
+          32.937
+        ],
+        [
+          15.255,
+          32.937
+        ],
+        [
+          15.036,
+          32.857
+        ],
+        [
+          14.858,
+          32.707
+        ],
+        [
+          14.742,
+          32.506
+        ],
+        [
+          14.701,
+          32.277
+        ],
+        [
+          14.742,
+          32.048
+        ],
+        [
+          14.858,
+          31.846
+        ],
+        [
+          15.036,
+          31.696
+        ],
+        [
+          15.255,
+          31.617
+        ],
+        [
+          15.488,
+          31.617
+        ],
+        [
+          15.706,
+          31.696
+        ],
+        [
+          15.885,
+          31.846
+        ],
+        [
+          16.001,
+          32.048
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "a5-084-col-well_4_ene",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          33.946,
+          19.924
+        ],
+        [
+          33.906,
+          20.153
+        ],
+        [
+          33.789,
+          20.354
+        ],
+        [
+          33.611,
+          20.504
+        ],
+        [
+          33.392,
+          20.584
+        ],
+        [
+          33.16,
+          20.584
+        ],
+        [
+          32.941,
+          20.504
+        ],
+        [
+          32.763,
+          20.354
+        ],
+        [
+          32.646,
+          20.153
+        ],
+        [
+          32.606,
+          19.924
+        ],
+        [
+          32.646,
+          19.695
+        ],
+        [
+          32.763,
+          19.493
+        ],
+        [
+          32.941,
+          19.344
+        ],
+        [
+          33.16,
+          19.264
+        ],
+        [
+          33.392,
+          19.264
+        ],
+        [
+          33.611,
+          19.344
+        ],
+        [
+          33.789,
+          19.493
+        ],
+        [
+          33.906,
+          19.695
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "a5-085-col-south_w1",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.449,
+          6.982
+        ],
+        [
+          -55.49,
+          7.211
+        ],
+        [
+          -55.606,
+          7.412
+        ],
+        [
+          -55.784,
+          7.562
+        ],
+        [
+          -56.003,
+          7.642
+        ],
+        [
+          -56.236,
+          7.642
+        ],
+        [
+          -56.454,
+          7.562
+        ],
+        [
+          -56.633,
+          7.412
+        ],
+        [
+          -56.749,
+          7.211
+        ],
+        [
+          -56.789,
+          6.982
+        ],
+        [
+          -56.749,
+          6.753
+        ],
+        [
+          -56.633,
+          6.551
+        ],
+        [
+          -56.454,
+          6.401
+        ],
+        [
+          -56.236,
+          6.322
+        ],
+        [
+          -56.003,
+          6.322
+        ],
+        [
+          -55.784,
+          6.401
+        ],
+        [
+          -55.606,
+          6.551
+        ],
+        [
+          -55.49,
+          6.753
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col South_W1",
+      "label": null
+    },
+    {
+      "id": "a5-086-col-pair_b_l",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -43.25,
+          37.337
+        ],
+        [
+          -43.29,
+          37.566
+        ],
+        [
+          -43.406,
+          37.767
+        ],
+        [
+          -43.585,
+          37.917
+        ],
+        [
+          -43.803,
+          37.996
+        ],
+        [
+          -44.036,
+          37.996
+        ],
+        [
+          -44.255,
+          37.917
+        ],
+        [
+          -44.433,
+          37.767
+        ],
+        [
+          -44.549,
+          37.566
+        ],
+        [
+          -44.59,
+          37.337
+        ],
+        [
+          -44.549,
+          37.107
+        ],
+        [
+          -44.433,
+          36.906
+        ],
+        [
+          -44.255,
+          36.756
+        ],
+        [
+          -44.036,
+          36.677
+        ],
+        [
+          -43.803,
+          36.677
+        ],
+        [
+          -43.585,
+          36.756
+        ],
+        [
+          -43.406,
+          36.906
+        ],
+        [
+          -43.29,
+          37.107
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "a5-087-col-pair_b_r",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.489,
+          41.122
+        ],
+        [
+          -39.529,
+          41.351
+        ],
+        [
+          -39.646,
+          41.553
+        ],
+        [
+          -39.824,
+          41.702
+        ],
+        [
+          -40.043,
+          41.782
+        ],
+        [
+          -40.275,
+          41.782
+        ],
+        [
+          -40.494,
+          41.702
+        ],
+        [
+          -40.672,
+          41.553
+        ],
+        [
+          -40.789,
+          41.351
+        ],
+        [
+          -40.829,
+          41.122
+        ],
+        [
+          -40.789,
+          40.893
+        ],
+        [
+          -40.672,
+          40.692
+        ],
+        [
+          -40.494,
+          40.542
+        ],
+        [
+          -40.275,
+          40.462
+        ],
+        [
+          -40.043,
+          40.462
+        ],
+        [
+          -39.824,
+          40.542
+        ],
+        [
+          -39.646,
+          40.692
+        ],
+        [
+          -39.529,
+          40.893
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "a5-088-col-pair_c_l",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.591,
+          57.944
+        ],
+        [
+          -11.631,
+          58.173
+        ],
+        [
+          -11.748,
+          58.374
+        ],
+        [
+          -11.926,
+          58.524
+        ],
+        [
+          -12.145,
+          58.604
+        ],
+        [
+          -12.377,
+          58.604
+        ],
+        [
+          -12.596,
+          58.524
+        ],
+        [
+          -12.774,
+          58.374
+        ],
+        [
+          -12.891,
+          58.173
+        ],
+        [
+          -12.931,
+          57.944
+        ],
+        [
+          -12.891,
+          57.715
+        ],
+        [
+          -12.774,
+          57.513
+        ],
+        [
+          -12.596,
+          57.363
+        ],
+        [
+          -12.377,
+          57.284
+        ],
+        [
+          -12.145,
+          57.284
+        ],
+        [
+          -11.926,
+          57.363
+        ],
+        [
+          -11.748,
+          57.513
+        ],
+        [
+          -11.631,
+          57.715
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "a5-089-col-pair_c_r",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.424,
+          59.387
+        ],
+        [
+          -6.464,
+          59.616
+        ],
+        [
+          -6.58,
+          59.818
+        ],
+        [
+          -6.759,
+          59.968
+        ],
+        [
+          -6.977,
+          60.047
+        ],
+        [
+          -7.21,
+          60.047
+        ],
+        [
+          -7.429,
+          59.968
+        ],
+        [
+          -7.607,
+          59.818
+        ],
+        [
+          -7.723,
+          59.616
+        ],
+        [
+          -7.764,
+          59.387
+        ],
+        [
+          -7.723,
+          59.158
+        ],
+        [
+          -7.607,
+          58.957
+        ],
+        [
+          -7.429,
+          58.807
+        ],
+        [
+          -7.21,
+          58.727
+        ],
+        [
+          -6.977,
+          58.727
+        ],
+        [
+          -6.759,
+          58.807
+        ],
+        [
+          -6.58,
+          58.957
+        ],
+        [
+          -6.464,
+          59.158
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "a5-090-col-pair_d_l",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.318,
+          60.057
+        ],
+        [
+          26.277,
+          60.286
+        ],
+        [
+          26.161,
+          60.488
+        ],
+        [
+          25.983,
+          60.637
+        ],
+        [
+          25.764,
+          60.717
+        ],
+        [
+          25.531,
+          60.717
+        ],
+        [
+          25.313,
+          60.637
+        ],
+        [
+          25.134,
+          60.488
+        ],
+        [
+          25.018,
+          60.286
+        ],
+        [
+          24.978,
+          60.057
+        ],
+        [
+          25.018,
+          59.828
+        ],
+        [
+          25.134,
+          59.627
+        ],
+        [
+          25.313,
+          59.477
+        ],
+        [
+          25.531,
+          59.397
+        ],
+        [
+          25.764,
+          59.397
+        ],
+        [
+          25.983,
+          59.477
+        ],
+        [
+          26.161,
+          59.627
+        ],
+        [
+          26.277,
+          59.828
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "a5-091-col-pair_d_r",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.455,
+          58.441
+        ],
+        [
+          31.415,
+          58.67
+        ],
+        [
+          31.299,
+          58.872
+        ],
+        [
+          31.12,
+          59.021
+        ],
+        [
+          30.902,
+          59.101
+        ],
+        [
+          30.669,
+          59.101
+        ],
+        [
+          30.45,
+          59.021
+        ],
+        [
+          30.272,
+          58.872
+        ],
+        [
+          30.156,
+          58.67
+        ],
+        [
+          30.115,
+          58.441
+        ],
+        [
+          30.156,
+          58.212
+        ],
+        [
+          30.272,
+          58.011
+        ],
+        [
+          30.45,
+          57.861
+        ],
+        [
+          30.669,
+          57.781
+        ],
+        [
+          30.902,
+          57.781
+        ],
+        [
+          31.12,
+          57.861
+        ],
+        [
+          31.299,
+          58.011
+        ],
+        [
+          31.415,
+          58.212
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "a5-092-col-south-1",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -103.83,
+          0.0
+        ],
+        [
+          -103.87,
+          0.229
+        ],
+        [
+          -103.987,
+          0.431
+        ],
+        [
+          -104.165,
+          0.58
+        ],
+        [
+          -104.384,
+          0.66
+        ],
+        [
+          -104.616,
+          0.66
+        ],
+        [
+          -104.835,
+          0.58
+        ],
+        [
+          -105.013,
+          0.431
+        ],
+        [
+          -105.13,
+          0.229
+        ],
+        [
+          -105.17,
+          0.0
+        ],
+        [
+          -105.13,
+          -0.229
+        ],
+        [
+          -105.013,
+          -0.431
+        ],
+        [
+          -104.835,
+          -0.58
+        ],
+        [
+          -104.616,
+          -0.66
+        ],
+        [
+          -104.384,
+          -0.66
+        ],
+        [
+          -104.165,
+          -0.58
+        ],
+        [
+          -103.987,
+          -0.431
+        ],
+        [
+          -103.87,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #1",
+      "label": null
+    },
+    {
+      "id": "a5-093-col-south-2",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -90.497,
+          0.0
+        ],
+        [
+          -90.537,
+          0.229
+        ],
+        [
+          -90.653,
+          0.431
+        ],
+        [
+          -90.832,
+          0.58
+        ],
+        [
+          -91.05,
+          0.66
+        ],
+        [
+          -91.283,
+          0.66
+        ],
+        [
+          -91.502,
+          0.58
+        ],
+        [
+          -91.68,
+          0.431
+        ],
+        [
+          -91.796,
+          0.229
+        ],
+        [
+          -91.837,
+          0.0
+        ],
+        [
+          -91.796,
+          -0.229
+        ],
+        [
+          -91.68,
+          -0.431
+        ],
+        [
+          -91.502,
+          -0.58
+        ],
+        [
+          -91.283,
+          -0.66
+        ],
+        [
+          -91.05,
+          -0.66
+        ],
+        [
+          -90.832,
+          -0.58
+        ],
+        [
+          -90.653,
+          -0.431
+        ],
+        [
+          -90.537,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #2",
+      "label": null
+    },
+    {
+      "id": "a5-094-col-south-3",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -54.33,
+          0.0
+        ],
+        [
+          -54.37,
+          0.229
+        ],
+        [
+          -54.487,
+          0.431
+        ],
+        [
+          -54.665,
+          0.58
+        ],
+        [
+          -54.884,
+          0.66
+        ],
+        [
+          -55.116,
+          0.66
+        ],
+        [
+          -55.335,
+          0.58
+        ],
+        [
+          -55.513,
+          0.431
+        ],
+        [
+          -55.63,
+          0.229
+        ],
+        [
+          -55.67,
+          0.0
+        ],
+        [
+          -55.63,
+          -0.229
+        ],
+        [
+          -55.513,
+          -0.431
+        ],
+        [
+          -55.335,
+          -0.58
+        ],
+        [
+          -55.116,
+          -0.66
+        ],
+        [
+          -54.884,
+          -0.66
+        ],
+        [
+          -54.665,
+          -0.58
+        ],
+        [
+          -54.487,
+          -0.431
+        ],
+        [
+          -54.37,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #3",
+      "label": null
+    },
+    {
+      "id": "a5-095-col-south-4",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -34.83,
+          0.0
+        ],
+        [
+          -34.87,
+          0.229
+        ],
+        [
+          -34.987,
+          0.431
+        ],
+        [
+          -35.165,
+          0.58
+        ],
+        [
+          -35.384,
+          0.66
+        ],
+        [
+          -35.616,
+          0.66
+        ],
+        [
+          -35.835,
+          0.58
+        ],
+        [
+          -36.013,
+          0.431
+        ],
+        [
+          -36.13,
+          0.229
+        ],
+        [
+          -36.17,
+          0.0
+        ],
+        [
+          -36.13,
+          -0.229
+        ],
+        [
+          -36.013,
+          -0.431
+        ],
+        [
+          -35.835,
+          -0.58
+        ],
+        [
+          -35.616,
+          -0.66
+        ],
+        [
+          -35.384,
+          -0.66
+        ],
+        [
+          -35.165,
+          -0.58
+        ],
+        [
+          -34.987,
+          -0.431
+        ],
+        [
+          -34.87,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #4",
+      "label": null
+    },
+    {
+      "id": "a5-096-col-south-5",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -18.33,
+          0.0
+        ],
+        [
+          -18.37,
+          0.229
+        ],
+        [
+          -18.487,
+          0.431
+        ],
+        [
+          -18.665,
+          0.58
+        ],
+        [
+          -18.884,
+          0.66
+        ],
+        [
+          -19.116,
+          0.66
+        ],
+        [
+          -19.335,
+          0.58
+        ],
+        [
+          -19.513,
+          0.431
+        ],
+        [
+          -19.63,
+          0.229
+        ],
+        [
+          -19.67,
+          0.0
+        ],
+        [
+          -19.63,
+          -0.229
+        ],
+        [
+          -19.513,
+          -0.431
+        ],
+        [
+          -19.335,
+          -0.58
+        ],
+        [
+          -19.116,
+          -0.66
+        ],
+        [
+          -18.884,
+          -0.66
+        ],
+        [
+          -18.665,
+          -0.58
+        ],
+        [
+          -18.487,
+          -0.431
+        ],
+        [
+          -18.37,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #5",
+      "label": null
+    },
+    {
+      "id": "a5-097-col-south-6",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -90.497,
+          -29.0
+        ],
+        [
+          -90.537,
+          -28.771
+        ],
+        [
+          -90.653,
+          -28.569
+        ],
+        [
+          -90.832,
+          -28.42
+        ],
+        [
+          -91.05,
+          -28.34
+        ],
+        [
+          -91.283,
+          -28.34
+        ],
+        [
+          -91.502,
+          -28.42
+        ],
+        [
+          -91.68,
+          -28.569
+        ],
+        [
+          -91.796,
+          -28.771
+        ],
+        [
+          -91.837,
+          -29.0
+        ],
+        [
+          -91.796,
+          -29.229
+        ],
+        [
+          -91.68,
+          -29.431
+        ],
+        [
+          -91.502,
+          -29.58
+        ],
+        [
+          -91.283,
+          -29.66
+        ],
+        [
+          -91.05,
+          -29.66
+        ],
+        [
+          -90.832,
+          -29.58
+        ],
+        [
+          -90.653,
+          -29.431
+        ],
+        [
+          -90.537,
+          -29.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #6",
+      "label": null
+    },
+    {
+      "id": "a5-098-col-south-7",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -90.497,
+          -51.667
+        ],
+        [
+          -90.537,
+          -51.438
+        ],
+        [
+          -90.653,
+          -51.236
+        ],
+        [
+          -90.832,
+          -51.086
+        ],
+        [
+          -91.05,
+          -51.007
+        ],
+        [
+          -91.283,
+          -51.007
+        ],
+        [
+          -91.502,
+          -51.086
+        ],
+        [
+          -91.68,
+          -51.236
+        ],
+        [
+          -91.796,
+          -51.438
+        ],
+        [
+          -91.837,
+          -51.667
+        ],
+        [
+          -91.796,
+          -51.896
+        ],
+        [
+          -91.68,
+          -52.097
+        ],
+        [
+          -91.502,
+          -52.247
+        ],
+        [
+          -91.283,
+          -52.326
+        ],
+        [
+          -91.05,
+          -52.326
+        ],
+        [
+          -90.832,
+          -52.247
+        ],
+        [
+          -90.653,
+          -52.097
+        ],
+        [
+          -90.537,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #7",
+      "label": null
+    },
+    {
+      "id": "a5-099-col-south-8",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -71.83,
+          -51.667
+        ],
+        [
+          -71.87,
+          -51.438
+        ],
+        [
+          -71.987,
+          -51.236
+        ],
+        [
+          -72.165,
+          -51.086
+        ],
+        [
+          -72.384,
+          -51.007
+        ],
+        [
+          -72.616,
+          -51.007
+        ],
+        [
+          -72.835,
+          -51.086
+        ],
+        [
+          -73.013,
+          -51.236
+        ],
+        [
+          -73.13,
+          -51.438
+        ],
+        [
+          -73.17,
+          -51.667
+        ],
+        [
+          -73.13,
+          -51.896
+        ],
+        [
+          -73.013,
+          -52.097
+        ],
+        [
+          -72.835,
+          -52.247
+        ],
+        [
+          -72.616,
+          -52.326
+        ],
+        [
+          -72.384,
+          -52.326
+        ],
+        [
+          -72.165,
+          -52.247
+        ],
+        [
+          -71.987,
+          -52.097
+        ],
+        [
+          -71.87,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #8",
+      "label": null
+    },
+    {
+      "id": "a5-100-col-south-9",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -51.83,
+          -51.667
+        ],
+        [
+          -51.87,
+          -51.438
+        ],
+        [
+          -51.987,
+          -51.236
+        ],
+        [
+          -52.165,
+          -51.086
+        ],
+        [
+          -52.384,
+          -51.007
+        ],
+        [
+          -52.616,
+          -51.007
+        ],
+        [
+          -52.835,
+          -51.086
+        ],
+        [
+          -53.013,
+          -51.236
+        ],
+        [
+          -53.13,
+          -51.438
+        ],
+        [
+          -53.17,
+          -51.667
+        ],
+        [
+          -53.13,
+          -51.896
+        ],
+        [
+          -53.013,
+          -52.097
+        ],
+        [
+          -52.835,
+          -52.247
+        ],
+        [
+          -52.616,
+          -52.326
+        ],
+        [
+          -52.384,
+          -52.326
+        ],
+        [
+          -52.165,
+          -52.247
+        ],
+        [
+          -51.987,
+          -52.097
+        ],
+        [
+          -51.87,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #9",
+      "label": null
+    },
+    {
+      "id": "a5-101-col-south-10",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -21.08,
+          -51.667
+        ],
+        [
+          -21.12,
+          -51.438
+        ],
+        [
+          -21.237,
+          -51.236
+        ],
+        [
+          -21.415,
+          -51.086
+        ],
+        [
+          -21.634,
+          -51.007
+        ],
+        [
+          -21.866,
+          -51.007
+        ],
+        [
+          -22.085,
+          -51.086
+        ],
+        [
+          -22.263,
+          -51.236
+        ],
+        [
+          -22.38,
+          -51.438
+        ],
+        [
+          -22.42,
+          -51.667
+        ],
+        [
+          -22.38,
+          -51.896
+        ],
+        [
+          -22.263,
+          -52.097
+        ],
+        [
+          -22.085,
+          -52.247
+        ],
+        [
+          -21.866,
+          -52.326
+        ],
+        [
+          -21.634,
+          -52.326
+        ],
+        [
+          -21.415,
+          -52.247
+        ],
+        [
+          -21.237,
+          -52.097
+        ],
+        [
+          -21.12,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #10",
+      "label": null
+    },
+    {
+      "id": "a5-102-col-south-11",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          5.67,
+          -51.667
+        ],
+        [
+          5.63,
+          -51.438
+        ],
+        [
+          5.513,
+          -51.236
+        ],
+        [
+          5.335,
+          -51.086
+        ],
+        [
+          5.116,
+          -51.007
+        ],
+        [
+          4.884,
+          -51.007
+        ],
+        [
+          4.665,
+          -51.086
+        ],
+        [
+          4.487,
+          -51.236
+        ],
+        [
+          4.37,
+          -51.438
+        ],
+        [
+          4.33,
+          -51.667
+        ],
+        [
+          4.37,
+          -51.896
+        ],
+        [
+          4.487,
+          -52.097
+        ],
+        [
+          4.665,
+          -52.247
+        ],
+        [
+          4.884,
+          -52.326
+        ],
+        [
+          5.116,
+          -52.326
+        ],
+        [
+          5.335,
+          -52.247
+        ],
+        [
+          5.513,
+          -52.097
+        ],
+        [
+          5.63,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #11",
+      "label": null
+    },
+    {
+      "id": "a5-103-col-south-12",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          18.17,
+          -51.667
+        ],
+        [
+          18.13,
+          -51.438
+        ],
+        [
+          18.013,
+          -51.236
+        ],
+        [
+          17.835,
+          -51.086
+        ],
+        [
+          17.616,
+          -51.007
+        ],
+        [
+          17.384,
+          -51.007
+        ],
+        [
+          17.165,
+          -51.086
+        ],
+        [
+          16.987,
+          -51.236
+        ],
+        [
+          16.87,
+          -51.438
+        ],
+        [
+          16.83,
+          -51.667
+        ],
+        [
+          16.87,
+          -51.896
+        ],
+        [
+          16.987,
+          -52.097
+        ],
+        [
+          17.165,
+          -52.247
+        ],
+        [
+          17.384,
+          -52.326
+        ],
+        [
+          17.616,
+          -52.326
+        ],
+        [
+          17.835,
+          -52.247
+        ],
+        [
+          18.013,
+          -52.097
+        ],
+        [
+          18.13,
+          -51.896
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #12",
+      "label": null
+    },
+    {
+      "id": "a5-104-col-south-13",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          52.837,
+          0.0
+        ],
+        [
+          52.796,
+          0.229
+        ],
+        [
+          52.68,
+          0.431
+        ],
+        [
+          52.502,
+          0.58
+        ],
+        [
+          52.283,
+          0.66
+        ],
+        [
+          52.05,
+          0.66
+        ],
+        [
+          51.832,
+          0.58
+        ],
+        [
+          51.653,
+          0.431
+        ],
+        [
+          51.537,
+          0.229
+        ],
+        [
+          51.497,
+          0.0
+        ],
+        [
+          51.537,
+          -0.229
+        ],
+        [
+          51.653,
+          -0.431
+        ],
+        [
+          51.832,
+          -0.58
+        ],
+        [
+          52.05,
+          -0.66
+        ],
+        [
+          52.283,
+          -0.66
+        ],
+        [
+          52.502,
+          -0.58
+        ],
+        [
+          52.68,
+          -0.431
+        ],
+        [
+          52.796,
+          -0.229
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #13",
+      "label": null
+    },
+    {
+      "id": "a5-105-col-south-14",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          52.837,
+          16.5
+        ],
+        [
+          52.796,
+          16.729
+        ],
+        [
+          52.68,
+          16.931
+        ],
+        [
+          52.502,
+          17.08
+        ],
+        [
+          52.283,
+          17.16
+        ],
+        [
+          52.05,
+          17.16
+        ],
+        [
+          51.832,
+          17.08
+        ],
+        [
+          51.653,
+          16.931
+        ],
+        [
+          51.537,
+          16.729
+        ],
+        [
+          51.497,
+          16.5
+        ],
+        [
+          51.537,
+          16.271
+        ],
+        [
+          51.653,
+          16.069
+        ],
+        [
+          51.832,
+          15.92
+        ],
+        [
+          52.05,
+          15.84
+        ],
+        [
+          52.283,
+          15.84
+        ],
+        [
+          52.502,
+          15.92
+        ],
+        [
+          52.68,
+          16.069
+        ],
+        [
+          52.796,
+          16.271
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #14",
+      "label": null
+    },
+    {
+      "id": "a5-106-col-south-15",
+      "detail_id": "PLAN/A5",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          52.837,
+          33.5
+        ],
+        [
+          52.796,
+          33.729
+        ],
+        [
+          52.68,
+          33.931
+        ],
+        [
+          52.502,
+          34.08
+        ],
+        [
+          52.283,
+          34.16
+        ],
+        [
+          52.05,
+          34.16
+        ],
+        [
+          51.832,
+          34.08
+        ],
+        [
+          51.653,
+          33.931
+        ],
+        [
+          51.537,
+          33.729
+        ],
+        [
+          51.497,
+          33.5
+        ],
+        [
+          51.537,
+          33.271
+        ],
+        [
+          51.653,
+          33.069
+        ],
+        [
+          51.832,
+          32.92
+        ],
+        [
+          52.05,
+          32.84
+        ],
+        [
+          52.283,
+          32.84
+        ],
+        [
+          52.502,
+          32.92
+        ],
+        [
+          52.68,
+          33.069
+        ],
+        [
+          52.796,
+          33.271
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "South Wing Structural Column #15",
+      "label": null
+    },
+    {
+      "id": "a5-107-ww-div-west",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -119.75,
+          0.0
+        ],
+        [
+          -119.75,
+          -30.7
+        ],
+        [
+          -119.25,
+          -30.7
+        ],
+        [
+          -119.25,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "West wing office/carrel west partition",
+      "label": null
+    },
+    {
+      "id": "a5-108-ww-rm-nw",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -129.0,
+          -10.225
+        ],
+        [
+          -119.5,
+          -10.225
+        ],
+        [
+          -119.5,
+          -9.775
+        ],
+        [
+          -129.0,
+          -9.775
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "West wing NW room divider",
+      "label": null
+    },
+    {
+      "id": "a5-109-ww-rm-sw",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -129.0,
+          -19.725
+        ],
+        [
+          -119.5,
+          -19.725
+        ],
+        [
+          -119.5,
+          -19.275
+        ],
+        [
+          -129.0,
+          -19.275
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "West wing SW room divider",
+      "label": null
+    },
+    {
+      "id": "a5-110-ww-catalog-div",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -102.25,
+          0.0
+        ],
+        [
+          -102.25,
+          -21.0
+        ],
+        [
+          -101.75,
+          -21.0
+        ],
+        [
+          -101.75,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Reproduction 304 / Cataloging 302 partition",
+      "label": null
+    },
+    {
+      "id": "a5-111-ww-corr-s",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -119.5,
+          -21.075
+        ],
+        [
+          -80.83,
+          -21.075
+        ],
+        [
+          -80.83,
+          -20.525
+        ],
+        [
+          -119.5,
+          -20.525
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "West wing corridor south partition",
+      "label": null
+    },
+    {
+      "id": "a5-112-elev-west",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -88.925,
+          0.0
+        ],
+        [
+          -88.925,
+          -9.2
+        ],
+        [
+          -88.075,
+          -9.2
+        ],
+        [
+          -88.075,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Elevator concrete shaft west wall",
+      "label": null
+    },
+    {
+      "id": "a5-113-elev-south",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -88.5,
+          -9.625
+        ],
+        [
+          -80.83,
+          -9.625
+        ],
+        [
+          -80.83,
+          -8.775
+        ],
+        [
+          -88.5,
+          -8.775
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Elevator concrete shaft south wall",
+      "label": null
+    },
+    {
+      "id": "a5-114-elev-east",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -81.255,
+          0.0
+        ],
+        [
+          -81.255,
+          -9.2
+        ],
+        [
+          -80.405,
+          -9.2
+        ],
+        [
+          -80.405,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Elevator concrete shaft east wall",
+      "label": null
+    },
+    {
+      "id": "a5-115-stair1-w",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -77.575,
+          0.0
+        ],
+        [
+          -77.575,
+          -21.5
+        ],
+        [
+          -76.825,
+          -21.5
+        ],
+        [
+          -76.825,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Stair #1 concrete enclosure west wall",
+      "label": null
+    },
+    {
+      "id": "a5-116-stair1-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -68.875,
+          0.0
+        ],
+        [
+          -68.875,
+          -21.5
+        ],
+        [
+          -68.125,
+          -21.5
+        ],
+        [
+          -68.125,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Stair #1 concrete enclosure east wall",
+      "label": null
+    },
+    {
+      "id": "a5-117-stair1-mid",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -73.05,
+          -3.5
+        ],
+        [
+          -73.05,
+          -18.5
+        ],
+        [
+          -72.65,
+          -18.5
+        ],
+        [
+          -72.65,
+          -3.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.8,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Stair #1 center divider wall",
+      "label": null
+    },
+    {
+      "id": "a5-118-stair1-tread-1",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -5.167
+        ],
+        [
+          -73.2,
+          -5.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-119-stair1-tread-2",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -6.333
+        ],
+        [
+          -73.2,
+          -6.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-120-stair1-tread-3",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -7.5
+        ],
+        [
+          -73.2,
+          -7.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-121-stair1-tread-4",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -8.667
+        ],
+        [
+          -73.2,
+          -8.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-122-stair1-tread-5",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -9.833
+        ],
+        [
+          -73.2,
+          -9.833
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-123-stair1-tread-6",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -11.0
+        ],
+        [
+          -73.2,
+          -11.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-124-stair1-tread-7",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -12.167
+        ],
+        [
+          -73.2,
+          -12.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-125-stair1-tread-8",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -13.333
+        ],
+        [
+          -73.2,
+          -13.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-126-stair1-tread-9",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -14.5
+        ],
+        [
+          -73.2,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-127-stair1-tread-10",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -15.667
+        ],
+        [
+          -73.2,
+          -15.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-128-stair1-tread-11",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -76.8,
+          -16.833
+        ],
+        [
+          -73.2,
+          -16.833
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-129-stair1-tread-12",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -5.167
+        ],
+        [
+          -68.9,
+          -5.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-130-stair1-tread-13",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -6.333
+        ],
+        [
+          -68.9,
+          -6.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-131-stair1-tread-14",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -7.5
+        ],
+        [
+          -68.9,
+          -7.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-132-stair1-tread-15",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -8.667
+        ],
+        [
+          -68.9,
+          -8.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-133-stair1-tread-16",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -9.833
+        ],
+        [
+          -68.9,
+          -9.833
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-134-stair1-tread-17",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -11.0
+        ],
+        [
+          -68.9,
+          -11.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-135-stair1-tread-18",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -12.167
+        ],
+        [
+          -68.9,
+          -12.167
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-136-stair1-tread-19",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -13.333
+        ],
+        [
+          -68.9,
+          -13.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-137-stair1-tread-20",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -14.5
+        ],
+        [
+          -68.9,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-138-stair1-tread-21",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -15.667
+        ],
+        [
+          -68.9,
+          -15.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-139-stair1-tread-22",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -72.4,
+          -16.833
+        ],
+        [
+          -68.9,
+          -16.833
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #1 stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-140-cat-w",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -62.275,
+          0.0
+        ],
+        [
+          -62.275,
+          -21.0
+        ],
+        [
+          -61.725,
+          -21.0
+        ],
+        [
+          -61.725,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Museum / Gallery west partition",
+      "label": null
+    },
+    {
+      "id": "a5-141-cat-mid",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -44.25,
+          0.0
+        ],
+        [
+          -44.25,
+          -21.0
+        ],
+        [
+          -43.75,
+          -21.0
+        ],
+        [
+          -43.75,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Pub. Catalog 305 / Museum divider",
+      "label": null
+    },
+    {
+      "id": "a5-142-cat-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -19.825,
+          0.0
+        ],
+        [
+          -19.825,
+          -21.0
+        ],
+        [
+          -19.175,
+          -21.0
+        ],
+        [
+          -19.175,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.8,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Lobby West / Coatroom partition",
+      "label": null
+    },
+    {
+      "id": "a5-143-cat-s",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -62.0,
+          -21.275
+        ],
+        [
+          -19.5,
+          -21.275
+        ],
+        [
+          -19.5,
+          -20.725
+        ],
+        [
+          -62.0,
+          -20.725
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Museum / Catalog south corridor wall",
+      "label": null
+    },
+    {
+      "id": "a5-144-corr-south-n",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -91.17,
+          -28.775
+        ],
+        [
+          -30.0,
+          -28.775
+        ],
+        [
+          -30.0,
+          -28.225
+        ],
+        [
+          -91.17,
+          -28.225
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "South corridor south wall (Office/Lounge/Restrooms)",
+      "label": null
+    },
+    {
+      "id": "a5-145-off-309-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -72.75,
+          -28.5
+        ],
+        [
+          -72.75,
+          -51.67
+        ],
+        [
+          -72.25,
+          -51.67
+        ],
+        [
+          -72.25,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Office 309 / Lounge 311 partition",
+      "label": null
+    },
+    {
+      "id": "a5-146-lounge-311-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -56.75,
+          -28.5
+        ],
+        [
+          -56.75,
+          -51.67
+        ],
+        [
+          -56.25,
+          -51.67
+        ],
+        [
+          -56.25,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Lounge 311 / Restrooms partition",
+      "label": null
+    },
+    {
+      "id": "a5-147-rr-mid",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -46.275,
+          -28.5
+        ],
+        [
+          -46.275,
+          -51.67
+        ],
+        [
+          -45.725,
+          -51.67
+        ],
+        [
+          -45.725,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Women's / Men's restroom plumbing chase wall",
+      "label": null
+    },
+    {
+      "id": "a5-148-off-309-n",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -91.17,
+          -34.725
+        ],
+        [
+          -56.5,
+          -34.725
+        ],
+        [
+          -56.5,
+          -34.275
+        ],
+        [
+          -91.17,
+          -34.275
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Restroom / Office vestibule partition",
+      "label": null
+    },
+    {
+      "id": "a5-149-rr-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -35.85,
+          -21.0
+        ],
+        [
+          -35.85,
+          -51.67
+        ],
+        [
+          -35.15,
+          -51.67
+        ],
+        [
+          -35.15,
+          -21.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Lobby / Restroom masonry wall (X_RESTROOM_E)",
+      "label": null
+    },
+    {
+      "id": "a5-150-lobby-e-glaz",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          16.7,
+          -20.514
+        ],
+        [
+          18.2,
+          -51.684
+        ],
+        [
+          18.8,
+          -51.656
+        ],
+        [
+          17.3,
+          -20.486
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Lobby / Rare Book Room dividing wall",
+      "label": null
+    },
+    {
+      "id": "a5-151-vest-n",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -18.5,
+          -42.725
+        ],
+        [
+          4.5,
+          -42.725
+        ],
+        [
+          4.5,
+          -42.275
+        ],
+        [
+          -18.5,
+          -42.275
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Main Entrance Vestibule inner glazing line",
+      "label": null
+    },
+    {
+      "id": "a5-152-vest-w",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -18.725,
+          -42.5
+        ],
+        [
+          -18.725,
+          -51.67
+        ],
+        [
+          -18.275,
+          -51.67
+        ],
+        [
+          -18.275,
+          -42.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Main Entrance Vestibule west glass wall",
+      "label": null
+    },
+    {
+      "id": "a5-153-vest-e",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          4.275,
+          -42.5
+        ],
+        [
+          4.275,
+          -51.67
+        ],
+        [
+          4.725,
+          -51.67
+        ],
+        [
+          4.725,
+          -42.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Main Entrance Vestibule east glass wall",
+      "label": null
+    },
+    {
+      "id": "a5-154-vault-n",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          12.8,
+          -7.925
+        ],
+        [
+          62.4,
+          -7.925
+        ],
+        [
+          62.4,
+          -7.075
+        ],
+        [
+          12.8,
+          -7.075
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Vault / Workroom North concrete wall",
+      "label": null
+    },
+    {
+      "id": "a5-155-vault-s",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          12.8,
+          -20.875
+        ],
+        [
+          62.4,
+          -20.875
+        ],
+        [
+          62.4,
+          -20.125
+        ],
+        [
+          12.8,
+          -20.125
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Vault / Workroom South partition",
+      "label": null
+    },
+    {
+      "id": "a5-156-vault-w",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          12.375,
+          -7.5
+        ],
+        [
+          12.375,
+          -20.5
+        ],
+        [
+          13.225,
+          -20.5
+        ],
+        [
+          13.225,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Vault / Lobby concrete wall",
+      "label": null
+    },
+    {
+      "id": "a5-157-vault-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          21.125,
+          -7.5
+        ],
+        [
+          21.125,
+          -20.5
+        ],
+        [
+          21.875,
+          -20.5
+        ],
+        [
+          21.875,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Vault / AV Storage concrete divider",
+      "label": null
+    },
+    {
+      "id": "a5-158-av-e",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          36.225,
+          -7.5
+        ],
+        [
+          36.225,
+          -20.5
+        ],
+        [
+          36.775,
+          -20.5
+        ],
+        [
+          36.775,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.6,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "AV Storage / Workroom partition",
+      "label": null
+    },
+    {
+      "id": "a5-159-stair4-w",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          53.625,
+          -7.5
+        ],
+        [
+          53.625,
+          -20.5
+        ],
+        [
+          54.375,
+          -20.5
+        ],
+        [
+          54.375,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Rare Book East Stair enclosure",
+      "label": null
+    },
+    {
+      "id": "a5-160-aud-fold-part",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          17.563,
+          -26.216
+        ],
+        [
+          36.563,
+          -20.716
+        ],
+        [
+          36.437,
+          -20.284
+        ],
+        [
+          17.437,
+          -25.784
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Rare Book angled audiovisual screen partition",
+      "label": null
+    },
+    {
+      "id": "a5-161-lobby-grid-x-1",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -26.0,
+          -22.0
+        ],
+        [
+          -26.0,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-162-lobby-grid-x-2",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -18.5,
+          -22.0
+        ],
+        [
+          -18.5,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-163-lobby-grid-x-3",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -11.0,
+          -22.0
+        ],
+        [
+          -11.0,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-164-lobby-grid-x-4",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -3.5,
+          -22.0
+        ],
+        [
+          -3.5,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-165-lobby-grid-x-5",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          4.0,
+          -22.0
+        ],
+        [
+          4.0,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-166-lobby-grid-x-6",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          11.5,
+          -22.0
+        ],
+        [
+          11.5,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-167-lobby-grid-y-1",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -28.0,
+          -28.0
+        ],
+        [
+          18.0,
+          -28.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-168-lobby-grid-y-2",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -28.0,
+          -35.0
+        ],
+        [
+          18.0,
+          -35.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-169-lobby-grid-y-3",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -28.0,
+          -42.5
+        ],
+        [
+          18.0,
+          -42.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-PAVE",
+      "notes": "Lobby floor paving grid",
+      "label": null
+    },
+    {
+      "id": "a5-170-aud-podium-arc",
+      "detail_id": "PLAN/A5",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          60.236,
+          -45.055
+        ],
+        [
+          59.121,
+          -45.197
+        ],
+        [
+          58.019,
+          -45.424
+        ],
+        [
+          56.939,
+          -45.736
+        ],
+        [
+          55.886,
+          -46.131
+        ],
+        [
+          54.867,
+          -46.606
+        ],
+        [
+          53.888,
+          -47.159
+        ],
+        [
+          52.954,
+          -47.786
+        ],
+        [
+          52.072,
+          -48.483
+        ],
+        [
+          51.247,
+          -49.247
+        ],
+        [
+          50.483,
+          -50.072
+        ],
+        [
+          49.786,
+          -50.954
+        ],
+        [
+          49.159,
+          -51.888
+        ],
+        [
+          48.606,
+          -52.867
+        ],
+        [
+          48.131,
+          -53.886
+        ],
+        [
+          47.736,
+          -54.939
+        ],
+        [
+          47.424,
+          -56.019
+        ],
+        [
+          47.197,
+          -57.121
+        ],
+        [
+          47.055,
+          -58.236
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-ARC",
+      "notes": "Rare Book Room acoustic/seating arc",
+      "label": null
+    },
+    {
+      "id": "a5-171-well-open-inner",
+      "detail_id": "PLAN/A5",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          23.28,
+          5.281
+        ],
+        [
+          23.099,
+          6.763
+        ],
+        [
+          22.817,
+          8.228
+        ],
+        [
+          22.435,
+          9.67
+        ],
+        [
+          21.955,
+          11.083
+        ],
+        [
+          21.379,
+          12.46
+        ],
+        [
+          20.71,
+          13.794
+        ],
+        [
+          19.952,
+          15.079
+        ],
+        [
+          19.107,
+          16.309
+        ],
+        [
+          18.179,
+          17.478
+        ],
+        [
+          17.174,
+          18.581
+        ],
+        [
+          16.095,
+          19.612
+        ],
+        [
+          14.949,
+          20.567
+        ],
+        [
+          13.739,
+          21.441
+        ],
+        [
+          12.472,
+          22.23
+        ],
+        [
+          11.155,
+          22.931
+        ],
+        [
+          9.792,
+          23.539
+        ],
+        [
+          8.391,
+          24.052
+        ],
+        [
+          6.958,
+          24.469
+        ],
+        [
+          5.5,
+          24.785
+        ],
+        [
+          4.023,
+          25.002
+        ],
+        [
+          2.535,
+          25.116
+        ],
+        [
+          1.043,
+          25.128
+        ],
+        [
+          -0.447,
+          25.038
+        ],
+        [
+          -1.926,
+          24.846
+        ],
+        [
+          -3.39,
+          24.553
+        ],
+        [
+          -4.829,
+          24.16
+        ],
+        [
+          -6.238,
+          23.669
+        ],
+        [
+          -7.611,
+          23.083
+        ],
+        [
+          -8.94,
+          22.404
+        ],
+        [
+          -10.219,
+          21.636
+        ],
+        [
+          -11.443,
+          20.782
+        ],
+        [
+          -12.605,
+          19.846
+        ],
+        [
+          -13.7,
+          18.832
+        ],
+        [
+          -14.723,
+          17.746
+        ],
+        [
+          -15.669,
+          16.592
+        ],
+        [
+          -16.534,
+          15.376
+        ],
+        [
+          -17.314,
+          14.103
+        ],
+        [
+          -18.004,
+          12.78
+        ],
+        [
+          -18.602,
+          11.413
+        ],
+        [
+          -19.105,
+          10.008
+        ],
+        [
+          -19.51,
+          8.572
+        ],
+        [
+          -19.816,
+          7.112
+        ],
+        [
+          -20.021,
+          5.633
+        ],
+        [
+          -20.124,
+          4.145
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Level 3 Reading Well Curve R=21.75'",
+      "label": null
+    },
+    {
+      "id": "a5-172-well-parapet",
+      "detail_id": "PLAN/A5",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          29.008,
+          5.782
+        ],
+        [
+          28.779,
+          7.655
+        ],
+        [
+          28.422,
+          9.508
+        ],
+        [
+          27.939,
+          11.332
+        ],
+        [
+          27.332,
+          13.118
+        ],
+        [
+          26.605,
+          14.859
+        ],
+        [
+          25.759,
+          16.546
+        ],
+        [
+          24.8,
+          18.171
+        ],
+        [
+          23.731,
+          19.726
+        ],
+        [
+          22.559,
+          21.204
+        ],
+        [
+          21.288,
+          22.598
+        ],
+        [
+          19.924,
+          23.902
+        ],
+        [
+          18.474,
+          25.11
+        ],
+        [
+          16.945,
+          26.215
+        ],
+        [
+          15.343,
+          27.212
+        ],
+        [
+          13.677,
+          28.098
+        ],
+        [
+          11.954,
+          28.867
+        ],
+        [
+          10.183,
+          29.516
+        ],
+        [
+          8.371,
+          30.042
+        ],
+        [
+          6.527,
+          30.443
+        ],
+        [
+          4.66,
+          30.716
+        ],
+        [
+          2.779,
+          30.861
+        ],
+        [
+          0.893,
+          30.876
+        ],
+        [
+          -0.991,
+          30.762
+        ],
+        [
+          -2.862,
+          30.519
+        ],
+        [
+          -4.712,
+          30.149
+        ],
+        [
+          -6.532,
+          29.652
+        ],
+        [
+          -8.314,
+          29.032
+        ],
+        [
+          -10.049,
+          28.291
+        ],
+        [
+          -11.729,
+          27.432
+        ],
+        [
+          -13.347,
+          26.461
+        ],
+        [
+          -14.894,
+          25.381
+        ],
+        [
+          -16.363,
+          24.197
+        ],
+        [
+          -17.748,
+          22.916
+        ],
+        [
+          -19.042,
+          21.542
+        ],
+        [
+          -20.238,
+          20.083
+        ],
+        [
+          -21.332,
+          18.546
+        ],
+        [
+          -22.317,
+          16.937
+        ],
+        [
+          -23.19,
+          15.264
+        ],
+        [
+          -23.946,
+          13.535
+        ],
+        [
+          -24.582,
+          11.759
+        ],
+        [
+          -25.094,
+          9.943
+        ],
+        [
+          -25.481,
+          8.097
+        ],
+        [
+          -25.74,
+          6.228
+        ],
+        [
+          -25.871,
+          4.345
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Level 3 Reading Well Curve R=27.50'",
+      "label": null
+    },
+    {
+      "id": "a5-173-well-walkway",
+      "detail_id": "PLAN/A5",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          33.971,
+          12.056
+        ],
+        [
+          33.385,
+          14.003
+        ],
+        [
+          32.683,
+          15.91
+        ],
+        [
+          31.866,
+          17.772
+        ],
+        [
+          30.938,
+          19.58
+        ],
+        [
+          29.902,
+          21.329
+        ],
+        [
+          28.761,
+          23.012
+        ],
+        [
+          27.521,
+          24.622
+        ],
+        [
+          26.185,
+          26.155
+        ],
+        [
+          24.759,
+          27.603
+        ],
+        [
+          23.247,
+          28.963
+        ],
+        [
+          21.656,
+          30.228
+        ],
+        [
+          19.991,
+          31.394
+        ],
+        [
+          18.259,
+          32.457
+        ],
+        [
+          16.465,
+          33.413
+        ],
+        [
+          14.616,
+          34.259
+        ],
+        [
+          12.72,
+          34.991
+        ],
+        [
+          10.782,
+          35.606
+        ],
+        [
+          8.811,
+          36.103
+        ],
+        [
+          6.814,
+          36.479
+        ],
+        [
+          4.797,
+          36.734
+        ],
+        [
+          2.768,
+          36.866
+        ],
+        [
+          0.735,
+          36.874
+        ],
+        [
+          -1.294,
+          36.759
+        ],
+        [
+          -3.313,
+          36.522
+        ],
+        [
+          -5.314,
+          36.162
+        ],
+        [
+          -7.289,
+          35.681
+        ],
+        [
+          -9.231,
+          35.082
+        ],
+        [
+          -11.134,
+          34.366
+        ],
+        [
+          -12.989,
+          33.536
+        ],
+        [
+          -14.791,
+          32.595
+        ],
+        [
+          -16.533,
+          31.546
+        ],
+        [
+          -18.207,
+          30.394
+        ],
+        [
+          -19.809,
+          29.142
+        ],
+        [
+          -21.332,
+          27.795
+        ],
+        [
+          -22.77,
+          26.359
+        ],
+        [
+          -24.118,
+          24.838
+        ],
+        [
+          -25.372,
+          23.237
+        ],
+        [
+          -26.526,
+          21.564
+        ],
+        [
+          -27.577,
+          19.824
+        ],
+        [
+          -28.52,
+          18.023
+        ],
+        [
+          -29.353,
+          16.169
+        ],
+        [
+          -30.071,
+          14.267
+        ],
+        [
+          -30.673,
+          12.325
+        ],
+        [
+          -31.156,
+          10.351
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-WELL-ARC",
+      "notes": "Level 3 Reading Well Curve R=33.50'",
+      "label": null
+    },
+    {
+      "id": "a5-174-control-desk",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -11.0,
+          -1.5
+        ],
+        [
+          -11.0,
+          5.5
+        ],
+        [
+          -8.029,
+          14.876
+        ],
+        [
+          -6.169,
+          16.209
+        ],
+        [
+          -4.128,
+          17.244
+        ],
+        [
+          -1.953,
+          17.956
+        ],
+        [
+          0.305,
+          18.329
+        ],
+        [
+          2.593,
+          18.354
+        ],
+        [
+          4.859,
+          18.03
+        ],
+        [
+          7.049,
+          17.366
+        ],
+        [
+          9.112,
+          16.376
+        ],
+        [
+          11.001,
+          15.084
+        ],
+        [
+          12.672,
+          13.52
+        ],
+        [
+          14.084,
+          11.719
+        ],
+        [
+          15.207,
+          9.725
+        ],
+        [
+          16.5,
+          -1.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Main Circulation / Control Desk Counter",
+      "label": null
+    },
+    {
+      "id": "a5-175-well-stair-1",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -47.472,
+          20.562
+        ],
+        [
+          -29.972,
+          12.562
+        ],
+        [
+          -28.558,
+          15.654
+        ],
+        [
+          -46.058,
+          23.654
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Reading Well / SE Stair #1",
+      "label": null
+    },
+    {
+      "id": "a5-176-well-stair-2",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -48.942,
+          17.346
+        ],
+        [
+          -31.442,
+          9.346
+        ],
+        [
+          -30.028,
+          12.438
+        ],
+        [
+          -47.528,
+          20.438
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Reading Well / SE Stair #2",
+      "label": null
+    },
+    {
+      "id": "a5-177-well-stair-3",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          24.652,
+          26.148
+        ],
+        [
+          38.452,
+          39.748
+        ],
+        [
+          36.066,
+          42.17
+        ],
+        [
+          22.266,
+          28.57
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Reading Well / SE Stair #3",
+      "label": null
+    },
+    {
+      "id": "a5-178-well-stair-4",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          27.134,
+          23.63
+        ],
+        [
+          40.934,
+          37.23
+        ],
+        [
+          38.548,
+          39.652
+        ],
+        [
+          24.748,
+          26.052
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Reading Well / SE Stair #4",
+      "label": null
+    },
+    {
+      "id": "a5-179-well-stair-5",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          62.801,
+          47.217
+        ],
+        [
+          77.677,
+          59.825
+        ],
+        [
+          73.926,
+          64.25
+        ],
+        [
+          59.051,
+          51.641
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Reading Well / SE Stair #5",
+      "label": null
+    },
+    {
+      "id": "a5-180-stair4-tread-1",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -10.125
+        ],
+        [
+          61.0,
+          -10.125
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-181-stair4-tread-2",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -11.25
+        ],
+        [
+          61.0,
+          -11.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-182-stair4-tread-3",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -12.375
+        ],
+        [
+          61.0,
+          -12.375
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-183-stair4-tread-4",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -13.5
+        ],
+        [
+          61.0,
+          -13.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-184-stair4-tread-5",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -14.625
+        ],
+        [
+          61.0,
+          -14.625
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-185-stair4-tread-6",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -15.75
+        ],
+        [
+          61.0,
+          -15.75
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-186-stair4-tread-7",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          54.5,
+          -16.875
+        ],
+        [
+          61.0,
+          -16.875
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "East stair treads",
+      "label": null
+    },
+    {
+      "id": "a5-187-stack-01",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -45.05,
+          22.744
+        ],
+        [
+          -63.721,
+          29.911
+        ],
+        [
+          -64.689,
+          27.39
+        ],
+        [
+          -46.017,
+          20.223
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #1",
+      "label": null
+    },
+    {
+      "id": "a5-188-stack-02",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -42.855,
+          27.36
+        ],
+        [
+          -60.706,
+          36.378
+        ],
+        [
+          -61.924,
+          33.968
+        ],
+        [
+          -44.072,
+          24.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #2",
+      "label": null
+    },
+    {
+      "id": "a5-189-stack-03",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -40.401,
+          31.438
+        ],
+        [
+          -57.325,
+          42.096
+        ],
+        [
+          -58.764,
+          39.811
+        ],
+        [
+          -41.84,
+          29.154
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #3",
+      "label": null
+    },
+    {
+      "id": "a5-190-stack-04",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -31.51,
+          41.53
+        ],
+        [
+          -45.021,
+          56.276
+        ],
+        [
+          -47.012,
+          54.452
+        ],
+        [
+          -33.5,
+          39.706
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #4",
+      "label": null
+    },
+    {
+      "id": "a5-191-stack-05",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -27.413,
+          44.733
+        ],
+        [
+          -39.338,
+          60.789
+        ],
+        [
+          -41.505,
+          59.179
+        ],
+        [
+          -29.581,
+          43.123
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #5",
+      "label": null
+    },
+    {
+      "id": "a5-192-stack-06",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -23.086,
+          47.454
+        ],
+        [
+          -33.327,
+          64.634
+        ],
+        [
+          -35.646,
+          63.251
+        ],
+        [
+          -25.405,
+          46.072
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #6",
+      "label": null
+    },
+    {
+      "id": "a5-193-stack-07",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -18.506,
+          49.725
+        ],
+        [
+          -26.959,
+          67.851
+        ],
+        [
+          -29.406,
+          66.71
+        ],
+        [
+          -20.953,
+          48.584
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #7",
+      "label": null
+    },
+    {
+      "id": "a5-194-stack-08",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -13.72,
+          51.521
+        ],
+        [
+          -20.298,
+          70.408
+        ],
+        [
+          -22.848,
+          69.52
+        ],
+        [
+          -16.27,
+          50.633
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #8",
+      "label": null
+    },
+    {
+      "id": "a5-195-stack-09",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -0.035,
+          53.877
+        ],
+        [
+          -1.221,
+          73.842
+        ],
+        [
+          -3.916,
+          73.682
+        ],
+        [
+          -2.73,
+          53.717
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #9",
+      "label": null
+    },
+    {
+      "id": "a5-196-stack-10",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          6.131,
+          53.701
+        ],
+        [
+          7.386,
+          73.662
+        ],
+        [
+          4.692,
+          73.831
+        ],
+        [
+          3.436,
+          53.871
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #10",
+      "label": null
+    },
+    {
+      "id": "a5-197-stack-11",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          12.229,
+          52.776
+        ],
+        [
+          15.908,
+          72.434
+        ],
+        [
+          13.254,
+          72.931
+        ],
+        [
+          9.575,
+          53.272
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #11",
+      "label": null
+    },
+    {
+      "id": "a5-198-stack-12",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          18.169,
+          51.114
+        ],
+        [
+          24.216,
+          70.177
+        ],
+        [
+          21.643,
+          70.994
+        ],
+        [
+          15.595,
+          51.93
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #12",
+      "label": null
+    },
+    {
+      "id": "a5-199-stack-13",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          30.611,
+          44.752
+        ],
+        [
+          41.65,
+          61.43
+        ],
+        [
+          39.398,
+          62.92
+        ],
+        [
+          28.359,
+          46.242
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Radial Bookstack #13",
+      "label": null
+    },
+    {
+      "id": "a5-200-carrel-01",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -85.427,
+          17.921
+        ],
+        [
+          -81.964,
+          24.113
+        ],
+        [
+          -77.076,
+          21.379
+        ],
+        [
+          -80.539,
+          15.187
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #1",
+      "label": null
+    },
+    {
+      "id": "a5-201-carrel-02",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -81.427,
+          25.073
+        ],
+        [
+          -77.964,
+          31.265
+        ],
+        [
+          -73.076,
+          28.531
+        ],
+        [
+          -76.539,
+          22.339
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #2",
+      "label": null
+    },
+    {
+      "id": "a5-202-carrel-03",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -77.427,
+          32.225
+        ],
+        [
+          -73.964,
+          38.417
+        ],
+        [
+          -69.076,
+          35.683
+        ],
+        [
+          -72.539,
+          29.491
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #3",
+      "label": null
+    },
+    {
+      "id": "a5-203-carrel-04",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -73.427,
+          39.377
+        ],
+        [
+          -69.964,
+          45.569
+        ],
+        [
+          -65.076,
+          42.835
+        ],
+        [
+          -68.539,
+          36.643
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #4",
+      "label": null
+    },
+    {
+      "id": "a5-204-carrel-05",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -69.427,
+          46.529
+        ],
+        [
+          -65.964,
+          52.721
+        ],
+        [
+          -61.076,
+          49.987
+        ],
+        [
+          -64.539,
+          43.795
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #5",
+      "label": null
+    },
+    {
+      "id": "a5-205-carrel-06",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -56.571,
+          62.302
+        ],
+        [
+          -50.117,
+          66.278
+        ],
+        [
+          -47.18,
+          61.51
+        ],
+        [
+          -53.634,
+          57.535
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #6",
+      "label": null
+    },
+    {
+      "id": "a5-206-carrel-07",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -49.181,
+          66.855
+        ],
+        [
+          -42.727,
+          70.831
+        ],
+        [
+          -39.79,
+          66.063
+        ],
+        [
+          -46.244,
+          62.087
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #7",
+      "label": null
+    },
+    {
+      "id": "a5-207-carrel-08",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -41.79,
+          71.408
+        ],
+        [
+          -35.337,
+          75.384
+        ],
+        [
+          -32.399,
+          70.616
+        ],
+        [
+          -38.853,
+          66.64
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #8",
+      "label": null
+    },
+    {
+      "id": "a5-208-carrel-09",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -34.4,
+          75.961
+        ],
+        [
+          -27.946,
+          79.937
+        ],
+        [
+          -25.009,
+          75.169
+        ],
+        [
+          -31.463,
+          71.193
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #9",
+      "label": null
+    },
+    {
+      "id": "a5-209-carrel-10",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -27.01,
+          80.514
+        ],
+        [
+          -20.556,
+          84.489
+        ],
+        [
+          -17.619,
+          79.721
+        ],
+        [
+          -24.072,
+          75.746
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #10",
+      "label": null
+    },
+    {
+      "id": "a5-210-carrel-11",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -7.232,
+          87.074
+        ],
+        [
+          0.349,
+          87.255
+        ],
+        [
+          0.483,
+          81.657
+        ],
+        [
+          -7.098,
+          81.476
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #11",
+      "label": null
+    },
+    {
+      "id": "a5-211-carrel-12",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          1.449,
+          87.282
+        ],
+        [
+          9.031,
+          87.463
+        ],
+        [
+          9.165,
+          81.865
+        ],
+        [
+          1.583,
+          81.683
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #12",
+      "label": null
+    },
+    {
+      "id": "a5-212-carrel-13",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          10.131,
+          87.49
+        ],
+        [
+          17.712,
+          87.671
+        ],
+        [
+          17.846,
+          82.073
+        ],
+        [
+          10.265,
+          81.891
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #13",
+      "label": null
+    },
+    {
+      "id": "a5-213-carrel-14",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          18.812,
+          87.697
+        ],
+        [
+          26.394,
+          87.879
+        ],
+        [
+          26.528,
+          82.28
+        ],
+        [
+          18.946,
+          82.099
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #14",
+      "label": null
+    },
+    {
+      "id": "a5-214-carrel-15",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          27.494,
+          87.905
+        ],
+        [
+          35.076,
+          88.087
+        ],
+        [
+          35.21,
+          82.488
+        ],
+        [
+          27.628,
+          82.307
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #15",
+      "label": null
+    },
+    {
+      "id": "a5-215-carrel-16",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          49.032,
+          85.141
+        ],
+        [
+          56.199,
+          83.273
+        ],
+        [
+          54.786,
+          77.854
+        ],
+        [
+          47.619,
+          79.722
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #16",
+      "label": null
+    },
+    {
+      "id": "a5-216-carrel-17",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          57.263,
+          82.996
+        ],
+        [
+          64.43,
+          81.128
+        ],
+        [
+          63.018,
+          75.709
+        ],
+        [
+          55.851,
+          77.577
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #17",
+      "label": null
+    },
+    {
+      "id": "a5-217-carrel-18",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          65.495,
+          80.85
+        ],
+        [
+          72.662,
+          78.982
+        ],
+        [
+          71.249,
+          73.563
+        ],
+        [
+          64.082,
+          75.431
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #18",
+      "label": null
+    },
+    {
+      "id": "a5-218-carrel-19",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          73.726,
+          78.704
+        ],
+        [
+          80.893,
+          76.836
+        ],
+        [
+          79.481,
+          71.417
+        ],
+        [
+          72.313,
+          73.286
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #19",
+      "label": null
+    },
+    {
+      "id": "a5-219-carrel-20",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          81.957,
+          76.559
+        ],
+        [
+          89.124,
+          74.691
+        ],
+        [
+          87.712,
+          69.272
+        ],
+        [
+          80.545,
+          71.14
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Perimeter Study Carrel #20",
+      "label": null
     }
   ],
   "facts": [

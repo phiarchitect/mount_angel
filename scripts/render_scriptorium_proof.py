@@ -16,9 +16,9 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from phiarchitect.mountangel.scriptorium import (
-    FABRICA_MATERIAL_STYLES,
     VIEW_TYPE_COLORS,
     render_sheet_segmentation_svg,
+    resolve_primitive_style,
     validate_sheet_record,
 )
 
@@ -43,6 +43,34 @@ def _ft_to_px(pt_ft: list[float], detail: dict) -> tuple[float, float] | None:
     rx = float(pt_ft[0]) * math.cos(rot_rad) - float(pt_ft[1]) * math.sin(rot_rad)
     ry = float(pt_ft[0]) * math.sin(rot_rad) + float(pt_ft[1]) * math.cos(rot_rad)
     return float(origin[0]) + rx * float(px_x), float(origin[1]) - ry * float(px_y)
+
+
+def _draw_dashed_polyline(
+    draw: ImageDraw.ImageDraw,
+    pts: list[tuple[float, float]],
+    color: tuple[int, int, int, int],
+    width: int,
+    dash_len: float = 10.0,
+    gap_len: float = 6.0,
+) -> None:
+    """Rasterize a dashed polyline onto Pillow overlay."""
+    for idx in range(len(pts) - 1):
+        x0, y0 = pts[idx]
+        x1, y1 = pts[idx + 1]
+        dx, dy = x1 - x0, y1 - y0
+        seg_len = math.hypot(dx, dy)
+        if seg_len < 1e-4:
+            continue
+        ux, uy = dx / seg_len, dy / seg_len
+        pos = 0.0
+        while pos < seg_len:
+            end = min(pos + dash_len, seg_len)
+            draw.line(
+                (x0 + ux * pos, y0 + uy * pos, x0 + ux * end, y0 + uy * end),
+                fill=color,
+                width=width,
+            )
+            pos += dash_len + gap_len
 
 
 def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
@@ -96,24 +124,43 @@ def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
         if not detail:
             continue
         pts = [pt for pt in (_ft_to_px(p, detail) for p in prim.get("points_ft", [])) if pt]
+        if not pts:
+            continue
+        kind = str(prim.get("kind") or "")
+        st = resolve_primitive_style(prim)
+        s_rgb = _hex_to_rgb(st["stroke"])
+        f_rgb = _hex_to_rgb(st["fill"])
+        w = max(1, round(float(st["stroke_width"])))
+
+        if kind == "working_point":
+            wx, wy = pts[0]
+            draw.ellipse((wx - 5, wy - 5, wx + 5, wy + 5), fill=(*f_rgb, 80), outline=(*s_rgb, 245), width=2)
+            draw.line((wx - 9, wy, wx + 9, wy), fill=(*s_rgb, 245), width=2)
+            draw.line((wx, wy - 9, wx, wy + 9), fill=(*s_rgb, 245), width=2)
+            if prim.get("label"):
+                draw.text((wx + 11, wy - 7), str(prim["label"]), fill=(120, 53, 15, 255))
+            continue
+
         if len(pts) < 2:
             continue
-        mat_id = str(prim.get("fabrica_material_id") or "")
-        style = FABRICA_MATERIAL_STYLES.get(mat_id)
-        if style:
-            s_rgb = _hex_to_rgb(style["stroke"])
-            f_rgb = _hex_to_rgb(style["fill"])
-            if prim.get("closed") and len(pts) >= 3:
-                draw.polygon(pts, fill=(*f_rgb, 64), outline=(*s_rgb, 235), width=2)
-            else:
-                if prim.get("closed"):
-                    pts.append(pts[0])
-                draw.line(pts, fill=(*s_rgb, 235), width=2)
+
+        if prim.get("closed") and len(pts) >= 3:
+            alpha = round(float(st["fill_opacity"]) * 255)
+            draw.polygon(pts, fill=(*f_rgb, alpha), outline=(*s_rgb, 240), width=w)
         else:
             if prim.get("closed"):
                 pts.append(pts[0])
-            color = (22, 163, 74, 225) if prim.get("kind") == "regulating_ray" else (225, 29, 72, 235)
-            draw.line(pts, fill=color, width=2)
+            if st["dasharray"]:
+                _draw_dashed_polyline(draw, pts, (*s_rgb, 230), width=w)
+            else:
+                draw.line(pts, fill=(*s_rgb, 235), width=w)
+
+        if prim.get("label") and st["bubble"]:
+            bx, by = pts[0]
+            r_b = 10 if kind == "section_cut" else 9
+            draw.ellipse((bx - r_b, by - r_b, bx + r_b, by + r_b), fill=(255, 255, 255, 235), outline=(*s_rgb, 245), width=2)
+            lbl_s = str(prim["label"])
+            draw.text((bx - 3 * len(lbl_s), by - 5), lbl_s, fill=(*s_rgb, 255))
 
     Image.alpha_composite(base, overlay).convert("RGB").save(proof_path)
     return svg_path, proof_path

@@ -81,6 +81,7 @@
           <button type="button" id="modeFullSheetBtn" class="sv-pill active" title="Show full archival sheet (Hotkey: Esc)">Full Sheet</button>
           <button type="button" id="modeDetailZoomBtn" class="sv-pill" title="Focus on active DetailViewport">Detail Zoom</button>
           <button type="button" id="fitViewBtn" class="sv-btn-sm" title="Reset Zoom &amp; Pan (Hotkey: F)">Fit</button>
+          <button type="button" id="pureVectorBtn" class="sv-pill" title="Toggle 0% Pure Vector vs 85% Scan Overlay (Hotkey: V)">Pure Vector</button>
           <span class="sv-scale-readout" id="activeScopeBadge">21-a21 &middot; Full Sheet</span>
         </div>
 
@@ -106,6 +107,7 @@
       </div>
 
       <div class="sv-material-bar" id="materialFilterBar"></div>
+      <div class="sv-material-bar sv-kind-bar" id="kindFilterBar"></div>
 
       <div class="sv-canvas-viewport" id="canvasViewport">
         <svg id="stageSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
