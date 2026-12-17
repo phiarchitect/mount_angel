@@ -38,7 +38,30 @@
         "33-s2:PLAN/S2",
         "12-a12:SOUTH/A12"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          0.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.6,
+          "flip": false
+        },
+        "placement_note": "South Entry Canopy Grade Beams 1-3 Foundation Plan below Marquee"
+      }
     },
     {
       "detail_id": "B1/S18",
@@ -70,7 +93,26 @@
         "28-a27:CANOPY_RCP/A27",
         "12-a12:SOUTH/A12"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          10.9833
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\""
+      }
     },
     {
       "detail_id": "A2/S18",
@@ -100,7 +142,26 @@
       "parent_refs": [
         "A1/S18"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          1.3333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry Canopy Grade Beam 1 Elevation along South Column Line"
+      }
     },
     {
       "detail_id": "B2/S18",
@@ -160,7 +221,26 @@
       "parent_refs": [
         "B1/S18"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          10.8333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Top Cap & Twin 8C18.75 Girder Seat"
+      }
     },
     {
       "detail_id": "A6/S18",
@@ -251,7 +331,26 @@
         "A1/S18",
         "A2/S18"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          1.3333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Base Plate on Concrete Grade Beam"
+      }
     },
     {
       "detail_id": "A9/S18",

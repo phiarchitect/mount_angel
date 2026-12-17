@@ -41,6 +41,7 @@
       <a href="log/index.html" class="suite-link">Log</a>
       <a href="modules/index.html" class="suite-link">Modules</a>
       <a href="about/index.html" class="suite-link">About</a>
+      <a href="scriptorium-viewer.html" class="suite-link">Scriptorium</a>
       <a href="library-3d.html" class="suite-link suite-link-3d is-active">&#9670; 3D Model</a>
     </nav>
   </header>
@@ -157,6 +158,32 @@
         <button type="button" class="pill-btn" data-smode="steel">Steel</button>
       </div>
       <div class="preset-grid" id="structDetailButtons" style="margin-top:6px;"></div>
+    </div>
+
+    <div>
+      <div class="panel-heading">
+        <span>Scriptorium 3D Details</span>
+        <a id="openScriptoriumViewerLink" href="scriptorium-viewer.html" style="font-size:0.65rem;color:#fde047;text-decoration:none;font-weight:600;" title="Open in Interactive Scriptorium Folio Viewer">Viewer &#8599;</a>
+      </div>
+      <div class="mode-pills" id="scriptoriumModePills" style="grid-template-columns: repeat(3, 1fr); margin-top:6px;">
+        <button type="button" class="pill-btn active" data-scrmode="off">Off</button>
+        <button type="button" class="pill-btn" data-scrmode="active">Active</button>
+        <button type="button" class="pill-btn" data-scrmode="all">All 3D</button>
+      </div>
+      <div class="sec-box" style="margin-top:6px;">
+        <div class="mode-pills" id="scriptoriumDispPills" style="grid-template-columns: repeat(2, 1fr);">
+          <button type="button" class="pill-btn active" data-scrdisp="both">Scan + Vec</button>
+          <button type="button" class="pill-btn" data-scrdisp="vectors">Vectors Only</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-hdr">
+            <span>Detail Scan Alpha</span>
+            <span class="slider-val" id="scriptoriumScanVal">72%</span>
+          </div>
+          <input type="range" id="scriptoriumScanAlpha" min="0" max="100" step="2" value="72" />
+        </div>
+      </div>
+      <div class="preset-grid" id="scriptoriumDetailButtons" style="margin-top:6px;max-height:170px;overflow-y:auto;"></div>
     </div>
 
     <div>

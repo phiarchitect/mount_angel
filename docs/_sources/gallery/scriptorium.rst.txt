@@ -12,10 +12,15 @@ Architectural Scriptorium (47 Sheets Audited & Proven)
 
 All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have been segmented into multi-scale viewports, overlaid with constructive coordinate geometry, annotated with verbatim ink ``WorkFact`` records, bound to canonical ``fabrica`` material IDs, and audited against ``AaltoGeometry``.
 
+**Interactive Apps:** `Launch Folio-Style Scriptorium Workbench ↗ <../scriptorium-viewer.html>`__ · `Inspect 3D-Placed Details in WebGL2 Model ↗ <../library-3d.html?details=all>`__
+
 .. toctree::
    :hidden:
    :maxdepth: 1
 
+   scriptorium/05-a5
+   scriptorium/13-a13
+   scriptorium/18-a18
    scriptorium/21-a21
    scriptorium/48-s17
    scriptorium/49-s18
@@ -33,8 +38,8 @@ Audit & Extraction Summary
 Atomic Detail & 4× Vector Coverage
 ----------------------------------
 
-- **Atomic Sheets:** 27 / 47 (52 zoomed 4× detail proofs rendered)
-- **Completed 4× Atomic Detail Pages:** :doc:`21-a21 <scriptorium/21-a21>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
+- **Atomic Sheets:** 27 / 47 (71 zoomed 4× detail proofs rendered)
+- **Completed 4× Atomic Detail Pages:** :doc:`05-a5 <scriptorium/05-a5>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
 - **Stage 2 Grouped-Strip Queue (20 sheets):** ``02-a2``, ``07-a7``, ``11-a11``, ``12-a12``, ``13-a13``, ``15-a15``, ``19-a19``, ``20-a20``, ``23-a23``, ``24-a24``, ``27-a26``, ``38-s7``, ``39-s8``, ``40-s9``, ``41-s10``, ``42-s11``, ``43-s12``, ``44-s13``, ``46-s15``, ``47-s16``
 
 Model Reconciliation Queue
@@ -80,7 +85,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/05-a5_proof.png
       :alt: Sheet 05-a5 — FLOOR PLAN LEVEL #3 (2 viewports, 8 facts)
 
-      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **8 vectors** · **8 facts**
+      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **8 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/05-a5>`
 
    .. figure:: /_static/scriptorium/proofs/06-a6_proof.png
       :alt: Sheet 06-a6 — BASIC PLAN LAYOUT (5 viewports, 6 facts)
@@ -179,7 +184,7 @@ Batch 2: Elevations & Longitudinal Sections (4 Sheets)
    .. figure:: /_static/scriptorium/proofs/13-a13_proof.png
       :alt: Sheet 13-a13 — SECTIONS & DETAILS (10 viewports, 8 facts)
 
-      ``13-a13`` — SECTIONS & DETAILS · **10 viewports** (2 calibrated) · **12 vectors** · **8 facts**
+      ``13-a13`` — SECTIONS & DETAILS · **10 viewports** (2 calibrated) · **12 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/13-a13>`
 
    .. figure:: /_static/scriptorium/proofs/14-a14_proof.png
       :alt: Sheet 14-a14 — INTERIOR ELEVATIONS (8 viewports, 5 facts)
@@ -211,7 +216,7 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/18-a18_proof.png
       :alt: Sheet 18-a18 — WALL SECTIONS & SKYLIGHT DETAILS (7 viewports, 11 facts)
 
-      ``18-a18`` — WALL SECTIONS & SKYLIGHT DETAILS · **7 viewports** (1 calibrated) · **3 vectors** · **11 facts**
+      ``18-a18`` — WALL SECTIONS & SKYLIGHT DETAILS · **7 viewports** (1 calibrated) · **3 vectors** · **11 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/18-a18>`
 
 .. container:: ma-pair-grid
 

@@ -168,7 +168,9 @@ def _write_sheet_detail_page(sid: str, sheet: dict[str, Any]) -> Path:
         "=" * len(heading),
         "",
         (
-            f"Back to :doc:`All 47 Audited Sheets <../scriptorium>` · **Series:** {sheet.get('series')} · "
+            f"Back to :doc:`All 47 Audited Sheets <../scriptorium>` · "
+            f"`Open {sid} in Interactive Workbench ↗ <../../scriptorium-viewer.html?sheet={sid}>`__ · "
+            f"**Series:** {sheet.get('series')} · "
             f"**Details:** {len(details)} ({traced_count} traced) · "
             f"**Vectors:** {len(prims)} · **WorkFacts:** {len(facts)}"
         ),
@@ -263,6 +265,12 @@ def _build_gallery_rst(
             "segmented into multi-scale viewports, overlaid with constructive coordinate "
             "geometry, annotated with verbatim ink ``WorkFact`` records, bound to canonical "
             "``fabrica`` material IDs, and audited against ``AaltoGeometry``."
+        ),
+        "",
+        (
+            "**Interactive Apps:** "
+            "`Launch Folio-Style Scriptorium Workbench ↗ <../scriptorium-viewer.html>`__ · "
+            "`Inspect 3D-Placed Details in WebGL2 Model ↗ <../library-3d.html?details=all>`__"
         ),
         "",
     ]

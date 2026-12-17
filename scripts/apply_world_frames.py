@@ -1,0 +1,219 @@
+"""Apply analytically anchored 3D world_frame placements to key Scriptorium details."""
+
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SRC_DIR = REPO_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from phiarchitect.mountangel.scriptorium import validate_sheet_record
+from phiarchitect.mountangel.vectors import AaltoGeometry
+
+SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
+
+
+def _radial_pt(
+    center_ft: tuple[float, float],
+    radius_ft: float,
+    deg: float,
+    z_ft: float,
+) -> list[float]:
+    rad = math.radians(deg)
+    return [
+        round(center_ft[0] + radius_ft * math.cos(rad), 4),
+        round(center_ft[1] + radius_ft * math.sin(rad), 4),
+        round(z_ft, 4),
+    ]
+
+
+def _radial_u(deg: float, inward: bool = False) -> list[float]:
+    rad = math.radians(deg)
+    sign = -1.0 if inward else 1.0
+    return [round(sign * math.cos(rad), 6), round(sign * math.sin(rad), 6), 0.0]
+
+
+def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
+    """Return mapping of ``(sheet_id, detail_id)`` -> ``world_frame`` dicts."""
+    g = AaltoGeometry
+    y_g2 = g.GRID_Y["2"]  # -51.6667 ft
+    y_can_s = y_g2 - 16.5  # -68.1667 ft
+    x_can_sw = -17.5
+
+    specs: dict[tuple[str, str], dict[str, Any]] = {
+        ("05-a5", "PLAN/A5"): {
+            "origin_ft": [0.0, 0.0, 0.15],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.1, "flip": False},
+            "placement_note": "Level 3 Master Plan (+128'-6\" datum) anchored on WP #3 (0, 0)",
+        },
+        ("13-a13", "SEC_AA/A13"): {
+            "origin_ft": [-11.1877, 0.0, 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": -3.41, "flip": False},
+            "placement_note": "Longitudinal Section A-A cut at X = -3.41 m looking East across Reading Well",
+        },
+        ("13-a13", "SEC_BB/A13"): {
+            "origin_ft": [0.0, -26.4108, 0.0],
+            "u_axis": [-1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "y", "pos_m": -8.05, "flip": False},
+            "placement_note": "Transverse Section B-B cut at Y = -8.05 m across Auditorium, Lobby & West Wing",
+        },
+        ("18-a18", "4/A18"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_INNER, g.RAY_C_DEG, g.Z_FAN_CEIL_FT),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "North Daylight Scoop Architectural Section on Ray C (99.37°) from R=28'-10\" @ EL. +139'-10\"",
+        },
+        ("48-s17", "D/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_INNER, g.RAY_D_DEG, g.Z_FAN_CEIL_FT),
+            "u_axis": _radial_u(g.RAY_D_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_D_DEG, 2), "flip": False},
+            "placement_note": "Main Skylight Steel Truss Detail D/S17 placed on Ray D (64.54°) from WP #3A R=28'-10\"",
+        },
+        ("48-s17", "A/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_OUTER, g.RAY_C_DEG, g.Z_HEADER_BEAM_BOT_FT),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "18WF50 Radial Header Beam to 21WF Skylight Ring @ R=41'-2\" on Ray C",
+        },
+        ("48-s17", "B/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_WELL_COL_RING, g.RAY_C_DEG, g.Z_HEADER_BEAM_BOT_FT),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "Header Beam Bearing Seat on Concrete Well Column @ R=32'-0\" on Ray C",
+        },
+        ("48-s17", "F/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_OUTER, g.RAY_B_DEG, g.Z_HEADER_BEAM_TOP_FT),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_B_DEG, 2), "flip": False},
+            "placement_note": "24WF68 Inner Polygonal Ring Splice Connection @ R=41'-2\" on Ray B",
+        },
+        ("48-s17", "G/S17"): {
+            "origin_ft": _radial_pt(g.WP3, 76.0, g.RAY_C_DEG, g.Z_HEADER_BEAM_TOP_FT),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "8WF17 North Eave +10\" Step-Up to 21WF96 Perimeter Edge Beam on Ray C",
+        },
+        ("49-s18", "A1/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, 0.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.6, "flip": False},
+            "placement_note": "South Entry Canopy Grade Beams 1-3 Foundation Plan below Marquee",
+        },
+        ("49-s18", "B1/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, round(g.Z_CANOPY_FT + 0.15, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\"",
+        },
+        ("49-s18", "A2/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, round(g.Z_LOBBY_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "South Entry Canopy Grade Beam 1 Elevation along South Column Line",
+        },
+        ("49-s18", "A5/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, round(g.Z_CANOPY_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "SW Entry Canopy 5\"Ø Pipe Column Top Cap & Twin 8C18.75 Girder Seat",
+        },
+        ("49-s18", "A8/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, round(g.Z_LOBBY_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "SW Entry Canopy 5\"Ø Pipe Column Base Plate on Concrete Grade Beam",
+        },
+        ("21-a21", "1/A21"): {
+            "origin_ft": _radial_pt(g.WP3, 88.5, g.RAY_C_DEG, g.Z_FAN_CEIL_FT),
+            "u_axis": _radial_u(g.RAY_C_DEG, inward=True),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "North Clerestory Window Head Detail 1/A21 @ Level 3 Fan Eave on Ray C",
+        },
+        ("21-a21", "4/A21"): {
+            "origin_ft": _radial_pt(g.WP3, 88.5, g.RAY_C_DEG, 3.5),
+            "u_axis": _radial_u(g.RAY_C_DEG, inward=True),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "North Clerestory Window Sill & Brick Curb 4/A21 @ Level 3 on Ray C",
+        },
+        ("21-a21", "5/A21"): {
+            "origin_ft": _radial_pt(g.WP3, 88.5, g.RAY_C_DEG, 8.5),
+            "u_axis": _radial_u(g.RAY_C_DEG, inward=True),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+            "placement_note": "North Wall / Carrel Lintel Window Head 5/A21 on Ray C",
+        },
+        ("21-a21", "15/A21"): {
+            "origin_ft": [-6.0, round(y_g2, 4), round(g.Z_SOUTH_CEIL_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-6.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Lobby Window Head Detail 15/A21 at Grid 2 Curtain Wall",
+        },
+        ("21-a21", "20/A21"): {
+            "origin_ft": [-6.0, round(y_g2, 4), round(g.Z_LOBBY_FT + 1.5, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-6.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Lobby Sill Curb & Sawtooth Brick Detail 20/A21 at Grid 2",
+        },
+        ("21-a21", "27/A21"): {
+            "origin_ft": [-3.0, round(y_g2, 4), round(g.Z_SOUTH_CEIL_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Full-Scale Lobby Aluminum Head Extrusion 27/A21 at Grid 2 South Wall",
+        },
+    }
+    return specs
+
+
+def main() -> int:
+    specs = build_world_frame_specs()
+    by_sheet: dict[str, dict[str, dict[str, Any]]] = {}
+    for (sid, did), wf in specs.items():
+        by_sheet.setdefault(sid, {})[did] = wf
+
+    updated_details = 0
+    for sid, det_map in sorted(by_sheet.items()):
+        sp = SHEETS_DIR / f"{sid}.json"
+        record = json.loads(sp.read_text(encoding="utf-8"))
+        for detail in record.get("details", []):
+            did = str(detail["detail_id"])
+            if did in det_map:
+                detail["world_frame"] = det_map[did]
+                updated_details += 1
+        errs = validate_sheet_record(record, repo_root=REPO_ROOT)
+        if errs:
+            raise ValueError(f"Validation failed on {sid}: {errs}")
+        sp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+    print(f"[world] anchored {updated_details} details across {len(by_sheet)} sheets")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

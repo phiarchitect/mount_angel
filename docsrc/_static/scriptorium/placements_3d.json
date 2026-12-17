@@ -1,0 +1,4206 @@
+{
+  "schema_version": "1.0",
+  "placement_count": 20,
+  "placements": [
+    {
+      "sheet_id": "05-a5",
+      "detail_id": "PLAN/A5",
+      "slug": "plan_a5",
+      "title": "Floor Plan Level #3",
+      "scale_label": "1/8\" = 1'-0\"",
+      "origin_m": [
+        0.0,
+        0.0,
+        0.04572
+      ],
+      "u_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quad_corners_m": [
+        [
+          -51.84329,
+          -25.1746,
+          0.04572
+        ],
+        [
+          40.13777,
+          -25.14249,
+          0.04572
+        ],
+        [
+          40.11562,
+          38.31946,
+          0.04572
+        ],
+        [
+          -51.86544,
+          38.28735,
+          0.04572
+        ]
+      ],
+      "center_m": [
+        -5.86383,
+        6.57243,
+        0.04572
+      ],
+      "span_m": 111.7494,
+      "camera": {
+        "target": [
+          -5.86383,
+          6.57243,
+          0.04572
+        ],
+        "eye_offset_m": [
+          0.0,
+          0.0,
+          150.8617
+        ]
+      },
+      "section_cut": {
+        "mode": "z",
+        "pos_m": 1.1,
+        "flip": false
+      },
+      "placement_note": "Level 3 Master Plan (+128'-6\" datum) anchored on WP #3 (0, 0)",
+      "primitives": [
+        {
+          "id": "V-A5-RAY-A",
+          "kind": "regulating_ray",
+          "closed": false,
+          "points_m": [
+            [
+              0.86415,
+              -1.5999,
+              0.04572
+            ],
+            [
+              -27.14138,
+              4.20058,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#16a34a",
+          "fill": "#16a34a",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ray A from WP #2 (+2'-10\", -5'-3\") to WP #4 West Jamb (-89'-0 1/2\", +13'-9 3/4\")"
+        },
+        {
+          "id": "V-A5-RAY-B",
+          "kind": "regulating_ray",
+          "closed": false,
+          "points_m": [
+            [
+              0.0,
+              0.0,
+              0.04572
+            ],
+            [
+              -19.3865,
+              18.07802,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#16a34a",
+          "fill": "#16a34a",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ray B from WP #3 (0, 0) to WP #5 (-63'-7\", +59'-4\")"
+        },
+        {
+          "id": "V-A5-RAY-C",
+          "kind": "regulating_ray",
+          "closed": false,
+          "points_m": [
+            [
+              0.0,
+              0.0,
+              0.04572
+            ],
+            [
+              -4.50531,
+              27.25264,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#16a34a",
+          "fill": "#16a34a",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ray C from WP #3 (0, 0) to WP #6 (-14'-9\", +89'-5\")"
+        },
+        {
+          "id": "V-A5-RAY-D",
+          "kind": "regulating_ray",
+          "closed": false,
+          "points_m": [
+            [
+              0.0,
+              0.0,
+              0.04572
+            ],
+            [
+              12.96988,
+              27.25874,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#16a34a",
+          "fill": "#16a34a",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ray D from WP #3 (0, 0) through WP #3A to WP #8 (+42'-7\", +89'-5\")"
+        },
+        {
+          "id": "V-A5-RAY-E",
+          "kind": "regulating_ray",
+          "closed": false,
+          "points_m": [
+            [
+              0.86415,
+              -1.5999,
+              0.04572
+            ],
+            [
+              29.35451,
+              22.56545,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#16a34a",
+          "fill": "#16a34a",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ray E from WP #2 (+2'-10\", -5'-3\") to WP #10 East Prow (+96'-4\", +74'-0\")"
+        },
+        {
+          "id": "V-A5-GRID-6",
+          "kind": "grid_line",
+          "closed": false,
+          "points_m": [
+            [
+              -39.44621,
+              -0.01377,
+              0.04572
+            ],
+            [
+              19.02461,
+              0.00664,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Grid Line 6 (Y = 0'-0\") through WP #3 from West Wing to East Auditorium"
+        },
+        {
+          "id": "V-A5-GRID-1",
+          "kind": "grid_line",
+          "closed": false,
+          "points_m": [
+            [
+              -27.78112,
+              -18.6025,
+              0.04572
+            ],
+            [
+              19.0311,
+              -18.58616,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Grid Line 1 (Y = -61'-0\") along South Auditorium / WP #1"
+        },
+        {
+          "id": "V-A5-WELL-RING",
+          "kind": "column_arc",
+          "closed": false,
+          "points_m": [
+            [
+              -9.0591,
+              3.01009,
+              0.04572
+            ],
+            [
+              -8.70872,
+              4.28976,
+              0.04572
+            ],
+            [
+              -8.18977,
+              5.51036,
+              0.04572
+            ],
+            [
+              -7.51259,
+              6.64964,
+              0.04572
+            ],
+            [
+              -6.69182,
+              7.68716,
+              0.04572
+            ],
+            [
+              -5.74422,
+              8.60372,
+              0.04572
+            ],
+            [
+              -4.68927,
+              9.38316,
+              0.04572
+            ],
+            [
+              -3.54588,
+              10.01114,
+              0.04572
+            ],
+            [
+              -2.33477,
+              10.47638,
+              0.04572
+            ],
+            [
+              -1.07787,
+              10.76973,
+              0.04572
+            ],
+            [
+              0.20285,
+              10.88539,
+              0.04572
+            ],
+            [
+              1.48456,
+              10.82153,
+              0.04572
+            ],
+            [
+              2.74499,
+              10.57904,
+              0.04572
+            ],
+            [
+              3.9619,
+              10.1625,
+              0.04572
+            ],
+            [
+              5.11333,
+              9.57921,
+              0.04572
+            ],
+            [
+              6.17856,
+              8.83953,
+              0.04572
+            ],
+            [
+              7.13899,
+              7.95655,
+              0.04572
+            ],
+            [
+              7.97724,
+              6.94674,
+              0.04572
+            ],
+            [
+              8.67837,
+              5.82745,
+              0.04572
+            ],
+            [
+              9.23017,
+              4.61881,
+              0.04572
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "R = 32'-0\" circular column ring centered at WP #3A (+1'-7 3/8\", +3'-4 5/8\")"
+        }
+      ],
+      "key": "05-a5:PLAN/A5",
+      "crop_url": "_static/scriptorium/details/05-a5/plan_a5_crop.png"
+    },
+    {
+      "sheet_id": "13-a13",
+      "detail_id": "SEC_BB/A13",
+      "slug": "sec_bb_a13",
+      "title": "Section B-B \u2014 Transverse East-West Cut (Auditorium, Lobby & West Wing)",
+      "scale_label": "1/8\" = 1'-0\"",
+      "origin_m": [
+        0.0,
+        -8.05001,
+        0.0
+      ],
+      "u_axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          31.97563,
+          -8.05001,
+          -8.15036
+        ],
+        [
+          -45.41383,
+          -8.05001,
+          -8.28543
+        ],
+        [
+          -45.44279,
+          -8.05001,
+          8.30721
+        ],
+        [
+          31.94667,
+          -8.05001,
+          8.44228
+        ]
+      ],
+      "center_m": [
+        -6.73358,
+        -8.05001,
+        0.07843
+      ],
+      "span_m": 79.1484,
+      "camera": {
+        "target": [
+          -6.73358,
+          -8.05001,
+          0.07843
+        ],
+        "eye_offset_m": [
+          0.0,
+          106.8503,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "y",
+        "pos_m": -8.05,
+        "flip": false
+      },
+      "placement_note": "Transverse Section B-B cut at Y = -8.05 m across Auditorium, Lobby & West Wing",
+      "primitives": [
+        {
+          "id": "V-A13-BB-L1",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              19.03974,
+              -8.05001,
+              -8.65358
+            ],
+            [
+              -39.43099,
+              -8.05001,
+              -8.75563
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section B-B Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+        },
+        {
+          "id": "V-A13-BB-L2",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              19.03203,
+              -8.05001,
+              -4.23399
+            ],
+            [
+              -39.4387,
+              -8.05001,
+              -4.33604
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section B-B Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+        },
+        {
+          "id": "V-A13-BB-L3",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              19.02458,
+              -8.05001,
+              0.0332
+            ],
+            [
+              -39.44615,
+              -8.05001,
+              -0.06885
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section B-B Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+        },
+        {
+          "id": "V-A13-BB-LOBBY",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              19.02387,
+              -8.05001,
+              0.43959
+            ],
+            [
+              -39.44686,
+              -8.05001,
+              0.33754
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section B-B Lobby & Upper Wing Datum (EL. +129'-10\", Z = +1'-4\")"
+        },
+        {
+          "id": "V-A13-BB-ROOF",
+          "kind": "roof_profile",
+          "closed": false,
+          "points_m": [
+            [
+              19.01731,
+              -8.05001,
+              4.19881
+            ],
+            [
+              -39.45342,
+              -8.05001,
+              4.09676
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "6_Roof_Skylights",
+          "notes": "Lower South Wing / Lobby Roof Deck Datum (Z = +13'-8\", EL. +142'-2\")"
+        }
+      ],
+      "key": "13-a13:SEC_BB/A13",
+      "crop_url": "_static/scriptorium/details/13-a13/sec_bb_a13_crop.png"
+    },
+    {
+      "sheet_id": "13-a13",
+      "detail_id": "SEC_AA/A13",
+      "slug": "sec_aa_a13",
+      "title": "Section A-A \u2014 Longitudinal North-South Cut (Lobby, Mechanical, Well & Daylight Scoop)",
+      "scale_label": "1/8\" = 1'-0\"",
+      "origin_m": [
+        -3.41001,
+        0.0,
+        0.0
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -3.41001,
+          -24.94063,
+          -15.40854
+        ],
+        [
+          -3.41001,
+          38.53309,
+          -15.51932
+        ],
+        [
+          -3.41001,
+          38.57136,
+          6.40676
+        ],
+        [
+          -3.41001,
+          -24.90236,
+          6.51754
+        ]
+      ],
+      "center_m": [
+        -3.41001,
+        6.81536,
+        -4.50089
+      ],
+      "span_m": 67.1541,
+      "camera": {
+        "target": [
+          -3.41001,
+          6.81536,
+          -4.50089
+        ],
+        "eye_offset_m": [
+          90.658,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "x",
+        "pos_m": -3.41,
+        "flip": false
+      },
+      "placement_note": "Longitudinal Section A-A cut at X = -3.41 m looking East across Reading Well",
+      "primitives": [
+        {
+          "id": "V-A13-AA-L1",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              -18.60793,
+              -8.65434
+            ],
+            [
+              -3.41001,
+              27.23901,
+              -8.73435
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section A-A Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+        },
+        {
+          "id": "V-A13-AA-L2",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              -18.60022,
+              -4.23474
+            ],
+            [
+              -3.41001,
+              27.24672,
+              -4.31476
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section A-A Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+        },
+        {
+          "id": "V-A13-AA-MEZZ",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              5.48355,
+              -1.63516
+            ],
+            [
+              -3.41001,
+              13.40834,
+              -1.64899
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "3_Floors_Slabs",
+          "notes": "Section A-A Reading Mezzanine Slab Datum (EL. +123'-2\", Z = -5'-4\")"
+        },
+        {
+          "id": "V-A13-AA-L3",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              -18.59277,
+              0.03245
+            ],
+            [
+              -3.41001,
+              27.25417,
+              -0.04757
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Section A-A Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+        },
+        {
+          "id": "V-A13-AA-CEIL",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              0.00603,
+              3.45438
+            ],
+            [
+              -3.41001,
+              27.2602,
+              3.40682
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "6_Roof_Skylights",
+          "notes": "Fan Ceiling Plaster Soffit below 24WF68 Plenum (EL. +139'-10\", Z = +11'-4\")"
+        },
+        {
+          "id": "V-A13-AA-RIDGE",
+          "kind": "roof_profile",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              0.01077,
+              6.17219
+            ],
+            [
+              -3.41001,
+              27.26494,
+              6.12462
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "6_Roof_Skylights",
+          "notes": "Daylight Scoop Copper Ridge Peak (EL. +148'-9\", Z = +20'-3\")"
+        },
+        {
+          "id": "V-A13-AA-WP3",
+          "kind": "grid_line",
+          "closed": false,
+          "points_m": [
+            [
+              -3.41001,
+              -0.01809,
+              -10.36318
+            ],
+            [
+              -3.41001,
+              0.0117,
+              6.70559
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Vertical WP #3 / Grid 6 Datum (Y = 0'-0\")"
+        }
+      ],
+      "key": "13-a13:SEC_AA/A13",
+      "crop_url": "_static/scriptorium/details/13-a13/sec_aa_a13_crop.png"
+    },
+    {
+      "sheet_id": "18-a18",
+      "detail_id": "4/A18",
+      "slug": "4_a18",
+      "title": "Skylight Section (North Daylight Scoop)",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        -0.93894,
+        9.70316,
+        3.45439
+      ],
+      "u_axis": [
+        -0.162759,
+        0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.986666,
+        0.162759,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          -0.50472,
+          7.07087,
+          2.27942
+        ],
+        [
+          -1.80962,
+          14.98137,
+          2.27942
+        ],
+        [
+          -1.80962,
+          14.98137,
+          7.06223
+        ],
+        [
+          -0.50472,
+          7.07087,
+          7.06223
+        ]
+      ],
+      "center_m": [
+        -1.15717,
+        11.02612,
+        4.67082
+      ],
+      "span_m": 9.3356,
+      "camera": {
+        "target": [
+          -1.15717,
+          11.02612,
+          4.67082
+        ],
+        "eye_offset_m": [
+          12.435,
+          2.0513,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "North Daylight Scoop Architectural Section on Ray C (99.37\u00b0) from R=28'-10\" @ EL. +139'-10\"",
+      "primitives": [
+        {
+          "id": "V-A18-4-CEILING-OPENING",
+          "kind": "opening_span",
+          "closed": false,
+          "points_m": [
+            [
+              -0.93894,
+              9.70316,
+              3.45439
+            ],
+            [
+              -1.55078,
+              13.41222,
+              3.45439
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
+          "notes": "12'-4\" horizontal skylight ceiling opening from R_SCOOP_INNER (28'-10\") to R_SCOOP_OUTER (41'-2\") at EL. 139'-10\""
+        },
+        {
+          "id": "V-A18-4-PLASTER-VAULT",
+          "kind": "plaster_vault_arc",
+          "closed": false,
+          "points_m": [
+            [
+              -0.93894,
+              9.70316,
+              3.45439
+            ],
+            [
+              -0.93894,
+              9.70316,
+              3.75919
+            ],
+            [
+              -0.95134,
+              9.77834,
+              4.33831
+            ],
+            [
+              -0.98755,
+              9.99788,
+              4.87781
+            ],
+            [
+              -1.0456,
+              10.34974,
+              5.3411
+            ],
+            [
+              -1.121,
+              10.80686,
+              5.69467
+            ],
+            [
+              -1.23246,
+              11.48252,
+              5.99438
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
+          "notes": "Concave R = 7'-4\" curved plaster reflector cove tangent at EL. +139'-10\" rising to ridge"
+        },
+        {
+          "id": "V-A18-4-SKYLIGHT-GLAZING",
+          "kind": "glazing",
+          "closed": false,
+          "points_m": [
+            [
+              -1.23246,
+              11.48252,
+              5.99438
+            ],
+            [
+              -1.55078,
+              13.41222,
+              3.45439
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
+          "notes": "52.4 deg north daylight scoop glazing sloping from ridge down to outer ceiling line (12'-4\" opening)"
+        }
+      ],
+      "key": "18-a18:4/A18",
+      "crop_url": "_static/scriptorium/details/18-a18/4_a18_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "1/A21",
+      "slug": "1_a21",
+      "title": "HEAD - READING ROOM NORTH WALL, LEVEL #3",
+      "scale_label": "3\" = 1'-0\"",
+      "origin_m": [
+        -4.39037,
+        26.61511,
+        3.45439
+      ],
+      "u_axis": [
+        0.162759,
+        -0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        -0.986666,
+        -0.162759,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -4.43937,
+          26.91213,
+          3.2399
+        ],
+        [
+          -4.29605,
+          26.04334,
+          3.2399
+        ],
+        [
+          -4.29605,
+          26.04334,
+          3.59738
+        ],
+        [
+          -4.43937,
+          26.91213,
+          3.59738
+        ]
+      ],
+      "center_m": [
+        -4.36771,
+        26.47774,
+        3.41864
+      ],
+      "span_m": 0.9503,
+      "camera": {
+        "target": [
+          -4.36771,
+          26.47774,
+          3.41864
+        ],
+        "eye_offset_m": [
+          -3.9467,
+          -0.651,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "North Clerestory Window Head Detail 1/A21 @ Level 3 Fan Eave on Ray C",
+      "primitives": [
+        {
+          "id": "V-A21-1-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39405,
+              26.63739,
+              3.49953
+            ],
+            [
+              -4.33035,
+              26.25125,
+              3.49953
+            ],
+            [
+              -4.33035,
+              26.25125,
+              3.58984
+            ],
+            [
+              -4.39405,
+              26.63739,
+              3.58984
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Upper concrete spandrel/fascia"
+        },
+        {
+          "id": "V-A21-1-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39405,
+              26.63739,
+              3.4318
+            ],
+            [
+              -4.38608,
+              26.58912,
+              3.4318
+            ],
+            [
+              -4.38608,
+              26.58912,
+              3.49953
+            ],
+            [
+              -4.39405,
+              26.63739,
+              3.49953
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "1-3/4\"x4\" aluminum head channel"
+        },
+        {
+          "id": "V-A21-1-WOOD",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.41242,
+              26.74875,
+              3.34902
+            ],
+            [
+              -4.39894,
+              26.66707,
+              3.34902
+            ],
+            [
+              -4.39894,
+              26.66707,
+              3.58984
+            ],
+            [
+              -4.41242,
+              26.74875,
+              3.58984
+            ]
+          ],
+          "fabrica_material_id": "timber_douglas_fir",
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "label": "Timber",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Douglas fir exterior sun-slat screen"
+        },
+        {
+          "id": "V-A21-1-SOFFIT",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.38608,
+              26.58912,
+              3.46192
+            ],
+            [
+              -4.33035,
+              26.25125,
+              3.46192
+            ],
+            [
+              -4.33035,
+              26.25125,
+              3.51459
+            ],
+            [
+              -4.38608,
+              26.58912,
+              3.51459
+            ]
+          ],
+          "fabrica_material_id": "clt_plywood_laminated",
+          "stroke": "#a16207",
+          "fill": "#facc15",
+          "label": "Wood/Plywood",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Interior plaster/furring soffit lip"
+        },
+        {
+          "id": "V-A21-1-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.3916,
+              26.62253,
+              3.33396
+            ],
+            [
+              -4.38853,
+              26.60398,
+              3.33396
+            ],
+            [
+              -4.38853,
+              26.60398,
+              3.4318
+            ],
+            [
+              -4.3916,
+              26.62253,
+              3.4318
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Reading Room clerestory glazing"
+        }
+      ],
+      "key": "21-a21:1/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/1_a21_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "4/A21",
+      "slug": "4_a21",
+      "title": "SILL - READING ROOM NORTH WALL, LEVEL #3",
+      "scale_label": "3\" = 1'-0\"",
+      "origin_m": [
+        -4.39037,
+        26.61511,
+        1.0668
+      ],
+      "u_axis": [
+        0.162759,
+        -0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        -0.986666,
+        -0.162759,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -4.44304,
+          26.93441,
+          0.79587
+        ],
+        [
+          -4.29973,
+          26.06561,
+          0.79587
+        ],
+        [
+          -4.29973,
+          26.06561,
+          1.14959
+        ],
+        [
+          -4.44304,
+          26.93441,
+          1.14959
+        ]
+      ],
+      "center_m": [
+        -4.37139,
+        26.50001,
+        0.97273
+      ],
+      "span_m": 0.9489,
+      "camera": {
+        "target": [
+          -4.37139,
+          26.50001,
+          0.97273
+        ],
+        "eye_offset_m": [
+          -3.9467,
+          -0.651,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "North Clerestory Window Sill & Brick Curb 4/A21 @ Level 3 on Ray C",
+      "primitives": [
+        {
+          "id": "V-A21-4-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.38914,
+              26.60768,
+              0.84856
+            ],
+            [
+              -4.3524,
+              26.38492,
+              0.84856
+            ],
+            [
+              -4.3524,
+              26.38492,
+              1.03669
+            ],
+            [
+              -4.38914,
+              26.60768,
+              1.03669
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "8\" concrete window sill curb"
+        },
+        {
+          "id": "V-A21-4-BRICK",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.40507,
+              26.70421,
+              0.84856
+            ],
+            [
+              -4.39037,
+              26.61511,
+              0.84856
+            ],
+            [
+              -4.39037,
+              26.61511,
+              1.02166
+            ],
+            [
+              -4.40507,
+              26.70421,
+              1.02166
+            ]
+          ],
+          "fabrica_material_id": "brick_fired_clay",
+          "stroke": "#b45309",
+          "fill": "#f59e0b",
+          "label": "Brick",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "4\" exterior brick veneer"
+        },
+        {
+          "id": "V-A21-4-SILL",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.38914,
+              26.60768,
+              1.03669
+            ],
+            [
+              -4.32667,
+              26.22896,
+              1.03669
+            ],
+            [
+              -4.32667,
+              26.22896,
+              1.0668
+            ],
+            [
+              -4.38914,
+              26.60768,
+              1.0668
+            ]
+          ],
+          "fabrica_material_id": "clt_plywood_laminated",
+          "stroke": "#a16207",
+          "fill": "#facc15",
+          "label": "Wood/Plywood",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Laminated plastic over 5/8\" wood stool"
+        },
+        {
+          "id": "V-A21-4-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39527,
+              26.64482,
+              1.05927
+            ],
+            [
+              -4.38731,
+              26.59655,
+              1.05927
+            ],
+            [
+              -4.38731,
+              26.59655,
+              1.11194
+            ],
+            [
+              -4.39527,
+              26.64482,
+              1.11194
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Aluminum sill channel"
+        },
+        {
+          "id": "V-A21-4-WOOD",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.41977,
+              26.79332,
+              0.87112
+            ],
+            [
+              -4.40629,
+              26.71164,
+              0.87112
+            ],
+            [
+              -4.40629,
+              26.71164,
+              1.14206
+            ],
+            [
+              -4.41977,
+              26.79332,
+              1.14206
+            ]
+          ],
+          "fabrica_material_id": "timber_douglas_fir",
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "label": "Timber",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Douglas fir sun screen"
+        },
+        {
+          "id": "V-A21-4-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39282,
+              26.62996,
+              1.11194
+            ],
+            [
+              -4.39037,
+              26.61511,
+              1.11194
+            ],
+            [
+              -4.39037,
+              26.61511,
+              1.14958
+            ],
+            [
+              -4.39282,
+              26.62996,
+              1.14958
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Reading Room glass"
+        }
+      ],
+      "key": "21-a21:4/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/4_a21_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "5/A21",
+      "slug": "5_a21",
+      "title": "HEAD - READING ROOM / CARREL WALL, LEVEL #3",
+      "scale_label": "3\" = 1'-0\"",
+      "origin_m": [
+        -4.39037,
+        26.61511,
+        2.5908
+      ],
+      "u_axis": [
+        0.162759,
+        -0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        -0.986666,
+        -0.162759,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -4.44794,
+          26.96411,
+          2.42523
+        ],
+        [
+          -4.30463,
+          26.09532,
+          2.42523
+        ],
+        [
+          -4.30463,
+          26.09532,
+          3.17782
+        ],
+        [
+          -4.44794,
+          26.96411,
+          3.17782
+        ]
+      ],
+      "center_m": [
+        -4.37629,
+        26.52972,
+        2.80152
+      ],
+      "span_m": 1.1583,
+      "camera": {
+        "target": [
+          -4.37629,
+          26.52972,
+          2.80152
+        ],
+        "eye_offset_m": [
+          -3.9467,
+          -0.651,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "North Wall / Carrel Lintel Window Head 5/A21 on Ray C",
+      "primitives": [
+        {
+          "id": "V-A21-5-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39405,
+              26.63739,
+              2.5908
+            ],
+            [
+              -4.35117,
+              26.37749,
+              2.5908
+            ],
+            [
+              -4.35117,
+              26.37749,
+              3.17029
+            ],
+            [
+              -4.39405,
+              26.63739,
+              3.17029
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "8\" reinforced concrete lintel spandrel"
+        },
+        {
+          "id": "V-A21-5-BRICK",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.40997,
+              26.73393,
+              2.83915
+            ],
+            [
+              -4.39466,
+              26.64109,
+              2.83915
+            ],
+            [
+              -4.39466,
+              26.64109,
+              3.17029
+            ],
+            [
+              -4.40997,
+              26.73393,
+              3.17029
+            ]
+          ],
+          "fabrica_material_id": "brick_fired_clay",
+          "stroke": "#b45309",
+          "fill": "#f59e0b",
+          "label": "Brick",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "4\" cavity brick veneer"
+        },
+        {
+          "id": "V-A21-5-LINTEL",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.4112,
+              26.74135,
+              2.78648
+            ],
+            [
+              -4.39037,
+              26.61511,
+              2.78648
+            ],
+            [
+              -4.39037,
+              26.61511,
+              2.83915
+            ],
+            [
+              -4.4112,
+              26.74135,
+              2.83915
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Galvanized steel masonry lintel angle"
+        },
+        {
+          "id": "V-A21-5-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.39405,
+              26.63739,
+              2.53813
+            ],
+            [
+              -4.38669,
+              26.59282,
+              2.53813
+            ],
+            [
+              -4.38669,
+              26.59282,
+              2.5908
+            ],
+            [
+              -4.39405,
+              26.63739,
+              2.5908
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Aluminum window head channel"
+        },
+        {
+          "id": "V-A21-5-WOOD",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.4112,
+              26.74135,
+              2.49296
+            ],
+            [
+              -4.39527,
+              26.64482,
+              2.49296
+            ],
+            [
+              -4.39527,
+              26.64482,
+              2.77142
+            ],
+            [
+              -4.4112,
+              26.74135,
+              2.77142
+            ]
+          ],
+          "fabrica_material_id": "timber_douglas_fir",
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "label": "Timber",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Douglas fir sun-screen vertical post"
+        },
+        {
+          "id": "V-A21-5-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -4.3916,
+              26.62253,
+              2.44782
+            ],
+            [
+              -4.38914,
+              26.60768,
+              2.44782
+            ],
+            [
+              -4.38914,
+              26.60768,
+              2.53813
+            ],
+            [
+              -4.3916,
+              26.62253,
+              2.53813
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Clerestory glazing below head"
+        }
+      ],
+      "key": "21-a21:5/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/5_a21_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "15/A21",
+      "slug": "15_a21",
+      "title": "HEAD - LOBBY SOUTH WALL",
+      "scale_label": "3\" = 1'-0\"",
+      "origin_m": [
+        -1.8288,
+        -15.74801,
+        3.18769
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -1.8288,
+          -16.05281,
+          3.01459
+        ],
+        [
+          -1.8288,
+          -15.47708,
+          3.01459
+        ],
+        [
+          -1.8288,
+          -15.47708,
+          3.46615
+        ],
+        [
+          -1.8288,
+          -16.05281,
+          3.46615
+        ]
+      ],
+      "center_m": [
+        -1.8288,
+        -15.76495,
+        3.24037
+      ],
+      "span_m": 0.7317,
+      "camera": {
+        "target": [
+          -1.8288,
+          -15.76495,
+          3.24037
+        ],
+        "eye_offset_m": [
+          4.0,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "x",
+        "pos_m": -1.829,
+        "flip": false
+      },
+      "placement_note": "South Lobby Window Head Detail 15/A21 at Grid 2 Curtain Wall",
+      "primitives": [
+        {
+          "id": "V-A21-15-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.77812,
+              3.18769
+            ],
+            [
+              -1.8288,
+              -15.58244,
+              3.18769
+            ],
+            [
+              -1.8288,
+              -15.58244,
+              3.45863
+            ],
+            [
+              -1.8288,
+              -15.77812,
+              3.45863
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "8\" concrete spandrel over South Lobby"
+        },
+        {
+          "id": "V-A21-15-BRICK",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.89099,
+              3.22533
+            ],
+            [
+              -1.8288,
+              -15.80821,
+              3.22533
+            ],
+            [
+              -1.8288,
+              -15.80821,
+              3.45863
+            ],
+            [
+              -1.8288,
+              -15.89099,
+              3.45863
+            ]
+          ],
+          "fabrica_material_id": "brick_fired_clay",
+          "stroke": "#b45309",
+          "fill": "#f59e0b",
+          "label": "Brick",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "4\" exterior brick veneer"
+        },
+        {
+          "id": "V-A21-15-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.78565,
+              3.14255
+            ],
+            [
+              -1.8288,
+              -15.7179,
+              3.14255
+            ],
+            [
+              -1.8288,
+              -15.7179,
+              3.20275
+            ],
+            [
+              -1.8288,
+              -15.78565,
+              3.20275
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "1-3/4\"x4\" heavy aluminum head box"
+        },
+        {
+          "id": "V-A21-15-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.75554,
+              3.07479
+            ],
+            [
+              -1.8288,
+              -15.74048,
+              3.07479
+            ],
+            [
+              -1.8288,
+              -15.74048,
+              3.14255
+            ],
+            [
+              -1.8288,
+              -15.75554,
+              3.14255
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "South Lobby curtain-wall glass"
+        }
+      ],
+      "key": "21-a21:15/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/15_a21_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "20/A21",
+      "slug": "20_a21",
+      "title": "SILL CURB - LOBBY SOUTH WALL",
+      "scale_label": "3\" = 1'-0\"",
+      "origin_m": [
+        -1.8288,
+        -15.74801,
+        0.86359
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -1.8288,
+          -15.98131,
+          0.3443
+        ],
+        [
+          -1.8288,
+          -15.42063,
+          0.3443
+        ],
+        [
+          -1.8288,
+          -15.42063,
+          1.02163
+        ],
+        [
+          -1.8288,
+          -15.98131,
+          1.02163
+        ]
+      ],
+      "center_m": [
+        -1.8288,
+        -15.70097,
+        0.68297
+      ],
+      "span_m": 0.8793,
+      "camera": {
+        "target": [
+          -1.8288,
+          -15.70097,
+          0.68297
+        ],
+        "eye_offset_m": [
+          4.0,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "x",
+        "pos_m": -1.829,
+        "flip": false
+      },
+      "placement_note": "South Lobby Sill Curb & Sawtooth Brick Detail 20/A21 at Grid 2",
+      "primitives": [
+        {
+          "id": "V-A21-20-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.78565,
+              0.49481
+            ],
+            [
+              -1.8288,
+              -15.56364,
+              0.49481
+            ],
+            [
+              -1.8288,
+              -15.56364,
+              0.84853
+            ],
+            [
+              -1.8288,
+              -15.78565,
+              0.84853
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "8\" South Lobby concrete sill curb"
+        },
+        {
+          "id": "V-A21-20-BRICK",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.89099,
+              0.49481
+            ],
+            [
+              -1.8288,
+              -15.81574,
+              0.49481
+            ],
+            [
+              -1.8288,
+              -15.81574,
+              0.98402
+            ],
+            [
+              -1.8288,
+              -15.89099,
+              0.98402
+            ]
+          ],
+          "fabrica_material_id": "brick_fired_clay",
+          "stroke": "#b45309",
+          "fill": "#f59e0b",
+          "label": "Brick",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "4\" exterior sawtooth brick facing"
+        },
+        {
+          "id": "V-A21-20-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.77812,
+              0.84853
+            ],
+            [
+              -1.8288,
+              -15.7179,
+              0.84853
+            ],
+            [
+              -1.8288,
+              -15.7179,
+              0.90873
+            ],
+            [
+              -1.8288,
+              -15.77812,
+              0.90873
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Aluminum sill box"
+        },
+        {
+          "id": "V-A21-20-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.8288,
+              -15.75554,
+              0.90873
+            ],
+            [
+              -1.8288,
+              -15.74048,
+              0.90873
+            ],
+            [
+              -1.8288,
+              -15.74048,
+              1.02163
+            ],
+            [
+              -1.8288,
+              -15.75554,
+              1.02163
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Lobby South wall glass"
+        }
+      ],
+      "key": "21-a21:20/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/20_a21_crop.png"
+    },
+    {
+      "sheet_id": "21-a21",
+      "detail_id": "27/A21",
+      "slug": "27_a21",
+      "title": "HEAD DETAIL - LOBBY",
+      "scale_label": "FULL SIZE",
+      "origin_m": [
+        -0.9144,
+        -15.74801,
+        3.18769
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -0.9144,
+          -15.80257,
+          3.12184
+        ],
+        [
+          -0.9144,
+          -15.64829,
+          3.12184
+        ],
+        [
+          -0.9144,
+          -15.64829,
+          3.2479
+        ],
+        [
+          -0.9144,
+          -15.80257,
+          3.2479
+        ]
+      ],
+      "center_m": [
+        -0.9144,
+        -15.72543,
+        3.18487
+      ],
+      "span_m": 0.1992,
+      "camera": {
+        "target": [
+          -0.9144,
+          -15.72543,
+          3.18487
+        ],
+        "eye_offset_m": [
+          4.0,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": null,
+      "placement_note": "Full-Scale Lobby Aluminum Head Extrusion 27/A21 at Grid 2 South Wall",
+      "primitives": [
+        {
+          "id": "V-A21-27-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -0.9144,
+              -15.78376,
+              3.18958
+            ],
+            [
+              -0.9144,
+              -15.7499,
+              3.18958
+            ],
+            [
+              -0.9144,
+              -15.7499,
+              3.2385
+            ],
+            [
+              -0.9144,
+              -15.78376,
+              3.2385
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Concrete head seat & sealant pocket"
+        },
+        {
+          "id": "V-A21-27-ALUM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.9144,
+              -15.74801,
+              3.15947
+            ],
+            [
+              -0.9144,
+              -15.66334,
+              3.15947
+            ],
+            [
+              -0.9144,
+              -15.66334,
+              3.21591
+            ],
+            [
+              -0.9144,
+              -15.74801,
+              3.21591
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Full-scale 1-3/4\"x5\" aluminum hollow tube"
+        },
+        {
+          "id": "V-A21-27-GLASS",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -0.9144,
+              -15.70287,
+              3.13313
+            ],
+            [
+              -0.9144,
+              -15.69345,
+              3.13313
+            ],
+            [
+              -0.9144,
+              -15.69345,
+              3.15947
+            ],
+            [
+              -0.9144,
+              -15.70287,
+              3.15947
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "4_Envelope_Shell",
+          "notes": "Full-scale plate glass in neoprene gasket"
+        }
+      ],
+      "key": "21-a21:27/A21",
+      "crop_url": "_static/scriptorium/details/21-a21/27_a21_crop.png"
+    },
+    {
+      "sheet_id": "48-s17",
+      "detail_id": "A/S17",
+      "slug": "a_s17",
+      "title": "18WF50 Radial Header Beam to 21WF Connection",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        -1.55079,
+        13.41224,
+        4.01321
+      ],
+      "u_axis": [
+        -0.162759,
+        0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.986666,
+        0.162759,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          -1.20292,
+          11.30337,
+          2.53813
+        ],
+        [
+          -1.64878,
+          14.00628,
+          2.53813
+        ],
+        [
+          -1.64878,
+          14.00628,
+          4.7357
+        ],
+        [
+          -1.20292,
+          11.30337,
+          4.7357
+        ]
+      ],
+      "center_m": [
+        -1.42585,
+        12.65482,
+        3.63692
+      ],
+      "span_m": 3.512,
+      "camera": {
+        "target": [
+          -1.42585,
+          12.65482,
+          3.63692
+        ],
+        "eye_offset_m": [
+          4.678,
+          0.7717,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "18WF50 Radial Header Beam to 21WF Skylight Ring @ R=41'-2\" on Ray C",
+      "primitives": [
+        {
+          "id": "V-S17-A-21WF",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -1.30091,
+              11.89743,
+              3.95301
+            ],
+            [
+              -1.54589,
+              13.38252,
+              3.95301
+            ],
+            [
+              -1.54589,
+              13.38252,
+              4.16372
+            ],
+            [
+              -1.30091,
+              11.89743,
+              4.16372
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Horizontal 21WF header chord"
+        },
+        {
+          "id": "V-S17-A-CROSS",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -1.54099,
+              13.35284,
+              3.95301
+            ],
+            [
+              -1.57039,
+              13.53106,
+              3.95301
+            ],
+            [
+              -1.57039,
+              13.53106,
+              4.61528
+            ],
+            [
+              -1.54099,
+              13.35284,
+              4.61528
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "21WF vertical girder section"
+        },
+        {
+          "id": "V-S17-A-KNEE",
+          "kind": "steel_truss_chord",
+          "closed": true,
+          "points_m": [
+            [
+              -1.4381,
+              12.72908,
+              3.44125
+            ],
+            [
+              -1.4381,
+              12.72908,
+              3.95301
+            ],
+            [
+              -1.54099,
+              13.35284,
+              3.95301
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "3/8\" stiffener & 2L diagonal knee brace"
+        }
+      ],
+      "key": "48-s17:A/S17",
+      "crop_url": "_static/scriptorium/details/48-s17/a_s17_crop.png"
+    },
+    {
+      "sheet_id": "48-s17",
+      "detail_id": "B/S17",
+      "slug": "b_s17",
+      "title": "Header Beam to Concrete Column Bearing & Plan",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        -1.09603,
+        10.6555,
+        4.01321
+      ],
+      "u_axis": [
+        -0.162759,
+        0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.986666,
+        0.162759,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          -0.68446,
+          8.16051,
+          2.65854
+        ],
+        [
+          -1.31651,
+          11.99211,
+          2.65854
+        ],
+        [
+          -1.31651,
+          11.99211,
+          4.85611
+        ],
+        [
+          -0.68446,
+          8.16051,
+          4.85611
+        ]
+      ],
+      "center_m": [
+        -1.00049,
+        10.07631,
+        3.75732
+      ],
+      "span_m": 4.4621,
+      "camera": {
+        "target": [
+          -1.00049,
+          10.07631,
+          3.75732
+        ],
+        "eye_offset_m": [
+          5.9435,
+          0.9804,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "Header Beam Bearing Seat on Concrete Well Column @ R=32'-0\" on Ray C",
+      "primitives": [
+        {
+          "id": "V-S17-B-PLAN-BM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.86085,
+              9.22981,
+              3.83259
+            ],
+            [
+              -0.89025,
+              9.40802,
+              3.83259
+            ],
+            [
+              -0.89025,
+              9.40802,
+              4.6454
+            ],
+            [
+              -0.86085,
+              9.22981,
+              4.6454
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Header beam web/flange in plan"
+        },
+        {
+          "id": "V-S17-B-ELEV-BM",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.98824,
+              10.00206,
+              4.04332
+            ],
+            [
+              -1.11073,
+              10.74461,
+              4.04332
+            ],
+            [
+              -1.11073,
+              10.74461,
+              4.52497
+            ],
+            [
+              -0.98824,
+              10.00206,
+              4.52497
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Header beam elevation bearing on column"
+        },
+        {
+          "id": "V-S17-B-COL",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -1.08623,
+              10.59611,
+              3.23051
+            ],
+            [
+              -1.14013,
+              10.92283,
+              3.23051
+            ],
+            [
+              -1.14013,
+              10.92283,
+              4.01321
+            ],
+            [
+              -1.08623,
+              10.59611,
+              4.01321
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Circular concrete well column below grout pad"
+        }
+      ],
+      "key": "48-s17:B/S17",
+      "crop_url": "_static/scriptorium/details/48-s17/b_s17_crop.png"
+    },
+    {
+      "sheet_id": "48-s17",
+      "detail_id": "D/S17",
+      "slug": "d_s17",
+      "title": "Main Skylight Frame Details (Curved North Daylight Scoop Steel Truss)",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        4.27016,
+        8.96651,
+        3.45439
+      ],
+      "u_axis": [
+        0.429966,
+        0.902845,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.902845,
+        -0.429966,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          2.52742,
+          5.30711,
+          1.67099
+        ],
+        [
+          6.65422,
+          13.97258,
+          1.67099
+        ],
+        [
+          6.65422,
+          13.97258,
+          6.76179
+        ],
+        [
+          2.52742,
+          5.30711,
+          6.76179
+        ]
+      ],
+      "center_m": [
+        4.59082,
+        9.63985,
+        4.21639
+      ],
+      "span_m": 10.8645,
+      "camera": {
+        "target": [
+          4.59082,
+          9.63985,
+          4.21639
+        ],
+        "eye_offset_m": [
+          13.2421,
+          -6.3063,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 64.53,
+        "flip": false
+      },
+      "placement_note": "Main Skylight Steel Truss Detail D/S17 placed on Ray D (64.54\u00b0) from WP #3A R=28'-10\"",
+      "primitives": [
+        {
+          "id": "V-S17-BACK-CHORD",
+          "kind": "steel_truss_chord",
+          "closed": false,
+          "points_m": [
+            [
+              3.65857,
+              7.6823,
+              4.8768
+            ],
+            [
+              5.04556,
+              10.59471,
+              5.99438
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "L4x3x5/16 straight upper truss chord sloping 19.5 deg to ridge at +8'-4\" above ceiling"
+        },
+        {
+          "id": "V-S17-CONCAVE-CHORD",
+          "kind": "steel_truss_chord",
+          "closed": false,
+          "points_m": [
+            [
+              4.27016,
+              8.96651,
+              3.45439
+            ],
+            [
+              4.30187,
+              9.03311,
+              4.0393
+            ],
+            [
+              4.39505,
+              9.22877,
+              4.58794
+            ],
+            [
+              4.54393,
+              9.54138,
+              5.06556
+            ],
+            [
+              4.73907,
+              9.95113,
+              5.44321
+            ],
+            [
+              5.04556,
+              10.59471,
+              5.99438
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Rolled concave L3x3x5/16 (R = 7'-8 5/8\") carrying R = 7'-4\" plaster ceiling vault"
+        },
+        {
+          "id": "V-S17-GLASS-V",
+          "kind": "steel_truss_chord",
+          "closed": false,
+          "points_m": [
+            [
+              5.04556,
+              10.59471,
+              5.99438
+            ],
+            [
+              5.88648,
+              12.36048,
+              3.45439
+            ],
+            [
+              6.23596,
+              13.09432,
+              4.65835
+            ],
+            [
+              5.38411,
+              11.30561,
+              4.65835
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "North 52.4 deg glazing V-strut L5x3x5/16 meeting R = 41'-2\" ceiling edge (12'-4\" opening)"
+        },
+        {
+          "id": "V-S17-D-WF1",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              3.39182,
+              7.12218,
+              4.07048
+            ],
+            [
+              3.50335,
+              7.35637,
+              4.07048
+            ],
+            [
+              3.50335,
+              7.35637,
+              4.68657
+            ],
+            [
+              3.39182,
+              7.12218,
+              4.68657
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Outer ring wide-flange section under skylight truss tail"
+        },
+        {
+          "id": "V-S17-D-WF2",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              3.6846,
+              7.73695,
+              4.32987
+            ],
+            [
+              3.78219,
+              7.94188,
+              4.32987
+            ],
+            [
+              3.78219,
+              7.94188,
+              4.81627
+            ],
+            [
+              3.6846,
+              7.73695,
+              4.81627
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Inner longitudinal purlin carrying lower chord"
+        },
+        {
+          "id": "V-S17-D-WF3",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              4.0192,
+              8.43956,
+              4.32987
+            ],
+            [
+              4.1168,
+              8.64449,
+              4.32987
+            ],
+            [
+              4.1168,
+              8.64449,
+              4.81627
+            ],
+            [
+              4.0192,
+              8.43956,
+              4.81627
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Daylight reference-line trimmer WF section"
+        },
+        {
+          "id": "V-S17-D-WF4",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              6.04077,
+              12.68446,
+              4.29747
+            ],
+            [
+              6.15231,
+              12.91867,
+              4.29747
+            ],
+            [
+              6.15231,
+              12.91867,
+              4.78384
+            ],
+            [
+              6.04077,
+              12.68446,
+              4.78384
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "North outer roof purlin framing to skylight V-strut"
+        },
+        {
+          "id": "V-S17-CEIL-LINE",
+          "kind": "datum_line",
+          "closed": false,
+          "points_m": [
+            [
+              3.61489,
+              7.59058,
+              3.45439
+            ],
+            [
+              6.69465,
+              14.05748,
+              3.45439
+            ]
+          ],
+          "fabrica_material_id": null,
+          "stroke": "#e11d48",
+          "fill": "#e11d48",
+          "label": "Datum",
+          "ingetrazo_layer": "0_Regulating_Grid",
+          "notes": "Ceiling Datum Line EL. +139'-10\" (Z = +11'-4\") across 12'-4\" skylight opening"
+        }
+      ],
+      "key": "48-s17:D/S17",
+      "crop_url": "_static/scriptorium/details/48-s17/d_s17_crop.png"
+    },
+    {
+      "sheet_id": "48-s17",
+      "detail_id": "F/S17",
+      "slug": "f_s17",
+      "title": "Typical Connection: 24WF68 Inner Polygonal Ring to Radial 24WF68",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        -8.68235,
+        9.59254,
+        4.6863
+      ],
+      "u_axis": [
+        -0.731119,
+        0.68225,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.68225,
+        0.731119,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          -7.05366,
+          8.07271,
+          3.54236
+        ],
+        [
+          -11.68663,
+          12.39601,
+          3.54236
+        ],
+        [
+          -11.68663,
+          12.39601,
+          5.34858
+        ],
+        [
+          -7.05366,
+          8.07271,
+          5.34858
+        ]
+      ],
+      "center_m": [
+        -9.37014,
+        10.23436,
+        4.44547
+      ],
+      "span_m": 6.5892,
+      "camera": {
+        "target": [
+          -9.37014,
+          10.23436,
+          4.44547
+        ],
+        "eye_offset_m": [
+          6.0689,
+          6.5036,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 136.98,
+        "flip": false
+      },
+      "placement_note": "24WF68 Inner Polygonal Ring Splice Connection @ R=41'-2\" on Ray B",
+      "primitives": [
+        {
+          "id": "V-S17-F-HORIZ-WF",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -8.02206,
+              8.97639,
+              4.35517
+            ],
+            [
+              -9.34264,
+              10.2087,
+              4.35517
+            ],
+            [
+              -9.34264,
+              10.2087,
+              5.07766
+            ],
+            [
+              -8.02206,
+              8.97639,
+              5.07766
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Polygonal 24WF68 ring segments in Elevation"
+        },
+        {
+          "id": "V-S17-F-CROSS-WF",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -8.5943,
+              9.51038,
+              4.11434
+            ],
+            [
+              -8.7704,
+              9.6747,
+              4.11434
+            ],
+            [
+              -8.7704,
+              9.6747,
+              5.28837
+            ],
+            [
+              -8.5943,
+              9.51038,
+              5.28837
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Radial 24WF68 girder & 1\"x8\" tie plates"
+        },
+        {
+          "id": "V-S17-F-PLAN-RAD",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -10.26702,
+              11.0713,
+              4.11434
+            ],
+            [
+              -10.37706,
+              11.17398,
+              4.11434
+            ],
+            [
+              -10.37706,
+              11.17398,
+              5.31849
+            ],
+            [
+              -10.26702,
+              11.0713,
+              5.31849
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Radial 24WF68 web in Section A-A"
+        }
+      ],
+      "key": "48-s17:F/S17",
+      "crop_url": "_static/scriptorium/details/48-s17/f_s17_crop.png"
+    },
+    {
+      "sheet_id": "48-s17",
+      "detail_id": "G/S17",
+      "slug": "g_s17",
+      "title": "8WF17 Cantilevered Eave Rafter to 21WF96 North Edge Beam (+10\" Up-Step)",
+      "scale_label": "3/4\" = 1'-0\"",
+      "origin_m": [
+        -3.77025,
+        22.85592,
+        4.6863
+      ],
+      "u_axis": [
+        -0.162759,
+        0.986666,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.986666,
+        0.162759,
+        -0.0
+      ],
+      "quad_corners_m": [
+        [
+          -3.41258,
+          20.68765,
+          3.16606
+        ],
+        [
+          -4.44396,
+          26.93998,
+          3.16606
+        ],
+        [
+          -4.44396,
+          26.93998,
+          5.5292
+        ],
+        [
+          -3.41258,
+          20.68765,
+          5.5292
+        ]
+      ],
+      "center_m": [
+        -3.92827,
+        23.81381,
+        4.34763
+      ],
+      "span_m": 6.7631,
+      "camera": {
+        "target": [
+          -3.92827,
+          23.81381,
+          4.34763
+        ],
+        "eye_offset_m": [
+          9.0084,
+          1.486,
+          0.6
+        ]
+      },
+      "section_cut": {
+        "mode": "radial",
+        "radialDeg": 99.37,
+        "flip": false
+      },
+      "placement_note": "8WF17 North Eave +10\" Step-Up to 21WF96 Perimeter Edge Beam on Ray C",
+      "primitives": [
+        {
+          "id": "V-S17-G-INNER-WF",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -3.73106,
+              22.6183,
+              4.6261
+            ],
+            [
+              -3.77025,
+              22.85592,
+              4.6261
+            ],
+            [
+              -3.77025,
+              22.85592,
+              5.22817
+            ],
+            [
+              -3.73106,
+              22.6183,
+              5.22817
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Inner 21WF/24WF carrying beam at EL. +143'-9 3/8\""
+        },
+        {
+          "id": "V-S17-G-RAFTER",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -3.77025,
+              22.85592,
+              4.95724
+            ],
+            [
+              -4.07403,
+              24.69747,
+              4.65619
+            ],
+            [
+              -4.07403,
+              24.69747,
+              4.41536
+            ],
+            [
+              -3.77025,
+              22.85592,
+              4.6863
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Sloped 8WF17 north eave brace/rafter (+10\" rise)"
+        },
+        {
+          "id": "V-S17-G-EDGE-WF",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.04953,
+              24.54894,
+              4.05411
+            ],
+            [
+              -4.09853,
+              24.84597,
+              4.05411
+            ],
+            [
+              -4.09853,
+              24.84597,
+              4.65619
+            ],
+            [
+              -4.04953,
+              24.54894,
+              4.65619
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "21WF96 north perimeter edge beam"
+        }
+      ],
+      "key": "48-s17:G/S17",
+      "crop_url": "_static/scriptorium/details/48-s17/g_s17_crop.png"
+    },
+    {
+      "sheet_id": "49-s18",
+      "detail_id": "A1/S18",
+      "slug": "a1_s18",
+      "title": "South Entry Canopy Foundation Plan (Grade Beams 1, 2 & 3)",
+      "scale_label": "1/4\" = 1'-0\"",
+      "origin_m": [
+        -5.334,
+        -20.7772,
+        0.1524
+      ],
+      "u_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quad_corners_m": [
+        [
+          -8.22396,
+          -24.34449,
+          0.1524
+        ],
+        [
+          2.25213,
+          -24.34449,
+          0.1524
+        ],
+        [
+          2.25213,
+          -13.59747,
+          0.1524
+        ],
+        [
+          -8.22396,
+          -13.59747,
+          0.1524
+        ]
+      ],
+      "center_m": [
+        -2.98591,
+        -18.97098,
+        0.1524
+      ],
+      "span_m": 15.0082,
+      "camera": {
+        "target": [
+          -2.98591,
+          -18.97098,
+          0.1524
+        ],
+        "eye_offset_m": [
+          0.0,
+          0.0,
+          20.2611
+        ]
+      },
+      "section_cut": {
+        "mode": "z",
+        "pos_m": 1.6,
+        "flip": false
+      },
+      "placement_note": "South Entry Canopy Grade Beams 1-3 Foundation Plan below Marquee",
+      "primitives": [
+        {
+          "id": "V-S18-A1-GB1",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.51462,
+              -21.00297,
+              0.1524
+            ],
+            [
+              0.08467,
+              -21.00297,
+              0.1524
+            ],
+            [
+              0.08467,
+              -20.64175,
+              0.1524
+            ],
+            [
+              -5.51462,
+              -20.64175,
+              0.1524
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Canopy South Grade Beam 1 linking outer pipe columns"
+        },
+        {
+          "id": "V-S18-A1-GB2",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.51462,
+              -21.00297,
+              0.1524
+            ],
+            [
+              -5.15338,
+              -21.00297,
+              0.1524
+            ],
+            [
+              -5.15338,
+              -14.59089,
+              0.1524
+            ],
+            [
+              -5.51462,
+              -14.59089,
+              0.1524
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "West Canopy Grade Beam 2 to main foundation wall"
+        },
+        {
+          "id": "V-S18-A1-GB3",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.27658,
+              -21.00297,
+              0.1524
+            ],
+            [
+              0.08467,
+              -21.00297,
+              0.1524
+            ],
+            [
+              0.08467,
+              -14.59089,
+              0.1524
+            ],
+            [
+              -0.27658,
+              -14.59089,
+              0.1524
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "East Canopy Grade Beam 3 to main foundation wall"
+        }
+      ],
+      "key": "49-s18:A1/S18",
+      "crop_url": "_static/scriptorium/details/49-s18/a1_s18_crop.png"
+    },
+    {
+      "sheet_id": "49-s18",
+      "detail_id": "B1/S18",
+      "slug": "b1_s18",
+      "title": "South Entry Canopy Steel Framing Plan (17'-0\" x 16'-6\" 2x2 Pipe Col Grid)",
+      "scale_label": "1/4\" = 1'-0\"",
+      "origin_m": [
+        -5.334,
+        -20.7772,
+        3.34771
+      ],
+      "u_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "quad_corners_m": [
+        [
+          -6.37258,
+          -24.34449,
+          3.34771
+        ],
+        [
+          3.11009,
+          -24.34449,
+          3.34771
+        ],
+        [
+          3.11009,
+          -13.59747,
+          3.34771
+        ],
+        [
+          -6.37258,
+          -13.59747,
+          3.34771
+        ]
+      ],
+      "center_m": [
+        -1.63125,
+        -18.97098,
+        3.34771
+      ],
+      "span_m": 14.3325,
+      "camera": {
+        "target": [
+          -1.63125,
+          -18.97098,
+          3.34771
+        ],
+        "eye_offset_m": [
+          0.0,
+          0.0,
+          19.3489
+        ]
+      },
+      "section_cut": null,
+      "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\"",
+      "primitives": [
+        {
+          "id": "V-S18-CANOPY-GRID",
+          "kind": "structural_girder_polyline",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.7772,
+              3.34771
+            ],
+            [
+              -0.1524,
+              -20.7772,
+              3.34771
+            ],
+            [
+              -0.1524,
+              -15.748,
+              3.34771
+            ],
+            [
+              -5.334,
+              -15.748,
+              3.34771
+            ],
+            [
+              -5.334,
+              -20.7772,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 pipe column center-to-center framing grid"
+        },
+        {
+          "id": "V-S18-B1-FASCIA",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.10823,
+              -21.45453,
+              3.34771
+            ],
+            [
+              1.84575,
+              -21.45453,
+              3.34771
+            ],
+            [
+              1.84575,
+              -14.59089,
+              3.34771
+            ],
+            [
+              -5.10823,
+              -14.59089,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "10C15.3 outer canopy perimeter fascia channel outline"
+        }
+      ],
+      "key": "49-s18:B1/S18",
+      "crop_url": "_static/scriptorium/details/49-s18/b1_s18_crop.png"
+    },
+    {
+      "sheet_id": "49-s18",
+      "detail_id": "A2/S18",
+      "slug": "a2_s18",
+      "title": "Entry Canopy Grade Beam 1 Elevation",
+      "scale_label": "1/4\" = 1'-0\"",
+      "origin_m": [
+        -5.334,
+        -20.7772,
+        0.40639
+      ],
+      "u_axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -8.22396,
+          -20.7772,
+          -3.02543
+        ],
+        [
+          2.25213,
+          -20.7772,
+          -3.02543
+        ],
+        [
+          2.25213,
+          -20.7772,
+          2.30292
+        ],
+        [
+          -8.22396,
+          -20.7772,
+          2.30292
+        ]
+      ],
+      "center_m": [
+        -2.98591,
+        -20.7772,
+        -0.36126
+      ],
+      "span_m": 11.7533,
+      "camera": {
+        "target": [
+          -2.98591,
+          -20.7772,
+          -0.36126
+        ],
+        "eye_offset_m": [
+          0.0,
+          -15.867,
+          0.6
+        ]
+      },
+      "section_cut": null,
+      "placement_note": "South Entry Canopy Grade Beam 1 Elevation along South Column Line",
+      "primitives": [
+        {
+          "id": "V-S18-A2-GB1",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -5.42431,
+              -20.7772,
+              -0.40642
+            ],
+            [
+              0.08467,
+              -20.7772,
+              -0.40642
+            ],
+            [
+              0.08467,
+              -20.7772,
+              0.40639
+            ],
+            [
+              -5.42431,
+              -20.7772,
+              0.40639
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Grade Beam 1 concrete section elevation"
+        },
+        {
+          "id": "V-S18-A2-COL1",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.37914,
+              -20.7772,
+              0.40639
+            ],
+            [
+              -5.19855,
+              -20.7772,
+              0.40639
+            ],
+            [
+              -5.19855,
+              -20.7772,
+              1.49014
+            ],
+            [
+              -5.37914,
+              -20.7772,
+              1.49014
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "West 5\"\u00d8 pipe column anchor stub"
+        },
+        {
+          "id": "V-S18-A2-COL2",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.18626,
+              -20.7772,
+              0.40639
+            ],
+            [
+              -0.00564,
+              -20.7772,
+              0.40639
+            ],
+            [
+              -0.00564,
+              -20.7772,
+              1.49014
+            ],
+            [
+              -0.18626,
+              -20.7772,
+              1.49014
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "East 5\"\u00d8 pipe column anchor stub"
+        }
+      ],
+      "key": "49-s18:A2/S18",
+      "crop_url": "_static/scriptorium/details/49-s18/a2_s18_crop.png"
+    },
+    {
+      "sheet_id": "49-s18",
+      "detail_id": "A5/S18",
+      "slug": "a5_s18",
+      "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Top (Twin 8C18.75 Girder Seat)",
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "origin_m": [
+        -5.334,
+        -20.7772,
+        3.30199
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -5.334,
+          -21.25133,
+          2.83538
+        ],
+        [
+          -5.334,
+          -20.04719,
+          2.83538
+        ],
+        [
+          -5.334,
+          -20.04719,
+          3.69334
+        ],
+        [
+          -5.334,
+          -21.25133,
+          3.69334
+        ]
+      ],
+      "center_m": [
+        -5.334,
+        -20.64926,
+        3.26436
+      ],
+      "span_m": 1.4785,
+      "camera": {
+        "target": [
+          -5.334,
+          -20.64926,
+          3.26436
+        ],
+        "eye_offset_m": [
+          4.0,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": null,
+      "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Top Cap & Twin 8C18.75 Girder Seat",
+      "primitives": [
+        {
+          "id": "V-S18-A5-CHAN1",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.86751,
+              3.21168
+            ],
+            [
+              -5.334,
+              -20.80731,
+              3.21168
+            ],
+            [
+              -5.334,
+              -20.80731,
+              3.4525
+            ],
+            [
+              -5.334,
+              -20.86751,
+              3.4525
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C18.75 twin girder channel (north web)"
+        },
+        {
+          "id": "V-S18-A5-CHAN2",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.73956,
+              3.21168
+            ],
+            [
+              -5.334,
+              -20.67936,
+              3.21168
+            ],
+            [
+              -5.334,
+              -20.67936,
+              3.4525
+            ],
+            [
+              -5.334,
+              -20.73956,
+              3.4525
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C18.75 twin girder channel (south web)"
+        },
+        {
+          "id": "V-S18-A5-PIPE",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.82234,
+              3.06117
+            ],
+            [
+              -5.334,
+              -20.73206,
+              3.06117
+            ],
+            [
+              -5.334,
+              -20.73206,
+              3.21168
+            ],
+            [
+              -5.334,
+              -20.82234,
+              3.21168
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\"\u00d8 extra-strong steel pipe column shaft"
+        }
+      ],
+      "key": "49-s18:A5/S18",
+      "crop_url": "_static/scriptorium/details/49-s18/a5_s18_crop.png"
+    },
+    {
+      "sheet_id": "49-s18",
+      "detail_id": "A8/S18",
+      "slug": "a8_s18",
+      "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Concrete Base",
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "origin_m": [
+        -5.334,
+        -20.7772,
+        0.40639
+      ],
+      "u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "quad_corners_m": [
+        [
+          -5.334,
+          -21.25886,
+          -0.22579
+        ],
+        [
+          -5.334,
+          -20.05471,
+          -0.22579
+        ],
+        [
+          -5.334,
+          -20.05471,
+          0.76763
+        ],
+        [
+          -5.334,
+          -21.25886,
+          0.76763
+        ]
+      ],
+      "center_m": [
+        -5.334,
+        -20.65678,
+        0.27092
+      ],
+      "span_m": 1.561,
+      "camera": {
+        "target": [
+          -5.334,
+          -20.65678,
+          0.27092
+        ],
+        "eye_offset_m": [
+          4.0,
+          0.0,
+          0.6
+        ]
+      },
+      "section_cut": null,
+      "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Base Plate on Concrete Grade Beam",
+      "primitives": [
+        {
+          "id": "V-S18-A8-PIPE",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.85246,
+              0.39133
+            ],
+            [
+              -5.334,
+              -20.73206,
+              0.39133
+            ],
+            [
+              -5.334,
+              -20.73206,
+              0.61713
+            ],
+            [
+              -5.334,
+              -20.85246,
+              0.61713
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\"\u00d8 pipe column welded to 1\" base plate"
+        },
+        {
+          "id": "V-S18-A8-PLATE",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.92771,
+              0.34619
+            ],
+            [
+              -5.334,
+              -20.64175,
+              0.34619
+            ],
+            [
+              -5.334,
+              -20.64175,
+              0.39133
+            ],
+            [
+              -5.334,
+              -20.92771,
+              0.39133
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "1\"x12\"x12\" steel baseplate on concrete curb"
+        },
+        {
+          "id": "V-S18-A8-CONC",
+          "kind": "assembly_zone",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -21.01802,
+              0.15051
+            ],
+            [
+              -5.334,
+              -20.55143,
+              0.15051
+            ],
+            [
+              -5.334,
+              -20.55143,
+              0.34619
+            ],
+            [
+              -5.334,
+              -21.01802,
+              0.34619
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Concrete grade beam pier & anchor bolt zone"
+        }
+      ],
+      "key": "49-s18:A8/S18",
+      "crop_url": "_static/scriptorium/details/49-s18/a8_s18_crop.png"
+    }
+  ]
+}

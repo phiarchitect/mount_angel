@@ -679,7 +679,30 @@
             "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              0.0,
+              0.0,
+              0.15
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": {
+              "mode": "z",
+              "pos_m": 1.1,
+              "flip": false
+            },
+            "placement_note": "Level 3 Master Plan (+128'-6\" datum) anchored on WP #3 (0, 0)"
+          }
         },
         {
           "detail_id": "1/A5",
@@ -2439,7 +2462,30 @@
             "05-a5:PLAN/A5",
             "12-a12:SOUTH/A12"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              0.0,
+              -26.4108,
+              0.0
+            ],
+            "u_axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "y",
+              "pos_m": -8.05,
+              "flip": false
+            },
+            "placement_note": "Transverse Section B-B cut at Y = -8.05 m across Auditorium, Lobby & West Wing"
+          }
         },
         {
           "detail_id": "SEC_AA/A13",
@@ -2472,7 +2518,30 @@
             "05-a5:PLAN/A5",
             "18-a18:4/A18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -11.1877,
+              0.0,
+              0.0
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "x",
+              "pos_m": -3.41,
+              "flip": false
+            },
+            "placement_note": "Longitudinal Section A-A cut at X = -3.41 m looking East across Reading Well"
+          }
         },
         {
           "detail_id": "8_8A/A13",
@@ -3834,7 +3903,30 @@
             "07-a7:07-a7",
             "10-a10:10-a10"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -3.0805,
+              31.8345,
+              11.3333
+            ],
+            "u_axis": [
+              -0.162759,
+              0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "North Daylight Scoop Architectural Section on Ray C (99.37\u00b0) from R=28'-10\" @ EL. +139'-10\""
+          }
         }
       ]
     },
@@ -4256,7 +4348,30 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -14.4041,
+              87.3199,
+              11.3333
+            ],
+            "u_axis": [
+              0.162759,
+              -0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "North Clerestory Window Head Detail 1/A21 @ Level 3 Fan Eave on Ray C"
+          }
         },
         {
           "detail_id": "2/A21",
@@ -4349,7 +4464,30 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -14.4041,
+              87.3199,
+              3.5
+            ],
+            "u_axis": [
+              0.162759,
+              -0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "North Clerestory Window Sill & Brick Curb 4/A21 @ Level 3 on Ray C"
+          }
         },
         {
           "detail_id": "5/A21",
@@ -4380,7 +4518,30 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -14.4041,
+              87.3199,
+              8.5
+            ],
+            "u_axis": [
+              0.162759,
+              -0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "North Wall / Carrel Lintel Window Head 5/A21 on Ray C"
+          }
         },
         {
           "detail_id": "6/A21",
@@ -4690,7 +4851,30 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -6.0,
+              -51.6667,
+              10.4583
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "x",
+              "pos_m": -1.829,
+              "flip": false
+            },
+            "placement_note": "South Lobby Window Head Detail 15/A21 at Grid 2 Curtain Wall"
+          }
         },
         {
           "detail_id": "16/A21",
@@ -4845,7 +5029,30 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -6.0,
+              -51.6667,
+              2.8333
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "x",
+              "pos_m": -1.829,
+              "flip": false
+            },
+            "placement_note": "South Lobby Sill Curb & Sawtooth Brick Detail 20/A21 at Grid 2"
+          }
         },
         {
           "detail_id": "21/A21",
@@ -5062,7 +5269,26 @@
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -3.0,
+              -51.6667,
+              10.4583
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": null,
+            "placement_note": "Full-Scale Lobby Aluminum Head Extrusion 27/A21 at Grid 2 South Wall"
+          }
         },
         {
           "detail_id": "28/A21",
@@ -8918,7 +9144,30 @@
             "36-s5:PLAN/S5",
             "18-a18:5/A18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -5.0879,
+              44.0034,
+              13.1667
+            ],
+            "u_axis": [
+              -0.162759,
+              0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "18WF50 Radial Header Beam to 21WF Skylight Ring @ R=41'-2\" on Ray C"
+          }
         },
         {
           "detail_id": "B/S17",
@@ -8950,7 +9199,30 @@
             "36-s5:PLAN/S5",
             "18-a18:5/A18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -3.5959,
+              34.959,
+              13.1667
+            ],
+            "u_axis": [
+              -0.162759,
+              0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "Header Beam Bearing Seat on Concrete Well Column @ R=32'-0\" on Ray C"
+          }
         },
         {
           "detail_id": "C/S17",
@@ -9044,7 +9316,30 @@
             "18-a18:4/A18",
             "36-s5:PLAN/S5"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              14.0097,
+              29.4177,
+              11.3333
+            ],
+            "u_axis": [
+              0.429966,
+              0.902845,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 64.53,
+              "flip": false
+            },
+            "placement_note": "Main Skylight Steel Truss Detail D/S17 placed on Ray D (64.54\u00b0) from WP #3A R=28'-10\""
+          }
         },
         {
           "detail_id": "F/S17",
@@ -9075,7 +9370,30 @@
           "parent_refs": [
             "36-s5:PLAN/S5"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -28.4854,
+              31.4716,
+              15.375
+            ],
+            "u_axis": [
+              -0.731119,
+              0.68225,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 136.98,
+              "flip": false
+            },
+            "placement_note": "24WF68 Inner Polygonal Ring Splice Connection @ R=41'-2\" on Ray B"
+          }
         },
         {
           "detail_id": "G/S17",
@@ -9107,7 +9425,30 @@
             "36-s5:PLAN/S5",
             "17-a17:1/A17"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -12.3696,
+              74.9866,
+              15.375
+            ],
+            "u_axis": [
+              -0.162759,
+              0.986666,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": {
+              "mode": "radial",
+              "radialDeg": 99.37,
+              "flip": false
+            },
+            "placement_note": "8WF17 North Eave +10\" Step-Up to 21WF96 Perimeter Edge Beam on Ray C"
+          }
         }
       ]
     },
@@ -9159,7 +9500,30 @@
             "33-s2:PLAN/S2",
             "12-a12:SOUTH/A12"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -17.5,
+              -68.16666666666666,
+              0.5
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": {
+              "mode": "z",
+              "pos_m": 1.6,
+              "flip": false
+            },
+            "placement_note": "South Entry Canopy Grade Beams 1-3 Foundation Plan below Marquee"
+          }
         },
         {
           "detail_id": "B1/S18",
@@ -9191,7 +9555,26 @@
             "28-a27:CANOPY_RCP/A27",
             "12-a12:SOUTH/A12"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -17.5,
+              -68.16666666666666,
+              10.9833
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "section_cut": null,
+            "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\""
+          }
         },
         {
           "detail_id": "A2/S18",
@@ -9221,7 +9604,26 @@
           "parent_refs": [
             "A1/S18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -17.5,
+              -68.16666666666666,
+              1.3333
+            ],
+            "u_axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": null,
+            "placement_note": "South Entry Canopy Grade Beam 1 Elevation along South Column Line"
+          }
         },
         {
           "detail_id": "B2/S18",
@@ -9281,7 +9683,26 @@
           "parent_refs": [
             "B1/S18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -17.5,
+              -68.16666666666666,
+              10.8333
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": null,
+            "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Top Cap & Twin 8C18.75 Girder Seat"
+          }
         },
         {
           "detail_id": "A6/S18",
@@ -9372,7 +9793,26 @@
             "A1/S18",
             "A2/S18"
           ],
-          "status": "traced"
+          "status": "traced",
+          "world_frame": {
+            "origin_ft": [
+              -17.5,
+              -68.16666666666666,
+              1.3333
+            ],
+            "u_axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "v_axis": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "section_cut": null,
+            "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Base Plate on Concrete Grade Beam"
+          }
         },
         {
           "detail_id": "A9/S18",

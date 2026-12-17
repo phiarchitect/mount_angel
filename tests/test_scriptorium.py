@@ -15,6 +15,7 @@ from phiarchitect.mountangel.scriptorium import (
     export_fabrica_parameters,
     parse_arch_scale,
     predict_px_per_ft,
+    project_detail_to_3d,
     render_detail_proof_svg,
     render_sheet_segmentation_svg,
     validate_sheet_record,
@@ -295,3 +296,50 @@ def test_atomic_detail_cards_and_coverage() -> None:
             assert (det_dir / f"{slug}_proof.svg").exists()
             assert (static_det_dir / f"{slug}_proof.png").exists()
             assert (static_det_dir / f"{slug}_proof.svg").exists()
+
+
+def test_world_frame_validation_and_3d_projection() -> None:
+    """world_frame validation catches malformed frames and project_detail_to_3d builds 3D geometry."""
+    r48 = json.loads((SHEETS_DIR / "48-s17.json").read_text(encoding="utf-8"))
+    bad_wf = copy.deepcopy(r48)
+    bad_wf["details"][0]["world_frame"] = {
+        "origin_ft": [0.0, 0.0, 0.0],
+        "u_axis": [0.0, 0.0, 0.0],
+        "v_axis": [0.0, 0.0, 1.0],
+    }
+    errs = validate_sheet_record(bad_wf, repo_root=REPO_ROOT)
+    assert any("world_frame.u_axis" in e for e in errs)
+
+    scoop = next(d for d in r48["details"] if d["detail_id"] == "D/S17")
+    proj = project_detail_to_3d(r48, scoop)
+    assert proj is not None
+    assert len(proj["quad_corners_m"]) == 4
+    assert len(proj["primitives"]) >= 4
+    assert all(len(pt) == 3 for pt in proj["quad_corners_m"])
+
+
+def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
+    """Static JSON bundles, 3D placements, and Folio-style Scriptorium Viewer app exist."""
+    static_dir = REPO_ROOT / "docsrc" / "_static" / "scriptorium"
+    bundle_path = static_dir / "scriptorium_bundle.json"
+    placements_path = static_dir / "placements_3d.json"
+    extra_dir = REPO_ROOT / "docsrc" / "_extra"
+
+    assert bundle_path.exists()
+    assert placements_path.exists()
+    for name in ("scriptorium-viewer.html", "scriptorium-viewer.css", "scriptorium-viewer.js"):
+        assert (extra_dir / name).exists()
+
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    assert bundle["generated_counts"]["total_sheets"] == 47
+    assert len(bundle["sheets"]) == 47
+
+    placements = json.loads(placements_path.read_text(encoding="utf-8"))
+    assert placements["placement_count"] >= 15
+    keys = {p["key"] for p in placements["placements"]}
+    assert "48-s17:D/S17" in keys
+    assert "49-s18:B1/S18" in keys
+    assert "21-a21:27/A21" in keys
+    for p in placements["placements"]:
+        assert len(p["quad_corners_m"]) == 4
+        assert p["crop_url"] is None or (REPO_ROOT / "docsrc" / p["crop_url"]).exists()

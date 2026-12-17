@@ -176,6 +176,7 @@ class DetailViewport:
     anchor: dict[str, Any] = field(default_factory=dict)
     parent_refs: list[str] = field(default_factory=list)
     status: str = "indexed"
+    world_frame: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize viewport metadata to a JSON-safe dictionary."""
@@ -200,6 +201,7 @@ class DetailViewport:
             anchor=dict(data.get("anchor", {})),
             parent_refs=[str(v) for v in data.get("parent_refs", [])],
             status=str(data.get("status", "indexed")),
+            world_frame=dict(data["world_frame"]) if data.get("world_frame") else None,
         )
 
 
@@ -433,6 +435,31 @@ def _validate_detail_viewport(
         and (float(px_x) <= 0 or float(px_y) <= 0)
     ):
         errors.append(f"detail {detail_id}: non-positive px_per_ft ({px_x}, {px_y})")
+
+    wf = detail.get("world_frame")
+    if wf is not None:
+        if not isinstance(wf, dict):
+            errors.append(f"detail {detail_id}: world_frame must be a dict")
+        else:
+            for vec_key, require_nonzero in (
+                ("origin_ft", False),
+                ("u_axis", True),
+                ("v_axis", True),
+            ):
+                vec = wf.get(vec_key)
+                if (
+                    not isinstance(vec, list)
+                    or len(vec) != 3
+                    or not all(isinstance(c, int | float) for c in vec)
+                ):
+                    errors.append(f"detail {detail_id}: world_frame.{vec_key} must be [x, y, z]")
+                    continue
+                if require_nonzero:
+                    norm = math.sqrt(sum(float(c) * float(c) for c in vec))
+                    if norm <= 1e-9:
+                        errors.append(
+                            f"detail {detail_id}: world_frame.{vec_key} must have non-zero length"
+                        )
 
 
 def validate_sheet_record(
@@ -997,3 +1024,128 @@ def export_fabrica_parameters(records: list[dict[str, Any]]) -> list[dict[str, A
                 }
             )
     return params
+
+
+def _unit_vec3(vec: list[float]) -> tuple[float, float, float]:
+    """Normalize a 3-element vector."""
+    x, y, z = float(vec[0]), float(vec[1]), float(vec[2])
+    norm = math.sqrt(x * x + y * y + z * z)
+    if norm <= 1e-12:
+        raise ValueError(f"Cannot normalize zero-length vector: {vec!r}")
+    return x / norm, y / norm, z / norm
+
+
+def project_detail_to_3d(
+    record: dict[str, Any],
+    detail: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Project a registered 2D ``DetailViewport`` and its vectors into 3D world-space metres."""
+    wf = detail.get("world_frame")
+    origin_px = detail.get("origin_px")
+    px_x = detail.get("px_per_ft_x")
+    px_y = detail.get("px_per_ft_y")
+    if not wf or not origin_px or not px_x or not px_y:
+        return None
+
+    ft_to_m = 0.3048
+    o_ft = [float(v) for v in wf["origin_ft"]]
+    ux, uy, uz = _unit_vec3(wf["u_axis"])
+    vx, vy, vz = _unit_vec3(wf["v_axis"])
+    nx = uy * vz - uz * vy
+    ny = uz * vx - ux * vz
+    nz = ux * vy - uy * vx
+    n_hat = _unit_vec3([nx, ny, nz])
+
+    rot_rad = math.radians(float(detail.get("rot_deg", 0.0)))
+    cos_r = math.cos(rot_rad)
+    sin_r = math.sin(rot_rad)
+
+    def to_world_m(u_ft: float, v_ft: float) -> list[float]:
+        ru = u_ft * cos_r - v_ft * sin_r
+        rv = u_ft * sin_r + v_ft * cos_r
+        return [
+            round((o_ft[0] + ru * ux + rv * vx) * ft_to_m, 5),
+            round((o_ft[1] + ru * uy + rv * vy) * ft_to_m, 5),
+            round((o_ft[2] + ru * uz + rv * vz) * ft_to_m, 5),
+        ]
+
+    ox, oy = float(origin_px[0]), float(origin_px[1])
+    x0, y0, x1, y1 = [int(v) for v in detail["bbox_px"]]
+    u_min = (x0 - ox) / float(px_x)
+    u_max = (x1 - ox) / float(px_x)
+    v_max = (oy - y0) / float(px_y)
+    v_min = (oy - y1) / float(px_y)
+
+    # Order: BL (u=0,v=1), BR (u=1,v=1), TR (u=1,v=0), TL (u=0,v=0) matching WebGL2 texture UVs
+    quad_corners_m = [
+        to_world_m(u_min, v_min),
+        to_world_m(u_max, v_min),
+        to_world_m(u_max, v_max),
+        to_world_m(u_min, v_max),
+    ]
+    center_m = [
+        round(sum(corner[axis] for corner in quad_corners_m) / 4.0, 5)
+        for axis in range(3)
+    ]
+    span_w = (u_max - u_min) * ft_to_m
+    span_h = (v_max - v_min) * ft_to_m
+    span_m = round(math.hypot(span_w, span_h), 4)
+
+    did = str(detail["detail_id"])
+    projected_prims: list[dict[str, Any]] = []
+    for prim in record.get("primitives", []):
+        if str(prim.get("detail_id")) != did:
+            continue
+        pts_ft = prim.get("points_ft", [])
+        if len(pts_ft) < 2:
+            continue
+        mat_id = str(prim.get("fabrica_material_id") or "")
+        style = FABRICA_MATERIAL_STYLES.get(mat_id)
+        stroke = style["stroke"] if style else (
+            "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
+        )
+        fill = style["fill"] if style else stroke
+        label = style["label"] if style else "Datum"
+        projected_prims.append(
+            {
+                "id": str(prim["id"]),
+                "kind": str(prim.get("kind", "structural_member")),
+                "closed": bool(prim.get("closed")),
+                "points_m": [to_world_m(float(p[0]), float(p[1])) for p in pts_ft],
+                "fabrica_material_id": prim.get("fabrica_material_id"),
+                "stroke": stroke,
+                "fill": fill,
+                "label": label,
+                "ingetrazo_layer": prim.get("ingetrazo_layer"),
+                "notes": prim.get("notes"),
+            }
+        )
+
+    cam_dist = max(4.0, span_m * 1.35)
+    default_cam = {
+        "target": center_m,
+        "eye_offset_m": [
+            round(n_hat[0] * cam_dist, 4),
+            round(n_hat[1] * cam_dist, 4),
+            round(n_hat[2] * cam_dist + (0.6 if abs(n_hat[2]) < 0.8 else 0.0), 4),
+        ],
+    }
+
+    return {
+        "sheet_id": str(record["sheet_id"]),
+        "detail_id": did,
+        "slug": detail_slug(did),
+        "title": str(detail.get("title", did)),
+        "scale_label": str(detail.get("scale_label", "N.T.S.")),
+        "origin_m": [round(v * ft_to_m, 5) for v in o_ft],
+        "u_axis": [round(ux, 6), round(uy, 6), round(uz, 6)],
+        "v_axis": [round(vx, 6), round(vy, 6), round(vz, 6)],
+        "normal": [round(n_hat[0], 6), round(n_hat[1], 6), round(n_hat[2], 6)],
+        "quad_corners_m": quad_corners_m,
+        "center_m": center_m,
+        "span_m": span_m,
+        "camera": wf.get("camera") or default_cam,
+        "section_cut": wf.get("section_cut"),
+        "placement_note": wf.get("placement_note"),
+        "primitives": projected_prims,
+    }

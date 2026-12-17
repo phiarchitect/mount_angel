@@ -1464,6 +1464,188 @@
     return rec.promise;
   }
 
+  // Scriptorium World-Space 3D Detail Placements (Textured Crops + Material-Coded Vectors)
+  let scriptoriumPlacements = [];
+  const scriptoriumState = {
+    mode: "off", // "off" | "active" | "all"
+    display: "both", // "both" | "vectors"
+    scanAlpha: 0.72,
+    activeKey: null,
+  };
+  const scriptoriumTexCache = new Map();
+
+  const scriptoriumTriVao = gl.createVertexArray();
+  const scriptoriumTriBuf = gl.createBuffer();
+  let scriptoriumTriVerts = 0;
+  gl.bindVertexArray(scriptoriumTriVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, scriptoriumTriBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(7 * 64), gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+  gl.bindVertexArray(null);
+
+  const scriptoriumLineVao = gl.createVertexArray();
+  const scriptoriumLineBuf = gl.createBuffer();
+  let scriptoriumLineVerts = 0;
+  gl.bindVertexArray(scriptoriumLineVao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, scriptoriumLineBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(7 * 64), gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+  gl.bindVertexArray(null);
+
+  function parseHexRgb01(hex) {
+    const clean = String(hex || "#e11d48").replace("#", "");
+    if (clean.length !== 6) return [0.88, 0.11, 0.28];
+    return [
+      parseInt(clean.slice(0, 2), 16) / 255,
+      parseInt(clean.slice(2, 4), 16) / 255,
+      parseInt(clean.slice(4, 6), 16) / 255,
+    ];
+  }
+
+  function ensureScriptoriumCropTex(placement) {
+    if (!placement || !placement.crop_url) return null;
+    const hit = scriptoriumTexCache.get(placement.key);
+    if (hit) return hit;
+    const tex = gl.createTexture();
+    const rec = { tex, loaded: false };
+    scriptoriumTexCache.set(placement.key, rec);
+    const img = new Image();
+    img.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+      rec.loaded = true;
+      requestRender();
+    };
+    img.src = placement.crop_url;
+    return rec;
+  }
+
+  function getVisibleScriptoriumPlacements() {
+    if (scriptoriumState.mode === "off") return [];
+    if (scriptoriumState.mode === "all") return scriptoriumPlacements;
+    return scriptoriumPlacements.filter(p => p.key === scriptoriumState.activeKey);
+  }
+
+  function rebuildScriptorium3DGeometry() {
+    const vis = getVisibleScriptoriumPlacements();
+    const triArr = [];
+    const lineArr = [];
+
+    for (const p of vis) {
+      const nrm = p.normal || [0, 0, 1];
+      const offT = 0.015;
+      const offL = 0.022;
+      for (const prim of p.primitives || []) {
+        const pts = prim.points_m || [];
+        if (pts.length < 2) continue;
+        const [sr, sg, sb] = parseHexRgb01(prim.stroke);
+        const [fr, fg, fb] = parseHexRgb01(prim.fill);
+
+        if (prim.closed && pts.length >= 3) {
+          const p0 = pts[0];
+          for (let i = 1; i + 1 < pts.length; i++) {
+            const p1 = pts[i];
+            const p2 = pts[i + 1];
+            for (const q of [p0, p1, p2]) {
+              triArr.push(
+                q[0] + nrm[0] * offT,
+                q[1] + nrm[1] * offT,
+                q[2] + nrm[2] * offT,
+                fr, fg, fb, 0.34
+              );
+            }
+          }
+        }
+
+        const segCount = prim.closed ? pts.length : pts.length - 1;
+        for (let i = 0; i < segCount; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % pts.length];
+          lineArr.push(
+            a[0] + nrm[0] * offL, a[1] + nrm[1] * offL, a[2] + nrm[2] * offL, sr, sg, sb, 0.95,
+            b[0] + nrm[0] * offL, b[1] + nrm[1] * offL, b[2] + nrm[2] * offL, sr, sg, sb, 0.95
+          );
+        }
+      }
+    }
+
+    scriptoriumTriVerts = triArr.length / 7;
+    gl.bindBuffer(gl.ARRAY_BUFFER, scriptoriumTriBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(triArr), gl.DYNAMIC_DRAW);
+
+    scriptoriumLineVerts = lineArr.length / 7;
+    gl.bindBuffer(gl.ARRAY_BUFFER, scriptoriumLineBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lineArr), gl.DYNAMIC_DRAW);
+  }
+
+  function drawScriptorium3DPlacements(mvp) {
+    const vis = getVisibleScriptoriumPlacements();
+    if (vis.length === 0) return;
+
+    if (scriptoriumState.display === "both" && scriptoriumState.scanAlpha > 0.01) {
+      gl.useProgram(progSecImg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progSecImg, "uMVP"), false, mvp);
+      gl.uniform1f(gl.getUniformLocation(progSecImg, "uAlpha"), scriptoriumState.scanAlpha);
+      gl.disable(gl.CULL_FACE);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      gl.bindVertexArray(secImgVao);
+
+      for (const p of vis) {
+        const texRec = ensureScriptoriumCropTex(p);
+        const c = p.quad_corners_m;
+        if (!texRec || !texRec.loaded || !c || c.length !== 4) continue;
+        const qVerts = new Float32Array([
+          c[0][0], c[0][1], c[0][2], 0.0, 1.0,
+          c[1][0], c[1][1], c[1][2], 1.0, 1.0,
+          c[2][0], c[2][1], c[2][2], 1.0, 0.0,
+          c[0][0], c[0][1], c[0][2], 0.0, 1.0,
+          c[2][0], c[2][1], c[2][2], 1.0, 0.0,
+          c[3][0], c[3][1], c[3][2], 0.0, 0.0,
+        ]);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texRec.tex);
+        gl.uniform1i(gl.getUniformLocation(progSecImg, "uTex"), 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, secImgBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, qVerts);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      gl.depthMask(true);
+      gl.bindTexture(gl.TEXTURE_2D, null);
+    }
+
+    if (scriptoriumTriVerts > 0 || scriptoriumLineVerts > 0) {
+      gl.useProgram(progHeliodon);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progHeliodon, "uMVP"), false, mvp);
+      gl.disable(gl.CULL_FACE);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      if (scriptoriumTriVerts > 0) {
+        gl.bindVertexArray(scriptoriumTriVao);
+        gl.drawArrays(gl.TRIANGLES, 0, scriptoriumTriVerts);
+      }
+      if (scriptoriumLineVerts > 0) {
+        gl.bindVertexArray(scriptoriumLineVao);
+        gl.drawArrays(gl.LINES, 0, scriptoriumLineVerts);
+      }
+      gl.depthMask(true);
+    }
+  }
+
   // Dynamic 2-triangle quad VAO for the section poché cap plane
   const capVao = gl.createVertexArray();
   const capBuf = gl.createBuffer();
@@ -3573,6 +3755,9 @@
       }
     }
 
+    // 3E. Scriptorium Registered 3D Details & Material Vectors
+    drawScriptorium3DPlacements(mvp);
+
     // 4. Translucent Windows, Skylight Glazing & Optional Ghost-Veil Campus Trees
     if (!skelOnly) {
       gl.depthMask(false);
@@ -4191,6 +4376,120 @@
     })
     .catch(() => {});
 
+  function syncScriptoriumUi() {
+    document.querySelectorAll("#scriptoriumModePills .pill-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.scrmode === scriptoriumState.mode);
+    });
+    document.querySelectorAll("#scriptoriumDispPills .pill-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.scrdisp === scriptoriumState.display);
+    });
+    document.querySelectorAll("#scriptoriumDetailButtons .cam-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.scrKey === scriptoriumState.activeKey);
+    });
+    const viewerLink = document.getElementById("openScriptoriumViewerLink");
+    if (viewerLink) {
+      const activeP = scriptoriumPlacements.find(p => p.key === scriptoriumState.activeKey);
+      viewerLink.href = activeP
+        ? `scriptorium-viewer.html?sheet=${encodeURIComponent(activeP.sheet_id)}&detail=${encodeURIComponent(activeP.detail_id)}`
+        : "scriptorium-viewer.html";
+    }
+  }
+
+  function setScriptoriumMode(mode) {
+    scriptoriumState.mode = mode;
+    if (mode === "active" && !scriptoriumState.activeKey && scriptoriumPlacements.length) {
+      scriptoriumState.activeKey = scriptoriumPlacements[0].key;
+    }
+    rebuildScriptorium3DGeometry();
+    syncScriptoriumUi();
+    requestRender();
+  }
+
+  function focusScriptoriumDetail(key, preserveAllMode = false) {
+    const p = scriptoriumPlacements.find(item => item.key === key);
+    if (!p) return;
+    scriptoriumState.activeKey = p.key;
+    if (!preserveAllMode || scriptoriumState.mode === "off") {
+      scriptoriumState.mode = "active";
+    }
+    if (p.camera && Array.isArray(p.camera.target) && Array.isArray(p.camera.eye_offset_m)) {
+      const tgt = p.camera.target;
+      const off = p.camera.eye_offset_m;
+      const dist = Math.max(1.2, Math.hypot(off[0], off[1], off[2]));
+      cam.target = [tgt[0], tgt[1], tgt[2]];
+      cam.dist = dist;
+      cam.yaw = Math.atan2(off[1], off[0]);
+      cam.pitch = Math.asin(Math.max(-0.98, Math.min(0.98, off[2] / dist)));
+      cam.ortho = false;
+      cam.shiftX = 0.0;
+      cam.shiftY = 0.0;
+    }
+    if (p.section_cut && p.section_cut.mode) {
+      const sc = p.section_cut;
+      sec.mode = sc.mode;
+      if (sc.pos_m !== undefined) sec.d = Number(sc.pos_m);
+      if (sc.radialDeg !== undefined) sec.radialDeg = Number(sc.radialDeg);
+      if (sc.flip !== undefined) sec.flip = sc.flip ? -1 : 1;
+      syncSectionUi();
+    }
+    document.getElementById("camTitle").textContent = `${p.sheet_id} · ${p.detail_id} (${p.scale_label})`;
+    document.getElementById("camDesc").textContent = p.placement_note || p.title || "";
+    rebuildScriptorium3DGeometry();
+    syncScriptoriumUi();
+    requestRender();
+  }
+
+  document.querySelectorAll("#scriptoriumModePills .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => setScriptoriumMode(btn.dataset.scrmode));
+  });
+  document.querySelectorAll("#scriptoriumDispPills .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      scriptoriumState.display = btn.dataset.scrdisp;
+      syncScriptoriumUi();
+      requestRender();
+    });
+  });
+  const scrAlphaSlider = document.getElementById("scriptoriumScanAlpha");
+  if (scrAlphaSlider) {
+    scrAlphaSlider.addEventListener("input", ev => {
+      scriptoriumState.scanAlpha = Number(ev.target.value) / 100;
+      const valEl = document.getElementById("scriptoriumScanVal");
+      if (valEl) valEl.textContent = `${ev.target.value}%`;
+      requestRender();
+    });
+  }
+
+  fetch("_static/scriptorium/placements_3d.json", noStoreOpts)
+    .then(r => (r.ok ? r.json() : null))
+    .then(doc => {
+      if (!doc || !Array.isArray(doc.placements)) return;
+      scriptoriumPlacements = doc.placements;
+      const box = document.getElementById("scriptoriumDetailButtons");
+      if (box) {
+        box.innerHTML = "";
+        scriptoriumPlacements.forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cam-btn";
+          btn.dataset.scrKey = p.key;
+          btn.textContent = `${p.sheet_id} ${p.detail_id} (${(p.primitives || []).length}v)`;
+          btn.addEventListener("click", () => focusScriptoriumDetail(p.key, scriptoriumState.mode === "all"));
+          box.appendChild(btn);
+        });
+      }
+      const reqDetail = params.get("detail");
+      const reqAll = params.get("details") === "all";
+      if (reqAll) {
+        scriptoriumState.mode = "all";
+        rebuildScriptorium3DGeometry();
+        syncScriptoriumUi();
+        requestRender();
+      } else if (reqDetail) {
+        focusScriptoriumDetail(reqDetail, false);
+      }
+    })
+    .catch(() => {});
+
   window.__mountAngelStudio = {
     canvas,
     gl,
@@ -4222,6 +4521,9 @@
     cycleStructureMode,
     setStructureOnly,
     focusStructuralDetail,
+    focusScriptoriumDetail,
+    setScriptoriumMode,
+    getScriptoriumPlacements: () => scriptoriumPlacements,
     setTreeMode,
     cycleTreeMode,
     setBareHill,

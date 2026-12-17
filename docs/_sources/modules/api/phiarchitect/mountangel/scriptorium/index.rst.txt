@@ -55,6 +55,7 @@ Functions
    phiarchitect.mountangel.scriptorium.render_sheet_segmentation_svg
    phiarchitect.mountangel.scriptorium.render_detail_proof_svg
    phiarchitect.mountangel.scriptorium.export_fabrica_parameters
+   phiarchitect.mountangel.scriptorium.project_detail_to_3d
 
 
 Module Contents
@@ -196,6 +197,12 @@ Module Contents
    .. py:attribute:: status
       :type:  str
       :value: 'indexed'
+
+
+
+   .. py:attribute:: world_frame
+      :type:  dict[str, Any] | None
+      :value: None
 
 
 
@@ -497,5 +504,10 @@ Module Contents
 .. py:function:: export_fabrica_parameters(records: list[dict[str, Any]]) -> list[dict[str, Any]]
 
    Export numeric model-bound WorkFacts into SI-metre ``fabrica`` ParameterSet entries.
+
+
+.. py:function:: project_detail_to_3d(record: dict[str, Any], detail: dict[str, Any]) -> dict[str, Any] | None
+
+   Project a registered 2D ``DetailViewport`` and its vectors into 3D world-space metres.
 
 

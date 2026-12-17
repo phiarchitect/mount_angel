@@ -185,6 +185,9 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.export_fabrica_parameters" title="phiarchitect.mountangel.scriptorium.export_fabrica_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_fabrica_parameters</span></code></a>(→ list[dict[str, Any]])</p></td>
         <td><p>Export numeric model-bound WorkFacts into SI-metre <code class="docutils literal notranslate"><span class="pre">fabrica</span></code> ParameterSet entries.</p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.project_detail_to_3d" title="phiarchitect.mountangel.scriptorium.project_detail_to_3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_detail_to_3d</span></code></a>(→ dict[str, Any] | None)</p></td>
+        <td><p>Project a registered 2D <code class="docutils literal notranslate"><span class="pre">DetailViewport</span></code> and its vectors into 3D world-space metres.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -329,6 +332,11 @@
         <dl class="py attribute">
         <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.DetailViewport.status">
         <span class="sig-name descname"><span class="pre">status</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'indexed'</span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.DetailViewport.status" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py attribute">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.DetailViewport.world_frame">
+        <span class="sig-name descname"><span class="pre">world_frame</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.DetailViewport.world_frame" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py method">
@@ -629,6 +637,12 @@
         <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.export_fabrica_parameters">
         <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.</span></span><span class="sig-name descname"><span class="pre">export_fabrica_parameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">records</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.export_fabrica_parameters" title="Link to this definition">¶</a></dt>
         <dd><p>Export numeric model-bound WorkFacts into SI-metre <code class="docutils literal notranslate"><span class="pre">fabrica</span></code> ParameterSet entries.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.project_detail_to_3d">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.</span></span><span class="sig-name descname"><span class="pre">project_detail_to_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">detail</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.project_detail_to_3d" title="Link to this definition">¶</a></dt>
+        <dd><p>Project a registered 2D <code class="docutils literal notranslate"><span class="pre">DetailViewport</span></code> and its vectors into 3D world-space metres.</p>
         </dd></dl>
 
         </section>

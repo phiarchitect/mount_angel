@@ -11,9 +11,14 @@
     {
       "detail_id": "3/A18",
       "callout_number": "3",
-      "title": "Section — South Wall @ Lobby",
+      "title": "Section \u2014 South Wall @ Lobby",
       "view_type": "detail_section",
-      "bbox_px": [115, 0, 342, 336],
+      "bbox_px": [
+        115,
+        0,
+        342,
+        336
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -25,15 +30,22 @@
         "plane": "XZ",
         "subject": "South Wall @ Lobby"
       },
-      "parent_refs": ["05-a5:PLAN/A5"],
+      "parent_refs": [
+        "05-a5:PLAN/A5"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "2/A18",
       "callout_number": "2",
-      "title": "Section — South Wall @ Vestibule & Lobby",
+      "title": "Section \u2014 South Wall @ Vestibule & Lobby",
       "view_type": "detail_section",
-      "bbox_px": [356, 0, 712, 336],
+      "bbox_px": [
+        356,
+        0,
+        712,
+        336
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -45,15 +57,22 @@
         "plane": "XZ",
         "subject": "South Wall @ Vestibule & Lobby"
       },
-      "parent_refs": ["05-a5:PLAN/A5"],
+      "parent_refs": [
+        "05-a5:PLAN/A5"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "1/A18",
       "callout_number": "1",
-      "title": "Section — South Wall @ Corridor",
+      "title": "Section \u2014 South Wall @ Corridor",
       "view_type": "detail_section",
-      "bbox_px": [725, 0, 1030, 336],
+      "bbox_px": [
+        725,
+        0,
+        1030,
+        336
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -65,7 +84,9 @@
         "plane": "XZ",
         "subject": "South Wall @ Corridor"
       },
-      "parent_refs": ["05-a5:PLAN/A5"],
+      "parent_refs": [
+        "05-a5:PLAN/A5"
+      ],
       "status": "segmented"
     },
     {
@@ -73,7 +94,12 @@
       "callout_number": "6",
       "title": "Fascia Detail",
       "view_type": "detail_section",
-      "bbox_px": [60, 338, 300, 560],
+      "bbox_px": [
+        60,
+        338,
+        300,
+        560
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -85,7 +111,9 @@
         "plane": "vertical_detail",
         "subject": "Exterior Brick/Plaster Fascia & Copper Flashing"
       },
-      "parent_refs": ["18-a18:3/A18"],
+      "parent_refs": [
+        "18-a18:3/A18"
+      ],
       "status": "segmented"
     },
     {
@@ -93,7 +121,12 @@
       "callout_number": "7",
       "title": "Corner Detail (Plan)",
       "view_type": "detail_plan",
-      "bbox_px": [60, 562, 295, 698],
+      "bbox_px": [
+        60,
+        562,
+        295,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -105,7 +138,9 @@
         "plane": "XY",
         "subject": "Exterior Corner Sill, Coping & Plaster Return"
       },
-      "parent_refs": ["18-a18:3/A18"],
+      "parent_refs": [
+        "18-a18:3/A18"
+      ],
       "status": "segmented"
     },
     {
@@ -113,7 +148,12 @@
       "callout_number": "5",
       "title": "Skylight Section (Typical Well Wall / Column)",
       "view_type": "detail_section",
-      "bbox_px": [302, 372, 485, 698],
+      "bbox_px": [
+        302,
+        372,
+        485,
+        698
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -125,7 +165,9 @@
         "plane": "radial_section",
         "subject": "Skylight Ceiling Trim & 18WF Header Column Alignment"
       },
-      "parent_refs": ["18-a18:4/A18"],
+      "parent_refs": [
+        "18-a18:4/A18"
+      ],
       "status": "segmented"
     },
     {
@@ -133,13 +175,21 @@
       "callout_number": "4",
       "title": "Skylight Section (North Daylight Scoop)",
       "view_type": "detail_section",
-      "bbox_px": [488, 352, 1068, 698],
+      "bbox_px": [
+        488,
+        352,
+        1068,
+        698
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 22.05,
       "px_per_ft_y": 22.05,
       "scale_source": "calibrated",
-      "origin_px": [681.0, 613.0],
+      "origin_px": [
+        681.0,
+        613.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
@@ -147,8 +197,34 @@
         "elevation_ft": 11.3333,
         "datum_el_ft": 139.8333
       },
-      "parent_refs": ["07-a7:07-a7", "10-a10:10-a10"],
-      "status": "traced"
+      "parent_refs": [
+        "07-a7:07-a7",
+        "10-a10:10-a10"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -3.0805,
+          31.8345,
+          11.3333
+        ],
+        "u_axis": [
+          -0.162759,
+          0.986666,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 99.37,
+          "flip": false
+        },
+        "placement_note": "North Daylight Scoop Architectural Section on Ray C (99.37\u00b0) from R=28'-10\" @ EL. +139'-10\""
+      }
     }
   ],
   "primitives": [
@@ -156,7 +232,16 @@
       "id": "V-A18-4-CEILING-OPENING",
       "detail_id": "4/A18",
       "kind": "opening_span",
-      "points_ft": [[0.0, 0.0], [12.3333, 0.0]],
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12.3333,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -169,13 +254,34 @@
       "detail_id": "4/A18",
       "kind": "plaster_vault_arc",
       "points_ft": [
-        [0.0, 0.0],
-        [0.0, 1.0],
-        [0.25, 2.9],
-        [0.98, 4.67],
-        [2.15, 6.19],
-        [3.67, 7.35],
-        [5.9167, 8.3333]
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.25,
+          2.9
+        ],
+        [
+          0.98,
+          4.67
+        ],
+        [
+          2.15,
+          6.19
+        ],
+        [
+          3.67,
+          7.35
+        ],
+        [
+          5.9167,
+          8.3333
+        ]
       ],
       "closed": false,
       "thickness_in": 0.75,
@@ -188,7 +294,16 @@
       "id": "V-A18-4-SKYLIGHT-GLAZING",
       "detail_id": "4/A18",
       "kind": "glazing",
-      "points_ft": [[5.9167, 8.3333], [12.3333, 0.0]],
+      "points_ft": [
+        [
+          5.9167,
+          8.3333
+        ],
+        [
+          12.3333,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": 1.0,
       "material_id": "SKYLIGHT_GLASS",
@@ -213,7 +328,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": null,
       "model_binding": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
-      "cross_refs": ["07-a7:07-a7", "48-s17:D/S17"]
+      "cross_refs": [
+        "07-a7:07-a7",
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-002",
@@ -230,7 +348,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.SCOOP_VAULT_RADIUS_FT",
-      "cross_refs": ["48-s17:D/S17"]
+      "cross_refs": [
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-003",
@@ -247,7 +367,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.SCOOP_BACK_RUN_FT",
-      "cross_refs": ["48-s17:D/S17"]
+      "cross_refs": [
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-004",
@@ -264,7 +386,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "glass_architectural",
       "model_binding": "AaltoGeometry.SCOOP_NORTH_RUN_FT",
-      "cross_refs": ["48-s17:D/S17"]
+      "cross_refs": [
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-005",
@@ -281,7 +405,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_FAN_CEIL_FT",
-      "cross_refs": ["17-a17:1/A17", "48-s17:D/S17"]
+      "cross_refs": [
+        "17-a17:1/A17",
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-006",
@@ -298,7 +425,9 @@
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_SCOOP_RIDGE_INT_FT",
-      "cross_refs": ["48-s17:D/S17"]
+      "cross_refs": [
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-007",
@@ -315,7 +444,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["07-a7", "48-s17:D/S17"]
+      "cross_refs": [
+        "07-a7",
+        "48-s17:D/S17"
+      ]
     },
     {
       "fact_id": "F-A18-4-008",
@@ -332,7 +464,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "structural_steel",
-      "cross_refs": ["48-s17:D/S17", "36-s5:36-s5"]
+      "cross_refs": [
+        "48-s17:D/S17",
+        "36-s5:36-s5"
+      ]
     },
     {
       "fact_id": "F-A18-6-001",
@@ -349,7 +484,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "roof_and_skylights",
-      "cross_refs": ["18-a18:7/A18"]
+      "cross_refs": [
+        "18-a18:7/A18"
+      ]
     },
     {
       "fact_id": "F-A18-6-002",
@@ -366,7 +503,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["17-a17"]
+      "cross_refs": [
+        "17-a17"
+      ]
     },
     {
       "fact_id": "F-A18-7-001",
@@ -383,7 +522,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["18-a18:6/A18"]
+      "cross_refs": [
+        "18-a18:6/A18"
+      ]
     }
   ],
   "notes": "Seed Batch 3 multi-detail sheet demonstrating composed detail separation across 3/4\"=1'-0\" wall/skylight sections and 1-1/2\"=1'-0\" fascia/corner details."

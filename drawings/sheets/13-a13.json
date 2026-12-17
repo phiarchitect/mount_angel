@@ -11,15 +11,23 @@
     {
       "detail_id": "SEC_BB/A13",
       "callout_number": "B-B",
-      "title": "Section B-B — Transverse East-West Cut (Auditorium, Lobby & West Wing)",
+      "title": "Section B-B \u2014 Transverse East-West Cut (Auditorium, Lobby & West Wing)",
       "view_type": "section",
-      "bbox_px": [60, 92, 922, 276],
+      "bbox_px": [
+        60,
+        92,
+        922,
+        276
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.395,
       "px_per_ft_y": 3.38,
       "scale_source": "calibrated",
-      "origin_px": [416.0, 185.0],
+      "origin_px": [
+        416.0,
+        185.0
+      ],
       "rot_deg": -0.1,
       "anchor": {
         "plane": "XZ",
@@ -27,21 +35,55 @@
         "cut_val_m": -8.05,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["05-a5:PLAN/A5", "12-a12:SOUTH/A12"],
-      "status": "traced"
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          -26.4108,
+          0.0
+        ],
+        "u_axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "y",
+          "pos_m": -8.05,
+          "flip": false
+        },
+        "placement_note": "Transverse Section B-B cut at Y = -8.05 m across Auditorium, Lobby & West Wing"
+      }
     },
     {
       "detail_id": "SEC_AA/A13",
       "callout_number": "A-A",
-      "title": "Section A-A — Longitudinal North-South Cut (Lobby, Mechanical, Well & Daylight Scoop)",
+      "title": "Section A-A \u2014 Longitudinal North-South Cut (Lobby, Mechanical, Well & Daylight Scoop)",
       "view_type": "section",
-      "bbox_px": [148, 452, 855, 695],
+      "bbox_px": [
+        148,
+        452,
+        855,
+        695
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.395,
       "px_per_ft_y": 3.378,
       "scale_source": "calibrated",
-      "origin_px": [425.5, 523.75],
+      "origin_px": [
+        425.5,
+        523.75
+      ],
       "rot_deg": -0.1,
       "anchor": {
         "plane": "YZ",
@@ -49,15 +91,46 @@
         "cut_val_m": -3.41,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["05-a5:PLAN/A5", "18-a18:4/A18"],
-      "status": "traced"
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "18-a18:4/A18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -11.1877,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -3.41,
+          "flip": false
+        },
+        "placement_note": "Longitudinal Section A-A cut at X = -3.41 m looking East across Reading Well"
+      }
     },
     {
       "detail_id": "8_8A/A13",
       "callout_number": "8/8A",
       "title": "Roof Terrace Corner Beam & Partial Roof Plan @ Terrace",
       "view_type": "detail_plan",
-      "bbox_px": [60, 0, 360, 88],
+      "bbox_px": [
+        60,
+        0,
+        360,
+        88
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -69,7 +142,9 @@
         "plane": "XY",
         "subject": "Roof Terrace Parapet & Mechanical Intake Grille Area"
       },
-      "parent_refs": ["SEC_BB/A13"],
+      "parent_refs": [
+        "SEC_BB/A13"
+      ],
       "status": "segmented"
     },
     {
@@ -77,7 +152,12 @@
       "callout_number": "7/6",
       "title": "Mechanical Intake Housing (7) & Roof Framing Detail (6)",
       "view_type": "detail_section",
-      "bbox_px": [362, 0, 650, 88],
+      "bbox_px": [
+        362,
+        0,
+        650,
+        88
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -89,7 +169,9 @@
         "plane": "vertical_detail",
         "subject": "Penthouse Intake Louver Curb & Steel Flashing"
       },
-      "parent_refs": ["SEC_BB/A13"],
+      "parent_refs": [
+        "SEC_BB/A13"
+      ],
       "status": "segmented"
     },
     {
@@ -97,7 +179,12 @@
       "callout_number": "1-5",
       "title": "Intake Housing Louver Supports, Corner, Sill, Head & Jamb (1-5)",
       "view_type": "detail_section",
-      "bbox_px": [652, 0, 885, 88],
+      "bbox_px": [
+        652,
+        0,
+        885,
+        88
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -109,7 +196,9 @@
         "plane": "vertical_detail",
         "subject": "16 Ga. Metal Louver Brackets & Copper Coping"
       },
-      "parent_refs": ["7_6/A13"],
+      "parent_refs": [
+        "7_6/A13"
+      ],
       "status": "segmented"
     },
     {
@@ -117,7 +206,12 @@
       "callout_number": "MEZZ",
       "title": "Reading Level Elevations (Curved Birch Mezzanine Bookwall & Wing Returns)",
       "view_type": "detail_elevation",
-      "bbox_px": [142, 280, 648, 372],
+      "bbox_px": [
+        142,
+        280,
+        648,
+        372
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -129,7 +223,10 @@
         "plane": "vertical_detail",
         "subject": "System A Solid Birch Mezzanine Reference Shelves (3 Tiers)"
       },
-      "parent_refs": ["SEC_AA/A13", "30-f2:PLAN/F2"],
+      "parent_refs": [
+        "SEC_AA/A13",
+        "30-f2:PLAN/F2"
+      ],
       "status": "segmented"
     },
     {
@@ -137,7 +234,12 @@
       "callout_number": "10-14",
       "title": "Mezzanine Birch Bookwall Millwork Details (Base, Shelf, Divider, Corner, Edge)",
       "view_type": "detail_section",
-      "bbox_px": [145, 374, 655, 452],
+      "bbox_px": [
+        145,
+        374,
+        655,
+        452
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -149,7 +251,9 @@
         "plane": "vertical_detail",
         "subject": "1\" Solid Birch Dividers, Recessed Kick & Top Cove Board"
       },
-      "parent_refs": ["READ_LVL_ELEV/A13"],
+      "parent_refs": [
+        "READ_LVL_ELEV/A13"
+      ],
       "status": "segmented"
     },
     {
@@ -157,7 +261,12 @@
       "callout_number": "9",
       "title": "Mezzanine Concrete Parapet, Bronze Handrail & Birch Counter Section",
       "view_type": "detail_section",
-      "bbox_px": [656, 280, 845, 452],
+      "bbox_px": [
+        656,
+        280,
+        845,
+        452
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -169,7 +278,9 @@
         "plane": "vertical_detail",
         "subject": "1-1/4\" Bronze Rail, Birch Top Slab, Plaster & Concrete Parapet"
       },
-      "parent_refs": ["SEC_AA/A13"],
+      "parent_refs": [
+        "SEC_AA/A13"
+      ],
       "status": "segmented"
     },
     {
@@ -177,7 +288,12 @@
       "callout_number": "15",
       "title": "Sections & Details of Stairs @ Public Catalogue (Control Desk Nose)",
       "view_type": "detail_section",
-      "bbox_px": [852, 275, 1068, 612],
+      "bbox_px": [
+        852,
+        275,
+        1068,
+        612
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -189,7 +305,10 @@
         "plane": "vertical_detail",
         "subject": "3-Riser Carpeted Entry Stairs & 1-1/2\" Bronze Handrail"
       },
-      "parent_refs": ["SEC_AA/A13", "27-a26"],
+      "parent_refs": [
+        "SEC_AA/A13",
+        "27-a26"
+      ],
       "status": "segmented"
     },
     {
@@ -197,7 +316,12 @@
       "callout_number": "WP",
       "title": "Foundation Retaining Wall Waterproofing Membrane & Tile Drain Detail",
       "view_type": "detail_section",
-      "bbox_px": [60, 592, 245, 698],
+      "bbox_px": [
+        60,
+        592,
+        245,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -209,7 +333,9 @@
         "plane": "vertical_detail",
         "subject": "Protection Board, Waterproofing Membrane & Perforated Subdrain"
       },
-      "parent_refs": ["SEC_AA/A13"],
+      "parent_refs": [
+        "SEC_AA/A13"
+      ],
       "status": "segmented"
     }
   ],
@@ -218,7 +344,16 @@
       "id": "V-A13-BB-L1",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
-      "points_ft": [[-62.4167, -28.5], [129.4167, -28.5]],
+      "points_ft": [
+        [
+          -62.4167,
+          -28.5
+        ],
+        [
+          129.4167,
+          -28.5
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -230,7 +365,16 @@
       "id": "V-A13-BB-L2",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
-      "points_ft": [[-62.4167, -14.0], [129.4167, -14.0]],
+      "points_ft": [
+        [
+          -62.4167,
+          -14.0
+        ],
+        [
+          129.4167,
+          -14.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -242,7 +386,16 @@
       "id": "V-A13-BB-L3",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
-      "points_ft": [[-62.4167, 0.0], [129.4167, 0.0]],
+      "points_ft": [
+        [
+          -62.4167,
+          0.0
+        ],
+        [
+          129.4167,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -254,7 +407,16 @@
       "id": "V-A13-BB-LOBBY",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
-      "points_ft": [[-62.4167, 1.3333], [129.4167, 1.3333]],
+      "points_ft": [
+        [
+          -62.4167,
+          1.3333
+        ],
+        [
+          129.4167,
+          1.3333
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -266,7 +428,16 @@
       "id": "V-A13-BB-ROOF",
       "detail_id": "SEC_BB/A13",
       "kind": "roof_profile",
-      "points_ft": [[-62.4167, 13.6667], [129.4167, 13.6667]],
+      "points_ft": [
+        [
+          -62.4167,
+          13.6667
+        ],
+        [
+          129.4167,
+          13.6667
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": "ROOF_MEMBRANE",
@@ -278,7 +449,16 @@
       "id": "V-A13-AA-L1",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
-      "points_ft": [[-61.0, -28.5], [89.4167, -28.5]],
+      "points_ft": [
+        [
+          -61.0,
+          -28.5
+        ],
+        [
+          89.4167,
+          -28.5
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -290,7 +470,16 @@
       "id": "V-A13-AA-L2",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
-      "points_ft": [[-61.0, -14.0], [89.4167, -14.0]],
+      "points_ft": [
+        [
+          -61.0,
+          -14.0
+        ],
+        [
+          89.4167,
+          -14.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -302,7 +491,16 @@
       "id": "V-A13-AA-MEZZ",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
-      "points_ft": [[18.0, -5.3333], [44.0, -5.3333]],
+      "points_ft": [
+        [
+          18.0,
+          -5.3333
+        ],
+        [
+          44.0,
+          -5.3333
+        ]
+      ],
       "closed": false,
       "thickness_in": 12.0,
       "material_id": "CONCRETE_SLAB",
@@ -314,7 +512,16 @@
       "id": "V-A13-AA-L3",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
-      "points_ft": [[-61.0, 0.0], [89.4167, 0.0]],
+      "points_ft": [
+        [
+          -61.0,
+          0.0
+        ],
+        [
+          89.4167,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -326,7 +533,16 @@
       "id": "V-A13-AA-CEIL",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
-      "points_ft": [[0.0, 11.3333], [89.4167, 11.3333]],
+      "points_ft": [
+        [
+          0.0,
+          11.3333
+        ],
+        [
+          89.4167,
+          11.3333
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -338,7 +554,16 @@
       "id": "V-A13-AA-RIDGE",
       "detail_id": "SEC_AA/A13",
       "kind": "roof_profile",
-      "points_ft": [[0.0, 20.25], [89.4167, 20.25]],
+      "points_ft": [
+        [
+          0.0,
+          20.25
+        ],
+        [
+          89.4167,
+          20.25
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": "ROOF_COPPER",
@@ -350,7 +575,16 @@
       "id": "V-A13-AA-WP3",
       "detail_id": "SEC_AA/A13",
       "kind": "grid_line",
-      "points_ft": [[0.0, -34.0], [0.0, 22.0]],
+      "points_ft": [
+        [
+          0.0,
+          -34.0
+        ],
+        [
+          0.0,
+          22.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
@@ -376,7 +610,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
-      "cross_refs": ["03-a3:PLAN/A3", "33-s2:PLAN/S2"]
+      "cross_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ]
     },
     {
       "fact_id": "F-A13-AA-002",
@@ -394,7 +631,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_SCOOP_RIDGE_FT",
-      "cross_refs": ["18-a18:4/A18", "11-a11:WEST/A11"]
+      "cross_refs": [
+        "18-a18:4/A18",
+        "11-a11:WEST/A11"
+      ]
     },
     {
       "fact_id": "F-A13-AA-003",
@@ -412,7 +652,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_REF_GALLERY_FT",
-      "cross_refs": ["04-a4:PLAN/A4", "13-a13:9/A13"]
+      "cross_refs": [
+        "04-a4:PLAN/A4",
+        "13-a13:9/A13"
+      ]
     },
     {
       "fact_id": "F-A13-AA-004",
@@ -429,7 +672,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": null,
       "model_binding": "AaltoGeometry.Z_FAN_CEIL_FT",
-      "cross_refs": ["10-a10:PLAN/A10", "36-s5:PLAN/S5"]
+      "cross_refs": [
+        "10-a10:PLAN/A10",
+        "36-s5:PLAN/S5"
+      ]
     },
     {
       "fact_id": "F-A13-BB-001",
@@ -447,7 +693,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
-      "cross_refs": ["12-a12:SOUTH/A12", "05-a5:PLAN/A5"]
+      "cross_refs": [
+        "12-a12:SOUTH/A12",
+        "05-a5:PLAN/A5"
+      ]
     },
     {
       "fact_id": "F-A13-BB-002",
@@ -464,7 +713,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_LOBBY_FT",
-      "cross_refs": ["13-a13:15/A13", "05-a5:PLAN/A5"]
+      "cross_refs": [
+        "13-a13:15/A13",
+        "05-a5:PLAN/A5"
+      ]
     },
     {
       "fact_id": "F-A13-MEZZ-001",
@@ -481,7 +733,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "lower_levels",
-      "cross_refs": ["13-a13:READ_LVL_ELEV/A13", "30-f2:PLAN/F2"]
+      "cross_refs": [
+        "13-a13:READ_LVL_ELEV/A13",
+        "30-f2:PLAN/F2"
+      ]
     },
     {
       "fact_id": "F-A13-DET9-001",
@@ -498,7 +753,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "level3_reading_room",
-      "cross_refs": ["35-s4:PLAN/S4", "46-s15"]
+      "cross_refs": [
+        "35-s4:PLAN/S4",
+        "46-s15"
+      ]
     }
   ],
   "notes": "Master Longitudinal Section A-A and Transverse Section B-B calibrated at 1/8\" = 1'-0\", plus Mezzanine System A birch millwork (9-14), Catalogue Stairs (15), and Penthouse louvers (1-8A)."

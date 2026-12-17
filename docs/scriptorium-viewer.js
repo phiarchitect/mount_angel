@@ -1,0 +1,932 @@
+/* ==========================================================================
+   Mount Angel Abbey Library — Folio-Style Scriptorium Workbench Controller
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const STORAGE_KEY = "ma_scriptorium_reviews_v1";
+
+  const state = {
+    bundle: null,
+    filteredSheets: [],
+    activeSheetId: "21-a21",
+    activeDetailId: null,
+    viewMode: "full", // "full" | "detail"
+    filterMode: "all", // "all" | "atomic" | "grouped" | "vectorized" | "placed3d"
+    searchQuery: "",
+    activeTab: "vectors",
+    scanOpacity: 0.85,
+    vecOpacity: 0.95,
+    showBoxes: true,
+    showFills: true,
+    showGrid: true,
+    showOrigin: true,
+    visibleMaterials: new Set(),
+    hoveredPrimId: null,
+    selectedPrimId: null,
+    panZoom: { scale: 1, tx: 0, ty: 0 },
+    reviews: loadReviews(),
+    wfDraft: null,
+  };
+
+  function loadReviews() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveReviews() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reviews));
+    } catch {
+      /* ignore quota errors */
+    }
+  }
+
+  function getSheetReview(sid) {
+    return state.reviews[sid] || { status: "unreviewed", notes: "" };
+  }
+
+  function setSheetReview(sid, patch) {
+    state.reviews[sid] = { ...getSheetReview(sid), ...patch };
+    saveReviews();
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+    return el;
+  }
+
+  function getActiveSheet() {
+    if (!state.bundle) return null;
+    return state.bundle.sheets.find((s) => s.sheet_id === state.activeSheetId) || state.bundle.sheets[0] || null;
+  }
+
+  function getActiveDetail(sheet) {
+    if (!sheet || !state.activeDetailId) return null;
+    return (sheet.details || []).find((d) => d.detail_id === state.activeDetailId) || null;
+  }
+
+  function ftToSheetPx(ptFt, detail) {
+    const o = detail.origin_px;
+    const px = detail.px_per_ft_x;
+    const py = detail.px_per_ft_y;
+    if (!o || !px || !py) return null;
+    const rad = ((detail.rot_deg || 0) * Math.PI) / 180;
+    const rx = ptFt[0] * Math.cos(rad) - ptFt[1] * Math.sin(rad);
+    const ry = ptFt[0] * Math.sin(rad) + ptFt[1] * Math.cos(rad);
+    return [o[0] + rx * px, o[1] - ry * py];
+  }
+
+  function chooseGridStepFt(pxPerFt) {
+    if (pxPerFt >= 200) return 1 / 12;
+    if (pxPerFt >= 60) return 0.25;
+    if (pxPerFt >= 30) return 0.5;
+    if (pxPerFt >= 12) return 1.0;
+    if (pxPerFt >= 6) return 2.0;
+    return 10.0;
+  }
+
+  function formatFtTick(valFt) {
+    const totalIn = Math.round(valFt * 12);
+    const sign = totalIn < 0 ? "-" : "";
+    const absIn = Math.abs(totalIn);
+    const feet = Math.floor(absIn / 12);
+    const inches = absIn % 12;
+    if (feet === 0) return `${sign}${inches}"`;
+    if (inches === 0) return `${sign}${feet}'`;
+    return `${sign}${feet}'-${inches}"`;
+  }
+
+  function applyFilterList() {
+    if (!state.bundle) return;
+    const q = state.searchQuery.trim().toLowerCase();
+    state.filteredSheets = state.bundle.sheets.filter((s) => {
+      if (state.filterMode === "atomic" && s.classification !== "atomic") return false;
+      if (state.filterMode === "grouped" && s.classification !== "grouped_strips") return false;
+      if (state.filterMode === "vectorized" && (s.primitives || []).length === 0) return false;
+      if (state.filterMode === "placed3d" && !(s.details || []).some((d) => d.has_3d_placement)) return false;
+
+      if (!q) return true;
+      if (s.sheet_id.toLowerCase().includes(q)) return true;
+      if ((s.title_block || "").toLowerCase().includes(q)) return true;
+      if ((s.details || []).some((d) => d.detail_id.toLowerCase().includes(q) || (d.title || "").toLowerCase().includes(q))) {
+        return true;
+      }
+      return (s.facts || []).some((f) => (f.raw_ink_text || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderMaterialBar() {
+    const bar = document.getElementById("materialFilterBar");
+    bar.innerHTML = "";
+    const styles = state.bundle.material_styles || {};
+    const allMats = [...Object.entries(styles), ["datum", { stroke: "#e11d48", fill: "#e11d48", label: "Datum / Reg." }]];
+
+    allMats.forEach(([matId, st]) => {
+      const chip = document.createElement("label");
+      chip.className = "sv-mat-chip";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = state.visibleMaterials.has(matId);
+      chk.addEventListener("change", () => {
+        if (chk.checked) state.visibleMaterials.add(matId);
+        else state.visibleMaterials.delete(matId);
+        renderStage();
+      });
+      const sw = document.createElement("span");
+      sw.className = "sv-swatch";
+      sw.style.background = st.fill;
+      sw.style.border = `1px solid ${st.stroke}`;
+      chip.append(chk, sw, document.createTextNode(st.label));
+      bar.appendChild(chip);
+    });
+  }
+
+  function renderSidebarTree() {
+    const tree = document.getElementById("sheetTree");
+    tree.innerHTML = "";
+    const counts = state.bundle.generated_counts || {};
+    document.getElementById("sidebarSummary").textContent =
+      `Showing ${state.filteredSheets.length} / ${counts.total_sheets} sheets · ${counts.placements_3d} in 3D`;
+
+    const batchNames = {
+      1: "Batch 1 · Master Plans",
+      2: "Batch 2 · Elevations & Sections",
+      3: "Batch 3 · Arch. Details",
+      4: "Batch 4 · Structural & Site",
+    };
+
+    [1, 2, 3, 4].forEach((b) => {
+      const group = state.filteredSheets.filter((s) => Number(s.batch) === b);
+      if (group.length === 0) return;
+      const hdr = document.createElement("div");
+      hdr.className = "sv-batch-hdr";
+      hdr.textContent = `${batchNames[b]} (${group.length})`;
+      tree.appendChild(hdr);
+
+      group.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sv-sheet-item ${s.sheet_id === state.activeSheetId ? "active" : ""}`;
+        const nVec = (s.primitives || []).length;
+        const has3d = (s.details || []).some((d) => d.has_3d_placement);
+        const rev = getSheetReview(s.sheet_id);
+        const statusDot = rev.status === "verified" ? "✓ " : rev.status === "needs_fix" ? "⚠ " : rev.status === "flagged" ? "⚑ " : "";
+
+        btn.innerHTML = `
+          <div class="sv-sheet-row1">
+            <span class="sv-sheet-id">${statusDot}${s.sheet_id}</span>
+            <span class="sv-badges">
+              <span class="sv-tag ${s.classification === "atomic" ? "sv-tag-atomic" : ""}">${(s.details || []).length}d</span>
+              ${nVec > 0 ? `<span class="sv-tag">${nVec}v</span>` : ""}
+              ${has3d ? `<span class="sv-tag sv-tag-3d">3D</span>` : ""}
+            </span>
+          </div>
+          <div class="sv-sheet-title">${s.title_block || ""}</div>
+        `;
+        btn.addEventListener("click", () => selectSheet(s.sheet_id, null, "full"));
+        tree.appendChild(btn);
+      });
+    });
+  }
+
+  function renderDetailList(sheet) {
+    const box = document.getElementById("detailList");
+    box.innerHTML = "";
+    if (!sheet) return;
+    const dets = sheet.details || [];
+    document.getElementById("detailListHeader").textContent = `${sheet.sheet_id} Details`;
+    document.getElementById("detailListCount").textContent = String(dets.length);
+
+    const primCounts = new Map();
+    (sheet.primitives || []).forEach((p) => {
+      primCounts.set(p.detail_id, (primCounts.get(p.detail_id) || 0) + 1);
+    });
+
+    dets.forEach((d) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `sv-detail-item ${d.detail_id === state.activeDetailId ? "active" : ""}`;
+      const nv = primCounts.get(d.detail_id) || 0;
+      btn.innerHTML = `
+        <div class="sv-sheet-row1">
+          <span class="sv-sheet-id">${d.detail_id}</span>
+          <span class="sv-badges">
+            <span class="sv-tag">${d.scale_label || "N.T.S."}</span>
+            ${nv > 0 ? `<span class="sv-tag sv-tag-atomic">${nv}v</span>` : ""}
+            ${d.has_3d_placement ? `<span class="sv-tag sv-tag-3d">3D</span>` : ""}
+          </span>
+        </div>
+        <div class="sv-sheet-title">${d.title || ""}</div>
+      `;
+      btn.addEventListener("click", () => selectDetail(d.detail_id, true));
+      box.appendChild(btn);
+    });
+  }
+
+  function computeStageViewBox(sheet) {
+    const det = state.viewMode === "detail" ? getActiveDetail(sheet) : null;
+    if (det && det.bbox_px) {
+      const [x0, y0, x1, y1] = det.bbox_px;
+      const padX = Math.max(12, (x1 - x0) * 0.08);
+      const padY = Math.max(12, (y1 - y0) * 0.12);
+      return {
+        x: x0 - padX,
+        y: y0 - padY,
+        w: x1 - x0 + 2 * padX,
+        h: y1 - y0 + 2 * padY,
+      };
+    }
+    return { x: 0, y: 0, w: sheet.width_px, h: sheet.height_px };
+  }
+
+  function updateTransformGroup() {
+    const g = document.getElementById("stageTransformGroup");
+    const { tx, ty, scale } = state.panZoom;
+    g.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
+  }
+
+  function resetPanZoom() {
+    state.panZoom = { scale: 1, tx: 0, ty: 0 };
+    updateTransformGroup();
+  }
+
+  function renderStage() {
+    const sheet = getActiveSheet();
+    if (!sheet) return;
+    const svg = document.getElementById("stageSvg");
+    const vb = computeStageViewBox(sheet);
+    svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    updateTransformGroup();
+
+    const imgEl = document.getElementById("scanImageLayer");
+    imgEl.setAttribute("href", sheet.image_url);
+    imgEl.setAttribute("width", String(sheet.width_px));
+    imgEl.setAttribute("height", String(sheet.height_px));
+    imgEl.setAttribute("opacity", String(state.scanOpacity));
+
+    const detMap = new Map();
+    (sheet.details || []).forEach((d) => detMap.set(d.detail_id, d));
+    const focusDet = getActiveDetail(sheet);
+
+    // 1. Imperial Coordinate Grid (when focused on a calibrated detail or Sheet 1:1)
+    const gridLayer = document.getElementById("imperialGridLayer");
+    gridLayer.innerHTML = "";
+    if (state.showGrid && focusDet && focusDet.origin_px && focusDet.px_per_ft_x && focusDet.px_per_ft_y) {
+      const [ox, oy] = focusDet.origin_px;
+      const pxX = focusDet.px_per_ft_x;
+      const pxY = focusDet.px_per_ft_y;
+      const [x0, y0, x1, y1] = focusDet.bbox_px;
+      const stepX = chooseGridStepFt(pxX);
+      const stepY = chooseGridStepFt(pxY);
+      const fontSize = Math.max(3, Math.min(11, vb.w * 0.022));
+
+      for (let k = Math.ceil((x0 - ox) / pxX / stepX); k <= Math.floor((x1 - ox) / pxX / stepX); k++) {
+        const gx = ox + k * stepX * pxX;
+        gridLayer.appendChild(svgEl("line", {
+          x1: gx, y1: y0, x2: gx, y2: y1,
+          stroke: "#64748b", "stroke-width": Math.max(0.25, vb.w * 0.0012), "stroke-opacity": "0.45",
+        }));
+        const t = svgEl("text", {
+          x: gx, y: y1 + fontSize * 1.1, fill: "#1e293b", "font-family": "monospace",
+          "font-size": fontSize, "text-anchor": "middle",
+        });
+        t.textContent = formatFtTick(k * stepX);
+        gridLayer.appendChild(t);
+      }
+
+      for (let k = Math.ceil((oy - y1) / pxY / stepY); k <= Math.floor((oy - y0) / pxY / stepY); k++) {
+        const gy = oy - k * stepY * pxY;
+        gridLayer.appendChild(svgEl("line", {
+          x1: x0, y1: gy, x2: x1, y2: gy,
+          stroke: "#64748b", "stroke-width": Math.max(0.25, vb.w * 0.0012), "stroke-opacity": "0.45",
+        }));
+        const t = svgEl("text", {
+          x: x0 - fontSize * 0.35, y: gy + fontSize * 0.3, fill: "#1e293b", "font-family": "monospace",
+          "font-size": fontSize, "text-anchor": "end",
+        });
+        t.textContent = formatFtTick(k * stepY);
+        gridLayer.appendChild(t);
+      }
+    }
+
+    // 2. DetailViewport Boxes
+    const boxLayer = document.getElementById("detailBoxesLayer");
+    boxLayer.innerHTML = "";
+    const viewColors = state.bundle.view_type_colors || {};
+    if (state.showBoxes) {
+      (sheet.details || []).forEach((d) => {
+        if (state.viewMode === "detail" && focusDet && d.detail_id !== focusDet.detail_id) return;
+        const [x0, y0, x1, y1] = d.bbox_px;
+        const col = viewColors[d.view_type] || "#0284c7";
+        const isSel = d.detail_id === state.activeDetailId;
+        const g = svgEl("g", { class: `sv-bbox-group ${isSel ? "is-selected" : ""}` });
+        g.appendChild(svgEl("rect", {
+          x: x0, y: y0, width: x1 - x0, height: y1 - y0,
+          fill: col, "fill-opacity": isSel ? "0.14" : "0.06",
+          stroke: col, "stroke-width": state.viewMode === "detail" ? Math.max(0.7, vb.w * 0.004) : "1.8",
+          class: "sv-bbox-rect",
+        }));
+        if (state.viewMode === "full") {
+          const badge = `${d.detail_id} · ${d.scale_label || "N.T.S."}`;
+          const bw = Math.max(54, badge.length * 6.4 + 10);
+          const by = y0 < 16 ? y0 : y0 - 15;
+          g.appendChild(svgEl("rect", {
+            x: x0, y: by, width: Math.min(bw, sheet.width_px - x0), height: "15",
+            fill: col, "fill-opacity": "0.9", rx: "2",
+          }));
+          const txt = svgEl("text", {
+            x: x0 + 4, y: by + 11, fill: "#ffffff", "font-family": "monospace",
+            "font-size": "9.5", "font-weight": "700",
+          });
+          txt.textContent = badge;
+          g.appendChild(txt);
+        }
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          selectDetail(d.detail_id, true);
+        });
+        boxLayer.appendChild(g);
+      });
+    }
+
+    // 3. Semantic Vector Primitives
+    const vecLayer = document.getElementById("semanticVectorsLayer");
+    vecLayer.innerHTML = "";
+    vecLayer.setAttribute("opacity", String(state.vecOpacity));
+    const matStyles = state.bundle.material_styles || {};
+    const sw = state.viewMode === "detail" ? Math.max(0.6, vb.w * 0.0055) : "1.6";
+
+    (sheet.primitives || []).forEach((prim) => {
+      const det = detMap.get(prim.detail_id);
+      if (!det) return;
+      if (state.viewMode === "detail" && focusDet && det.detail_id !== focusDet.detail_id) return;
+      const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : "datum";
+      if (!state.visibleMaterials.has(matKey)) return;
+
+      const pts = (prim.points_ft || []).map((pt) => ftToSheetPx(pt, det)).filter(Boolean);
+      if (pts.length < 2) return;
+
+      const st = matStyles[matKey];
+      const strokeC = st ? st.stroke : (prim.kind === "regulating_ray" ? "#16a34a" : "#e11d48");
+      const fillC = (st && prim.closed && state.showFills) ? st.fill : "none";
+      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      const isHi = prim.id === state.hoveredPrimId || prim.id === state.selectedPrimId;
+
+      const shape = svgEl(prim.closed ? "polygon" : "polyline", {
+        points: ptsAttr,
+        fill: fillC,
+        "fill-opacity": (prim.closed && state.showFills) ? "0.28" : "0",
+        stroke: strokeC,
+        "stroke-width": sw,
+        class: `sv-vec-shape ${isHi ? "is-selected" : ""}`,
+      });
+      shape.dataset.primId = prim.id;
+      shape.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
+      shape.addEventListener("mouseleave", () => setHoveredPrim(null));
+      shape.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        state.selectedPrimId = prim.id;
+        if (state.activeDetailId !== prim.detail_id) state.activeDetailId = prim.detail_id;
+        state.activeTab = "vectors";
+        renderAllPanels();
+        renderStage();
+      });
+      vecLayer.appendChild(shape);
+    });
+
+    // 4. Origin Crosshairs
+    const orgLayer = document.getElementById("originMarkerLayer");
+    orgLayer.innerHTML = "";
+    if (state.showOrigin) {
+      const list = focusDet ? [focusDet] : (sheet.details || []);
+      const rCross = state.viewMode === "detail" ? Math.max(2, vb.w * 0.03) : 10;
+      const rDot = state.viewMode === "detail" ? Math.max(0.8, vb.w * 0.01) : 3.5;
+      list.forEach((d) => {
+        if (!d.origin_px) return;
+        const [ox, oy] = d.origin_px;
+        orgLayer.appendChild(svgEl("circle", { cx: ox, cy: oy, r: rDot, fill: "#f59e0b" }));
+        orgLayer.appendChild(svgEl("line", { x1: ox - rCross, y1: oy, x2: ox + rCross, y2: oy, stroke: "#f59e0b", "stroke-width": rDot * 0.45 }));
+        orgLayer.appendChild(svgEl("line", { x1: ox, y1: oy - rCross, x2: ox, y2: oy + rCross, stroke: "#f59e0b", "stroke-width": rDot * 0.45 }));
+      });
+    }
+
+    const scopeTxt = focusDet ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})` : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)`;
+    document.getElementById("activeScopeBadge").textContent = scopeTxt;
+  }
+
+  function setHoveredPrim(primId) {
+    state.hoveredPrimId = primId;
+    document.querySelectorAll(".sv-vec-shape").forEach((el) => {
+      el.classList.toggle("is-hovered", el.dataset.primId === primId || el.dataset.primId === state.selectedPrimId);
+    });
+    document.querySelectorAll(".sv-card[data-prim-id]").forEach((el) => {
+      el.classList.toggle("is-highlighted", el.dataset.primId === primId || el.dataset.primId === state.selectedPrimId);
+    });
+  }
+
+  function buildWorldFrameFromEditor(draft) {
+    const rad = (Number(draft.azimuthDeg) * Math.PI) / 180;
+    const ux = Number(Math.cos(rad).toFixed(6));
+    const uy = Number(Math.sin(rad).toFixed(6));
+    let uAxis = [1, 0, 0];
+    let vAxis = [0, 1, 0];
+    if (draft.plane === "radial") {
+      uAxis = [ux, uy, 0];
+      vAxis = [0, 0, 1];
+    } else if (draft.plane === "yz") {
+      uAxis = [0, 1, 0];
+      vAxis = [0, 0, 1];
+    } else if (draft.plane === "xz") {
+      uAxis = [1, 0, 0];
+      vAxis = [0, 0, 1];
+    }
+    return {
+      origin_ft: [Number(draft.x), Number(draft.y), Number(draft.z)],
+      u_axis: uAxis,
+      v_axis: vAxis,
+      section_cut: draft.plane === "radial"
+        ? { mode: "radial", radialDeg: Number(draft.azimuthDeg), flip: false }
+        : (draft.plane === "xy" ? { mode: "z", pos_m: Number((draft.z * 0.3048 + 0.8).toFixed(2)), flip: false } : null),
+      placement_note: draft.note || "",
+    };
+  }
+
+  function initWfDraft(det) {
+    const wf = det && det.world_frame ? det.world_frame : null;
+    if (!wf) {
+      return { plane: "radial", x: 0, y: 0, z: 0, azimuthDeg: 99.37, note: det ? det.title : "" };
+    }
+    const [ox, oy, oz] = wf.origin_ft || [0, 0, 0];
+    const [ux, uy, uz] = wf.u_axis || [1, 0, 0];
+    const vz = (wf.v_axis || [0, 1, 0])[2];
+    let plane = "radial";
+    if (Math.abs(vz) < 0.2) plane = "xy";
+    else if (Math.abs(ux) < 0.01 && Math.abs(uy - 1) < 0.01) plane = "yz";
+    else if (Math.abs(uy) < 0.01 && Math.abs(ux - 1) < 0.01 && Math.abs(uz) < 0.01) plane = "xz";
+    const az = Number(((Math.atan2(uy, ux) * 180) / Math.PI).toFixed(2));
+    return { plane, x: ox, y: oy, z: oz, azimuthDeg: az, note: wf.placement_note || "" };
+  }
+
+  function renderInspector(sheet) {
+    if (!sheet) return;
+    const det = getActiveDetail(sheet);
+    const prims = (sheet.primitives || []).filter((p) => !det || p.detail_id === det.detail_id);
+    const facts = (sheet.facts || []).filter((f) => !det || f.detail_id === det.detail_id);
+    const styles = state.bundle.material_styles || {};
+
+    document.getElementById("cntVectors").textContent = String(prims.length);
+    document.getElementById("cntFacts").textContent = String(facts.length);
+    const n3d = det ? (det.has_3d_placement ? 1 : 0) : (sheet.details || []).filter((d) => d.has_3d_placement).length;
+    document.getElementById("cnt3d").textContent = String(n3d);
+
+    document.querySelectorAll(".sv-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.activeTab));
+    document.querySelectorAll(".sv-tab-body").forEach((el) => el.classList.remove("active"));
+    const tabId = { vectors: "tabVectors", facts: "tabFacts", space3d: "tabSpace3d", review: "tabReview" }[state.activeTab];
+    document.getElementById(tabId).classList.add("active");
+
+    // 1. Vectors Tab
+    const vBox = document.getElementById("tabVectors");
+    vBox.innerHTML = "";
+    if (prims.length === 0) {
+      vBox.innerHTML = `<div class="sv-card"><div class="sv-card-meta">No vector primitives traced yet for this selection. Check grouped detail scope or start Stage 2 trace.</div></div>`;
+    } else {
+      prims.forEach((p) => {
+        const xs = p.points_ft.map((pt) => pt[0]);
+        const ys = p.points_ft.map((pt) => pt[1]);
+        const wFt = (Math.max(...xs) - Math.min(...xs)).toFixed(2);
+        const hFt = (Math.max(...ys) - Math.min(...ys)).toFixed(2);
+        const st = styles[p.fabrica_material_id];
+        const swCol = st ? st.fill : "#e11d48";
+        const lbl = st ? st.label : p.kind;
+        const card = document.createElement("div");
+        card.className = `sv-card ${p.id === state.selectedPrimId ? "is-highlighted" : ""}`;
+        card.dataset.primId = p.id;
+        card.innerHTML = `
+          <div class="sv-card-hdr">
+            <span class="sv-card-id">${p.id}</span>
+            <span class="sv-badges">
+              <span class="sv-swatch" style="background:${swCol};"></span>
+              <span class="sv-tag">${lbl}</span>
+              <span class="sv-tag">${p.closed ? "Poly" : "Line"}</span>
+            </span>
+          </div>
+          <div class="sv-card-meta">
+            <strong>Detail:</strong> ${p.detail_id} &middot; <strong>Size:</strong> ${wFt}' &times; ${hFt}'<br>
+            <strong>Layer:</strong> ${p.ingetrazo_layer || "—"}<br>
+            ${p.notes || ""}
+          </div>
+        `;
+        card.addEventListener("mouseenter", () => setHoveredPrim(p.id));
+        card.addEventListener("mouseleave", () => setHoveredPrim(null));
+        card.addEventListener("click", () => {
+          state.selectedPrimId = p.id;
+          if (state.activeDetailId !== p.detail_id) selectDetail(p.detail_id, true);
+          else renderStage();
+        });
+        vBox.appendChild(card);
+      });
+    }
+
+    // 2. Facts Tab
+    const fBox = document.getElementById("tabFacts");
+    fBox.innerHTML = "";
+    if (facts.length === 0) {
+      fBox.innerHTML = `<div class="sv-card"><div class="sv-card-meta">No WorkFacts assigned to this detail.</div></div>`;
+    } else {
+      facts.forEach((f) => {
+        const card = document.createElement("div");
+        card.className = "sv-card";
+        const nom = f.nominal_value !== null && f.nominal_value !== undefined ? `${f.nominal_value} ${f.unit || ""}` : "—";
+        const res = f.residual_in !== null && f.residual_in !== undefined ? ` · Res: ${f.residual_in}"` : "";
+        card.innerHTML = `
+          <div class="sv-card-hdr">
+            <span class="sv-card-id">${f.fact_id}</span>
+            <span class="sv-tag">${f.category}</span>
+          </div>
+          <div class="sv-card-meta"><strong>${f.detail_id}</strong> &middot; ${f.subject}</div>
+          <div class="sv-ink-quote">${f.raw_ink_text || ""}</div>
+          <div class="sv-card-meta">
+            <strong>Nominal:</strong> ${nom}${res} &middot; <strong>Verify:</strong> ${f.verification}<br>
+            ${f.fabrica_material_id ? `<strong>Material:</strong> ${f.fabrica_material_id}<br>` : ""}
+            ${f.model_binding ? `<strong>Binding:</strong> <code>${f.model_binding}</code>` : ""}
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          if (f.detail_id && state.activeDetailId !== f.detail_id) selectDetail(f.detail_id, true);
+        });
+        fBox.appendChild(card);
+      });
+    }
+
+    // 3. 3D Space Placement Tab
+    const sBox = document.getElementById("tabSpace3d");
+    sBox.innerHTML = "";
+    const targetDet = det || (sheet.details || [])[0];
+    if (targetDet) {
+      if (!state.wfDraft || state.wfDraft._forKey !== `${sheet.sheet_id}:${targetDet.detail_id}`) {
+        state.wfDraft = { ...initWfDraft(targetDet), _forKey: `${sheet.sheet_id}:${targetDet.detail_id}` };
+      }
+      const d3dUrl = targetDet.has_3d_placement
+        ? `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${targetDet.detail_id}`)}`
+        : "library-3d.html?details=all";
+
+      const card = document.createElement("div");
+      card.className = "sv-card";
+      card.innerHTML = `
+        <div class="sv-card-hdr">
+          <span class="sv-card-id">${sheet.sheet_id}:${targetDet.detail_id}</span>
+          <span class="sv-tag ${targetDet.has_3d_placement ? "sv-tag-3d" : ""}">${targetDet.has_3d_placement ? "Placed in 3D" : "Unplaced"}</span>
+        </div>
+        <div class="sv-card-meta">${targetDet.world_frame ? (targetDet.world_frame.placement_note || "") : "Configure a world_frame datum in architectural feet below to place this detail in 3D space."}</div>
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="${d3dUrl}" class="sv-btn sv-btn-accent">${targetDet.has_3d_placement ? "Inspect Detail in 3D Model ↗" : "Browse All 3D Details ↗"}</a>
+        </div>
+      `;
+      sBox.appendChild(card);
+
+      const edCard = document.createElement("div");
+      edCard.className = "sv-card";
+      edCard.innerHTML = `
+        <div class="sv-card-hdr"><span class="sv-card-id">World-Frame Calibration Editor (Feet)</span></div>
+        <div class="sv-form-grid">
+          <div class="sv-field">
+            <label>Plane Orientation</label>
+            <select id="wfPlane">
+              <option value="radial" ${state.wfDraft.plane === "radial" ? "selected" : ""}>Radial Vertical</option>
+              <option value="xy" ${state.wfDraft.plane === "xy" ? "selected" : ""}>Horizontal Plan (XY)</option>
+              <option value="yz" ${state.wfDraft.plane === "yz" ? "selected" : ""}>N-S Vertical (YZ)</option>
+              <option value="xz" ${state.wfDraft.plane === "xz" ? "selected" : ""}>E-W Vertical (XZ)</option>
+            </select>
+          </div>
+          <div class="sv-field">
+            <label>Ray Azimuth (deg CCW)</label>
+            <input type="number" step="0.01" id="wfAz" value="${state.wfDraft.azimuthDeg}" />
+          </div>
+          <div class="sv-field">
+            <label>Origin X (ft)</label>
+            <input type="number" step="0.05" id="wfX" value="${state.wfDraft.x}" />
+          </div>
+          <div class="sv-field">
+            <label>Origin Y (ft)</label>
+            <input type="number" step="0.05" id="wfY" value="${state.wfDraft.y}" />
+          </div>
+          <div class="sv-field">
+            <label>Origin Z (ft)</label>
+            <input type="number" step="0.05" id="wfZ" value="${state.wfDraft.z}" />
+          </div>
+          <div class="sv-field">
+            <label>Action</label>
+            <button type="button" id="copyWfBtn" class="sv-btn" style="width:100%;justify-content:center;">Copy JSON</button>
+          </div>
+        </div>
+        <pre class="sv-pre" id="wfJsonPreview"></pre>
+      `;
+      sBox.appendChild(edCard);
+
+      const updatePreview = () => {
+        state.wfDraft.plane = document.getElementById("wfPlane").value;
+        state.wfDraft.azimuthDeg = Number(document.getElementById("wfAz").value);
+        state.wfDraft.x = Number(document.getElementById("wfX").value);
+        state.wfDraft.y = Number(document.getElementById("wfY").value);
+        state.wfDraft.z = Number(document.getElementById("wfZ").value);
+        const obj = buildWorldFrameFromEditor(state.wfDraft);
+        document.getElementById("wfJsonPreview").textContent = JSON.stringify({ world_frame: obj }, null, 2);
+      };
+      ["wfPlane", "wfAz", "wfX", "wfY", "wfZ"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updatePreview);
+      });
+      document.getElementById("copyWfBtn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("wfJsonPreview").textContent);
+        document.getElementById("copyWfBtn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copyWfBtn").textContent = "Copy JSON"; }, 1200);
+      });
+      updatePreview();
+    }
+
+    // 4. Review Tab
+    const rBox = document.getElementById("tabReview");
+    const rev = getSheetReview(sheet.sheet_id);
+    rBox.innerHTML = `
+      <div class="sv-card">
+        <div class="sv-card-hdr"><span class="sv-card-id">${sheet.sheet_id} Review Notes</span></div>
+        <div class="sv-card-meta" style="margin-bottom:6px;">Saved locally in browser storage; export JSON anytime.</div>
+        <textarea id="reviewNotesBox" class="sv-textarea" placeholder="Add review notes for details, blurry dimensions, or 3D placement tweaks...">${rev.notes || ""}</textarea>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button type="button" id="downloadReviewsBtn" class="sv-btn">Download JSON</button>
+          <button type="button" id="copyReviewsBtn" class="sv-btn">Copy JSON</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("reviewNotesBox").addEventListener("input", (ev) => {
+      setSheetReview(sheet.sheet_id, { notes: ev.target.value });
+    });
+    document.getElementById("downloadReviewsBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.reviews, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "scriptorium_reviews.json";
+      a.click();
+    });
+    document.getElementById("copyReviewsBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(JSON.stringify(state.reviews, null, 2));
+    });
+  }
+
+  function syncHeader(sheet) {
+    if (!sheet) return;
+    document.getElementById("jumpSheetInput").value = sheet.sheet_id;
+    document.getElementById("headerStatusSelect").value = getSheetReview(sheet.sheet_id).status;
+
+    const det = getActiveDetail(sheet);
+    const open3d = document.getElementById("openIn3dBtn");
+    if (det && det.has_3d_placement) {
+      open3d.href = `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${det.detail_id}`)}`;
+      open3d.innerHTML = `&#9670; Place ${det.detail_id} in 3D &#8599;`;
+    } else {
+      const firstPlaced = (sheet.details || []).find((d) => d.has_3d_placement);
+      if (firstPlaced) {
+        open3d.href = `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${firstPlaced.detail_id}`)}`;
+        open3d.innerHTML = `&#9670; Open ${firstPlaced.detail_id} in 3D &#8599;`;
+      } else {
+        open3d.href = "library-3d.html?details=all";
+        open3d.innerHTML = "&#9670; Browse 3D Details &#8599;";
+      }
+    }
+
+    document.getElementById("modeFullSheetBtn").classList.toggle("active", state.viewMode === "full");
+    document.getElementById("modeDetailZoomBtn").classList.toggle("active", state.viewMode === "detail");
+  }
+
+  function updateUrlQuery() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("sheet", state.activeSheetId);
+    if (state.activeDetailId) url.searchParams.set("detail", state.activeDetailId);
+    else url.searchParams.delete("detail");
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  function renderAllPanels() {
+    const sheet = getActiveSheet();
+    syncHeader(sheet);
+    renderSidebarTree();
+    renderDetailList(sheet);
+    renderInspector(sheet);
+  }
+
+  function selectSheet(sid, detailId = null, viewMode = "full") {
+    state.activeSheetId = sid;
+    state.activeDetailId = detailId;
+    state.selectedPrimId = null;
+    state.viewMode = detailId ? viewMode : "full";
+    state.wfDraft = null;
+    resetPanZoom();
+    renderAllPanels();
+    renderStage();
+    updateUrlQuery();
+  }
+
+  function selectDetail(detailId, zoomIn = true) {
+    state.activeDetailId = detailId;
+    state.selectedPrimId = null;
+    if (zoomIn) state.viewMode = "detail";
+    state.wfDraft = null;
+    resetPanZoom();
+    renderAllPanels();
+    renderStage();
+    updateUrlQuery();
+  }
+
+  function stepSheet(delta) {
+    const list = state.filteredSheets.length ? state.filteredSheets : state.bundle.sheets;
+    const idx = list.findIndex((s) => s.sheet_id === state.activeSheetId);
+    const nextIdx = Math.max(0, Math.min(list.length - 1, (idx === -1 ? 0 : idx) + delta));
+    selectSheet(list[nextIdx].sheet_id, null, "full");
+  }
+
+  function setupInteractions() {
+    const vp = document.getElementById("canvasViewport");
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function clientToSvgPt(clientX, clientY) {
+      const svg = document.getElementById("stageSvg");
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+        return { x: pt.x, y: pt.y };
+      }
+      const vb = svg.viewBox.baseVal;
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: vb.x + ((clientX - rect.left) / Math.max(1, rect.width)) * vb.width,
+        y: vb.y + ((clientY - rect.top) / Math.max(1, rect.height)) * vb.height,
+      };
+    }
+
+    vp.addEventListener("pointerdown", (ev) => {
+      if (ev.target.closest(".sv-bbox-group") || ev.target.closest(".sv-vec-shape")) return;
+      dragging = true;
+      startX = ev.clientX;
+      startY = ev.clientY;
+    });
+
+    window.addEventListener("pointermove", (ev) => {
+      if (!dragging) return;
+      const p0 = clientToSvgPt(startX, startY);
+      const p1 = clientToSvgPt(ev.clientX, ev.clientY);
+      startX = ev.clientX;
+      startY = ev.clientY;
+      state.panZoom.tx += p1.x - p0.x;
+      state.panZoom.ty += p1.y - p0.y;
+      updateTransformGroup();
+    });
+
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    vp.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      const { x: mx, y: my } = clientToSvgPt(ev.clientX, ev.clientY);
+      const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
+      const nextScale = Math.max(0.5, Math.min(18, state.panZoom.scale * factor));
+      const ratio = nextScale / state.panZoom.scale;
+      state.panZoom.tx = mx - (mx - state.panZoom.tx) * ratio;
+      state.panZoom.ty = my - (my - state.panZoom.ty) * ratio;
+      state.panZoom.scale = nextScale;
+      updateTransformGroup();
+    }, { passive: false });
+
+    document.getElementById("prevSheetBtn").addEventListener("click", () => stepSheet(-1));
+    document.getElementById("nextSheetBtn").addEventListener("click", () => stepSheet(1));
+    document.getElementById("jumpSheetInput").addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter") return;
+      const val = ev.target.value.trim().toLowerCase();
+      const hit = state.bundle.sheets.find((s) => s.sheet_id.toLowerCase() === val || s.sheet_id.toLowerCase().includes(val));
+      if (hit) selectSheet(hit.sheet_id, null, "full");
+    });
+
+    document.getElementById("headerStatusSelect").addEventListener("change", (ev) => {
+      setSheetReview(state.activeSheetId, { status: ev.target.value });
+      renderSidebarTree();
+    });
+
+    document.getElementById("sheetSearchInput").addEventListener("input", (ev) => {
+      state.searchQuery = ev.target.value;
+      applyFilterList();
+      renderSidebarTree();
+    });
+
+    document.getElementById("filterPills").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".sv-pill[data-filter]");
+      if (!btn) return;
+      state.filterMode = btn.dataset.filter;
+      document.querySelectorAll("#filterPills .sv-pill").forEach((el) => el.classList.toggle("active", el === btn));
+      applyFilterList();
+      renderSidebarTree();
+    });
+
+    document.getElementById("modeFullSheetBtn").addEventListener("click", () => {
+      state.viewMode = "full";
+      resetPanZoom();
+      renderAllPanels();
+      renderStage();
+    });
+
+    document.getElementById("modeDetailZoomBtn").addEventListener("click", () => {
+      const sheet = getActiveSheet();
+      if (!sheet) return;
+      if (!state.activeDetailId && (sheet.details || []).length) state.activeDetailId = sheet.details[0].detail_id;
+      state.viewMode = "detail";
+      resetPanZoom();
+      renderAllPanels();
+      renderStage();
+    });
+
+    document.getElementById("fitViewBtn").addEventListener("click", () => {
+      resetPanZoom();
+    });
+
+    document.getElementById("scanOpacitySlider").addEventListener("input", (ev) => {
+      state.scanOpacity = Number(ev.target.value) / 100;
+      document.getElementById("scanOpacityVal").textContent = `${ev.target.value}%`;
+      renderStage();
+    });
+
+    document.getElementById("vecOpacitySlider").addEventListener("input", (ev) => {
+      state.vecOpacity = Number(ev.target.value) / 100;
+      document.getElementById("vecOpacityVal").textContent = `${ev.target.value}%`;
+      renderStage();
+    });
+
+    [
+      ["toggleBoxes", "showBoxes"],
+      ["toggleFills", "showFills"],
+      ["toggleGrid", "showGrid"],
+      ["toggleOrigin", "showOrigin"],
+    ].forEach(([id, prop]) => {
+      document.getElementById(id).addEventListener("change", (ev) => {
+        state[prop] = ev.target.checked;
+        renderStage();
+      });
+    });
+
+    document.getElementById("inspectorTabs").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".sv-tab[data-tab]");
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      renderInspector(getActiveSheet());
+    });
+
+    window.addEventListener("keydown", (ev) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (ev.key === "[" || ev.key === "ArrowLeft" || ev.key === "h") stepSheet(-1);
+      else if (ev.key === "]" || ev.key === "ArrowRight" || ev.key === "l") stepSheet(1);
+      else if (ev.key === "Escape") {
+        state.viewMode = "full";
+        resetPanZoom();
+        renderAllPanels();
+        renderStage();
+      } else if (ev.key === "f") {
+        resetPanZoom();
+      }
+    });
+  }
+
+  async function boot() {
+    const resp = await fetch("_static/scriptorium/scriptorium_bundle.json", { cache: "no-store" });
+    state.bundle = await resp.json();
+    state.visibleMaterials = new Set([...Object.keys(state.bundle.material_styles || {}), "datum"]);
+
+    const params = new URLSearchParams(window.location.search);
+    const reqSheet = params.get("sheet");
+    const reqDetail = params.get("detail");
+    if (reqSheet && state.bundle.sheets.some((s) => s.sheet_id === reqSheet)) {
+      state.activeSheetId = reqSheet;
+    }
+    const sheet = getActiveSheet();
+    if (reqDetail && sheet && (sheet.details || []).some((d) => d.detail_id === reqDetail)) {
+      state.activeDetailId = reqDetail;
+      state.viewMode = "detail";
+    }
+
+    applyFilterList();
+    renderMaterialBar();
+    setupInteractions();
+    renderAllPanels();
+    renderStage();
+  }
+
+  boot().catch((err) => {
+    document.getElementById("sidebarSummary").textContent = `Load error: ${err}`;
+  });
+})();
