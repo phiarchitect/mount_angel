@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from phiarchitect.mountangel.scriptorium import (
     render_sheet_segmentation_svg,
     validate_sheet_record,
 )
+from phiarchitect.mountangel.vectors import AaltoGeometry
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "drawings" / "manifest.json"
@@ -387,3 +389,29 @@ def test_core_floor_plans_rich_vector_capture_and_3d_placements() -> None:
     keys = {p["key"] for p in placements["placements"]}
     for plan_key in ("03-a3:PLAN/A3", "04-a4:PLAN/A4", "05-a5:PLAN/A5", "06-a6:PLAN/A6"):
         assert plan_key in keys, f"Missing 3D floor plan placement {plan_key}"
+
+
+def _point_line_dist_ft(pt: tuple[float, float], p0: list[float], p1: list[float]) -> float:
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    length = math.hypot(dx, dy)
+    assert length > 1e-6
+    return abs(dy * pt[0] - dx * pt[1] + p1[0] * p0[1] - p1[1] * p0[0]) / length
+
+
+def test_core_plan_rays_converge_on_wp2_and_wp3() -> None:
+    """Regulating rays B/C/D converge on WP #3 and rays A/E converge on WP #2 across all 4 plans."""
+    hub_by_ray = {
+        "A": AaltoGeometry.WP2,
+        "B": AaltoGeometry.WP3,
+        "C": AaltoGeometry.WP3,
+        "D": AaltoGeometry.WP3,
+        "E": AaltoGeometry.WP2,
+    }
+    for sid in ("06-a6", "05-a5", "04-a4", "03-a3"):
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        rays = [p for p in rec["primitives"] if p["kind"] == "regulating_ray"]
+        assert {p["label"] for p in rays} == {"A", "B", "C", "D", "E"}
+        for ray in rays:
+            p0, p1 = ray["points_ft"][0], ray["points_ft"][1]
+            dist = _point_line_dist_ft(hub_by_ray[ray["label"]], p0, p1)
+            assert dist <= 0.05, f"{sid} Ray {ray['label']} missed hub by {dist:.3f} ft"

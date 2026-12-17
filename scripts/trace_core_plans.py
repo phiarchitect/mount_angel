@@ -202,21 +202,7 @@ class TraceBuilder:
         self.add(slug, "interior_partition", thick_wall_poly(p0, p1, thick_ft), closed=True, thickness_in=round(thick_ft * 12, 1), fabrica_material_id=mat, ingetrazo_layer="L-WALL-INT", notes=notes)
 
 
-def _add_shared_rays_and_wps(tb: TraceBuilder, *, xmin: float, ymin: float, xmax: float, ymax: float, include_all_wps: bool = False) -> None:
-    rays = [
-        ("A", G.WP3, polar_pt(G.WP3, 120.0, 171.2), "Regulating Ray A (WP #3 -> WP #4)"),
-        ("B", G.WP3A, polar_pt(G.WP3A, 125.0, 137.0), "Regulating Ray B (WP #3A -> WP #5)"),
-        ("C", G.WP3A, polar_pt(G.WP3A, 125.0, 99.4), "Regulating Ray C (WP #3A -> WP #6/#7)"),
-        ("D", G.WP3A, polar_pt(G.WP3A, 125.0, 64.5), "Regulating Ray D (WP #3A -> WP #8/#9)"),
-        ("E", G.WP3A, polar_pt(G.WP3A, 130.0, 36.6), "Regulating Ray E (WP #3A -> WP #10)"),
-    ]
-    for letter, p0, p1, note in rays:
-        clipped = _clip_ray_to_box(p0, p1, xmin, ymin, xmax, ymax)
-        if clipped:
-            # Put bubble at outer clipped endpoint so it sits outside the building
-            rev = [clipped[1], clipped[0]]
-            tb.add(f"ray-{letter.lower()}", "regulating_ray", rev, notes=note, ingetrazo_layer="L-ANNO-REGL", label=letter)
-
+def _add_wps(tb: TraceBuilder, xmin: float, ymin: float, xmax: float, ymax: float, *, include_all_wps: bool = False) -> None:
     wps: list[tuple[str, tuple[float, float]]] = [
         ("WP3", G.WP3),
         ("WP3A", G.WP3A),
@@ -230,6 +216,34 @@ def _add_shared_rays_and_wps(tb: TraceBuilder, *, xmin: float, ymin: float, xmax
     for lbl, pt in wps:
         if xmin <= pt[0] <= xmax and ymin <= pt[1] <= ymax:
             tb.add(lbl.lower(), "working_point", [[_r(pt[0]), _r(pt[1])]], notes=f"Working Point {lbl}", ingetrazo_layer="L-ANNO-WP", label=lbl)
+
+
+def _add_shared_rays_and_wps(
+    tb: TraceBuilder,
+    *,
+    xmin: float,
+    ymin: float,
+    xmax: float,
+    ymax: float,
+    include_all_wps: bool = False,
+    emit_wps: bool = True,
+) -> None:
+    rays = [
+        ("A", G.WP2, polar_pt(G.WP2, 130.0, G.RAY_A_DEG), "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)"),
+        ("B", G.WP3, polar_pt(G.WP3, 130.0, G.RAY_B_DEG), "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)"),
+        ("C", G.WP3, polar_pt(G.WP3, 130.0, G.RAY_C_DEG), "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)"),
+        ("D", G.WP3, polar_pt(G.WP3, 130.0, G.RAY_D_DEG), "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)"),
+        ("E", G.WP2, polar_pt(G.WP2, 145.0, G.RAY_E_DEG), "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)"),
+    ]
+    for letter, p0, p1, note in rays:
+        clipped = _clip_ray_to_box(p0, p1, xmin, ymin, xmax, ymax)
+        if clipped:
+            # Put bubble at outer clipped endpoint so it sits outside the building
+            rev = [clipped[1], clipped[0]]
+            tb.add(f"ray-{letter.lower()}", "regulating_ray", rev, notes=note, ingetrazo_layer="L-ANNO-REGL", label=letter)
+
+    if emit_wps:
+        _add_wps(tb, xmin, ymin, xmax, ymax, include_all_wps=include_all_wps)
 
 
 def _add_grid_lines(tb: TraceBuilder, xmin: float, xmax: float, grids: list[tuple[str, float]]) -> None:
@@ -310,15 +324,15 @@ def build_06_a6(record: dict[str, Any]) -> None:
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.67), closed=True, thickness_in=16.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"16\" dia round col {cname}")
     for cname, pt in G.PAIRED_COLS_FT.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.67), closed=True, thickness_in=16.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Paired 16\" dia round col {cname}")
-    for cname, pt in [("well-bot-w", (-3.8, 2.3)), ("well-bot-e", (14.2, 2.1))]:
+    for cname, pt in [("well-bot-w", (-2.3, 2.2)), ("well-bot-e", (11.7, 1.6))]:
         tb.add(cname, "column_round", circle_poly(pt[0], pt[1], 0.67), closed=True, thickness_in=16.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes="Inner reading well column")
 
     # Concentric Well Curves centered on WP #3A
     for r_ft, name, a0, a1 in [
-        (21.75, "well-inner-arc", 5.0, 178.0),
-        (27.5, "well-mezz-arc", 5.0, 178.0),
-        (31.83, "well-col-ring-arc", 5.0, 178.0),
-        (37.5, "well-outer-step-arc", 18.0, 165.0),
+        (G.R_GALLERY_RAIL, "well-inner-arc", 5.0, 178.0),
+        (G.R_SCOOP_INNER, "well-scoop-arc", 5.0, 178.0),
+        (G.R_WELL_L2_WALL, "well-col-ring-arc", 5.0, 178.0),
+        (G.R_SCOOP_OUTER, "well-outer-step-arc", 15.0, 165.0),
     ]:
         tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, a0, a1, steps=44)), ingetrazo_layer="L-ANNO-ARC", notes=f"Concentric Reading Well Arc R={r_ft:.2f}' @ WP #3A")
 
@@ -365,7 +379,7 @@ def build_05_a5(record: dict[str, Any]) -> None:
             det["status"] = "traced"
 
     tb = TraceBuilder("a5", "PLAN/A5")
-    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=112.0, include_all_wps=True)
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=112.0, include_all_wps=True, emit_wps=False)
     _add_grid_lines(tb, -135.0, 68.0, [
         ("6", 0.0),
         ("5", -8.833),
@@ -478,9 +492,10 @@ def build_05_a5(record: dict[str, Any]) -> None:
 
     # 7. Reading Well Curves, Switchback Stairs, Stacks & Study Carrels (Level 3)
     for r_ft, name, a0, a1 in [
-        (21.75, "well-open-inner", 5.0, 178.0),
-        (27.5, "well-parapet", 5.0, 178.0),
-        (33.5, "well-walkway", 15.0, 168.0),
+        (G.R_GALLERY_RAIL, "well-open-inner", 5.0, 178.0),
+        (G.R_SCOOP_INNER, "well-scoop-inner", 5.0, 178.0),
+        (G.R_WELL_L2_WALL, "well-parapet", 5.0, 178.0),
+        (G.R_SCOOP_OUTER, "well-scoop-outer", 15.0, 168.0),
     ]:
         tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, a0, a1, steps=44)), ingetrazo_layer="L-WELL-ARC", notes=f"Level 3 Reading Well Curve R={r_ft:.2f}'")
     # Control Desk crescent
@@ -506,6 +521,7 @@ def build_05_a5(record: dict[str, Any]) -> None:
     for c_idx, c_poly in enumerate(get_carrel_alcoves_ft(), start=1):
         tb.add(f"carrel-{c_idx:02d}", "millwork_outline", _pts_r(c_poly), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes=f"Perimeter Study Carrel #{c_idx}")
 
+    _add_wps(tb, -135.0, -65.0, 110.0, 112.0, include_all_wps=True)
     record["primitives"] = tb.items
 
 
