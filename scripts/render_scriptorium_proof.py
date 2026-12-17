@@ -16,6 +16,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from phiarchitect.mountangel.scriptorium import (
+    FABRICA_MATERIAL_STYLES,
     VIEW_TYPE_COLORS,
     render_sheet_segmentation_svg,
     validate_sheet_record,
@@ -79,7 +80,7 @@ def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
 
         badge = f"{did} | {detail.get('scale_label', 'N.T.S.')}"
         by0 = max(2, y0 + 2) if y0 < 18 else y0 - 16
-        bw = max(110, len(badge) * 6 + 10)
+        bw = max(56, len(badge) * 6 + 8)
         draw.rectangle((x0 + 2, by0, min(x0 + bw, base.width - 2), by0 + 15), fill=(*rgb, 230))
         draw.text((x0 + 6, by0 + 2), badge, fill=(255, 255, 255, 255))
 
@@ -97,10 +98,22 @@ def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
         pts = [pt for pt in (_ft_to_px(p, detail) for p in prim.get("points_ft", [])) if pt]
         if len(pts) < 2:
             continue
-        if prim.get("closed"):
-            pts.append(pts[0])
-        color = (22, 163, 74, 225) if prim.get("kind") == "regulating_ray" else (225, 29, 72, 235)
-        draw.line(pts, fill=color, width=2)
+        mat_id = str(prim.get("fabrica_material_id") or "")
+        style = FABRICA_MATERIAL_STYLES.get(mat_id)
+        if style:
+            s_rgb = _hex_to_rgb(style["stroke"])
+            f_rgb = _hex_to_rgb(style["fill"])
+            if prim.get("closed") and len(pts) >= 3:
+                draw.polygon(pts, fill=(*f_rgb, 64), outline=(*s_rgb, 235), width=2)
+            else:
+                if prim.get("closed"):
+                    pts.append(pts[0])
+                draw.line(pts, fill=(*s_rgb, 235), width=2)
+        else:
+            if prim.get("closed"):
+                pts.append(pts[0])
+            color = (22, 163, 74, 225) if prim.get("kind") == "regulating_ray" else (225, 29, 72, 235)
+            draw.line(pts, fill=color, width=2)
 
     Image.alpha_composite(base, overlay).convert("RGB").save(proof_path)
     return svg_path, proof_path

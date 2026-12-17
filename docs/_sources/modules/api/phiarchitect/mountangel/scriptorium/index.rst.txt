@@ -20,6 +20,7 @@ Attributes
 .. autoapisummary::
 
    phiarchitect.mountangel.scriptorium.FABRICA_CORE_MATERIAL_IDS
+   phiarchitect.mountangel.scriptorium.FABRICA_MATERIAL_STYLES
    phiarchitect.mountangel.scriptorium.DEFAULT_PX_PER_PAPER_IN
    phiarchitect.mountangel.scriptorium.VALID_VIEW_TYPES
    phiarchitect.mountangel.scriptorium.VALID_DETAIL_STATUSES
@@ -44,6 +45,7 @@ Functions
 
 .. autoapisummary::
 
+   phiarchitect.mountangel.scriptorium.detail_slug
    phiarchitect.mountangel.scriptorium.parse_arch_scale
    phiarchitect.mountangel.scriptorium.predict_px_per_ft
    phiarchitect.mountangel.scriptorium.load_sheet_record
@@ -51,6 +53,7 @@ Functions
    phiarchitect.mountangel.scriptorium.verify_dimension_fact
    phiarchitect.mountangel.scriptorium.validate_sheet_record
    phiarchitect.mountangel.scriptorium.render_sheet_segmentation_svg
+   phiarchitect.mountangel.scriptorium.render_detail_proof_svg
    phiarchitect.mountangel.scriptorium.export_fabrica_parameters
 
 
@@ -60,6 +63,14 @@ Module Contents
 .. py:data:: FABRICA_CORE_MATERIAL_IDS
    :type:  tuple[str, ...]
    :value: ('concrete_board_formed', 'timber_douglas_fir', 'clt_plywood_laminated', 'steel_a36',...
+
+
+.. py:data:: FABRICA_MATERIAL_STYLES
+   :type:  dict[str, dict[str, str]]
+
+.. py:function:: detail_slug(detail_id: str) -> str
+
+   Convert a detail identifier like ``'27/A21'`` into a safe filename slug.
 
 
 .. py:data:: DEFAULT_PX_PER_PAPER_IN
@@ -476,6 +487,11 @@ Module Contents
 .. py:function:: render_sheet_segmentation_svg(record: dict[str, Any], image_href: str | None = None) -> str
 
    Render an exact-size SVG visualizing detail viewports, scales, origins, and vectors.
+
+
+.. py:function:: render_detail_proof_svg(record: dict[str, Any], detail: dict[str, Any], crop_href: str | None = None, zoom: float = 4.0) -> str
+
+   Render a zoomed 4x SVG detail proof with imperial grid, ruler, origin, and material layers.
 
 
 .. py:function:: export_fabrica_parameters(records: list[dict[str, Any]]) -> list[dict[str, Any]]

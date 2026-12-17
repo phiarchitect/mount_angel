@@ -12,15 +12,30 @@ Architectural Scriptorium (47 Sheets Audited & Proven)
 
 All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have been segmented into multi-scale viewports, overlaid with constructive coordinate geometry, annotated with verbatim ink ``WorkFact`` records, bound to canonical ``fabrica`` material IDs, and audited against ``AaltoGeometry``.
 
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+
+   scriptorium/21-a21
+   scriptorium/48-s17
+   scriptorium/49-s18
+
 Audit & Extraction Summary
 --------------------------
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
-- **Segmented Detail Viewports:** 261 (29 calibrated)
-- **Constructive Vector Primitives:** 163
-- **Verbatim Ink WorkFacts:** 256
-- **SI Exported fabrica Parameters:** 87
+- **Segmented Detail Viewports:** 299 (76 calibrated)
+- **Constructive Vector Primitives:** 351
+- **Verbatim Ink WorkFacts:** 294
+- **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
+
+Atomic Detail & 4× Vector Coverage
+----------------------------------
+
+- **Atomic Sheets:** 27 / 47 (52 zoomed 4× detail proofs rendered)
+- **Completed 4× Atomic Detail Pages:** :doc:`21-a21 <scriptorium/21-a21>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
+- **Stage 2 Grouped-Strip Queue (20 sheets):** ``02-a2``, ``07-a7``, ``11-a11``, ``12-a12``, ``13-a13``, ``15-a15``, ``19-a19``, ``20-a20``, ``23-a23``, ``24-a24``, ``27-a26``, ``38-s7``, ``39-s8``, ``40-s9``, ``41-s10``, ``42-s11``, ``43-s12``, ``44-s13``, ``46-s15``, ``47-s16``
 
 Model Reconciliation Queue
 --------------------------
@@ -213,9 +228,9 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/21-a21_proof.png
-      :alt: Sheet 21-a21 — WINDOW DETAILS (5 viewports, 5 facts)
+      :alt: Sheet 21-a21 — WINDOW DETAILS (33 viewports, 36 facts)
 
-      ``21-a21`` — WINDOW DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+      ``21-a21`` — WINDOW DETAILS · **33 viewports** (33 calibrated) · **143 vectors** · **36 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/21-a21>`
 
    .. figure:: /_static/scriptorium/proofs/22-a22_proof.png
       :alt: Sheet 22-a22 — STAIRS NO. 1 & 2 (7 viewports, 5 facts)
@@ -317,12 +332,12 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
       ``47-s16`` — STRUCTURAL STEEL DETAILS - I · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
 
    .. figure:: /_static/scriptorium/proofs/48-s17_proof.png
-      :alt: Sheet 48-s17 — STRUCTURAL STEEL DETAILS - II (5 viewports, 5 facts)
+      :alt: Sheet 48-s17 — STRUCTURAL STEEL DETAILS - II (7 viewports, 8 facts)
 
-      ``48-s17`` — STRUCTURAL STEEL DETAILS - II · **5 viewports** (1 calibrated) · **4 vectors** · **5 facts**
+      ``48-s17`` — STRUCTURAL STEEL DETAILS - II · **7 viewports** (7 calibrated) · **28 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/48-s17>`
 
 .. figure:: /_static/scriptorium/proofs/49-s18_proof.png
-   :alt: Sheet 49-s18 — SITE STRUCTURES (4 viewports, 5 facts)
+   :alt: Sheet 49-s18 — SITE STRUCTURES (12 viewports, 9 facts)
    :align: center
 
-   ``49-s18`` — SITE STRUCTURES · **4 viewports** (1 calibrated) · **1 vectors** · **5 facts**
+   ``49-s18`` — SITE STRUCTURES · **12 viewports** (9 calibrated) · **22 vectors** · **9 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/49-s18>`

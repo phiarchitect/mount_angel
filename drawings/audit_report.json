@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "total_sheets": 47,
-  "total_details": 261,
-  "calibrated_details": 29,
-  "total_primitives": 163,
-  "total_facts": 256,
+  "total_details": 299,
+  "calibrated_details": 76,
+  "total_primitives": 351,
+  "total_facts": 294,
   "validation_errors": [],
   "invalid_fabrica_materials": [],
   "counts_by_batch": {
@@ -19,33 +19,34 @@
     "S-Series": 18
   },
   "counts_by_detail_status": {
-    "segmented": 232,
-    "traced": 29
+    "segmented": 223,
+    "traced": 76
   },
   "counts_by_fact_category": {
     "angle": 1,
-    "cross_reference": 25,
-    "dimension": 58,
+    "cross_reference": 24,
+    "dimension": 62,
     "elevation": 24,
-    "material_layer": 65,
+    "material_layer": 93,
     "radius": 12,
     "schedule_entry": 22,
-    "structural_member": 49
+    "structural_member": 56
   },
   "counts_by_fact_verification": {
-    "cross_checked": 81,
-    "verified_ink": 175
+    "cross_checked": 83,
+    "verified_ink": 211
   },
   "fabrica_material_distribution": {
-    "concrete_board_formed": 119,
-    "steel_a36": 42,
-    "timber_douglas_fir": 31,
-    "brick_fired_clay": 17,
-    "glass_architectural": 11,
+    "concrete_board_formed": 151,
+    "steel_a36": 47,
+    "timber_douglas_fir": 32,
+    "brick_fired_clay": 16,
+    "glass_architectural": 12,
     "stone_oregon_basalt": 4,
-    "insulation_xps_rigid": 2
+    "insulation_xps_rigid": 2,
+    "clt_plywood_laminated": 1
   },
-  "fabrica_parameter_count": 87,
+  "fabrica_parameter_count": 91,
   "aalto_geometry_audit": {
     "checked_numeric_bindings": 75,
     "exact_matches": 71,
@@ -990,7 +991,7 @@
       },
       {
         "sheet_id": "48-s17",
-        "fact_id": "F-S17-ABC-001",
+        "fact_id": "F-S17-A-001",
         "binding": "AaltoGeometry.Z_HEADER_BEAM_BOT_FT",
         "nominal_raw": 13.1667,
         "unit": "ft",
@@ -999,20 +1000,7 @@
         "delta_ft": 0.0,
         "delta_in": 0.0,
         "status": "exact_match",
-        "subject": "18WF50 Radial Header Beam Supporting Scoop Ring & Bearing on Well Columns"
-      },
-      {
-        "sheet_id": "48-s17",
-        "fact_id": "F-S17-G-001",
-        "binding": "AaltoGeometry.Z_FAN_ROOF_HIGH_FT",
-        "nominal_raw": 16.5833,
-        "unit": "ft",
-        "compare_ft": 16.5833,
-        "model_ft": 16.5833,
-        "delta_ft": -0.0,
-        "delta_in": 0.0,
-        "status": "exact_match",
-        "subject": "8WF17 North Eave Rafters Upward Step-Up to 21WF96 Edge Beam"
+        "subject": "21WF Header Beam to Cross Girder Gusset & Knee Brace (A/S17)"
       },
       {
         "sheet_id": "48-s17",
@@ -1026,6 +1014,19 @@
         "delta_in": 1.124,
         "status": "within_tolerance",
         "subject": "24WF68 Inner Polygonal Ring Continuous Flange Splice Plates"
+      },
+      {
+        "sheet_id": "48-s17",
+        "fact_id": "F-S17-G-001",
+        "binding": "AaltoGeometry.Z_FAN_ROOF_HIGH_FT",
+        "nominal_raw": 16.5833,
+        "unit": "ft",
+        "compare_ft": 16.5833,
+        "model_ft": 16.5833,
+        "delta_ft": -0.0,
+        "delta_in": 0.0,
+        "status": "exact_match",
+        "subject": "8WF17 North Eave Rafters Upward Step-Up to 21WF96 Edge Beam"
       }
     ],
     "datum_and_thickness_annotations": [
@@ -1055,11 +1056,11 @@
       }
     ],
     "module_bindings": {
+      "envelope_and_south_wing": 76,
       "lower_levels": 46,
-      "envelope_and_south_wing": 37,
       "level3_reading_room": 17,
-      "roof_and_skylights": 13,
-      "structural_columns": 3,
+      "roof_and_skylights": 14,
+      "structural_columns": 4,
       "AaltoGeometry.SCOOP_BACK_RUN_FT": 1,
       "AaltoGeometry.SCOOP_NORTH_RUN_FT": 1,
       "AaltoGeometry.SCOOP_VAULT_RADIUS_FT": 1,

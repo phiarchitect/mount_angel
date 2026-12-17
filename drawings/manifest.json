@@ -3,7 +3,7 @@
   "project": "Mount Angel Abbey Library \u2014 Architectural Scriptorium",
   "master_datum": "Working Point #3 (0'-0\", 0'-0\" on Level 3 EL. +128'-6\" / Survey Grid 6)",
   "total_sheets": 47,
-  "calibrated_or_better_sheets": 26,
+  "calibrated_or_better_sheets": 27,
   "batches": {
     "1": "Plans, Reflected Ceiling Plans, Furniture & Structural Plans (01-a1..10-a10, 29-f1..31-f3, 32-s1..36-s5)",
     "2": "Exterior Elevations & Master Cross-Sections (11-a11..14-a14)",
@@ -4221,150 +4221,1034 @@
       "sheet_type": "Details",
       "title_block": "WINDOW DETAILS",
       "contents": "High-resolution sections and plans of window assemblies, including frames, jambs, sills, mullions, and headers.",
-      "status": "segmented",
+      "status": "traced",
       "sheet_file": "drawings/sheets/21-a21.json",
-      "detail_count": 5,
-      "primitive_count": 0,
-      "fact_count": 5,
+      "detail_count": 33,
+      "primitive_count": 143,
+      "fact_count": 36,
       "viewports": [
         {
-          "detail_id": "24_TO_33/A21",
-          "callout_number": "24-33",
-          "title": "West Column Details: Rare Book Corner/Sill/Jambs (24-26), Built-Up Lobby Head (27,33), Rec. Sill (28-32)",
+          "detail_id": "1/A21",
+          "callout_number": "1/A21",
+          "title": "HEAD - READING ROOM NORTH WALL, LEVEL #3",
           "view_type": "detail_section",
           "bbox_px": [
-            52,
+            838,
             0,
-            290,
-            698
+            1072,
+            95
           ],
           "scale_label": "3\" = 1'-0\"",
           "scale_ratio": 4.0,
           "px_per_ft_x": 81.0,
           "px_per_ft_y": 81.0,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            918.0,
+            38.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Lobby & South Wing Sill Curbs, Storefront Heads & Brick Corner Columns"
+            "subject": "HEAD - READING ROOM NORTH WALL, LEVEL #3"
           },
           "parent_refs": [
             "12-a12:WIN_SCHED/A12",
             "17-a17"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "19_TO_23/A21",
-          "callout_number": "19-23",
-          "title": "Lobby Sill Curb (19-20), Vestibule Head (21) & Rare Book South Wall Corner Details (22-23)",
+          "detail_id": "2/A21",
+          "callout_number": "2/A21",
+          "title": "JAMB - READING ROOM NORTH WALL, LEVEL #3",
           "view_type": "detail_section",
           "bbox_px": [
+            838,
+            96,
+            1072,
+            196
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            920.0,
+            126.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "JAMB - READING ROOM NORTH WALL, LEVEL #3"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "3/A21",
+          "callout_number": "3/A21",
+          "title": "VERT. MULLION - READING RM. & PERIODICAL LOUNGE, LEVEL #3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            838,
+            198,
+            1072,
+            290
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            920.0,
+            228.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "VERT. MULLION - READING RM. & PERIODICAL LOUNGE, LEVEL #3"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "4/A21",
+          "callout_number": "4/A21",
+          "title": "SILL - READING ROOM NORTH WALL, LEVEL #3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            838,
             292,
-            0,
-            442,
-            698
+            1072,
+            386
           ],
           "scale_label": "3\" = 1'-0\"",
           "scale_ratio": 4.0,
           "px_per_ft_x": 81.0,
           "px_per_ft_y": 81.0,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            924.0,
+            314.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Flush Entry Curbs, 1-1/2\"x5\" Alum Tube Heads & Corner Jambs"
+            "subject": "SILL - READING ROOM NORTH WALL, LEVEL #3"
           },
           "parent_refs": [
-            "12-a12:WIN_SCHED/A12"
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "13_TO_18/A21",
-          "callout_number": "13-18",
-          "title": "Periodical Lounge Col (13), North Receiving Head (14) & Lobby Window Jamb/Mullions (15-18)",
+          "detail_id": "5/A21",
+          "callout_number": "5/A21",
+          "title": "HEAD - READING ROOM / CARREL WALL, LEVEL #3",
           "view_type": "detail_section",
           "bbox_px": [
-            444,
-            0,
-            618,
-            698
+            838,
+            388,
+            1072,
+            588
           ],
           "scale_label": "3\" = 1'-0\"",
           "scale_ratio": 4.0,
           "px_per_ft_x": 81.0,
           "px_per_ft_y": 81.0,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            932.0,
+            544.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Lobby Exterior Structural Aluminum Mullions & Lounge Picture Window Jambs"
+            "subject": "HEAD - READING ROOM / CARREL WALL, LEVEL #3"
           },
           "parent_refs": [
-            "12-a12:LOBBY_WIN/A12",
-            "11-a11:EAST/A11"
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "7_TO_12/A21",
-          "callout_number": "7-12",
-          "title": "Reading Room North Wall Glazing Heads, Sills, Jambs & Periodical Lounge Header (7-12)",
+          "detail_id": "6/A21",
+          "callout_number": "6/A21",
+          "title": "JAMB - READING RM. CLERESTORY & CARREL, LEVEL #3",
           "view_type": "detail_section",
           "bbox_px": [
-            620,
-            0,
-            810,
+            838,
+            590,
+            1072,
             698
           ],
           "scale_label": "3\" = 1'-0\"",
           "scale_ratio": 4.0,
           "px_per_ft_x": 81.0,
           "px_per_ft_y": 81.0,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            928.0,
+            640.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Clerestory Sills, Aluminum Channel Stops & Sun-Shade Pocket Integration"
+            "subject": "JAMB - READING RM. CLERESTORY & CARREL, LEVEL #3"
           },
           "parent_refs": [
-            "12-a12:NORTH/A12",
-            "17-a17:1/A17"
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "1_TO_6/A21",
-          "callout_number": "1-6",
-          "title": "North Reading Room Clerestory Head, Jamb, Mullion, Sill & Carrel Jamb Details (1-6)",
+          "detail_id": "7/A21",
+          "callout_number": "7/A21",
+          "title": "TYPICAL MULLION",
           "view_type": "detail_section",
           "bbox_px": [
-            812,
+            650,
             0,
-            1068,
+            835,
+            45
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            734.0,
+            12.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "TYPICAL MULLION"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "8/A21",
+          "callout_number": "8/A21",
+          "title": "SILL - READING RM. (NORTH & CARREL), L1, SEC. 3/A18",
+          "view_type": "detail_section",
+          "bbox_px": [
+            650,
+            46,
+            835,
+            186
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            736.0,
+            82.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL - READING RM. (NORTH & CARREL), L1, SEC. 3/A18"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "9/A21",
+          "callout_number": "9/A21",
+          "title": "HEAD - READING ROOM NORTH WALL, LEVEL #1",
+          "view_type": "detail_section",
+          "bbox_px": [
+            650,
+            188,
+            835,
+            286
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            738.0,
+            210.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD - READING ROOM NORTH WALL, LEVEL #1"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "10/A21",
+          "callout_number": "10/A21",
+          "title": "JAMB @ COLUMN - NORTH WALL, LEVEL #1",
+          "view_type": "detail_section",
+          "bbox_px": [
+            650,
+            288,
+            835,
+            392
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            738.0,
+            326.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "JAMB @ COLUMN - NORTH WALL, LEVEL #1"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "11/A21",
+          "callout_number": "11/A21",
+          "title": "SILL - READING ROOM NORTH WALL, LEVEL #1",
+          "view_type": "detail_section",
+          "bbox_px": [
+            650,
+            394,
+            835,
+            492
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            737.0,
+            419.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL - READING ROOM NORTH WALL, LEVEL #1"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "12/A21",
+          "callout_number": "12/A21",
+          "title": "HEAD - PERIODICAL LOUNGE EAST WALL, LEVEL #3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            650,
+            494,
+            835,
             698
           ],
           "scale_label": "3\" = 1'-0\"",
           "scale_ratio": 4.0,
           "px_per_ft_x": 81.0,
           "px_per_ft_y": 81.0,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            734.0,
+            568.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Level 3 Sloped Eave Window Head (1) & Carrel Mullion Alignment"
+            "subject": "HEAD - PERIODICAL LOUNGE EAST WALL, LEVEL #3"
           },
           "parent_refs": [
-            "17-a17:1/A17",
-            "11-a11:11/A11"
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
           ],
-          "status": "segmented"
+          "status": "traced"
+        },
+        {
+          "detail_id": "13/A21",
+          "callout_number": "13/A21",
+          "title": "COLUMN - PERIODICAL LOUNGE EAST WALL, LEVEL #3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            0,
+            648,
+            114
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            560.0,
+            48.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "COLUMN - PERIODICAL LOUNGE EAST WALL, LEVEL #3"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "14/A21",
+          "callout_number": "14/A21",
+          "title": "HEAD - REPRODUCTION ROOM NORTH WALL, WEST LEVEL #2",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            116,
+            648,
+            250
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            562.0,
+            195.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD - REPRODUCTION ROOM NORTH WALL, WEST LEVEL #2"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "15/A21",
+          "callout_number": "15/A21",
+          "title": "HEAD - LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            252,
+            648,
+            372
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            576.0,
+            326.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD - LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "16/A21",
+          "callout_number": "16/A21",
+          "title": "JAMB - LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            374,
+            648,
+            476
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            578.0,
+            422.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "JAMB - LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "17/A21",
+          "callout_number": "17/A21",
+          "title": "COLUMN - LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            478,
+            648,
+            624
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            580.0,
+            533.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "COLUMN - LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "18/A21",
+          "callout_number": "18/A21",
+          "title": "TYPICAL MULLION - LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            495,
+            626,
+            648,
+            698
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            584.0,
+            653.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "TYPICAL MULLION - LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "19/A21",
+          "callout_number": "19/A21",
+          "title": "SILL CURB - LOBBY SOUTH-WEST WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            344,
+            0,
+            493,
+            108
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            404.0,
+            30.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL CURB - LOBBY SOUTH-WEST WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "20/A21",
+          "callout_number": "20/A21",
+          "title": "SILL CURB - LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            344,
+            110,
+            493,
+            290
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            406.0,
+            152.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL CURB - LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "21/A21",
+          "callout_number": "21/A21",
+          "title": "HEAD - VESTIBULE",
+          "view_type": "detail_section",
+          "bbox_px": [
+            344,
+            292,
+            493,
+            396
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            402.0,
+            338.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD - VESTIBULE"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "22/A21",
+          "callout_number": "22/A21",
+          "title": "HEAD - RARE BOOK & PRINTING SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            344,
+            398,
+            493,
+            540
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            410.0,
+            470.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD - RARE BOOK & PRINTING SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "23/A21",
+          "callout_number": "23/A21",
+          "title": "CORNER COLUMN - RARE BOOK SOUTH-WEST CORNER",
+          "view_type": "detail_section",
+          "bbox_px": [
+            344,
+            542,
+            493,
+            698
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            400.0,
+            566.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "CORNER COLUMN - RARE BOOK SOUTH-WEST CORNER"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "24/A21",
+          "callout_number": "24/A21",
+          "title": "JAMB - RARE BOOK RM. & PRINTING",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            0,
+            342,
+            108
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            235.0,
+            36.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "JAMB - RARE BOOK RM. & PRINTING"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "25/A21",
+          "callout_number": "25/A21",
+          "title": "SILL - RARE BOOK ROOM",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            110,
+            342,
+            238
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            236.0,
+            144.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL - RARE BOOK ROOM"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "26/A21",
+          "callout_number": "26/A21",
+          "title": "SECTION THRU CORNER COLUMN - RARE BOOK RM.",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            240,
+            342,
+            408
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            226.0,
+            354.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SECTION THRU CORNER COLUMN - RARE BOOK RM."
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "27/A21",
+          "callout_number": "27/A21",
+          "title": "HEAD DETAIL - LOBBY",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            412,
+            342,
+            546
+          ],
+          "scale_label": "FULL SIZE",
+          "scale_ratio": 1.0,
+          "px_per_ft_x": 324.0,
+          "px_per_ft_y": 324.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            236.0,
+            476.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "HEAD DETAIL - LOBBY"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "28/A21",
+          "callout_number": "28/A21",
+          "title": "SILL - RECEIVING & BINDERY, LEVEL #2",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            548,
+            342,
+            626
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            221.0,
+            566.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "SILL - RECEIVING & BINDERY, LEVEL #2"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "29/A21",
+          "callout_number": "29/A21",
+          "title": "COLUMN - RECEIVING & BINDERY, LEVEL #2",
+          "view_type": "detail_section",
+          "bbox_px": [
+            178,
+            628,
+            342,
+            698
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            228.0,
+            653.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "COLUMN - RECEIVING & BINDERY, LEVEL #2"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "30/A21",
+          "callout_number": "30/A21",
+          "title": "CORNER DETAIL - PERIODICAL LOUNGE, LEVEL #3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            0,
+            176,
+            114
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            104.0,
+            31.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "CORNER DETAIL - PERIODICAL LOUNGE, LEVEL #3"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "31/A21",
+          "callout_number": "31/A21",
+          "title": "COLUMN @ SERVICE YARD / RECEIVING",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            116,
+            176,
+            278
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            112.0,
+            185.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "COLUMN @ SERVICE YARD / RECEIVING"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "32/A21",
+          "callout_number": "32/A21",
+          "title": "JAMB @ LOBBY SOUTH WALL",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            280,
+            176,
+            412
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            84.0,
+            354.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "JAMB @ LOBBY SOUTH WALL"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "33/A21",
+          "callout_number": "33/A21",
+          "title": "BUILT-UP WINDOW SECTION",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            414,
+            176,
+            582
+          ],
+          "scale_label": "FULL SIZE",
+          "scale_ratio": 1.0,
+          "px_per_ft_x": 324.0,
+          "px_per_ft_y": 324.0,
+          "scale_source": "calibrated",
+          "origin_px": [
+            102.0,
+            485.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "BUILT-UP WINDOW SECTION"
+          },
+          "parent_refs": [
+            "12-a12:WIN_SCHED/A12",
+            "17-a17"
+          ],
+          "status": "traced"
         }
       ]
     },
@@ -8000,38 +8884,104 @@
       "contents": "Focus on the main skylight framing details, skewed bracing, and header beam integration.",
       "status": "traced",
       "sheet_file": "drawings/sheets/48-s17.json",
-      "detail_count": 5,
-      "primitive_count": 4,
-      "fact_count": 5,
+      "detail_count": 7,
+      "primitive_count": 28,
+      "fact_count": 8,
       "viewports": [
         {
-          "detail_id": "A_B_C/S17",
-          "callout_number": "A/B/C",
-          "title": "18WF50 Radial Header Beam Details: To 21WF (A), To Conc. Column (B) & To Wall (C)",
+          "detail_id": "A/S17",
+          "callout_number": "A/S17",
+          "title": "18WF50 Radial Header Beam to 21WF Connection",
           "view_type": "detail_section",
           "bbox_px": [
             52,
             0,
-            650,
-            148
+            234,
+            146
           ],
           "scale_label": "3/4\" = 1'-0\"",
           "scale_ratio": 16.0,
           "px_per_ft_x": 20.25,
           "px_per_ft_y": 20.25,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            194.0,
+            48.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "radial_section",
             "elevation_ft": 13.1667,
-            "subject": "18WF50 Header Beams Furred Down to Z = +13'-2\" (EL. +141'-8\") Across Skylight Opening"
+            "subject": "21WF62 Truss Header Gusset Connection at Z = +13'-2\""
           },
           "parent_refs": [
             "36-s5:PLAN/S5",
             "18-a18:5/A18"
           ],
-          "status": "segmented"
+          "status": "traced"
+        },
+        {
+          "detail_id": "B/S17",
+          "callout_number": "B/S17",
+          "title": "Header Beam to Concrete Column Bearing & Plan",
+          "view_type": "detail_section",
+          "bbox_px": [
+            238,
+            0,
+            496,
+            146
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "calibrated",
+          "origin_px": [
+            406.0,
+            56.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 13.1667,
+            "subject": "18WF Header Seated on Concrete Well Column with 1\"\u00d8x1'-6\" Anchor Bolts"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "18-a18:5/A18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "C/S17",
+          "callout_number": "C/S17",
+          "title": "Header Beam to Concrete Wall Pocket Plan & Elevation",
+          "view_type": "detail_section",
+          "bbox_px": [
+            500,
+            0,
+            724,
+            146
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "calibrated",
+          "origin_px": [
+            656.0,
+            56.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 13.1667,
+            "subject": "16WF36/18WF Header Embedded in Grouted Concrete Wall Pocket"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "traced"
         },
         {
           "detail_id": "E_E1/S17",
@@ -8039,26 +8989,29 @@
           "title": "Typical Support @ Side of WF & Skewed Connection Detail (E/E1)",
           "view_type": "detail_section",
           "bbox_px": [
-            654,
+            726,
             0,
             1075,
-            165
+            162
           ],
           "scale_label": "3/4\" = 1'-0\"",
           "scale_ratio": 16.0,
           "px_per_ft_x": 20.25,
           "px_per_ft_y": 20.25,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            804.0,
+            48.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Skewed Radial Fan Girder Intersection Plates & Shear Tabs"
+            "subject": "24WF68 Side Shear Connection Elevation & Skewed Section X-X"
           },
           "parent_refs": [
             "36-s5:PLAN/S5"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "D/S17",
@@ -8096,30 +9049,33 @@
         {
           "detail_id": "F/S17",
           "callout_number": "F/S17",
-          "title": "Typical Moment/Shear Connection: 24WF68 Inner Polygonal Ring to Radial 24WF68",
+          "title": "Typical Connection: 24WF68 Inner Polygonal Ring to Radial 24WF68",
           "view_type": "detail_section",
           "bbox_px": [
             654,
-            168,
+            166,
             1075,
-            276
+            286
           ],
           "scale_label": "3/4\" = 1'-0\"",
           "scale_ratio": 16.0,
           "px_per_ft_x": 20.25,
           "px_per_ft_y": 20.25,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            802.0,
+            210.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "radial_section",
             "elevation_ft": 15.2813,
-            "subject": "1\"x8\" Bottom Tie Plate, 3/8\"x4\" Top Tie Plate & Stiffeners at T.O. WF EL. +143'-9 3/8\""
+            "subject": "1\"x8\" Bottom Tie Plate, 3/8\"x4\" Top Tie Plate & Stiffeners at EL. +143'-9 3/8\""
           },
           "parent_refs": [
             "36-s5:PLAN/S5"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
           "detail_id": "G/S17",
@@ -8128,7 +9084,7 @@
           "view_type": "detail_section",
           "bbox_px": [
             654,
-            279,
+            288,
             1075,
             445
           ],
@@ -8136,8 +9092,11 @@
           "scale_ratio": 16.0,
           "px_per_ft_x": 20.25,
           "px_per_ft_y": 20.25,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            800.0,
+            344.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "radial_section",
@@ -8148,7 +9107,7 @@
             "36-s5:PLAN/S5",
             "17-a17:1/A17"
           ],
-          "status": "segmented"
+          "status": "traced"
         }
       ]
     },
@@ -8166,20 +9125,52 @@
       "contents": "Site retaining wall layouts and extensive rebar schedules for retaining walls and the Entry Canopy foundation.",
       "status": "traced",
       "sheet_file": "drawings/sheets/49-s18.json",
-      "detail_count": 4,
-      "primitive_count": 1,
-      "fact_count": 5,
+      "detail_count": 12,
+      "primitive_count": 22,
+      "fact_count": 9,
       "viewports": [
         {
-          "detail_id": "A1_B1_CANOPY/S18",
-          "callout_number": "A1/B1",
-          "title": "South Entry Canopy Foundation Plan (A1) & Structural Steel Framing Plan (B1: 17'-0\" x 16'-6\")",
+          "detail_id": "A1/S18",
+          "callout_number": "A1/S18",
+          "title": "South Entry Canopy Foundation Plan (Grade Beams 1, 2 & 3)",
           "view_type": "detail_plan",
           "bbox_px": [
             52,
             0,
-            445,
-            204
+            284,
+            238
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "calibrated",
+          "origin_px": [
+            116.0,
+            159.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": 0.0,
+            "subject": "U-Shaped Canopy Concrete Grade Beams 1-3 Tieing 5\"\u00d8 Pipe Columns to Building"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "12-a12:SOUTH/A12"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "B1/S18",
+          "callout_number": "B1/S18",
+          "title": "South Entry Canopy Steel Framing Plan (17'-0\" x 16'-6\" 2x2 Pipe Col Grid)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            286,
+            0,
+            496,
+            238
           ],
           "scale_label": "1/4\" = 1'-0\"",
           "scale_ratio": 48.0,
@@ -8194,7 +9185,7 @@
           "anchor": {
             "plane": "XY",
             "elevation_ft": 10.8333,
-            "subject": "Exact 2x2 Grid of 5\"\u00d8 Pipe Columns @ 17'-0\" E-W x 16'-6\" N-S, 8C18.75 & 8C8.5 Channels"
+            "subject": "Exact 2x2 Grid of 5\"\u00d8 Pipe Columns @ 17'-0\" E-W x 16'-6\" N-S, Twin 8C18.75 & 8C8.5 Joists"
           },
           "parent_refs": [
             "28-a27:CANOPY_RCP/A27",
@@ -8203,70 +9194,226 @@
           "status": "traced"
         },
         {
-          "detail_id": "A2_B2_GRADE_BMS/S18",
-          "callout_number": "A2/B2",
-          "title": "Entry Canopy Concrete Grade Beams 1 & 2 (Sim. Beam 3) Elevations",
+          "detail_id": "A2/S18",
+          "callout_number": "A2/S18",
+          "title": "Entry Canopy Grade Beam 1 Elevation",
           "view_type": "detail_elevation",
           "bbox_px": [
             52,
-            206,
-            445,
-            342
+            240,
+            284,
+            358
           ],
           "scale_label": "1/4\" = 1'-0\"",
           "scale_ratio": 48.0,
           "px_per_ft_x": 6.75,
           "px_per_ft_y": 6.75,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            116.0,
+            282.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Entry Canopy Grade Beams 1-3 Tieing Pipe Columns Into Lobby Wall"
+            "subject": "Grade Beam 1 Elevation Carrying Pair of 5\"\u00d8 Front Pipe Columns"
           },
           "parent_refs": [
-            "A1_B1_CANOPY/S18"
+            "A1/S18"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "CANOPY_SECTS/S18",
-          "callout_number": "A3-D3",
-          "title": "Entry Canopy Steel Connection Details: 5\" Pipe Top/Base & Channel Joints (A3-D3)",
+          "detail_id": "B2/S18",
+          "callout_number": "B2/S18",
+          "title": "Entry Canopy Grade Beam 2 Elevation (Sim. Grade Beam 3 Opp. Hand)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            286,
+            240,
+            496,
+            358
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "calibrated",
+          "origin_px": [
+            310.0,
+            282.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Grade Beams 2 & 3 Cantilevered From Main Building Foundation Wall"
+          },
+          "parent_refs": [
+            "A1/S18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A5/S18",
+          "callout_number": "A5/S18",
+          "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Top (Twin 8C18.75 Girder Seat)",
           "view_type": "detail_section",
           "bbox_px": [
             52,
-            346,
-            445,
-            622
+            360,
+            212,
+            474
           ],
           "scale_label": "1-1/2\" = 1'-0\"",
           "scale_ratio": 8.0,
           "px_per_ft_x": 40.5,
           "px_per_ft_y": 40.5,
-          "scale_source": "predicted_from_sheet_dpi",
-          "origin_px": null,
+          "scale_source": "calibrated",
+          "origin_px": [
+            115.0,
+            412.0
+          ],
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "8C18.75 Twin Girders, 8C8.5 Joists, 10C15.3 Fascia & Base Anchor Bolts"
+            "subject": "Twin 8C18.75 Channels Welded to 1\"x8\"x9\" Cap Plate atop 5\"\u00d8 X-Stg Pipe Col"
           },
           "parent_refs": [
-            "A1_B1_CANOPY/S18",
-            "28-a27:CANOPY_SILL_COL/A27"
+            "B1/S18"
           ],
-          "status": "segmented"
+          "status": "traced"
         },
         {
-          "detail_id": "SITE_RET_B/S18",
-          "callout_number": "B/S18",
-          "title": "Site Cantilever Retaining Wall Types I & II Sections & Rebar Schedule",
+          "detail_id": "A6/S18",
+          "callout_number": "A6/S18",
+          "title": "8C8.5 Joist to Twin 8C18.75 Girder Web Connection",
           "view_type": "detail_section",
           "bbox_px": [
-            450,
+            214,
+            360,
+            366,
+            474
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "calibrated",
+          "origin_px": [
+            278.0,
+            412.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Twin 8C18.75 Channels Bolted & Welded to Transverse 8C8.5 Roof Joists"
+          },
+          "parent_refs": [
+            "B1/S18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A7/S18",
+          "callout_number": "A7/S18",
+          "title": "8C8.5 Joist to 10C15.3 Perimeter Fascia Channel Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            368,
+            360,
+            496,
+            474
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "calibrated",
+          "origin_px": [
+            454.0,
+            412.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "10C15.3 Canopy Perimeter Fascia Channel Welded to 8C8.5 Joists"
+          },
+          "parent_refs": [
+            "B1/S18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A8/S18",
+          "callout_number": "A8/S18",
+          "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Concrete Base",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            476,
+            212,
+            608
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "calibrated",
+          "origin_px": [
+            116.0,
+            524.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "5\"\u00d8 X-Stg Pipe Col on 1\"x12\"x12\" Base Plate & 3/4\"\u00d8 Anchor Bolts"
+          },
+          "parent_refs": [
+            "A1/S18",
+            "A2/S18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A9/S18",
+          "callout_number": "A9/S18",
+          "title": "Canopy Fascia Corner Detail - Plan (10C15.3 Miter Weld)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            214,
+            476,
+            366,
+            608
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "calibrated",
+          "origin_px": [
+            306.0,
+            540.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Mitered Full-Penetration Flange Weld at Canopy 10C15.3 Fascia Corner"
+          },
+          "parent_refs": [
+            "B1/S18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "B_TYPE1/S18",
+          "callout_number": "TYPE I",
+          "title": "Site Cantilever Retaining Wall - Type I Section (H = 4'-0\" to 16'-0\")",
+          "view_type": "detail_section",
+          "bbox_px": [
+            498,
             0,
-            820,
-            488
+            676,
+            286
           ],
           "scale_label": "N.T.S.",
           "scale_ratio": null,
@@ -8277,11 +9424,65 @@
           "rot_deg": 0.0,
           "anchor": {
             "plane": "vertical_detail",
-            "subject": "Exterior Approach & Retaining Terrace Wall Heights 4'-0\" to 16'-0\""
+            "subject": "Tapered Cantilever Stem, Heel Keyway, Gravel Filter & Impermeable Cap"
           },
           "parent_refs": [
-            "02-a2:RET_WALL_SECT/A2",
-            "02-a2:1/A2"
+            "02-a2:RET_WALL_SECT/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B_TYPE2/S18",
+          "callout_number": "TYPE II",
+          "title": "Site Cantilever Retaining Wall - Type II Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            678,
+            0,
+            822,
+            286
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Centered 8\" Stem Retaining Wall with Drained Crushed Filter Pocket"
+          },
+          "parent_refs": [
+            "02-a2:RET_WALL_SECT/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B_SCHED/S18",
+          "callout_number": "B/S18",
+          "title": "Site Retaining Wall Schedule & Weephole / Drain Tile Spec",
+          "view_type": "schedule",
+          "bbox_px": [
+            498,
+            288,
+            822,
+            488
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Schedule Footing Widths B=3'-6\"..8'-0\", Keys & Rebar #4-#8 Bars"
+          },
+          "parent_refs": [
+            "B_TYPE1/S18",
+            "B_TYPE2/S18"
           ],
           "status": "segmented"
         }

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "source_manifest": "drawings/manifest.json",
   "sheet_count": 47,
-  "parameter_count": 87,
+  "parameter_count": 91,
   "parameters": [
     {
       "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
@@ -413,6 +413,38 @@
       "verification": "cross_checked"
     },
     {
+      "name": "envelope_and_south_wing",
+      "value_m": 0.127,
+      "nominal_value": 5.0,
+      "unit": "in",
+      "provenance": "21-a21:27/A21:F-A21-D27-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 0.1016,
+      "nominal_value": 4.0,
+      "unit": "in",
+      "provenance": "21-a21:33/A21:F-A21-D33-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 0.2032,
+      "nominal_value": 8.0,
+      "unit": "in",
+      "provenance": "21-a21:2/A21:F-A21-NUM-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 0.381,
+      "nominal_value": 1.25,
+      "unit": "ft",
+      "provenance": "21-a21:4/A21:F-A21-NUM-002",
+      "verification": "cross_checked"
+    },
+    {
       "name": "AaltoGeometry.Z_L1_FT",
       "value_m": 8.6868,
       "nominal_value": 28.5,
@@ -689,7 +721,7 @@
       "value_m": 5.1816,
       "nominal_value": 17.0,
       "unit": "ft",
-      "provenance": "49-s18:A1_B1_CANOPY/S18:F-S18-CANOPY-001",
+      "provenance": "49-s18:B1/S18:F-S18-CANOPY-001",
       "verification": "cross_checked"
     },
     {
@@ -697,7 +729,7 @@
       "value_m": 5.0292,
       "nominal_value": 16.5,
       "unit": "ft",
-      "provenance": "49-s18:A1_B1_CANOPY/S18:F-S18-CANOPY-002",
+      "provenance": "49-s18:B1/S18:F-S18-CANOPY-002",
       "verification": "cross_checked"
     }
   ]

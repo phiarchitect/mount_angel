@@ -28,6 +28,22 @@ FABRICA_CORE_MATERIAL_IDS: tuple[str, ...] = (
     "glass_architectural",
 )
 
+FABRICA_MATERIAL_STYLES: dict[str, dict[str, str]] = {
+    "concrete_board_formed": {"stroke": "#1d4ed8", "fill": "#3b82f6", "label": "Concrete"},
+    "brick_fired_clay": {"stroke": "#b45309", "fill": "#f59e0b", "label": "Brick"},
+    "steel_a36": {"stroke": "#be123c", "fill": "#fb7185", "label": "Steel/Metal"},
+    "timber_douglas_fir": {"stroke": "#78350f", "fill": "#d97706", "label": "Timber"},
+    "clt_plywood_laminated": {"stroke": "#a16207", "fill": "#facc15", "label": "Wood/Plywood"},
+    "insulation_xps_rigid": {"stroke": "#c026d3", "fill": "#e879f9", "label": "Insulation"},
+    "glass_architectural": {"stroke": "#0284c7", "fill": "#38bdf8", "label": "Glass"},
+    "stone_oregon_basalt": {"stroke": "#334155", "fill": "#64748b", "label": "Basalt/Gravel"},
+}
+
+def detail_slug(detail_id: str) -> str:
+    """Convert a detail identifier like ``'27/A21'`` into a safe filename slug."""
+    slug = re.sub(r"[^a-z0-9]+", "_", detail_id.strip().lower()).strip("_")
+    return slug or "detail"
+
 # Empirically anchored from calibrated 1/8" = 1'-0" scans (~3.375 px/ft -> 27.0 px/paper-in).
 DEFAULT_PX_PER_PAPER_IN: float = 27.0
 
@@ -109,7 +125,7 @@ def parse_arch_scale(label: str) -> tuple[float | None, float | None]:
     norm = " ".join(label.strip().upper().split())
     if not norm or norm in {"N.T.S.", "NTS", "NONE", "NO SCALE"}:
         return None, None
-    if norm in {"FULL", "FULL SIZE", "1:1", '12" = 1\'-0"'}:
+    if norm in {"FULL", "FULL SIZE", "FULL SCALE", "1:1", '12" = 1\'-0"'}:
         return 12.0, 1.0
 
     # Normalize Unicode quotes and dash separators
@@ -548,14 +564,14 @@ def render_sheet_segmentation_svg(
             },
         )
         badge = f"{did} · {detail.get('scale_label', 'N.T.S.')}"
-        label_w = max(120, len(badge) * 7 + 14)
+        label_w = max(56, len(badge) * 7 + 10)
         ET.SubElement(
             layer_boxes,
             "rect",
             {
                 "x": str(x0),
                 "y": str(max(0, y0 - 18)),
-                "width": str(label_w),
+                "width": str(min(label_w, max(56, w - x0))),
                 "height": "18",
                 "fill": color,
                 "fill-opacity": "0.9",
@@ -619,20 +635,335 @@ def render_sheet_segmentation_svg(
         if len(valid_pts) < 2:
             continue
         pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in valid_pts)
-        tag = "polygon" if prim.get("closed") else "polyline"
-        color = "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
+        closed = bool(prim.get("closed"))
+        tag = "polygon" if closed else "polyline"
+        mat_id = str(prim.get("fabrica_material_id") or "")
+        style = FABRICA_MATERIAL_STYLES.get(mat_id)
+        if style:
+            stroke_c = style["stroke"]
+            fill_c = style["fill"] if closed else "none"
+            fill_op = "0.24" if closed else "0"
+        else:
+            stroke_c = "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
+            fill_c = "none"
+            fill_op = "0"
         ET.SubElement(
             layer_vecs,
             tag,
             {
                 "id": str(prim["id"]),
                 "points": pts_attr,
-                "fill": "none",
-                "stroke": color,
-                "stroke-width": "1.4",
-                "stroke-opacity": "0.85",
+                "fill": fill_c,
+                "fill-opacity": fill_op,
+                "stroke": stroke_c,
+                "stroke-width": "1.6",
+                "stroke-opacity": "0.9",
             },
         )
+
+    ET.indent(svg, space="  ")
+    return ET.tostring(svg, encoding="unicode")
+
+
+def _choose_grid_step_ft(px_per_ft: float) -> float:
+    """Pick a clean imperial foot/inch ruler tick spacing for zoomed detail cards."""
+    if px_per_ft >= 200.0:
+        return 1.0 / 12.0
+    if px_per_ft >= 60.0:
+        return 0.25
+    if px_per_ft >= 30.0:
+        return 0.5
+    if px_per_ft >= 12.0:
+        return 1.0
+    if px_per_ft >= 6.0:
+        return 2.0
+    return 10.0
+
+
+def _format_ft_tick(val_ft: float) -> str:
+    """Format a foot value compactly as imperial feet/inches for detail rulers."""
+    total_in = round(val_ft * 12.0)
+    sign = "-" if total_in < 0 else ""
+    total_in = abs(total_in)
+    feet, inches = divmod(total_in, 12)
+    if feet == 0:
+        return f'{sign}{inches}"'
+    if inches == 0:
+        return f"{sign}{feet}'"
+    return f"{sign}{feet}'-{inches}\""
+
+
+def render_detail_proof_svg(
+    record: dict[str, Any],
+    detail: dict[str, Any],
+    crop_href: str | None = None,
+    zoom: float = 4.0,
+) -> str:
+    """Render a zoomed 4x SVG detail proof with imperial grid, ruler, origin, and material layers."""
+    x0, y0, x1, y1 = [int(v) for v in detail["bbox_px"]]
+    cw = max(1, x1 - x0)
+    ch = max(1, y1 - y0)
+    zw = round(cw * zoom)
+    zh = round(ch * zoom)
+
+    pad_l, pad_t, pad_r, pad_b = 48, 36, 20, 54
+    total_w = pad_l + zw + pad_r
+    total_h = pad_t + zh + pad_b
+
+    svg = ET.Element(
+        "svg",
+        {
+            "xmlns": "http://www.w3.org/2000/svg",
+            "width": str(total_w),
+            "height": str(total_h),
+            "viewBox": f"0 0 {total_w} {total_h}",
+        },
+    )
+    ET.SubElement(
+        svg,
+        "rect",
+        {"x": "0", "y": "0", "width": str(total_w), "height": str(total_h), "fill": "#f8fafc"},
+    )
+
+    did = str(detail["detail_id"])
+    scale_label = str(detail.get("scale_label", "N.T.S."))
+    title_txt = str(detail.get("title", did))
+    header_bar = ET.SubElement(
+        svg,
+        "rect",
+        {"x": "0", "y": "0", "width": str(total_w), "height": "28", "fill": "#0f172a"},
+    )
+    _ = header_bar
+    hdr = ET.SubElement(
+        svg,
+        "text",
+        {
+            "x": "10",
+            "y": "19",
+            "fill": "#f8fafc",
+            "font-family": "monospace",
+            "font-size": "12",
+            "font-weight": "700",
+        },
+    )
+    hdr.text = f"{did} | {title_txt} | {scale_label}"
+
+    if crop_href:
+        ET.SubElement(
+            svg,
+            "image",
+            {
+                "href": crop_href,
+                "x": str(pad_l),
+                "y": str(pad_t),
+                "width": str(zw),
+                "height": str(zh),
+            },
+        )
+
+    ET.SubElement(
+        svg,
+        "rect",
+        {
+            "x": str(pad_l),
+            "y": str(pad_t),
+            "width": str(zw),
+            "height": str(zh),
+            "fill": "none",
+            "stroke": "#475569",
+            "stroke-width": "1.5",
+        },
+    )
+
+    px_x = detail.get("px_per_ft_x")
+    px_y = detail.get("px_per_ft_y")
+    origin = detail.get("origin_px")
+    if origin and px_x and px_y:
+        ox = float(origin[0])
+        oy = float(origin[1])
+        px_per_ft_x = float(px_x)
+        px_per_ft_y = float(px_y)
+        step_x = _choose_grid_step_ft(px_per_ft_x)
+        step_y = _choose_grid_step_ft(px_per_ft_y)
+
+        layer_grid = ET.SubElement(svg, "g", {"id": "imperial-grid"})
+        min_x_ft = (x0 - ox) / px_per_ft_x
+        max_x_ft = (x1 - ox) / px_per_ft_x
+        kx_start = math.ceil(min_x_ft / step_x)
+        kx_end = math.floor(max_x_ft / step_x)
+        for k in range(kx_start, kx_end + 1):
+            x_ft = k * step_x
+            gx = pad_l + ((ox + x_ft * px_per_ft_x) - x0) * zoom
+            if pad_l <= gx <= pad_l + zw:
+                ET.SubElement(
+                    layer_grid,
+                    "line",
+                    {
+                        "x1": f"{gx:.1f}",
+                        "y1": str(pad_t),
+                        "x2": f"{gx:.1f}",
+                        "y2": str(pad_t + zh),
+                        "stroke": "#94a3b8",
+                        "stroke-width": "0.6",
+                        "stroke-opacity": "0.45",
+                    },
+                )
+                t_el = ET.SubElement(
+                    layer_grid,
+                    "text",
+                    {
+                        "x": f"{gx:.1f}",
+                        "y": str(pad_t + zh + 14),
+                        "fill": "#334155",
+                        "font-family": "monospace",
+                        "font-size": "9",
+                        "text-anchor": "middle",
+                    },
+                )
+                t_el.text = _format_ft_tick(x_ft)
+
+        min_y_ft = (oy - y1) / px_per_ft_y
+        max_y_ft = (oy - y0) / px_per_ft_y
+        ky_start = math.ceil(min_y_ft / step_y)
+        ky_end = math.floor(max_y_ft / step_y)
+        for k in range(ky_start, ky_end + 1):
+            y_ft = k * step_y
+            gy = pad_t + ((oy - y_ft * px_per_ft_y) - y0) * zoom
+            if pad_t <= gy <= pad_t + zh:
+                ET.SubElement(
+                    layer_grid,
+                    "line",
+                    {
+                        "x1": str(pad_l),
+                        "y1": f"{gy:.1f}",
+                        "x2": str(pad_l + zw),
+                        "y2": f"{gy:.1f}",
+                        "stroke": "#94a3b8",
+                        "stroke-width": "0.6",
+                        "stroke-opacity": "0.45",
+                    },
+                )
+                t_el = ET.SubElement(
+                    layer_grid,
+                    "text",
+                    {
+                        "x": str(pad_l - 5),
+                        "y": f"{gy + 3:.1f}",
+                        "fill": "#334155",
+                        "font-family": "monospace",
+                        "font-size": "9",
+                        "text-anchor": "end",
+                    },
+                )
+                t_el.text = _format_ft_tick(y_ft)
+
+    if origin:
+        ox_z = pad_l + (float(origin[0]) - x0) * zoom
+        oy_z = pad_t + (float(origin[1]) - y0) * zoom
+        ET.SubElement(svg, "circle", {"cx": f"{ox_z:.1f}", "cy": f"{oy_z:.1f}", "r": "5", "fill": "#f59e0b"})
+        ET.SubElement(
+            svg,
+            "line",
+            {
+                "x1": f"{ox_z - 14:.1f}",
+                "y1": f"{oy_z:.1f}",
+                "x2": f"{ox_z + 14:.1f}",
+                "y2": f"{oy_z:.1f}",
+                "stroke": "#f59e0b",
+                "stroke-width": "2",
+            },
+        )
+        ET.SubElement(
+            svg,
+            "line",
+            {
+                "x1": f"{ox_z:.1f}",
+                "y1": f"{oy_z - 14:.1f}",
+                "x2": f"{ox_z:.1f}",
+                "y2": f"{oy_z + 14:.1f}",
+                "stroke": "#f59e0b",
+                "stroke-width": "2",
+            },
+        )
+
+    mat_groups: dict[str, ET.Element] = {}
+    used_materials: list[str] = []
+    for prim in record.get("primitives", []):
+        if str(prim.get("detail_id")) != did:
+            continue
+        px_pts = [_ft_to_px_pt(pt, detail) for pt in prim.get("points_ft", [])]
+        valid_pts = [pt for pt in px_pts if pt is not None]
+        if len(valid_pts) < 2:
+            continue
+
+        mat_id = str(prim.get("fabrica_material_id") or "")
+        layer_key = mat_id if mat_id in FABRICA_MATERIAL_STYLES else "datum"
+        if layer_key not in mat_groups:
+            mat_groups[layer_key] = ET.SubElement(svg, "g", {"id": f"layer-{layer_key}"})
+            if layer_key != "datum":
+                used_materials.append(layer_key)
+
+        z_pts = [(pad_l + (px - x0) * zoom, pad_t + (py - y0) * zoom) for px, py in valid_pts]
+        pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in z_pts)
+        closed = bool(prim.get("closed"))
+        tag = "polygon" if closed else "polyline"
+        style = FABRICA_MATERIAL_STYLES.get(mat_id)
+        if style:
+            stroke_c = style["stroke"]
+            fill_c = style["fill"] if closed else "none"
+            fill_op = "0.28" if closed else "0"
+        else:
+            stroke_c = "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
+            fill_c = "none"
+            fill_op = "0"
+        ET.SubElement(
+            mat_groups[layer_key],
+            tag,
+            {
+                "id": str(prim["id"]),
+                "points": pts_attr,
+                "fill": fill_c,
+                "fill-opacity": fill_op,
+                "stroke": stroke_c,
+                "stroke-width": "2.2",
+                "stroke-opacity": "0.95",
+            },
+        )
+
+    legend_y = pad_t + zh + 28
+    lx = float(pad_l)
+    layer_legend = ET.SubElement(svg, "g", {"id": "material-legend"})
+    for mat_id in used_materials:
+        style = FABRICA_MATERIAL_STYLES[mat_id]
+        ET.SubElement(
+            layer_legend,
+            "rect",
+            {
+                "x": f"{lx:.1f}",
+                "y": str(legend_y),
+                "width": "12",
+                "height": "12",
+                "fill": style["fill"],
+                "fill-opacity": "0.55",
+                "stroke": style["stroke"],
+                "stroke-width": "1.5",
+                "rx": "2",
+            },
+        )
+        lbl = ET.SubElement(
+            layer_legend,
+            "text",
+            {
+                "x": f"{lx + 16:.1f}",
+                "y": str(legend_y + 10),
+                "fill": "#0f172a",
+                "font-family": "sans-serif",
+                "font-size": "10",
+                "font-weight": "600",
+            },
+        )
+        lbl.text = style["label"]
+        lx += 16 + len(style["label"]) * 6.5 + 14
 
     ET.indent(svg, space="  ")
     return ET.tostring(svg, encoding="unicode")

@@ -9,9 +9,13 @@ from pathlib import Path
 
 from phiarchitect.mountangel.scriptorium import (
     DEFAULT_PX_PER_PAPER_IN,
+    FABRICA_CORE_MATERIAL_IDS,
+    FABRICA_MATERIAL_STYLES,
+    detail_slug,
     export_fabrica_parameters,
     parse_arch_scale,
     predict_px_per_ft,
+    render_detail_proof_svg,
     render_sheet_segmentation_svg,
     validate_sheet_record,
 )
@@ -91,7 +95,11 @@ def test_arch_scale_parsing_and_prediction() -> None:
     assert parse_arch_scale('3" = 1\'-0"') == (3.0, 4.0)
     assert parse_arch_scale('1" = 20\'-0"') == (0.05, 240.0)
     assert parse_arch_scale("FULL SIZE") == (12.0, 1.0)
+    assert parse_arch_scale("FULL SCALE") == (12.0, 1.0)
     assert parse_arch_scale("N.T.S.") == (None, None)
+
+    assert detail_slug("27/A21") == "27_a21"
+    assert set(FABRICA_CORE_MATERIAL_IDS) <= set(FABRICA_MATERIAL_STYLES)
 
     assert predict_px_per_ft('1/8" = 1\'-0"') == 0.125 * DEFAULT_PX_PER_PAPER_IN
     assert predict_px_per_ft('3/4" = 1\'-0"') == 0.75 * DEFAULT_PX_PER_PAPER_IN
@@ -244,3 +252,46 @@ def test_audit_report_and_fabrica_export() -> None:
     rst_text = gallery_rst.read_text(encoding="utf-8")
     for sid in BATCH_1_IDS + BATCH_2_IDS + BATCH_3_IDS + BATCH_4_IDS:
         assert f"{sid}_proof.png" in rst_text
+
+
+def test_atomic_detail_cards_and_coverage() -> None:
+    """Atomic 21-a21, 48-s17, 49-s18 vertical slice, 4x SVG/PNG cards & coverage report pass."""
+    cov_path = REPO_ROOT / "drawings" / "atomic_coverage.json"
+    assert cov_path.exists()
+    coverage = json.loads(cov_path.read_text(encoding="utf-8"))
+    assert coverage["total_sheets"] == 47
+    for sid in ("21-a21", "48-s17", "49-s18"):
+        assert sid in coverage["atomic_sheets"]
+
+    expected = {
+        "21-a21": (33, 33),
+        "48-s17": (7, 7),
+        "49-s18": (12, 9),
+    }
+    for sid, (exp_total, exp_traced) in expected.items():
+        record = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        details = record["details"]
+        assert len(details) == exp_total
+        assert sum(1 for d in details if d["status"] in {"traced", "verified"}) == exp_traced
+
+        if sid == "21-a21":
+            by_det = {d["detail_id"]: d for d in details}
+            assert by_det["27/A21"]["scale_label"] == "FULL SIZE"
+            assert by_det["33/A21"]["scale_label"] == "FULL SIZE"
+
+        det_dir = REPO_ROOT / "drawings" / "details" / sid
+        static_det_dir = REPO_ROOT / "docsrc" / "_static" / "scriptorium" / "details" / sid
+        page_rst = REPO_ROOT / "docsrc" / "gallery" / "scriptorium" / f"{sid}.rst"
+        assert page_rst.exists()
+
+        first_svg = render_detail_proof_svg(record, details[0])
+        root = ET.fromstring(first_svg)
+        assert root.tag.endswith("svg")
+        assert 'id="layer-' in first_svg
+
+        for d in details:
+            slug = detail_slug(d["detail_id"])
+            assert (det_dir / f"{slug}_proof.png").exists()
+            assert (det_dir / f"{slug}_proof.svg").exists()
+            assert (static_det_dir / f"{slug}_proof.png").exists()
+            assert (static_det_dir / f"{slug}_proof.svg").exists()
