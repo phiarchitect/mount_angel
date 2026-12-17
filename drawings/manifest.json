@@ -1768,65 +1768,321 @@
       "sheet_type": "Elevation / Details",
       "title_block": "EXTERIOR ELEVATIONS & WINDOW SLAT DETAILS",
       "contents": "East and West Elevations, section details of window slats, supports, and shade systems.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 2,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/11-a11.json",
+      "detail_count": 11,
+      "primitive_count": 13,
+      "fact_count": 6,
       "viewports": [
         {
-          "detail_id": "11-a11_east",
-          "callout_number": "11-a11_east",
-          "title": "East Exterior Elevation \u2014 East Wall & Roof Focus",
+          "detail_id": "EAST/A11",
+          "callout_number": "EAST",
+          "title": "East Exterior Elevation (Periodical Lounge, Auditorium Step & East Diagonal)",
           "view_type": "elevation",
           "bbox_px": [
-            165,
-            25,
-            865,
-            270
+            228,
+            12,
+            875,
+            255
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
-          "px_per_ft_x": 3.05,
-          "px_per_ft_y": 3.05,
+          "px_per_ft_x": 3.39,
+          "px_per_ft_y": 3.36,
           "scale_source": "calibrated",
           "origin_px": [
-            475.0,
-            146.0
+            474.0,
+            122.0
           ],
           "rot_deg": 0.0,
           "anchor": {
-            "plane": "elev_east"
+            "plane": "elev_east",
+            "origin_wp": "WP #3",
+            "datum_el_ft": 128.5
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "07-a7:PLAN/A7"
+          ],
+          "status": "traced"
         },
         {
-          "detail_id": "11-a11_west",
-          "callout_number": "11-a11_west",
-          "title": "West Exterior Elevation",
-          "view_type": "elevation",
+          "detail_id": "NORTH_INSET/A11",
+          "callout_number": "NORTH",
+          "title": "Partial North Elevation Return at Level 2-3",
+          "view_type": "detail_elevation",
           "bbox_px": [
-            165,
-            245,
-            845,
-            495
+            110,
+            145,
+            224,
+            272
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
-          "px_per_ft_x": 3.05,
-          "px_per_ft_y": 3.05,
+          "px_per_ft_x": 3.39,
+          "px_per_ft_y": 3.36,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "elev_north",
+            "subject": "Stepped North Curtain & L2/L3 Sill Returns"
+          },
+          "parent_refs": [
+            "12-a12:NORTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WEST/A11",
+          "callout_number": "WEST",
+          "title": "West Exterior Elevation (West Fan Curve, Stair #4 Core & Entry Canopy)",
+          "view_type": "elevation",
+          "bbox_px": [
+            186,
+            256,
+            845,
+            502
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.39,
+          "px_per_ft_y": 3.36,
           "scale_source": "calibrated",
           "origin_px": [
-            562.0,
-            368.0
+            568.0,
+            349.0
           ],
           "rot_deg": 0.0,
           "anchor": {
-            "plane": "elev_west"
+            "plane": "elev_west",
+            "origin_wp": "WP #3",
+            "datum_el_ft": 128.5
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "03-a3:PLAN/A3"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "8A/A11",
+          "callout_number": "8A",
+          "title": "Section @ Wood Slat Steel Support Angle",
+          "view_type": "detail_section",
+          "bbox_px": [
+            66,
+            0,
+            222,
+            118
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Bolt-Through Wood Louver Support Bracket"
+          },
+          "parent_refs": [
+            "EAST/A11",
+            "WEST/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "9/A11",
+          "callout_number": "9",
+          "title": "End Slat @ Reading Room Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            58,
+            280,
+            184,
+            452
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Brick & Concrete Reveal at Perimeter Louver End"
+          },
+          "parent_refs": [
+            "WEST/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "10/A11",
+          "callout_number": "10",
+          "title": "Fixed Slats \u2014 Reading Room Head Level 2",
+          "view_type": "detail_section",
+          "bbox_px": [
+            58,
+            456,
+            184,
+            566
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Vertical Fixed Sun-Shade Wood Louver Head @ Level 2"
+          },
+          "parent_refs": [
+            "WEST/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "11/A11",
+          "callout_number": "11",
+          "title": "Fixed Slats \u2014 Reading Room Head Level 3",
+          "view_type": "detail_section",
+          "bbox_px": [
+            58,
+            568,
+            184,
+            698
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Clerestory Fixed Timber Louver Head @ Level 3"
+          },
+          "parent_refs": [
+            "WEST/A11",
+            "12-a12:NORTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "LOUVER_ELEV/A11",
+          "callout_number": "DET",
+          "title": "Operable Wood Louver Elevation & Steel Frame Section",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            188,
+            535,
+            514,
+            698
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1-5/8\" x 5-5/8\" Douglas Fir Louver Blades & L-Bar Supports"
+          },
+          "parent_refs": [
+            "EAST/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "HEAD_SLAT/A11",
+          "callout_number": "HEAD",
+          "title": "Wood Screen Head Elevation & Section (Operable Pivots)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            518,
+            434,
+            762,
+            698
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Double-Strap Galvanized Hinge Bar & Lag Screw Head Detail"
+          },
+          "parent_refs": [
+            "1_2_3/A11",
+            "3A_4_5_6/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1_2_3/A11",
+          "callout_number": "1/2/3",
+          "title": "Surface Wood Screen Plan \u2014 Periodical Lounge East Wall Flr. #3",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            765,
+            395,
+            1068,
+            558
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Jamb (1), Column (2), Corner (3) Wood Screen @ Lounge 324"
+          },
+          "parent_refs": [
+            "EAST/A11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "3A_4_5_6/A11",
+          "callout_number": "3A/4/5/6",
+          "title": "Recessed Wood Screen Plan \u2014 Seminar & Benedictina East Wall Flr. #2",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            765,
+            560,
+            1068,
+            698
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Jamb (3A/4), Column (5), Corner (6) Recessed Screen @ Flr. 2"
+          },
+          "parent_refs": [
+            "EAST/A11"
+          ],
+          "status": "segmented"
         }
       ]
     },
@@ -1842,65 +2098,295 @@
       "sheet_type": "Elevation / Schedule",
       "title_block": "EXTERIOR ELEVATIONS & WINDOW SCHEDULE",
       "contents": "North and South Elevations, wood screen sections/plans, and window/glazing dimension points.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 2,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/12-a12.json",
+      "detail_count": 10,
+      "primitive_count": 10,
+      "fact_count": 6,
       "viewports": [
         {
-          "detail_id": "12-a12_south",
-          "callout_number": "12-a12_south",
-          "title": "South Entry Plaza Elevation",
+          "detail_id": "SOUTH/A12",
+          "callout_number": "SOUTH",
+          "title": "South Entry Plaza Exterior Elevation (Entry Marquee, West Wing & Auditorium)",
           "view_type": "elevation",
           "bbox_px": [
-            125,
-            45,
-            910,
-            235
+            148,
+            50,
+            912,
+            188
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
-          "px_per_ft_x": 3.05,
-          "px_per_ft_y": 3.05,
+          "px_per_ft_x": 3.404,
+          "px_per_ft_y": 3.36,
           "scale_source": "calibrated",
           "origin_px": [
-            588.0,
-            148.0
+            667.5,
+            150.5
           ],
           "rot_deg": 0.0,
           "anchor": {
-            "plane": "elev_south"
+            "plane": "elev_south",
+            "origin_wp": "WP #3",
+            "datum_el_ft": 128.5
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "02-a2:PLAN/A2"
+          ],
+          "status": "traced"
         },
         {
-          "detail_id": "12-a12_north",
-          "callout_number": "12-a12_north",
-          "title": "North Panoramic Facade Elevation",
+          "detail_id": "NORTH/A12",
+          "callout_number": "NORTH",
+          "title": "North Panoramic Exterior Elevation (4 North Bays, H-Columns & Daylight Scoop)",
           "view_type": "elevation",
           "bbox_px": [
-            85,
-            225,
-            945,
-            475
+            40,
+            224,
+            955,
+            466
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
-          "px_per_ft_x": 3.05,
-          "px_per_ft_y": 3.05,
+          "px_per_ft_x": 3.39,
+          "px_per_ft_y": 3.36,
           "scale_source": "calibrated",
           "origin_px": [
-            442.0,
-            334.0
+            473.0,
+            325.0
           ],
           "rot_deg": 0.0,
           "anchor": {
-            "plane": "elev_north"
+            "plane": "elev_north",
+            "origin_wp": "WP #3",
+            "datum_el_ft": 128.5
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "07-a7:PLAN/A7"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "10/A12",
+          "callout_number": "10",
+          "title": "Vertical Section \u2014 Crawl Space Vent & Screened Louver",
+          "view_type": "detail_section",
+          "bbox_px": [
+            420,
+            0,
+            565,
+            76
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Galvanized Iron Frame & Hardware Cloth Crawl Vent"
+          },
+          "parent_refs": [
+            "SOUTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "7/A12",
+          "callout_number": "7",
+          "title": "Wood Screen Section (3\" Detail)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            568,
+            0,
+            725,
+            52
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "4x4 Wood Post & Vertical Louver Spacing"
+          },
+          "parent_refs": [
+            "SOUTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "8_9/A12",
+          "callout_number": "8/9",
+          "title": "Wood Screen Elevation (8) & Section (9)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            790,
+            0,
+            1068,
+            98
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "South Entry Yard Screen Panel & Steel Post Footing"
+          },
+          "parent_refs": [
+            "SOUTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "11/A12",
+          "callout_number": "11",
+          "title": "Typical Exterior Brick Courser Pattern (8\" x 3-5/8\" x 2-1/4\")",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            155,
+            168,
+            352,
+            224
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Standard & Half-Brick Alternating Header/Stretcher Bond"
+          },
+          "parent_refs": [
+            "SOUTH/A12",
+            "NORTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "LOBBY_WIN/A12",
+          "callout_number": "PAT",
+          "title": "Pattern at Lobby Window Wall (Clerestory Brick & Aluminum Mullions)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            470,
+            168,
+            615,
+            222
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "South Entrance Split Paver Sill & Aluminum Storefront Mullion"
+          },
+          "parent_refs": [
+            "SOUTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1_2_3/A12",
+          "callout_number": "1/2/3",
+          "title": "Recessed Wood Screen Plan \u2014 Librarian & Staff South Wall Flr. #3",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            82,
+            468,
+            396,
+            698
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "South Wing Recessed Screen Plan (1, 2, 3) & Screen Connection"
+          },
+          "parent_refs": [
+            "SOUTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WIN_SCHED/A12",
+          "callout_number": "SCHED",
+          "title": "Window Schedule Elevations (Types A through Y)",
+          "view_type": "schedule",
+          "bbox_px": [
+            400,
+            456,
+            882,
+            698
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Complete Window Type Matrix (Clerestory, Picture, Strip & Hopper Windows)"
+          },
+          "parent_refs": [
+            "NORTH/A12",
+            "SOUTH/A12",
+            "21-a21"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WIN_DIMS/A12",
+          "callout_number": "KEY",
+          "title": "Window Dimension Points \u2014 Typical Heads, Sills & Jambs",
+          "view_type": "detail_section",
+          "bbox_px": [
+            885,
+            480,
+            1068,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Dimension Datum Rules Linking Window Types to Sheet A-21"
+          },
+          "parent_refs": [
+            "WIN_SCHED/A12",
+            "21-a21"
+          ],
+          "status": "segmented"
         }
       ]
     },
@@ -1916,51 +2402,22 @@
       "sheet_type": "Sections / Details",
       "title_block": "SECTIONS & DETAILS",
       "contents": "Major building cross-sections (Section A-A, Section B-B), detail cutaways of the stairs, catalog desks, and structural elements.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 2,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/13-a13.json",
+      "detail_count": 10,
+      "primitive_count": 12,
+      "fact_count": 8,
       "viewports": [
         {
-          "detail_id": "13-a13_aa",
-          "callout_number": "13-a13_aa",
-          "title": "Section A-A \u2014 Longitudinal North\u2013South Cut",
+          "detail_id": "SEC_BB/A13",
+          "callout_number": "B-B",
+          "title": "Section B-B \u2014 Transverse East-West Cut (Auditorium, Lobby & West Wing)",
           "view_type": "section",
           "bbox_px": [
-            120,
-            420,
-            885,
-            685
-          ],
-          "scale_label": "1/8\" = 1'-0\"",
-          "scale_ratio": 96.0,
-          "px_per_ft_x": 3.395,
-          "px_per_ft_y": 3.378,
-          "scale_source": "calibrated",
-          "origin_px": [
-            425.5,
-            523.75
-          ],
-          "rot_deg": -0.1,
-          "anchor": {
-            "plane": "YZ",
-            "axis": "X",
-            "cut_val_m": -3.41
-          },
-          "parent_refs": [],
-          "status": "calibrated"
-        },
-        {
-          "detail_id": "13-a13_bb",
-          "callout_number": "13-a13_bb",
-          "title": "Section B-B \u2014 Transverse East\u2013West Cut",
-          "view_type": "section",
-          "bbox_px": [
-            110,
-            68,
-            920,
-            285
+            60,
+            92,
+            922,
+            276
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -1975,10 +2432,265 @@
           "anchor": {
             "plane": "XZ",
             "axis": "Y",
-            "cut_val_m": -8.05
+            "cut_val_m": -8.05,
+            "origin_wp": "WP #3"
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "12-a12:SOUTH/A12"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "SEC_AA/A13",
+          "callout_number": "A-A",
+          "title": "Section A-A \u2014 Longitudinal North-South Cut (Lobby, Mechanical, Well & Daylight Scoop)",
+          "view_type": "section",
+          "bbox_px": [
+            148,
+            452,
+            855,
+            695
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.395,
+          "px_per_ft_y": 3.378,
+          "scale_source": "calibrated",
+          "origin_px": [
+            425.5,
+            523.75
+          ],
+          "rot_deg": -0.1,
+          "anchor": {
+            "plane": "YZ",
+            "axis": "X",
+            "cut_val_m": -3.41,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "18-a18:4/A18"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "8_8A/A13",
+          "callout_number": "8/8A",
+          "title": "Roof Terrace Corner Beam & Partial Roof Plan @ Terrace",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            60,
+            0,
+            360,
+            88
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Roof Terrace Parapet & Mechanical Intake Grille Area"
+          },
+          "parent_refs": [
+            "SEC_BB/A13"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "7_6/A13",
+          "callout_number": "7/6",
+          "title": "Mechanical Intake Housing (7) & Roof Framing Detail (6)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            362,
+            0,
+            650,
+            88
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Penthouse Intake Louver Curb & Steel Flashing"
+          },
+          "parent_refs": [
+            "SEC_BB/A13"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1_TO_5/A13",
+          "callout_number": "1-5",
+          "title": "Intake Housing Louver Supports, Corner, Sill, Head & Jamb (1-5)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            652,
+            0,
+            885,
+            88
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "16 Ga. Metal Louver Brackets & Copper Coping"
+          },
+          "parent_refs": [
+            "7_6/A13"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "READ_LVL_ELEV/A13",
+          "callout_number": "MEZZ",
+          "title": "Reading Level Elevations (Curved Birch Mezzanine Bookwall & Wing Returns)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            142,
+            280,
+            648,
+            372
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "System A Solid Birch Mezzanine Reference Shelves (3 Tiers)"
+          },
+          "parent_refs": [
+            "SEC_AA/A13",
+            "30-f2:PLAN/F2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "10_TO_14/A13",
+          "callout_number": "10-14",
+          "title": "Mezzanine Birch Bookwall Millwork Details (Base, Shelf, Divider, Corner, Edge)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            145,
+            374,
+            655,
+            452
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1\" Solid Birch Dividers, Recessed Kick & Top Cove Board"
+          },
+          "parent_refs": [
+            "READ_LVL_ELEV/A13"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "9/A13",
+          "callout_number": "9",
+          "title": "Mezzanine Concrete Parapet, Bronze Handrail & Birch Counter Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            656,
+            280,
+            845,
+            452
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1-1/4\" Bronze Rail, Birch Top Slab, Plaster & Concrete Parapet"
+          },
+          "parent_refs": [
+            "SEC_AA/A13"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "15/A13",
+          "callout_number": "15",
+          "title": "Sections & Details of Stairs @ Public Catalogue (Control Desk Nose)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            852,
+            275,
+            1068,
+            612
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "3-Riser Carpeted Entry Stairs & 1-1/2\" Bronze Handrail"
+          },
+          "parent_refs": [
+            "SEC_AA/A13",
+            "27-a26"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WATERPROOF_DET/A13",
+          "callout_number": "WP",
+          "title": "Foundation Retaining Wall Waterproofing Membrane & Tile Drain Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            60,
+            592,
+            245,
+            698
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Protection Board, Waterproofing Membrane & Perforated Subdrain"
+          },
+          "parent_refs": [
+            "SEC_AA/A13"
+          ],
+          "status": "segmented"
         }
       ]
     },
@@ -1994,12 +2706,238 @@
       "sheet_type": "Interior Elevations",
       "title_block": "INTERIOR ELEVATIONS",
       "contents": "Wall-by-wall interior elevations for spaces like Corridors, Stacks, Receiving, and Bindery.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/14-a14.json",
+      "detail_count": 8,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "ROW1_L1_CORE/A14",
+          "callout_number": "R1",
+          "title": "Level 1 Interior Elevations: Corridor #102, Janitor #104, Unassigned #105 & Stacks #107 Typ. H-Col",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            0,
+            1065,
+            68
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -28.5,
+            "subject": "Core Door Heads, Shelving & Typical Level 1 H-Column Interior Reveal"
+          },
+          "parent_refs": [
+            "03-a3:PLAN/A3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW2_L1_107/A14",
+          "callout_number": "R2",
+          "title": "Stacks & Reading #107 Elevations (North, South & West Concrete Core Walls)",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            70,
+            1065,
+            165
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -28.5,
+            "subject": "Level 1 Clerestory Windows & Painted Exposed Concrete Core Walls"
+          },
+          "parent_refs": [
+            "03-a3:PLAN/A3",
+            "12-a12:NORTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW3_L1_107_201/A14",
+          "callout_number": "R3",
+          "title": "Stacks #107 East/South & Bindery #201 North Clerestory Elevations",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            168,
+            1065,
+            258
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Level 1 High North Ribbon Windows & Bindery Double Doors"
+          },
+          "parent_refs": [
+            "03-a3:PLAN/A3",
+            "04-a4:PLAN/A4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW4_L2_201_202/A14",
+          "callout_number": "R4",
+          "title": "Bindery #201 N/E/S/W & Receiving #202 North Elevations",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            260,
+            1065,
+            350
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Level 2 West Wing Service & Receiving Interior Walls"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW5_L2_202_205/A14",
+          "callout_number": "R5",
+          "title": "Receiving #202 & Corridor #205 Interior Elevations",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            352,
+            1065,
+            434
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Elevator Hallway & Corridor #205 Door Frames"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW6_L2_204_206/A14",
+          "callout_number": "R6",
+          "title": "Janitor #204 & Vertical File #206/220 Interior Elevations",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            436,
+            892,
+            526
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Janitor Shelving, Sink Wall & Rare Book / File Room Interior Walls"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1/A14",
+          "callout_number": "1",
+          "title": "Fixed Wood Louvers Detail (1\"x3\" V.G. D.F. @ 2\" O.C.)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            896,
+            432,
+            1065,
+            526
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1\"x3\" Vertical-Grain Douglas Fir Acoustic Wall Battens over Fiberglass"
+          },
+          "parent_refs": [
+            "ROW7_L2_209_CARRELS/A14"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "ROW7_L2_209_CARRELS/A14",
+          "callout_number": "R7",
+          "title": "Stacks & Reading #209 Perimeter Study Carrel Corridor Glazed Partition Elevations",
+          "view_type": "elevation",
+          "bbox_px": [
+            82,
+            528,
+            1065,
+            698
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Full-Height Birch-Trimmed Steel Mullion Partitions with Frosted Glass & Clear Transoms"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4",
+            "24-a24"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "15-a15",

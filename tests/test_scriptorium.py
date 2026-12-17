@@ -43,6 +43,13 @@ BATCH_1_IDS: tuple[str, ...] = (
     "36-s5",
 )
 
+BATCH_2_IDS: tuple[str, ...] = (
+    "11-a11",
+    "12-a12",
+    "13-a13",
+    "14-a14",
+)
+
 
 def test_arch_scale_parsing_and_prediction() -> None:
     """Standard imperial, engineering, full-size, and N.T.S. scales parse deterministically."""
@@ -97,10 +104,24 @@ def test_batch_1_complete_in_manifest() -> None:
         assert entry["fact_count"] >= 5
 
 
+def test_batch_2_complete_in_manifest() -> None:
+    """All 4 Batch 2 elevation/section sheets are captured and linked in manifest.json."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    by_id = {s["sheet_id"]: s for s in manifest["sheets"]}
+
+    for sid in BATCH_2_IDS:
+        assert sid in by_id, f"Missing Batch 2 sheet {sid} in manifest"
+        entry = by_id[sid]
+        assert entry["batch"] == 2
+        assert entry["sheet_file"] == f"drawings/sheets/{sid}.json"
+        assert entry["detail_count"] >= 4
+        assert entry["fact_count"] >= 5
+
+
 def test_all_captured_sheets_validate_and_render_svg() -> None:
     """Every captured sheet JSON validates cleanly and has matching SVG and PNG proof artifacts."""
     sheet_files = sorted(SHEETS_DIR.glob("*.json"))
-    assert len(sheet_files) >= 19
+    assert len(sheet_files) >= 23
 
     for sheet_path in sheet_files:
         sid = sheet_path.stem
