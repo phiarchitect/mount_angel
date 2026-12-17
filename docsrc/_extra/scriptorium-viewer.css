@@ -440,13 +440,23 @@ body.sv-body {
 }
 
 .sv-bbox-rect {
+  vector-effect: non-scaling-stroke;
   transition: stroke-width 0.12s, fill-opacity 0.12s;
 }
 
 .sv-bbox-group:hover .sv-bbox-rect,
 .sv-bbox-group.is-selected .sv-bbox-rect {
-  stroke-width: 3;
+  stroke-width: 2.2;
   fill-opacity: 0.16;
+}
+
+#imperialGridLayer line {
+  vector-effect: non-scaling-stroke;
+}
+
+.sv-vec-shape,
+.sv-vec-shape * {
+  vector-effect: non-scaling-stroke;
 }
 
 .sv-vec-shape {
@@ -457,7 +467,7 @@ body.sv-body {
 .sv-vec-shape.is-hovered,
 .sv-vec-shape.is-selected {
   stroke: #eab308 !important;
-  stroke-width: 3.4 !important;
+  stroke-width: 2.2 !important;
   fill-opacity: 0.5 !important;
 }
 

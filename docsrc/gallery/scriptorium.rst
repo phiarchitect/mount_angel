@@ -33,7 +33,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 299 (76 calibrated)
-- **Constructive Vector Primitives:** 891
+- **Constructive Vector Primitives:** 920
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -76,24 +76,24 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/03-a3_proof.png
       :alt: Sheet 03-a3 — FLOOR PLAN LEVEL #1 (5 viewports, 6 facts)
 
-      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **90 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/03-a3>`
+      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **101 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/03-a3>`
 
    .. figure:: /_static/scriptorium/proofs/04-a4_proof.png
       :alt: Sheet 04-a4 — FLOOR PLAN LEVEL TWO (2 viewports, 6 facts)
 
-      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **176 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/04-a4>`
+      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **189 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/04-a4>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/05-a5_proof.png
       :alt: Sheet 05-a5 — FLOOR PLAN LEVEL #3 (2 viewports, 8 facts)
 
-      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **220 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/05-a5>`
+      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **210 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/05-a5>`
 
    .. figure:: /_static/scriptorium/proofs/06-a6_proof.png
       :alt: Sheet 06-a6 — BASIC PLAN LAYOUT (5 viewports, 6 facts)
 
-      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **84 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/06-a6>`
+      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **99 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/06-a6>`
 
 .. container:: ma-pair-grid
 

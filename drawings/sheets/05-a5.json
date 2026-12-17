@@ -1544,16 +1544,16 @@
           12.109
         ],
         [
-          -80.945,
-          -0.0
-        ],
-        [
-          -79.795,
+          -80.948,
           0.0
         ],
         [
           -79.798,
-          12.11
+          0.0
+        ],
+        [
+          -79.798,
+          12.109
         ]
       ],
       "closed": true,
@@ -1570,19 +1570,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -80.83,
+          -80.833,
           1.092
         ],
         [
-          -129.42,
+          -129.417,
           1.092
         ],
         [
-          -129.42,
+          -129.417,
           -0.057
         ],
         [
-          -80.83,
+          -80.833,
           -0.057
         ]
       ],
@@ -1600,19 +1600,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -130.512,
+          -130.509,
           0.0
         ],
         [
-          -130.512,
+          -130.509,
           -30.7
         ],
         [
-          -129.362,
+          -129.359,
           -30.7
         ],
         [
-          -129.362,
+          -129.359,
           0.0
         ]
       ],
@@ -1630,19 +1630,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -129.42,
+          -129.417,
           -31.793
         ],
         [
-          -91.17,
+          -91.167,
           -31.793
         ],
         [
-          -91.17,
+          -91.167,
           -30.642
         ],
         [
-          -129.42,
+          -129.417,
           -30.642
         ]
       ],
@@ -1660,19 +1660,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -92.263,
+          -92.259,
           -30.7
         ],
         [
-          -92.263,
-          -51.67
+          -92.259,
+          -51.667
         ],
         [
-          -91.112,
-          -51.67
+          -91.109,
+          -51.667
         ],
         [
-          -91.112,
+          -91.109,
           -30.7
         ]
       ],
@@ -1690,20 +1690,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -91.17,
-          -51.727
+          -91.167,
+          -51.724
         ],
         [
           17.5,
-          -51.727
+          -51.724
         ],
         [
           17.5,
-          -50.578
+          -50.574
         ],
         [
-          -91.17,
-          -50.578
+          -91.167,
+          -50.574
         ]
       ],
       "closed": true,
@@ -1721,7 +1721,7 @@
       "points_ft": [
         [
           17.443,
-          -51.68
+          -51.677
         ],
         [
           19.113,
@@ -1733,7 +1733,7 @@
         ],
         [
           18.575,
-          -51.478
+          -51.474
         ]
       ],
       "closed": true,
@@ -1754,11 +1754,11 @@
           -61.057
         ],
         [
-          62.8,
+          62.417,
           -61.057
         ],
         [
-          62.8,
+          62.417,
           -59.907
         ],
         [
@@ -1780,19 +1780,19 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          62.857,
+          62.474,
           -61.0
         ],
         [
-          62.857,
-          -7.5
+          62.474,
+          -7.8
         ],
         [
-          61.707,
-          -7.5
+          61.324,
+          -7.8
         ],
         [
-          61.707,
+          61.324,
           -61.0
         ]
       ],
@@ -1810,20 +1810,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          62.8,
-          -6.408
+          62.417,
+          -6.707
         ],
         [
-          52.5,
-          -6.408
+          52.167,
+          -6.707
         ],
         [
-          52.5,
-          -7.558
+          52.167,
+          -7.857
         ],
         [
-          62.8,
-          -7.558
+          62.417,
+          -7.857
         ]
       ],
       "closed": true,
@@ -1840,20 +1840,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          53.592,
-          -7.492
+          53.259,
+          -7.8
         ],
         [
           53.259,
-          36.573
+          36.565
         ],
         [
           52.109,
-          36.564
+          36.565
         ],
         [
-          52.443,
-          -7.5
+          52.109,
+          -7.8
         ]
       ],
       "closed": true,
@@ -4217,7 +4217,127 @@
       "label": null
     },
     {
-      "id": "a5-098-ww-div-west",
+      "id": "a5-098-elev-w",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.625,
+          0.4
+        ],
+        [
+          -87.625,
+          -8.0
+        ],
+        [
+          -86.775,
+          -8.0
+        ],
+        [
+          -86.775,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft west wall",
+      "label": null
+    },
+    {
+      "id": "a5-099-elev-s",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -8.425
+        ],
+        [
+          -80.833,
+          -8.425
+        ],
+        [
+          -80.833,
+          -7.575
+        ],
+        [
+          -87.2,
+          -7.575
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft south wall",
+      "label": null
+    },
+    {
+      "id": "a5-100-elev-e",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.258,
+          0.4
+        ],
+        [
+          -81.258,
+          -8.0
+        ],
+        [
+          -80.408,
+          -8.0
+        ],
+        [
+          -80.408,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft east wall",
+      "label": null
+    },
+    {
+      "id": "a5-101-elev-n",
+      "detail_id": "PLAN/A5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -0.025
+        ],
+        [
+          -80.833,
+          -0.025
+        ],
+        [
+          -80.833,
+          0.825
+        ],
+        [
+          -87.2,
+          0.825
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft north wall",
+      "label": null
+    },
+    {
+      "id": "a5-102-ww-div-west",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -4247,7 +4367,7 @@
       "label": null
     },
     {
-      "id": "a5-099-ww-rm-nw",
+      "id": "a5-103-ww-rm-nw",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -4277,7 +4397,7 @@
       "label": null
     },
     {
-      "id": "a5-100-ww-rm-sw",
+      "id": "a5-104-ww-rm-sw",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -4307,7 +4427,7 @@
       "label": null
     },
     {
-      "id": "a5-101-ww-catalog-div",
+      "id": "a5-105-ww-catalog-div",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -4337,7 +4457,7 @@
       "label": null
     },
     {
-      "id": "a5-102-ww-corr-s",
+      "id": "a5-106-ww-corr-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -4346,11 +4466,11 @@
           -21.075
         ],
         [
-          -80.83,
+          -80.833,
           -21.075
         ],
         [
-          -80.83,
+          -80.833,
           -20.525
         ],
         [
@@ -4367,115 +4487,25 @@
       "label": null
     },
     {
-      "id": "a5-103-elev-west",
+      "id": "a5-107-stair1-w",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -88.925,
-          0.0
+          -75.175,
+          -4.5
         ],
         [
-          -88.925,
-          -9.2
+          -75.175,
+          -20.5
         ],
         [
-          -88.075,
-          -9.2
+          -74.425,
+          -20.5
         ],
         [
-          -88.075,
-          0.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.2,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Elevator concrete shaft west wall",
-      "label": null
-    },
-    {
-      "id": "a5-104-elev-south",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -88.5,
-          -9.625
-        ],
-        [
-          -80.83,
-          -9.625
-        ],
-        [
-          -80.83,
-          -8.775
-        ],
-        [
-          -88.5,
-          -8.775
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.2,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Elevator concrete shaft south wall",
-      "label": null
-    },
-    {
-      "id": "a5-105-elev-east",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -81.255,
-          0.0
-        ],
-        [
-          -81.255,
-          -9.2
-        ],
-        [
-          -80.405,
-          -9.2
-        ],
-        [
-          -80.405,
-          0.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.2,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Elevator concrete shaft east wall",
-      "label": null
-    },
-    {
-      "id": "a5-106-stair1-w",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -77.575,
-          0.0
-        ],
-        [
-          -77.575,
-          -21.5
-        ],
-        [
-          -76.825,
-          -21.5
-        ],
-        [
-          -76.825,
-          0.0
+          -74.425,
+          -4.5
         ]
       ],
       "closed": true,
@@ -4483,29 +4513,29 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Stair #1 concrete enclosure west wall",
+      "notes": "Stair #1 west concrete wall (plumb)",
       "label": null
     },
     {
-      "id": "a5-107-stair1-e",
+      "id": "a5-108-stair1-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -68.875,
-          0.0
+          -71.175,
+          -4.5
         ],
         [
-          -68.875,
-          -21.5
+          -71.175,
+          -20.5
         ],
         [
-          -68.125,
-          -21.5
+          -70.425,
+          -20.5
         ],
         [
-          -68.125,
-          0.0
+          -70.425,
+          -4.5
         ]
       ],
       "closed": true,
@@ -4513,51 +4543,51 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Stair #1 concrete enclosure east wall",
+      "notes": "Stair #1 east single-flight divider wall (plumb)",
       "label": null
     },
     {
-      "id": "a5-108-stair1-mid",
+      "id": "a5-109-stair1-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -73.05,
-          -3.5
+          -74.8,
+          -20.875
         ],
         [
-          -73.05,
-          -18.5
+          -70.8,
+          -20.875
         ],
         [
-          -72.65,
-          -18.5
+          -70.8,
+          -20.125
         ],
         [
-          -72.65,
-          -3.5
+          -74.8,
+          -20.125
         ]
       ],
       "closed": true,
-      "thickness_in": 4.8,
+      "thickness_in": 9.0,
       "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
+      "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Stair #1 center divider wall",
+      "notes": "Stair #1 south wall",
       "label": null
     },
     {
-      "id": "a5-109-stair1-tread-1",
+      "id": "a5-110-stair1-tread-1",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -5.167
+          -74.4,
+          -6.167
         ],
         [
-          -73.2,
-          -5.167
+          -71.2,
+          -6.167
         ]
       ],
       "closed": false,
@@ -4569,17 +4599,17 @@
       "label": null
     },
     {
-      "id": "a5-110-stair1-tread-2",
+      "id": "a5-111-stair1-tread-2",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -6.333
+          -74.4,
+          -7.333
         ],
         [
-          -73.2,
-          -6.333
+          -71.2,
+          -7.333
         ]
       ],
       "closed": false,
@@ -4591,17 +4621,17 @@
       "label": null
     },
     {
-      "id": "a5-111-stair1-tread-3",
+      "id": "a5-112-stair1-tread-3",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -7.5
+          -74.4,
+          -8.5
         ],
         [
-          -73.2,
-          -7.5
+          -71.2,
+          -8.5
         ]
       ],
       "closed": false,
@@ -4613,17 +4643,17 @@
       "label": null
     },
     {
-      "id": "a5-112-stair1-tread-4",
+      "id": "a5-113-stair1-tread-4",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -8.667
+          -74.4,
+          -9.667
         ],
         [
-          -73.2,
-          -8.667
+          -71.2,
+          -9.667
         ]
       ],
       "closed": false,
@@ -4635,17 +4665,17 @@
       "label": null
     },
     {
-      "id": "a5-113-stair1-tread-5",
+      "id": "a5-114-stair1-tread-5",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -9.833
+          -74.4,
+          -10.833
         ],
         [
-          -73.2,
-          -9.833
+          -71.2,
+          -10.833
         ]
       ],
       "closed": false,
@@ -4657,17 +4687,17 @@
       "label": null
     },
     {
-      "id": "a5-114-stair1-tread-6",
+      "id": "a5-115-stair1-tread-6",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -11.0
+          -74.4,
+          -12.0
         ],
         [
-          -73.2,
-          -11.0
+          -71.2,
+          -12.0
         ]
       ],
       "closed": false,
@@ -4679,17 +4709,17 @@
       "label": null
     },
     {
-      "id": "a5-115-stair1-tread-7",
+      "id": "a5-116-stair1-tread-7",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -12.167
+          -74.4,
+          -13.167
         ],
         [
-          -73.2,
-          -12.167
+          -71.2,
+          -13.167
         ]
       ],
       "closed": false,
@@ -4701,17 +4731,17 @@
       "label": null
     },
     {
-      "id": "a5-116-stair1-tread-8",
+      "id": "a5-117-stair1-tread-8",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -13.333
+          -74.4,
+          -14.333
         ],
         [
-          -73.2,
-          -13.333
+          -71.2,
+          -14.333
         ]
       ],
       "closed": false,
@@ -4723,17 +4753,17 @@
       "label": null
     },
     {
-      "id": "a5-117-stair1-tread-9",
+      "id": "a5-118-stair1-tread-9",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -14.5
+          -74.4,
+          -15.5
         ],
         [
-          -73.2,
-          -14.5
+          -71.2,
+          -15.5
         ]
       ],
       "closed": false,
@@ -4745,17 +4775,17 @@
       "label": null
     },
     {
-      "id": "a5-118-stair1-tread-10",
+      "id": "a5-119-stair1-tread-10",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -15.667
+          -74.4,
+          -16.667
         ],
         [
-          -73.2,
-          -15.667
+          -71.2,
+          -16.667
         ]
       ],
       "closed": false,
@@ -4767,17 +4797,17 @@
       "label": null
     },
     {
-      "id": "a5-119-stair1-tread-11",
+      "id": "a5-120-stair1-tread-11",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -76.8,
-          -16.833
+          -74.4,
+          -17.833
         ],
         [
-          -73.2,
-          -16.833
+          -71.2,
+          -17.833
         ]
       ],
       "closed": false,
@@ -4789,249 +4819,7 @@
       "label": null
     },
     {
-      "id": "a5-120-stair1-tread-12",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -5.167
-        ],
-        [
-          -68.9,
-          -5.167
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-121-stair1-tread-13",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -6.333
-        ],
-        [
-          -68.9,
-          -6.333
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-122-stair1-tread-14",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -7.5
-        ],
-        [
-          -68.9,
-          -7.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-123-stair1-tread-15",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -8.667
-        ],
-        [
-          -68.9,
-          -8.667
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-124-stair1-tread-16",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -9.833
-        ],
-        [
-          -68.9,
-          -9.833
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-125-stair1-tread-17",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -11.0
-        ],
-        [
-          -68.9,
-          -11.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-126-stair1-tread-18",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -12.167
-        ],
-        [
-          -68.9,
-          -12.167
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-127-stair1-tread-19",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -13.333
-        ],
-        [
-          -68.9,
-          -13.333
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-128-stair1-tread-20",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -14.5
-        ],
-        [
-          -68.9,
-          -14.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-129-stair1-tread-21",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -15.667
-        ],
-        [
-          -68.9,
-          -15.667
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-130-stair1-tread-22",
-      "detail_id": "PLAN/A5",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -72.4,
-          -16.833
-        ],
-        [
-          -68.9,
-          -16.833
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "Stair #1 stair treads",
-      "label": null
-    },
-    {
-      "id": "a5-131-cat-w",
+      "id": "a5-121-cat-w",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5061,7 +4849,7 @@
       "label": null
     },
     {
-      "id": "a5-132-cat-mid",
+      "id": "a5-122-cat-mid",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5091,7 +4879,7 @@
       "label": null
     },
     {
-      "id": "a5-133-cat-e",
+      "id": "a5-123-cat-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5121,7 +4909,7 @@
       "label": null
     },
     {
-      "id": "a5-134-cat-s",
+      "id": "a5-124-cat-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5151,7 +4939,7 @@
       "label": null
     },
     {
-      "id": "a5-135-corr-south-n",
+      "id": "a5-125-corr-south-n",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5181,7 +4969,7 @@
       "label": null
     },
     {
-      "id": "a5-136-off-309-e",
+      "id": "a5-126-off-309-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5211,7 +4999,7 @@
       "label": null
     },
     {
-      "id": "a5-137-lounge-311-e",
+      "id": "a5-127-lounge-311-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5241,7 +5029,7 @@
       "label": null
     },
     {
-      "id": "a5-138-rr-mid",
+      "id": "a5-128-rr-mid",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5271,7 +5059,7 @@
       "label": null
     },
     {
-      "id": "a5-139-off-309-n",
+      "id": "a5-129-off-309-n",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5301,7 +5089,7 @@
       "label": null
     },
     {
-      "id": "a5-140-rr-e",
+      "id": "a5-130-rr-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5331,7 +5119,7 @@
       "label": null
     },
     {
-      "id": "a5-141-lobby-e-glaz",
+      "id": "a5-131-lobby-e-glaz",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5361,7 +5149,7 @@
       "label": null
     },
     {
-      "id": "a5-142-vest-n",
+      "id": "a5-132-vest-n",
       "detail_id": "PLAN/A5",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -5391,7 +5179,7 @@
       "label": null
     },
     {
-      "id": "a5-143-vest-w",
+      "id": "a5-133-vest-w",
       "detail_id": "PLAN/A5",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -5421,7 +5209,7 @@
       "label": null
     },
     {
-      "id": "a5-144-vest-e",
+      "id": "a5-134-vest-e",
       "detail_id": "PLAN/A5",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -5451,7 +5239,7 @@
       "label": null
     },
     {
-      "id": "a5-145-vault-n",
+      "id": "a5-135-vault-n",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5481,7 +5269,7 @@
       "label": null
     },
     {
-      "id": "a5-146-vault-s",
+      "id": "a5-136-vault-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5511,7 +5299,7 @@
       "label": null
     },
     {
-      "id": "a5-147-vault-w",
+      "id": "a5-137-vault-w",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5541,7 +5329,7 @@
       "label": null
     },
     {
-      "id": "a5-148-vault-e",
+      "id": "a5-138-vault-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5571,7 +5359,7 @@
       "label": null
     },
     {
-      "id": "a5-149-av-e",
+      "id": "a5-139-av-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5601,7 +5389,7 @@
       "label": null
     },
     {
-      "id": "a5-150-stair4-w",
+      "id": "a5-140-stair4-w",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5631,7 +5419,7 @@
       "label": null
     },
     {
-      "id": "a5-151-aud-fold-part",
+      "id": "a5-141-aud-fold-part",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
@@ -5661,7 +5449,7 @@
       "label": null
     },
     {
-      "id": "a5-152-lobby-grid-x-1",
+      "id": "a5-142-lobby-grid-x-1",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5683,7 +5471,7 @@
       "label": null
     },
     {
-      "id": "a5-153-lobby-grid-x-2",
+      "id": "a5-143-lobby-grid-x-2",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5705,7 +5493,7 @@
       "label": null
     },
     {
-      "id": "a5-154-lobby-grid-x-3",
+      "id": "a5-144-lobby-grid-x-3",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5727,7 +5515,7 @@
       "label": null
     },
     {
-      "id": "a5-155-lobby-grid-x-4",
+      "id": "a5-145-lobby-grid-x-4",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5749,7 +5537,7 @@
       "label": null
     },
     {
-      "id": "a5-156-lobby-grid-x-5",
+      "id": "a5-146-lobby-grid-x-5",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5771,7 +5559,7 @@
       "label": null
     },
     {
-      "id": "a5-157-lobby-grid-x-6",
+      "id": "a5-147-lobby-grid-x-6",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5793,7 +5581,7 @@
       "label": null
     },
     {
-      "id": "a5-158-lobby-grid-y-1",
+      "id": "a5-148-lobby-grid-y-1",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5815,7 +5603,7 @@
       "label": null
     },
     {
-      "id": "a5-159-lobby-grid-y-2",
+      "id": "a5-149-lobby-grid-y-2",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5837,7 +5625,7 @@
       "label": null
     },
     {
-      "id": "a5-160-lobby-grid-y-3",
+      "id": "a5-150-lobby-grid-y-3",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5859,7 +5647,7 @@
       "label": null
     },
     {
-      "id": "a5-161-aud-podium-arc",
+      "id": "a5-151-aud-podium-arc",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -5949,7 +5737,7 @@
       "label": null
     },
     {
-      "id": "a5-162-well-open-inner",
+      "id": "a5-152-well-open-inner",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6143,7 +5931,7 @@
       "label": null
     },
     {
-      "id": "a5-163-well-scoop-inner",
+      "id": "a5-153-well-scoop-inner",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6337,7 +6125,7 @@
       "label": null
     },
     {
-      "id": "a5-164-well-parapet",
+      "id": "a5-154-well-parapet",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6531,7 +6319,7 @@
       "label": null
     },
     {
-      "id": "a5-165-well-scoop-outer",
+      "id": "a5-155-well-scoop-outer",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6725,7 +6513,7 @@
       "label": null
     },
     {
-      "id": "a5-166-control-desk",
+      "id": "a5-156-control-desk",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -6803,25 +6591,25 @@
       "label": null
     },
     {
-      "id": "a5-167-well-stair-1",
+      "id": "a5-157-stair-well-w1",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -47.472,
-          20.562
+          -47.121,
+          17.581
         ],
         [
-          -29.972,
-          12.562
+          -32.221,
+          11.981
         ],
         [
-          -28.558,
-          15.654
+          -30.779,
+          15.819
         ],
         [
-          -46.058,
-          23.654
+          -45.679,
+          21.419
         ]
       ],
       "closed": true,
@@ -6829,29 +6617,29 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "Reading Well / SE Stair #1",
+      "notes": "Level 3 Opening: West Switchback Stair Upper Flight",
       "label": null
     },
     {
-      "id": "a5-168-well-stair-2",
+      "id": "a5-158-stair-well-w2",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -48.942,
-          17.346
+          -48.717,
+          12.58
         ],
         [
-          -31.442,
-          9.346
+          -32.917,
+          6.68
         ],
         [
-          -30.028,
-          12.438
+          -31.483,
+          10.52
         ],
         [
-          -47.528,
-          20.438
+          -47.283,
+          16.42
         ]
       ],
       "closed": true,
@@ -6859,29 +6647,29 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "Reading Well / SE Stair #2",
+      "notes": "Level 3 Opening: West Switchback Stair Lower Flight",
       "label": null
     },
     {
-      "id": "a5-169-well-stair-3",
+      "id": "a5-159-stair-well-e1",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          24.652,
-          26.148
+          30.086,
+          30.038
         ],
         [
-          38.452,
-          39.748
+          42.286,
+          41.038
         ],
         [
-          36.066,
-          42.17
+          39.607,
+          44.008
         ],
         [
-          22.266,
-          28.57
+          27.407,
+          33.008
         ]
       ],
       "closed": true,
@@ -6889,29 +6677,29 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "Reading Well / SE Stair #3",
+      "notes": "Level 3 Opening: East Switchback Stair Inner Flight",
       "label": null
     },
     {
-      "id": "a5-170-well-stair-4",
+      "id": "a5-160-stair-well-e2",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
         [
-          27.134,
-          23.63
+          33.193,
+          26.592
         ],
         [
-          40.934,
-          37.23
+          45.393,
+          37.592
         ],
         [
-          38.548,
-          39.652
+          42.714,
+          40.562
         ],
         [
-          24.748,
-          26.052
+          30.514,
+          29.562
         ]
       ],
       "closed": true,
@@ -6919,11 +6707,11 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "Reading Well / SE Stair #4",
+      "notes": "Level 3 Opening: East Switchback Stair Outer Flight",
       "label": null
     },
     {
-      "id": "a5-171-well-stair-5",
+      "id": "a5-161-well-stair-5",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -6949,11 +6737,11 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "Reading Well / SE Stair #5",
+      "notes": "Reading Well / SE Stair #3",
       "label": null
     },
     {
-      "id": "a5-172-stair4-tread-1",
+      "id": "a5-162-stair4-tread-1",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -6975,7 +6763,7 @@
       "label": null
     },
     {
-      "id": "a5-173-stair4-tread-2",
+      "id": "a5-163-stair4-tread-2",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -6997,7 +6785,7 @@
       "label": null
     },
     {
-      "id": "a5-174-stair4-tread-3",
+      "id": "a5-164-stair4-tread-3",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -7019,7 +6807,7 @@
       "label": null
     },
     {
-      "id": "a5-175-stair4-tread-4",
+      "id": "a5-165-stair4-tread-4",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -7041,7 +6829,7 @@
       "label": null
     },
     {
-      "id": "a5-176-stair4-tread-5",
+      "id": "a5-166-stair4-tread-5",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -7063,7 +6851,7 @@
       "label": null
     },
     {
-      "id": "a5-177-stair4-tread-6",
+      "id": "a5-167-stair4-tread-6",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -7085,7 +6873,7 @@
       "label": null
     },
     {
-      "id": "a5-178-stair4-tread-7",
+      "id": "a5-168-stair4-tread-7",
       "detail_id": "PLAN/A5",
       "kind": "stair_flight",
       "points_ft": [
@@ -7107,7 +6895,7 @@
       "label": null
     },
     {
-      "id": "a5-179-stack-01",
+      "id": "a5-169-stack-01",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7137,7 +6925,7 @@
       "label": null
     },
     {
-      "id": "a5-180-stack-02",
+      "id": "a5-170-stack-02",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7167,7 +6955,7 @@
       "label": null
     },
     {
-      "id": "a5-181-stack-03",
+      "id": "a5-171-stack-03",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7197,7 +6985,7 @@
       "label": null
     },
     {
-      "id": "a5-182-stack-04",
+      "id": "a5-172-stack-04",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7227,7 +7015,7 @@
       "label": null
     },
     {
-      "id": "a5-183-stack-05",
+      "id": "a5-173-stack-05",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7257,7 +7045,7 @@
       "label": null
     },
     {
-      "id": "a5-184-stack-06",
+      "id": "a5-174-stack-06",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7287,7 +7075,7 @@
       "label": null
     },
     {
-      "id": "a5-185-stack-07",
+      "id": "a5-175-stack-07",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7317,7 +7105,7 @@
       "label": null
     },
     {
-      "id": "a5-186-stack-08",
+      "id": "a5-176-stack-08",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7347,7 +7135,7 @@
       "label": null
     },
     {
-      "id": "a5-187-stack-09",
+      "id": "a5-177-stack-09",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7377,7 +7165,7 @@
       "label": null
     },
     {
-      "id": "a5-188-stack-10",
+      "id": "a5-178-stack-10",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7407,7 +7195,7 @@
       "label": null
     },
     {
-      "id": "a5-189-stack-11",
+      "id": "a5-179-stack-11",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7437,7 +7225,7 @@
       "label": null
     },
     {
-      "id": "a5-190-stack-12",
+      "id": "a5-180-stack-12",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7467,7 +7255,7 @@
       "label": null
     },
     {
-      "id": "a5-191-stack-13",
+      "id": "a5-181-stack-13",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7497,7 +7285,7 @@
       "label": null
     },
     {
-      "id": "a5-192-carrel-01",
+      "id": "a5-182-carrel-01",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7527,7 +7315,7 @@
       "label": null
     },
     {
-      "id": "a5-193-carrel-02",
+      "id": "a5-183-carrel-02",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7557,7 +7345,7 @@
       "label": null
     },
     {
-      "id": "a5-194-carrel-03",
+      "id": "a5-184-carrel-03",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7587,7 +7375,7 @@
       "label": null
     },
     {
-      "id": "a5-195-carrel-04",
+      "id": "a5-185-carrel-04",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7617,7 +7405,7 @@
       "label": null
     },
     {
-      "id": "a5-196-carrel-05",
+      "id": "a5-186-carrel-05",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7647,7 +7435,7 @@
       "label": null
     },
     {
-      "id": "a5-197-carrel-06",
+      "id": "a5-187-carrel-06",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7677,7 +7465,7 @@
       "label": null
     },
     {
-      "id": "a5-198-carrel-07",
+      "id": "a5-188-carrel-07",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7707,7 +7495,7 @@
       "label": null
     },
     {
-      "id": "a5-199-carrel-08",
+      "id": "a5-189-carrel-08",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7737,7 +7525,7 @@
       "label": null
     },
     {
-      "id": "a5-200-carrel-09",
+      "id": "a5-190-carrel-09",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7767,7 +7555,7 @@
       "label": null
     },
     {
-      "id": "a5-201-carrel-10",
+      "id": "a5-191-carrel-10",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7797,7 +7585,7 @@
       "label": null
     },
     {
-      "id": "a5-202-carrel-11",
+      "id": "a5-192-carrel-11",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7827,7 +7615,7 @@
       "label": null
     },
     {
-      "id": "a5-203-carrel-12",
+      "id": "a5-193-carrel-12",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7857,7 +7645,7 @@
       "label": null
     },
     {
-      "id": "a5-204-carrel-13",
+      "id": "a5-194-carrel-13",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7887,7 +7675,7 @@
       "label": null
     },
     {
-      "id": "a5-205-carrel-14",
+      "id": "a5-195-carrel-14",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7917,7 +7705,7 @@
       "label": null
     },
     {
-      "id": "a5-206-carrel-15",
+      "id": "a5-196-carrel-15",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7947,7 +7735,7 @@
       "label": null
     },
     {
-      "id": "a5-207-carrel-16",
+      "id": "a5-197-carrel-16",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -7977,7 +7765,7 @@
       "label": null
     },
     {
-      "id": "a5-208-carrel-17",
+      "id": "a5-198-carrel-17",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -8007,7 +7795,7 @@
       "label": null
     },
     {
-      "id": "a5-209-carrel-18",
+      "id": "a5-199-carrel-18",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -8037,7 +7825,7 @@
       "label": null
     },
     {
-      "id": "a5-210-carrel-19",
+      "id": "a5-200-carrel-19",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -8067,7 +7855,7 @@
       "label": null
     },
     {
-      "id": "a5-211-carrel-20",
+      "id": "a5-201-carrel-20",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
@@ -8097,7 +7885,7 @@
       "label": null
     },
     {
-      "id": "a5-212-wp3",
+      "id": "a5-202-wp3",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8115,7 +7903,7 @@
       "label": "WP3"
     },
     {
-      "id": "a5-213-wp3a",
+      "id": "a5-203-wp3a",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8133,7 +7921,7 @@
       "label": "WP3A"
     },
     {
-      "id": "a5-214-wp4",
+      "id": "a5-204-wp4",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8151,7 +7939,7 @@
       "label": "WP4"
     },
     {
-      "id": "a5-215-wp5",
+      "id": "a5-205-wp5",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8169,7 +7957,7 @@
       "label": "WP5"
     },
     {
-      "id": "a5-216-wp6",
+      "id": "a5-206-wp6",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8187,7 +7975,7 @@
       "label": "WP6"
     },
     {
-      "id": "a5-217-wp8",
+      "id": "a5-207-wp8",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8205,7 +7993,7 @@
       "label": "WP8"
     },
     {
-      "id": "a5-218-wp1",
+      "id": "a5-208-wp1",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8223,7 +8011,7 @@
       "label": "WP1"
     },
     {
-      "id": "a5-219-wp2",
+      "id": "a5-209-wp2",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [
@@ -8241,7 +8029,7 @@
       "label": "WP2"
     },
     {
-      "id": "a5-220-wp10",
+      "id": "a5-210-wp10",
       "detail_id": "PLAN/A5",
       "kind": "working_point",
       "points_ft": [

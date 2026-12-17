@@ -415,3 +415,22 @@ def test_core_plan_rays_converge_on_wp2_and_wp3() -> None:
             p0, p1 = ray["points_ft"][0], ray["points_ft"][1]
             dist = _point_line_dist_ft(hub_by_ray[ray["label"]], p0, p1)
             assert dist <= 0.05, f"{sid} Ray {ray['label']} missed hub by {dist:.3f} ft"
+
+
+def test_vertical_items_stack_plumb_across_plans() -> None:
+    """Elevator, Stair #1/#4, Switchback Stairs #2, Inner Piers, L2 Cols, and Bearing Walls stack plumb."""
+    audit_path = REPO_ROOT / "drawings" / "vertical_stack_audit.json"
+    assert audit_path.exists()
+    report = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert report["check_count"] >= 30
+    assert report["failure_count"] == 0
+    assert report["failures"] == []
+    assert report["max_drift_ft"] <= 0.01
+
+    assert (PROOFS_DIR / "vertical_stack_audit.png").exists()
+    assert (REPO_ROOT / "docsrc" / "_static" / "scriptorium" / "proofs" / "vertical_stack_audit.png").exists()
+
+    by_item = {c["item"]: c for c in report["checks"]}
+    for item in ("elev-w", "stair-well-w1", "stair-well-e1", "inner-well-pier-3", "well-bot-w"):
+        assert item in by_item
+        assert by_item[item]["max_drift_ft"] <= 0.005

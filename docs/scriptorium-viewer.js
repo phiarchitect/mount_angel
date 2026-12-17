@@ -230,16 +230,16 @@
     const kind = prim.kind || "";
     const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : null;
     if (kind === "grid_line" || kind === "datum_line") {
-      return { stroke: "#0284c7", fill: "#0284c7", widthMul: 0.78, dash: "6,4", fillOp: 0, bubble: true };
+      return { stroke: "#0284c7", fill: "#0284c7", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: true };
     }
     if (kind === "regulating_ray") {
-      return { stroke: "#16a34a", fill: "#16a34a", widthMul: 0.85, dash: "8,4", fillOp: 0, bubble: true };
+      return { stroke: "#16a34a", fill: "#16a34a", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: true };
     }
     if (kind === "construction_arc") {
-      return { stroke: "#0ea5e9", fill: "#0ea5e9", widthMul: 0.75, dash: "4,4", fillOp: 0, bubble: false };
+      return { stroke: "#0ea5e9", fill: "#0ea5e9", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: false };
     }
     if (kind === "section_cut") {
-      return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.35, dash: "10,4,2,4", fillOp: 0, bubble: true };
+      return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.45, dash: "8,4,2,4", fillOp: 0, bubble: true };
     }
     if (kind === "working_point") {
       return { stroke: "#b45309", fill: "#f59e0b", widthMul: 1.0, dash: null, fillOp: 0.28, bubble: false };
@@ -247,7 +247,7 @@
     if (matKey) {
       const st = matStyles[matKey];
       const isHeavy = ["structural_wall", "h_column", "column_round", "assembly_zone"].includes(kind);
-      return { stroke: st.stroke, fill: st.fill, widthMul: isHeavy ? 1.2 : 0.9, dash: null, fillOp: isHeavy ? 0.28 : 0.20, bubble: false };
+      return { stroke: st.stroke, fill: st.fill, widthMul: isHeavy ? 1.35 : 1.0, dash: null, fillOp: isHeavy ? 0.28 : 0.20, bubble: false };
     }
     const fallback = {
       structural_wall: "#dc2626",
@@ -410,6 +410,7 @@
     const detMap = new Map();
     (sheet.details || []).forEach((d) => detMap.set(d.detail_id, d));
     const focusDet = getActiveDetail(sheet);
+    const symScale = Math.max(0.14, Math.min(1.0, vb.w / 1050));
 
     // 1. Imperial Coordinate Grid (when focused on a calibrated detail or Sheet 1:1)
     const gridLayer = document.getElementById("imperialGridLayer");
@@ -421,13 +422,13 @@
       const [x0, y0, x1, y1] = focusDet.bbox_px;
       const stepX = chooseGridStepFt(pxX);
       const stepY = chooseGridStepFt(pxY);
-      const fontSize = Math.max(3, Math.min(11, vb.w * 0.022));
+      const fontSize = Math.max(3, Math.min(9.5, vb.w * 0.011));
 
       for (let k = Math.ceil((x0 - ox) / pxX / stepX); k <= Math.floor((x1 - ox) / pxX / stepX); k++) {
         const gx = ox + k * stepX * pxX;
         gridLayer.appendChild(svgEl("line", {
           x1: gx, y1: y0, x2: gx, y2: y1,
-          stroke: "#64748b", "stroke-width": Math.max(0.25, vb.w * 0.0012), "stroke-opacity": "0.45",
+          stroke: "#64748b", "stroke-width": "0.65", "stroke-opacity": "0.45",
         }));
         const t = svgEl("text", {
           x: gx, y: y1 + fontSize * 1.1, fill: "#1e293b", "font-family": "monospace",
@@ -441,7 +442,7 @@
         const gy = oy - k * stepY * pxY;
         gridLayer.appendChild(svgEl("line", {
           x1: x0, y1: gy, x2: x1, y2: gy,
-          stroke: "#64748b", "stroke-width": Math.max(0.25, vb.w * 0.0012), "stroke-opacity": "0.45",
+          stroke: "#64748b", "stroke-width": "0.65", "stroke-opacity": "0.45",
         }));
         const t = svgEl("text", {
           x: x0 - fontSize * 0.35, y: gy + fontSize * 0.3, fill: "#1e293b", "font-family": "monospace",
@@ -466,7 +467,7 @@
         g.appendChild(svgEl("rect", {
           x: x0, y: y0, width: x1 - x0, height: y1 - y0,
           fill: col, "fill-opacity": isSel ? "0.14" : "0.06",
-          stroke: col, "stroke-width": state.viewMode === "detail" ? Math.max(0.7, vb.w * 0.004) : "1.8",
+          stroke: col, "stroke-width": "1.2",
           class: "sv-bbox-rect",
         }));
         if (state.viewMode === "full") {
@@ -497,7 +498,6 @@
     vecLayer.innerHTML = "";
     vecLayer.setAttribute("opacity", String(state.vecOpacity));
     const matStyles = state.bundle.material_styles || {};
-    const sw = state.viewMode === "detail" ? Math.max(0.6, vb.w * 0.0055) : "1.6";
 
     (sheet.primitives || []).forEach((prim) => {
       const det = detMap.get(prim.detail_id);
@@ -513,7 +513,7 @@
 
       const cad = resolvePrimCadStyle(prim, matStyles);
       const isHi = prim.id === state.hoveredPrimId || prim.id === state.selectedPrimId;
-      const baseSw = state.viewMode === "detail" ? Math.max(0.6, vb.w * 0.0055) : 1.6;
+      const baseSw = 1.0;
       const handleSelect = (ev) => {
         ev.stopPropagation();
         state.selectedPrimId = prim.id;
@@ -525,22 +525,22 @@
 
       if (prim.kind === "working_point") {
         const [wx, wy] = pts[0];
-        const rWp = state.viewMode === "detail" ? Math.max(1.2, vb.w * 0.012) : 5;
-        const arm = rWp * 1.8;
+        const rWp = 4.0 * symScale;
+        const arm = rWp * 1.75;
         const grp = svgEl("g", { class: `sv-vec-shape ${isHi ? "is-selected" : ""}` });
         grp.dataset.primId = prim.id;
         grp.appendChild(svgEl("circle", {
           cx: wx, cy: wy, r: rWp,
           fill: cad.fill, "fill-opacity": "0.28",
-          stroke: cad.stroke, "stroke-width": Math.max(0.4, baseSw * 0.9),
+          stroke: cad.stroke, "stroke-width": "1.1",
         }));
-        grp.appendChild(svgEl("line", { x1: wx - arm, y1: wy, x2: wx + arm, y2: wy, stroke: cad.stroke, "stroke-width": Math.max(0.35, baseSw * 0.8) }));
-        grp.appendChild(svgEl("line", { x1: wx, y1: wy - arm, x2: wx, y2: wy + arm, stroke: cad.stroke, "stroke-width": Math.max(0.35, baseSw * 0.8) }));
+        grp.appendChild(svgEl("line", { x1: wx - arm, y1: wy, x2: wx + arm, y2: wy, stroke: cad.stroke, "stroke-width": "1.1" }));
+        grp.appendChild(svgEl("line", { x1: wx, y1: wy - arm, x2: wx, y2: wy + arm, stroke: cad.stroke, "stroke-width": "1.1" }));
         if (prim.label) {
           const t = svgEl("text", {
             x: wx + arm + rWp * 0.5, y: wy - rWp * 0.4,
             fill: "#92400e", "font-family": "monospace",
-            "font-size": state.viewMode === "detail" ? Math.max(3, vb.w * 0.018) : 9.5,
+            "font-size": 8.5 * symScale,
             "font-weight": "700",
           });
           t.textContent = prim.label;
@@ -574,11 +574,11 @@
 
       if (prim.label && cad.bubble) {
         const [bx, by] = pts[0];
-        const rB = state.viewMode === "detail" ? Math.max(2.5, vb.w * 0.018) : (prim.kind === "section_cut" ? 10.5 : 9);
-        const fSz = state.viewMode === "detail" ? Math.max(2.8, vb.w * 0.016) : 9;
+        const rB = (prim.kind === "section_cut" ? 9.5 : 8.0) * symScale;
+        const fSz = 8.0 * symScale;
         vecLayer.appendChild(svgEl("circle", {
           cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
-          stroke: cad.stroke, "stroke-width": Math.max(0.4, baseSw * 0.9),
+          stroke: cad.stroke, "stroke-width": "1.15", "vector-effect": "non-scaling-stroke",
         }));
         const bTxt = svgEl("text", {
           x: bx, y: by + fSz * 0.35, fill: cad.stroke,
@@ -594,14 +594,14 @@
     orgLayer.innerHTML = "";
     if (state.showOrigin) {
       const list = focusDet ? [focusDet] : (sheet.details || []);
-      const rCross = state.viewMode === "detail" ? Math.max(2, vb.w * 0.03) : 10;
-      const rDot = state.viewMode === "detail" ? Math.max(0.8, vb.w * 0.01) : 3.5;
+      const rCross = 8.0 * symScale;
+      const rDot = 2.6 * symScale;
       list.forEach((d) => {
         if (!d.origin_px) return;
         const [ox, oy] = d.origin_px;
         orgLayer.appendChild(svgEl("circle", { cx: ox, cy: oy, r: rDot, fill: "#f59e0b" }));
-        orgLayer.appendChild(svgEl("line", { x1: ox - rCross, y1: oy, x2: ox + rCross, y2: oy, stroke: "#f59e0b", "stroke-width": rDot * 0.45 }));
-        orgLayer.appendChild(svgEl("line", { x1: ox, y1: oy - rCross, x2: ox, y2: oy + rCross, stroke: "#f59e0b", "stroke-width": rDot * 0.45 }));
+        orgLayer.appendChild(svgEl("line", { x1: ox - rCross, y1: oy, x2: ox + rCross, y2: oy, stroke: "#f59e0b", "stroke-width": "1.2", "vector-effect": "non-scaling-stroke" }));
+        orgLayer.appendChild(svgEl("line", { x1: ox, y1: oy - rCross, x2: ox, y2: oy + rCross, stroke: "#f59e0b", "stroke-width": "1.2", "vector-effect": "non-scaling-stroke" }));
       });
     }
 
