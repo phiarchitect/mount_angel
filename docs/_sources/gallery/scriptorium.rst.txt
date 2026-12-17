@@ -1,0 +1,328 @@
+:type: gallery
+:order: 8
+:kicker: Architectural Scriptorium · All 47 Sheets Segmented & Audited
+:excerpt: Semantic viewport segmentation, imperial scale calibration, constructive vector overlays, fabrica material bindings, and model-reconciliation audit across all 47 Mount Angel Abbey Library drawings.
+:card_image: _static/scriptorium/proofs/48-s17_proof.png
+
+========================================================
+Architectural Scriptorium (47 Sheets Audited & Proven)
+========================================================
+
+.. rubric:: Semantic Vector Capture · Calibrated Imperial Viewports · Geometry Audit
+
+All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have been segmented into multi-scale viewports, overlaid with constructive coordinate geometry, annotated with verbatim ink ``WorkFact`` records, bound to canonical ``fabrica`` material IDs, and audited against ``AaltoGeometry``.
+
+Audit & Extraction Summary
+--------------------------
+
+- **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
+- **Segmented Detail Viewports:** 261 (29 calibrated)
+- **Constructive Vector Primitives:** 163
+- **Verbatim Ink WorkFacts:** 256
+- **SI Exported fabrica Parameters:** 87
+- **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
+
+Model Reconciliation Queue
+--------------------------
+
+Primary drawing-vs-model refinements logged from the 47-sheet Scriptorium audit:
+
+- **REC-01 (HIGH)** — Replace the 3-column canopy approximation with the exact 17'-0" E-W x 16'-6" N-S 2x2 grid of 5"Ø extra-strong steel pipe columns framed by twin 8C18.75 girders, 8C8.5 joists @ 2'-9" O.C., and 10C15.3 perimeter fascia channels. *(Sources: ``49-s18:A1_B1_CANOPY/S18``, ``28-a27:CANOPY_RCP/A27``)*
+- **REC-02 (HIGH)** — Reconcile curved daylight scoop truss chord spring/peak (+8'-4" steel rise), +10" upward north eave step-up on 8WF17 rafters to 21WF96 edge beam, radial 3-1/2" fir ceiling expansion battens @ WP3, and 2'-0"x4'-0" acoustic tile joints. *(Sources: ``10-a10:PLAN/A10``, ``10-a10:19/A10``, ``18-a18:4/A18``, ``48-s17:D/S17``, ``48-s17:G/S17``)*
+- **REC-03 (HIGH)** — Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles spanning 5'-4" C/C twin 18"Ø interior columns (D/S16). *(Sources: ``45-s14:F/S14``, ``45-s14:HC_B_D/S14``, ``47-s16:D_S16/S16``)*
+- **REC-04 (MEDIUM)** — Model the Auditorium 24x angled laminated birch wall baffles (7'-11 1/4" high), suspended curved birch acoustic ceiling baffle ribs, and rear projection booth glazing. *(Sources: ``27-a26:PLAN/A26``, ``27-a26:SECT_CC/A26``, ``10-a10:RCP_AUD/A10``)*
+- **REC-05 (MEDIUM)** — Align L1/L2 radial bookstack ranges to exact 4'-6" O.C. spacing (4'-0" aisles, 7'-6" tall birch stacks), peripheral study carrel desks, and Periodical Lounge seating. *(Sources: ``29-f1:PLAN/F1``, ``30-f2:PLAN/F2``, ``31-f3:PLAN/F3``)*
+
+Batch 1: Master Plans & Structural Framing (18 Sheets)
+------------------------------------------------------
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/01-a1_proof.png
+      :alt: Sheet 01-a1 — LOCATION AND ACCESS PLAN / MT. ANGEL ABBEY LIBRARY, ST. BENEDICT, OREGON (3 viewports, 6 facts)
+
+      ``01-a1`` — LOCATION AND ACCESS PLAN / MT. ANGEL ABBEY LIBRARY, ST. BENEDICT, OREGON · **3 viewports** (0 calibrated) · **0 vectors** · **6 facts**
+
+   .. figure:: /_static/scriptorium/proofs/02-a2_proof.png
+      :alt: Sheet 02-a2 — SITE PLAN (10 viewports, 5 facts)
+
+      ``02-a2`` — SITE PLAN · **10 viewports** (1 calibrated) · **3 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/03-a3_proof.png
+      :alt: Sheet 03-a3 — FLOOR PLAN LEVEL #1 (5 viewports, 6 facts)
+
+      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **7 vectors** · **6 facts**
+
+   .. figure:: /_static/scriptorium/proofs/04-a4_proof.png
+      :alt: Sheet 04-a4 — FLOOR PLAN LEVEL TWO (2 viewports, 6 facts)
+
+      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **8 vectors** · **6 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/05-a5_proof.png
+      :alt: Sheet 05-a5 — FLOOR PLAN LEVEL #3 (2 viewports, 8 facts)
+
+      ``05-a5`` — FLOOR PLAN LEVEL #3 · **2 viewports** (1 calibrated) · **8 vectors** · **8 facts**
+
+   .. figure:: /_static/scriptorium/proofs/06-a6_proof.png
+      :alt: Sheet 06-a6 — BASIC PLAN LAYOUT (5 viewports, 6 facts)
+
+      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **7 vectors** · **6 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/07-a7_proof.png
+      :alt: Sheet 07-a7 — ROOF PLAN & DETAILS (12 viewports, 6 facts)
+
+      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **6 vectors** · **6 facts**
+
+   .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
+      :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)
+
+      ``08-a8`` — REFLECTED CEILING PLAN LEVEL #1 · **2 viewports** (1 calibrated) · **6 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/09-a9_proof.png
+      :alt: Sheet 09-a9 — REFLECTED CEILING PLAN LEVEL #2 (4 viewports, 5 facts)
+
+      ``09-a9`` — REFLECTED CEILING PLAN LEVEL #2 · **4 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/10-a10_proof.png
+      :alt: Sheet 10-a10 — REFLECTED CEILING PLAN LEVEL #3 & DETAILS (11 viewports, 7 facts)
+
+      ``10-a10`` — REFLECTED CEILING PLAN LEVEL #3 & DETAILS · **11 viewports** (1 calibrated) · **6 vectors** · **7 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/29-f1_proof.png
+      :alt: Sheet 29-f1 — STACK LAYOUT LEVEL #2 (2 viewports, 5 facts)
+
+      ``29-f1`` — STACK LAYOUT LEVEL #2 · **2 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/30-f2_proof.png
+      :alt: Sheet 30-f2 — STACK LAYOUT LEVEL #3 (3 viewports, 5 facts)
+
+      ``30-f2`` — STACK LAYOUT LEVEL #3 · **3 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/31-f3_proof.png
+      :alt: Sheet 31-f3 — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) (3 viewports, 5 facts)
+
+      ``31-f3`` — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) · **3 viewports** (1 calibrated) · **6 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/32-s1_proof.png
+      :alt: Sheet 32-s1 — GENERAL NOTES & TYPICAL DETAILS (9 viewports, 5 facts)
+
+      ``32-s1`` — GENERAL NOTES & TYPICAL DETAILS · **9 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/33-s2_proof.png
+      :alt: Sheet 33-s2 — LEVEL ONE FRAMING & FOUNDATION PLAN (2 viewports, 5 facts)
+
+      ``33-s2`` — LEVEL ONE FRAMING & FOUNDATION PLAN · **2 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/34-s3_proof.png
+      :alt: Sheet 34-s3 — LEVEL TWO FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
+
+      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **7 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/35-s4_proof.png
+      :alt: Sheet 35-s4 — LEVEL THREE FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
+
+      ``35-s4`` — LEVEL THREE FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **8 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/36-s5_proof.png
+      :alt: Sheet 36-s5 — ROOF LEVEL FRAMING PLAN (5 viewports, 5 facts)
+
+      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **5 vectors** · **5 facts**
+
+Batch 2: Elevations & Longitudinal Sections (4 Sheets)
+------------------------------------------------------
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/11-a11_proof.png
+      :alt: Sheet 11-a11 — EXTERIOR ELEVATIONS & WINDOW SLAT DETAILS (11 viewports, 6 facts)
+
+      ``11-a11`` — EXTERIOR ELEVATIONS & WINDOW SLAT DETAILS · **11 viewports** (2 calibrated) · **13 vectors** · **6 facts**
+
+   .. figure:: /_static/scriptorium/proofs/12-a12_proof.png
+      :alt: Sheet 12-a12 — EXTERIOR ELEVATIONS & WINDOW SCHEDULE (10 viewports, 6 facts)
+
+      ``12-a12`` — EXTERIOR ELEVATIONS & WINDOW SCHEDULE · **10 viewports** (2 calibrated) · **10 vectors** · **6 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/13-a13_proof.png
+      :alt: Sheet 13-a13 — SECTIONS & DETAILS (10 viewports, 8 facts)
+
+      ``13-a13`` — SECTIONS & DETAILS · **10 viewports** (2 calibrated) · **12 vectors** · **8 facts**
+
+   .. figure:: /_static/scriptorium/proofs/14-a14_proof.png
+      :alt: Sheet 14-a14 — INTERIOR ELEVATIONS (8 viewports, 5 facts)
+
+      ``14-a14`` — INTERIOR ELEVATIONS · **8 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+Batch 3: Architectural Details & Schedules (12 Sheets)
+------------------------------------------------------
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/15-a15_proof.png
+      :alt: Sheet 15-a15 — INTERIOR ELEVATIONS (8 viewports, 5 facts)
+
+      ``15-a15`` — INTERIOR ELEVATIONS · **8 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/16-a16_proof.png
+      :alt: Sheet 16-a16 — INTERIOR ELEVATIONS (8 viewports, 5 facts)
+
+      ``16-a16`` — INTERIOR ELEVATIONS · **8 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/17-a17_proof.png
+      :alt: Sheet 17-a17 — TYPICAL WALL SECTIONS (6 viewports, 5 facts)
+
+      ``17-a17`` — TYPICAL WALL SECTIONS · **6 viewports** (1 calibrated) · **5 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/18-a18_proof.png
+      :alt: Sheet 18-a18 — WALL SECTIONS & SKYLIGHT DETAILS (7 viewports, 11 facts)
+
+      ``18-a18`` — WALL SECTIONS & SKYLIGHT DETAILS · **7 viewports** (1 calibrated) · **3 vectors** · **11 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/19-a19_proof.png
+      :alt: Sheet 19-a19 — DOOR SCHEDULE & DETAILS (7 viewports, 5 facts)
+
+      ``19-a19`` — DOOR SCHEDULE & DETAILS · **7 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/20-a20_proof.png
+      :alt: Sheet 20-a20 — FINISH SCHEDULE & WALL DETAILS (5 viewports, 5 facts)
+
+      ``20-a20`` — FINISH SCHEDULE & WALL DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/21-a21_proof.png
+      :alt: Sheet 21-a21 — WINDOW DETAILS (5 viewports, 5 facts)
+
+      ``21-a21`` — WINDOW DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/22-a22_proof.png
+      :alt: Sheet 22-a22 — STAIRS NO. 1 & 2 (7 viewports, 5 facts)
+
+      ``22-a22`` — STAIRS NO. 1 & 2 · **7 viewports** (1 calibrated) · **4 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/23-a23_proof.png
+      :alt: Sheet 23-a23 — STAIRS NO. 3, 4, 5 & ELEVATOR (6 viewports, 5 facts)
+
+      ``23-a23`` — STAIRS NO. 3, 4, 5 & ELEVATOR · **6 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/24-a24_proof.png
+      :alt: Sheet 24-a24 — MILLWORK DETAILS (5 viewports, 5 facts)
+
+      ``24-a24`` — MILLWORK DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/27-a26_proof.png
+      :alt: Sheet 27-a26 — CONTROL COUNTER (5 viewports, 5 facts)
+
+      ``27-a26`` — CONTROL COUNTER · **5 viewports** (1 calibrated) · **2 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/28-a27_proof.png
+      :alt: Sheet 28-a27 — TOILET PLANS & ELEVATIONS / ENTRY CANOPY (6 viewports, 5 facts)
+
+      ``28-a27`` — TOILET PLANS & ELEVATIONS / ENTRY CANOPY · **6 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+Batch 4: Structural Details & Site Structures (13 Sheets)
+---------------------------------------------------------
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/37-s6_proof.png
+      :alt: Sheet 37-s6 — FOUNDATION DETAILS (8 viewports, 5 facts)
+
+      ``37-s6`` — FOUNDATION DETAILS · **8 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/38-s7_proof.png
+      :alt: Sheet 38-s7 — LEVEL TWO FRAMING DETAILS (5 viewports, 5 facts)
+
+      ``38-s7`` — LEVEL TWO FRAMING DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/39-s8_proof.png
+      :alt: Sheet 39-s8 — LEVEL THREE FRAMING DETAILS - I (5 viewports, 5 facts)
+
+      ``39-s8`` — LEVEL THREE FRAMING DETAILS - I · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/40-s9_proof.png
+      :alt: Sheet 40-s9 — LEVEL THREE FRAMING DETAILS - II (4 viewports, 5 facts)
+
+      ``40-s9`` — LEVEL THREE FRAMING DETAILS - II · **4 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/41-s10_proof.png
+      :alt: Sheet 41-s10 — LEVEL THREE FRAMING DETAILS - III (4 viewports, 5 facts)
+
+      ``41-s10`` — LEVEL THREE FRAMING DETAILS - III · **4 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/42-s11_proof.png
+      :alt: Sheet 42-s11 — WALL ELEVATIONS - I (4 viewports, 5 facts)
+
+      ``42-s11`` — WALL ELEVATIONS - I · **4 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/43-s12_proof.png
+      :alt: Sheet 43-s12 — WALL ELEVATIONS - II (4 viewports, 5 facts)
+
+      ``43-s12`` — WALL ELEVATIONS - II · **4 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/44-s13_proof.png
+      :alt: Sheet 44-s13 — STAIR DETAILS (5 viewports, 5 facts)
+
+      ``44-s13`` — STAIR DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/45-s14_proof.png
+      :alt: Sheet 45-s14 — H-COLUMN DETAILS (6 viewports, 5 facts)
+
+      ``45-s14`` — H-COLUMN DETAILS · **6 viewports** (1 calibrated) · **4 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/46-s15_proof.png
+      :alt: Sheet 46-s15 — COLUMN & MISCELLANEOUS DETAILS (6 viewports, 5 facts)
+
+      ``46-s15`` — COLUMN & MISCELLANEOUS DETAILS · **6 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+.. container:: ma-pair-grid
+
+   .. figure:: /_static/scriptorium/proofs/47-s16_proof.png
+      :alt: Sheet 47-s16 — STRUCTURAL STEEL DETAILS - I (5 viewports, 5 facts)
+
+      ``47-s16`` — STRUCTURAL STEEL DETAILS - I · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+
+   .. figure:: /_static/scriptorium/proofs/48-s17_proof.png
+      :alt: Sheet 48-s17 — STRUCTURAL STEEL DETAILS - II (5 viewports, 5 facts)
+
+      ``48-s17`` — STRUCTURAL STEEL DETAILS - II · **5 viewports** (1 calibrated) · **4 vectors** · **5 facts**
+
+.. figure:: /_static/scriptorium/proofs/49-s18_proof.png
+   :alt: Sheet 49-s18 — SITE STRUCTURES (4 viewports, 5 facts)
+   :align: center
+
+   ``49-s18`` — SITE STRUCTURES · **4 viewports** (1 calibrated) · **1 vectors** · **5 facts**

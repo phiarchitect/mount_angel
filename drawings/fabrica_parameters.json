@@ -1,0 +1,704 @@
+{
+  "schema_version": "1.0",
+  "source_manifest": "drawings/manifest.json",
+  "sheet_count": 47,
+  "parameter_count": 87,
+  "parameters": [
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "02-a2:PLAN/A2:F-A2-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 30.48,
+      "nominal_value": 100.0,
+      "unit": "ft",
+      "provenance": "03-a3:PLAN/A3:F-A3-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.WP10",
+      "value_m": 22.5552,
+      "nominal_value": 74.0,
+      "unit": "ft",
+      "provenance": "03-a3:PLAN/A3:F-A3-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP6",
+      "value_m": 27.25421,
+      "nominal_value": 89.4167,
+      "unit": "ft",
+      "provenance": "03-a3:PLAN/A3:F-A3-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L2_FT",
+      "value_m": 34.8996,
+      "nominal_value": 114.5,
+      "unit": "ft",
+      "provenance": "04-a4:PLAN/A4:F-A4-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.R_WELL_L2_WALL",
+      "value_m": 9.70279,
+      "nominal_value": 31.8333,
+      "unit": "ft",
+      "provenance": "04-a4:PLAN/A4:F-A4-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_GALLERY_RAIL",
+      "value_m": 6.7056,
+      "nominal_value": 22.0,
+      "unit": "ft",
+      "provenance": "04-a4:PLAN/A4:F-A4-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "04-a4:PLAN/A4:F-A4-PLAN-004",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L3_FT",
+      "value_m": 39.1668,
+      "nominal_value": 128.5,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.GRID_Y_1_ABS",
+      "value_m": 18.5928,
+      "nominal_value": 61.0,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_WELL_COL_RING",
+      "value_m": 9.7536,
+      "nominal_value": 32.0,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-004",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_MEZZ_OPENING",
+      "value_m": 13.4112,
+      "nominal_value": 44.0,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-005",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP3A_OFFSET_FT",
+      "value_m": 1.143,
+      "nominal_value": 3.75,
+      "unit": "ft",
+      "provenance": "05-a5:PLAN/A5:F-A5-PLAN-006",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.WP8",
+      "value_m": 17.47519,
+      "nominal_value": 57.3333,
+      "unit": "ft",
+      "provenance": "06-a6:PLAN/A6:F-A6-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.PAIR_COL_OFFSET_FT",
+      "value_m": 1.62559,
+      "nominal_value": 5.3333,
+      "unit": "ft",
+      "provenance": "06-a6:PLAN/A6:F-A6-PLAN-002",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.WP7",
+      "value_m": 0.42227,
+      "nominal_value": 1.3854,
+      "unit": "ft",
+      "provenance": "06-a6:PLAN/A6:F-A6-PLAN-004",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.R_SCOOP_RIDGE",
+      "value_m": 10.5918,
+      "nominal_value": 34.75,
+      "unit": "ft",
+      "provenance": "07-a7:PLAN/A7:F-A7-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_SCOOP_COPPER_IN",
+      "value_m": 7.36601,
+      "nominal_value": 24.1667,
+      "unit": "ft",
+      "provenance": "07-a7:PLAN/A7:F-A7-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_SCOOP_CURB_TOE",
+      "value_m": 11.6205,
+      "nominal_value": 38.125,
+      "unit": "ft",
+      "provenance": "07-a7:PLAN/A7:F-A7-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP6",
+      "value_m": 27.25421,
+      "nominal_value": 89.4167,
+      "unit": "ft",
+      "provenance": "08-a8:PLAN/A8:F-A8-RCP-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_MEZZ_OPENING",
+      "value_m": 13.4112,
+      "nominal_value": 44.0,
+      "unit": "ft",
+      "provenance": "09-a9:PLAN/A9:F-A9-RCP-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_FAN_CEIL_FT",
+      "value_m": 42.62119,
+      "nominal_value": 139.8333,
+      "unit": "ft",
+      "provenance": "10-a10:PLAN/A10:F-A10-RCP-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.R_GALLERY_RAIL",
+      "value_m": 6.7056,
+      "nominal_value": 22.0,
+      "unit": "ft",
+      "provenance": "10-a10:PLAN/A10:F-A10-DET12-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "roof_and_skylights",
+      "value_m": 1.24459,
+      "nominal_value": 4.0833,
+      "unit": "ft",
+      "provenance": "10-a10:4/A10:F-A10-DET4-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
+      "value_m": 3.75919,
+      "nominal_value": 12.3333,
+      "unit": "ft",
+      "provenance": "10-a10:PLAN/A10:F-A10-RCP-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "11-a11:EAST/A11:F-A11-EAST-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.GRID_Y_1_ABS",
+      "value_m": 45.84701,
+      "nominal_value": 150.4167,
+      "unit": "ft",
+      "provenance": "11-a11:EAST/A11:F-A11-EAST-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_SCOOP_RIDGE_FT",
+      "value_m": 6.1722,
+      "nominal_value": 20.25,
+      "unit": "ft",
+      "provenance": "11-a11:WEST/A11:F-A11-WEST-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "12-a12:SOUTH/A12:F-A12-SOUTH-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP10",
+      "value_m": 68.8086,
+      "nominal_value": 225.75,
+      "unit": "ft",
+      "provenance": "12-a12:NORTH/A12:F-A12-NORTH-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "12-a12:NORTH/A12:F-A12-NORTH-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 10.9728,
+      "nominal_value": 36.0,
+      "unit": "ft",
+      "provenance": "12-a12:1_2_3/A12:F-A12-DET1-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_AA/A13:F-A13-AA-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_SCOOP_RIDGE_FT",
+      "value_m": 6.1722,
+      "nominal_value": 20.25,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_AA/A13:F-A13-AA-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_REF_GALLERY_FT",
+      "value_m": 1.62559,
+      "nominal_value": 5.3333,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_AA/A13:F-A13-AA-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_FAN_CEIL_FT",
+      "value_m": 3.45439,
+      "nominal_value": 11.3333,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_AA/A13:F-A13-AA-004",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_BB/A13:F-A13-BB-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_LOBBY_FT",
+      "value_m": 0.40639,
+      "nominal_value": 1.3333,
+      "unit": "ft",
+      "provenance": "13-a13:SEC_BB/A13:F-A13-BB-002",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "level3_reading_room",
+      "value_m": 1.524,
+      "nominal_value": 5.0,
+      "unit": "ft",
+      "provenance": "13-a13:9/A13:F-A13-DET9-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_LOBBY_FT",
+      "value_m": 0.40639,
+      "nominal_value": 1.3333,
+      "unit": "ft",
+      "provenance": "15-a15:ROW4_CORRIDOR_306/A15:F-A15-CORR-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "17-a17:1/A17:F-A17-1-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_FAN_PARAPET_N_FT",
+      "value_m": 5.47052,
+      "nominal_value": 17.9479,
+      "unit": "ft",
+      "provenance": "17-a17:1/A17:F-A17-1-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_SOUTH_PARAPET_FT",
+      "value_m": 4.572,
+      "nominal_value": 15.0,
+      "unit": "ft",
+      "provenance": "17-a17:4/A17:F-A17-4-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_AUDITORIUM_PARAPET_FT",
+      "value_m": 5.87694,
+      "nominal_value": 19.2813,
+      "unit": "ft",
+      "provenance": "17-a17:5/A17:F-A17-5-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
+      "value_m": 3.75919,
+      "nominal_value": 12.3333,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_VAULT_RADIUS_FT",
+      "value_m": 2.23519,
+      "nominal_value": 7.3333,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-002",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_BACK_RUN_FT",
+      "value_m": 3.22579,
+      "nominal_value": 10.5833,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-003",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_NORTH_RUN_FT",
+      "value_m": 1.95581,
+      "nominal_value": 6.4167,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-004",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_FAN_CEIL_FT",
+      "value_m": 3.45439,
+      "nominal_value": 11.3333,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-005",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_SCOOP_RIDGE_INT_FT",
+      "value_m": 5.99441,
+      "nominal_value": 19.6667,
+      "unit": "ft",
+      "provenance": "18-a18:4/A18:F-A18-4-006",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "22-a22:STAIR1_SECT/A22:F-A22-S1-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "lower_levels",
+      "value_m": 2.12089,
+      "nominal_value": 6.9583,
+      "unit": "ft",
+      "provenance": "23-a23:ELEVATOR/A23:F-A23-ELEV-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "level3_reading_room",
+      "value_m": 2.79401,
+      "nominal_value": 9.1667,
+      "unit": "ft",
+      "provenance": "27-a26:PLAN/A26:F-A26-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "level3_reading_room",
+      "value_m": 1.39699,
+      "nominal_value": 4.5833,
+      "unit": "ft",
+      "provenance": "27-a26:PLAN/A26:F-A26-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 5.1816,
+      "nominal_value": 17.0,
+      "unit": "ft",
+      "provenance": "28-a27:CANOPY_RCP/A27:F-A27-CANOPY-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_CANOPY_FT",
+      "value_m": 3.30199,
+      "nominal_value": 10.8333,
+      "unit": "ft",
+      "provenance": "28-a27:CANOPY_SILL_COL/A27:F-A27-CANOPY-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP6",
+      "value_m": 27.25421,
+      "nominal_value": 89.4167,
+      "unit": "ft",
+      "provenance": "29-f1:PLAN/F1:F-F1-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "lower_levels",
+      "value_m": 0.9144,
+      "nominal_value": 3.0,
+      "unit": "ft",
+      "provenance": "29-f1:PLAN/F1:F-F1-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "30-f2:PLAN/F2:F-F2-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.WP6",
+      "value_m": 27.25421,
+      "nominal_value": 89.4167,
+      "unit": "ft",
+      "provenance": "31-f3:PLAN/F3:F-F3-PLAN-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 141.326616,
+      "nominal_value": 463.67,
+      "unit": "ft",
+      "provenance": "32-s1:GENERAL_NOTES/S1:F-S1-NOTES-003",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 30.48,
+      "nominal_value": 100.0,
+      "unit": "ft",
+      "provenance": "33-s2:PLAN/S2:F-S2-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.WP6",
+      "value_m": 27.25421,
+      "nominal_value": 89.4167,
+      "unit": "ft",
+      "provenance": "33-s2:PLAN/S2:F-S2-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L2_FT",
+      "value_m": 34.8996,
+      "nominal_value": 114.5,
+      "unit": "ft",
+      "provenance": "34-s3:PLAN/S3:F-S3-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "value_m": 58.47079,
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "provenance": "34-s3:PLAN/S3:F-S3-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_REF_GALLERY_FT",
+      "value_m": 0.3048,
+      "nominal_value": 1.0,
+      "unit": "ft",
+      "provenance": "34-s3:PLAN/S3:F-S3-PLAN-005",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L3_FT",
+      "value_m": 39.1668,
+      "nominal_value": 128.5,
+      "unit": "ft",
+      "provenance": "35-s4:PLAN/S4:F-S4-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.GRID_Y_1_ABS",
+      "value_m": 18.5928,
+      "nominal_value": 61.0,
+      "unit": "ft",
+      "provenance": "35-s4:PLAN/S4:F-S4-PLAN-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.R_MEZZ_OPENING",
+      "value_m": 13.4112,
+      "nominal_value": 44.0,
+      "unit": "ft",
+      "provenance": "35-s4:PLAN/S4:F-S4-PLAN-003",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_HEADER_BEAM_TOP_FT",
+      "value_m": 43.82454,
+      "nominal_value": 143.7813,
+      "unit": "ft",
+      "provenance": "36-s5:PLAN/S5:F-S5-PLAN-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
+      "value_m": 3.75919,
+      "nominal_value": 12.3333,
+      "unit": "ft",
+      "provenance": "36-s5:PLAN/S5:F-S5-PLAN-004",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_L2_FT",
+      "value_m": 34.8996,
+      "nominal_value": 114.5,
+      "unit": "ft",
+      "provenance": "38-s7:BM2_31_TO_SECT_V/S7:F-S7-TBEAM-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_LOBBY_FT",
+      "value_m": 0.40639,
+      "nominal_value": 1.3333,
+      "unit": "ft",
+      "provenance": "39-s8:G3_12/S8:F-S8-G3-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "level3_reading_room",
+      "value_m": 0.762,
+      "nominal_value": 2.5,
+      "unit": "ft",
+      "provenance": "39-s8:G3_4_TO_3_5/S8:F-S8-DEPTH-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_L3_FT",
+      "value_m": 39.1668,
+      "nominal_value": 128.5,
+      "unit": "ft",
+      "provenance": "40-s9:BM3_1_TO_3_21/S9:F-S9-DAT-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_L3_FT",
+      "value_m": 39.1668,
+      "nominal_value": 128.5,
+      "unit": "ft",
+      "provenance": "41-s10:BM3_49_TO_3_76/S10:F-S10-DAT-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_HEADER_BEAM_TOP_FT",
+      "value_m": 43.82454,
+      "nominal_value": 143.7813,
+      "unit": "ft",
+      "provenance": "43-s12:WALLS_A_TO_D/S12:F-S12-ELEV-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_L1_FT",
+      "value_m": 8.6868,
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "provenance": "45-s14:F/S14:F-S14-HCOL-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 2.4384,
+      "nominal_value": 8.0,
+      "unit": "ft",
+      "provenance": "45-s14:HCOL_C_WP67/S14:F-S14-L2H-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 0.4572,
+      "nominal_value": 1.5,
+      "unit": "ft",
+      "provenance": "45-s14:HCOL_C_WP67/S14:F-S14-L1H-001",
+      "verification": "verified_ink"
+    },
+    {
+      "name": "AaltoGeometry.Z_REF_GALLERY_FT",
+      "value_m": 0.3048,
+      "nominal_value": 1.0,
+      "unit": "ft",
+      "provenance": "46-s15:MEZZ_N1_N2/S15:F-S15-MEZZ-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
+      "value_m": 3.75919,
+      "nominal_value": 12.3333,
+      "unit": "ft",
+      "provenance": "48-s17:D/S17:F-S17-DS17-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_SCOOP_RIDGE_INT_FT",
+      "value_m": 2.53999,
+      "nominal_value": 8.3333,
+      "unit": "ft",
+      "provenance": "48-s17:D/S17:F-S17-DS17-002",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "AaltoGeometry.Z_FAN_ROOF_HIGH_FT",
+      "value_m": 5.05459,
+      "nominal_value": 16.5833,
+      "unit": "ft",
+      "provenance": "48-s17:G/S17:F-S17-G-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 5.1816,
+      "nominal_value": 17.0,
+      "unit": "ft",
+      "provenance": "49-s18:A1_B1_CANOPY/S18:F-S18-CANOPY-001",
+      "verification": "cross_checked"
+    },
+    {
+      "name": "envelope_and_south_wing",
+      "value_m": 5.0292,
+      "nominal_value": 16.5,
+      "unit": "ft",
+      "provenance": "49-s18:A1_B1_CANOPY/S18:F-S18-CANOPY-002",
+      "verification": "cross_checked"
+    }
+  ]
+}

@@ -50,6 +50,37 @@ BATCH_2_IDS: tuple[str, ...] = (
     "14-a14",
 )
 
+BATCH_3_IDS: tuple[str, ...] = (
+    "15-a15",
+    "16-a16",
+    "17-a17",
+    "18-a18",
+    "19-a19",
+    "20-a20",
+    "21-a21",
+    "22-a22",
+    "23-a23",
+    "24-a24",
+    "27-a26",
+    "28-a27",
+)
+
+BATCH_4_IDS: tuple[str, ...] = (
+    "37-s6",
+    "38-s7",
+    "39-s8",
+    "40-s9",
+    "41-s10",
+    "42-s11",
+    "43-s12",
+    "44-s13",
+    "45-s14",
+    "46-s15",
+    "47-s16",
+    "48-s17",
+    "49-s18",
+)
+
 
 def test_arch_scale_parsing_and_prediction() -> None:
     """Standard imperial, engineering, full-size, and N.T.S. scales parse deterministically."""
@@ -90,38 +121,48 @@ def test_manifest_covers_all_47_sheets() -> None:
         assert entry["fact_count"] >= 8
 
 
-def test_batch_1_complete_in_manifest() -> None:
-    """All 18 Batch 1 plan sheets are captured, segmented, and linked in manifest.json."""
+def _assert_batch_complete(
+    batch_num: int,
+    sheet_ids: tuple[str, ...],
+    min_details: int,
+    min_facts: int,
+) -> None:
+    """Assert that every sheet in a Scriptorium batch is captured and linked in manifest.json."""
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     by_id = {s["sheet_id"]: s for s in manifest["sheets"]}
-
-    for sid in BATCH_1_IDS:
-        assert sid in by_id, f"Missing Batch 1 sheet {sid} in manifest"
+    for sid in sheet_ids:
+        assert sid in by_id, f"Missing Batch {batch_num} sheet {sid} in manifest"
         entry = by_id[sid]
-        assert entry["batch"] == 1
+        assert entry["batch"] == batch_num
         assert entry["sheet_file"] == f"drawings/sheets/{sid}.json"
-        assert entry["detail_count"] >= 1
-        assert entry["fact_count"] >= 5
+        assert entry["detail_count"] >= min_details
+        assert entry["fact_count"] >= min_facts
+
+
+def test_batch_1_complete_in_manifest() -> None:
+    """All 18 Batch 1 plan sheets are captured, segmented, and linked in manifest.json."""
+    _assert_batch_complete(1, BATCH_1_IDS, min_details=1, min_facts=5)
 
 
 def test_batch_2_complete_in_manifest() -> None:
     """All 4 Batch 2 elevation/section sheets are captured and linked in manifest.json."""
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    by_id = {s["sheet_id"]: s for s in manifest["sheets"]}
+    _assert_batch_complete(2, BATCH_2_IDS, min_details=4, min_facts=5)
 
-    for sid in BATCH_2_IDS:
-        assert sid in by_id, f"Missing Batch 2 sheet {sid} in manifest"
-        entry = by_id[sid]
-        assert entry["batch"] == 2
-        assert entry["sheet_file"] == f"drawings/sheets/{sid}.json"
-        assert entry["detail_count"] >= 4
-        assert entry["fact_count"] >= 5
+
+def test_batch_3_complete_in_manifest() -> None:
+    """All 12 Batch 3 architectural detail sheets are captured and linked in manifest.json."""
+    _assert_batch_complete(3, BATCH_3_IDS, min_details=2, min_facts=5)
+
+
+def test_batch_4_complete_in_manifest() -> None:
+    """All 13 Batch 4 structural detail sheets are captured and linked in manifest.json."""
+    _assert_batch_complete(4, BATCH_4_IDS, min_details=1, min_facts=5)
 
 
 def test_all_captured_sheets_validate_and_render_svg() -> None:
-    """Every captured sheet JSON validates cleanly and has matching SVG and PNG proof artifacts."""
+    """All 47 captured sheet JSONs validate cleanly and have matching SVG and PNG proof artifacts."""
     sheet_files = sorted(SHEETS_DIR.glob("*.json"))
-    assert len(sheet_files) >= 23
+    assert len(sheet_files) == 47
 
     for sheet_path in sheet_files:
         sid = sheet_path.stem
@@ -172,3 +213,34 @@ def test_export_fabrica_parameters_si_conversion() -> None:
     scoop = by_name["AaltoGeometry.SCOOP_OPENING_WIDTH_FT"]
     assert abs(scoop["value_m"] - 12.3333 * 0.3048) < 1e-4
     assert scoop["provenance"] == "18-a18:4/A18:F-A18-4-001"
+
+
+def test_audit_report_and_fabrica_export() -> None:
+    """Milestone 5 audit, SI fabrica export, and Sphinx Scriptorium gallery are complete."""
+    audit_path = REPO_ROOT / "drawings" / "audit_report.json"
+    params_path = REPO_ROOT / "drawings" / "fabrica_parameters.json"
+    gallery_rst = REPO_ROOT / "docsrc" / "gallery" / "scriptorium.rst"
+    static_proofs_dir = REPO_ROOT / "docsrc" / "_static" / "scriptorium" / "proofs"
+
+    assert audit_path.exists()
+    assert params_path.exists()
+    assert gallery_rst.exists()
+
+    report = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert report["total_sheets"] == 47
+    assert report["validation_errors"] == []
+    assert report["invalid_fabrica_materials"] == []
+    assert report["aalto_geometry_audit"]["discrepancies"] == 0
+    assert len(report["model_reconciliation_queue"]) >= 4
+
+    params_doc = json.loads(params_path.read_text(encoding="utf-8"))
+    assert params_doc["sheet_count"] == 47
+    assert params_doc["parameter_count"] > 0
+    for param in params_doc["parameters"]:
+        assert isinstance(param["value_m"], (int, float))
+
+    copied_proofs = sorted(static_proofs_dir.glob("*_proof.png"))
+    assert len(copied_proofs) == 47
+    rst_text = gallery_rst.read_text(encoding="utf-8")
+    for sid in BATCH_1_IDS + BATCH_2_IDS + BATCH_3_IDS + BATCH_4_IDS:
+        assert f"{sid}_proof.png" in rst_text
