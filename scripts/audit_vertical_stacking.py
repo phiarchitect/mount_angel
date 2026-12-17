@@ -307,11 +307,16 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "north-bay-4",
         {"05-a5": ("-north-bay-4",), "04-a4": ("-north-bay-4",)},
     )
-    check_xy_group(
-        "north_h_columns",
-        "h-col-3-wp89",
-        {"06-a6": ("-h-col-3",), "05-a5": ("-h-col-3",), "10-a10": ("-h-col-3",)},
-    )
+    for h_idx, h_label in (
+        (1, "h-col-1-wp5"),
+        (2, "h-col-2-wp67"),
+        (3, "h-col-3-wp89"),
+    ):
+        check_xy_group(
+            "north_h_columns",
+            h_label,
+            {"06-a6": (f"-h-col-{h_idx}",), "05-a5": (f"-h-col-{h_idx}",), "10-a10": (f"-h-col-{h_idx}",)},
+        )
 
     # Floor Plan <-> Reflected Ceiling Plan (RCP) Overhead Coordination
     for suf in (

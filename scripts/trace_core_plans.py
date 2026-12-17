@@ -93,22 +93,30 @@ def _l1_north_bay_segments() -> tuple[
     list[tuple[tuple[float, float], tuple[float, float]]],
     list[tuple[tuple[float, float], tuple[float, float]]],
 ]:
-    """Compute canonical Level 1 stepped-back north concrete face (5.2' inward of L3 brick bays) & 3 H-col pockets."""
+    """Compute canonical Level 1 stepped-back north concrete face joined flush to Level 1 H-column U-channels."""
     bays = get_faceted_curtain_bays_ft()
-    bay_segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    for idx, (p0, p1) in enumerate(bays):
+    uB, uC, uD = get_h_pier_polygons_ft(level=1)
+
+    def _bay_offset_end(p0: tuple[float, float], p1: tuple[float, float], pt: tuple[float, float], at_start: bool) -> tuple[float, float]:
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy)
         ux, uy = dx / L, dy / L
         nx_in, ny_in = uy, -ux
-        q0 = (p0[0] + nx_in * 5.2, p0[1] + ny_in * 5.2)
-        q1 = (p1[0] + nx_in * 5.2, p1[1] + ny_in * 5.2)
-        if idx == 0:
-            q0 = (q0[0] - ux * 0.5, q0[1] - uy * 0.5)
-        bay_segs.append((q0, q1))
+        d = (pt[0] - p0[0]) * nx_in + (pt[1] - p0[1]) * ny_in
+        if at_start:
+            return (p0[0] + nx_in * d - ux * 0.5, p0[1] + ny_in * d - uy * 0.5)
+        return (p1[0] + nx_in * d, p1[1] + ny_in * d)
 
+    bay_segs: list[tuple[tuple[float, float], tuple[float, float]]] = [
+        (_bay_offset_end(*bays[0], uB[0], at_start=True), uB[0]),
+        (uB[1], uC[0]),
+        (uC[1], uD[0]),
+        (uD[1], _bay_offset_end(*bays[3], uD[1], at_start=False)),
+    ]
     pockets: list[tuple[tuple[float, float], tuple[float, float]]] = [
-        (bay_segs[i][1], bay_segs[i + 1][0]) for i in range(3)
+        (uB[0], uB[1]),
+        (uC[0], uC[1]),
+        (uD[0], uD[1]),
     ]
     return bay_segs, pockets
 
@@ -820,6 +828,7 @@ def build_04_a4(record: dict[str, Any]) -> None:
     # 1. North Faceted Fan Level 2 H-Columns (recessed concrete pockets + brick pilasters)
     for idx, poly in enumerate(get_h_pier_polygons_ft(level=2), start=1):
         tb.wall_poly(f"h-col-{idx}", poly, f"H-Column Pier #{idx} (Level 2 recessed sash)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+        tb.part_seg(f"h-col-chase-{idx}", poly[10], poly[7], 0.5, f"H-Column Pier #{idx} inner chase drywall partition")
 
     bays = get_faceted_curtain_bays_ft()
     for b_idx, (p0, p1) in enumerate(bays, start=1):
@@ -1188,9 +1197,9 @@ def build_08_a8(record: dict[str, Any]) -> None:
 def build_45_s14(record: dict[str, Any]) -> None:
     """Calibrate and trace 1/4\"=1'-0\" H-Column details HCOL_B/C/D on Sheet 45-s14."""
     detail_specs = [
-        ("HCOL_B_WP5/S14", 0, "b", G.WP5, "WP5", G.RAY_B_DEG, [276.8, 152.4], 6.655, 0.35, -20.15, -40.3),
-        ("HCOL_C_WP67/S14", 1, "c", G.WP6, "WP6", G.RAY_C_DEG, [485.0, 142.2], 6.647, -0.68, -20.15, -40.3),
-        ("HCOL_D_WP89/S14", 2, "d", G.WP8, "WP8", G.RAY_D_DEG, [693.1, 141.0], 6.45, -0.10, -20.75, -41.5),
+        ("HCOL_B_WP5/S14", 0, "b", G.WP5, "WP5", G.RAY_B_DEG, [276.8, 152.4], 6.655, -0.35, -20.25, -40.20),
+        ("HCOL_C_WP67/S14", 1, "c", G.WP6, "WP6", G.RAY_C_DEG, [484.8, 142.2], 6.647, -0.35, -20.90, -40.65),
+        ("HCOL_D_WP89/S14", 2, "d", G.WP8, "WP8", G.RAY_D_DEG, [693.1, 143.0], 6.45, -0.45, -21.00, -41.75),
     ]
     det_by_id = {d["detail_id"]: d for d in record["details"]}
     new_prims: list[dict[str, Any]] = [
