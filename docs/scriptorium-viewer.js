@@ -45,6 +45,12 @@
       color: "#dc2626",
       kinds: ["section_cut"],
     },
+    {
+      id: "overhead",
+      label: "Overhead / RCP",
+      color: "#6366f1",
+      kinds: ["overhead_line"],
+    },
   ];
 
   const KIND_TO_GROUP = {};
@@ -237,6 +243,9 @@
     }
     if (kind === "construction_arc") {
       return { stroke: "#0ea5e9", fill: "#0ea5e9", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: false };
+    }
+    if (kind === "overhead_line") {
+      return { stroke: "#6366f1", fill: "#6366f1", widthMul: 0.95, dash: "4,3", fillOp: 0, bubble: false };
     }
     if (kind === "section_cut") {
       return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.45, dash: "8,4,2,4", fillOp: 0, bubble: true };

@@ -579,6 +579,15 @@ def resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]:
             "fill_opacity": 0.0,
             "bubble": False,
         }
+    if kind == "overhead_line":
+        return {
+            "stroke": "#6366f1",
+            "fill": "#6366f1",
+            "stroke_width": 1.15,
+            "dasharray": "4,3",
+            "fill_opacity": 0.0,
+            "bubble": False,
+        }
     if kind == "section_cut":
         return {
             "stroke": "#dc2626",

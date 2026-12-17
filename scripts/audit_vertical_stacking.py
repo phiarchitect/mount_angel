@@ -23,6 +23,9 @@ SHEET_COLORS: dict[str, tuple[int, int, int, int]] = {
     "04-a4": (217, 119, 6, 195),    # Amber (Level 2)
     "05-a5": (220, 38, 38, 210),    # Crimson (Level 3)
     "06-a6": (22, 163, 74, 215),    # Green (Double-scale Basic Plan Layout)
+    "08-a8": (99, 102, 241, 140),   # Indigo (L1 RCP)
+    "09-a9": (245, 158, 11, 140),   # Amber-Gold (L2 RCP)
+    "10-a10": (13, 148, 136, 150),  # Teal (L3 RCP)
 }
 
 
@@ -169,7 +172,51 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     )
 
     for flt in ("stair-well-w1", "stair-well-w2", "stair-well-e1", "stair-well-e2"):
-        check_xy_group("switchback_stairs", flt, {sid: (f"-{flt}",) for sid in all_4})
+        check_xy_group("switchback_stairs", flt, {sid: (f"-{flt}",) for sid in ("04-a4", "03-a3")})
+
+    for wall_slug in (
+        "sw2-w-nw",
+        "sw2-w-ne",
+        "sw2-w-mid",
+        "sw2-w-s",
+        "sw2-e-nw",
+        "sw2-e-ne",
+        "sw2-e-mid",
+        "sw2-e-s",
+    ):
+        check_xy_group("switchback_stair_walls", wall_slug, {sid: (f"-{wall_slug}",) for sid in ("06-a6", "04-a4", "03-a3")})
+
+    # Level 1 stepped north concrete outer face ("Outside face of concrete at Level 1") across 06-a6 & 03-a3
+    for b_idx in range(1, 4):
+        p_a6 = _find_by_suffixes(records["06-a6"]["primitives"], (f"-l1-north-ref-{b_idx}",))
+        p_a3 = _find_by_suffixes(records["03-a3"]["primitives"], (f"-l1-north-seg-{b_idx}",))
+        if p_a6 is None or p_a3 is None:
+            checks.append({
+                "group": "l1_north_wall",
+                "item": f"l1-north-bay-{b_idx}",
+                "mode": "xy",
+                "sheets": ["06-a6", "03-a3"],
+                "max_drift_ft": None,
+                "status": "missing",
+                "detail": f"Missing Level 1 north bay #{b_idx}",
+            })
+        else:
+            c_a6 = _centroid(p_a6["points_ft"])
+            # thick_wall_poly(offset_ratio=-0.5) places the outer face on vertices [2], [3]
+            pts3 = p_a3["points_ft"]
+            c_a3 = _centroid([pts3[3], pts3[2]])
+            drift = math.hypot(c_a6[0] - c_a3[0], c_a6[1] - c_a3[1])
+            checks.append({
+                "group": "l1_north_wall",
+                "item": f"l1-north-bay-{b_idx}",
+                "mode": "xy",
+                "centroids_ft": {
+                    "06-a6": [round(c_a6[0], 4), round(c_a6[1], 4)],
+                    "03-a3": [round(c_a3[0], 4), round(c_a3[1], 4)],
+                },
+                "max_drift_ft": round(drift, 5),
+                "status": "ok" if drift <= 0.01 else "drift",
+            })
 
     check_axis_group(
         "x",
@@ -260,6 +307,42 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "north-bay-4",
         {"05-a5": ("-north-bay-4",), "04-a4": ("-north-bay-4",)},
     )
+    check_xy_group(
+        "north_h_columns",
+        "h-col-3-wp89",
+        {"06-a6": ("-h-col-3",), "05-a5": ("-h-col-3",), "10-a10": ("-h-col-3",)},
+    )
+
+    # Floor Plan <-> Reflected Ceiling Plan (RCP) Overhead Coordination
+    for suf in (
+        "ovhd-scoop-inner",
+        "ovhd-scoop-outer",
+        "ovhd-hdr-b",
+        "ovhd-hdr-c",
+        "ovhd-hdr-d",
+        "ovhd-oculus-01",
+        "ovhd-oculus-07",
+        "ovhd-oculus-13",
+    ):
+        check_xy_group("rcp_l3_overhead", suf, {"05-a5": (f"-{suf}",), "10-a10": (f"-{suf}",)})
+
+    for suf in (
+        "ovhd-well-31",
+        "ovhd-well-44",
+        "ovhd-girder-b",
+        "ovhd-girder-c",
+        "ovhd-girder-d",
+    ):
+        check_xy_group("rcp_l2_overhead", suf, {"04-a4": (f"-{suf}",), "09-a9": (f"-{suf}",)})
+
+    for suf in (
+        "l1-above-west",
+        "l1-above-south",
+        "ovhd-girder-b",
+        "ovhd-girder-c",
+        "ovhd-girder-d",
+    ):
+        check_xy_group("rcp_l1_overhead", suf, {"03-a3": (f"-{suf}",), "08-a8": (f"-{suf}",)})
 
     failures = [c for c in checks if c["status"] != "ok"]
     drifts = [float(c["max_drift_ft"]) for c in checks if c["max_drift_ft"] is not None]
@@ -306,6 +389,7 @@ def render_composite_png(records: dict[str, dict[str, Any]], report: dict[str, A
         "interior_partition",
         "regulating_ray",
         "working_point",
+        "overhead_line",
     }
     for sid in ("03-a3", "04-a4", "05-a5", "06-a6"):
         col = SHEET_COLORS[sid]
@@ -359,7 +443,7 @@ def render_composite_png(records: dict[str, dict[str, Any]], report: dict[str, A
 def main() -> int:
     records = {
         sid: json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
-        for sid in ("03-a3", "04-a4", "05-a5", "06-a6")
+        for sid in ("03-a3", "04-a4", "05-a5", "06-a6", "08-a8", "09-a9", "10-a10")
     }
     report = compute_stack_checks(records)
     REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

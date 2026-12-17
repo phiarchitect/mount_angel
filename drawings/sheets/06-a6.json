@@ -21,14 +21,14 @@
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 6.7271,
-      "px_per_ft_y": 6.7271,
+      "px_per_ft_x": 6.748,
+      "px_per_ft_y": 6.706,
       "scale_source": "calibrated",
       "origin_px": [
-        692.86,
-        693.37
+        693.7,
+        693.6
       ],
-      "rot_deg": 0.321,
+      "rot_deg": 0.24,
       "anchor": {
         "plane": "XY",
         "elevation_ft": 0.0,
@@ -556,44 +556,44 @@
           89.3132856582188
         ],
         [
-          37.06472581348803,
-          86.44908252680632
+          37.322557720930924,
+          87.06470056967756
         ],
         [
-          44.11337718783025,
-          83.09226905775799
+          44.41381654443075,
+          83.68759594823446
         ],
         [
-          46.258777625418965,
-          87.05253009856489
+          46.238657690022904,
+          87.05777459966181
         ],
         [
-          47.04773945284469,
-          86.84687778965251
+          47.0275797376388,
+          86.85213265983126
         ],
         [
-          43.47528234590987,
-          80.25236869350965
+          43.45647335347481,
+          80.25689201274466
         ],
         [
-          42.59601446642415,
-          80.72869630776763
+          42.57710793386327,
+          80.73303953063319
         ],
         [
-          43.52755240524753,
-          82.448251008382
+          43.82814827849486,
+          83.04350336017579
         ],
         [
-          36.930744009571086,
-          85.58988110175633
+          37.18857591701397,
+          86.20549914462755
         ],
         [
-          34.907324268266066,
-          80.75861830963999
+          35.100477025418265,
+          81.21980375217315
         ],
         [
-          33.98495338319975,
-          81.14492382394438
+          34.17810614035195,
+          81.60610926647755
         ]
       ],
       "closed": true,
@@ -635,7 +635,29 @@
       "label": null
     },
     {
-      "id": "a6-017-bay-wall-2",
+      "id": "a6-017-bay-conc-1",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -88.562,
+          13.544
+        ],
+        [
+          -65.341,
+          55.065
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Bay #1 Face of Concrete at Levels 2 & 3",
+      "label": null
+    },
+    {
+      "id": "a6-018-bay-wall-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -665,7 +687,29 @@
       "label": null
     },
     {
-      "id": "a6-018-bay-wall-3",
+      "id": "a6-019-bay-conc-2",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -58.887,
+          61.581
+        ],
+        [
+          -18.87,
+          86.233
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Bay #2 Face of Concrete at Levels 2 & 3",
+      "label": null
+    },
+    {
+      "id": "a6-020-bay-wall-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -695,553 +739,47 @@
       "label": null
     },
     {
-      "id": "a6-019-curtain-line-1",
+      "id": "a6-021-bay-conc-3",
       "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
+      "kind": "datum_line",
       "points_ft": [
         [
-          -88.161,
-          14.466
+          -9.596,
+          87.618
         ],
         [
-          -65.916,
-          54.241
+          37.41,
+          88.743
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Bay #3 Face of Concrete at Levels 2 & 3",
       "label": null
     },
     {
-      "id": "a6-020-curtain-line-2",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -87.681,
-          14.197
-        ],
-        [
-          -65.436,
-          53.972
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-021-curtain-line-3",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -84.983,
-          20.148
-        ],
-        [
-          -84.503,
-          19.879
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-022-curtain-line-4",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -81.805,
-          25.83
-        ],
-        [
-          -81.325,
-          25.561
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-023-curtain-line-5",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -78.627,
-          31.512
-        ],
-        [
-          -78.147,
-          31.244
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-024-curtain-line-6",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -75.449,
-          37.194
-        ],
-        [
-          -74.969,
-          36.926
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-025-curtain-line-7",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -72.272,
-          42.876
-        ],
-        [
-          -71.792,
-          42.608
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-026-curtain-line-8",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -69.094,
-          48.559
-        ],
-        [
-          -68.614,
-          48.29
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-027-curtain-line-9",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -58.088,
-          62.19
-        ],
-        [
-          -19.774,
-          85.793
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-028-curtain-line-10",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -57.799,
-          61.722
-        ],
-        [
-          -19.485,
-          85.325
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-029-curtain-line-11",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -52.614,
-          65.562
-        ],
-        [
-          -52.326,
-          65.094
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-030-curtain-line-12",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -47.141,
-          68.934
-        ],
-        [
-          -46.852,
-          68.466
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-031-curtain-line-13",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -41.667,
-          72.306
-        ],
-        [
-          -41.379,
-          71.838
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-032-curtain-line-14",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -36.194,
-          75.678
-        ],
-        [
-          -35.905,
-          75.21
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-033-curtain-line-15",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -30.72,
-          79.05
-        ],
-        [
-          -30.432,
-          78.581
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-034-curtain-line-16",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -25.247,
-          82.422
-        ],
-        [
-          -24.959,
-          81.953
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-035-curtain-line-17",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -8.599,
-          87.741
-        ],
-        [
-          36.408,
-          88.819
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-036-curtain-line-18",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -8.586,
-          87.192
-        ],
-        [
-          36.422,
-          88.269
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-037-curtain-line-19",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          -2.169,
-          87.895
-        ],
-        [
-          -2.156,
-          87.345
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-038-curtain-line-20",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          4.26,
-          88.049
-        ],
-        [
-          4.274,
-          87.499
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-039-curtain-line-21",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          10.69,
-          88.203
-        ],
-        [
-          10.703,
-          87.653
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-040-curtain-line-22",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          17.12,
-          88.357
-        ],
-        [
-          17.133,
-          87.807
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-041-curtain-line-23",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          23.549,
-          88.511
-        ],
-        [
-          23.562,
-          87.961
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-042-curtain-line-24",
-      "detail_id": "PLAN/A6",
-      "kind": "curtain_glazing",
-      "points_ft": [
-        [
-          29.979,
-          88.665
-        ],
-        [
-          29.992,
-          88.115
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "L-GLAZ",
-      "notes": "Bay window frame & mullions",
-      "label": null
-    },
-    {
-      "id": "a6-043-bay-wall-4-stub",
+      "id": "a6-022-bay-wall-4-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          42.297,
-          88.461
+          46.776,
+          85.887
         ],
         [
-          55.714,
-          84.444
+          55.748,
+          83.548
         ],
         [
-          56.015,
-          85.45
+          56.013,
+          84.564
         ],
         [
-          42.598,
-          89.467
+          47.041,
+          86.903
         ]
       ],
       "closed": true,
@@ -1253,7 +791,29 @@
       "label": null
     },
     {
-      "id": "a6-044-west-wp4-jamb",
+      "id": "a6-023-bay-conc-4",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          46.889,
+          86.32
+        ],
+        [
+          55.861,
+          83.981
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Bay #4 Face of Concrete stub",
+      "label": null
+    },
+    {
+      "id": "a6-024-west-wp4-jamb",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -1283,24 +843,24 @@
       "label": null
     },
     {
-      "id": "a6-045-west-elev-wall",
+      "id": "a6-025-west-elev-wall",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -81.333,
+          -80.833,
           12.109
         ],
         [
-          -81.333,
+          -80.833,
           -1.5
         ],
         [
-          -80.333,
+          -79.833,
           -1.5
         ],
         [
-          -80.333,
+          -79.833,
           12.109
         ]
       ],
@@ -1309,28 +869,58 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Elevator / West Wing Concrete Wall (plumb on X_ELEV_E)",
+      "notes": "Elevator / West Wing Concrete Wall (west face plumb on X_ELEV_E)",
       "label": null
     },
     {
-      "id": "a6-046-lounge-east-wall",
+      "id": "a6-026-west-g6-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          53.259,
+          -80.833,
+          1.092
+        ],
+        [
+          -93.0,
+          1.092
+        ],
+        [
+          -93.0,
+          -0.057
+        ],
+        [
+          -80.833,
+          -0.057
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing North Brick Wall Stub along Grid 6",
+      "label": null
+    },
+    {
+      "id": "a6-027-lounge-east-wall",
+      "detail_id": "PLAN/A6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.202,
           0.0
         ],
         [
-          53.259,
+          53.202,
           36.565
         ],
         [
-          52.109,
+          52.052,
           36.565
         ],
         [
-          52.109,
+          52.052,
           0.0
         ]
       ],
@@ -1339,11 +929,11 @@
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "East Periodical Lounge Exterior Wall (x=52.17')",
+      "notes": "East Periodical Lounge Exterior Wall (x=52.17' inner face plumb)",
       "label": null
     },
     {
-      "id": "a6-047-east-diag-stub",
+      "id": "a6-028-east-diag-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -1373,7 +963,7 @@
       "label": null
     },
     {
-      "id": "a6-048-col-well_w_south",
+      "id": "a6-029-col-well_w_south",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1459,7 +1049,7 @@
       "label": null
     },
     {
-      "id": "a6-049-col-well_1_wnw",
+      "id": "a6-030-col-well_1_wnw",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1545,7 +1135,7 @@
       "label": null
     },
     {
-      "id": "a6-050-col-well_2_nnw",
+      "id": "a6-031-col-well_2_nnw",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1631,7 +1221,7 @@
       "label": null
     },
     {
-      "id": "a6-051-col-well_3_nne",
+      "id": "a6-032-col-well_3_nne",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1717,7 +1307,7 @@
       "label": null
     },
     {
-      "id": "a6-052-col-well_4_ene",
+      "id": "a6-033-col-well_4_ene",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1803,7 +1393,7 @@
       "label": null
     },
     {
-      "id": "a6-053-col-south_w1",
+      "id": "a6-034-col-south_w1",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1889,7 +1479,7 @@
       "label": null
     },
     {
-      "id": "a6-054-col-pair_b_l",
+      "id": "a6-035-col-pair_b_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1975,7 +1565,7 @@
       "label": null
     },
     {
-      "id": "a6-055-col-pair_b_r",
+      "id": "a6-036-col-pair_b_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2061,7 +1651,7 @@
       "label": null
     },
     {
-      "id": "a6-056-col-pair_c_l",
+      "id": "a6-037-col-pair_c_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2147,7 +1737,7 @@
       "label": null
     },
     {
-      "id": "a6-057-col-pair_c_r",
+      "id": "a6-038-col-pair_c_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2233,7 +1823,7 @@
       "label": null
     },
     {
-      "id": "a6-058-col-pair_d_l",
+      "id": "a6-039-col-pair_d_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2319,7 +1909,7 @@
       "label": null
     },
     {
-      "id": "a6-059-col-pair_d_r",
+      "id": "a6-040-col-pair_d_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2405,7 +1995,7 @@
       "label": null
     },
     {
-      "id": "a6-060-well-bot-w",
+      "id": "a6-041-well-bot-w",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2491,7 +2081,7 @@
       "label": null
     },
     {
-      "id": "a6-061-well-bot-e",
+      "id": "a6-042-well-bot-e",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2577,7 +2167,7 @@
       "label": null
     },
     {
-      "id": "a6-062-inner-well-pier-1",
+      "id": "a6-043-inner-well-pier-1",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2607,7 +2197,7 @@
       "label": null
     },
     {
-      "id": "a6-063-inner-well-pier-2",
+      "id": "a6-044-inner-well-pier-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2637,7 +2227,7 @@
       "label": null
     },
     {
-      "id": "a6-064-inner-well-pier-3",
+      "id": "a6-045-inner-well-pier-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2667,7 +2257,7 @@
       "label": null
     },
     {
-      "id": "a6-065-inner-well-pier-4",
+      "id": "a6-046-inner-well-pier-4",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2697,7 +2287,7 @@
       "label": null
     },
     {
-      "id": "a6-066-inner-well-pier-5",
+      "id": "a6-047-inner-well-pier-5",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2727,395 +2317,7 @@
       "label": null
     },
     {
-      "id": "a6-067-well-inner-arc",
-      "detail_id": "PLAN/A6",
-      "kind": "construction_arc",
-      "points_ft": [
-        [
-          23.529,
-          5.303
-        ],
-        [
-          23.346,
-          6.801
-        ],
-        [
-          23.06,
-          8.284
-        ],
-        [
-          22.674,
-          9.743
-        ],
-        [
-          22.188,
-          11.172
-        ],
-        [
-          21.606,
-          12.564
-        ],
-        [
-          20.93,
-          13.914
-        ],
-        [
-          20.162,
-          15.214
-        ],
-        [
-          19.308,
-          16.458
-        ],
-        [
-          18.37,
-          17.64
-        ],
-        [
-          17.353,
-          18.756
-        ],
-        [
-          16.262,
-          19.799
-        ],
-        [
-          15.102,
-          20.765
-        ],
-        [
-          13.878,
-          21.649
-        ],
-        [
-          12.597,
-          22.447
-        ],
-        [
-          11.264,
-          23.155
-        ],
-        [
-          9.886,
-          23.771
-        ],
-        [
-          8.469,
-          24.29
-        ],
-        [
-          7.019,
-          24.711
-        ],
-        [
-          5.544,
-          25.031
-        ],
-        [
-          4.051,
-          25.25
-        ],
-        [
-          2.546,
-          25.366
-        ],
-        [
-          1.036,
-          25.378
-        ],
-        [
-          -0.47,
-          25.287
-        ],
-        [
-          -1.967,
-          25.093
-        ],
-        [
-          -3.447,
-          24.796
-        ],
-        [
-          -4.903,
-          24.399
-        ],
-        [
-          -6.329,
-          23.902
-        ],
-        [
-          -7.717,
-          23.31
-        ],
-        [
-          -9.061,
-          22.623
-        ],
-        [
-          -10.355,
-          21.846
-        ],
-        [
-          -11.593,
-          20.982
-        ],
-        [
-          -12.768,
-          20.035
-        ],
-        [
-          -13.876,
-          19.01
-        ],
-        [
-          -14.911,
-          17.911
-        ],
-        [
-          -15.868,
-          16.744
-        ],
-        [
-          -16.743,
-          15.514
-        ],
-        [
-          -17.531,
-          14.227
-        ],
-        [
-          -18.229,
-          12.888
-        ],
-        [
-          -18.834,
-          11.506
-        ],
-        [
-          -19.343,
-          10.084
-        ],
-        [
-          -19.753,
-          8.632
-        ],
-        [
-          -20.062,
-          7.154
-        ],
-        [
-          -20.27,
-          5.659
-        ],
-        [
-          -20.374,
-          4.153
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-ARC",
-      "notes": "Concentric Reading Well Arc R=22.00' @ WP #3A",
-      "label": null
-    },
-    {
-      "id": "a6-068-well-scoop-arc",
-      "detail_id": "PLAN/A6",
-      "kind": "construction_arc",
-      "points_ft": [
-        [
-          30.336,
-          5.899
-        ],
-        [
-          30.096,
-          7.862
-        ],
-        [
-          29.722,
-          9.805
-        ],
-        [
-          29.216,
-          11.717
-        ],
-        [
-          28.579,
-          13.59
-        ],
-        [
-          27.816,
-          15.415
-        ],
-        [
-          26.93,
-          17.184
-        ],
-        [
-          25.924,
-          18.887
-        ],
-        [
-          24.804,
-          20.518
-        ],
-        [
-          23.575,
-          22.068
-        ],
-        [
-          22.242,
-          23.53
-        ],
-        [
-          20.812,
-          24.897
-        ],
-        [
-          19.292,
-          26.163
-        ],
-        [
-          17.688,
-          27.322
-        ],
-        [
-          16.009,
-          28.367
-        ],
-        [
-          14.262,
-          29.296
-        ],
-        [
-          12.456,
-          30.102
-        ],
-        [
-          10.598,
-          30.783
-        ],
-        [
-          8.699,
-          31.335
-        ],
-        [
-          6.766,
-          31.755
-        ],
-        [
-          4.808,
-          32.041
-        ],
-        [
-          2.836,
-          32.193
-        ],
-        [
-          0.858,
-          32.209
-        ],
-        [
-          -1.117,
-          32.09
-        ],
-        [
-          -3.079,
-          31.835
-        ],
-        [
-          -5.019,
-          31.446
-        ],
-        [
-          -6.927,
-          30.925
-        ],
-        [
-          -8.795,
-          30.275
-        ],
-        [
-          -10.615,
-          29.498
-        ],
-        [
-          -12.376,
-          28.598
-        ],
-        [
-          -14.072,
-          27.58
-        ],
-        [
-          -15.694,
-          26.447
-        ],
-        [
-          -17.235,
-          25.206
-        ],
-        [
-          -18.687,
-          23.863
-        ],
-        [
-          -20.043,
-          22.423
-        ],
-        [
-          -21.297,
-          20.893
-        ],
-        [
-          -22.444,
-          19.281
-        ],
-        [
-          -23.477,
-          17.594
-        ],
-        [
-          -24.392,
-          15.84
-        ],
-        [
-          -25.185,
-          14.028
-        ],
-        [
-          -25.852,
-          12.165
-        ],
-        [
-          -26.389,
-          10.261
-        ],
-        [
-          -26.795,
-          8.325
-        ],
-        [
-          -27.067,
-          6.365
-        ],
-        [
-          -27.203,
-          4.392
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-ARC",
-      "notes": "Concentric Reading Well Arc R=28.83' @ WP #3A",
-      "label": null
-    },
-    {
-      "id": "a6-069-well-col-ring-arc",
+      "id": "a6-048-well-col-ring-arc",
       "detail_id": "PLAN/A6",
       "kind": "construction_arc",
       "points_ft": [
@@ -3124,176 +2326,192 @@
           6.16
         ],
         [
-          33.06,
-          8.328
+          33.087,
+          8.148
         ],
         [
-          32.647,
-          10.473
+          32.726,
+          10.117
         ],
         [
-          32.088,
-          12.584
+          32.241,
+          12.06
         ],
         [
-          31.385,
-          14.652
+          31.635,
+          13.968
         ],
         [
-          30.543,
-          16.667
+          30.911,
+          15.835
         ],
         [
-          29.564,
-          18.62
+          30.07,
+          17.652
         ],
         [
-          28.454,
-          20.5
+          29.117,
+          19.412
         ],
         [
-          27.217,
-          22.301
+          28.055,
+          21.11
         ],
         [
-          25.86,
-          24.012
+          26.889,
+          22.737
         ],
         [
-          24.388,
-          25.626
+          25.622,
+          24.288
+        ],
+        [
+          24.261,
+          25.756
         ],
         [
           22.81,
           27.135
         ],
         [
-          21.131,
-          28.533
+          21.275,
+          28.421
         ],
         [
-          19.361,
-          29.812
+          19.662,
+          29.607
         ],
         [
-          17.507,
-          30.967
+          17.978,
+          30.69
         ],
         [
-          15.579,
-          31.992
+          16.229,
+          31.665
         ],
         [
-          13.584,
-          32.882
+          14.423,
+          32.528
         ],
         [
-          11.533,
-          33.634
+          12.565,
+          33.275
         ],
         [
-          9.436,
-          34.243
+          10.665,
+          33.905
         ],
         [
-          7.302,
-          34.706
+          8.728,
+          34.413
         ],
         [
-          5.141,
-          35.023
+          6.764,
+          34.799
         ],
         [
-          2.963,
-          35.19
+          4.779,
+          35.061
+        ],
+        [
+          2.781,
+          35.198
         ],
         [
           0.779,
           35.208
         ],
         [
-          -1.401,
-          35.076
+          -1.22,
+          35.093
         ],
         [
-          -3.567,
-          34.795
+          -3.207,
+          34.852
         ],
         [
-          -5.708,
-          34.366
+          -5.176,
+          34.487
         ],
         [
-          -7.815,
-          33.791
+          -7.118,
+          33.999
         ],
         [
-          -9.878,
-          33.073
+          -9.025,
+          33.389
         ],
         [
-          -11.887,
-          32.215
+          -10.89,
+          32.661
         ],
         [
-          -13.832,
-          31.222
+          -12.705,
+          31.817
         ],
         [
-          -15.704,
-          30.097
+          -14.464,
+          30.861
         ],
         [
-          -17.495,
-          28.847
+          -16.16,
+          29.796
         ],
         [
-          -19.196,
-          27.477
+          -17.785,
+          28.627
+        ],
+        [
+          -19.333,
+          27.357
         ],
         [
           -20.799,
           25.993
         ],
         [
-          -22.296,
-          24.403
+          -22.176,
+          24.54
         ],
         [
-          -23.681,
-          22.714
+          -23.458,
+          23.002
         ],
         [
-          -24.947,
-          20.935
+          -24.642,
+          21.388
         ],
         [
-          -26.088,
-          19.072
+          -25.722,
+          19.702
         ],
         [
-          -27.098,
-          17.136
+          -26.693,
+          17.951
         ],
         [
-          -27.973,
-          15.135
+          -27.553,
+          16.143
         ],
         [
-          -28.709,
-          13.078
+          -28.297,
+          14.284
         ],
         [
-          -29.303,
-          10.977
+          -28.923,
+          12.382
         ],
         [
-          -29.75,
-          8.839
+          -29.428,
+          10.445
         ],
         [
-          -30.051,
-          6.675
+          -29.811,
+          8.48
+        ],
+        [
+          -30.069,
+          6.494
         ],
         [
           -30.202,
@@ -3309,201 +2527,7 @@
       "label": null
     },
     {
-      "id": "a6-070-well-outer-step-arc",
-      "detail_id": "PLAN/A6",
-      "kind": "construction_arc",
-      "points_ft": [
-        [
-          41.376,
-          14.04
-        ],
-        [
-          40.672,
-          16.386
-        ],
-        [
-          39.83,
-          18.686
-        ],
-        [
-          38.853,
-          20.931
-        ],
-        [
-          37.743,
-          23.115
-        ],
-        [
-          36.506,
-          25.228
-        ],
-        [
-          35.146,
-          27.265
-        ],
-        [
-          33.666,
-          29.216
-        ],
-        [
-          32.074,
-          31.077
-        ],
-        [
-          30.373,
-          32.839
-        ],
-        [
-          28.571,
-          34.497
-        ],
-        [
-          26.673,
-          36.045
-        ],
-        [
-          24.687,
-          37.478
-        ],
-        [
-          22.618,
-          38.79
-        ],
-        [
-          20.476,
-          39.976
-        ],
-        [
-          18.267,
-          41.033
-        ],
-        [
-          15.999,
-          41.957
-        ],
-        [
-          13.68,
-          42.744
-        ],
-        [
-          11.318,
-          43.392
-        ],
-        [
-          8.922,
-          43.898
-        ],
-        [
-          6.5,
-          44.261
-        ],
-        [
-          4.06,
-          44.479
-        ],
-        [
-          1.612,
-          44.552
-        ],
-        [
-          -0.836,
-          44.479
-        ],
-        [
-          -3.275,
-          44.261
-        ],
-        [
-          -5.697,
-          43.898
-        ],
-        [
-          -8.093,
-          43.392
-        ],
-        [
-          -10.455,
-          42.744
-        ],
-        [
-          -12.774,
-          41.957
-        ],
-        [
-          -15.042,
-          41.033
-        ],
-        [
-          -17.251,
-          39.976
-        ],
-        [
-          -19.394,
-          38.79
-        ],
-        [
-          -21.462,
-          37.478
-        ],
-        [
-          -23.448,
-          36.045
-        ],
-        [
-          -25.346,
-          34.497
-        ],
-        [
-          -27.148,
-          32.839
-        ],
-        [
-          -28.849,
-          31.077
-        ],
-        [
-          -30.442,
-          29.216
-        ],
-        [
-          -31.921,
-          27.265
-        ],
-        [
-          -33.282,
-          25.228
-        ],
-        [
-          -34.519,
-          23.115
-        ],
-        [
-          -35.628,
-          20.931
-        ],
-        [
-          -36.605,
-          18.686
-        ],
-        [
-          -37.448,
-          16.386
-        ],
-        [
-          -38.152,
-          14.04
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-ARC",
-      "notes": "Concentric Reading Well Arc R=41.17' @ WP #3A",
-      "label": null
-    },
-    {
-      "id": "a6-071-pent-core-1",
+      "id": "a6-049-pent-core-1",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3533,7 +2557,7 @@
       "label": null
     },
     {
-      "id": "a6-072-pent-core-2",
+      "id": "a6-050-pent-core-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3563,7 +2587,7 @@
       "label": null
     },
     {
-      "id": "a6-073-pent-core-3",
+      "id": "a6-051-pent-core-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3593,7 +2617,7 @@
       "label": null
     },
     {
-      "id": "a6-074-pent-core-4",
+      "id": "a6-052-pent-core-4",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3623,41 +2647,17 @@
       "label": null
     },
     {
-      "id": "a6-075-l1-north-ref",
+      "id": "a6-053-l1-well-south-wall",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -84.674,
-          15.766
+          -31.2,
+          2.2
         ],
         [
-          -63.593,
-          53.46
-        ],
-        [
-          -57.357,
-          60.143
-        ],
-        [
-          -18.49,
-          83.679
-        ],
-        [
-          -9.286,
-          85.198
-        ],
-        [
-          36.349,
-          86.79
-        ],
-        [
-          44.829,
-          82.751
-        ],
-        [
-          88.331,
-          71.412
+          16.5,
+          2.2
         ]
       ],
       "closed": false,
@@ -3665,29 +2665,183 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-REF",
-      "notes": "Level 1 Concrete Face Reference (dashed on A6)",
+      "notes": "Level 1 Horizontal Retaining Well Wall (dashed on A6 along y=2.2')",
       "label": null
     },
     {
-      "id": "a6-076-sw2-w-nw",
+      "id": "a6-054-l1-north-ref-1",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -84.747,
+          10.838
+        ],
+        [
+          -61.282,
+          52.795
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Outside face of concrete at Level 1 Bay #1 (dashed on A6)",
+      "label": null
+    },
+    {
+      "id": "a6-055-l1-north-ref-2",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -56.448,
+          57.622
+        ],
+        [
+          -16.431,
+          82.274
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Outside face of concrete at Level 1 Bay #2 (dashed on A6)",
+      "label": null
+    },
+    {
+      "id": "a6-056-l1-north-ref-3",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.485,
+          82.969
+        ],
+        [
+          37.522,
+          84.094
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Outside face of concrete at Level 1 Bay #3 (dashed on A6)",
+      "label": null
+    },
+    {
+      "id": "a6-057-l1-north-ref-4",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          45.716,
+          81.82
+        ],
+        [
+          56.0,
+          79.14
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Outside face of concrete at Level 1 Bay #4 (dashed on A6)",
+      "label": null
+    },
+    {
+      "id": "a6-058-l1-north-pocket-1",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -61.282,
+          52.795
+        ],
+        [
+          -56.448,
+          57.622
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Level 1 H-Column #1 recessed concrete face pocket",
+      "label": null
+    },
+    {
+      "id": "a6-059-l1-north-pocket-2",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -16.431,
+          82.274
+        ],
+        [
+          -9.485,
+          82.969
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Level 1 H-Column #2 recessed concrete face pocket",
+      "label": null
+    },
+    {
+      "id": "a6-060-l1-north-pocket-3",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          37.522,
+          84.094
+        ],
+        [
+          45.716,
+          81.82
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Level 1 H-Column #3 recessed concrete face pocket",
+      "label": null
+    },
+    {
+      "id": "a6-061-sw2-w-nw",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -45.64,
-          21.625
+          -46.14,
+          22.725
         ],
         [
-          -37.64,
-          18.625
+          -38.14,
+          19.725
         ],
         [
-          -37.36,
-          19.375
+          -37.86,
+          20.475
         ],
         [
-          -45.36,
-          22.375
+          -45.86,
+          23.475
         ]
       ],
       "closed": true,
@@ -3699,25 +2853,25 @@
       "label": null
     },
     {
-      "id": "a6-077-sw2-w-ne",
+      "id": "a6-062-sw2-w-ne",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -34.641,
-          17.426
+          -35.141,
+          18.526
         ],
         [
-          -26.141,
-          14.226
+          -26.641,
+          15.326
         ],
         [
-          -25.859,
-          14.974
+          -26.359,
+          16.074
         ],
         [
-          -34.359,
-          18.174
+          -34.859,
+          19.274
         ]
       ],
       "closed": true,
@@ -3729,25 +2883,25 @@
       "label": null
     },
     {
-      "id": "a6-078-sw2-w-end",
+      "id": "a6-063-sw2-w-end",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -45.877,
-          22.133
+          -46.377,
+          23.233
         ],
         [
-          -47.677,
-          17.033
+          -48.177,
+          18.133
         ],
         [
-          -46.923,
-          16.767
+          -47.423,
+          17.867
         ],
         [
-          -45.123,
-          21.867
+          -45.623,
+          22.967
         ]
       ],
       "closed": true,
@@ -3759,25 +2913,25 @@
       "label": null
     },
     {
-      "id": "a6-079-sw2-w-mid",
+      "id": "a6-064-sw2-w-mid",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -47.44,
-          16.525
+          -47.94,
+          17.625
         ],
         [
-          -31.64,
-          10.625
+          -32.14,
+          11.725
         ],
         [
-          -31.36,
-          11.375
+          -31.86,
+          12.475
         ],
         [
-          -47.16,
-          17.275
+          -47.66,
+          18.375
         ]
       ],
       "closed": true,
@@ -3789,25 +2943,25 @@
       "label": null
     },
     {
-      "id": "a6-080-sw2-w-s",
+      "id": "a6-065-sw2-w-s",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -48.841,
-          11.726
+          -49.341,
+          12.826
         ],
         [
-          -33.141,
-          5.826
+          -33.641,
+          6.926
         ],
         [
-          -32.859,
-          6.574
+          -33.359,
+          7.674
         ],
         [
-          -48.559,
-          12.474
+          -49.059,
+          13.574
         ]
       ],
       "closed": true,
@@ -3819,25 +2973,25 @@
       "label": null
     },
     {
-      "id": "a6-081-sw2-e-nw",
+      "id": "a6-066-sw2-e-nw",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          21.772,
-          27.906
+          21.272,
+          28.406
         ],
         [
-          29.772,
-          35.306
+          29.272,
+          35.806
         ],
         [
-          29.228,
-          35.894
+          28.728,
+          36.394
         ],
         [
-          21.228,
-          28.494
+          20.728,
+          28.994
         ]
       ],
       "closed": true,
@@ -3849,25 +3003,25 @@
       "label": null
     },
     {
-      "id": "a6-082-sw2-e-ne",
+      "id": "a6-067-sw2-e-ne",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          32.283,
-          37.717
+          31.783,
+          38.217
         ],
         [
-          38.783,
-          44.217
+          38.283,
+          44.717
         ],
         [
-          38.217,
-          44.783
+          37.717,
+          45.283
         ],
         [
-          31.717,
-          38.283
+          31.217,
+          38.783
         ]
       ],
       "closed": true,
@@ -3879,25 +3033,25 @@
       "label": null
     },
     {
-      "id": "a6-083-sw2-e-end",
+      "id": "a6-068-sw2-e-end",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          38.228,
-          44.206
+          37.328,
+          45.106
         ],
         [
-          42.228,
-          40.506
+          41.328,
+          41.406
         ],
         [
-          42.772,
-          41.094
+          41.872,
+          41.994
         ],
         [
-          38.772,
-          44.794
+          37.872,
+          45.694
         ]
       ],
       "closed": true,
@@ -3909,25 +3063,25 @@
       "label": null
     },
     {
-      "id": "a6-084-sw2-e-mid",
+      "id": "a6-069-sw2-e-mid",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          30.568,
-          29.503
+          29.668,
+          30.403
         ],
         [
-          42.768,
-          40.503
+          41.868,
+          41.403
         ],
         [
-          42.232,
-          41.097
+          41.332,
+          41.997
         ],
         [
-          30.032,
-          30.097
+          29.132,
+          30.997
         ]
       ],
       "closed": true,
@@ -3939,25 +3093,25 @@
       "label": null
     },
     {
-      "id": "a6-085-sw2-e-s",
+      "id": "a6-070-sw2-e-s",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          34.273,
-          25.907
+          33.373,
+          26.807
         ],
         [
-          46.073,
-          36.907
+          45.173,
+          37.807
         ],
         [
-          45.527,
-          37.493
+          44.627,
+          38.393
         ],
         [
-          33.727,
-          26.493
+          32.827,
+          27.393
         ]
       ],
       "closed": true,
@@ -3966,126 +3120,6 @@
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
       "notes": "A6 Dashed Reference: Switchback stair concrete wall sw2-e-s",
-      "label": null
-    },
-    {
-      "id": "a6-086-stair-well-w1",
-      "detail_id": "PLAN/A6",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -47.121,
-          17.581
-        ],
-        [
-          -32.221,
-          11.981
-        ],
-        [
-          -30.779,
-          15.819
-        ],
-        [
-          -45.679,
-          21.419
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "A6 Dashed Reference: West Switchback Stair Upper Flight",
-      "label": null
-    },
-    {
-      "id": "a6-087-stair-well-w2",
-      "detail_id": "PLAN/A6",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          -48.717,
-          12.58
-        ],
-        [
-          -32.917,
-          6.68
-        ],
-        [
-          -31.483,
-          10.52
-        ],
-        [
-          -47.283,
-          16.42
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "A6 Dashed Reference: West Switchback Stair Lower Flight",
-      "label": null
-    },
-    {
-      "id": "a6-088-stair-well-e1",
-      "detail_id": "PLAN/A6",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          30.086,
-          30.038
-        ],
-        [
-          42.286,
-          41.038
-        ],
-        [
-          39.607,
-          44.008
-        ],
-        [
-          27.407,
-          33.008
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "A6 Dashed Reference: East Switchback Stair Inner Flight",
-      "label": null
-    },
-    {
-      "id": "a6-089-stair-well-e2",
-      "detail_id": "PLAN/A6",
-      "kind": "stair_flight",
-      "points_ft": [
-        [
-          33.193,
-          26.592
-        ],
-        [
-          45.393,
-          37.592
-        ],
-        [
-          42.714,
-          40.562
-        ],
-        [
-          30.514,
-          29.562
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-STAIR",
-      "notes": "A6 Dashed Reference: East Switchback Stair Outer Flight",
       "label": null
     },
     {
@@ -4370,9 +3404,9 @@
       "nominal_value": 57.3333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 385.7,
-      "measured_ft": 57.3353,
-      "residual_in": -0.023,
+      "measured_px": 386.89,
+      "measured_ft": 57.334,
+      "residual_in": 0.008,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.WP8",

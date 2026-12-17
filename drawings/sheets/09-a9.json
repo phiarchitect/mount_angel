@@ -13,29 +13,67 @@
       "callout_number": "RCP",
       "title": "Reflected Ceiling Plan Level #2 (Carrel Drums, Stack Strips & Mezzanine Well)",
       "view_type": "rcp",
-      "bbox_px": [110, 102, 965, 590],
+      "bbox_px": [
+        110,
+        102,
+        965,
+        590
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
-      "px_per_ft_x": 3.38,
-      "px_per_ft_y": 3.345,
+      "px_per_ft_x": 3.368,
+      "px_per_ft_y": 3.35,
       "scale_source": "calibrated",
-      "origin_px": [622.2, 420.5],
-      "rot_deg": -0.1,
+      "origin_px": [
+        619.0,
+        423.0
+      ],
+      "rot_deg": 0.25,
       "anchor": {
         "plane": "XY",
         "elevation_ft": -2.5,
         "datum_el_ft": 126.0,
         "origin_wp": "WP #3"
       },
-      "parent_refs": ["04-a4:PLAN/A4"],
-      "status": "traced"
+      "parent_refs": [
+        "04-a4:PLAN/A4"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          -2.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -0.76,
+          "flip": false
+        },
+        "placement_note": "Level 2 Reflected Ceiling Plan (EL. +126'-0\") anchored on WP #3 (0, 0)"
+      }
     },
     {
       "detail_id": "CARREL_TYP/A9",
       "callout_number": "DET",
       "title": "Typical Carrel Reflected Ceiling Detail",
       "view_type": "detail_plan",
-      "bbox_px": [580, 0, 818, 114],
+      "bbox_px": [
+        580,
+        0,
+        818,
+        114
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -47,7 +85,9 @@
         "plane": "XY",
         "subject": "Diffuser, Round Surface Light Fixture & Heat Detector Inside Carrel"
       },
-      "parent_refs": ["PLAN/A9"],
+      "parent_refs": [
+        "PLAN/A9"
+      ],
       "status": "segmented"
     },
     {
@@ -55,7 +95,12 @@
       "callout_number": "DET",
       "title": "Typical Large Carrel Reflected Ceiling Detail",
       "view_type": "detail_plan",
-      "bbox_px": [820, 0, 1020, 150],
+      "bbox_px": [
+        820,
+        0,
+        1020,
+        150
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -67,7 +112,9 @@
         "plane": "XY",
         "subject": "Twin Round Ceiling Fixtures & Corner Diffuser in Large Double Carrel"
       },
-      "parent_refs": ["PLAN/A9"],
+      "parent_refs": [
+        "PLAN/A9"
+      ],
       "status": "segmented"
     },
     {
@@ -75,7 +122,12 @@
       "callout_number": "NOTES",
       "title": "Level 2 Reflected Ceiling General Notes",
       "view_type": "notes",
-      "bbox_px": [855, 615, 1068, 695],
+      "bbox_px": [
+        855,
+        615,
+        1068,
+        695
+      ],
       "scale_label": "N.T.S.",
       "scale_ratio": null,
       "px_per_ft_x": null,
@@ -93,104 +145,2418 @@
   ],
   "primitives": [
     {
-      "id": "V-A9-RAY-A",
+      "id": "a9-001-ray-a",
       "detail_id": "PLAN/A9",
       "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [-89.0417, 13.8125]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray A from WP #2 to WP #4"
-    },
-    {
-      "id": "V-A9-RAY-B",
-      "detail_id": "PLAN/A9",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-63.5833, 59.3333]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray B from WP #3 to WP #5"
-    },
-    {
-      "id": "V-A9-RAY-C",
-      "detail_id": "PLAN/A9",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [-14.75, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray C from WP #3 to WP #6"
-    },
-    {
-      "id": "V-A9-RAY-D",
-      "detail_id": "PLAN/A9",
-      "kind": "regulating_ray",
-      "points_ft": [[0.0, 0.0], [42.5833, 89.4167]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray D from WP #3 to WP #8"
-    },
-    {
-      "id": "V-A9-RAY-E",
-      "detail_id": "PLAN/A9",
-      "kind": "regulating_ray",
-      "points_ft": [[2.8333, -5.25], [96.3333, 74.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ray E from WP #2 to WP #10"
-    },
-    {
-      "id": "V-A9-WELL-OPEN",
-      "detail_id": "PLAN/A9",
-      "kind": "opening_arc",
       "points_ft": [
-        [-41.525, 12.111],
-        [-34.602, 28.445],
-        [-21.741, 40.766],
-        [-5.479, 46.819],
-        [11.797, 45.774],
-        [27.27, 37.752],
-        [40.483, 19.454]
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
       ],
       "closed": false,
       "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
+    },
+    {
+      "id": "a9-002-ray-b",
+      "detail_id": "PLAN/A9",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "a9-003-ray-c",
+      "detail_id": "PLAN/A9",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.321,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "a9-004-ray-d",
+      "detail_id": "PLAN/A9",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          50.005,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "a9-005-ray-e",
+      "detail_id": "PLAN/A9",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          105.0,
+          81.346
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "a9-006-wp3",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "a9-007-wp3a",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "a9-008-wp4",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "a9-009-wp5",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "a9-010-wp6",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "a9-011-wp8",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "a9-012-wp2",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "a9-013-wp10",
+      "detail_id": "PLAN/A9",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    },
+    {
+      "id": "a9-014-h-col-1",
+      "detail_id": "PLAN/A9",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.82053516496174,
+          55.333099289055056
+        ],
+        [
+          -65.42709439503928,
+          56.036591991412315
+        ],
+        [
+          -63.05191711124424,
+          54.039860725950014
+        ],
+        [
+          -57.89813445534925,
+          59.562804779949815
+        ],
+        [
+          -59.86427298281943,
+          61.624426825714764
+        ],
+        [
+          -59.17516430959211,
+          62.04894599130361
+        ],
+        [
+          -53.71147716117166,
+          56.31992043233669
+        ],
+        [
+          -59.76069368873587,
+          50.238795372510246
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "3_Floors_Slabs",
-      "notes": "R = 44'-0\" Level 3 floor opening (OPEN TO FLOOR ABOVE) viewed up from Level 2"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #1 (RCP Level 2)",
+      "label": null
     },
     {
-      "id": "V-A9-MEZZ-WALL",
+      "id": "a9-015-h-col-2",
       "detail_id": "PLAN/A9",
-      "kind": "retaining_wall_arc",
+      "kind": "h_column",
       "points_ft": [
-        [-29.579, 9.832],
-        [-24.53, 21.703],
-        [-15.32, 30.614],
-        [-3.533, 35.134],
-        [8.943, 34.508],
-        [20.141, 28.83],
-        [30.088, 15.059]
+        [
+          -19.15816902374122,
+          86.7010540086964
+        ],
+        [
+          -18.44454740868075,
+          87.14067415039746
+        ],
+        [
+          -17.708205217543256,
+          83.80832835035885
+        ],
+        [
+          -10.067882525355333,
+          85.0686611709714
+        ],
+        [
+          -10.403535476200847,
+          88.14836364513424
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -8.760533485792868,
+          80.38015629899992
+        ],
+        [
+          -17.468022642135384,
+          79.05222950294025
+        ]
       ],
-      "closed": false,
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #2 (RCP Level 2)",
+      "label": null
+    },
+    {
+      "id": "a9-016-h-col-3",
+      "detail_id": "PLAN/A9",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.264305593885155,
+          89.3132856582188
+        ],
+        [
+          37.322557720930924,
+          87.06470056967756
+        ],
+        [
+          44.41381654443075,
+          83.68759594823446
+        ],
+        [
+          46.238657690022904,
+          87.05777459966181
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          43.45647335347481,
+          80.25689201274466
+        ],
+        [
+          34.17810614035195,
+          81.60610926647755
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #3 (RCP Level 2)",
+      "label": null
+    },
+    {
+      "id": "a9-017-north-bay-1",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.171,
+          13.326
+        ],
+        [
+          -64.95,
+          54.846
+        ],
+        [
+          -65.866,
+          55.359
+        ],
+        [
+          -89.087,
+          13.838
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Wall Bay #1",
+      "label": null
+    },
+    {
+      "id": "a9-018-north-bay-2",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -58.652,
+          61.2
+        ],
+        [
+          -18.635,
+          85.852
+        ],
+        [
+          -19.186,
+          86.746
+        ],
+        [
+          -59.203,
+          62.094
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Wall Bay #2",
+      "label": null
+    },
+    {
+      "id": "a9-019-north-bay-3",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.585,
+          87.17
+        ],
+        [
+          37.421,
+          88.295
+        ],
+        [
+          37.396,
+          89.345
+        ],
+        [
+          -9.611,
+          88.22
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Wall Bay #3",
+      "label": null
+    },
+    {
+      "id": "a9-020-north-bay-4",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          46.776,
+          85.887
+        ],
+        [
+          96.082,
+          73.035
+        ],
+        [
+          96.347,
+          74.051
+        ],
+        [
+          47.041,
+          86.903
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Wall Bay #4",
+      "label": null
+    },
+    {
+      "id": "a9-021-west-jamb-ret",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -89.234,
+          12.887
+        ],
+        [
+          -81.025,
+          11.184
+        ],
+        [
+          -80.812,
+          12.212
+        ],
+        [
+          -89.02,
+          13.915
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter west-jamb-ret",
+      "label": null
+    },
+    {
+      "id": "a9-022-west-elev-north",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          12.109
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -79.833,
+          0.0
+        ],
+        [
+          -79.833,
+          12.109
+        ]
+      ],
+      "closed": true,
       "thickness_in": 12.0,
-      "material_id": "CONCRETE_CURVED_WALL",
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "4_Interior_Walls",
-      "notes": "R = 31'-10\" curved Mezzanine soffit outer arc around WP #3A"
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter west-elev-north",
+      "label": null
+    },
+    {
+      "id": "a9-023-west-wing-north",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          1.092
+        ],
+        [
+          -130.507,
+          1.092
+        ],
+        [
+          -130.507,
+          -0.057
+        ],
+        [
+          -80.833,
+          -0.057
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter west-wing-north",
+      "label": null
+    },
+    {
+      "id": "a9-024-west-wing-west",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.509,
+          0.0
+        ],
+        [
+          -130.509,
+          -31.79
+        ],
+        [
+          -129.359,
+          -31.79
+        ],
+        [
+          -129.359,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter west-wing-west",
+      "label": null
+    },
+    {
+      "id": "a9-025-west-wing-south",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.507,
+          -31.793
+        ],
+        [
+          -80.833,
+          -31.793
+        ],
+        [
+          -80.833,
+          -30.642
+        ],
+        [
+          -130.507,
+          -30.642
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter west-wing-south",
+      "label": null
+    },
+    {
+      "id": "a9-026-mech-south-g4",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          -22.4
+        ],
+        [
+          62.417,
+          -22.4
+        ],
+        [
+          62.417,
+          -21.2
+        ],
+        [
+          -80.833,
+          -21.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.4,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter mech-south-g4",
+      "label": null
+    },
+    {
+      "id": "a9-027-east-step-g5",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.417,
+          -7.225
+        ],
+        [
+          52.167,
+          -7.225
+        ],
+        [
+          52.167,
+          -8.375
+        ],
+        [
+          62.417,
+          -8.375
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 RCP Perimeter east-step-g5",
+      "label": null
+    },
+    {
+      "id": "a9-028-benedictina-e",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.202,
+          -7.8
+        ],
+        [
+          53.202,
+          36.565
+        ],
+        [
+          52.052,
+          36.565
+        ],
+        [
+          52.052,
+          -7.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 2 RCP Perimeter benedictina-e",
+      "label": null
+    },
+    {
+      "id": "a9-029-east-diag-wall",
+      "detail_id": "PLAN/A9",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.873,
+          35.731
+        ],
+        [
+          97.04,
+          73.167
+        ],
+        [
+          96.296,
+          74.044
+        ],
+        [
+          52.129,
+          36.608
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 2 RCP Perimeter east-diag-wall",
+      "label": null
+    },
+    {
+      "id": "a9-030-col-well_w_south",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.481,
+          1.801
+        ],
+        [
+          -30.522,
+          2.03
+        ],
+        [
+          -30.638,
+          2.232
+        ],
+        [
+          -30.816,
+          2.381
+        ],
+        [
+          -31.035,
+          2.461
+        ],
+        [
+          -31.268,
+          2.461
+        ],
+        [
+          -31.486,
+          2.381
+        ],
+        [
+          -31.664,
+          2.232
+        ],
+        [
+          -31.781,
+          2.03
+        ],
+        [
+          -31.821,
+          1.801
+        ],
+        [
+          -31.781,
+          1.572
+        ],
+        [
+          -31.664,
+          1.371
+        ],
+        [
+          -31.486,
+          1.221
+        ],
+        [
+          -31.268,
+          1.141
+        ],
+        [
+          -31.035,
+          1.141
+        ],
+        [
+          -30.816,
+          1.221
+        ],
+        [
+          -30.638,
+          1.371
+        ],
+        [
+          -30.522,
+          1.572
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_W_South",
+      "label": null
+    },
+    {
+      "id": "a9-031-col-well_1_wnw",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.406,
+          22.467
+        ],
+        [
+          -23.447,
+          22.696
+        ],
+        [
+          -23.563,
+          22.898
+        ],
+        [
+          -23.741,
+          23.047
+        ],
+        [
+          -23.96,
+          23.127
+        ],
+        [
+          -24.193,
+          23.127
+        ],
+        [
+          -24.411,
+          23.047
+        ],
+        [
+          -24.589,
+          22.898
+        ],
+        [
+          -24.706,
+          22.696
+        ],
+        [
+          -24.746,
+          22.467
+        ],
+        [
+          -24.706,
+          22.238
+        ],
+        [
+          -24.589,
+          22.036
+        ],
+        [
+          -24.411,
+          21.887
+        ],
+        [
+          -24.193,
+          21.807
+        ],
+        [
+          -23.96,
+          21.807
+        ],
+        [
+          -23.741,
+          21.887
+        ],
+        [
+          -23.563,
+          22.036
+        ],
+        [
+          -23.447,
+          22.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "a9-032-col-well_2_nnw",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -5.028,
+          34.54
+        ],
+        [
+          -5.068,
+          34.769
+        ],
+        [
+          -5.184,
+          34.97
+        ],
+        [
+          -5.363,
+          35.12
+        ],
+        [
+          -5.581,
+          35.199
+        ],
+        [
+          -5.814,
+          35.199
+        ],
+        [
+          -6.033,
+          35.12
+        ],
+        [
+          -6.211,
+          34.97
+        ],
+        [
+          -6.327,
+          34.769
+        ],
+        [
+          -6.368,
+          34.54
+        ],
+        [
+          -6.327,
+          34.31
+        ],
+        [
+          -6.211,
+          34.109
+        ],
+        [
+          -6.033,
+          33.959
+        ],
+        [
+          -5.814,
+          33.88
+        ],
+        [
+          -5.581,
+          33.88
+        ],
+        [
+          -5.363,
+          33.959
+        ],
+        [
+          -5.184,
+          34.109
+        ],
+        [
+          -5.068,
+          34.31
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "a9-033-col-well_3_nne",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.041,
+          32.277
+        ],
+        [
+          16.001,
+          32.506
+        ],
+        [
+          15.885,
+          32.707
+        ],
+        [
+          15.706,
+          32.857
+        ],
+        [
+          15.488,
+          32.937
+        ],
+        [
+          15.255,
+          32.937
+        ],
+        [
+          15.036,
+          32.857
+        ],
+        [
+          14.858,
+          32.707
+        ],
+        [
+          14.742,
+          32.506
+        ],
+        [
+          14.701,
+          32.277
+        ],
+        [
+          14.742,
+          32.048
+        ],
+        [
+          14.858,
+          31.846
+        ],
+        [
+          15.036,
+          31.696
+        ],
+        [
+          15.255,
+          31.617
+        ],
+        [
+          15.488,
+          31.617
+        ],
+        [
+          15.706,
+          31.696
+        ],
+        [
+          15.885,
+          31.846
+        ],
+        [
+          16.001,
+          32.048
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "a9-034-col-well_4_ene",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          33.946,
+          19.924
+        ],
+        [
+          33.906,
+          20.153
+        ],
+        [
+          33.789,
+          20.354
+        ],
+        [
+          33.611,
+          20.504
+        ],
+        [
+          33.392,
+          20.584
+        ],
+        [
+          33.16,
+          20.584
+        ],
+        [
+          32.941,
+          20.504
+        ],
+        [
+          32.763,
+          20.354
+        ],
+        [
+          32.646,
+          20.153
+        ],
+        [
+          32.606,
+          19.924
+        ],
+        [
+          32.646,
+          19.695
+        ],
+        [
+          32.763,
+          19.493
+        ],
+        [
+          32.941,
+          19.344
+        ],
+        [
+          33.16,
+          19.264
+        ],
+        [
+          33.392,
+          19.264
+        ],
+        [
+          33.611,
+          19.344
+        ],
+        [
+          33.789,
+          19.493
+        ],
+        [
+          33.906,
+          19.695
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "a9-035-col-south_w1",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.449,
+          6.982
+        ],
+        [
+          -55.49,
+          7.211
+        ],
+        [
+          -55.606,
+          7.412
+        ],
+        [
+          -55.784,
+          7.562
+        ],
+        [
+          -56.003,
+          7.642
+        ],
+        [
+          -56.236,
+          7.642
+        ],
+        [
+          -56.454,
+          7.562
+        ],
+        [
+          -56.633,
+          7.412
+        ],
+        [
+          -56.749,
+          7.211
+        ],
+        [
+          -56.789,
+          6.982
+        ],
+        [
+          -56.749,
+          6.753
+        ],
+        [
+          -56.633,
+          6.551
+        ],
+        [
+          -56.454,
+          6.401
+        ],
+        [
+          -56.236,
+          6.322
+        ],
+        [
+          -56.003,
+          6.322
+        ],
+        [
+          -55.784,
+          6.401
+        ],
+        [
+          -55.606,
+          6.551
+        ],
+        [
+          -55.49,
+          6.753
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col South_W1",
+      "label": null
+    },
+    {
+      "id": "a9-036-col-pair_b_l",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -43.25,
+          37.337
+        ],
+        [
+          -43.29,
+          37.566
+        ],
+        [
+          -43.406,
+          37.767
+        ],
+        [
+          -43.585,
+          37.917
+        ],
+        [
+          -43.803,
+          37.996
+        ],
+        [
+          -44.036,
+          37.996
+        ],
+        [
+          -44.255,
+          37.917
+        ],
+        [
+          -44.433,
+          37.767
+        ],
+        [
+          -44.549,
+          37.566
+        ],
+        [
+          -44.59,
+          37.337
+        ],
+        [
+          -44.549,
+          37.107
+        ],
+        [
+          -44.433,
+          36.906
+        ],
+        [
+          -44.255,
+          36.756
+        ],
+        [
+          -44.036,
+          36.677
+        ],
+        [
+          -43.803,
+          36.677
+        ],
+        [
+          -43.585,
+          36.756
+        ],
+        [
+          -43.406,
+          36.906
+        ],
+        [
+          -43.29,
+          37.107
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "a9-037-col-pair_b_r",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.489,
+          41.122
+        ],
+        [
+          -39.529,
+          41.351
+        ],
+        [
+          -39.646,
+          41.553
+        ],
+        [
+          -39.824,
+          41.702
+        ],
+        [
+          -40.043,
+          41.782
+        ],
+        [
+          -40.275,
+          41.782
+        ],
+        [
+          -40.494,
+          41.702
+        ],
+        [
+          -40.672,
+          41.553
+        ],
+        [
+          -40.789,
+          41.351
+        ],
+        [
+          -40.829,
+          41.122
+        ],
+        [
+          -40.789,
+          40.893
+        ],
+        [
+          -40.672,
+          40.692
+        ],
+        [
+          -40.494,
+          40.542
+        ],
+        [
+          -40.275,
+          40.462
+        ],
+        [
+          -40.043,
+          40.462
+        ],
+        [
+          -39.824,
+          40.542
+        ],
+        [
+          -39.646,
+          40.692
+        ],
+        [
+          -39.529,
+          40.893
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "a9-038-col-pair_c_l",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.591,
+          57.944
+        ],
+        [
+          -11.631,
+          58.173
+        ],
+        [
+          -11.748,
+          58.374
+        ],
+        [
+          -11.926,
+          58.524
+        ],
+        [
+          -12.145,
+          58.604
+        ],
+        [
+          -12.377,
+          58.604
+        ],
+        [
+          -12.596,
+          58.524
+        ],
+        [
+          -12.774,
+          58.374
+        ],
+        [
+          -12.891,
+          58.173
+        ],
+        [
+          -12.931,
+          57.944
+        ],
+        [
+          -12.891,
+          57.715
+        ],
+        [
+          -12.774,
+          57.513
+        ],
+        [
+          -12.596,
+          57.363
+        ],
+        [
+          -12.377,
+          57.284
+        ],
+        [
+          -12.145,
+          57.284
+        ],
+        [
+          -11.926,
+          57.363
+        ],
+        [
+          -11.748,
+          57.513
+        ],
+        [
+          -11.631,
+          57.715
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "a9-039-col-pair_c_r",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.424,
+          59.387
+        ],
+        [
+          -6.464,
+          59.616
+        ],
+        [
+          -6.58,
+          59.818
+        ],
+        [
+          -6.759,
+          59.968
+        ],
+        [
+          -6.977,
+          60.047
+        ],
+        [
+          -7.21,
+          60.047
+        ],
+        [
+          -7.429,
+          59.968
+        ],
+        [
+          -7.607,
+          59.818
+        ],
+        [
+          -7.723,
+          59.616
+        ],
+        [
+          -7.764,
+          59.387
+        ],
+        [
+          -7.723,
+          59.158
+        ],
+        [
+          -7.607,
+          58.957
+        ],
+        [
+          -7.429,
+          58.807
+        ],
+        [
+          -7.21,
+          58.727
+        ],
+        [
+          -6.977,
+          58.727
+        ],
+        [
+          -6.759,
+          58.807
+        ],
+        [
+          -6.58,
+          58.957
+        ],
+        [
+          -6.464,
+          59.158
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "a9-040-col-pair_d_l",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.318,
+          60.057
+        ],
+        [
+          26.277,
+          60.286
+        ],
+        [
+          26.161,
+          60.488
+        ],
+        [
+          25.983,
+          60.637
+        ],
+        [
+          25.764,
+          60.717
+        ],
+        [
+          25.531,
+          60.717
+        ],
+        [
+          25.313,
+          60.637
+        ],
+        [
+          25.134,
+          60.488
+        ],
+        [
+          25.018,
+          60.286
+        ],
+        [
+          24.978,
+          60.057
+        ],
+        [
+          25.018,
+          59.828
+        ],
+        [
+          25.134,
+          59.627
+        ],
+        [
+          25.313,
+          59.477
+        ],
+        [
+          25.531,
+          59.397
+        ],
+        [
+          25.764,
+          59.397
+        ],
+        [
+          25.983,
+          59.477
+        ],
+        [
+          26.161,
+          59.627
+        ],
+        [
+          26.277,
+          59.828
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "a9-041-col-pair_d_r",
+      "detail_id": "PLAN/A9",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.455,
+          58.441
+        ],
+        [
+          31.415,
+          58.67
+        ],
+        [
+          31.299,
+          58.872
+        ],
+        [
+          31.12,
+          59.021
+        ],
+        [
+          30.902,
+          59.101
+        ],
+        [
+          30.669,
+          59.101
+        ],
+        [
+          30.45,
+          59.021
+        ],
+        [
+          30.272,
+          58.872
+        ],
+        [
+          30.156,
+          58.67
+        ],
+        [
+          30.115,
+          58.441
+        ],
+        [
+          30.156,
+          58.212
+        ],
+        [
+          30.272,
+          58.011
+        ],
+        [
+          30.45,
+          57.861
+        ],
+        [
+          30.669,
+          57.781
+        ],
+        [
+          30.902,
+          57.781
+        ],
+        [
+          31.12,
+          57.861
+        ],
+        [
+          31.299,
+          58.011
+        ],
+        [
+          31.415,
+          58.212
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "a9-042-ovhd-well-31",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          32.75,
+          10.004
+        ],
+        [
+          32.228,
+          12.107
+        ],
+        [
+          31.564,
+          14.169
+        ],
+        [
+          30.761,
+          16.181
+        ],
+        [
+          29.823,
+          18.134
+        ],
+        [
+          28.755,
+          20.019
+        ],
+        [
+          27.561,
+          21.826
+        ],
+        [
+          26.246,
+          23.548
+        ],
+        [
+          24.818,
+          25.177
+        ],
+        [
+          23.282,
+          26.705
+        ],
+        [
+          21.646,
+          28.125
+        ],
+        [
+          19.917,
+          29.43
+        ],
+        [
+          18.103,
+          30.615
+        ],
+        [
+          16.213,
+          31.673
+        ],
+        [
+          14.255,
+          32.601
+        ],
+        [
+          12.239,
+          33.393
+        ],
+        [
+          10.173,
+          34.046
+        ],
+        [
+          8.068,
+          34.558
+        ],
+        [
+          5.933,
+          34.924
+        ],
+        [
+          3.778,
+          35.145
+        ],
+        [
+          1.612,
+          35.219
+        ],
+        [
+          -0.553,
+          35.145
+        ],
+        [
+          -2.708,
+          34.924
+        ],
+        [
+          -4.843,
+          34.558
+        ],
+        [
+          -6.948,
+          34.046
+        ],
+        [
+          -9.014,
+          33.393
+        ],
+        [
+          -11.03,
+          32.601
+        ],
+        [
+          -12.988,
+          31.673
+        ],
+        [
+          -14.878,
+          30.615
+        ],
+        [
+          -16.692,
+          29.43
+        ],
+        [
+          -18.421,
+          28.125
+        ],
+        [
+          -20.057,
+          26.705
+        ],
+        [
+          -21.593,
+          25.177
+        ],
+        [
+          -23.022,
+          23.548
+        ],
+        [
+          -24.336,
+          21.826
+        ],
+        [
+          -25.53,
+          20.019
+        ],
+        [
+          -26.598,
+          18.134
+        ],
+        [
+          -27.536,
+          16.181
+        ],
+        [
+          -28.339,
+          14.169
+        ],
+        [
+          -29.003,
+          12.107
+        ],
+        [
+          -29.525,
+          10.004
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead R=31'-10\" Mezzanine Parapet Edge (A4 <-> A9)",
+      "label": null
+    },
+    {
+      "id": "a9-043-ovhd-well-44",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          44.651,
+          12.534
+        ],
+        [
+          43.929,
+          15.44
+        ],
+        [
+          43.011,
+          18.29
+        ],
+        [
+          41.902,
+          21.071
+        ],
+        [
+          40.605,
+          23.771
+        ],
+        [
+          39.129,
+          26.376
+        ],
+        [
+          37.478,
+          28.874
+        ],
+        [
+          35.661,
+          31.254
+        ],
+        [
+          33.687,
+          33.506
+        ],
+        [
+          31.564,
+          35.618
+        ],
+        [
+          29.302,
+          37.58
+        ],
+        [
+          26.913,
+          39.384
+        ],
+        [
+          24.406,
+          41.022
+        ],
+        [
+          21.793,
+          42.485
+        ],
+        [
+          19.087,
+          43.767
+        ],
+        [
+          16.3,
+          44.862
+        ],
+        [
+          13.445,
+          45.765
+        ],
+        [
+          10.535,
+          46.471
+        ],
+        [
+          7.584,
+          46.979
+        ],
+        [
+          4.605,
+          47.284
+        ],
+        [
+          1.612,
+          47.386
+        ],
+        [
+          -1.38,
+          47.284
+        ],
+        [
+          -4.359,
+          46.979
+        ],
+        [
+          -7.31,
+          46.471
+        ],
+        [
+          -10.22,
+          45.765
+        ],
+        [
+          -13.075,
+          44.862
+        ],
+        [
+          -15.862,
+          43.767
+        ],
+        [
+          -18.568,
+          42.485
+        ],
+        [
+          -21.181,
+          41.022
+        ],
+        [
+          -23.688,
+          39.384
+        ],
+        [
+          -26.078,
+          37.58
+        ],
+        [
+          -28.339,
+          35.618
+        ],
+        [
+          -30.462,
+          33.506
+        ],
+        [
+          -32.437,
+          31.254
+        ],
+        [
+          -34.253,
+          28.874
+        ],
+        [
+          -35.904,
+          26.376
+        ],
+        [
+          -37.381,
+          23.771
+        ],
+        [
+          -38.677,
+          21.071
+        ],
+        [
+          -39.786,
+          18.29
+        ],
+        [
+          -40.704,
+          15.44
+        ],
+        [
+          -41.426,
+          12.534
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead R=44'-0\" Open to Level 3 Floor Above (A4 <-> A9)",
+      "label": null
+    },
+    {
+      "id": "a9-044-ovhd-slope-47",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          47.701,
+          14.877
+        ],
+        [
+          46.839,
+          17.906
+        ],
+        [
+          45.777,
+          20.872
+        ],
+        [
+          44.521,
+          23.76
+        ],
+        [
+          43.076,
+          26.559
+        ],
+        [
+          41.449,
+          29.256
+        ],
+        [
+          39.647,
+          31.839
+        ],
+        [
+          37.678,
+          34.297
+        ],
+        [
+          35.55,
+          36.62
+        ],
+        [
+          33.273,
+          38.796
+        ],
+        [
+          30.856,
+          40.816
+        ],
+        [
+          28.311,
+          42.672
+        ],
+        [
+          25.649,
+          44.355
+        ],
+        [
+          22.881,
+          45.858
+        ],
+        [
+          20.019,
+          47.174
+        ],
+        [
+          17.077,
+          48.298
+        ],
+        [
+          14.066,
+          49.224
+        ],
+        [
+          11.001,
+          49.949
+        ],
+        [
+          7.895,
+          50.468
+        ],
+        [
+          4.76,
+          50.781
+        ],
+        [
+          1.612,
+          50.886
+        ],
+        [
+          -1.536,
+          50.781
+        ],
+        [
+          -4.67,
+          50.468
+        ],
+        [
+          -7.776,
+          49.949
+        ],
+        [
+          -10.842,
+          49.224
+        ],
+        [
+          -13.852,
+          48.298
+        ],
+        [
+          -16.795,
+          47.174
+        ],
+        [
+          -19.656,
+          45.858
+        ],
+        [
+          -22.424,
+          44.355
+        ],
+        [
+          -25.087,
+          42.672
+        ],
+        [
+          -27.632,
+          40.816
+        ],
+        [
+          -30.048,
+          38.796
+        ],
+        [
+          -32.325,
+          36.62
+        ],
+        [
+          -34.453,
+          34.297
+        ],
+        [
+          -36.422,
+          31.839
+        ],
+        [
+          -38.224,
+          29.256
+        ],
+        [
+          -39.851,
+          26.559
+        ],
+        [
+          -41.296,
+          23.76
+        ],
+        [
+          -42.552,
+          20.872
+        ],
+        [
+          -43.614,
+          17.906
+        ],
+        [
+          -44.477,
+          14.877
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Sloped Soffit Crease R=47'-6\" (A4 <-> A9)",
+      "label": null
+    },
+    {
+      "id": "a9-045-ovhd-girder-b",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -24.076,
+          22.467
+        ],
+        [
+          -59.952,
+          55.944
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Radial Concrete Girder along Ray B (A4 <-> A9)",
+      "label": null
+    },
+    {
+      "id": "a9-046-ovhd-girder-c",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -5.698,
+          34.54
+        ],
+        [
+          -13.834,
+          83.867
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Radial Concrete Girder along Ray C (A4 <-> A9)",
+      "label": null
+    },
+    {
+      "id": "a9-047-ovhd-girder-d",
+      "detail_id": "PLAN/A9",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          15.371,
+          32.277
+        ],
+        [
+          40.417,
+          84.867
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Radial Concrete Girder along Ray D (A4 <-> A9)",
+      "label": null
     }
   ],
   "facts": [
@@ -204,13 +2570,16 @@
       "nominal_value": 44.0,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 148.72,
-      "measured_ft": 44.0,
-      "residual_in": 0.0,
+      "measured_px": 148.19,
+      "measured_ft": 43.9994,
+      "residual_in": -0.007,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.R_MEZZ_OPENING",
-      "cross_refs": ["05-a5:PLAN/A5", "35-s4"]
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "35-s4"
+      ]
     },
     {
       "fact_id": "F-A9-RCP-002",
@@ -227,7 +2596,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": null,
       "model_binding": "lower_levels",
-      "cross_refs": ["04-a4:PLAN/A4", "09-a9:CARREL_TYP/A9"]
+      "cross_refs": [
+        "04-a4:PLAN/A4",
+        "09-a9:CARREL_TYP/A9"
+      ]
     },
     {
       "fact_id": "F-A9-DET1-001",
@@ -244,7 +2616,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": null,
       "model_binding": "lower_levels",
-      "cross_refs": ["04-a4:PLAN/A4"]
+      "cross_refs": [
+        "04-a4:PLAN/A4"
+      ]
     },
     {
       "fact_id": "F-A9-DET2-001",
@@ -261,7 +2635,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": null,
       "model_binding": "lower_levels",
-      "cross_refs": ["04-a4:PLAN/A4"]
+      "cross_refs": [
+        "04-a4:PLAN/A4"
+      ]
     },
     {
       "fact_id": "F-A9-RCP-003",
@@ -278,7 +2654,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": null,
       "model_binding": null,
-      "cross_refs": ["29-f1"]
+      "cross_refs": [
+        "29-f1"
+      ]
     }
   ],
   "notes": "Level 2 Reflected Ceiling Plan (09-a9) calibrated to 04-a4 with two 1/2\" = 1'-0\" carrel ceiling fixture details segmented."

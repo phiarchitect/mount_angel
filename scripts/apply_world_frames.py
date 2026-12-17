@@ -75,6 +75,27 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "section_cut": {"mode": "z", "pos_m": 1.2, "flip": False},
             "placement_note": "Basic Plan Layout (Polycentric WPs & Radial Grid @ +128'-6\" datum) anchored on WP #3 (0, 0)",
         },
+        ("08-a8", "PLAN/A8"): {
+            "origin_ft": [0.0, 0.0, -15.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -4.72, "flip": False},
+            "placement_note": "Level 1 Reflected Ceiling Plan (EL. +113'-0\") anchored on WP #3 (0, 0)",
+        },
+        ("09-a9", "PLAN/A9"): {
+            "origin_ft": [0.0, 0.0, -2.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -0.76, "flip": False},
+            "placement_note": "Level 2 Reflected Ceiling Plan (EL. +126'-0\") anchored on WP #3 (0, 0)",
+        },
+        ("10-a10", "PLAN/A10"): {
+            "origin_ft": [0.0, 0.0, 11.3333],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 3.45, "flip": False},
+            "placement_note": "Level 3 Reflected Ceiling Plan (EL. +139'-10\") anchored on WP #3 (0, 0)",
+        },
         ("13-a13", "SEC_AA/A13"): {
             "origin_ft": [-11.1877, 0.0, 0.0],
             "u_axis": [0.0, 1.0, 0.0],
