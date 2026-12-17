@@ -299,12 +299,12 @@
     const hud = document.getElementById("stageHud");
     if (hud) {
       const hints = {
-        pan: "Drag to pan · Scroll to zoom · Click any detail box to focus",
-        polyline: "Click vertices · Double-click or Enter to finish · Backspace undo · Esc cancel · Shift+Drag pan",
-        polygon: "Click vertices · Click start or Double-click/Enter to close · Shift+Drag pan",
-        circle: "Click circle center, then click edge radius · Esc cancel · Shift+Drag pan",
-        freehand: "Press & drag red pencil · Release to finish & add comment · Shift+Drag pan",
-        callout: "Click target arrow tip, then click comment anchor · Esc cancel · Shift+Drag pan",
+        pan: "Drag anywhere to pan · Scroll to zoom · Click box/vector to inspect · Shift/Space/Right-drag pans while redlining",
+        polyline: "Click vertices · Double-click or Enter to finish · Backspace undo · Esc cancel · Shift/Space/Right-drag pan",
+        polygon: "Click vertices · Click start or Double-click/Enter to close · Shift/Space/Right-drag pan",
+        circle: "Click circle center, then click edge radius · Esc cancel · Shift/Space/Right-drag pan",
+        freehand: "Press & drag red pencil · Release to finish & add comment · Shift/Space/Right-drag pan",
+        callout: "Click target arrow tip, then click comment anchor · Esc cancel · Shift/Space/Right-drag pan",
       };
       hud.textContent = hints[toolId] || hints.pan;
     }
@@ -1508,7 +1508,12 @@
   function setupInteractions() {
     const vp = document.getElementById("canvasViewport");
     let dragging = false;
+    let dragMoved = false;
     let freehandActive = false;
+    let suppressNextClick = false;
+    let spaceHeld = false;
+    let downX = 0;
+    let downY = 0;
     let startX = 0;
     let startY = 0;
 
@@ -1541,8 +1546,20 @@
       ];
     }
 
+    vp.addEventListener("contextmenu", (ev) => {
+      ev.preventDefault();
+    });
+
+    vp.addEventListener("click", (ev) => {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        ev.stopPropagation();
+        ev.preventDefault();
+      }
+    }, true);
+
     vp.addEventListener("pointerdown", (ev) => {
-      const panOverride = ev.button === 1 || ev.shiftKey;
+      const panOverride = ev.button === 1 || ev.button === 2 || ev.shiftKey || spaceHeld;
       if (state.drawTool !== "pan" && !panOverride && ev.button === 0) {
         const sheet = getActiveSheet();
         if (!sheet) return;
@@ -1576,31 +1593,49 @@
         return;
       }
 
-      if (ev.target.closest(".sv-bbox-group") || ev.target.closest(".sv-vec-shape") || ev.target.closest(".sv-user-shape")) return;
+      if (ev.button !== 0 && ev.button !== 1 && ev.button !== 2) return;
       dragging = true;
+      dragMoved = false;
+      downX = ev.clientX;
+      downY = ev.clientY;
       startX = ev.clientX;
       startY = ev.clientY;
     });
 
     vp.addEventListener("dblclick", (ev) => {
-      if (state.drawTool === "polyline" && state.draftPointsPx.length >= 2) {
-        ev.preventDefault();
-        addCommittedUserTrace("polyline", state.draftPointsPx);
-      } else if (state.drawTool === "polygon" && state.draftPointsPx.length >= 3) {
-        ev.preventDefault();
-        addCommittedUserTrace("polygon", state.draftPointsPx);
+      if (state.drawTool === "polyline" || state.drawTool === "polygon") {
+        if (state.draftPointsPx.length >= 2) {
+          const n = state.draftPointsPx.length;
+          const a = state.draftPointsPx[n - 2];
+          const b = state.draftPointsPx[n - 1];
+          if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 4) {
+            state.draftPointsPx.pop();
+          }
+        }
+        if (state.drawTool === "polyline" && state.draftPointsPx.length >= 2) {
+          ev.preventDefault();
+          addCommittedUserTrace("polyline", state.draftPointsPx);
+        } else if (state.drawTool === "polygon" && state.draftPointsPx.length >= 3) {
+          ev.preventDefault();
+          addCommittedUserTrace("polygon", state.draftPointsPx);
+        }
       }
     });
 
     window.addEventListener("pointermove", (ev) => {
       if (dragging) {
+        if (!dragMoved && Math.hypot(ev.clientX - downX, ev.clientY - downY) > 4) {
+          dragMoved = true;
+        }
         const p0 = clientToSvgPt(startX, startY);
         const p1 = clientToSvgPt(ev.clientX, ev.clientY);
         startX = ev.clientX;
         startY = ev.clientY;
-        state.panZoom.tx += p1.x - p0.x;
-        state.panZoom.ty += p1.y - p0.y;
-        updateTransformGroup();
+        if (dragMoved) {
+          state.panZoom.tx += p1.x - p0.x;
+          state.panZoom.ty += p1.y - p0.y;
+          updateTransformGroup();
+        }
         return;
       }
       if (freehandActive) {
@@ -1642,7 +1677,12 @@
     });
 
     window.addEventListener("pointerup", () => {
+      if (dragging && dragMoved) {
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 0);
+      }
       dragging = false;
+      dragMoved = false;
       if (freehandActive) {
         freehandActive = false;
         if (state.draftPointsPx.length >= 2) {
@@ -1752,6 +1792,12 @@
 
     window.addEventListener("keydown", (ev) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (ev.code === "Space") {
+        ev.preventDefault();
+        spaceHeld = true;
+        vp.classList.remove("is-drawing");
+        return;
+      }
       if (ev.key === "1") setDrawTool("pan");
       else if (ev.key === "2") setDrawTool("polyline");
       else if (ev.key === "3") setDrawTool("polygon");
@@ -1789,6 +1835,13 @@
         resetPanZoom();
       } else if (ev.key === "v" || ev.key === "V") {
         togglePureVector();
+      }
+    });
+
+    window.addEventListener("keyup", (ev) => {
+      if (ev.code === "Space") {
+        spaceHeld = false;
+        vp.classList.toggle("is-drawing", state.drawTool !== "pan");
       }
     });
   }

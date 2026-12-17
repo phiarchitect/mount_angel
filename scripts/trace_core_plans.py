@@ -23,6 +23,8 @@ from phiarchitect.mountangel.vectors import (
     get_faceted_curtain_bays_ft,
     get_h_pier_polygons_ft,
     get_l1_inner_pentagon_ft,
+    get_level3_envelope_ft,
+    get_north_perimeter_with_pockets_ft,
     get_well_stairs_ft,
     polar_pt,
 )
@@ -1367,8 +1369,66 @@ def build_45_s14(record: dict[str, Any]) -> None:
     record["primitives"] = new_prims
 
 
+def build_02_a2(record: dict[str, Any]) -> None:
+    """Calibrate Site Plan 02-a2 at 1/16\"=1'-0\" (1.689x1.676 px/ft) aligned to Level 3 & Level 1 plans."""
+    for det in record["details"]:
+        if det["detail_id"] == "PLAN/A2":
+            det["scale_label"] = '1/16" = 1\'-0"'
+            det["scale_ratio"] = 192.0
+            det["px_per_ft_x"] = 1.689
+            det["px_per_ft_y"] = 1.676
+            det["scale_source"] = "calibrated"
+            det["origin_px"] = [555.1, 400.7]
+            det["rot_deg"] = 0.0
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "PLAN/A2", 1.689, 1.676)
+    record["notes"] = (
+        "Site Plan calibrated at 1/16\" = 1'-0\" (1.689 x 1.676 px/ft, origin WP #3 @ [555.1, 400.7]) "
+        "matching accurate Level 3 & Level 1 building footprints."
+    )
+
+    tb = TraceBuilder("a2", "PLAN/A2")
+    tb.wall_poly(
+        "l3-envelope",
+        _pts_r(get_level3_envelope_ft()),
+        "Canonical Level 3 overhang footprint aligned at 1/16\" = 1'-0\"",
+        mat=MAT_BRICK,
+        kind="structural_wall",
+        thick_in=12.0,
+    )
+    tb.add(
+        "l1-basement-north",
+        "structural_wall",
+        _pts_r(get_north_perimeter_with_pockets_ft(level=1)),
+        closed=False,
+        thickness_in=14.0,
+        fabrica_material_id=MAT_CONC,
+        ingetrazo_layer="L-WALL-CONC",
+        notes="Stepped-back Level 1 / basement concrete retaining perimeter (aligned to redline)",
+    )
+    tb.add(
+        "wp3",
+        "working_point",
+        [[0.0, 0.0]],
+        ingetrazo_layer="L-ANNO-WP",
+        notes="WP #3 Origin on Grid 6",
+        label="WP3",
+    )
+    for letter, wp_pt in (("B", G.WP5), ("C", G.WP6), ("D", G.WP8)):
+        tb.add(
+            f"ray-{letter.lower()}",
+            "regulating_ray",
+            _pts_r([(0.0, 0.0), wp_pt]),
+            ingetrazo_layer="L-ANNO-REGL",
+            notes=f"Ray {letter} from WP #3",
+            label=letter,
+        )
+    record["primitives"] = tb.items
+
+
 def main() -> None:
     builders = {
+        "02-a2": build_02_a2,
         "06-a6": build_06_a6,
         "05-a5": build_05_a5,
         "04-a4": build_04_a4,
