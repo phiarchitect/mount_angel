@@ -3,7 +3,7 @@
   "project": "Mount Angel Abbey Library \u2014 Architectural Scriptorium",
   "master_datum": "Working Point #3 (0'-0\", 0'-0\" on Level 3 EL. +128'-6\" / Survey Grid 6)",
   "total_sheets": 47,
-  "calibrated_or_better_sheets": 23,
+  "calibrated_or_better_sheets": 26,
   "batches": {
     "1": "Plans, Reflected Ceiling Plans, Furniture & Structural Plans (01-a1..10-a10, 29-f1..31-f3, 32-s1..36-s5)",
     "2": "Exterior Elevations & Master Cross-Sections (11-a11..14-a14)",
@@ -6207,12 +6207,234 @@
       "sheet_type": "Foundation Details",
       "title_block": "FOUNDATION DETAILS",
       "contents": "Profiles of typical spread footings, grade beams, step elevations, elevator pit, and typical slab-on-grade conditions.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/37-s6.json",
+      "detail_count": 8,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "A/S6",
+          "callout_number": "A/S6",
+          "title": "Typical Spread Footing Details & Schedule (F1-F22)",
+          "view_type": "schedule",
+          "bbox_px": [
+            52,
+            0,
+            560,
+            195
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Type I & II Uphill Spread Footing Pads & Reinforcement Table F1-F22"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B/S6",
+          "callout_number": "B/S6",
+          "title": "Typical Continuous Wall Footing Details & Schedule",
+          "view_type": "schedule",
+          "bbox_px": [
+            562,
+            0,
+            742,
+            195
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Strip Footings Under Bearing & Grade Walls"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "C/S6",
+          "callout_number": "C/S6",
+          "title": "Typical Belled Drilled Caisson Details (Caisson @ Grade Beam, Slab & Wall Above)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            744,
+            0,
+            1066,
+            195
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "30-60 Degree Belled Shaft Bases Seated on Oregon Basalt Strata"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "D/S6",
+          "callout_number": "D/S6",
+          "title": "Typical Grade Beam & Deep Step Elevation Details",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            204,
+            268,
+            355
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Haunched Reinforced Concrete Grade Beams Spanning Between Caissons"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "E/S6",
+          "callout_number": "E/S6",
+          "title": "Elevator Pit Plan & Waterproof Sump Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            270,
+            204,
+            465,
+            355
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Monolithic Hydraulic Elevator Pit Base Slab & Keyed Walls"
+          },
+          "parent_refs": [
+            "23-a23:ELEVATOR/A23",
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "F/S6",
+          "callout_number": "F/S6",
+          "title": "Typical Ground Level Slab-on-Grade, Structural Slab & Drain Details",
+          "view_type": "detail_section",
+          "bbox_px": [
+            468,
+            204,
+            1066,
+            385
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "5\"/6\" Slab-on-Grade over Crushed Rock & Vapor Barrier vs Suspended Slab"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "RET_WALL/S6",
+          "callout_number": "G/H",
+          "title": "Cantilever Retaining Wall Sections, Stepped Footings & Weep Drains",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            364,
+            542,
+            698
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "5-Sided Level 1 Core Cantilever Retaining Wall & Stepped Footings"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "49-s18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "SLAB_SCHED/S6",
+          "callout_number": "J/K",
+          "title": "One-Way Slab & Column Strip Reinforcing Schedules & Diagrams",
+          "view_type": "schedule",
+          "bbox_px": [
+            546,
+            392,
+            1066,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "150 PSF Structural Concrete Floor Slab Rebar Bar Marks by Clear Span"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3",
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "38-s7",
@@ -6226,12 +6448,152 @@
       "sheet_type": "Structural Details",
       "title_block": "LEVEL TWO FRAMING DETAILS",
       "contents": "Sectional elevations and reinforcing layouts for Level 2 Girders and Beams.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/38-s7.json",
+      "detail_count": 5,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "G2_1_TO_G2_3/S7",
+          "callout_number": "A/B/C",
+          "title": "Level 2 Two-Span Continuous Tangential Girders G2.1, G2.2, G2.3 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            960,
+            118
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Continuous Concrete Ring Girders Supporting Radial T-Beams"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G2_4_TO_G2_9/S7",
+          "callout_number": "D/E/F",
+          "title": "Level 2 Girders G2.4, G2.6 (Sim. G2.5, G2.7, G2.8) & G2.9 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            122,
+            1066,
+            250
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -14.0,
+            "subject": "Outer & Mid-Span Level 2 Tangential Girders"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM2_1_TO_2_29/S7",
+          "callout_number": "G-K",
+          "title": "Level 2 Radial Beams BM 2.1, BM 2.3, BM 2.4 & BM 2.29 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            254,
+            1066,
+            398
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": -14.0,
+            "subject": "Two-Span Radial Concrete Beams with Stirrup Zones"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM2_7_TO_2_45/S7",
+          "callout_number": "L-P",
+          "title": "Level 2 Beams BM 2.7, BM 2.30, BM 2.41, BM 2.27 & BM 2.45 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            402,
+            1066,
+            472
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": -14.0,
+            "subject": "Primary Fan Radial Concrete T-Beams"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM2_31_TO_SECT_V/S7",
+          "callout_number": "R-V",
+          "title": "Level 2 Beams BM 2.31, BM 2.49, BM 2.54 Elevations & Monolithic T-Beam Section (V)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            476,
+            1066,
+            645
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Typical Monolithic Slab-and-Rib T-Beam Stirrup Section (Det. V @ 3/4\")"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "39-s8",
@@ -6245,12 +6607,153 @@
       "sheet_type": "Structural Details",
       "title_block": "LEVEL THREE FRAMING DETAILS - I",
       "contents": "Extensive sectional elevations of major Level 3 Girders.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/39-s8.json",
+      "detail_count": 5,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "G3_1_TO_3_3/S8",
+          "callout_number": "A/B/C",
+          "title": "Level 3 Tangential Girders G3.1, G3.2, G3.3 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            1020,
+            148
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 0.0,
+            "subject": "Continuous Level 3 Concrete Tangential Ring Girders (EL. +128'-6\")"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G3_4_TO_3_5/S8",
+          "callout_number": "D/E",
+          "title": "Level 3 Girders G3.4 & G3.5 (Sim. G3.6 & G3.7) Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            152,
+            825,
+            280
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 0.0,
+            "subject": "Outer & Interior Bay Continuous Girders G3.4-G3.7"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G3_8_TO_3_11/S8",
+          "callout_number": "F/G",
+          "title": "Level 3 Girders G3.8 & G3.11 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            284,
+            965,
+            420
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 0.0,
+            "subject": "High-Moment Two-Layer Top-Bar Transfer Girders G3.8 & G3.11"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G3_9_TO_3_10/S8",
+          "callout_number": "H/J",
+          "title": "Level 3 Girders G3.9 & G3.10 Multi-Span Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            424,
+            995,
+            558
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 0.0,
+            "subject": "Continuous Girders Framing Across Twin Columns & Wall Bearings"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G3_12/S8",
+          "callout_number": "K",
+          "title": "Level 3 Girder G3.12 Elevation (Step @ Lobby EL. +129'-10\")",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            562,
+            745,
+            710
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 1.3333,
+            "subject": "Girder Bridging EL. +128'-6\" Fan Deck to +129'-10\" Lobby Slab Step"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "40-s9",
@@ -6264,12 +6767,125 @@
       "sheet_type": "Structural Details",
       "title_block": "LEVEL THREE FRAMING DETAILS - II",
       "contents": "Continuing sectional elevations specifically detailing Level 3 Beams.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/40-s9.json",
+      "detail_count": 4,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "BM3_1_TO_3_21/S9",
+          "callout_number": "A-F",
+          "title": "Level 3 Beams BM 3.1, 3.2, 3.3, 3.4, 3.6 & 3.21 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            1066,
+            102
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "South Wing & West Wing Level 3 Concrete Beams"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_9_TO_3_16/S9",
+          "callout_number": "G-L",
+          "title": "Level 3 Beams BM 3.9, 3.10, 3.11, 3.13 & 3.16 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            106,
+            1066,
+            232
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Haunched & Sloped Level 3 Transition Beams"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_18_TO_3_33/S9",
+          "callout_number": "M-V",
+          "title": "Level 3 Beams BM 3.18, 3.16, 3.22, 3.23, 3.24, 3.31, 3.32 & 3.33 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            236,
+            1066,
+            355
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Radial Fan Beams Anchored Into Reading Well Ring Girder"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_34_TO_3_42/S9",
+          "callout_number": "W-FF",
+          "title": "Level 3 Beams BM 3.34 through BM 3.42 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            358,
+            1066,
+            515
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Stepped Radial Cantilever Ribs Supporting Main Stack Deck"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "41-s10",
@@ -6283,12 +6899,128 @@
       "sheet_type": "Structural Details",
       "title_block": "LEVEL THREE FRAMING DETAILS - III",
       "contents": "Further detail of Level 3 Beams and specific connections.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/41-s10.json",
+      "detail_count": 4,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "BM3_49_TO_3_76/S10",
+          "callout_number": "A-D",
+          "title": "Level 3 Beams BM 3.49, 3.50, 3.51 & 3.76 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            1066,
+            125
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Long Outer-Bay Radial Fan Beams Bearing on Exterior Wall & Paired Columns"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4",
+            "40-s9"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_53_TO_3_91/S10",
+          "callout_number": "E-K",
+          "title": "Level 3 Beams BM 3.53, 3.77, 3.55, 3.78, 3.73 & 3.91 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            128,
+            1066,
+            252
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Cantilevered & Tapered Outer Fan Haunch Ribs"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_75_TO_3_90/S10",
+          "callout_number": "L-P",
+          "title": "Level 3 Beams BM 3.75, 3.93, 3.72 & 3.90 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            256,
+            1066,
+            348
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 0.0,
+            "subject": "Stair Well Header Beams & Cantilevered Reading Room Brackets"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4",
+            "22-a22"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "BM3_94_TO_3_88/S10",
+          "callout_number": "N-Y",
+          "title": "Level 3 Deep Shear/Wall-Beam Framing BM 3.94-3.99, BM 3.69 & BM 3.88 Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            352,
+            1066,
+            515
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 0.0,
+            "subject": "Deep 16\" Shear Beams & Exterior Tapered Cantilever Overhangs"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4",
+            "42-s11"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "42-s11",
@@ -6302,12 +7034,124 @@
       "sheet_type": "Structural Elevations",
       "title_block": "WALL ELEVATIONS - I",
       "contents": "Structural elevations of specific interior shear walls or load-bearing corridor walls.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/42-s11.json",
+      "detail_count": 4,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "WALLS_A_TO_F/S11",
+          "callout_number": "A-F",
+          "title": "South Entrance, West/East Lobby & Auditorium Bearing Wall Elevations (A-F)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            1066,
+            138
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Lobby & Auditorium Shear Walls Carrying 21WF68 Clear-Span Steel"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4",
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_G_TO_M/S11",
+          "callout_number": "G-M",
+          "title": "Rare Book, Librarian, Reproduction, Dark Rm, Bindery & Receiving Wall Elevations (G-M)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            142,
+            1020,
+            326
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "South & West Wing Cast-in-Place Concrete Wall Reinforcing"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3",
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_N_TO_R/S11",
+          "callout_number": "N-R",
+          "title": "Reproduction North, Elevator East & Mechanical Rm South Wall Elevations (N-R)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            330,
+            1066,
+            542
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Full-Height Spine Shear Wall Spanning L1 Caissons to L3 Roof"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "35-s4:PLAN/S4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_CORE_LOWER/S11",
+          "callout_number": "S-U",
+          "title": "Lower Level Core & Grade-Wall Structural Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            125,
+            546,
+            865,
+            698
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Retaining Core Pockets, Duct Penetrations & Spread Footing Seats"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "43-s12",
@@ -6321,12 +7165,128 @@
       "sheet_type": "Structural Elevations",
       "title_block": "WALL ELEVATIONS - II",
       "contents": "More detailed shear wall and foundation wall structural elevations showing reinforcing bars.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/43-s12.json",
+      "detail_count": 4,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "WALLS_A_TO_D/S12",
+          "callout_number": "A-D",
+          "title": "Vault North, East @ Periodical Lounge, Wall @ WP #4 & East Library Wall Elevations (A-D)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            0,
+            1066,
+            210
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "East Diagonal (Ray E to WP #10) & West Corner Retaining/Bearing Walls"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "35-s4:PLAN/S4",
+            "42-s11"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_E_TO_H/S12",
+          "callout_number": "E-H",
+          "title": "Col C.13 Retaining Walls (E, F) & Electronics Equipment Rm South/North Walls (G, H)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            212,
+            1020,
+            355
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "5-Sided Level 1 Retaining Core Facets & Grade-Beam Openings"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "03-a3:PLAN/A3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_J_TO_M/S12",
+          "callout_number": "J-M",
+          "title": "North Library Foundation Wall @ Level 1 (Between WP #4-#5, #5-#6, #7-#8 & #9-#10)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            358,
+            1020,
+            512
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": -28.5,
+            "subject": "Level 1 Retaining Foundation Bays Over Belled Caissons & Clerestory Windows"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "12-a12:NORTH/A12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALLS_N_TO_R/S12",
+          "callout_number": "N-R",
+          "title": "North Library Perimeter Spandrel Wall @ Levels 2 & 3 (Bays WP #4-#10)",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            516,
+            1020,
+            682
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Upper Level Spandrel Concrete Beams Spanning Between Perimeter H-Columns"
+          },
+          "parent_refs": [
+            "34-s3:PLAN/S3",
+            "35-s4:PLAN/S4",
+            "45-s14"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "44-s13",
@@ -6340,12 +7300,149 @@
       "sheet_type": "Details",
       "title_block": "STAIR DETAILS",
       "contents": "Rebar layouts, slab thickness, and anchoring details for concrete monolithic stairs (Stairs No. 1, 2, 4, 5).",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/44-s13.json",
+      "detail_count": 5,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "STAIR1/S13",
+          "callout_number": "A/S13",
+          "title": "Stair No. 1 Structural Details (West Reading Well Walls & Flight Sections A1-A6)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            0,
+            1066,
+            178
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "subject": "Monolithic Sloped Concrete Flight Rebar & 7-Day Cheek Wall Pour Sequence"
+          },
+          "parent_refs": [
+            "22-a22:STAIR1_SECT/A22"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "STAIR2/S13",
+          "callout_number": "B/S13",
+          "title": "Stair No. 2 Structural Details (East Reading Well Walls & Flight Sections B1-B4)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            182,
+            745,
+            342
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "subject": "East Switchback Concrete Slabs & Mid-Landing Dowels"
+          },
+          "parent_refs": [
+            "22-a22:STAIR2_SECT/A22"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "STAIR4/S13",
+          "callout_number": "C/S13",
+          "title": "Stair No. 4 Service Core Concrete Elevations C1-C2",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            346,
+            515,
+            530
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "YZ",
+            "subject": "Service Egress Concrete Stringers & Perimeter Shaft Anchor Bars"
+          },
+          "parent_refs": [
+            "23-a23:STAIR4/A23"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "STAIR5/S13",
+          "callout_number": "D/S13",
+          "title": "Stair No. 5 Structural Roof/Penthouse Elevations & Sections D1-D4",
+          "view_type": "detail_section",
+          "bbox_px": [
+            520,
+            346,
+            1066,
+            530
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XZ",
+            "subject": "Concrete Roof Hatch Slab & Penthouse Retaining Cheek Walls"
+          },
+          "parent_refs": [
+            "23-a23:STAIR5/A23"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WAIST_SECTS/S13",
+          "callout_number": "E-K",
+          "title": "Reinforced Concrete Stair Waist Slab, Keyway & Landing Reinforcement Sections",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            534,
+            920,
+            698
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "#4/#5 Main Longitudinal Slab Bars, Shear Keys & Dowels"
+          },
+          "parent_refs": [
+            "STAIR1/S13",
+            "STAIR2/S13"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "45-s14",
@@ -6359,12 +7456,189 @@
       "sheet_type": "Structural Details",
       "title_block": "H-COLUMN DETAILS",
       "contents": "Reinforcing layouts (`#4 @ 12\"` ties, `#8/#10` vertical bars) and grouted beam pockets for the three cast-in-place reinforced concrete perimeter H-columns (`WP #5`, `#6/#7`, `#8/#9`) and corner piers supporting the structural steel `24 WF 68` fan roof girders.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/45-s14.json",
+      "detail_count": 6,
+      "primitive_count": 4,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "COL_A_WP4/S14",
+          "callout_number": "A/S14",
+          "title": "Corner Wall @ WP #4 Plans Across Levels 1-2, 2-3, 3-Roof & Roof",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            58,
+            0,
+            195,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #4",
+            "subject": "West Corner Ray A Concrete Corner Wall Transition"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "HCOL_B_WP5/S14",
+          "callout_number": "B/S14",
+          "title": "H-Column @ WP #5 (Cols 3, 4 & 5) Plans Across Roof, L3, L2 & L1",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            198,
+            0,
+            382,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #5",
+            "subject": "H-Pier B Splayed Legs Oriented to WP #3 Across All Levels"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6",
+            "04-a4:PLAN/A4",
+            "05-a5:PLAN/A5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "HCOL_C_WP67/S14",
+          "callout_number": "C/S14",
+          "title": "H-Column @ WP #6 & #7 (Cols C6 & C7) Plans Across Roof, L3, L2 & L1",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            384,
+            0,
+            562,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #6 / WP #7",
+            "subject": "H-Pier C Deeper ~8'-0\" Level 2 Legs & Flush Interior Chase Wall"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6",
+            "04-a4:PLAN/A4"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "HCOL_D_WP89/S14",
+          "callout_number": "D/S14",
+          "title": "H-Column @ WP #8 & #9 (Cols D8 & D9) Plans Across Roof, L3, L2 & L1",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            564,
+            0,
+            742,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #8 / WP #9",
+            "subject": "H-Pier D With Punched Eye-Level Mt. Hood Web Window @ L3"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6",
+            "05-a5:PLAN/A5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "COL_E_WP10/S14",
+          "callout_number": "E/S14",
+          "title": "Corner Wall @ WP #10 (Col 10) Plans Across Levels 1-Roof",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            744,
+            0,
+            862,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #10",
+            "subject": "East Prow Ray E Concrete Corner Pier Progression"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "F/S14",
+          "callout_number": "F/S14",
+          "title": "H-Column Typical Vertical Elevation & Section @ Spine (Footing to Roof)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            864,
+            0,
+            1066,
+            560
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "calibrated",
+          "origin_px": [
+            965.0,
+            224.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "datum_el_ft": 128.5,
+            "subject": "#8/#10 Vertical Rebar, #4 @ 12\" Ties & 24WF68 Roof Pocket"
+          },
+          "parent_refs": [
+            "HCOL_C_WP67/S14",
+            "47-s16"
+          ],
+          "status": "traced"
+        }
+      ]
     },
     {
       "sheet_id": "46-s15",
@@ -6378,12 +7652,180 @@
       "sheet_type": "Structural Details",
       "title_block": "COLUMN & MISCELLANEOUS DETAILS",
       "contents": "Reinforcing schedules for round columns, mezzanine slab reinforcement plans, and specialized splice details.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/46-s15.json",
+      "detail_count": 6,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "COL_SCHED/S15",
+          "callout_number": "SCHED",
+          "title": "Round & Tied Concrete Column Schedule (16\"\u00d8, 18\"\u00d8 & 24\"\u00d8 Spirals L1-Roof)",
+          "view_type": "schedule",
+          "bbox_px": [
+            52,
+            0,
+            480,
+            245
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Vertical Bar Counts & Helical Spiral Pitch Across Levels 1, 2 & 3"
+          },
+          "parent_refs": [
+            "06-a6:PLAN/A6",
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "COL_DETS_A_F/S15",
+          "callout_number": "A-F",
+          "title": "Tied & Circular Column Splice, Cap, Footing & Concrete Mullion Sections (A-F)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            482,
+            0,
+            1072,
+            232
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Helical Spiral Lap Splice, Cap Termination & 8\"x8\" Conc. Mullions"
+          },
+          "parent_refs": [
+            "COL_SCHED/S15"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "SLAB_MISC_J_M/S15",
+          "callout_number": "J-M",
+          "title": "5-1/2\" Slab Rebar Schedule (J) & Stair/Terrace/Vault Slab Elevations (K, L, M)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            248,
+            444,
+            568
+          ],
+          "scale_label": "3/8\" = 1'-0\"",
+          "scale_ratio": 32.0,
+          "px_per_ft_x": 10.125,
+          "px_per_ft_y": 10.125,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Vault Ceiling Slab, Terrace Deck & One-Way Slab Tables"
+          },
+          "parent_refs": [
+            "35-s4:PLAN/S4",
+            "36-s5:VAULT_CEIL/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "MEZZ_N1_N2/S15",
+          "callout_number": "N1/N2",
+          "title": "Library Mezzanine Slab Reinforcing Layout Plan (N1) & 1'-0\" Thick Section (N2)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            448,
+            236,
+            742,
+            562
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.375,
+          "px_per_ft_y": 3.375,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": -5.3333,
+            "subject": "Radial Cantilevered 1'-0\" Mezzanine Reading Gallery Slab (R=22'-0\"..31'-10\")"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4",
+            "34-s3:PLAN/S3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "DOUBLE_CAISSON_P/S15",
+          "callout_number": "P/S15",
+          "title": "Typical Double Caisson Transfer Cap Elevation & Section (P)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            746,
+            236,
+            1075,
+            562
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Twin-Caisson Load Transfer Cap Supporting Paired Perimeter/Core Columns"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "37-s6:C/S6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "LEDGER_MISC/S15",
+          "callout_number": "MISC",
+          "title": "Spandrel Steps, Pilasters & Concrete Roof Ledger Details (Bottom Row)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            570,
+            1075,
+            698
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Perimeter Wall Roof Beam Bearing Pockets & Ledger Brackets"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "47-s16",
@@ -6397,12 +7839,152 @@
       "sheet_type": "Structural Details",
       "title_block": "STRUCTURAL STEEL DETAILS - I",
       "contents": "Metal decking connections, wide flange (WF) to corner wall joints, paired circular column attachments, and bracket assemblies.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/47-s16.json",
+      "detail_count": 5,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "ROOF_DECK_A/S16",
+          "callout_number": "A1-A8",
+          "title": "Roof Metal Deck Details (A1-A8) Including A7 Conical Skylight Oculus Framing",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            0,
+            1075,
+            204
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1-1/2\" Ribbed Metal Roof Deck, 2\" Lightweight Fill & 4I7.7 Oculus Trimmers"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "10-a10:20/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B_B1_C/S16",
+          "callout_number": "B/B1/C",
+          "title": "WF to Corner Wall Detail (B/B1) & 24WF68 to H-Column Grouted Pocket Detail (C)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            208,
+            520,
+            385
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "2-1\"\u00d8 Anchor Bolts, Grouted Pockets & Bearing Plates on H-Columns B/C/D"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "45-s14:F/S14"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "D_S16/S16",
+          "callout_number": "D/D1",
+          "title": "24WF68 Radial Girder to 16WF36 Transfer Saddle on Paired 18\"\u00d8 Columns (D/D1)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            522,
+            208,
+            1075,
+            385
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "elevation_ft": 15.2813,
+            "subject": "16WF36 Saddle @ 5'-4\" C/C Twin Columns Carrying 24WF68 Above EL. +139'-10\" Ceiling"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "06-a6:PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "E_TO_K1/S16",
+          "callout_number": "E-K1",
+          "title": "WF Wall Bearing, Side Shear Connections, Bottom Flange & Wall Bracket Details (E-K1)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            388,
+            1075,
+            548
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "A325 High-Strength Shear Tabs & Welded Seat Brackets"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "L_TO_P/S16",
+          "callout_number": "L-P",
+          "title": "South Wing 16WF40 / 3-1/2\" Extra Strong Pipe Column Framing Details (L-P)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            552,
+            1075,
+            698
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "South Entrance Wing Interior Steel Pipe Columns & Concrete Slab Bearing"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -6416,12 +7998,159 @@
       "sheet_type": "Structural Details",
       "title_block": "STRUCTURAL STEEL DETAILS - II",
       "contents": "Focus on the main skylight framing details, skewed bracing, and header beam integration.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/48-s17.json",
+      "detail_count": 5,
+      "primitive_count": 4,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "A_B_C/S17",
+          "callout_number": "A/B/C",
+          "title": "18WF50 Radial Header Beam Details: To 21WF (A), To Conc. Column (B) & To Wall (C)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            0,
+            650,
+            148
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 13.1667,
+            "subject": "18WF50 Header Beams Furred Down to Z = +13'-2\" (EL. +141'-8\") Across Skylight Opening"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "18-a18:5/A18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "E_E1/S17",
+          "callout_number": "E/E1",
+          "title": "Typical Support @ Side of WF & Skewed Connection Detail (E/E1)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            654,
+            0,
+            1075,
+            165
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Skewed Radial Fan Girder Intersection Plates & Shear Tabs"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "D/S17",
+          "callout_number": "D/S17",
+          "title": "Main Skylight Frame Details (Curved North Daylight Scoop Steel Truss)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            58,
+            152,
+            650,
+            466
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 18.8,
+          "px_per_ft_y": 18.8,
+          "scale_source": "calibrated",
+          "origin_px": [
+            308.0,
+            356.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 11.3333,
+            "datum_el_ft": 139.8333,
+            "origin_wp": "R = 28'-10\" Daylight Ref. Line @ Ceiling EL. +139'-10\""
+          },
+          "parent_refs": [
+            "18-a18:4/A18",
+            "36-s5:PLAN/S5"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "F/S17",
+          "callout_number": "F/S17",
+          "title": "Typical Moment/Shear Connection: 24WF68 Inner Polygonal Ring to Radial 24WF68",
+          "view_type": "detail_section",
+          "bbox_px": [
+            654,
+            168,
+            1075,
+            276
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 15.2813,
+            "subject": "1\"x8\" Bottom Tie Plate, 3/8\"x4\" Top Tie Plate & Stiffeners at T.O. WF EL. +143'-9 3/8\""
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G/S17",
+          "callout_number": "G/S17",
+          "title": "8WF17 Cantilevered Eave Rafter to 21WF96 North Edge Beam (+10\" Up-Step)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            654,
+            279,
+            1075,
+            445
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "elevation_ft": 16.0833,
+            "subject": "Upward-Sloping North Eave Climbing +10\" from EL. +143'-9 3/8\" to EL. +144'-7 3/8\""
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5",
+            "17-a17:1/A17"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "49-s18",
@@ -6435,12 +8164,128 @@
       "sheet_type": "Structural Details",
       "title_block": "SITE STRUCTURES",
       "contents": "Site retaining wall layouts and extensive rebar schedules for retaining walls and the Entry Canopy foundation.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/49-s18.json",
+      "detail_count": 4,
+      "primitive_count": 1,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "A1_B1_CANOPY/S18",
+          "callout_number": "A1/B1",
+          "title": "South Entry Canopy Foundation Plan (A1) & Structural Steel Framing Plan (B1: 17'-0\" x 16'-6\")",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            52,
+            0,
+            445,
+            204
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "calibrated",
+          "origin_px": [
+            309.0,
+            159.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": 10.8333,
+            "subject": "Exact 2x2 Grid of 5\"\u00d8 Pipe Columns @ 17'-0\" E-W x 16'-6\" N-S, 8C18.75 & 8C8.5 Channels"
+          },
+          "parent_refs": [
+            "28-a27:CANOPY_RCP/A27",
+            "12-a12:SOUTH/A12"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A2_B2_GRADE_BMS/S18",
+          "callout_number": "A2/B2",
+          "title": "Entry Canopy Concrete Grade Beams 1 & 2 (Sim. Beam 3) Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            52,
+            206,
+            445,
+            342
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Entry Canopy Grade Beams 1-3 Tieing Pipe Columns Into Lobby Wall"
+          },
+          "parent_refs": [
+            "A1_B1_CANOPY/S18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "CANOPY_SECTS/S18",
+          "callout_number": "A3-D3",
+          "title": "Entry Canopy Steel Connection Details: 5\" Pipe Top/Base & Channel Joints (A3-D3)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            346,
+            445,
+            622
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "8C18.75 Twin Girders, 8C8.5 Joists, 10C15.3 Fascia & Base Anchor Bolts"
+          },
+          "parent_refs": [
+            "A1_B1_CANOPY/S18",
+            "28-a27:CANOPY_SILL_COL/A27"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "SITE_RET_B/S18",
+          "callout_number": "B/S18",
+          "title": "Site Cantilever Retaining Wall Types I & II Sections & Rebar Schedule",
+          "view_type": "detail_section",
+          "bbox_px": [
+            450,
+            0,
+            820,
+            488
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Exterior Approach & Retaining Terrace Wall Heights 4'-0\" to 16'-0\""
+          },
+          "parent_refs": [
+            "02-a2:RET_WALL_SECT/A2",
+            "02-a2:1/A2"
+          ],
+          "status": "segmented"
+        }
+      ]
     }
   ]
 }
