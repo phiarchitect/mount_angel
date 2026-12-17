@@ -3,7 +3,7 @@
   "project": "Mount Angel Abbey Library \u2014 Architectural Scriptorium",
   "master_datum": "Working Point #3 (0'-0\", 0'-0\" on Level 3 EL. +128'-6\" / Survey Grid 6)",
   "total_sheets": 47,
-  "calibrated_or_better_sheets": 13,
+  "calibrated_or_better_sheets": 20,
   "batches": {
     "1": "Plans, Reflected Ceiling Plans, Furniture & Structural Plans (01-a1..10-a10, 29-f1..31-f3, 32-s1..36-s5)",
     "2": "Exterior Elevations & Master Cross-Sections (11-a11..14-a14)",
@@ -23,12 +23,88 @@
       "sheet_type": "Site Plan / Title Sheet",
       "title_block": "LOCATION AND ACCESS PLAN / MT. ANGEL ABBEY LIBRARY, ST. BENEDICT, OREGON",
       "contents": "Overall site plan with topography contours, 'List of Drawings' index, 'Key to Symbols', and project title info.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/01-a1.json",
+      "detail_count": 3,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 6,
+      "viewports": [
+        {
+          "detail_id": "PLAN/A1",
+          "callout_number": "PLAN",
+          "title": "Location and Access Plan (Mount Angel Hilltop Campus)",
+          "view_type": "plan",
+          "bbox_px": [
+            25,
+            18,
+            760,
+            595
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Hilltop Abbey Campus, Topography & Access Roads"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "LIST/A1",
+          "callout_number": "LIST",
+          "title": "List of Drawings (A, S, F, P, M, E Series Index)",
+          "view_type": "schedule",
+          "bbox_px": [
+            780,
+            18,
+            1128,
+            412
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Complete Contract Drawing Set Index (Job No. 340)"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "SYMBOLS/A1",
+          "callout_number": "KEY",
+          "title": "Key to Symbols & Wall / Partition Types Legend",
+          "view_type": "notes",
+          "bbox_px": [
+            780,
+            420,
+            1110,
+            595
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Graphic Callout Conventions & Partition Material Hatches"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "02-a2",
@@ -42,12 +118,285 @@
       "sheet_type": "Site Plan / Sections",
       "title_block": "SITE PLAN",
       "contents": "Detailed site layout including roads, topography, existing buildings, and several sections showing stairs and typical tread details.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/02-a2.json",
+      "detail_count": 10,
+      "primitive_count": 3,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/A2",
+          "callout_number": "PLAN",
+          "title": "Site Plan (Hilltop Crest, Existing Seminary Buildings & Access Drives)",
+          "view_type": "plan",
+          "bbox_px": [
+            222,
+            175,
+            1066,
+            540
+          ],
+          "scale_label": "1\" = 20'-0\"",
+          "scale_ratio": 240.0,
+          "px_per_ft_x": 1.32,
+          "px_per_ft_y": 1.32,
+          "scale_source": "calibrated",
+          "origin_px": [
+            504.0,
+            367.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "origin_wp": "WP #3",
+            "subject": "Site Plan Building Footprint & Topographic Contours"
+          },
+          "parent_refs": [],
+          "status": "traced"
+        },
+        {
+          "detail_id": "5/A2",
+          "callout_number": "5",
+          "title": "Stair No. 6 \u2014 Exterior West Campus Stair Plan & Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            52,
+            0,
+            295,
+            182
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XZ",
+            "subject": "West Campus Approach Stair & Retaining Wall"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "4/A2",
+          "callout_number": "4",
+          "title": "Stair No. 5 \u2014 Retaining Wall Stair Plan & Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            305,
+            0,
+            560,
+            170
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XZ",
+            "subject": "Exterior Concrete Cheek Stair & Retaining Wall"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "3/A2",
+          "callout_number": "3",
+          "title": "Plan Section \u2014 Retaining Wall Return",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            565,
+            0,
+            695,
+            145
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Site Retaining Wall Joint"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "2/A2",
+          "callout_number": "2",
+          "title": "Plan Section \u2014 Curb & Expansion Splice",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            698,
+            0,
+            775,
+            145
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Exterior Retaining Curb Corner"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1/A2",
+          "callout_number": "1",
+          "title": "Section \u2014 Typical Terrace Steps & Retaining Wall",
+          "view_type": "detail_section",
+          "bbox_px": [
+            780,
+            0,
+            1066,
+            178
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XZ",
+            "subject": "Terrace Planter Retaining Wall & Tile Drain"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "6/A2",
+          "callout_number": "6",
+          "title": "Typical Exterior Stair Tread & Nosing Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            45,
+            345,
+            220,
+            485
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Broom-Finished Concrete Tread & Nosing"
+          },
+          "parent_refs": [
+            "5/A2",
+            "4/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "STAIR_SECT/A2",
+          "callout_number": "SECT",
+          "title": "Exterior Entry Approach Stair Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            45,
+            570,
+            345,
+            698
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XZ",
+            "subject": "Sloped Exterior Concrete Flight & Handrail"
+          },
+          "parent_refs": [
+            "PLAN/A2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "RET_WALL_SECT/A2",
+          "callout_number": "SECT",
+          "title": "Type I & II Site Retaining Wall & Crawl Slab Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            500,
+            535,
+            748,
+            698
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "YZ",
+            "subject": "Type I Retaining Wall & Level 2 Backfill"
+          },
+          "parent_refs": [
+            "PLAN/A2",
+            "49-s18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/A2",
+          "callout_number": "NOTES",
+          "title": "Site Survey Legend & General Grading Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            752,
+            540,
+            1066,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "2 FT Contour Interval Legend & Job Limits"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "03-a3",
@@ -61,22 +410,22 @@
       "sheet_type": "Floor Plan",
       "title_block": "FLOOR PLAN LEVEL #1",
       "contents": "First level floor plan including fan-shaped layout outline, corner details, splitting details, and general notes.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/03-a3.json",
+      "detail_count": 5,
+      "primitive_count": 7,
+      "fact_count": 6,
       "viewports": [
         {
-          "detail_id": "03-a3",
-          "callout_number": "03-a3",
+          "detail_id": "PLAN/A3",
+          "callout_number": "PLAN",
           "title": "Floor Plan Level #1 (Architectural)",
           "view_type": "plan",
           "bbox_px": [
+            42,
             0,
-            0,
-            1135,
-            700
+            1068,
+            535
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -90,12 +439,120 @@
           "rot_deg": -0.12,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": -24.28,
+            "elevation_ft": -28.5,
+            "datum_el_ft": 100.0,
             "z_min_m": -8.8,
-            "z_max_m": -4.5
+            "z_max_m": -4.5,
+            "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "calibrated"
+          "status": "traced"
+        },
+        {
+          "detail_id": "BOND/A3",
+          "callout_number": "1",
+          "title": "Exterior Corner Pier Brick Masonry Elevation",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            58,
+            536,
+            198,
+            698
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Split-Faced Brick Pier Pattern & Flashing"
+          },
+          "parent_refs": [
+            "PLAN/A3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "2/A3",
+          "callout_number": "2",
+          "title": "Corner Detail \u2014 Split Brick & Exposed Concrete Pier Elevations",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            200,
+            540,
+            682,
+            698
+          ],
+          "scale_label": "1\" = 1'-0\"",
+          "scale_ratio": 12.0,
+          "px_per_ft_x": 27.0,
+          "px_per_ft_y": 27.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Split Brick Courser Joints & Concrete Wall Stepped Caps"
+          },
+          "parent_refs": [
+            "PLAN/A3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "WALL_DET/A3",
+          "callout_number": "DET",
+          "title": "Level 1 Column / Exposed Aggregate & Brick Sidewalk Conditions",
+          "view_type": "detail_section",
+          "bbox_px": [
+            685,
+            558,
+            862,
+            698
+          ],
+          "scale_label": "1\" = 1'-0\"",
+          "scale_ratio": 12.0,
+          "px_per_ft_x": 27.0,
+          "px_per_ft_y": 27.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Split Pavers, Exposed Aggregate & Concrete Sidewalk"
+          },
+          "parent_refs": [
+            "PLAN/A3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/A3",
+          "callout_number": "NOTES",
+          "title": "Level 1 Floor Plan General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            865,
+            622,
+            1068,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Cross-references to A-6, S-2, A-22, A-23 & Dimensioning Convention"
+          },
+          "parent_refs": [],
+          "status": "segmented"
         }
       ]
     },
@@ -111,22 +568,22 @@
       "sheet_type": "Floor Plan",
       "title_block": "FLOOR PLAN LEVEL TWO",
       "contents": "Second level floor plan denoting reading areas, stacks, mechanical areas, and general layout notes.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/04-a4.json",
+      "detail_count": 2,
+      "primitive_count": 8,
+      "fact_count": 6,
       "viewports": [
         {
-          "detail_id": "04-a4",
-          "callout_number": "04-a4",
-          "title": "Floor Plan Level #2 (Architectural)",
+          "detail_id": "PLAN/A4",
+          "callout_number": "PLAN",
+          "title": "Floor Plan Level Two (Stacks, Enclosed Carrels, Seminar 214/216, Mechanical)",
           "view_type": "plan",
           "bbox_px": [
+            35,
             0,
-            0,
-            1144,
-            700
+            1070,
+            668
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -140,12 +597,39 @@
           "rot_deg": -0.1,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": -9.51,
+            "elevation_ft": -14.0,
+            "datum_el_ft": 114.5,
             "z_min_m": -4.4,
-            "z_max_m": -0.2
+            "z_max_m": -0.2,
+            "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "calibrated"
+          "status": "traced"
+        },
+        {
+          "detail_id": "NOTES/A4",
+          "callout_number": "NOTES",
+          "title": "Level Two General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            870,
+            618,
+            1068,
+            696
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Dimensioning Notes & Structural Cross-References (A-6, S-3, A-22, A-23)"
+          },
+          "parent_refs": [],
+          "status": "segmented"
         }
       ]
     },
@@ -238,12 +722,149 @@
       "sheet_type": "Plan / Details",
       "title_block": "BASIC PLAN LAYOUT",
       "contents": "Geometrical and structural layout of the fan shape, showing radial column lines and several window/jamb details (West Jamb, East Jamb).",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/06-a6.json",
+      "detail_count": 5,
+      "primitive_count": 7,
+      "fact_count": 6,
+      "viewports": [
+        {
+          "detail_id": "PLAN/A6",
+          "callout_number": "PLAN",
+          "title": "Basic Plan Layout (Polycentric Working Points WP #1..#10 & Structural Grid)",
+          "view_type": "plan",
+          "bbox_px": [
+            35,
+            18,
+            1074,
+            696
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.66,
+          "px_per_ft_y": 6.66,
+          "scale_source": "calibrated",
+          "origin_px": [
+            681.0,
+            682.5
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": 0.0,
+            "datum_el_ft": 128.5,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [],
+          "status": "traced"
+        },
+        {
+          "detail_id": "1/A6",
+          "callout_number": "1",
+          "title": "West Jamb Brick & Concrete Detail",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            58,
+            0,
+            198,
+            142
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "West Brick Jamb Courser & Anchor Plate @ WP #4"
+          },
+          "parent_refs": [
+            "PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "2/A6",
+          "callout_number": "2",
+          "title": "East Jamb Brick & Concrete Detail",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            202,
+            0,
+            345,
+            142
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "East Brick Return & Saw-Cut Bricks @ WP #5/#6/#8"
+          },
+          "parent_refs": [
+            "PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "3/A6",
+          "callout_number": "3",
+          "title": "Jamb East of W.P. #9 (Obtuse Angle Brick & Concrete Detail)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            348,
+            0,
+            505,
+            142
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Obtuse Angle Mortar Fill & Rough Concrete Jamb @ Level 2"
+          },
+          "parent_refs": [
+            "PLAN/A6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/A6",
+          "callout_number": "NOTES",
+          "title": "Basic Plan Layout General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            870,
+            622,
+            1072,
+            695
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "14 Columns & Non-Rectangular Structural Element Layout Key"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "07-a7",
@@ -257,22 +878,22 @@
       "sheet_type": "Roof Plan / Details",
       "title_block": "ROOF PLAN & DETAILS",
       "contents": "Layout of the roof with skylights, parapet walls, sill details, flashings, scuppers, and built-up roofing areas.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/07-a7.json",
+      "detail_count": 12,
+      "primitive_count": 6,
+      "fact_count": 6,
       "viewports": [
         {
-          "detail_id": "07-a7",
-          "callout_number": "07-a7",
-          "title": "Roof Plan & Skylights \u2014 Roof Geometry Check",
+          "detail_id": "PLAN/A7",
+          "callout_number": "PLAN",
+          "title": "Roof Plan & Skylights",
           "view_type": "plan",
           "bbox_px": [
-            0,
-            0,
-            1145,
-            700
+            182,
+            130,
+            862,
+            635
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -286,12 +907,317 @@
           "rot_deg": 0.05,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": 0.0,
+            "elevation_ft": 15.75,
+            "datum_el_ft": 144.25,
             "z_min_m": 3.1,
-            "z_max_m": 8.0
+            "z_max_m": 8.0,
+            "origin_wp": "WP #3"
           },
           "parent_refs": [],
-          "status": "calibrated"
+          "status": "traced"
+        },
+        {
+          "detail_id": "9/A7",
+          "callout_number": "9",
+          "title": "Head Detail \u2014 Skylight",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            0,
+            214,
+            165
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "subject": "North Skylight Ridge Flashing & Aluminum Frame Head"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "18-a18:4/A18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "10/A7",
+          "callout_number": "10",
+          "title": "Vertical Mullion \u2014 Skylight",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            216,
+            0,
+            310,
+            145
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_plan",
+            "subject": "Aluminum Skylight Mullion & Wire Glass Pocket"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "9/A7"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "11/A7",
+          "callout_number": "11",
+          "title": "Curb Detail \u2014 Dome Skylight & Steel Screen",
+          "view_type": "detail_section",
+          "bbox_px": [
+            312,
+            0,
+            520,
+            175
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Circular Conical Skylight Curb & Diffuser Throat"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "47-s16"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "12/A7",
+          "callout_number": "12",
+          "title": "Overflow Scupper Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            524,
+            0,
+            815,
+            118
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Parapet Overflow Scupper & Copper Flashing"
+          },
+          "parent_refs": [
+            "PLAN/A7"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "1/A7",
+          "callout_number": "1",
+          "title": "Parapet Detail \u2014 North Wall & 1A Parapet Wall Section",
+          "view_type": "detail_section",
+          "bbox_px": [
+            820,
+            0,
+            1068,
+            305
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "North Wall Copper Parapet Cap, Cant Strip & Continuous Flashing"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "17-a17"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "8/A7",
+          "callout_number": "8",
+          "title": "Sill Detail \u2014 Skylight (52.4\u00b0 Sloped Curb)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            168,
+            222,
+            345
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "subject": "52.4\u00b0 Aluminum Skylight Sill atop Lightweight Concrete Curb"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "18-a18:4/A18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "13/A7",
+          "callout_number": "13",
+          "title": "Section Thru Parapet & Window Washer's Support",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            348,
+            244,
+            515
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Trolley Beam & Roof Tie-Back Davit Socket (Det. A & B)"
+          },
+          "parent_refs": [
+            "PLAN/A7"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "14/A7",
+          "callout_number": "14",
+          "title": "Section \u2014 Roof Board Walk",
+          "view_type": "detail_section",
+          "bbox_px": [
+            730,
+            265,
+            860,
+            340
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Pressure-Treated Duckboard Roof Maintenance Walkway"
+          },
+          "parent_refs": [
+            "PLAN/A7"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "2/A7",
+          "callout_number": "2",
+          "title": "Parapet Detail (Typical Condition) & 3 Fascia Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            864,
+            310,
+            1068,
+            698
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Typical Copper Parapet & Brick Clerestory Fascia"
+          },
+          "parent_refs": [
+            "PLAN/A7"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "COPPER_EAVE/A7",
+          "callout_number": "DET",
+          "title": "Sloped Skylight Back Eave & Bottom Flashing Details",
+          "view_type": "detail_section",
+          "bbox_px": [
+            50,
+            518,
+            244,
+            698
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "radial_section",
+            "subject": "19.5\u00b0 Standing-Seam Copper Roofing Back Curb"
+          },
+          "parent_refs": [
+            "PLAN/A7",
+            "18-a18:4/A18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "MISC_ROOF/A7",
+          "callout_number": "MISC",
+          "title": "Roof Scupper, Pipe Anchor & Control Joint Details",
+          "view_type": "detail_section",
+          "bbox_px": [
+            250,
+            610,
+            845,
+            698
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Pipe Anchor Hood, Scupper & Roof Control Joint"
+          },
+          "parent_refs": [
+            "PLAN/A7"
+          ],
+          "status": "segmented"
         }
       ]
     },
@@ -307,12 +1233,70 @@
       "sheet_type": "Ceiling Plan",
       "title_block": "REFLECTED CEILING PLAN LEVEL #1",
       "contents": "Ceiling layout showing lighting placement over the stacks & reading areas on the first floor.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/08-a8.json",
+      "detail_count": 2,
+      "primitive_count": 6,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/A8",
+          "callout_number": "RCP",
+          "title": "Reflected Ceiling Plan Level #1 (Stack Lighting & Core Soffits)",
+          "view_type": "rcp",
+          "bbox_px": [
+            110,
+            90,
+            985,
+            560
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.368,
+          "px_per_ft_y": 3.345,
+          "scale_source": "calibrated",
+          "origin_px": [
+            622.5,
+            417.5
+          ],
+          "rot_deg": -0.1,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": -15.5,
+            "datum_el_ft": 113.0,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "03-a3:PLAN/A3"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "NOTES/A8",
+          "callout_number": "NOTES",
+          "title": "Level 1 Reflected Ceiling General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            865,
+            620,
+            1068,
+            695
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Fixture Centering Rule"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "09-a9",
@@ -326,12 +1310,124 @@
       "sheet_type": "Ceiling Plan",
       "title_block": "REFLECTED CEILING PLAN LEVEL #2",
       "contents": "Ceiling grid and lighting layout for the second floor, including typical carrell details.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/09-a9.json",
+      "detail_count": 4,
+      "primitive_count": 7,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/A9",
+          "callout_number": "RCP",
+          "title": "Reflected Ceiling Plan Level #2 (Carrel Drums, Stack Strips & Mezzanine Well)",
+          "view_type": "rcp",
+          "bbox_px": [
+            110,
+            102,
+            965,
+            590
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.38,
+          "px_per_ft_y": 3.345,
+          "scale_source": "calibrated",
+          "origin_px": [
+            622.2,
+            420.5
+          ],
+          "rot_deg": -0.1,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": -2.5,
+            "datum_el_ft": 126.0,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "CARREL_TYP/A9",
+          "callout_number": "DET",
+          "title": "Typical Carrel Reflected Ceiling Detail",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            580,
+            0,
+            818,
+            114
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Diffuser, Round Surface Light Fixture & Heat Detector Inside Carrel"
+          },
+          "parent_refs": [
+            "PLAN/A9"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "CARREL_LRG/A9",
+          "callout_number": "DET",
+          "title": "Typical Large Carrel Reflected Ceiling Detail",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            820,
+            0,
+            1020,
+            150
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Twin Round Ceiling Fixtures & Corner Diffuser in Large Double Carrel"
+          },
+          "parent_refs": [
+            "PLAN/A9"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/A9",
+          "callout_number": "NOTES",
+          "title": "Level 2 Reflected Ceiling General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            855,
+            615,
+            1068,
+            695
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Fixture Centering Specification"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "10-a10",
@@ -345,27 +1441,27 @@
       "sheet_type": "Ceiling Plan / Details",
       "title_block": "REFLECTED CEILING PLAN LEVEL #3 & DETAILS",
       "contents": "Third-level ceiling plan, particularly detailing the skylight ceiling screens, transitions, and oculus layouts.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/10-a10.json",
+      "detail_count": 11,
+      "primitive_count": 6,
+      "fact_count": 7,
       "viewports": [
         {
-          "detail_id": "10-a10",
-          "callout_number": "10-a10",
-          "title": "Reflected Ceiling Plan Level #3",
+          "detail_id": "PLAN/A10",
+          "callout_number": "RCP",
+          "title": "Reflected Ceiling Plan Level #3 (Skylight Scoop Opening, Slatted Wood Drum & Oculi)",
           "view_type": "rcp",
           "bbox_px": [
-            0,
-            0,
-            1145,
-            700
+            182,
+            130,
+            818,
+            682
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
           "px_per_ft_x": 3.04,
-          "px_per_ft_y": 2.866,
+          "px_per_ft_y": 3.04,
           "scale_source": "calibrated",
           "origin_px": [
             595.0,
@@ -374,12 +1470,289 @@
           "rot_deg": 0.0,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": 0.0,
+            "elevation_ft": 11.3333,
+            "datum_el_ft": 139.8333,
             "z_min_m": 2.7,
-            "z_max_m": 4.65
+            "z_max_m": 4.65,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "07-a7:PLAN/A7"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "12_19/A10",
+          "callout_number": "12/19",
+          "title": "Enlarged West Entry & Slatted Wood Drum RCP (R = 22'-0\" to WP #3)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            18,
+            0,
+            174,
+            422
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "West Entry Lobby Parallel Slats & Radial Transition (Det. 12 & 19)"
+          },
+          "parent_refs": [
+            "PLAN/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "10_18/A10",
+          "callout_number": "10/18",
+          "title": "Enlarged East Control Drum Sweep Across Glass Wall (Det. 10 & 18)",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            176,
+            0,
+            366,
+            422
+          ],
+          "scale_label": "3/4\" = 1'-0\"",
+          "scale_ratio": 16.0,
+          "px_per_ft_x": 20.25,
+          "px_per_ft_y": 20.25,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "R = 22'-0\" Wood Drum Crossing East Glass Mullion into Circ. Librarian 322"
+          },
+          "parent_refs": [
+            "PLAN/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "20/A10",
+          "callout_number": "20",
+          "title": "Reflected Ceiling Plan \u2014 Circular Oculus at Conical Skylight",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            52,
+            535,
+            250,
+            696
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "4'-4\" Dia. Plaster Throat Oculus & Plaster Mould"
+          },
+          "parent_refs": [
+            "PLAN/A10",
+            "47-s16"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "2_3/A10",
+          "callout_number": "2/3",
+          "title": "Skylight Edge Conditions (Acoustic Tile & Plaster Ceiling)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            0,
+            1068,
+            178
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Daylight Opening Plaster Drop Fascia & Acoustic Tile Reveal"
+          },
+          "parent_refs": [
+            "PLAN/A10",
+            "18-a18:4/A18"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "4/A10",
+          "callout_number": "4",
+          "title": "Overhang Detail at Entry & Stair Corners (4'-1\" Wood Screen Overhang)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            196,
+            1068,
+            342
+          ],
+          "scale_label": "1-1/2\" = 1'-0\"",
+          "scale_ratio": 8.0,
+          "px_per_ft_x": 40.5,
+          "px_per_ft_y": 40.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "4'-1\" Radial Slatted Overhang & Recessed Cove Fixture"
+          },
+          "parent_refs": [
+            "PLAN/A10",
+            "12_19/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "14_5/A10",
+          "callout_number": "14/5",
+          "title": "Wood Slat Transition Details (Oblique Angle & Parallel)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            344,
+            1068,
+            426
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "1x2 Hemlock/Douglas Fir Slat Framing @ 1-1/2\" Spacing"
+          },
+          "parent_refs": [
+            "4/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "15_6/A10",
+          "callout_number": "15/6",
+          "title": "Ceiling Screen Joints (Parallel & Normal to Slats)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            428,
+            1068,
+            514
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Plenum Batten Splice & Runner Backing"
+          },
+          "parent_refs": [
+            "4/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "16_7/A10",
+          "callout_number": "16/7",
+          "title": "Oculus Edge & Card Catalog Ceiling Screen Edge",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            516,
+            1068,
+            598
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Skylight Oculus Lip & Wood Screen End Fascia"
+          },
+          "parent_refs": [
+            "20/A10",
+            "4/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "17_8/A10",
+          "callout_number": "17/8",
+          "title": "Curtain Track at Lobby & Edge at Circ. Librarian",
+          "view_type": "detail_section",
+          "bbox_px": [
+            785,
+            600,
+            1068,
+            650
+          ],
+          "scale_label": "3\" = 1'-0\"",
+          "scale_ratio": 4.0,
+          "px_per_ft_x": 81.0,
+          "px_per_ft_y": 81.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Recessed Curtain Track & Acoustic Tile Edge"
+          },
+          "parent_refs": [
+            "PLAN/A10"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/A10",
+          "callout_number": "NOTES",
+          "title": "Ceiling Screen Details General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            785,
+            652,
+            1068,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Pine Framing & Douglas Fir / Hemlock Pre-Finished Wood Slats"
           },
           "parent_refs": [],
-          "status": "calibrated"
+          "status": "segmented"
         }
       ]
     },
@@ -1064,12 +2437,72 @@
       "sheet_type": "Floor Plan (Furniture/Fixtures)",
       "title_block": "STACK LAYOUT LEVEL #2",
       "contents": "Dedicated layout for bookshelf placement on Level 2 (three concentric radial stack rings + Benedictina Room 216), including book capacity schedules, spacing dimensions, and overhead stack lighting designations.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/29-f1.json",
+      "detail_count": 2,
+      "primitive_count": 7,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/F1",
+          "callout_number": "PLAN",
+          "title": "Stack Layout Level #2 (Three Concentric Radial Stack Tiers & Benedictina 216)",
+          "view_type": "plan",
+          "bbox_px": [
+            45,
+            0,
+            1068,
+            692
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.36,
+          "px_per_ft_y": 3.33,
+          "scale_source": "calibrated",
+          "origin_px": [
+            617.5,
+            416.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": -14.0,
+            "datum_el_ft": 114.5,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "04-a4:PLAN/A4"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "CAP_SCHED/F1",
+          "callout_number": "SCHED",
+          "title": "Level 2 Book Capacity Schedule & Stack Lighting Key",
+          "view_type": "schedule",
+          "bbox_px": [
+            830,
+            500,
+            1025,
+            628
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Book Capacity at 8 Vols/Lin Ft & Stack Lighting Shading Legend"
+          },
+          "parent_refs": [
+            "PLAN/F1"
+          ],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "30-f2",
@@ -1083,12 +2516,97 @@
       "sheet_type": "Floor Plan (Furniture/Fixtures)",
       "title_block": "STACK LAYOUT LEVEL #3",
       "contents": "Expansive bookshelf arrangements for the main fan-shaped upper floor (Level 3 \u2014 20 radial ranges, 14 East Diagonal wall-mounted units, Mezzanine reference bookwall, and Rare Book Vault 342) with installed vs. future stack shading and exact book capacities.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/30-f2.json",
+      "detail_count": 3,
+      "primitive_count": 7,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/F2",
+          "callout_number": "PLAN",
+          "title": "Stack Layout Level #3 (20 Radial Ranges, East Diagonal 14 Wall Units, Mezzanine & Vault 342)",
+          "view_type": "plan",
+          "bbox_px": [
+            45,
+            0,
+            1068,
+            692
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.36,
+          "px_per_ft_y": 3.33,
+          "scale_source": "calibrated",
+          "origin_px": [
+            617.5,
+            416.0
+          ],
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": 0.0,
+            "datum_el_ft": 128.5,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "05-a5:PLAN/A5"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "CAP_SCHED/F2",
+          "callout_number": "SCHED",
+          "title": "Level 3 Book Capacity Schedule & Lighting Fixture Key",
+          "view_type": "schedule",
+          "bbox_px": [
+            842,
+            456,
+            1064,
+            616
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Stacks & Reading (67,882) + Reading Level (2,368) + Vault (8,384) = 78,634 Vols"
+          },
+          "parent_refs": [
+            "PLAN/F2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/F2",
+          "callout_number": "NOTES",
+          "title": "Level 3 Stack Layout General Notes",
+          "view_type": "notes",
+          "bbox_px": [
+            860,
+            626,
+            1066,
+            696
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Dimensioning Notes & Reference Cross-Links"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "31-f3",
@@ -1102,12 +2620,97 @@
       "sheet_type": "Floor Plan (Furniture/Fixtures)",
       "title_block": "LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE)",
       "contents": "Dedicated two-ring radial bookshelf layout for Level 1 outside the 5-sided concrete retaining wall, detailing double-faced radial ranges and single-faced retaining-wall units.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
-      "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "status": "traced",
+      "sheet_file": "drawings/sheets/31-f3.json",
+      "detail_count": 3,
+      "primitive_count": 6,
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "PLAN/F3",
+          "callout_number": "PLAN",
+          "title": "Level 1 Floor Plan Stack Layout \u2014 Two Concentric Radial Rings (Add Alternate)",
+          "view_type": "plan",
+          "bbox_px": [
+            145,
+            72,
+            955,
+            560
+          ],
+          "scale_label": "1/8\" = 1'-0\"",
+          "scale_ratio": 96.0,
+          "px_per_ft_x": 3.34,
+          "px_per_ft_y": 3.31,
+          "scale_source": "calibrated",
+          "origin_px": [
+            615.0,
+            414.0
+          ],
+          "rot_deg": -0.1,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": -28.5,
+            "datum_el_ft": 100.0,
+            "origin_wp": "WP #3"
+          },
+          "parent_refs": [
+            "03-a3:PLAN/A3"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "CAP_SCHED/F3",
+          "callout_number": "SCHED",
+          "title": "Level 1 Book Capacity Schedule",
+          "view_type": "schedule",
+          "bbox_px": [
+            885,
+            298,
+            1048,
+            348
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "88,176 Volumes at 8 Vols/Lin Ft"
+          },
+          "parent_refs": [
+            "PLAN/F3"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "NOTES/F3",
+          "callout_number": "NOTE",
+          "title": "Add Alternate Contract Note",
+          "view_type": "notes",
+          "bbox_px": [
+            938,
+            618,
+            1068,
+            696
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "ADD ALTERNATE ONLY Scope Note"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "32-s1",
@@ -1121,12 +2724,254 @@
       "sheet_type": "Structural Notes / Details",
       "title_block": "GENERAL NOTES & TYPICAL DETAILS",
       "contents": "Foundation layouts, concrete/steel specs, typical wall sections, construction joints, anchors, retaining wall reinforcement schedules, and the Structural List of Drawings.",
-      "status": "indexed",
-      "sheet_file": null,
-      "detail_count": 0,
+      "status": "segmented",
+      "sheet_file": "drawings/sheets/32-s1.json",
+      "detail_count": 9,
       "primitive_count": 0,
-      "fact_count": 0,
-      "viewports": []
+      "fact_count": 5,
+      "viewports": [
+        {
+          "detail_id": "GENERAL_NOTES/S1",
+          "callout_number": "NOTES",
+          "title": "Structural General Notes (Materials, Concrete Classes, A36 Steel & Codes)",
+          "view_type": "notes",
+          "bbox_px": [
+            52,
+            0,
+            326,
+            698
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Structural Engineering Specification Clauses 1-9 (Job No. 340)"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "A/S1",
+          "callout_number": "A/S1",
+          "title": "Reinforcing Bar Hooks Detail",
+          "view_type": "detail_section",
+          "bbox_px": [
+            328,
+            0,
+            446,
+            150
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Standard ACI 90\u00b0 & 180\u00b0 Rebar Hooks"
+          },
+          "parent_refs": [
+            "GENERAL_NOTES/S1"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B/S1",
+          "callout_number": "B/S1",
+          "title": "Typical Anchor Bolts & Embedment Schedule",
+          "view_type": "schedule",
+          "bbox_px": [
+            448,
+            0,
+            566,
+            150
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Column Base Plate Anchor Bolt Embedments"
+          },
+          "parent_refs": [
+            "36-s5:PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "C/S1",
+          "callout_number": "C/S1",
+          "title": "Construction Joint Key Schedule",
+          "view_type": "schedule",
+          "bbox_px": [
+            568,
+            0,
+            778,
+            150
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Shear Keyway Sizing & Dowel Spacing"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "D/S1",
+          "callout_number": "D/S1",
+          "title": "Typical Horizontal Wall Corner & Tee Reinforcing Sections",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            328,
+            154,
+            778,
+            348
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Orthogonal & Obtuse Concrete Retaining Wall Corner Dowels"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "E/S1",
+          "callout_number": "E/S1",
+          "title": "Reinforcement in Concrete Wall Above Drilled Caisson",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            328,
+            352,
+            566,
+            594
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Continuous Single & Double Curtain Wall over Belled Caissons"
+          },
+          "parent_refs": [
+            "33-s2:PLAN/S2",
+            "37-s6"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "G/S1",
+          "callout_number": "G/S1",
+          "title": "Typical Bar Splice Schedule & Details",
+          "view_type": "schedule",
+          "bbox_px": [
+            568,
+            352,
+            782,
+            594
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "40 KSI & 60 KSI Tension/Compression Lap Splice Lengths (#3-#11)"
+          },
+          "parent_refs": [
+            "GENERAL_NOTES/S1"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "F/S1",
+          "callout_number": "F/S1",
+          "title": "Minimum Wall Reinforcing & Opening Schedule",
+          "view_type": "schedule",
+          "bbox_px": [
+            782,
+            0,
+            1068,
+            520
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Wall Thicknesses 6\"-18\" Single/Double Curtain Rebar & Opening Trim"
+          },
+          "parent_refs": [
+            "42-s11",
+            "43-s12"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "LIST/S1",
+          "callout_number": "INDEX",
+          "title": "Structural List of Drawings (S-1 to S-18)",
+          "view_type": "schedule",
+          "bbox_px": [
+            784,
+            522,
+            1066,
+            696
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "sheet",
+            "subject": "Complete Structural Sheet Index S-1 through S-18"
+          },
+          "parent_refs": [],
+          "status": "segmented"
+        }
+      ]
     },
     {
       "sheet_id": "33-s2",
@@ -1140,22 +2985,22 @@
       "sheet_type": "Structural Plan",
       "title_block": "LEVEL ONE FRAMING & FOUNDATION PLAN",
       "contents": "Layout indicating column grid, footing locations, slab dimensions, and bearing walls for Level 1.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/33-s2.json",
+      "detail_count": 2,
+      "primitive_count": 7,
+      "fact_count": 5,
       "viewports": [
         {
-          "detail_id": "33-s2",
-          "callout_number": "33-s2",
-          "title": "Level 1 Foundation & Framing Plan (Concrete)",
+          "detail_id": "PLAN/S2",
+          "callout_number": "PLAN",
+          "title": "Level One Framing & Foundation Plan (Belled Caissons, Core Walls & Footings)",
           "view_type": "plan",
           "bbox_px": [
-            0,
-            0,
-            1142,
-            700
+            52,
+            22,
+            1066,
+            695
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -1169,12 +3014,44 @@
           "rot_deg": -0.1,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": -24.28,
+            "elevation_ft": -28.5,
+            "datum_el_ft": 100.0,
             "z_min_m": -11.5,
-            "z_max_m": -4.5
+            "z_max_m": -4.5,
+            "origin_wp": "WP #3"
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "03-a3:PLAN/A3",
+            "32-s1:GENERAL_NOTES/S1"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A/S2",
+          "callout_number": "A/S2",
+          "title": "Dimension Layout at Column C-13",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            52,
+            0,
+            292,
+            108
+          ],
+          "scale_label": "N.T.S.",
+          "scale_ratio": null,
+          "px_per_ft_x": null,
+          "px_per_ft_y": null,
+          "scale_source": "nts",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "subject": "Caisson/Column C-13 Geometric Tie to WP #3 / WP #2"
+          },
+          "parent_refs": [
+            "PLAN/S2"
+          ],
+          "status": "segmented"
         }
       ]
     },
@@ -1190,22 +3067,22 @@
       "sheet_type": "Structural Plan",
       "title_block": "LEVEL TWO FRAMING & FOUNDATION PLAN",
       "contents": "Detailed structural framing grid for Level 2, defining major girders, beams, floor slabs, and load paths.",
-      "status": "calibrated",
-      "sheet_file": null,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/34-s3.json",
       "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "primitive_count": 7,
+      "fact_count": 5,
       "viewports": [
         {
-          "detail_id": "34-s3",
-          "callout_number": "34-s3",
-          "title": "Level 2 Framing & Foundation Plan (Concrete)",
+          "detail_id": "PLAN/S3",
+          "callout_number": "PLAN",
+          "title": "Level Two Framing & Foundation Plan (Concrete Girders G2.x, Radial Beams & South Footings)",
           "view_type": "plan",
           "bbox_px": [
-            0,
-            0,
-            1139,
-            700
+            48,
+            12,
+            1066,
+            695
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -1219,12 +3096,17 @@
           "rot_deg": -0.1,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": -14.44,
+            "elevation_ft": -14.0,
+            "datum_el_ft": 114.5,
             "z_min_m": -5.2,
-            "z_max_m": -1.5
+            "z_max_m": -1.5,
+            "origin_wp": "WP #3"
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "04-a4:PLAN/A4",
+            "38-s7"
+          ],
+          "status": "traced"
         }
       ]
     },
@@ -1240,22 +3122,22 @@
       "sheet_type": "Structural Plan",
       "title_block": "LEVEL THREE FRAMING & FOUNDATION PLAN",
       "contents": "The framing blueprint for the expansive upper deck (Level 3), displaying beam and girder networks supporting the fan shape.",
-      "status": "calibrated",
-      "sheet_file": null,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/35-s4.json",
       "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "primitive_count": 8,
+      "fact_count": 5,
       "viewports": [
         {
-          "detail_id": "35-s4",
-          "callout_number": "35-s4",
-          "title": "Level 3 Framing Plan (Concrete)",
+          "detail_id": "PLAN/S4",
+          "callout_number": "PLAN",
+          "title": "Level Three Framing & Foundation Plan (G3.x Girders, Radial Ribs, Well Parapet & South Footings)",
           "view_type": "plan",
           "bbox_px": [
-            0,
-            0,
-            1140,
-            700
+            48,
+            12,
+            1066,
+            695
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -1269,12 +3151,18 @@
           "rot_deg": -0.095,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": -0.66,
+            "elevation_ft": 0.0,
+            "datum_el_ft": 128.5,
             "z_min_m": -1.2,
-            "z_max_m": 2.8
+            "z_max_m": 2.8,
+            "origin_wp": "WP #3"
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "05-a5:PLAN/A5",
+            "39-s8",
+            "40-s9"
+          ],
+          "status": "traced"
         }
       ]
     },
@@ -1290,22 +3178,22 @@
       "sheet_type": "Structural Plan",
       "title_block": "ROOF LEVEL FRAMING PLAN",
       "contents": "Upper roof and vault ceiling framing, showing support structures for the complex skylights and radial roof spans.",
-      "status": "calibrated",
-      "sheet_file": null,
-      "detail_count": 1,
-      "primitive_count": 0,
-      "fact_count": 0,
+      "status": "traced",
+      "sheet_file": "drawings/sheets/36-s5.json",
+      "detail_count": 5,
+      "primitive_count": 5,
+      "fact_count": 5,
       "viewports": [
         {
-          "detail_id": "36-s5",
-          "callout_number": "36-s5",
-          "title": "Roof Level Framing Plan (Steel Superstructure)",
+          "detail_id": "PLAN/S5",
+          "callout_number": "PLAN",
+          "title": "Roof Level Framing Plan (24WF68 Radial Steel, Saddles, Purlins & 21WF68 Auditorium)",
           "view_type": "plan",
           "bbox_px": [
-            0,
-            0,
-            1140,
-            700
+            52,
+            108,
+            1066,
+            695
           ],
           "scale_label": "1/8\" = 1'-0\"",
           "scale_ratio": 96.0,
@@ -1319,12 +3207,128 @@
           "rot_deg": -0.095,
           "anchor": {
             "plane": "XY",
-            "elevation_ft": 0.0,
+            "elevation_ft": 15.28,
+            "datum_el_ft": 143.78,
             "z_min_m": 3.15,
-            "z_max_m": 7.5
+            "z_max_m": 7.5,
+            "origin_wp": "WP #3"
           },
-          "parent_refs": [],
-          "status": "calibrated"
+          "parent_refs": [
+            "07-a7:PLAN/A7",
+            "47-s16",
+            "48-s17"
+          ],
+          "status": "traced"
+        },
+        {
+          "detail_id": "A/S5",
+          "callout_number": "A/S5",
+          "title": "Beam BR.1 Elevation",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            58,
+            0,
+            265,
+            105
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Bridge Steel Girder BR.1 Framing Elevation"
+          },
+          "parent_refs": [
+            "PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "B/S5",
+          "callout_number": "B/S5",
+          "title": "Beam BR.2 Elevation",
+          "view_type": "detail_elevation",
+          "bbox_px": [
+            268,
+            0,
+            445,
+            105
+          ],
+          "scale_label": "1/2\" = 1'-0\"",
+          "scale_ratio": 24.0,
+          "px_per_ft_x": 13.5,
+          "px_per_ft_y": 13.5,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Bridge Steel Girder BR.2 Step Framing"
+          },
+          "parent_refs": [
+            "PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "C/S5",
+          "callout_number": "C/S5",
+          "title": "Pedestal & Roof Terrace Details (Elevation & Plan)",
+          "view_type": "detail_section",
+          "bbox_px": [
+            448,
+            0,
+            735,
+            110
+          ],
+          "scale_label": "1\" = 1'-0\"",
+          "scale_ratio": 12.0,
+          "px_per_ft_x": 27.0,
+          "px_per_ft_y": 27.0,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "vertical_detail",
+            "subject": "Roof Steel Pipe Support Pedestal, Flashing & Grout Pad"
+          },
+          "parent_refs": [
+            "PLAN/S5"
+          ],
+          "status": "segmented"
+        },
+        {
+          "detail_id": "VAULT_CEIL/S5",
+          "callout_number": "DET",
+          "title": "Rare Book Vault Ceiling Concrete Framing Plan",
+          "view_type": "detail_plan",
+          "bbox_px": [
+            855,
+            440,
+            1062,
+            622
+          ],
+          "scale_label": "1/4\" = 1'-0\"",
+          "scale_ratio": 48.0,
+          "px_per_ft_x": 6.75,
+          "px_per_ft_y": 6.75,
+          "scale_source": "predicted_from_sheet_dpi",
+          "origin_px": null,
+          "rot_deg": 0.0,
+          "anchor": {
+            "plane": "XY",
+            "elevation_ft": 11.3333,
+            "datum_el_ft": 139.8333,
+            "subject": "8\" Security Concrete Ceiling Slab over Rare Book Vault 342"
+          },
+          "parent_refs": [
+            "PLAN/S5"
+          ],
+          "status": "segmented"
         }
       ]
     },
