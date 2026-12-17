@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "total_sheets": 47,
-  "total_details": 299,
-  "calibrated_details": 76,
-  "total_primitives": 1159,
+  "total_details": 314,
+  "calibrated_details": 96,
+  "total_primitives": 1190,
   "total_facts": 294,
   "validation_errors": [],
   "invalid_fabrica_materials": [],
@@ -20,7 +20,7 @@
   },
   "counts_by_detail_status": {
     "segmented": 211,
-    "traced": 88
+    "traced": 103
   },
   "counts_by_fact_category": {
     "angle": 1,
@@ -1097,7 +1097,7 @@
       "target_module": "src/phiarchitect/mountangel/components/structural_columns.py",
       "source_sheets": [
         "45-s14:F/S14",
-        "45-s14:HC_B_D/S14",
+        "45-s14:C2/S14",
         "47-s16:D_S16/S16"
       ],
       "summary": "Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles spanning 5'-0\" C/C twin 18\"\u00d8 interior columns (D/S16)."

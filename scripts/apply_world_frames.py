@@ -14,7 +14,12 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from phiarchitect.mountangel.scriptorium import validate_sheet_record
-from phiarchitect.mountangel.vectors import AaltoGeometry
+from phiarchitect.mountangel.vectors import (
+    AaltoGeometry,
+    ft,
+    get_h_pier_polygons_ft,
+    polar_pt,
+)
 
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 
@@ -47,6 +52,13 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
     x_can_sw = -17.5
 
     specs: dict[tuple[str, str], dict[str, Any]] = {
+        ("02-a2", "PLAN/A2"): {
+            "origin_ft": [0.0, 0.0, -29.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "Site Plan (1/16\" = 1'-0\" datum) anchored on WP #3 (0, 0) at Z = -29'-0\"",
+        },
         ("03-a3", "PLAN/A3"): {
             "origin_ft": [0.0, 0.0, -28.5],
             "u_axis": [1.0, 0.0, 0.0],
@@ -74,6 +86,31 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "v_axis": [0.0, 1.0, 0.0],
             "section_cut": {"mode": "z", "pos_m": 1.2, "flip": False},
             "placement_note": "Basic Plan Layout (Polycentric WPs & Radial Grid @ +128'-6\" datum) anchored on WP #3 (0, 0)",
+        },
+        ("06-a6", "1/A6"): {
+            "origin_ft": [round(g.PT_A[0], 4), round(g.PT_A[1], 4), 3.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.25, "flip": False},
+            "placement_note": "West Jamb Brick & Concrete Detail 1/A6 (1-1/2\" = 1'-0\") @ West Prow WP #4",
+        },
+        ("06-a6", "2/A6"): {
+            "origin_ft": [round(g.PT_E[0], 4), round(g.PT_E[1], 4), 3.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.25, "flip": False},
+            "placement_note": "East Jamb Brick & Concrete Detail 2/A6 (1-1/2\" = 1'-0\") @ East Prow WP #10",
+        },
+        ("06-a6", "3/A6"): {
+            "origin_ft": [
+                round(get_h_pier_polygons_ft(level=3)[2][5][0], 4),
+                round(get_h_pier_polygons_ft(level=3)[2][5][1], 4),
+                3.5,
+            ],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.25, "flip": False},
+            "placement_note": "Obtuse Angle Jamb East of WP #9 Detail 3/A6 (1-1/2\" = 1'-0\") @ H-Pier D Right Flange",
         },
         ("08-a8", "PLAN/A8"): {
             "origin_ft": [0.0, 0.0, -15.5],
@@ -229,6 +266,54 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "section_cut": None,
             "placement_note": "Full-Scale Lobby Aluminum Head Extrusion 27/A21 at Grid 2 South Wall",
         },
+    }
+
+    # All 20 Horizontal Plan Cuts on Sheet 45-s14 (A1-E4/S14 across Roof, L3, L2, L1)
+    ft_to_m = 0.3048
+    s14_rows = [
+        ("1", "Section @ Roof", 16.2, None),
+        ("2", "Sect. Betw. Roof & Level 3", 5.0, {"mode": "z", "pos_m": 1.65, "flip": False}),
+        ("3", "Sect. Betw. Level 3 & Level 2", -8.0, {"mode": "z", "pos_m": -2.30, "flip": False}),
+        ("4", "Sect. Betw. Level 2 & Level 1", -22.0, {"mode": "z", "pos_m": -6.55, "flip": False}),
+    ]
+    s14_cols = [
+        ("A", "Corner Wall @ WP #4", g.WP4, g.RAY_A_DEG),
+        ("B", "H-Column @ WP #5", g.WP5, g.RAY_B_DEG),
+        ("C", "H-Column @ WP #6/#7", g.WP6, g.RAY_C_DEG),
+        ("D", "H-Column @ WP #8/#9", g.WP8, g.RAY_D_DEG),
+        ("E", "Corner Wall @ WP #10", g.WP10, g.RAY_E_DEG),
+    ]
+    for col, col_title, wp_ft, ray_deg in s14_cols:
+        rad = math.radians(ray_deg)
+        cam_off = [round(math.cos(rad) * 5.8, 3), round(math.sin(rad) * 5.8, 3), 4.4]
+        for rnum, rtitle, z_ft, sec_cut in s14_rows:
+            tgt_m = [
+                round((wp_ft[0] - 2.5 * math.cos(rad)) * ft_to_m, 4),
+                round((wp_ft[1] - 2.5 * math.sin(rad)) * ft_to_m, 4),
+                round(z_ft * ft_to_m, 4),
+            ]
+            specs[("45-s14", f"{col}{rnum}/S14")] = {
+                "origin_ft": [round(wp_ft[0], 4), round(wp_ft[1], 4), round(z_ft, 4)],
+                "u_axis": [1.0, 0.0, 0.0],
+                "v_axis": [0.0, 1.0, 0.0],
+                "camera": {"target": tgt_m, "eye_offset_m": cam_off},
+                "section_cut": sec_cut,
+                "placement_note": f"{col_title} ({rtitle}) placed on {col}{rnum}/S14 at Z = {z_ft:+.1f}'",
+            }
+
+    # Vertical Spine Elevation & Section F/S14 anchored plumb along Ray C at H-Column C outer web face
+    w_out_c = polar_pt(g.WP7, -ft(3, 8.5), g.RAY_C_DEG)
+    ray_c_rad = math.radians(g.RAY_C_DEG)
+    specs[("45-s14", "F/S14")] = {
+        "origin_ft": [round(w_out_c[0], 4), round(w_out_c[1], 4), 0.0],
+        "u_axis": _radial_u(g.RAY_C_DEG, inward=True),
+        "v_axis": [0.0, 0.0, 1.0],
+        "camera": {
+            "target": [round(w_out_c[0] * ft_to_m, 4), round(w_out_c[1] * ft_to_m, 4), -2.5],
+            "eye_offset_m": [round(math.sin(ray_c_rad) * 14.0, 3), round(-math.cos(ray_c_rad) * 14.0, 3), 2.0],
+        },
+        "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
+        "placement_note": "H-Column Typical Vertical Section F/S14 on Ray C (99.37°) from Footing (-44') to 24WF68 Roof Pocket (+16.6')",
     }
     return specs
 

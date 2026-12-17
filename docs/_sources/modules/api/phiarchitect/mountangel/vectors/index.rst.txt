@@ -54,6 +54,7 @@ Functions
    phiarchitect.mountangel.vectors.polar_pt
    phiarchitect.mountangel.vectors.arc_pts
    phiarchitect.mountangel.vectors.get_h_pier_polygons_ft
+   phiarchitect.mountangel.vectors.get_h_pier_brick_veneer_polygons_ft
    phiarchitect.mountangel.vectors.get_faceted_curtain_bays_ft
    phiarchitect.mountangel.vectors.get_north_perimeter_with_pockets_ft
    phiarchitect.mountangel.vectors.get_level3_envelope_ft
@@ -454,6 +455,13 @@ Module Contents
        Level 2 extends inner legs by +1'-6" per Sheet 45-s14 Row 3 (B3/C3/D3).
      - `level == 1` (Level 1 Foundation Base, Sheet 45-s14 bottom row B4/C4/D4): 8-vertex U-channel
        polygon with 1'-0" web flush with the recessed Level 1 concrete wall and +1'-6" inner legs.
+
+
+.. py:function:: get_h_pier_brick_veneer_polygons_ft(thickness_ft: float = ft(0, 5)) -> list[list[tuple[float, float]]]
+
+   Construct the 5" buff-brick veneer U-wrap (4" brick + 1" mortar/air cavity, per Sheet 06-a6
+   Details 1/2/3 and "Face of brick at Levels 2 & 3") sheathing the exterior U-pocket and
+   mitered bay jambs of the 3 concrete H-Columns (`HPier_B`, `HPier_C`, `HPier_D`).
 
 
 .. py:function:: get_faceted_curtain_bays_ft() -> list[tuple[tuple[float, float], tuple[float, float]]]

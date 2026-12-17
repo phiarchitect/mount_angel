@@ -1226,14 +1226,18 @@ def project_detail_to_3d(
     cos_r = math.cos(rot_rad)
     sin_r = math.sin(rot_rad)
 
-    def to_world_m(u_ft: float, v_ft: float) -> list[float]:
-        ru = u_ft * cos_r - v_ft * sin_r
-        rv = u_ft * sin_r + v_ft * cos_r
+    def model_to_world_m(u_ft: float, v_ft: float) -> list[float]:
         return [
-            round((o_ft[0] + ru * ux + rv * vx) * ft_to_m, 5),
-            round((o_ft[1] + ru * uy + rv * vy) * ft_to_m, 5),
-            round((o_ft[2] + ru * uz + rv * vz) * ft_to_m, 5),
+            round((o_ft[0] + u_ft * ux + v_ft * vx) * ft_to_m, 5),
+            round((o_ft[1] + u_ft * uy + v_ft * vy) * ft_to_m, 5),
+            round((o_ft[2] + u_ft * uz + v_ft * vz) * ft_to_m, 5),
         ]
+
+    def paper_to_world_m(rx_ft: float, ry_ft: float) -> list[float]:
+        # Invert _ft_to_px_pt paper rotation so scanned crop pixels align with model vectors
+        u_ft = rx_ft * cos_r + ry_ft * sin_r
+        v_ft = -rx_ft * sin_r + ry_ft * cos_r
+        return model_to_world_m(u_ft, v_ft)
 
     ox, oy = float(origin_px[0]), float(origin_px[1])
     x0, y0, x1, y1 = [int(v) for v in detail["bbox_px"]]
@@ -1244,10 +1248,10 @@ def project_detail_to_3d(
 
     # Order: BL (u=0,v=1), BR (u=1,v=1), TR (u=1,v=0), TL (u=0,v=0) matching WebGL2 texture UVs
     quad_corners_m = [
-        to_world_m(u_min, v_min),
-        to_world_m(u_max, v_min),
-        to_world_m(u_max, v_max),
-        to_world_m(u_min, v_max),
+        paper_to_world_m(u_min, v_min),
+        paper_to_world_m(u_max, v_min),
+        paper_to_world_m(u_max, v_max),
+        paper_to_world_m(u_min, v_max),
     ]
     center_m = [
         round(sum(corner[axis] for corner in quad_corners_m) / 4.0, 5)
@@ -1277,7 +1281,7 @@ def project_detail_to_3d(
                 "id": str(prim["id"]),
                 "kind": str(prim.get("kind", "structural_member")),
                 "closed": bool(prim.get("closed")),
-                "points_m": [to_world_m(float(p[0]), float(p[1])) for p in pts_ft],
+                "points_m": [model_to_world_m(float(p[0]), float(p[1])) for p in pts_ft],
                 "fabrica_material_id": prim.get("fabrica_material_id"),
                 "stroke": stroke,
                 "fill": fill,

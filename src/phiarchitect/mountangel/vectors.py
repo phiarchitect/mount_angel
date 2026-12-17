@@ -614,6 +614,57 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
     return polys
 
 
+def get_h_pier_brick_veneer_polygons_ft(
+    thickness_ft: float = ft(0, 5),
+) -> list[list[tuple[float, float]]]:
+    """
+    Construct the 5" buff-brick veneer U-wrap (4" brick + 1" mortar/air cavity, per Sheet 06-a6
+    Details 1/2/3 and "Face of brick at Levels 2 & 3") sheathing the exterior U-pocket and
+    mitered bay jambs of the 3 concrete H-Columns (`HPier_B`, `HPier_C`, `HPier_D`).
+    """
+    G = AaltoGeometry
+    piers = get_h_pier_polygons_ft(level=3)
+
+    def _offset_line(
+        a: tuple[float, float],
+        b: tuple[float, float],
+        dist: float,
+        ref: tuple[float, float],
+        *,
+        toward: bool = False,
+    ) -> tuple[tuple[float, float], tuple[float, float]]:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        nx, ny = -dy / L, dx / L
+        mx, my = 0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])
+        vx, vy = (ref[0] - mx, ref[1] - my) if toward else (mx - ref[0], my - ref[1])
+        if vx * nx + vy * ny < 0.0:
+            nx, ny = -nx, -ny
+        return (a[0] + nx * dist, a[1] + ny * dist), (b[0] + nx * dist, b[1] + ny * dist)
+
+    veneers: list[list[tuple[float, float]]] = []
+    for hp, p in zip(G.H_PIERS, piers):
+        pocket_mid = (
+            0.25 * (p[0][0] + p[5][0] + p[2][0] + p[3][0]),
+            0.25 * (p[0][1] + p[5][1] + p[2][1] + p[3][1]),
+        )
+        bay_L_a, bay_L_b = _offset_line(hp["wp_L"], hp["bay_L_other"], thickness_ft, G.WP3, toward=False)
+        bay_R_a, bay_R_b = _offset_line(hp["wp_R"], hp["bay_R_other"], thickness_ft, G.WP3, toward=False)
+        leg_L_a, leg_L_b = _offset_line(p[1], p[2], thickness_ft, pocket_mid, toward=True)
+        leg_R_a, leg_R_b = _offset_line(p[4], p[3], thickness_ft, pocket_mid, toward=True)
+        web_a, web_b = _offset_line(p[2], p[3], thickness_ft, G.WP3, toward=False)
+
+        b0 = _line_intersect_2d(p[0], p[11], bay_L_a, bay_L_b)
+        b1 = _line_intersect_2d(leg_L_a, leg_L_b, bay_L_a, bay_L_b)
+        b2 = _line_intersect_2d(leg_L_a, leg_L_b, web_a, web_b)
+        b3 = _line_intersect_2d(leg_R_a, leg_R_b, web_a, web_b)
+        b4 = _line_intersect_2d(leg_R_a, leg_R_b, bay_R_a, bay_R_b)
+        b5 = _line_intersect_2d(p[5], p[6], bay_R_a, bay_R_b)
+
+        veneers.append([b0, b1, b2, b3, b4, b5, p[5], p[4], p[3], p[2], p[1], p[0]])
+    return veneers
+
+
 def get_faceted_curtain_bays_ft() -> list[tuple[tuple[float, float], tuple[float, float]]]:
     """Return the 4 exact North Curtain-Wall segments (47'-0", 47'-0", 47'-0", 50'-11") terminating at H-Column fin tips."""
     G = AaltoGeometry

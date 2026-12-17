@@ -9,21 +9,85 @@
   "px_per_paper_in": 27.0,
   "details": [
     {
-      "detail_id": "COL_A_WP4/S14",
-      "callout_number": "A/S14",
-      "title": "Corner Wall @ WP #4 Plans Across Levels 1-2, 2-3, 3-Roof & Roof",
+      "detail_id": "A1/S14",
+      "callout_number": "A1/S14",
+      "title": "Corner Wall @ WP #4 \u2014 Section @ Roof",
       "view_type": "detail_plan",
       "bbox_px": [
         58,
         0,
         195,
-        560
+        118
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.65,
       "px_per_ft_y": 6.65,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
+      "origin_px": [
+        102.68,
+        49.17
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 16.2,
+        "origin_wp": "WP #4",
+        "subject": "Corner Wall @ WP #4 (Section @ Roof)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          16.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -26.3938,
+            4.0552,
+            4.9378
+          ],
+          "eye_offset_m": [
+            -5.679,
+            1.178,
+            4.4
+          ]
+        },
+        "section_cut": null,
+        "placement_note": "Corner Wall @ WP #4 (Section @ Roof) placed on A1/S14 at Z = +16.2'"
+      }
+    },
+    {
+      "detail_id": "A2/S14",
+      "callout_number": "A2/S14",
+      "title": "Corner Wall @ WP #4 \u2014 Sect. Betw. Roof & Level 3",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        58,
+        120,
+        195,
+        260
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.65,
+      "px_per_ft_y": 6.65,
+      "scale_source": "calibrated",
       "origin_px": [
         103.5,
         183.5
@@ -31,30 +95,267 @@
       "rot_deg": -0.35,
       "anchor": {
         "plane": "XY",
+        "elevation_ft": 5.0,
         "origin_wp": "WP #4",
-        "subject": "West Corner Ray A Concrete Corner Wall Transition"
+        "subject": "Corner Wall @ WP #4 (Sect. Betw. Roof & Level 3)"
       },
       "parent_refs": [
-        "06-a6:PLAN/A6"
+        "06-a6:PLAN/A6",
+        "F/S14"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          5.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -26.3938,
+            4.0552,
+            1.524
+          ],
+          "eye_offset_m": [
+            -5.679,
+            1.178,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.65,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #4 (Sect. Betw. Roof & Level 3) placed on A2/S14 at Z = +5.0'"
+      }
     },
     {
-      "detail_id": "HCOL_B_WP5/S14",
-      "callout_number": "B/S14",
-      "title": "H-Column @ WP #5 (Cols 3, 4 & 5) Plans Across Roof, L3, L2 & L1",
+      "detail_id": "A3/S14",
+      "callout_number": "A3/S14",
+      "title": "Corner Wall @ WP #4 \u2014 Sect. Betw. Level 3 & Level 2",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        58,
+        262,
+        195,
+        394
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.65,
+      "px_per_ft_y": 6.65,
+      "scale_source": "calibrated",
+      "origin_px": [
+        104.33,
+        320.15
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -8.0,
+        "origin_wp": "WP #4",
+        "subject": "Corner Wall @ WP #4 (Sect. Betw. Level 3 & Level 2)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          -8.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -26.3938,
+            4.0552,
+            -2.4384
+          ],
+          "eye_offset_m": [
+            -5.679,
+            1.178,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -2.3,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #4 (Sect. Betw. Level 3 & Level 2) placed on A3/S14 at Z = -8.0'"
+      }
+    },
+    {
+      "detail_id": "A4/S14",
+      "callout_number": "A4/S14",
+      "title": "Corner Wall @ WP #4 \u2014 Sect. Betw. Level 2 & Level 1",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        58,
+        396,
+        195,
+        556
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.65,
+      "px_per_ft_y": 6.65,
+      "scale_source": "calibrated",
+      "origin_px": [
+        105.15,
+        454.15
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -22.0,
+        "origin_wp": "WP #4",
+        "subject": "Corner Wall @ WP #4 (Sect. Betw. Level 2 & Level 1)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          -22.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -26.3938,
+            4.0552,
+            -6.7056
+          ],
+          "eye_offset_m": [
+            -5.679,
+            1.178,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -6.55,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #4 (Sect. Betw. Level 2 & Level 1) placed on A4/S14 at Z = -22.0'"
+      }
+    },
+    {
+      "detail_id": "B1/S14",
+      "callout_number": "B1/S14",
+      "title": "H-Column @ WP #5 \u2014 Section @ Roof",
       "view_type": "detail_plan",
       "bbox_px": [
         198,
         0,
         382,
-        560
+        118
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.655,
       "px_per_ft_y": 6.655,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
+      "origin_px": [
+        275.98,
+        17.64
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 16.2,
+        "origin_wp": "WP #5",
+        "subject": "H-Column @ WP #5 (Section @ Roof)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -63.5833,
+          59.3333,
+          16.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -18.8231,
+            17.5649,
+            4.9378
+          ],
+          "eye_offset_m": [
+            -4.24,
+            3.957,
+            4.4
+          ]
+        },
+        "section_cut": null,
+        "placement_note": "H-Column @ WP #5 (Section @ Roof) placed on B1/S14 at Z = +16.2'"
+      }
+    },
+    {
+      "detail_id": "B2/S14",
+      "callout_number": "B2/S14",
+      "title": "H-Column @ WP #5 \u2014 Sect. Betw. Roof & Level 3",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        198,
+        120,
+        382,
+        260
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.655,
+      "px_per_ft_y": 6.655,
+      "scale_source": "calibrated",
       "origin_px": [
         276.8,
         152.4
@@ -62,32 +363,267 @@
       "rot_deg": -0.35,
       "anchor": {
         "plane": "XY",
+        "elevation_ft": 5.0,
         "origin_wp": "WP #5",
-        "subject": "H-Pier B Splayed Legs Oriented to WP #3 Across All Levels"
+        "subject": "H-Column @ WP #5 (Sect. Betw. Roof & Level 3)"
       },
       "parent_refs": [
         "06-a6:PLAN/A6",
-        "04-a4:PLAN/A4",
-        "05-a5:PLAN/A5"
+        "F/S14"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -63.5833,
+          59.3333,
+          5.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -18.8231,
+            17.5649,
+            1.524
+          ],
+          "eye_offset_m": [
+            -4.24,
+            3.957,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.65,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #5 (Sect. Betw. Roof & Level 3) placed on B2/S14 at Z = +5.0'"
+      }
     },
     {
-      "detail_id": "HCOL_C_WP67/S14",
-      "callout_number": "C/S14",
-      "title": "H-Column @ WP #6 & #7 (Cols C6 & C7) Plans Across Roof, L3, L2 & L1",
+      "detail_id": "B3/S14",
+      "callout_number": "B3/S14",
+      "title": "H-Column @ WP #5 \u2014 Sect. Betw. Level 3 & Level 2",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        198,
+        262,
+        382,
+        394
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.655,
+      "px_per_ft_y": 6.655,
+      "scale_source": "calibrated",
+      "origin_px": [
+        277.62,
+        287.16
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -8.0,
+        "origin_wp": "WP #5",
+        "subject": "H-Column @ WP #5 (Sect. Betw. Level 3 & Level 2)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -63.5833,
+          59.3333,
+          -8.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -18.8231,
+            17.5649,
+            -2.4384
+          ],
+          "eye_offset_m": [
+            -4.24,
+            3.957,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -2.3,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #5 (Sect. Betw. Level 3 & Level 2) placed on B3/S14 at Z = -8.0'"
+      }
+    },
+    {
+      "detail_id": "B4/S14",
+      "callout_number": "B4/S14",
+      "title": "H-Column @ WP #5 \u2014 Sect. Betw. Level 2 & Level 1",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        198,
+        396,
+        382,
+        556
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.655,
+      "px_per_ft_y": 6.655,
+      "scale_source": "calibrated",
+      "origin_px": [
+        278.43,
+        419.93
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -22.0,
+        "origin_wp": "WP #5",
+        "subject": "H-Column @ WP #5 (Sect. Betw. Level 2 & Level 1)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -63.5833,
+          59.3333,
+          -22.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -18.8231,
+            17.5649,
+            -6.7056
+          ],
+          "eye_offset_m": [
+            -4.24,
+            3.957,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -6.55,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #5 (Sect. Betw. Level 2 & Level 1) placed on B4/S14 at Z = -22.0'"
+      }
+    },
+    {
+      "detail_id": "C1/S14",
+      "callout_number": "C1/S14",
+      "title": "H-Column @ WP #6 & #7 \u2014 Section @ Roof",
       "view_type": "detail_plan",
       "bbox_px": [
         384,
         0,
         562,
-        560
+        118
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.647,
       "px_per_ft_y": 6.647,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
+      "origin_px": [
+        483.98,
+        7.6
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 16.2,
+        "origin_wp": "WP #6 / #7",
+        "subject": "H-Column @ WP #6 & #7 (Section @ Roof)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -14.75,
+          89.4167,
+          16.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -4.3718,
+            26.5024,
+            4.9378
+          ],
+          "eye_offset_m": [
+            -0.944,
+            5.723,
+            4.4
+          ]
+        },
+        "section_cut": null,
+        "placement_note": "H-Column @ WP #6/#7 (Section @ Roof) placed on C1/S14 at Z = +16.2'"
+      }
+    },
+    {
+      "detail_id": "C2/S14",
+      "callout_number": "C2/S14",
+      "title": "H-Column @ WP #6 & #7 \u2014 Sect. Betw. Roof & Level 3",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        384,
+        120,
+        562,
+        260
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.647,
+      "px_per_ft_y": 6.647,
+      "scale_source": "calibrated",
       "origin_px": [
         484.8,
         142.2
@@ -95,31 +631,267 @@
       "rot_deg": -0.35,
       "anchor": {
         "plane": "XY",
-        "origin_wp": "WP #6 / WP #7",
-        "subject": "H-Pier C Deeper ~8'-0\" Level 2 Legs & Flush Interior Chase Wall"
+        "elevation_ft": 5.0,
+        "origin_wp": "WP #6 / #7",
+        "subject": "H-Column @ WP #6 & #7 (Sect. Betw. Roof & Level 3)"
       },
       "parent_refs": [
         "06-a6:PLAN/A6",
-        "04-a4:PLAN/A4"
+        "F/S14"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -14.75,
+          89.4167,
+          5.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -4.3718,
+            26.5024,
+            1.524
+          ],
+          "eye_offset_m": [
+            -0.944,
+            5.723,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.65,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #6/#7 (Sect. Betw. Roof & Level 3) placed on C2/S14 at Z = +5.0'"
+      }
     },
     {
-      "detail_id": "HCOL_D_WP89/S14",
-      "callout_number": "D/S14",
-      "title": "H-Column @ WP #8 & #9 (Cols D8 & D9) Plans Across Roof, L3, L2 & L1",
+      "detail_id": "C3/S14",
+      "callout_number": "C3/S14",
+      "title": "H-Column @ WP #6 & #7 \u2014 Sect. Betw. Level 3 & Level 2",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        384,
+        262,
+        562,
+        394
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.647,
+      "px_per_ft_y": 6.647,
+      "scale_source": "calibrated",
+      "origin_px": [
+        485.65,
+        281.12
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -8.0,
+        "origin_wp": "WP #6 / #7",
+        "subject": "H-Column @ WP #6 & #7 (Sect. Betw. Level 3 & Level 2)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -14.75,
+          89.4167,
+          -8.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -4.3718,
+            26.5024,
+            -2.4384
+          ],
+          "eye_offset_m": [
+            -0.944,
+            5.723,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -2.3,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #6/#7 (Sect. Betw. Level 3 & Level 2) placed on C3/S14 at Z = -8.0'"
+      }
+    },
+    {
+      "detail_id": "C4/S14",
+      "callout_number": "C4/S14",
+      "title": "H-Column @ WP #6 & #7 \u2014 Sect. Betw. Level 2 & Level 1",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        384,
+        396,
+        562,
+        556
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.647,
+      "px_per_ft_y": 6.647,
+      "scale_source": "calibrated",
+      "origin_px": [
+        486.45,
+        412.4
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -22.0,
+        "origin_wp": "WP #6 / #7",
+        "subject": "H-Column @ WP #6 & #7 (Sect. Betw. Level 2 & Level 1)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -14.75,
+          89.4167,
+          -22.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            -4.3718,
+            26.5024,
+            -6.7056
+          ],
+          "eye_offset_m": [
+            -0.944,
+            5.723,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -6.55,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #6/#7 (Sect. Betw. Level 2 & Level 1) placed on C4/S14 at Z = -22.0'"
+      }
+    },
+    {
+      "detail_id": "D1/S14",
+      "callout_number": "D1/S14",
+      "title": "H-Column @ WP #8 & #9 \u2014 Section @ Roof",
       "view_type": "detail_plan",
       "bbox_px": [
         564,
         0,
         742,
-        560
+        118
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.45,
       "px_per_ft_y": 6.45,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
+      "origin_px": [
+        692.05,
+        8.84
+      ],
+      "rot_deg": -0.45,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 16.2,
+        "origin_wp": "WP #8 / #9",
+        "subject": "H-Column @ WP #8 & #9 (Section @ Roof)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.5833,
+          89.4167,
+          16.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            12.6518,
+            26.5662,
+            4.9378
+          ],
+          "eye_offset_m": [
+            2.494,
+            5.237,
+            4.4
+          ]
+        },
+        "section_cut": null,
+        "placement_note": "H-Column @ WP #8/#9 (Section @ Roof) placed on D1/S14 at Z = +16.2'"
+      }
+    },
+    {
+      "detail_id": "D2/S14",
+      "callout_number": "D2/S14",
+      "title": "H-Column @ WP #8 & #9 \u2014 Sect. Betw. Roof & Level 3",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        564,
+        120,
+        742,
+        260
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
       "origin_px": [
         693.1,
         143.0
@@ -127,31 +899,267 @@
       "rot_deg": -0.45,
       "anchor": {
         "plane": "XY",
-        "origin_wp": "WP #8 / WP #9",
-        "subject": "H-Pier D With Punched Eye-Level Mt. Hood Web Window @ L3"
+        "elevation_ft": 5.0,
+        "origin_wp": "WP #8 / #9",
+        "subject": "H-Column @ WP #8 & #9 (Sect. Betw. Roof & Level 3)"
       },
       "parent_refs": [
         "06-a6:PLAN/A6",
-        "05-a5:PLAN/A5"
+        "F/S14"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.5833,
+          89.4167,
+          5.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            12.6518,
+            26.5662,
+            1.524
+          ],
+          "eye_offset_m": [
+            2.494,
+            5.237,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.65,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #8/#9 (Sect. Betw. Roof & Level 3) placed on D2/S14 at Z = +5.0'"
+      }
     },
     {
-      "detail_id": "COL_E_WP10/S14",
-      "callout_number": "E/S14",
-      "title": "Corner Wall @ WP #10 (Col 10) Plans Across Levels 1-Roof",
+      "detail_id": "D3/S14",
+      "callout_number": "D3/S14",
+      "title": "H-Column @ WP #8 & #9 \u2014 Sect. Betw. Level 3 & Level 2",
       "view_type": "detail_plan",
       "bbox_px": [
-        744,
-        0,
-        898,
-        560
+        564,
+        262,
+        742,
+        394
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.45,
       "px_per_ft_y": 6.45,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
+      "origin_px": [
+        694.16,
+        278.45
+      ],
+      "rot_deg": -0.45,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -8.0,
+        "origin_wp": "WP #8 / #9",
+        "subject": "H-Column @ WP #8 & #9 (Sect. Betw. Level 3 & Level 2)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.5833,
+          89.4167,
+          -8.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            12.6518,
+            26.5662,
+            -2.4384
+          ],
+          "eye_offset_m": [
+            2.494,
+            5.237,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -2.3,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #8/#9 (Sect. Betw. Level 3 & Level 2) placed on D3/S14 at Z = -8.0'"
+      }
+    },
+    {
+      "detail_id": "D4/S14",
+      "callout_number": "D4/S14",
+      "title": "H-Column @ WP #8 & #9 \u2014 Sect. Betw. Level 2 & Level 1",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        564,
+        396,
+        742,
+        556
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
+      "origin_px": [
+        695.21,
+        412.28
+      ],
+      "rot_deg": -0.45,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -22.0,
+        "origin_wp": "WP #8 / #9",
+        "subject": "H-Column @ WP #8 & #9 (Sect. Betw. Level 2 & Level 1)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.5833,
+          89.4167,
+          -22.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            12.6518,
+            26.5662,
+            -6.7056
+          ],
+          "eye_offset_m": [
+            2.494,
+            5.237,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -6.55,
+          "flip": false
+        },
+        "placement_note": "H-Column @ WP #8/#9 (Sect. Betw. Level 2 & Level 1) placed on D4/S14 at Z = -22.0'"
+      }
+    },
+    {
+      "detail_id": "E1/S14",
+      "callout_number": "E1/S14",
+      "title": "Corner Wall @ WP #10 \u2014 Section @ Roof",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        744,
+        0,
+        898,
+        118
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
+      "origin_px": [
+        884.68,
+        27.7
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 16.2,
+        "origin_wp": "WP #10",
+        "subject": "Corner Wall @ WP #10 (Section @ Roof)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          16.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            28.7811,
+            22.0625,
+            4.9378
+          ],
+          "eye_offset_m": [
+            4.424,
+            3.75,
+            4.4
+          ]
+        },
+        "section_cut": null,
+        "placement_note": "Corner Wall @ WP #10 (Section @ Roof) placed on E1/S14 at Z = +16.2'"
+      }
+    },
+    {
+      "detail_id": "E2/S14",
+      "callout_number": "E2/S14",
+      "title": "Corner Wall @ WP #10 \u2014 Sect. Betw. Roof & Level 3",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        744,
+        120,
+        898,
+        260
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
       "origin_px": [
         885.5,
         162.5
@@ -159,13 +1167,186 @@
       "rot_deg": -0.35,
       "anchor": {
         "plane": "XY",
+        "elevation_ft": 5.0,
         "origin_wp": "WP #10",
-        "subject": "East Prow Ray E Concrete Corner Pier Progression"
+        "subject": "Corner Wall @ WP #10 (Sect. Betw. Roof & Level 3)"
       },
       "parent_refs": [
-        "06-a6:PLAN/A6"
+        "06-a6:PLAN/A6",
+        "F/S14"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          5.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            28.7811,
+            22.0625,
+            1.524
+          ],
+          "eye_offset_m": [
+            4.424,
+            3.75,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.65,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #10 (Sect. Betw. Roof & Level 3) placed on E2/S14 at Z = +5.0'"
+      }
+    },
+    {
+      "detail_id": "E3/S14",
+      "callout_number": "E3/S14",
+      "title": "Corner Wall @ WP #10 \u2014 Sect. Betw. Level 3 & Level 2",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        744,
+        262,
+        898,
+        394
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
+      "origin_px": [
+        886.34,
+        299.24
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -8.0,
+        "origin_wp": "WP #10",
+        "subject": "Corner Wall @ WP #10 (Sect. Betw. Level 3 & Level 2)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          -8.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            28.7811,
+            22.0625,
+            -2.4384
+          ],
+          "eye_offset_m": [
+            4.424,
+            3.75,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -2.3,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #10 (Sect. Betw. Level 3 & Level 2) placed on E3/S14 at Z = -8.0'"
+      }
+    },
+    {
+      "detail_id": "E4/S14",
+      "callout_number": "E4/S14",
+      "title": "Corner Wall @ WP #10 \u2014 Sect. Betw. Level 2 & Level 1",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        744,
+        396,
+        898,
+        556
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.45,
+      "px_per_ft_y": 6.45,
+      "scale_source": "calibrated",
+      "origin_px": [
+        887.17,
+        436.62
+      ],
+      "rot_deg": -0.35,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": -22.0,
+        "origin_wp": "WP #10",
+        "subject": "Corner Wall @ WP #10 (Sect. Betw. Level 2 & Level 1)"
+      },
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "F/S14"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          -22.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "camera": {
+          "target": [
+            28.7811,
+            22.0625,
+            -6.7056
+          ],
+          "eye_offset_m": [
+            4.424,
+            3.75,
+            4.4
+          ]
+        },
+        "section_cut": {
+          "mode": "z",
+          "pos_m": -6.55,
+          "flip": false
+        },
+        "placement_note": "Corner Wall @ WP #10 (Sect. Betw. Level 2 & Level 1) placed on E4/S14 at Z = -22.0'"
+      }
     },
     {
       "detail_id": "F/S14",
@@ -176,16 +1357,16 @@
         900,
         0,
         1066,
-        560
+        556
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 6.75,
-      "px_per_ft_y": 6.75,
+      "px_per_ft_x": 6.785,
+      "px_per_ft_y": 6.785,
       "scale_source": "calibrated",
       "origin_px": [
-        965.0,
-        224.0
+        980.0,
+        133.5
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -194,66 +1375,95 @@
         "subject": "#8/#10 Vertical Rebar, #4 @ 12\" Ties & 24WF68 Roof Pocket"
       },
       "parent_refs": [
-        "HCOL_C_WP67/S14",
+        "C2/S14",
+        "C3/S14",
+        "C4/S14",
         "47-s16"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -13.9209,
+          84.3908,
+          0.0
+        ],
+        "u_axis": [
+          0.162759,
+          -0.986666,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "camera": {
+          "target": [
+            -4.2431,
+            25.7223,
+            -2.5
+          ],
+          "eye_offset_m": [
+            13.813,
+            2.279,
+            2.0
+          ]
+        },
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 99.37,
+          "flip": false
+        },
+        "placement_note": "H-Column Typical Vertical Section F/S14 on Ray C (99.37\u00b0) from Footing (-44') to 24WF68 Roof Pocket (+16.6')"
+      }
     }
   ],
   "primitives": [
     {
-      "id": "V-S14-F-L1",
-      "detail_id": "F/S14",
-      "kind": "datum_line",
+      "id": "s14a1-001-conc-corner",
+      "detail_id": "A1/S14",
+      "kind": "structural_wall",
       "points_ft": [
         [
-          -8.0,
-          -28.5
-        ],
-        [
-          8.0,
-          -28.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
-    },
-    {
-      "id": "V-S14-F-L2",
-      "detail_id": "F/S14",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -8.0,
-          -14.0
-        ],
-        [
-          8.0,
-          -14.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
-    },
-    {
-      "id": "V-S14-F-L3",
-      "detail_id": "F/S14",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -8.0,
+          0.0,
           0.0
         ],
         [
-          8.0,
+          9.889,
+          -2.052
+        ],
+        [
+          9.889,
+          -4.852
+        ],
+        [
+          9.056,
+          -4.852
+        ],
+        [
+          9.056,
+          -2.56
+        ],
+        [
+          -0.341,
+          -0.61
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "45-s14 Corner Wall @ WP4 (Section @ Roof)",
+      "label": null
+    },
+    {
+      "id": "s14a1-002-wp",
+      "detail_id": "A1/S14",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
           0.0
         ]
       ],
@@ -261,66 +1471,310 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP4 (ROOF)",
+      "label": null
     },
     {
-      "id": "V-S14-F-ROOF",
-      "detail_id": "F/S14",
-      "kind": "datum_line",
+      "id": "s14a1-003-ray",
+      "detail_id": "A1/S14",
+      "kind": "regulating_ray",
       "points_ft": [
         [
-          -8.0,
-          15.2813
+          0.0,
+          0.0
         ],
         [
-          8.0,
-          15.2813
+          11.75,
+          -2.438
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "24WF68 Girder Roof Pocket Bearing Datum (T.O. WF EL. +143'-9 3/8\")"
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A to WP #2",
+      "label": null
     },
     {
-      "id": "s14b-001-hcol-b-roof",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14a2-001-conc-corner",
+      "detail_id": "A2/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          9.889,
+          -2.052
+        ],
+        [
+          9.889,
+          -5.252
+        ],
+        [
+          9.056,
+          -5.252
+        ],
+        [
+          9.056,
+          -2.56
+        ],
+        [
+          -0.341,
+          -0.61
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "45-s14 Corner Wall @ WP4 (Sect. Betw. Roof & Level 3)",
+      "label": null
+    },
+    {
+      "id": "s14a2-002-wp",
+      "detail_id": "A2/S14",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP4 (L3)",
+      "label": "WP4"
+    },
+    {
+      "id": "s14a2-003-ray",
+      "detail_id": "A2/S14",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          11.75,
+          -2.438
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A to WP #2",
+      "label": null
+    },
+    {
+      "id": "s14a3-001-conc-corner",
+      "detail_id": "A3/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          9.889,
+          -2.052
+        ],
+        [
+          9.889,
+          -5.252
+        ],
+        [
+          8.889,
+          -5.252
+        ],
+        [
+          8.889,
+          -2.695
+        ],
+        [
+          -0.426,
+          -0.763
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "45-s14 Corner Wall @ WP4 (Sect. Betw. Level 3 & Level 2)",
+      "label": null
+    },
+    {
+      "id": "s14a3-002-wp",
+      "detail_id": "A3/S14",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP4 (L2)",
+      "label": null
+    },
+    {
+      "id": "s14a3-003-ray",
+      "detail_id": "A3/S14",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          11.75,
+          -2.438
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A to WP #2",
+      "label": null
+    },
+    {
+      "id": "s14a4-001-conc-corner",
+      "detail_id": "A4/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          8.478,
+          3.598
+        ],
+        [
+          9.351,
+          3.11
+        ],
+        [
+          6.82,
+          -1.415
+        ],
+        [
+          9.889,
+          -2.052
+        ],
+        [
+          9.889,
+          -5.252
+        ],
+        [
+          8.889,
+          -5.252
+        ],
+        [
+          8.889,
+          -2.866
+        ],
+        [
+          5.281,
+          -2.117
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "45-s14 Corner Wall @ WP4 (Sect. Betw. Level 2 & Level 1)",
+      "label": null
+    },
+    {
+      "id": "s14a4-002-wp",
+      "detail_id": "A4/S14",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP4 (L1)",
+      "label": null
+    },
+    {
+      "id": "s14a4-003-ray",
+      "detail_id": "A4/S14",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          11.75,
+          -2.438
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A to WP #2",
+      "label": null
+    },
+    {
+      "id": "s14b1-001-conc-core",
+      "detail_id": "B1/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -2.508,
-          15.986
+          -2.385,
+          -4.264
         ],
         [
-          -2.157,
-          16.615
+          -2.033,
+          -3.635
         ],
         [
-          0.571,
-          14.338
+          0.695,
+          -5.912
         ],
         [
-          5.932,
-          20.083
+          6.056,
+          -0.167
         ],
         [
-          3.588,
-          22.536
+          3.711,
+          2.286
         ],
         [
-          4.204,
-          22.916
+          4.328,
+          2.666
         ],
         [
-          6.878,
-          20.119
+          7.001,
+          -0.131
         ],
         [
-          0.6,
-          13.391
+          0.724,
+          -6.859
         ]
       ],
       "closed": true,
@@ -328,17 +1782,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column B Roof section",
+      "notes": "45-s14 H-Column B Section @ Roof",
       "label": null
     },
     {
-      "id": "s14b-002-wp-b-roof",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b1-002-brick-veneer",
+      "detail_id": "B1/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.71,
+          -3.992
+        ],
+        [
+          -2.151,
+          -2.993
+        ],
+        [
+          0.659,
+          -5.34
+        ],
+        [
+          5.483,
+          -0.17
+        ],
+        [
+          3.054,
+          2.371
+        ],
+        [
+          4.034,
+          2.974
+        ],
+        [
+          4.328,
+          2.666
+        ],
+        [
+          3.711,
+          2.286
+        ],
+        [
+          6.056,
+          -0.167
+        ],
+        [
+          0.695,
+          -5.912
+        ],
+        [
+          -2.033,
+          -3.635
+        ],
+        [
+          -2.385,
+          -4.264
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column B 5\" brick veneer U-wrap (Section @ Roof)",
+      "label": null
+    },
+    {
+      "id": "s14b1-003-wp",
+      "detail_id": "B1/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.124,
-          20.25
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -350,17 +1866,17 @@
       "label": null
     },
     {
-      "id": "s14b-003-ray-b-roof",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b1-004-ray",
+      "detail_id": "B1/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.124,
-          20.25
+          0.0,
+          0.0
         ],
         [
-          7.919,
-          12.745
+          8.042,
+          -7.505
         ]
       ],
       "closed": false,
@@ -372,8 +1888,8 @@
       "label": null
     },
     {
-      "id": "s14b-004-hcol-b-l3",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b2-001-conc-core",
+      "detail_id": "B2/S14",
       "kind": "h_column",
       "points_ft": [
         [
@@ -430,16 +1946,78 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column B Level 3 section",
+      "notes": "45-s14 H-Column B Sect. Betw. Roof & Level 3",
       "label": null
     },
     {
-      "id": "s14b-005-wp-b-l3",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b2-002-brick-veneer",
+      "detail_id": "B2/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.71,
+          -3.992
+        ],
+        [
+          -2.151,
+          -2.993
+        ],
+        [
+          0.659,
+          -5.34
+        ],
+        [
+          5.483,
+          -0.17
+        ],
+        [
+          3.054,
+          2.371
+        ],
+        [
+          4.034,
+          2.974
+        ],
+        [
+          4.328,
+          2.666
+        ],
+        [
+          3.711,
+          2.286
+        ],
+        [
+          6.056,
+          -0.167
+        ],
+        [
+          0.695,
+          -5.912
+        ],
+        [
+          -2.033,
+          -3.635
+        ],
+        [
+          -2.385,
+          -4.264
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column B 5\" brick veneer U-wrap (Sect. Betw. Roof & Level 3)",
+      "label": null
+    },
+    {
+      "id": "s14b2-003-wp",
+      "detail_id": "B2/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ]
       ],
@@ -452,12 +2030,12 @@
       "label": "WP5"
     },
     {
-      "id": "s14b-006-ray-b-l3",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b2-004-ray",
+      "detail_id": "B2/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ],
         [
@@ -474,57 +2052,57 @@
       "label": null
     },
     {
-      "id": "s14b-007-hcol-b-l2",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b3-001-conc-core",
+      "detail_id": "B3/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -2.261,
-          -24.514
+          -2.385,
+          -4.264
         ],
         [
-          -1.909,
-          -23.884
+          -2.033,
+          -3.635
         ],
         [
-          0.819,
-          -26.162
+          0.695,
+          -5.912
         ],
         [
-          6.18,
-          -20.417
+          6.056,
+          -0.167
         ],
         [
-          3.835,
-          -17.963
+          3.711,
+          2.286
         ],
         [
-          4.452,
-          -17.583
+          4.328,
+          2.666
         ],
         [
-          10.958,
-          -24.391
+          10.834,
+          -4.141
         ],
         [
-          10.235,
-          -25.082
+          10.111,
+          -4.832
         ],
         [
-          6.442,
-          -21.113
+          6.318,
+          -0.863
         ],
         [
-          1.531,
-          -26.376
+          1.407,
+          -6.126
         ],
         [
-          5.609,
-          -29.78
+          5.485,
+          -9.531
         ],
         [
-          4.968,
-          -30.548
+          4.844,
+          -10.299
         ]
       ],
       "closed": true,
@@ -532,17 +2110,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column B Level 2 section",
+      "notes": "45-s14 H-Column B Sect. Betw. Level 3 & Level 2",
       "label": null
     },
     {
-      "id": "s14b-008-wp-b-l2",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b3-002-brick-veneer",
+      "detail_id": "B3/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.71,
+          -3.992
+        ],
+        [
+          -2.151,
+          -2.993
+        ],
+        [
+          0.659,
+          -5.34
+        ],
+        [
+          5.483,
+          -0.17
+        ],
+        [
+          3.054,
+          2.371
+        ],
+        [
+          4.034,
+          2.974
+        ],
+        [
+          4.328,
+          2.666
+        ],
+        [
+          3.711,
+          2.286
+        ],
+        [
+          6.056,
+          -0.167
+        ],
+        [
+          0.695,
+          -5.912
+        ],
+        [
+          -2.033,
+          -3.635
+        ],
+        [
+          -2.385,
+          -4.264
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column B 5\" brick veneer U-wrap (Sect. Betw. Level 3 & Level 2)",
+      "label": null
+    },
+    {
+      "id": "s14b3-003-wp",
+      "detail_id": "B3/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.124,
-          -20.25
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -554,17 +2194,17 @@
       "label": null
     },
     {
-      "id": "s14b-009-ray-b-l2",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b3-004-ray",
+      "detail_id": "B3/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.124,
-          -20.25
+          0.0,
+          0.0
         ],
         [
-          8.166,
-          -27.754
+          8.042,
+          -7.505
         ]
       ],
       "closed": false,
@@ -576,41 +2216,41 @@
       "label": null
     },
     {
-      "id": "s14b-010-hcol-b-l1",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b4-001-conc-core",
+      "detail_id": "B4/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          2.411,
-          -48.261
+          2.165,
+          -8.062
         ],
         [
-          8.545,
-          -41.688
+          8.299,
+          -1.489
         ],
         [
-          11.08,
-          -44.341
+          10.834,
+          -4.141
         ],
         [
-          10.357,
-          -45.031
+          10.111,
+          -4.832
         ],
         [
-          8.553,
-          -43.144
+          8.308,
+          -2.945
         ],
         [
-          3.863,
-          -48.171
+          3.617,
+          -7.972
         ],
         [
-          5.731,
-          -49.73
+          5.485,
+          -9.531
         ],
         [
-          5.09,
-          -50.498
+          4.844,
+          -10.299
         ]
       ],
       "closed": true,
@@ -618,17 +2258,17 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column B Level 1 section",
+      "notes": "45-s14 H-Column B Sect. Betw. Level 2 & Level 1",
       "label": null
     },
     {
-      "id": "s14b-011-wp-b-l1",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b4-002-wp",
+      "detail_id": "B4/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.246,
-          -40.199
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -640,17 +2280,17 @@
       "label": null
     },
     {
-      "id": "s14b-012-ray-b-l1",
-      "detail_id": "HCOL_B_WP5/S14",
+      "id": "s14b4-003-ray",
+      "detail_id": "B4/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.246,
-          -40.199
+          0.0,
+          0.0
         ],
         [
-          8.288,
-          -47.704
+          8.042,
+          -7.505
         ]
       ],
       "closed": false,
@@ -662,41 +2302,41 @@
       "label": null
     },
     {
-      "id": "s14c-001-hcol-c-roof",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c1-001-conc-core",
+      "detail_id": "C1/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -4.532,
-          17.534
+          -4.408,
+          -2.715
         ],
         [
-          -3.893,
-          17.928
+          -3.769,
+          -2.322
         ],
         [
-          -3.155,
-          14.587
+          -3.031,
+          -5.663
         ],
         [
-          4.645,
-          15.874
+          4.769,
+          -4.376
         ],
         [
-          4.306,
-          18.983
+          4.43,
+          -1.266
         ],
         [
-          5.017,
-          19.0
+          5.141,
+          -1.249
         ],
         [
-          5.418,
-          15.325
+          5.541,
+          -4.924
         ],
         [
-          -3.711,
-          13.82
+          -3.587,
+          -6.43
         ]
       ],
       "closed": true,
@@ -704,17 +2344,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column C Roof section",
+      "notes": "45-s14 H-Column C Section @ Roof",
       "label": null
     },
     {
-      "id": "s14c-002-wp-c-roof",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c1-002-brick-veneer",
+      "detail_id": "C1/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.503,
+          -2.285
+        ],
+        [
+          -3.489,
+          -1.66
+        ],
+        [
+          -2.709,
+          -5.187
+        ],
+        [
+          4.312,
+          -4.029
+        ],
+        [
+          3.967,
+          -0.861
+        ],
+        [
+          5.095,
+          -0.834
+        ],
+        [
+          5.141,
+          -1.249
+        ],
+        [
+          4.43,
+          -1.266
+        ],
+        [
+          4.769,
+          -4.376
+        ],
+        [
+          -3.031,
+          -5.663
+        ],
+        [
+          -3.769,
+          -2.322
+        ],
+        [
+          -4.408,
+          -2.715
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column C 5\" brick veneer U-wrap (Section @ Roof)",
+      "label": null
+    },
+    {
+      "id": "s14c1-003-wp",
+      "detail_id": "C1/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.124,
-          20.25
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -726,17 +2428,17 @@
       "label": null
     },
     {
-      "id": "s14c-003-ray-c-roof",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c1-004-ray",
+      "detail_id": "C1/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.124,
-          20.25
+          0.0,
+          0.0
         ],
         [
-          1.667,
-          9.396
+          1.79,
+          -10.853
         ]
       ],
       "closed": false,
@@ -748,8 +2450,8 @@
       "label": null
     },
     {
-      "id": "s14c-004-hcol-c-l3",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c2-001-conc-core",
+      "detail_id": "C2/S14",
       "kind": "h_column",
       "points_ft": [
         [
@@ -806,16 +2508,78 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column C Level 3 section",
+      "notes": "45-s14 H-Column C Sect. Betw. Roof & Level 3",
       "label": null
     },
     {
-      "id": "s14c-005-wp-c-l3",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c2-002-brick-veneer",
+      "detail_id": "C2/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.503,
+          -2.285
+        ],
+        [
+          -3.489,
+          -1.66
+        ],
+        [
+          -2.709,
+          -5.187
+        ],
+        [
+          4.312,
+          -4.029
+        ],
+        [
+          3.967,
+          -0.861
+        ],
+        [
+          5.095,
+          -0.834
+        ],
+        [
+          5.141,
+          -1.249
+        ],
+        [
+          4.43,
+          -1.266
+        ],
+        [
+          4.769,
+          -4.376
+        ],
+        [
+          -3.031,
+          -5.663
+        ],
+        [
+          -3.769,
+          -2.322
+        ],
+        [
+          -4.408,
+          -2.715
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column C 5\" brick veneer U-wrap (Sect. Betw. Roof & Level 3)",
+      "label": null
+    },
+    {
+      "id": "s14c2-003-wp",
+      "detail_id": "C2/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ]
       ],
@@ -828,12 +2592,12 @@
       "label": "WP6"
     },
     {
-      "id": "s14c-006-ray-c-l3",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c2-004-ray",
+      "detail_id": "C2/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ],
         [
@@ -850,57 +2614,57 @@
       "label": null
     },
     {
-      "id": "s14c-007-hcol-c-l2",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c3-001-conc-core",
+      "detail_id": "C3/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -4.28,
-          -23.615
+          -4.408,
+          -2.715
         ],
         [
-          -3.642,
-          -23.222
+          -3.769,
+          -2.322
         ],
         [
-          -2.903,
-          -26.562
+          -3.031,
+          -5.663
         ],
         [
-          4.897,
-          -25.276
+          4.769,
+          -4.376
         ],
         [
-          4.558,
-          -22.166
+          4.43,
+          -1.266
         ],
         [
-          5.268,
-          -22.149
+          5.141,
+          -1.249
         ],
         [
-          6.244,
-          -31.096
+          6.116,
+          -10.196
         ],
         [
-          5.249,
-          -31.204
+          5.122,
+          -10.305
         ],
         [
-          4.681,
-          -25.987
+          4.553,
+          -5.087
         ],
         [
-          -2.471,
-          -27.167
+          -2.599,
+          -6.267
         ],
         [
-          -1.326,
-          -32.35
+          -1.454,
+          -11.45
         ],
         [
-          -2.302,
-          -32.566
+          -2.43,
+          -11.666
         ]
       ],
       "closed": true,
@@ -908,17 +2672,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column C Level 2 section",
+      "notes": "45-s14 H-Column C Sect. Betw. Level 3 & Level 2",
       "label": null
     },
     {
-      "id": "s14c-008-wp-c-l2",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c3-002-brick-veneer",
+      "detail_id": "C3/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.503,
+          -2.285
+        ],
+        [
+          -3.489,
+          -1.66
+        ],
+        [
+          -2.709,
+          -5.187
+        ],
+        [
+          4.312,
+          -4.029
+        ],
+        [
+          3.967,
+          -0.861
+        ],
+        [
+          5.095,
+          -0.834
+        ],
+        [
+          5.141,
+          -1.249
+        ],
+        [
+          4.43,
+          -1.266
+        ],
+        [
+          4.769,
+          -4.376
+        ],
+        [
+          -3.031,
+          -5.663
+        ],
+        [
+          -3.769,
+          -2.322
+        ],
+        [
+          -4.408,
+          -2.715
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column C 5\" brick veneer U-wrap (Sect. Betw. Level 3 & Level 2)",
+      "label": null
+    },
+    {
+      "id": "s14c3-003-wp",
+      "detail_id": "C3/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.128,
-          -20.9
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -930,17 +2756,17 @@
       "label": null
     },
     {
-      "id": "s14c-009-ray-c-l2",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c3-004-ray",
+      "detail_id": "C3/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.128,
-          -20.9
+          0.0,
+          0.0
         ],
         [
-          1.918,
-          -31.753
+          1.79,
+          -10.853
         ]
       ],
       "closed": false,
@@ -952,41 +2778,41 @@
       "label": null
     },
     {
-      "id": "s14c-010-hcol-c-l1",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c4-001-conc-core",
+      "detail_id": "C4/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -3.006,
-          -48.587
+          -3.254,
+          -7.938
         ],
         [
-          5.957,
-          -47.108
+          5.709,
+          -6.459
         ],
         [
-          6.364,
-          -50.846
+          6.116,
+          -10.196
         ],
         [
-          5.37,
-          -50.954
+          5.122,
+          -10.305
         ],
         [
-          5.077,
-          -48.267
+          4.829,
+          -7.618
         ],
         [
-          -1.801,
-          -49.402
+          -2.05,
+          -8.752
         ],
         [
-          -1.205,
-          -52.1
+          -1.454,
+          -11.45
         ],
         [
-          -2.182,
-          -52.315
+          -2.43,
+          -11.666
         ]
       ],
       "closed": true,
@@ -994,17 +2820,17 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column C Level 1 section",
+      "notes": "45-s14 H-Column C Sect. Betw. Level 2 & Level 1",
       "label": null
     },
     {
-      "id": "s14c-011-wp-c-l1",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c4-002-wp",
+      "detail_id": "C4/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.248,
-          -40.649
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -1016,17 +2842,17 @@
       "label": null
     },
     {
-      "id": "s14c-012-ray-c-l1",
-      "detail_id": "HCOL_C_WP67/S14",
+      "id": "s14c4-003-ray",
+      "detail_id": "C4/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.248,
-          -40.649
+          0.0,
+          0.0
         ],
         [
-          2.039,
-          -51.503
+          1.79,
+          -10.853
         ]
       ],
       "closed": false,
@@ -1038,41 +2864,41 @@
       "label": null
     },
     {
-      "id": "s14d-001-hcol-d-roof",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d1-001-conc-core",
+      "detail_id": "D1/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -5.349,
-          20.675
+          -5.186,
+          -0.124
         ],
         [
-          -4.574,
-          20.694
+          -4.41,
+          -0.106
         ],
         [
-          -5.892,
-          17.546
+          -5.729,
+          -3.254
         ],
         [
-          1.99,
-          15.491
+          2.153,
+          -5.308
         ],
         [
-          3.575,
-          18.419
+          3.738,
+          -2.381
         ],
         [
-          4.281,
-          18.235
+          4.444,
+          -2.565
         ],
         [
-          2.369,
-          14.704
+          2.532,
+          -6.096
         ],
         [
-          -6.845,
-          17.105
+          -6.681,
+          -3.694
         ]
       ],
       "closed": true,
@@ -1080,17 +2906,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column D Roof section",
+      "notes": "45-s14 H-Column D Section @ Roof",
       "label": null
     },
     {
-      "id": "s14d-002-wp-d-roof",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d1-002-brick-veneer",
+      "detail_id": "D1/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.01,
+          0.297
+        ],
+        [
+          -3.778,
+          0.326
+        ],
+        [
+          -5.159,
+          -2.972
+        ],
+        [
+          1.942,
+          -4.823
+        ],
+        [
+          3.527,
+          -1.895
+        ],
+        [
+          4.649,
+          -2.187
+        ],
+        [
+          4.444,
+          -2.565
+        ],
+        [
+          3.738,
+          -2.381
+        ],
+        [
+          2.153,
+          -5.308
+        ],
+        [
+          -5.729,
+          -3.254
+        ],
+        [
+          -4.41,
+          -0.106
+        ],
+        [
+          -5.186,
+          -0.124
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column D 5\" brick veneer U-wrap (Section @ Roof)",
+      "label": null
+    },
+    {
+      "id": "s14d1-003-wp",
+      "detail_id": "D1/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.163,
-          20.799
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -1102,17 +2990,17 @@
       "label": null
     },
     {
-      "id": "s14d-003-ray-d-roof",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d1-004-ray",
+      "detail_id": "D1/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.163,
-          20.799
+          0.0,
+          0.0
         ],
         [
-          -4.893,
-          10.868
+          -4.73,
+          -9.931
         ]
       ],
       "closed": false,
@@ -1124,8 +3012,8 @@
       "label": null
     },
     {
-      "id": "s14d-004-hcol-d-l3",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d2-001-conc-core",
+      "detail_id": "D2/S14",
       "kind": "h_column",
       "points_ft": [
         [
@@ -1182,16 +3070,78 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column D Level 3 section",
+      "notes": "45-s14 H-Column D Sect. Betw. Roof & Level 3",
       "label": null
     },
     {
-      "id": "s14d-005-wp-d-l3",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d2-002-brick-veneer",
+      "detail_id": "D2/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.01,
+          0.297
+        ],
+        [
+          -3.778,
+          0.326
+        ],
+        [
+          -5.159,
+          -2.972
+        ],
+        [
+          1.942,
+          -4.823
+        ],
+        [
+          3.527,
+          -1.895
+        ],
+        [
+          4.649,
+          -2.187
+        ],
+        [
+          4.444,
+          -2.565
+        ],
+        [
+          3.738,
+          -2.381
+        ],
+        [
+          2.153,
+          -5.308
+        ],
+        [
+          -5.729,
+          -3.254
+        ],
+        [
+          -4.41,
+          -0.106
+        ],
+        [
+          -5.186,
+          -0.124
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column D 5\" brick veneer U-wrap (Sect. Betw. Roof & Level 3)",
+      "label": null
+    },
+    {
+      "id": "s14d2-003-wp",
+      "detail_id": "D2/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ]
       ],
@@ -1204,12 +3154,12 @@
       "label": "WP8"
     },
     {
-      "id": "s14d-006-ray-d-l3",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d2-004-ray",
+      "detail_id": "D2/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ],
         [
@@ -1226,57 +3176,57 @@
       "label": null
     },
     {
-      "id": "s14d-007-hcol-d-l2",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d3-001-conc-core",
+      "detail_id": "D3/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -5.021,
-          -21.123
+          -5.186,
+          -0.124
         ],
         [
-          -4.245,
-          -21.105
+          -4.41,
+          -0.106
         ],
         [
-          -5.564,
-          -24.253
+          -5.729,
+          -3.254
         ],
         [
-          2.318,
-          -26.307
+          2.153,
+          -5.308
         ],
         [
-          3.903,
-          -23.38
+          3.738,
+          -2.381
         ],
         [
-          4.609,
-          -23.564
+          4.444,
+          -2.565
         ],
         [
-          0.324,
-          -31.478
+          0.159,
+          -10.479
         ],
         [
-          -0.556,
-          -31.002
+          -0.72,
+          -10.003
         ],
         [
-          1.701,
-          -26.835
+          1.536,
+          -5.836
         ],
         [
-          -5.539,
-          -24.948
+          -5.704,
+          -3.949
         ],
         [
-          -7.785,
-          -30.311
+          -7.95,
+          -9.311
         ],
         [
-          -8.707,
-          -29.924
+          -8.872,
+          -8.925
         ]
       ],
       "closed": true,
@@ -1284,17 +3234,79 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column D Level 2 section",
+      "notes": "45-s14 H-Column D Sect. Betw. Level 3 & Level 2",
       "label": null
     },
     {
-      "id": "s14d-008-wp-d-l2",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d3-002-brick-veneer",
+      "detail_id": "D3/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.01,
+          0.297
+        ],
+        [
+          -3.778,
+          0.326
+        ],
+        [
+          -5.159,
+          -2.972
+        ],
+        [
+          1.942,
+          -4.823
+        ],
+        [
+          3.527,
+          -1.895
+        ],
+        [
+          4.649,
+          -2.187
+        ],
+        [
+          4.444,
+          -2.565
+        ],
+        [
+          3.738,
+          -2.381
+        ],
+        [
+          2.153,
+          -5.308
+        ],
+        [
+          -5.729,
+          -3.254
+        ],
+        [
+          -4.41,
+          -0.106
+        ],
+        [
+          -5.186,
+          -0.124
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "45-s14 H-Column D 5\" brick veneer U-wrap (Sect. Betw. Level 3 & Level 2)",
+      "label": null
+    },
+    {
+      "id": "s14d3-003-wp",
+      "detail_id": "D3/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.165,
-          -20.999
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -1306,17 +3318,17 @@
       "label": null
     },
     {
-      "id": "s14d-009-ray-d-l2",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d3-004-ray",
+      "detail_id": "D3/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.165,
-          -20.999
+          0.0,
+          0.0
         ],
         [
-          -4.565,
-          -30.931
+          -4.73,
+          -9.931
         ]
       ],
       "closed": false,
@@ -1328,41 +3340,41 @@
       "label": null
     },
     {
-      "id": "s14d-010-hcol-d-l1",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d4-001-conc-core",
+      "detail_id": "D4/S14",
       "kind": "h_column",
       "points_ft": [
         [
-          -7.019,
-          -47.033
+          -7.347,
+          -5.284
         ],
         [
-          2.023,
-          -49.39
+          1.695,
+          -7.641
         ],
         [
-          0.487,
-          -52.228
+          0.159,
+          -10.479
         ],
         [
-          -0.393,
-          -51.751
+          -0.72,
+          -10.003
         ],
         [
-          0.536,
-          -50.036
+          0.208,
+          -8.287
         ],
         [
-          -6.432,
-          -48.22
+          -6.76,
+          -6.471
         ],
         [
-          -7.622,
-          -51.06
+          -7.95,
+          -9.311
         ],
         [
-          -8.544,
-          -50.674
+          -8.872,
+          -8.925
         ]
       ],
       "closed": true,
@@ -1370,17 +3382,17 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 H-Column D Level 1 section",
+      "notes": "45-s14 H-Column D Sect. Betw. Level 2 & Level 1",
       "label": null
     },
     {
-      "id": "s14d-011-wp-d-l1",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d4-002-wp",
+      "detail_id": "D4/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.328,
-          -41.749
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -1392,17 +3404,17 @@
       "label": null
     },
     {
-      "id": "s14d-012-ray-d-l1",
-      "detail_id": "HCOL_D_WP89/S14",
+      "id": "s14d4-003-ray",
+      "detail_id": "D4/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.328,
-          -41.749
+          0.0,
+          0.0
         ],
         [
-          -4.402,
-          -51.68
+          -4.73,
+          -9.931
         ]
       ],
       "closed": false,
@@ -1414,398 +3426,8 @@
       "label": null
     },
     {
-      "id": "s14a-001-cola-roof",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.123,
-          20.2
-        ],
-        [
-          9.766,
-          18.148
-        ],
-        [
-          9.766,
-          15.348
-        ],
-        [
-          8.933,
-          15.348
-        ],
-        [
-          8.933,
-          17.64
-        ],
-        [
-          -0.465,
-          19.59
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP4 Roof section",
-      "label": null
-    },
-    {
-      "id": "s14a-002-wp-a-roof",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "working_point",
-      "points_ft": [
-        [
-          -0.123,
-          20.2
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP4 (ROOF)",
-      "label": null
-    },
-    {
-      "id": "s14a-003-ray-a-roof",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "regulating_ray",
-      "points_ft": [
-        [
-          -0.123,
-          20.2
-        ],
-        [
-          11.626,
-          17.762
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-REGL",
-      "notes": "Ray A to WP #2",
-      "label": null
-    },
-    {
-      "id": "s14a-004-cola-l3",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.0,
-          0.0
-        ],
-        [
-          9.889,
-          -2.052
-        ],
-        [
-          9.889,
-          -5.252
-        ],
-        [
-          9.056,
-          -5.252
-        ],
-        [
-          9.056,
-          -2.56
-        ],
-        [
-          -0.341,
-          -0.61
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP4 Level 3 section",
-      "label": null
-    },
-    {
-      "id": "s14a-005-wp-a-l3",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "working_point",
-      "points_ft": [
-        [
-          -0.0,
-          0.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP4 (L3)",
-      "label": "WP4"
-    },
-    {
-      "id": "s14a-006-ray-a-l3",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "regulating_ray",
-      "points_ft": [
-        [
-          -0.0,
-          0.0
-        ],
-        [
-          11.75,
-          -2.438
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-REGL",
-      "notes": "Ray A to WP #2",
-      "label": null
-    },
-    {
-      "id": "s14a-007-cola-l2",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.126,
-          -20.55
-        ],
-        [
-          10.015,
-          -22.601
-        ],
-        [
-          10.015,
-          -25.801
-        ],
-        [
-          9.015,
-          -25.801
-        ],
-        [
-          9.015,
-          -23.245
-        ],
-        [
-          -0.301,
-          -21.312
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP4 Level 2 section",
-      "label": null
-    },
-    {
-      "id": "s14a-008-wp-a-l2",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "working_point",
-      "points_ft": [
-        [
-          0.126,
-          -20.55
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP4 (L2)",
-      "label": null
-    },
-    {
-      "id": "s14a-009-ray-a-l2",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "regulating_ray",
-      "points_ft": [
-        [
-          0.126,
-          -20.55
-        ],
-        [
-          11.875,
-          -22.987
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-REGL",
-      "notes": "Ray A to WP #2",
-      "label": null
-    },
-    {
-      "id": "s14a-010-cola-l1",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          8.727,
-          -37.101
-        ],
-        [
-          9.599,
-          -37.589
-        ],
-        [
-          7.069,
-          -42.114
-        ],
-        [
-          10.138,
-          -42.751
-        ],
-        [
-          10.138,
-          -45.951
-        ],
-        [
-          9.138,
-          -45.951
-        ],
-        [
-          9.138,
-          -43.565
-        ],
-        [
-          5.53,
-          -42.816
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP4 Level 1 section",
-      "label": null
-    },
-    {
-      "id": "s14a-011-wp-a-l1",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "working_point",
-      "points_ft": [
-        [
-          0.249,
-          -40.699
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP4 (L1)",
-      "label": null
-    },
-    {
-      "id": "s14a-012-ray-a-l1",
-      "detail_id": "COL_A_WP4/S14",
-      "kind": "regulating_ray",
-      "points_ft": [
-        [
-          0.249,
-          -40.699
-        ],
-        [
-          11.998,
-          -43.137
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-REGL",
-      "notes": "Ray A to WP #2",
-      "label": null
-    },
-    {
-      "id": "s14e-001-cole-roof",
-      "detail_id": "COL_E_WP10/S14",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.128,
-          20.9
-        ],
-        [
-          -10.045,
-          12.494
-        ],
-        [
-          -10.476,
-          13.003
-        ],
-        [
-          -0.916,
-          21.105
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP10 Roof section",
-      "label": null
-    },
-    {
-      "id": "s14e-002-wp-e-roof",
-      "detail_id": "COL_E_WP10/S14",
-      "kind": "working_point",
-      "points_ft": [
-        [
-          -0.128,
-          20.9
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP10 (ROOF)",
-      "label": null
-    },
-    {
-      "id": "s14e-003-ray-e-roof",
-      "detail_id": "COL_E_WP10/S14",
-      "kind": "regulating_ray",
-      "points_ft": [
-        [
-          -0.128,
-          20.9
-        ],
-        [
-          -11.189,
-          11.524
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-REGL",
-      "notes": "Ray E to WP #2",
-      "label": null
-    },
-    {
-      "id": "s14e-004-cole-l3",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e1-001-conc-corner",
+      "detail_id": "E1/S14",
       "kind": "structural_wall",
       "points_ft": [
         [
@@ -1830,16 +3452,16 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP10 Level 3 section",
+      "notes": "45-s14 Corner Wall @ WP10 (Section @ Roof)",
       "label": null
     },
     {
-      "id": "s14e-005-wp-e-l3",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e1-002-wp",
+      "detail_id": "E1/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ]
       ],
@@ -1848,16 +3470,16 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-WP",
-      "notes": "WP10 (L3)",
-      "label": "WP10"
+      "notes": "WP10 (ROOF)",
+      "label": null
     },
     {
-      "id": "s14e-006-ray-e-l3",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e1-003-ray",
+      "detail_id": "E1/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          -0.0,
+          0.0,
           0.0
         ],
         [
@@ -1874,25 +3496,25 @@
       "label": null
     },
     {
-      "id": "s14e-007-cole-l2",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e2-001-conc-corner",
+      "detail_id": "E2/S14",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.13,
-          -21.2
+          0.0,
+          0.0
         ],
         [
-          -9.787,
-          -29.605
+          -9.917,
+          -8.406
         ],
         [
-          -10.326,
-          -28.969
+          -10.348,
+          -7.897
         ],
         [
-          -0.856,
-          -20.943
+          -0.789,
+          0.206
         ]
       ],
       "closed": true,
@@ -1900,17 +3522,87 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP10 Level 2 section",
+      "notes": "45-s14 Corner Wall @ WP10 (Sect. Betw. Roof & Level 3)",
       "label": null
     },
     {
-      "id": "s14e-008-wp-e-l2",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e2-002-wp",
+      "detail_id": "E2/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.13,
-          -21.2
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP10 (L3)",
+      "label": "WP10"
+    },
+    {
+      "id": "s14e2-003-ray",
+      "detail_id": "E2/S14",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -11.061,
+          -9.375
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray E to WP #2",
+      "label": null
+    },
+    {
+      "id": "s14e3-001-conc-corner",
+      "detail_id": "E3/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -9.917,
+          -8.406
+        ],
+        [
+          -10.456,
+          -7.77
+        ],
+        [
+          -0.986,
+          0.257
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "45-s14 Corner Wall @ WP10 (Sect. Betw. Level 3 & Level 2)",
+      "label": null
+    },
+    {
+      "id": "s14e3-002-wp",
+      "detail_id": "E3/S14",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -1922,17 +3614,17 @@
       "label": null
     },
     {
-      "id": "s14e-009-ray-e-l2",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e3-003-ray",
+      "detail_id": "E3/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.13,
-          -21.2
+          0.0,
+          0.0
         ],
         [
-          -10.932,
-          -30.575
+          -11.061,
+          -9.375
         ]
       ],
       "closed": false,
@@ -1944,33 +3636,33 @@
       "label": null
     },
     {
-      "id": "s14e-010-cole-l1",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e4-001-conc-corner",
+      "detail_id": "E4/S14",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -6.689,
-          -46.888
+          -6.949,
+          -4.388
         ],
         [
-          -5.335,
-          -47.241
+          -5.594,
+          -4.742
         ],
         [
-          -9.607,
-          -50.862
+          -9.866,
+          -8.362
         ],
         [
-          -10.253,
-          -50.099
+          -10.513,
+          -7.6
         ],
         [
-          -7.45,
-          -47.723
+          -7.709,
+          -5.224
         ],
         [
-          -6.942,
-          -47.855
+          -7.201,
+          -5.356
         ]
       ],
       "closed": true,
@@ -1978,17 +3670,17 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "45-s14 Corner Wall @ WP10 Level 1 section",
+      "notes": "45-s14 Corner Wall @ WP10 (Sect. Betw. Level 2 & Level 1)",
       "label": null
     },
     {
-      "id": "s14e-011-wp-e-l1",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e4-002-wp",
+      "detail_id": "E4/S14",
       "kind": "working_point",
       "points_ft": [
         [
-          0.26,
-          -42.499
+          0.0,
+          0.0
         ]
       ],
       "closed": false,
@@ -2000,17 +3692,17 @@
       "label": null
     },
     {
-      "id": "s14e-012-ray-e-l1",
-      "detail_id": "COL_E_WP10/S14",
+      "id": "s14e4-003-ray",
+      "detail_id": "E4/S14",
       "kind": "regulating_ray",
       "points_ft": [
         [
-          0.26,
-          -42.499
+          0.0,
+          0.0
         ],
         [
-          -10.802,
-          -51.875
+          -11.061,
+          -9.375
         ]
       ],
       "closed": false,
@@ -2019,6 +3711,291 @@
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-REGL",
       "notes": "Ray E to WP #2",
+      "label": null
+    },
+    {
+      "id": "V-S14-F-ROOF",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.5,
+          15.2813
+        ],
+        [
+          7.5,
+          15.2813
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "6_Roof_Skylights",
+      "notes": "24WF68 Girder Roof Pocket Bearing Datum (T.O. WF EL. +143'-9 3/8\")"
+    },
+    {
+      "id": "V-S14-F-L3",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.5,
+          0.0
+        ],
+        [
+          7.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "0_Regulating_Grid",
+      "notes": "H-Column Section F Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+    },
+    {
+      "id": "V-S14-F-L2",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.5,
+          -14.0
+        ],
+        [
+          7.5,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "0_Regulating_Grid",
+      "notes": "H-Column Section F Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+    },
+    {
+      "id": "V-S14-F-L1",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.5,
+          -28.5
+        ],
+        [
+          7.5,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "0_Regulating_Grid",
+      "notes": "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+    },
+    {
+      "id": "V-S14-F-FOOTING",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.5,
+          -44.0
+        ],
+        [
+          7.5,
+          -44.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "0_Regulating_Grid",
+      "notes": "H-Column Top of Footing Datum (Z = -44'-0\")"
+    },
+    {
+      "id": "s14f-001-web-upper",
+      "detail_id": "F/S14",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          0.0,
+          -17.0
+        ],
+        [
+          0.667,
+          -17.0
+        ],
+        [
+          0.667,
+          16.58
+        ],
+        [
+          0.0,
+          16.58
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "8\" upper H-column concrete web (L2 skirt through Roof parapet)",
+      "label": null
+    },
+    {
+      "id": "s14f-002-web-lower-l1",
+      "detail_id": "F/S14",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          2.21,
+          -44.0
+        ],
+        [
+          3.21,
+          -44.0
+        ],
+        [
+          3.21,
+          -14.0
+        ],
+        [
+          2.21,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "1'-0\" stepped-back Level 1 concrete pier web (Footing to L2 soffit)",
+      "label": null
+    },
+    {
+      "id": "s14f-003-spread-footing",
+      "detail_id": "F/S14",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.5,
+          -45.5
+        ],
+        [
+          6.2,
+          -45.5
+        ],
+        [
+          6.2,
+          -44.0
+        ],
+        [
+          0.5,
+          -44.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Reinforced concrete spread footing pad below Level 1",
+      "label": null
+    },
+    {
+      "id": "s14f-004-outer-fin-silhouette",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          16.58
+        ],
+        [
+          -2.95,
+          16.58
+        ],
+        [
+          -2.95,
+          -17.0
+        ],
+        [
+          0.0,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Outer cantilevered concrete fin elevation profile (-2'-11\" beyond web)",
+      "label": null
+    },
+    {
+      "id": "s14f-005-inner-leg-l3",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.667,
+          14.0
+        ],
+        [
+          4.0,
+          14.0
+        ],
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.667,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Level 3 inner concrete H-leg elevation profile",
+      "label": null
+    },
+    {
+      "id": "s14f-006-inner-leg-l21",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          3.21,
+          0.0
+        ],
+        [
+          5.5,
+          0.0
+        ],
+        [
+          5.5,
+          -44.0
+        ],
+        [
+          3.21,
+          -44.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "Level 2 & Level 1 (+1'-6\") extended inner concrete leg elevation profile",
       "label": null
     }
   ],
@@ -2033,9 +4010,9 @@
       "nominal_value": 28.5,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 192.4,
-      "measured_ft": 28.5037,
-      "residual_in": 0.044,
+      "measured_px": 193.5,
+      "measured_ft": 28.5188,
+      "residual_in": 0.225,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
@@ -2047,7 +4024,7 @@
     {
       "fact_id": "F-S14-L2H-001",
       "sheet_id": "45-s14",
-      "detail_id": "HCOL_C_WP67/S14",
+      "detail_id": "C3/S14",
       "category": "dimension",
       "subject": "Level 2 H-Column Deeper Inner Leg & Solid Interior Chase Closure",
       "raw_ink_text": "ROW 3 SECT. BETW. LEVEL 3 & LEVEL 2: INNER H-LEGS EXTEND ~8'-0\" DEEP WITH SOLID FLUSH INNER WALL AT CARREL CORRIDOR",
@@ -2066,7 +4043,7 @@
     {
       "fact_id": "F-S14-L1H-001",
       "sheet_id": "45-s14",
-      "detail_id": "HCOL_C_WP67/S14",
+      "detail_id": "C4/S14",
       "category": "dimension",
       "subject": "Level 1 H-Column Foundation Pier Step Offset (+1'-6\")",
       "raw_ink_text": "ROW 4 SECT. BETW. LEVEL 2 & LEVEL 1: RECESSED U-CHANNEL FOUNDATION PIER STEPPED INWARD +1'-6\"",
@@ -2104,7 +4081,7 @@
     {
       "fact_id": "F-S14-MT-HOOD-001",
       "sheet_id": "45-s14",
-      "detail_id": "HCOL_D_WP89/S14",
+      "detail_id": "D2/S14",
       "category": "cross_reference",
       "subject": "H-Pier D Axial Vista & Punched Level 3 Web Window to Mt. Hood",
       "raw_ink_text": "H-COLUMN @ WP #8 & #9 ALIGNS ALONG RAY D WITH LEVEL 3 WEB WINDOW OPENING",
@@ -2122,5 +4099,5 @@
       ]
     }
   ],
-  "notes": "H-Column Details (45-s14) capturing exact level-by-level evolution (Roof, L3, L2 deeper closed pocket, L1 stepped U-pier) for Corner A, H-Piers B/C/D, Corner E, and calibrated Section F/S14."
+  "notes": "Atomized H-Column Details (45-s14): 20 individual plan sections (A1\u2013E4/S14 across Roof, L3, L2, L1) with 5\" brick veneer U-wraps + calibrated vertical spine section F/S14."
 }

@@ -89,7 +89,30 @@
       "parent_refs": [
         "PLAN/A6"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          3.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.25,
+          "flip": false
+        },
+        "placement_note": "West Jamb Brick & Concrete Detail 1/A6 (1-1/2\" = 1'-0\") @ West Prow WP #4"
+      }
     },
     {
       "detail_id": "2/A6",
@@ -119,7 +142,30 @@
       "parent_refs": [
         "PLAN/A6"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          3.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.25,
+          "flip": false
+        },
+        "placement_note": "East Jamb Brick & Concrete Detail 2/A6 (1-1/2\" = 1'-0\") @ East Prow WP #10"
+      }
     },
     {
       "detail_id": "3/A6",
@@ -149,7 +195,30 @@
       "parent_refs": [
         "PLAN/A6"
       ],
-      "status": "traced"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          47.0276,
+          86.8521,
+          3.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.25,
+          "flip": false
+        },
+        "placement_note": "Obtuse Angle Jamb East of WP #9 Detail 3/A6 (1-1/2\" = 1'-0\") @ H-Pier D Right Flange"
+      }
     },
     {
       "detail_id": "NOTES/A6",
@@ -481,7 +550,67 @@
       "label": null
     },
     {
-      "id": "a6-014-h-col-2",
+      "id": "a6-014-h-col-l2ext-1",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -59.25,
+          50.764
+        ],
+        [
+          -58.098,
+          49.803
+        ],
+        [
+          -58.739,
+          49.035
+        ],
+        [
+          -59.891,
+          49.996
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #1 left inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-015-h-col-l2ext-r-1",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -53.786,
+          56.276
+        ],
+        [
+          -52.749,
+          55.192
+        ],
+        [
+          -53.472,
+          54.501
+        ],
+        [
+          -54.508,
+          55.585
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #1 right inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-016-h-col-2",
       "detail_id": "PLAN/A6",
       "kind": "h_column",
       "points_ft": [
@@ -543,7 +672,67 @@
       "label": null
     },
     {
-      "id": "a6-015-h-col-3",
+      "id": "a6-017-h-col-l2ext-2",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -16.527,
+          79.431
+        ],
+        [
+          -16.204,
+          77.966
+        ],
+        [
+          -17.18,
+          77.751
+        ],
+        [
+          -17.504,
+          79.215
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #2 left inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-018-h-col-l2ext-r-2",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -8.797,
+          80.712
+        ],
+        [
+          -8.634,
+          79.22
+        ],
+        [
+          -9.628,
+          79.112
+        ],
+        [
+          -9.791,
+          80.603
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #2 right inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-019-h-col-3",
       "detail_id": "PLAN/A6",
       "kind": "h_column",
       "points_ft": [
@@ -605,25 +794,271 @@
       "label": null
     },
     {
-      "id": "a6-016-bay-wall-1",
+      "id": "a6-020-h-col-l2ext-3",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          35.213,
+          81.489
+        ],
+        [
+          34.634,
+          80.105
+        ],
+        [
+          33.711,
+          80.492
+        ],
+        [
+          34.291,
+          81.875
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #3 left inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-021-h-col-l2ext-r-3",
+      "detail_id": "PLAN/A6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          43.456,
+          80.257
+        ],
+        [
+          42.742,
+          78.938
+        ],
+        [
+          41.863,
+          79.414
+        ],
+        [
+          42.577,
+          80.733
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REF",
+      "notes": "H-Column #3 right inner leg L1/L2 +1'-6\" concrete line",
+      "label": null
+    },
+    {
+      "id": "a6-022-h-col-brick-1",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -88.171,
-          13.326
+          -66.29344346552523,
+          55.341135371554316
         ],
         [
-          -65.097,
-          54.583
+          -65.73470934191658,
+          56.34018124723752
         ],
         [
-          -66.014,
-          55.095
+          -62.923945071257265,
+          53.99378199764995
         ],
         [
-          -89.087,
-          13.838
+          -58.1003774113308,
+          59.16285801523973
+        ],
+        [
+          -60.529215618828694,
+          61.70417989906615
+        ],
+        [
+          -59.54973162485762,
+          62.307582154737766
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Buff-Brick Veneer U-Wrap on H-Column Pier #1 (4\" brick + 1\" cavity)",
+      "label": null
+    },
+    {
+      "id": "a6-023-h-col-brick-2",
+      "detail_id": "PLAN/A6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -19.252994321406035,
+          87.13202271198354
+        ],
+        [
+          -18.238898884380664,
+          87.75674703411009
+        ],
+        [
+          -17.459489313689648,
+          84.22942389248944
+        ],
+        [
+          -10.437959440281125,
+          85.38768184923994
+        ],
+        [
+          -10.783277053544676,
+          88.55606009605967
+        ],
+        [
+          -9.654559663319745,
+          88.58307727425196
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Buff-Brick Veneer U-Wrap on H-Column Pier #2 (4\" brick + 1\" cavity)",
+      "label": null
+    },
+    {
+      "id": "a6-024-h-col-brick-3",
+      "detail_id": "PLAN/A6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          37.573643878674545,
+          89.71353986997873
+        ],
+        [
+          38.805677801143474,
+          89.74303005087837
+        ],
+        [
+          37.42445006863085,
+          86.44511117853229
+        ],
+        [
+          44.525603405914126,
+          84.59411087789924
+        ],
+        [
+          46.11079316750895,
+          87.52169320795163
+        ],
+        [
+          47.231892919384286,
+          87.22946518819242
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          37.397318759555205,
+          89.29253330869685
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Buff-Brick Veneer U-Wrap on H-Column Pier #3 (4\" brick + 1\" cavity)",
+      "label": null
+    },
+    {
+      "id": "a6-025-bay-wall-1",
+      "detail_id": "PLAN/A6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.492,
+          13.505
+        ],
+        [
+          -65.418,
+          54.762
+        ],
+        [
+          -66.335,
+          55.274
+        ],
+        [
+          -89.408,
+          14.018
         ]
       ],
       "closed": true,
@@ -631,21 +1066,21 @@
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Faceted Curtain Bay #1 Masonry & Sill Wall",
+      "notes": "Faceted Curtain Bay #1 Masonry & Sill Wall (Face of Brick)",
       "label": null
     },
     {
-      "id": "a6-017-bay-conc-1",
+      "id": "a6-026-bay-conc-1",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -88.562,
-          13.544
+          -89.042,
+          13.812
         ],
         [
-          -65.488,
-          54.801
+          -65.968,
+          55.069
         ]
       ],
       "closed": false,
@@ -657,25 +1092,25 @@
       "label": null
     },
     {
-      "id": "a6-018-bay-wall-2",
+      "id": "a6-027-bay-wall-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -58.732,
-          61.15
+          -58.925,
+          61.463
         ],
         [
-          -18.635,
-          85.852
+          -18.827,
+          86.165
         ],
         [
-          -19.185,
-          86.746
+          -19.378,
+          87.059
         ],
         [
-          -59.283,
-          62.044
+          -59.476,
+          62.357
         ]
       ],
       "closed": true,
@@ -683,21 +1118,21 @@
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Faceted Curtain Bay #2 Masonry & Sill Wall",
+      "notes": "Faceted Curtain Bay #2 Masonry & Sill Wall (Face of Brick)",
       "label": null
     },
     {
-      "id": "a6-019-bay-conc-2",
+      "id": "a6-028-bay-conc-2",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -58.967,
-          61.531
+          -59.255,
+          62.0
         ],
         [
-          -18.869,
-          86.233
+          -19.158,
+          86.701
         ]
       ],
       "closed": false,
@@ -709,25 +1144,25 @@
       "label": null
     },
     {
-      "id": "a6-020-bay-wall-3",
+      "id": "a6-029-bay-wall-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -9.585,
-          87.17
+          -9.594,
+          87.538
         ],
         [
-          37.421,
-          88.295
+          37.412,
+          88.663
         ],
         [
-          37.396,
-          89.345
+          37.387,
+          89.712
         ],
         [
-          -9.611,
-          88.22
+          -9.619,
+          88.587
         ]
       ],
       "closed": true,
@@ -735,21 +1170,21 @@
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Faceted Curtain Bay #3 Masonry & Sill Wall",
+      "notes": "Faceted Curtain Bay #3 Masonry & Sill Wall (Face of Brick)",
       "label": null
     },
     {
-      "id": "a6-021-bay-conc-3",
+      "id": "a6-030-bay-conc-3",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.596,
-          87.618
+          -9.609,
+          88.167
         ],
         [
-          37.41,
-          88.743
+          37.397,
+          89.293
         ]
       ],
       "closed": false,
@@ -761,25 +1196,25 @@
       "label": null
     },
     {
-      "id": "a6-022-bay-wall-4-stub",
+      "id": "a6-031-bay-wall-4-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          46.776,
-          85.887
+          46.869,
+          86.243
         ],
         [
-          55.748,
-          83.548
+          55.841,
+          83.904
         ],
         [
-          56.013,
-          84.564
+          56.106,
+          84.92
         ],
         [
-          47.041,
-          86.903
+          47.134,
+          87.259
         ]
       ],
       "closed": true,
@@ -787,21 +1222,21 @@
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "East Curtain Bay #4 masonry & sill wall stub",
+      "notes": "East Curtain Bay #4 masonry & sill wall stub (Face of Brick)",
       "label": null
     },
     {
-      "id": "a6-023-bay-conc-4",
+      "id": "a6-032-bay-conc-4",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
         [
-          46.889,
-          86.32
+          47.028,
+          86.852
         ],
         [
-          55.861,
-          83.981
+          56.0,
+          84.513
         ]
       ],
       "closed": false,
@@ -813,7 +1248,7 @@
       "label": null
     },
     {
-      "id": "a6-024-west-wp4-jamb",
+      "id": "a6-033-west-wp4-jamb",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -843,7 +1278,7 @@
       "label": null
     },
     {
-      "id": "a6-025-west-elev-wall",
+      "id": "a6-034-west-elev-wall",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -873,7 +1308,7 @@
       "label": null
     },
     {
-      "id": "a6-026-west-g6-stub",
+      "id": "a6-035-west-g6-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -903,7 +1338,7 @@
       "label": null
     },
     {
-      "id": "a6-027-lounge-east-wall",
+      "id": "a6-036-lounge-east-wall",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -933,7 +1368,7 @@
       "label": null
     },
     {
-      "id": "a6-028-east-diag-stub",
+      "id": "a6-037-east-diag-stub",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -963,7 +1398,7 @@
       "label": null
     },
     {
-      "id": "a6-029-col-well_w_south",
+      "id": "a6-038-col-well_w_south",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1049,7 +1484,7 @@
       "label": null
     },
     {
-      "id": "a6-030-col-well_1_wnw",
+      "id": "a6-039-col-well_1_wnw",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1135,7 +1570,7 @@
       "label": null
     },
     {
-      "id": "a6-031-col-well_2_nnw",
+      "id": "a6-040-col-well_2_nnw",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1221,7 +1656,7 @@
       "label": null
     },
     {
-      "id": "a6-032-col-well_3_nne",
+      "id": "a6-041-col-well_3_nne",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1307,7 +1742,7 @@
       "label": null
     },
     {
-      "id": "a6-033-col-well_4_ene",
+      "id": "a6-042-col-well_4_ene",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1393,7 +1828,7 @@
       "label": null
     },
     {
-      "id": "a6-034-col-south_w1",
+      "id": "a6-043-col-south_w1",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1479,7 +1914,7 @@
       "label": null
     },
     {
-      "id": "a6-035-col-pair_b_l",
+      "id": "a6-044-col-pair_b_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1565,7 +2000,7 @@
       "label": null
     },
     {
-      "id": "a6-036-col-pair_b_r",
+      "id": "a6-045-col-pair_b_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1651,7 +2086,7 @@
       "label": null
     },
     {
-      "id": "a6-037-col-pair_c_l",
+      "id": "a6-046-col-pair_c_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1737,7 +2172,7 @@
       "label": null
     },
     {
-      "id": "a6-038-col-pair_c_r",
+      "id": "a6-047-col-pair_c_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1823,7 +2258,7 @@
       "label": null
     },
     {
-      "id": "a6-039-col-pair_d_l",
+      "id": "a6-048-col-pair_d_l",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1909,7 +2344,7 @@
       "label": null
     },
     {
-      "id": "a6-040-col-pair_d_r",
+      "id": "a6-049-col-pair_d_r",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -1995,7 +2430,7 @@
       "label": null
     },
     {
-      "id": "a6-041-well-bot-w",
+      "id": "a6-050-well-bot-w",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2081,7 +2516,7 @@
       "label": null
     },
     {
-      "id": "a6-042-well-bot-e",
+      "id": "a6-051-well-bot-e",
       "detail_id": "PLAN/A6",
       "kind": "column_round",
       "points_ft": [
@@ -2167,7 +2602,7 @@
       "label": null
     },
     {
-      "id": "a6-043-inner-well-pier-1",
+      "id": "a6-052-inner-well-pier-1",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2197,7 +2632,7 @@
       "label": null
     },
     {
-      "id": "a6-044-inner-well-pier-2",
+      "id": "a6-053-inner-well-pier-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2227,7 +2662,7 @@
       "label": null
     },
     {
-      "id": "a6-045-inner-well-pier-3",
+      "id": "a6-054-inner-well-pier-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2257,7 +2692,7 @@
       "label": null
     },
     {
-      "id": "a6-046-inner-well-pier-4",
+      "id": "a6-055-inner-well-pier-4",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2287,7 +2722,7 @@
       "label": null
     },
     {
-      "id": "a6-047-inner-well-pier-5",
+      "id": "a6-056-inner-well-pier-5",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2317,7 +2752,7 @@
       "label": null
     },
     {
-      "id": "a6-048-well-col-ring-arc",
+      "id": "a6-057-well-col-ring-arc",
       "detail_id": "PLAN/A6",
       "kind": "construction_arc",
       "points_ft": [
@@ -2527,7 +2962,7 @@
       "label": null
     },
     {
-      "id": "a6-049-pent-core-1",
+      "id": "a6-058-pent-core-1",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2557,7 +2992,7 @@
       "label": null
     },
     {
-      "id": "a6-050-pent-core-2",
+      "id": "a6-059-pent-core-2",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2587,7 +3022,7 @@
       "label": null
     },
     {
-      "id": "a6-051-pent-core-3",
+      "id": "a6-060-pent-core-3",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2617,7 +3052,7 @@
       "label": null
     },
     {
-      "id": "a6-052-pent-core-4",
+      "id": "a6-061-pent-core-4",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2647,7 +3082,7 @@
       "label": null
     },
     {
-      "id": "a6-053-l1-well-south-wall",
+      "id": "a6-062-l1-well-south-wall",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2669,7 +3104,7 @@
       "label": null
     },
     {
-      "id": "a6-054-l1-north-ref-1",
+      "id": "a6-063-l1-north-ref-1",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2691,7 +3126,7 @@
       "label": null
     },
     {
-      "id": "a6-055-l1-north-ref-2",
+      "id": "a6-064-l1-north-ref-2",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2713,7 +3148,7 @@
       "label": null
     },
     {
-      "id": "a6-056-l1-north-ref-3",
+      "id": "a6-065-l1-north-ref-3",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2735,7 +3170,7 @@
       "label": null
     },
     {
-      "id": "a6-057-l1-north-ref-4",
+      "id": "a6-066-l1-north-ref-4",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2757,7 +3192,7 @@
       "label": null
     },
     {
-      "id": "a6-058-l1-north-pocket-1",
+      "id": "a6-067-l1-north-pocket-1",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2779,7 +3214,7 @@
       "label": null
     },
     {
-      "id": "a6-059-l1-north-pocket-2",
+      "id": "a6-068-l1-north-pocket-2",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2801,7 +3236,7 @@
       "label": null
     },
     {
-      "id": "a6-060-l1-north-pocket-3",
+      "id": "a6-069-l1-north-pocket-3",
       "detail_id": "PLAN/A6",
       "kind": "datum_line",
       "points_ft": [
@@ -2823,7 +3258,7 @@
       "label": null
     },
     {
-      "id": "a6-061-sw2-w-nw",
+      "id": "a6-070-sw2-w-nw",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2853,7 +3288,7 @@
       "label": null
     },
     {
-      "id": "a6-062-sw2-w-ne",
+      "id": "a6-071-sw2-w-ne",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2883,7 +3318,7 @@
       "label": null
     },
     {
-      "id": "a6-063-sw2-w-end",
+      "id": "a6-072-sw2-w-end",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2913,7 +3348,7 @@
       "label": null
     },
     {
-      "id": "a6-064-sw2-w-mid",
+      "id": "a6-073-sw2-w-mid",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2943,7 +3378,7 @@
       "label": null
     },
     {
-      "id": "a6-065-sw2-w-s",
+      "id": "a6-074-sw2-w-s",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -2973,7 +3408,7 @@
       "label": null
     },
     {
-      "id": "a6-066-sw2-e-nw",
+      "id": "a6-075-sw2-e-nw",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3003,7 +3438,7 @@
       "label": null
     },
     {
-      "id": "a6-067-sw2-e-ne",
+      "id": "a6-076-sw2-e-ne",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3033,7 +3468,7 @@
       "label": null
     },
     {
-      "id": "a6-068-sw2-e-end",
+      "id": "a6-077-sw2-e-end",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3063,7 +3498,7 @@
       "label": null
     },
     {
-      "id": "a6-069-sw2-e-mid",
+      "id": "a6-078-sw2-e-mid",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [
@@ -3093,7 +3528,7 @@
       "label": null
     },
     {
-      "id": "a6-070-sw2-e-s",
+      "id": "a6-079-sw2-e-s",
       "detail_id": "PLAN/A6",
       "kind": "structural_wall",
       "points_ft": [

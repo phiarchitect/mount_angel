@@ -1532,10 +1532,83 @@
     return rec;
   }
 
+  function isHColPlacement(p) {
+    return (
+      p &&
+      (p.sheet_id === "45-s14" ||
+        p.key === "06-a6:1/A6" ||
+        p.key === "06-a6:2/A6" ||
+        p.key === "06-a6:3/A6")
+    );
+  }
+
   function getVisibleScriptoriumPlacements() {
     if (scriptoriumState.mode === "off") return [];
     if (scriptoriumState.mode === "all") return scriptoriumPlacements;
+    if (scriptoriumState.mode === "hcols") return scriptoriumPlacements.filter(isHColPlacement);
     return scriptoriumPlacements.filter(p => p.key === scriptoriumState.activeKey);
+  }
+
+  function triangulatePlanar3D(pts, uAxis, vAxis) {
+    const n = pts.length;
+    if (n < 3) return [];
+    const ux = uAxis[0], uy = uAxis[1], uz = uAxis[2];
+    const vx = vAxis[0], vy = vAxis[1], vz = vAxis[2];
+    const p0 = pts[0];
+    const poly = pts.map(p => {
+      const dx = p[0] - p0[0], dy = p[1] - p0[1], dz = p[2] - p0[2];
+      return { x: dx * ux + dy * uy + dz * uz, y: dx * vx + dy * vy + dz * vz };
+    });
+
+    // Ensure CCW winding in the (u, v) plane
+    let area = 0;
+    for (let i = 0; i < n; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % n];
+      area += a.x * b.y - b.x * a.y;
+    }
+    const idx = Array.from({ length: n }, (_, i) => i);
+    if (area < 0) idx.reverse();
+
+    const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+    const inTri = (p, a, b, c) =>
+      cross(a, b, p) >= -1e-7 && cross(b, c, p) >= -1e-7 && cross(c, a, p) >= -1e-7;
+
+    const tris = [];
+    const rem = idx.slice();
+    let guard = 0;
+    while (rem.length > 3 && guard++ < n * n + 8) {
+      let clipped = false;
+      for (let i = 0; i < rem.length; i++) {
+        const i0 = rem[(i + rem.length - 1) % rem.length];
+        const i1 = rem[i];
+        const i2 = rem[(i + 1) % rem.length];
+        const a = poly[i0], b = poly[i1], c = poly[i2];
+        if (cross(a, b, c) <= 1e-8) continue;
+        let contains = false;
+        for (let j = 0; j < rem.length; j++) {
+          const ij = rem[j];
+          if (ij === i0 || ij === i1 || ij === i2) continue;
+          if (inTri(poly[ij], a, b, c)) {
+            contains = true;
+            break;
+          }
+        }
+        if (!contains) {
+          tris.push([i0, i1, i2]);
+          rem.splice(i, 1);
+          clipped = true;
+          break;
+        }
+      }
+      if (!clipped) break;
+    }
+    if (rem.length === 3) {
+      tris.push([rem[0], rem[1], rem[2]]);
+    } else if (tris.length === 0) {
+      for (let i = 1; i + 1 < n; i++) tris.push([0, i, i + 1]);
+    }
+    return tris;
   }
 
   function rebuildScriptorium3DGeometry() {
@@ -1545,6 +1618,8 @@
 
     for (const p of vis) {
       const nrm = p.normal || [0, 0, 1];
+      const uAxis = p.u_axis || [1, 0, 0];
+      const vAxis = p.v_axis || [0, 1, 0];
       const offT = 0.015;
       const offL = 0.022;
       for (const prim of p.primitives || []) {
@@ -1554,11 +1629,9 @@
         const [fr, fg, fb] = parseHexRgb01(prim.fill);
 
         if (prim.closed && pts.length >= 3) {
-          const p0 = pts[0];
-          for (let i = 1; i + 1 < pts.length; i++) {
-            const p1 = pts[i];
-            const p2 = pts[i + 1];
-            for (const q of [p0, p1, p2]) {
+          const tris = triangulatePlanar3D(pts, uAxis, vAxis);
+          for (const [i0, i1, i2] of tris) {
+            for (const q of [pts[i0], pts[i1], pts[i2]]) {
               triArr.push(
                 q[0] + nrm[0] * offT,
                 q[1] + nrm[1] * offT,
@@ -3854,7 +3927,9 @@
     if (params.get("poche") && POCHE_PALETTE[params.get("poche")]) {
       sec.pocheTone = params.get("poche");
     }
-    applyPreset(initialCam);
+    if (scriptoriumState.mode !== "hcols" && scriptoriumState.mode !== "active") {
+      applyPreset(initialCam);
+    }
 
     // Optional URL query overrides (?trees=solid|ghost|off&structure=1&barehill=1&buildz=...&reg=1&shadows=0|1&doy=172&hour=12.2&caster=cutaway&heliodon=1&yaw=...&pitch=...&dist=...&tx=...&ty=...&tz=...&ortho=0|1)
     let dirtySun = false;
@@ -3926,6 +4001,10 @@
     }
     if (params.get("hud") === "0") {
       document.getElementById("hudCaption").style.display = "none";
+    }
+    if (params.get("nomodel") === "1") {
+      setHideLegacyModel(true);
+      dirtySun = true;
     }
     if (dirtySun) {
       syncUiCheckboxes();
@@ -4395,10 +4474,46 @@
     }
   }
 
+  let savedModelLayers = null;
+  function setHideLegacyModel(hide) {
+    const cb = document.getElementById("scriptoriumHideModel");
+    if (hide) {
+      if (savedModelLayers === null) {
+        savedModelLayers = { ...layerVisible };
+      }
+      for (const name of Object.keys(layerVisible)) {
+        layerVisible[name] = name === "0_Regulating_Grid";
+      }
+      if (cb) cb.checked = true;
+    } else {
+      if (savedModelLayers !== null) {
+        for (const [name, val] of Object.entries(savedModelLayers)) {
+          layerVisible[name] = val;
+        }
+        savedModelLayers = null;
+      }
+      if (cb) cb.checked = false;
+    }
+    syncUiCheckboxes();
+    requestRender();
+  }
+
   function setScriptoriumMode(mode) {
     scriptoriumState.mode = mode;
     if (mode === "active" && !scriptoriumState.activeKey && scriptoriumPlacements.length) {
       scriptoriumState.activeKey = scriptoriumPlacements[0].key;
+    } else if (mode === "hcols") {
+      cam.target = [-2.0, 23.0, 0.5];
+      cam.dist = 42.0;
+      cam.yaw = 1.45;
+      cam.pitch = 0.28;
+      cam.ortho = false;
+      cam.shiftX = 0.0;
+      cam.shiftY = 0.0;
+      sec.mode = "off";
+      syncSectionUi();
+      document.getElementById("camTitle").textContent = "H-Columns & Corner Piers (45-s14 + 06-a6 Jambs)";
+      document.getElementById("camDesc").textContent = "21 H-Column cuts across Roof, L3, L2, L1 + F/S14 Spine + 1/A6–3/A6 Brick Jambs";
     }
     rebuildScriptorium3DGeometry();
     syncScriptoriumUi();
@@ -4458,6 +4573,10 @@
       requestRender();
     });
   }
+  const scrHideModelCb = document.getElementById("scriptoriumHideModel");
+  if (scrHideModelCb) {
+    scrHideModelCb.addEventListener("change", ev => setHideLegacyModel(ev.target.checked));
+  }
 
   fetch("_static/scriptorium/placements_3d.json", noStoreOpts)
     .then(r => (r.ok ? r.json() : null))
@@ -4478,12 +4597,11 @@
         });
       }
       const reqDetail = params.get("detail");
-      const reqAll = params.get("details") === "all";
-      if (reqAll) {
-        scriptoriumState.mode = "all";
-        rebuildScriptorium3DGeometry();
-        syncScriptoriumUi();
-        requestRender();
+      const reqDetails = params.get("details");
+      if (reqDetails === "all") {
+        setScriptoriumMode("all");
+      } else if (reqDetails === "hcols") {
+        setScriptoriumMode("hcols");
       } else if (reqDetail) {
         focusScriptoriumDetail(reqDetail, false);
       }
@@ -4523,6 +4641,7 @@
     focusStructuralDetail,
     focusScriptoriumDetail,
     setScriptoriumMode,
+    setHideLegacyModel,
     getScriptoriumPlacements: () => scriptoriumPlacements,
     setTreeMode,
     cycleTreeMode,

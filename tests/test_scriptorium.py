@@ -320,6 +320,53 @@ def test_world_frame_validation_and_3d_projection() -> None:
     assert len(proj["primitives"]) >= 4
     assert all(len(pt) == 3 for pt in proj["quad_corners_m"])
 
+    # Rotation inverse verification: bilinear pixel position on quad_corners_m == model primitive vertex
+    from phiarchitect.mountangel.scriptorium import _ft_to_px_pt
+
+    syn_det = {
+        "detail_id": "SYN/TEST",
+        "bbox_px": [100, 200, 300, 400],
+        "px_per_ft_x": 40.0,
+        "px_per_ft_y": 40.0,
+        "origin_px": [200.0, 300.0],
+        "rot_deg": -27.0,
+        "world_frame": {
+            "origin_ft": [10.0, 20.0, 3.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+        },
+    }
+    syn_rec = {
+        "sheet_id": "00-test",
+        "details": [syn_det],
+        "primitives": [
+            {
+                "id": "p1",
+                "detail_id": "SYN/TEST",
+                "kind": "structural_wall",
+                "points_ft": [[1.25, -0.75], [0.5, 1.1]],
+                "closed": False,
+            }
+        ],
+    }
+    sproj = project_detail_to_3d(syn_rec, syn_det)
+    assert sproj is not None
+    c_bl, c_br, c_tr, c_tl = sproj["quad_corners_m"]
+    x0, y0, x1, y1 = syn_det["bbox_px"]
+    for pt_ft, pt_m in zip(syn_rec["primitives"][0]["points_ft"], sproj["primitives"][0]["points_m"]):
+        px, py = _ft_to_px_pt(pt_ft, syn_det)
+        su = (px - x0) / (x1 - x0)
+        sv = (y1 - py) / (y1 - y0)  # 0 at BL/BR, 1 at TL/TR
+        interp = [
+            (1 - su) * (1 - sv) * c_bl[a]
+            + su * (1 - sv) * c_br[a]
+            + su * sv * c_tr[a]
+            + (1 - su) * sv * c_tl[a]
+            for a in range(3)
+        ]
+        for a in range(3):
+            assert abs(interp[a] - pt_m[a]) < 1e-4
+
 
 def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
     """Static JSON bundles, 3D placements, and Folio-style Scriptorium Viewer app exist."""

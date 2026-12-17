@@ -139,7 +139,7 @@ def _model_reconciliation_queue() -> list[dict[str, Any]]:
             "id": "REC-03",
             "priority": "high",
             "target_module": "src/phiarchitect/mountangel/components/structural_columns.py",
-            "source_sheets": ["45-s14:F/S14", "45-s14:HC_B_D/S14", "47-s16:D_S16/S16"],
+            "source_sheets": ["45-s14:F/S14", "45-s14:C2/S14", "47-s16:D_S16/S16"],
             "summary": (
                 "Incorporate vertical web & flange step-ins on Exterior H-Columns B/C/D across L1->L3->Roof, "
                 "the grouted 24WF68 bearing pockets (C/S16), and the 16WF36 steel transfer saddles "

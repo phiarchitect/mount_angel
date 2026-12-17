@@ -21,6 +21,7 @@ from phiarchitect.mountangel.vectors import (
     arc_pts,
     ft,
     get_faceted_curtain_bays_ft,
+    get_h_pier_brick_veneer_polygons_ft,
     get_h_pier_polygons_ft,
     get_l1_inner_pentagon_ft,
     get_level3_envelope_ft,
@@ -514,28 +515,35 @@ def build_06_a6(record: dict[str, Any]) -> None:
     _add_shared_rays_and_wps(tb, xmin=-94.0, ymin=-2.0, xmax=56.0, ymax=96.0)
     _add_grid_lines(tb, -93.0, 56.0, [("6", 0.0)])
 
-    # 4 North Faceted H-Columns
+    # 3 North Faceted H-Columns + 5" Brick Veneer U-Wraps + L1/L2 inner concrete line
+    l2_piers = get_h_pier_polygons_ft(level=2)
     for idx, poly in enumerate(get_h_pier_polygons_ft(level=3), start=1):
         tb.wall_poly(f"h-col-{idx}", poly, f"Concrete H-Column Pier #{idx} (Level 3)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+        p2 = l2_piers[idx - 1]
+        tb.add(f"h-col-l2ext-{idx}", "datum_line", _pts_r([poly[10], p2[10], p2[11], poly[11]]), ingetrazo_layer="L-ANNO-REF", notes=f"H-Column #{idx} left inner leg L1/L2 +1'-6\" concrete line")
+        tb.add(f"h-col-l2ext-r-{idx}", "datum_line", _pts_r([poly[6], p2[6], p2[7], poly[7]]), ingetrazo_layer="L-ANNO-REF", notes=f"H-Column #{idx} right inner leg L1/L2 +1'-6\" concrete line")
+    for idx, bpoly in enumerate(get_h_pier_brick_veneer_polygons_ft(), start=1):
+        tb.wall_poly(
+            f"h-col-brick-{idx}",
+            bpoly,
+            f"5\" Buff-Brick Veneer U-Wrap on H-Column Pier #{idx} (4\" brick + 1\" cavity)",
+            mat=MAT_BRICK,
+            kind="structural_wall",
+            thick_in=5.0,
+        )
 
     # Outer brick veneer wall segments & inner concrete face lines flanking H-columns on PLAN/A6 (no invented mullions)
     bays = get_faceted_curtain_bays_ft()
     for b_idx, (p0, p1) in enumerate(bays[:3], start=1):
-        tb.wall_poly(f"bay-wall-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.45), f"Faceted Curtain Bay #{b_idx} Masonry & Sill Wall", mat=MAT_BRICK, thick_in=12.5)
-        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
-        L = math.hypot(dx, dy)
-        nx_in, ny_in = dy / L, -dx / L
-        tb.add(f"bay-conc-{b_idx}", "datum_line", _pts_r([(p0[0] + nx_in * 0.55, p0[1] + ny_in * 0.55), (p1[0] + nx_in * 0.55, p1[1] + ny_in * 0.55)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-WALL-CONC", notes=f"Bay #{b_idx} Face of Concrete at Levels 2 & 3")
+        tb.wall_poly(f"bay-wall-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.10), f"Faceted Curtain Bay #{b_idx} Masonry & Sill Wall (Face of Brick)", mat=MAT_BRICK, thick_in=12.5)
+        tb.add(f"bay-conc-{b_idx}", "datum_line", _pts_r([p0, p1]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-WALL-CONC", notes=f"Bay #{b_idx} Face of Concrete at Levels 2 & 3")
 
     # Bay D-E stub starting cleanly at bays[3][0] (east flange of H-Column #3) and clipped to x=56.0
     b4_p0, b4_p1 = bays[3]
     t_b4 = (56.0 - b4_p0[0]) / (b4_p1[0] - b4_p0[0])
     b4_clip = (56.0, b4_p0[1] + t_b4 * (b4_p1[1] - b4_p0[1]))
-    tb.wall_poly("bay-wall-4-stub", thick_wall_poly(b4_p0, b4_clip, 1.05, offset_ratio=-0.45), "East Curtain Bay #4 masonry & sill wall stub", mat=MAT_BRICK, thick_in=12.5)
-    b4_dx, b4_dy = b4_p1[0] - b4_p0[0], b4_p1[1] - b4_p0[1]
-    b4_L = math.hypot(b4_dx, b4_dy)
-    b4_nx, b4_ny = b4_dy / b4_L, -b4_dx / b4_L
-    tb.add("bay-conc-4", "datum_line", _pts_r([(b4_p0[0] + b4_nx * 0.55, b4_p0[1] + b4_ny * 0.55), (b4_clip[0] + b4_nx * 0.55, b4_clip[1] + b4_ny * 0.55)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-WALL-CONC", notes="Bay #4 Face of Concrete stub")
+    tb.wall_poly("bay-wall-4-stub", thick_wall_poly(b4_p0, b4_clip, 1.05, offset_ratio=-0.10), "East Curtain Bay #4 masonry & sill wall stub (Face of Brick)", mat=MAT_BRICK, thick_in=12.5)
+    tb.add("bay-conc-4", "datum_line", _pts_r([b4_p0, b4_clip]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-WALL-CONC", notes="Bay #4 Face of Concrete stub")
 
     # West Lobby Jamb, Elevator North Return, SW Grid 6 Stub & East Periodical Lounge Exterior Wall
     tb.wall_poly("west-wp4-jamb", thick_wall_poly(G.PT_A, G.PT_A_INNER_JUNC, 1.0, offset_ratio=-0.4), "West Lobby North Return Jamb @ WP #4", mat=MAT_CONC, thick_in=12.0)
@@ -623,13 +631,22 @@ def build_05_a5(record: dict[str, Any]) -> None:
     tb.add("sec-aa", "section_cut", _pts_r([(-14.0, 98.0), (-14.0, -64.0)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut A-A (North-South)", label="A-A")
     tb.add("sec-bb", "section_cut", _pts_r([(-134.0, -24.5), (67.0, -24.5)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut B-B (East-West)", label="B-B")
 
-    # 1. North Faceted Fan Structural H-Columns + Brick Curtain Perimeter + Mullions
+    # 1. North Faceted Fan Structural H-Columns + 5" Brick Veneer U-Wraps + Brick Curtain Perimeter + Mullions
     for idx, poly in enumerate(get_h_pier_polygons_ft(level=3), start=1):
         tb.wall_poly(f"h-col-{idx}", poly, f"H-Column Pier #{idx} (Level 3)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
+    for idx, bpoly in enumerate(get_h_pier_brick_veneer_polygons_ft(), start=1):
+        tb.wall_poly(
+            f"h-col-brick-{idx}",
+            bpoly,
+            f"5\" Buff-Brick Veneer U-Wrap on H-Column Pier #{idx} (4\" brick + 1\" cavity)",
+            mat=MAT_BRICK,
+            kind="structural_wall",
+            thick_in=5.0,
+        )
 
     bays = get_faceted_curtain_bays_ft()
     for b_idx, (p0, p1) in enumerate(bays, start=1):
-        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.45), f"North Curtain Wall Sill/Masonry Bay #{b_idx}", mat=MAT_BRICK, thick_in=12.5)
+        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.10), f"North Curtain Wall Sill/Masonry Bay #{b_idx}", mat=MAT_BRICK, thick_in=12.5)
     for m_idx, line in enumerate(_bay_curtain_lines(bays, n_mullions=8), start=1):
         tb.add(f"north-glaz-{m_idx}", "curtain_glazing", line, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="North Facade Glazing & Clerestory Mullions")
 
@@ -829,14 +846,23 @@ def build_04_a4(record: dict[str, Any]) -> None:
     tb.add("sec-aa", "section_cut", _pts_r([(-14.0, 98.0), (-14.0, -35.0)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut A-A (Level 2)", label="A-A")
     tb.add("sec-bb", "section_cut", _pts_r([(-134.0, -14.0), (67.0, -14.0)]), ingetrazo_layer="L-ANNO-SEC", notes="Section Cut B-B (Level 2)", label="B-B")
 
-    # 1. North Faceted Fan Level 2 H-Columns (recessed concrete pockets + brick pilasters)
+    # 1. North Faceted Fan Level 2 H-Columns + 5" Brick Veneer U-Wraps + Chase Drywall
     for idx, poly in enumerate(get_h_pier_polygons_ft(level=2), start=1):
         tb.wall_poly(f"h-col-{idx}", poly, f"H-Column Pier #{idx} (Level 2 recessed sash)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
         tb.part_seg(f"h-col-chase-{idx}", poly[10], poly[7], 0.5, f"H-Column Pier #{idx} inner chase drywall partition")
+    for idx, bpoly in enumerate(get_h_pier_brick_veneer_polygons_ft(), start=1):
+        tb.wall_poly(
+            f"h-col-brick-{idx}",
+            bpoly,
+            f"5\" Buff-Brick Veneer U-Wrap on H-Column Pier #{idx} (4\" brick + 1\" cavity)",
+            mat=MAT_BRICK,
+            kind="structural_wall",
+            thick_in=5.0,
+        )
 
     bays = get_faceted_curtain_bays_ft()
     for b_idx, (p0, p1) in enumerate(bays, start=1):
-        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.45), f"North Wall Bay #{b_idx} Masonry", mat=MAT_BRICK, thick_in=12.5)
+        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.10), f"North Wall Bay #{b_idx} Masonry", mat=MAT_BRICK, thick_in=12.5)
     for m_idx, line in enumerate(_bay_curtain_lines(bays, n_mullions=8), start=1):
         tb.add(f"north-glaz-{m_idx}", "curtain_glazing", line, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="North Facade Glazing (Level 2)")
 
@@ -1257,116 +1283,318 @@ def _col_e_corner_poly_rel(level: int) -> list[tuple[float, float]]:
 
 
 def build_45_s14(record: dict[str, Any]) -> None:
-    """Calibrate and trace all 20 plan sections across Columns A–E on Sheet 45-s14."""
-    det_by_id = {d["detail_id"]: d for d in record["details"]}
-    if "COL_E_WP10/S14" in det_by_id:
-        det_by_id["COL_E_WP10/S14"]["bbox_px"] = [744, 0, 898, 560]
-    if "F/S14" in det_by_id:
-        det_by_id["F/S14"]["bbox_px"] = [900, 0, 1066, 560]
-
-    hcol_specs = [
-        ("HCOL_B_WP5/S14", 0, "b", G.WP5, "WP5", G.RAY_B_DEG, [276.8, 152.4], 6.655, -0.35, +20.25, -20.25, -40.20),
-        ("HCOL_C_WP67/S14", 1, "c", G.WP6, "WP6", G.RAY_C_DEG, [484.8, 142.2], 6.647, -0.35, +20.25, -20.90, -40.65),
-        ("HCOL_D_WP89/S14", 2, "d", G.WP8, "WP8", G.RAY_D_DEG, [693.1, 143.0], 6.45, -0.45, +20.80, -21.00, -41.75),
+    """Atomize Sheet 45-s14 into 20 per-level horizontal details (A1–E4/S14) + vertical F/S14."""
+    row_specs = [
+        ("1", "roof", 4, (0, 118), "Section @ Roof", 16.2),
+        ("2", "l3", 3, (120, 260), "Sect. Betw. Roof & Level 3", 5.0),
+        ("3", "l2", 2, (262, 394), "Sect. Betw. Level 3 & Level 2", -8.0),
+        ("4", "l1", 1, (396, 556), "Sect. Betw. Level 2 & Level 1", -22.0),
     ]
-    new_prims: list[dict[str, Any]] = [
-        p for p in record.get("primitives", []) if p.get("detail_id") == "F/S14"
+    col_defs = [
+        {
+            "col": "A",
+            "x_bounds": (58, 195),
+            "wp": G.WP4,
+            "wp_lbl": "WP4",
+            "wp_name": "WP #4",
+            "subject": "Corner Wall @ WP #4",
+            "ox_l3": 103.5,
+            "oy_l3": 183.5,
+            "sc": 6.65,
+            "rot": -0.35,
+            "dys": {"roof": +20.20, "l3": 0.0, "l2": -20.55, "l1": -40.70},
+            "kind": "corner",
+            "poly_fn": _col_a_corner_poly_rel,
+            "ray_deg": G.RAY_A_DEG - 180.0,
+            "ray_len": 12.0,
+            "ray_note": "Ray A to WP #2",
+        },
+        {
+            "col": "B",
+            "x_bounds": (198, 382),
+            "wp": G.WP5,
+            "wp_lbl": "WP5",
+            "wp_name": "WP #5",
+            "subject": "H-Column @ WP #5",
+            "ox_l3": 276.8,
+            "oy_l3": 152.4,
+            "sc": 6.655,
+            "rot": -0.35,
+            "dys": {"roof": +20.25, "l3": 0.0, "l2": -20.25, "l1": -40.20},
+            "kind": "hcol",
+            "hp_idx": 0,
+            "ray_deg": G.RAY_B_DEG,
+            "ray_note": "Ray B to WP #3",
+        },
+        {
+            "col": "C",
+            "x_bounds": (384, 562),
+            "wp": G.WP6,
+            "wp_lbl": "WP6",
+            "wp_name": "WP #6 / #7",
+            "subject": "H-Column @ WP #6 & #7",
+            "ox_l3": 484.8,
+            "oy_l3": 142.2,
+            "sc": 6.647,
+            "rot": -0.35,
+            "dys": {"roof": +20.25, "l3": 0.0, "l2": -20.90, "l1": -40.65},
+            "kind": "hcol",
+            "hp_idx": 1,
+            "ray_deg": G.RAY_C_DEG,
+            "ray_note": "Ray C to WP #3",
+        },
+        {
+            "col": "D",
+            "x_bounds": (564, 742),
+            "wp": G.WP8,
+            "wp_lbl": "WP8",
+            "wp_name": "WP #8 / #9",
+            "subject": "H-Column @ WP #8 & #9",
+            "ox_l3": 693.1,
+            "oy_l3": 143.0,
+            "sc": 6.45,
+            "rot": -0.45,
+            "dys": {"roof": +20.80, "l3": 0.0, "l2": -21.00, "l1": -41.75},
+            "kind": "hcol",
+            "hp_idx": 2,
+            "ray_deg": G.RAY_D_DEG,
+            "ray_note": "Ray D to WP #3",
+        },
+        {
+            "col": "E",
+            "x_bounds": (744, 898),
+            "wp": G.WP10,
+            "wp_lbl": "WP10",
+            "wp_name": "WP #10",
+            "subject": "Corner Wall @ WP #10",
+            "ox_l3": 885.5,
+            "oy_l3": 162.5,
+            "sc": 6.45,
+            "rot": -0.35,
+            "dys": {"roof": +20.90, "l3": 0.0, "l2": -21.20, "l1": -42.50},
+            "kind": "corner",
+            "poly_fn": _col_e_corner_poly_rel,
+            "ray_deg": G.RAY_E_DEG - 180.0,
+            "ray_len": 14.5,
+            "ray_note": "Ray E to WP #2",
+        },
     ]
 
-    for did, idx, tag, wp, wp_lbl, ray_deg, origin_px, sc_ft, rot_deg, dy_roof, dy_l2, dy_l1 in hcol_specs:
-        det = det_by_id[did]
-        det["px_per_ft_x"] = sc_ft
-        det["px_per_ft_y"] = sc_ft
-        det["origin_px"] = origin_px
-        det["rot_deg"] = rot_deg
-        det["status"] = "traced"
+    new_details: list[dict[str, Any]] = []
+    new_prims: list[dict[str, Any]] = []
+    brick_veneers = get_h_pier_brick_veneer_polygons_ft()
 
-        rot_rad = math.radians(rot_deg)
-        tb = TraceBuilder(f"s14{tag}", did)
-        for row_tag, lvl, dy in [("roof", 4, dy_roof), ("l3", 3, 0.0), ("l2", 2, dy_l2), ("l1", 1, dy_l1)]:
-            dx_row = dy * math.sin(rot_rad)
-            dy_row = dy * math.cos(rot_rad)
-            poly = get_h_pier_polygons_ft(level=lvl)[idx]
-            rel_poly = _pts_r([(p[0] - wp[0] + dx_row, p[1] - wp[1] + dy_row) for p in poly])
-            lvl_lbl = "Roof" if lvl == 4 else f"Level {lvl}"
-            tb.wall_poly(
-                f"hcol-{tag}-{row_tag}",
-                rel_poly,
-                f"45-s14 H-Column {tag.upper()} {lvl_lbl} section",
-                mat=MAT_CONC,
-                kind="h_column",
-                thick_in=14.0,
+    for cdef in col_defs:
+        col = cdef["col"]
+        x0, x1 = cdef["x_bounds"]
+        wp = cdef["wp"]
+        sc = float(cdef["sc"])
+        rot = float(cdef["rot"])
+        for row_num, row_tag, lvl, (y0, y1), row_title, z_ft in row_specs:
+            did = f"{col}{row_num}/S14"
+            dy = float(cdef["dys"][row_tag])
+            # Exact WP center pixel for this cut row (dy is in rotated feet along sheet Y)
+            rot_rad = math.radians(rot)
+            ox_row = round(cdef["ox_l3"] + dy * math.sin(rot_rad) * sc, 2)
+            oy_row = round(cdef["oy_l3"] - dy * math.cos(rot_rad) * sc, 2)
+            new_details.append(
+                {
+                    "detail_id": did,
+                    "callout_number": f"{col}{row_num}/S14",
+                    "title": f"{cdef['subject']} — {row_title}",
+                    "view_type": "detail_plan",
+                    "bbox_px": [x0, y0, x1, y1],
+                    "scale_label": '1/4" = 1\'-0"',
+                    "scale_ratio": 48.0,
+                    "px_per_ft_x": sc,
+                    "px_per_ft_y": sc,
+                    "scale_source": "calibrated",
+                    "origin_px": [ox_row, oy_row],
+                    "rot_deg": rot,
+                    "anchor": {
+                        "plane": "XY",
+                        "elevation_ft": z_ft,
+                        "origin_wp": cdef["wp_name"],
+                        "subject": f"{cdef['subject']} ({row_title})",
+                    },
+                    "parent_refs": ["06-a6:PLAN/A6", "F/S14"],
+                    "status": "traced",
+                }
             )
+
+            tb = TraceBuilder(f"s14{col.lower()}{row_num}", did)
+            if cdef["kind"] == "hcol":
+                hp_idx = int(cdef["hp_idx"])
+                poly = get_h_pier_polygons_ft(level=lvl)[hp_idx]
+                rel_poly = _pts_r([(p[0] - wp[0], p[1] - wp[1]) for p in poly])
+                tb.wall_poly(
+                    "conc-core",
+                    rel_poly,
+                    f"45-s14 H-Column {col} {row_title}",
+                    mat=MAT_CONC,
+                    kind="h_column",
+                    thick_in=14.0,
+                )
+                if lvl >= 2:
+                    vpoly = brick_veneers[hp_idx]
+                    rel_vpoly = _pts_r([(p[0] - wp[0], p[1] - wp[1]) for p in vpoly])
+                    tb.wall_poly(
+                        "brick-veneer",
+                        rel_vpoly,
+                        f"45-s14 H-Column {col} 5\" brick veneer U-wrap ({row_title})",
+                        mat=MAT_BRICK,
+                        kind="structural_wall",
+                        thick_in=5.0,
+                    )
+                r_end = polar_pt((0.0, 0.0), -11.0, float(cdef["ray_deg"]))
+            else:
+                rel_poly = _pts_r(cdef["poly_fn"](lvl))
+                tb.wall_poly(
+                    "conc-corner",
+                    rel_poly,
+                    f"45-s14 Corner Wall @ {cdef['wp_lbl']} ({row_title})",
+                    mat=MAT_CONC,
+                    kind="structural_wall",
+                    thick_in=10.0,
+                )
+                r_end = polar_pt((0.0, 0.0), float(cdef["ray_len"]), float(cdef["ray_deg"]))
+
             tb.add(
-                f"wp-{tag}-{row_tag}",
+                "wp",
                 "working_point",
-                [[_r(dx_row), _r(dy_row)]],
+                [[0.0, 0.0]],
                 ingetrazo_layer="L-ANNO-WP",
-                notes=f"{wp_lbl} ({row_tag.upper()})",
-                label=wp_lbl if row_tag == "l3" else None,
+                notes=f"{cdef['wp_lbl']} ({row_tag.upper()})",
+                label=cdef["wp_lbl"] if row_tag == "l3" else None,
             )
-            r_end = polar_pt((dx_row, dy_row), -11.0, ray_deg)
             tb.add(
-                f"ray-{tag}-{row_tag}",
+                "ray",
                 "regulating_ray",
-                _pts_r([(dx_row, dy_row), r_end]),
+                _pts_r([(0.0, 0.0), r_end]),
                 ingetrazo_layer="L-ANNO-REGL",
-                notes=f"Ray {tag.upper()} to WP #3",
+                notes=cdef["ray_note"],
             )
-        new_prims.extend(tb.items)
+            new_prims.extend(tb.items)
 
-    corner_specs = [
-        (
-            "COL_A_WP4/S14", "a", "cola", "WP4", G.RAY_A_DEG - 180.0, 12.0,
-            [103.5, 183.5], 6.65, -0.35, +20.20, -20.55, -40.70, _col_a_corner_poly_rel, "Ray A to WP #2",
-        ),
-        (
-            "COL_E_WP10/S14", "e", "cole", "WP10", G.RAY_E_DEG - 180.0, 14.5,
-            [885.5, 162.5], 6.45, -0.35, +20.90, -21.20, -42.50, _col_e_corner_poly_rel, "Ray E to WP #2",
-        ),
+    # Atomic calibrated vertical spine section F/S14
+    new_details.append(
+        {
+            "detail_id": "F/S14",
+            "callout_number": "F/S14",
+            "title": "H-Column Typical Vertical Elevation & Section @ Spine (Footing to Roof)",
+            "view_type": "detail_section",
+            "bbox_px": [900, 0, 1066, 556],
+            "scale_label": '1/4" = 1\'-0"',
+            "scale_ratio": 48.0,
+            "px_per_ft_x": 6.785,
+            "px_per_ft_y": 6.785,
+            "scale_source": "calibrated",
+            "origin_px": [980.0, 133.5],
+            "rot_deg": 0.0,
+            "anchor": {
+                "plane": "vertical_detail",
+                "datum_el_ft": 128.5,
+                "subject": "#8/#10 Vertical Rebar, #4 @ 12\" Ties & 24WF68 Roof Pocket",
+            },
+            "parent_refs": ["C2/S14", "C3/S14", "C4/S14", "47-s16"],
+            "status": "traced",
+        }
+    )
+
+    tb_f = TraceBuilder("s14f", "F/S14")
+    # Calibrated structural elevation & concrete web/footing profiles (+u = inward toward WP #3, u=0 = outer L3/L2 web face)
+    tb_f.wall_poly(
+        "web-upper",
+        [[0.0, -17.0], [0.667, -17.0], [0.667, 16.58], [0.0, 16.58]],
+        "8\" upper H-column concrete web (L2 skirt through Roof parapet)",
+        mat=MAT_CONC,
+        kind="h_column",
+        thick_in=8.0,
+    )
+    tb_f.wall_poly(
+        "web-lower-l1",
+        [[2.21, -44.0], [3.21, -44.0], [3.21, -14.0], [2.21, -14.0]],
+        "1'-0\" stepped-back Level 1 concrete pier web (Footing to L2 soffit)",
+        mat=MAT_CONC,
+        kind="h_column",
+        thick_in=12.0,
+    )
+    tb_f.wall_poly(
+        "spread-footing",
+        [[0.5, -45.5], [6.2, -45.5], [6.2, -44.0], [0.5, -44.0]],
+        "Reinforced concrete spread footing pad below Level 1",
+        mat=MAT_CONC,
+        kind="structural_wall",
+        thick_in=18.0,
+    )
+    tb_f.add(
+        "outer-fin-silhouette",
+        "datum_line",
+        [[0.0, 16.58], [-2.95, 16.58], [-2.95, -17.0], [0.0, -17.0]],
+        ingetrazo_layer="L-ANNO-REF",
+        notes="Outer cantilevered concrete fin elevation profile (-2'-11\" beyond web)",
+    )
+    tb_f.add(
+        "inner-leg-l3",
+        "datum_line",
+        [[0.667, 14.0], [4.0, 14.0], [4.0, 0.0], [0.667, 0.0]],
+        ingetrazo_layer="L-ANNO-REF",
+        notes="Level 3 inner concrete H-leg elevation profile",
+    )
+    tb_f.add(
+        "inner-leg-l21",
+        "datum_line",
+        [[3.21, 0.0], [5.5, 0.0], [5.5, -44.0], [3.21, -44.0]],
+        ingetrazo_layer="L-ANNO-REF",
+        notes="Level 2 & Level 1 (+1'-6\") extended inner concrete leg elevation profile",
+    )
+    datum_specs = [
+        ("V-S14-F-ROOF", 15.2813, "steel_a36", "6_Roof_Skylights", "24WF68 Girder Roof Pocket Bearing Datum (T.O. WF EL. +143'-9 3/8\")"),
+        ("V-S14-F-L3", 0.0, None, "0_Regulating_Grid", "H-Column Section F Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"),
+        ("V-S14-F-L2", -14.0, None, "0_Regulating_Grid", "H-Column Section F Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"),
+        ("V-S14-F-L1", -28.5, None, "0_Regulating_Grid", "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"),
+        ("V-S14-F-FOOTING", -44.0, None, "0_Regulating_Grid", "H-Column Top of Footing Datum (Z = -44'-0\")"),
     ]
-    for did, tag, poly_pref, wp_lbl, ray_in_deg, ray_len, origin_px, sc_ft, rot_deg, dy_roof, dy_l2, dy_l1, poly_fn, ray_note in corner_specs:
-        det = det_by_id[did]
-        det["px_per_ft_x"] = sc_ft
-        det["px_per_ft_y"] = sc_ft
-        det["origin_px"] = origin_px
-        det["rot_deg"] = rot_deg
-        det["status"] = "traced"
+    for fid, z_v, mat_id, layer_name, note in datum_specs:
+        new_prims.append(
+            {
+                "id": fid,
+                "detail_id": "F/S14",
+                "kind": "datum_line",
+                "points_ft": [[-5.5, z_v], [7.5, z_v]],
+                "closed": False,
+                "thickness_in": None,
+                "material_id": None,
+                "fabrica_material_id": mat_id,
+                "ingetrazo_layer": layer_name,
+                "notes": note,
+            }
+        )
+    new_prims.extend(tb_f.items)
 
-        rot_rad = math.radians(rot_deg)
-        tb = TraceBuilder(f"s14{tag}", did)
-        for row_tag, lvl, dy in [("roof", 4, dy_roof), ("l3", 3, 0.0), ("l2", 2, dy_l2), ("l1", 1, dy_l1)]:
-            dx_row = dy * math.sin(rot_rad)
-            dy_row = dy * math.cos(rot_rad)
-            rel_poly = _pts_r([(p[0] + dx_row, p[1] + dy_row) for p in poly_fn(lvl)])
-            lvl_lbl = "Roof" if lvl == 4 else f"Level {lvl}"
-            tb.wall_poly(
-                f"{poly_pref}-{row_tag}",
-                rel_poly,
-                f"45-s14 Corner Wall @ {wp_lbl} {lvl_lbl} section",
-                mat=MAT_CONC,
-                kind="structural_wall",
-                thick_in=10.0,
-            )
-            tb.add(
-                f"wp-{tag}-{row_tag}",
-                "working_point",
-                [[_r(dx_row), _r(dy_row)]],
-                ingetrazo_layer="L-ANNO-WP",
-                notes=f"{wp_lbl} ({row_tag.upper()})",
-                label=wp_lbl if row_tag == "l3" else None,
-            )
-            r_end = polar_pt((dx_row, dy_row), ray_len, ray_in_deg)
-            tb.add(
-                f"ray-{tag}-{row_tag}",
-                "regulating_ray",
-                _pts_r([(dx_row, dy_row), r_end]),
-                ingetrazo_layer="L-ANNO-REGL",
-                notes=ray_note,
-            )
-        new_prims.extend(tb.items)
+    # Rebind facts cleanly to atomic detail IDs
+    fact_map = {
+        "F-S14-HCOL-001": ("F/S14", 193.5, 28.5188, 0.225),
+        "F-S14-L2H-001": ("C3/S14", None, None, None),
+        "F-S14-L1H-001": ("C4/S14", None, None, None),
+        "F-S14-MT-HOOD-001": ("D2/S14", None, None, None),
+    }
+    for fact in record.get("facts", []):
+        fid = str(fact.get("fact_id"))
+        if fid in fact_map:
+            did_tgt, m_px, m_ft, res_in = fact_map[fid]
+            fact["detail_id"] = did_tgt
+            if m_px is not None:
+                fact["measured_px"] = m_px
+                fact["measured_ft"] = m_ft
+                fact["residual_in"] = res_in
 
+    record["details"] = new_details
     record["primitives"] = new_prims
+    record["notes"] = (
+        "Atomized H-Column Details (45-s14): 20 individual plan sections (A1–E4/S14 across Roof, "
+        "L3, L2, L1) with 5\" brick veneer U-wraps + calibrated vertical spine section F/S14."
+    )
 
 
 def build_02_a2(record: dict[str, Any]) -> None:
