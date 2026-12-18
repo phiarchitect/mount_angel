@@ -1113,7 +1113,7 @@ def build_10_a10(record: dict[str, Any]) -> None:
 def build_09_a9(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A9":
-            det["origin_px"] = [620.2, 422.0]
+            det["origin_px"] = [614.95, 419.0]
             det["px_per_ft_x"] = 3.368
             det["px_per_ft_y"] = 3.365
             det["rot_deg"] = 0.25
