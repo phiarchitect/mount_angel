@@ -957,3 +957,69 @@ body.sv-body {
   color: #e2e8f0;
   line-height: 1.4;
 }
+
+/* Redline Follow-Up & Confirm-to-Remove Lifecycle */
+.sv-trace-card.is-addressed {
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.sv-tag-addressed {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.sv-tag-open {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.sv-tag-rl-open {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fca5a5;
+}
+
+.sv-tag-rl-check {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6ee7b7;
+}
+
+.sv-resolution-box {
+  background: rgba(6, 78, 59, 0.35);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 5px;
+  padding: 5px 7px;
+  margin: 5px 0;
+  font-size: 0.68rem;
+  color: #a7f3d0;
+  line-height: 1.38;
+}
+
+.sv-confirm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sv-btn-confirm {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #a7f3d0;
+}
+
+.sv-btn-confirm:hover {
+  background: rgba(16, 185, 129, 0.38);
+  border-color: #34d399;
+}
+
+.sv-btn-reopen {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+}
+
+.sv-btn-reopen:hover {
+  background: rgba(245, 158, 11, 0.28);
+  border-color: #fbbf24;
+}

@@ -1,11 +1,13 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T13:37:23.852Z",
+  "updated_at": "2026-12-18T19:10:00.000Z",
+  "resolved_history": [],
   "traces": [
     {
       "id": "ut-02-a2-mxrz9sso",
       "sheet_id": "02-a2",
       "detail_id": "PLAN/A2",
+      "status": "open",
       "kind": "polyline",
       "label": "Redline polyline #1",
       "comment": "this line marks the east edge of the basement wall - this should be scalled to fit the site tour our accurate plans",
@@ -52,6 +54,9 @@
       "id": "ut-34-s3-mxt14hsd",
       "sheet_id": "34-s3",
       "detail_id": "PLAN/S3",
+      "status": "addressed",
+      "addressed_commit": "bb28131",
+      "resolution_note": "Applied shift nudge across S2-S5 origins in bb28131.",
       "kind": "polyline",
       "label": "Redline polyline #1",
       "comment": "shift",
@@ -89,6 +94,9 @@
       "id": "ut-34-s3-mxt17pi7",
       "sheet_id": "34-s3",
       "detail_id": "PLAN/S3",
+      "status": "addressed",
+      "addressed_commit": "bb28131",
+      "resolution_note": "Aligned north cantilever bay beams to parallel bay orientation (-98.67° / 81.33°) in bb28131.",
       "kind": "polyline",
       "label": "Redline polyline #2",
       "comment": "beam orientation",
@@ -119,6 +127,58 @@
         "length_ft": 27.0096,
         "segment_angles_deg": [
           -98.67
+        ]
+      }
+    },
+    {
+      "id": "ut-09-a9-mxtcy4z5",
+      "sheet_id": "09-a9",
+      "detail_id": "PLAN/A9",
+      "status": "addressed",
+      "addressed_commit": "bb644ce",
+      "resolution_note": "Applied Δpx (-5.25, -3.0) -> origin_px [614.95, 419.0] on PLAN/A9 in bb644ce.",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          560.65,
+          160.52
+        ],
+        [
+          555.4,
+          157.52
+        ]
+      ],
+      "created_at": "2026-12-18T19:04:54.449Z",
+      "metrics": {
+        "detail_id": "PLAN/A9",
+        "delta_px": [
+          -5.25,
+          -3
+        ],
+        "dist_px": 6.05,
+        "points_ft": [
+          [
+            -17.3419,
+            77.7822
+          ],
+          [
+            -18.8968,
+            78.6805
+          ]
+        ],
+        "delta_ft": [
+          -1.5549,
+          0.8983
+        ],
+        "dist_ft": 1.7957,
+        "angle_deg": 149.98,
+        "suggested_origin_px": [
+          614.95,
+          419
         ]
       }
     }

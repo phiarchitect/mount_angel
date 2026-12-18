@@ -96,6 +96,7 @@
     drawTool: "pan",
     showUserTraces: true,
     userTraces: loadLocalTraces(),
+    resolvedHistory: [],
     draftPointsPx: [],
     draftHoverPx: null,
     selectedTraceId: null,
@@ -407,10 +408,9 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       if (data && Array.isArray(data.traces)) {
-        if (data.traces.length > 0 || state.userTraces.length === 0) {
-          state.userTraces = data.traces;
-          saveLocalTraces();
-        }
+        state.userTraces = data.traces;
+        state.resolvedHistory = Array.isArray(data.resolved_history) ? data.resolved_history : [];
+        saveLocalTraces();
         state.traceSyncMode = "repo";
         state.traceSyncMsg = `Repo JSON synced (${state.userTraces.length})`;
       }
@@ -418,13 +418,16 @@
       state.traceSyncMode = "local";
       state.traceSyncMsg = "Browser storage only";
     }
+    applyFilterList();
     renderTraceToolBar();
     renderUserTracesLayer();
-    renderInspector(getActiveSheet());
+    renderAllPanels();
   }
 
   async function persistUserTraces() {
     saveLocalTraces();
+    applyFilterList();
+    renderSidebarTree();
     if (state.traceSyncMode !== "repo") {
       renderTraceToolBar();
       return;
@@ -432,6 +435,7 @@
     const payload = {
       version: 1,
       updated_at: new Date().toISOString(),
+      resolved_history: state.resolvedHistory || [],
       traces: state.userTraces,
     };
     try {
@@ -441,7 +445,7 @@
         body: JSON.stringify(payload),
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.traceSyncMsg = `Saved to drawings/user_traces.json (${state.userTraces.length})`;
+      state.traceSyncMsg = `Saved (${state.userTraces.length} active)`;
     } catch {
       state.traceSyncMode = "local";
       state.traceSyncMsg = "Repo save failed (saved locally)";
@@ -451,6 +455,64 @@
       el.className = `sv-sync-pill ${state.traceSyncMode === "repo" ? "is-live" : "is-local"}`;
       el.textContent = state.traceSyncMsg;
     }
+  }
+
+  function confirmAndRemoveTrace(traceId) {
+    const tr = state.userTraces.find((t) => t.id === traceId);
+    if (!tr) return;
+    state.resolvedHistory.push({
+      id: tr.id,
+      sheet_id: tr.sheet_id,
+      detail_id: tr.detail_id || null,
+      kind: tr.kind,
+      comment: tr.comment || "",
+      resolution_note: tr.resolution_note || "",
+      addressed_commit: tr.addressed_commit || null,
+      confirmed_at: new Date().toISOString(),
+    });
+    state.userTraces = state.userTraces.filter((t) => t.id !== traceId);
+    if (state.selectedTraceId === traceId) state.selectedTraceId = null;
+    applyFilterList();
+    renderUserTracesLayer();
+    renderAllPanels();
+    persistUserTraces();
+  }
+
+  function confirmAddressedForSheet(sheetId) {
+    const addressed = state.userTraces.filter((t) => t.sheet_id === sheetId && t.status === "addressed");
+    if (!addressed.length) return 0;
+    const nowIso = new Date().toISOString();
+    addressed.forEach((tr) => {
+      state.resolvedHistory.push({
+        id: tr.id,
+        sheet_id: tr.sheet_id,
+        detail_id: tr.detail_id || null,
+        kind: tr.kind,
+        comment: tr.comment || "",
+        resolution_note: tr.resolution_note || "",
+        addressed_commit: tr.addressed_commit || null,
+        confirmed_at: nowIso,
+      });
+    });
+    const dropIds = new Set(addressed.map((t) => t.id));
+    state.userTraces = state.userTraces.filter((t) => !dropIds.has(t.id));
+    if (dropIds.has(state.selectedTraceId)) state.selectedTraceId = null;
+    applyFilterList();
+    renderUserTracesLayer();
+    renderAllPanels();
+    persistUserTraces();
+    return addressed.length;
+  }
+
+  function reopenTrace(traceId) {
+    const tr = state.userTraces.find((t) => t.id === traceId);
+    if (!tr) return;
+    tr.status = "open";
+    renderUserTracesLayer();
+    renderAllPanels();
+    persistUserTraces();
+    const cmtInput = document.querySelector(`[data-trace-comment="${traceId}"]`);
+    if (cmtInput) cmtInput.focus();
   }
 
   function addCommittedUserTrace(kind, ptsPx) {
@@ -467,6 +529,7 @@
       id: `ut-${sheet.sheet_id}-${Date.now().toString(36)}`,
       sheet_id: sheet.sheet_id,
       detail_id: det ? det.detail_id : (ctx ? ctx.detailId : null),
+      status: "open",
       kind,
       label: `Redline ${kind} #${sheetCount}`,
       comment: ctx ? (ctx.defaultComment || "") : "",
@@ -521,6 +584,7 @@
       if (state.filterMode === "grouped" && s.classification !== "grouped_strips") return false;
       if (state.filterMode === "vectorized" && (s.primitives || []).length === 0) return false;
       if (state.filterMode === "placed3d" && !(s.details || []).some((d) => d.has_3d_placement)) return false;
+      if (state.filterMode === "redlines" && !state.userTraces.some((t) => t.sheet_id === s.sheet_id)) return false;
 
       if (!q) return true;
       if (s.sheet_id.toLowerCase().includes(q)) return true;
@@ -699,11 +763,16 @@
         const has3d = (s.details || []).some((d) => d.has_3d_placement);
         const rev = getSheetReview(s.sheet_id);
         const statusDot = rev.status === "verified" ? "✓ " : rev.status === "needs_fix" ? "⚠ " : rev.status === "flagged" ? "⚑ " : "";
+        const sTraces = state.userTraces.filter((t) => t.sheet_id === s.sheet_id);
+        const nAddr = sTraces.filter((t) => t.status === "addressed").length;
+        const nOpen = sTraces.length - nAddr;
 
         btn.innerHTML = `
           <div class="sv-sheet-row1">
             <span class="sv-sheet-id">${statusDot}${s.sheet_id}</span>
             <span class="sv-badges">
+              ${nAddr > 0 ? `<span class="sv-tag sv-tag-rl-check" title="Addressed redlines ready to confirm">✓${nAddr}</span>` : ""}
+              ${nOpen > 0 ? `<span class="sv-tag sv-tag-rl-open" title="Open redlines">!${nOpen}</span>` : ""}
               <span class="sv-tag ${s.classification === "atomic" ? "sv-tag-atomic" : ""}">${(s.details || []).length}d</span>
               ${nVec > 0 ? `<span class="sv-tag">${nVec}v</span>` : ""}
               ${has3d ? `<span class="sv-tag sv-tag-3d">3D</span>` : ""}
@@ -1022,9 +1091,12 @@
         const pts = tr.points_px || [];
         if (!pts.length) return;
         const isSel = tr.id === state.selectedTraceId;
-        const baseCol = tr.kind === "crop" ? "#f97316" : (tr.kind === "position" ? "#06b6d4" : "#ef4444");
+        const isAddressed = tr.status === "addressed";
+        const baseCol = isAddressed
+          ? "#10b981"
+          : (tr.kind === "crop" ? "#f97316" : (tr.kind === "position" ? "#06b6d4" : "#ef4444"));
         const col = isSel ? "#facc15" : baseCol;
-        const grp = svgEl("g", { class: `sv-user-shape ${isSel ? "is-selected" : ""}` });
+        const grp = svgEl("g", { class: `sv-user-shape ${isSel ? "is-selected" : ""} ${isAddressed ? "is-addressed" : ""}` });
         let anchorPx = pts[0];
 
         if (tr.kind === "crop" && pts.length >= 2) {
@@ -1131,10 +1203,11 @@
         }
         if (displayTxt) {
           const [lx, ly] = anchorPx;
+          const lblCol = isAddressed ? "#047857" : (tr.kind === "crop" ? "#c2410c" : (tr.kind === "position" ? "#0e7490" : "#dc2626"));
           const txt = svgEl("text", {
             x: lx + 6 * symScale,
             y: ly - 5 * symScale,
-            fill: tr.kind === "crop" ? "#c2410c" : (tr.kind === "position" ? "#0e7490" : "#dc2626"),
+            fill: lblCol,
             stroke: "#ffffff",
             "stroke-width": "2.6",
             "paint-order": "stroke",
@@ -1142,7 +1215,7 @@
             "font-size": 8.8 * symScale,
             "font-weight": "700",
           });
-          txt.textContent = displayTxt;
+          txt.textContent = isAddressed ? `[CHECK] ${displayTxt}` : displayTxt;
           grp.appendChild(txt);
         }
 
@@ -1645,9 +1718,11 @@
         state.userTraces = state.userTraces.filter((t) => t.sheet_id !== sheet.sheet_id);
         state.selectedTraceId = null;
         renderUserTracesLayer();
-        renderInspector(sheet);
+        renderAllPanels();
         persistUserTraces();
       });
+
+      const addressedCount = sheetTraces.filter((t) => t.status === "addressed").length;
 
       const allLbl = document.createElement("label");
       allLbl.className = "sv-chk";
@@ -1660,22 +1735,35 @@
       });
       allLbl.append(allChk, document.createTextNode("All Sheets"));
 
-      actionBar.append(saveBtn, copyBtn, dlBtn, clrBtn, allLbl);
+      actionBar.append(saveBtn, copyBtn, dlBtn, clrBtn);
+      if (addressedCount > 0) {
+        const confAllBtn = document.createElement("button");
+        confAllBtn.type = "button";
+        confAllBtn.className = "sv-btn sv-btn-confirm";
+        confAllBtn.textContent = `✓ Confirm Addressed (${addressedCount})`;
+        confAllBtn.addEventListener("click", () => confirmAddressedForSheet(sheet.sheet_id));
+        actionBar.appendChild(confAllBtn);
+      }
+      actionBar.appendChild(allLbl);
       tBox.appendChild(actionBar);
 
       const shown = state.showAllSheetTraces ? state.userTraces : sheetTraces;
       if (shown.length === 0) {
         const empty = document.createElement("div");
         empty.className = "sv-card";
-        empty.innerHTML = `<div class="sv-card-meta">Pick a tool in the <strong>REDLINE</strong> bar (Line, Polygon, Circle, Freehand, or Callout), trace directly on the drawing, and type your comment right on the redline.</div>`;
+        empty.innerHTML = `<div class="sv-card-meta">Pick a tool in the <strong>REDLINE</strong> bar (Crop, Position, Callout, Line, Polygon, Circle, or Draw), mark up the drawing, and remove items once confirmed.${state.resolvedHistory.length ? ` (${state.resolvedHistory.length} confirmed &amp; archived)` : ""}</div>`;
         tBox.appendChild(empty);
       } else {
         shown.forEach((tr) => {
           const tSheet = state.bundle.sheets.find((s) => s.sheet_id === tr.sheet_id) || sheet;
           const m = tr.metrics || computeTraceMetrics(tr, tSheet);
           const card = document.createElement("div");
-          const kindCls = tr.kind === "crop" ? "is-crop" : (tr.kind === "position" ? "is-position" : "");
+          const isAddressed = tr.status === "addressed";
+          const kindCls = isAddressed ? "is-addressed" : (tr.kind === "crop" ? "is-crop" : (tr.kind === "position" ? "is-position" : ""));
           const tagCls = tr.kind === "crop" ? "sv-tag-crop" : (tr.kind === "position" ? "sv-tag-position" : "");
+          const statusTag = isAddressed
+            ? `<span class="sv-tag sv-tag-addressed">READY TO CONFIRM</span>`
+            : `<span class="sv-tag sv-tag-open">OPEN</span>`;
           card.className = `sv-card sv-trace-card ${kindCls} ${tr.id === state.selectedTraceId ? "is-highlighted" : ""}`;
 
           let metricSummary = `${(tr.points_px || []).length} pts px`;
@@ -1707,20 +1795,43 @@
             (tSheet.details || []).map((d) => `<option value="${d.detail_id}" ${d.detail_id === curDid ? "selected" : ""}>${d.detail_id}</option>`)
           ).join("");
 
+          const resHtml = isAddressed
+            ? `<div class="sv-resolution-box"><strong>Applied${tr.addressed_commit ? ` (${tr.addressed_commit})` : ""}:</strong> ${tr.resolution_note || "Updated in repository."}<div class="sv-confirm-row"><button type="button" class="sv-btn-sm sv-btn-confirm" data-confirm-trace="${tr.id}">&#10003; Confirm &amp; Remove</button><button type="button" class="sv-btn-sm sv-btn-reopen" data-reopen-trace="${tr.id}">&#8634; Reopen</button></div></div>`
+            : `<div class="sv-confirm-row"><button type="button" class="sv-btn-sm sv-btn-confirm" data-confirm-trace="${tr.id}" title="Confirm resolved & remove redline">&#10003; Resolve &amp; Remove</button></div>`;
+
           card.innerHTML = `
             <div class="sv-card-hdr">
-              <span class="sv-tag ${tagCls}">${tr.kind.toUpperCase()}</span>
+              <span style="display:inline-flex;gap:4px;align-items:center;">
+                <span class="sv-tag ${tagCls}">${tr.kind.toUpperCase()}</span>
+                ${statusTag}
+              </span>
               <select class="sv-trace-detail-select" data-trace-det="${tr.id}" title="Assign advice to detail">${detOpts}</select>
               <span style="display:inline-flex;gap:4px;align-items:center;">
                 <button type="button" class="sv-btn-sm" data-copy-advice="${tr.id}" title="Copy advice JSON snippet">Copy</button>
                 <button type="button" class="sv-btn-sm" data-del-trace="${tr.id}" title="Delete redline">✕</button>
               </span>
             </div>
+            ${resHtml}
             ${adviceHtml}
             <input type="text" class="sv-trace-input" data-trace-comment="${tr.id}" value="${cmtVal.replace(/"/g, "&quot;")}" placeholder="Review note on this ${tr.kind}..." />
             <div class="sv-card-meta">${adviceHtml ? `${tr.sheet_id}${tr.target_prim_id ? ` · ${tr.target_prim_id}` : ""}` : metricSummary}</div>
             <textarea class="sv-trace-note" placeholder="Extra detail note for vector / placement analysis...">${tr.note || ""}</textarea>
           `;
+
+          const confirmBtn = card.querySelector("[data-confirm-trace]");
+          if (confirmBtn) {
+            confirmBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              confirmAndRemoveTrace(tr.id);
+            });
+          }
+          const reopenBtn = card.querySelector("[data-reopen-trace]");
+          if (reopenBtn) {
+            reopenBtn.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              reopenTrace(tr.id);
+            });
+          }
 
           card.addEventListener("click", (ev) => {
             if (["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(ev.target.tagName)) return;
@@ -2220,7 +2331,11 @@
     });
 
     document.getElementById("headerStatusSelect").addEventListener("change", (ev) => {
-      setSheetReview(state.activeSheetId, { status: ev.target.value });
+      const nextStatus = ev.target.value;
+      setSheetReview(state.activeSheetId, { status: nextStatus });
+      if (nextStatus === "verified") {
+        confirmAddressedForSheet(state.activeSheetId);
+      }
       renderSidebarTree();
     });
 
