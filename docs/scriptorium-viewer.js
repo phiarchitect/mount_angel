@@ -10,12 +10,14 @@
   const TRACES_STORAGE_KEY = "ma_scriptorium_user_traces_v1";
 
   const DRAW_TOOLS = [
-    { id: "pan", label: "Pan", key: "1" },
-    { id: "polyline", label: "Line", key: "2" },
-    { id: "polygon", label: "Polygon", key: "3" },
-    { id: "circle", label: "Circle", key: "4" },
-    { id: "freehand", label: "Freehand", key: "5" },
-    { id: "callout", label: "Callout", key: "6" },
+    { id: "pan", label: "Pan", key: "1", title: "Pan & Inspect Vectors (Key: 1)" },
+    { id: "crop", label: "Crop", key: "2", advice: true, title: "Drag or click 2 corners to advise detail bbox_px crop (Key: 2)" },
+    { id: "position", label: "Position", key: "3", advice: true, title: "Drag or click From -> To to advise Δpx / Δft position shift (Key: 3)" },
+    { id: "callout", label: "Callout", key: "4", title: "Arrow callout with comment (Key: 4)" },
+    { id: "polyline", label: "Line", key: "5", title: "Multi-vertex polyline (Key: 5)" },
+    { id: "polygon", label: "Polygon", key: "6", title: "Closed polygon (Key: 6)" },
+    { id: "circle", label: "Circle", key: "7", title: "Center + radius circle (Key: 7)" },
+    { id: "freehand", label: "Draw", key: "8", title: "Freehand red pencil (Key: 8)" },
   ];
 
   const KIND_GROUPS = [
@@ -100,6 +102,7 @@
     traceSyncMode: "checking",
     traceSyncMsg: "Checking repo link...",
     showAllSheetTraces: false,
+    pendingAdviceContext: null,
   };
 
   function loadLocalTraces() {
@@ -223,8 +226,12 @@
     return [Number((rx * c + ry * s).toFixed(4)), Number((-rx * s + ry * c).toFixed(4))];
   }
 
-  function resolveDetailForPx(sheet, ptPx) {
+  function resolveDetailForPx(sheet, ptPx, explicitDetailId = null) {
     if (!sheet) return null;
+    if (explicitDetailId) {
+      const explicit = (sheet.details || []).find((d) => d.detail_id === explicitDetailId);
+      if (explicit) return explicit;
+    }
     const act = getActiveDetail(sheet);
     if (act && act.origin_px && act.px_per_ft_x && act.px_per_ft_y) return act;
     const dets = (sheet.details || []).filter((d) => d.origin_px && d.px_per_ft_x && d.px_per_ft_y);
@@ -235,15 +242,72 @@
       });
       if (hit) return hit;
     }
+    if (ptPx) {
+      const anyHit = (sheet.details || []).find((d) => {
+        const b = d.bbox_px;
+        return b && ptPx[0] >= b[0] && ptPx[0] <= b[2] && ptPx[1] >= b[1] && ptPx[1] <= b[3];
+      });
+      if (anyHit) return anyHit;
+    }
     return dets[0] || act || null;
   }
 
   function computeTraceMetrics(trace, sheet) {
-    const det = resolveDetailForPx(sheet, (trace.points_px || [])[0]);
+    const det = resolveDetailForPx(sheet, (trace.points_px || [])[0], trace.detail_id || null);
     const ptsPx = trace.points_px || [];
     const ptsFt = det ? ptsPx.map((p) => sheetPxToFt(p, det)).filter(Boolean) : [];
     const segAngles = [];
     let lengthFt = 0;
+
+    if (trace.kind === "crop" && ptsPx.length >= 2) {
+      const x0 = Math.round(Math.min(ptsPx[0][0], ptsPx[1][0]));
+      const y0 = Math.round(Math.min(ptsPx[0][1], ptsPx[1][1]));
+      const x1 = Math.round(Math.max(ptsPx[0][0], ptsPx[1][0]));
+      const y1 = Math.round(Math.max(ptsPx[0][1], ptsPx[1][1]));
+      const bboxPx = [x0, y0, x1, y1];
+      const out = {
+        detail_id: det ? det.detail_id : trace.detail_id || null,
+        bbox_px: bboxPx,
+        width_px: x1 - x0,
+        height_px: y1 - y0,
+        points_ft: ptsFt,
+      };
+      if (det && Array.isArray(det.bbox_px) && det.bbox_px.length === 4) {
+        out.current_bbox_px = det.bbox_px;
+        out.delta_bbox_px = [
+          x0 - det.bbox_px[0],
+          y0 - det.bbox_px[1],
+          x1 - det.bbox_px[2],
+          y1 - det.bbox_px[3],
+        ];
+      }
+      return out;
+    }
+
+    if (trace.kind === "position" && ptsPx.length >= 2) {
+      const dxPx = Number((ptsPx[1][0] - ptsPx[0][0]).toFixed(2));
+      const dyPx = Number((ptsPx[1][1] - ptsPx[0][1]).toFixed(2));
+      const out = {
+        detail_id: det ? det.detail_id : trace.detail_id || null,
+        delta_px: [dxPx, dyPx],
+        dist_px: Number(Math.hypot(dxPx, dyPx).toFixed(2)),
+        points_ft: ptsFt,
+      };
+      if (ptsFt.length >= 2) {
+        const du = Number((ptsFt[1][0] - ptsFt[0][0]).toFixed(4));
+        const dv = Number((ptsFt[1][1] - ptsFt[0][1]).toFixed(4));
+        out.delta_ft = [du, dv];
+        out.dist_ft = Number(Math.hypot(du, dv).toFixed(4));
+        out.angle_deg = Number(((Math.atan2(dv, du) * 180) / Math.PI).toFixed(2));
+      }
+      if (det && Array.isArray(det.origin_px) && det.origin_px.length === 2) {
+        out.suggested_origin_px = [
+          Number((det.origin_px[0] + dxPx).toFixed(2)),
+          Number((det.origin_px[1] + dyPx).toFixed(2)),
+        ];
+      }
+      return out;
+    }
 
     if (trace.kind === "circle" && ptsPx.length >= 2) {
       const [cx, cy] = ptsPx[0];
@@ -296,29 +360,18 @@
     DRAW_TOOLS.forEach((tool) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `sv-tool-btn ${state.drawTool === tool.id ? "active" : ""}`;
-      btn.title = `${tool.label} (Key: ${tool.key})`;
+      btn.className = `sv-tool-btn ${tool.advice ? "is-advice" : ""} ${state.drawTool === tool.id ? "active" : ""}`;
+      btn.title = tool.title || `${tool.label} (Key: ${tool.key})`;
       btn.textContent = `${tool.key}:${tool.label}`;
       btn.addEventListener("click", () => setDrawTool(tool.id));
       bar.appendChild(btn);
     });
 
-    const visLbl = document.createElement("label");
-    visLbl.className = "sv-chk";
-    const visChk = document.createElement("input");
-    visChk.type = "checkbox";
-    visChk.checked = state.showUserTraces;
-    visChk.addEventListener("change", () => {
-      state.showUserTraces = visChk.checked;
-      renderUserTracesLayer();
-    });
-    visLbl.append(visChk, document.createTextNode("Show Redlines"));
-    bar.appendChild(visLbl);
-
     const syncPill = document.createElement("span");
     syncPill.id = "traceSyncStatus";
     syncPill.className = `sv-sync-pill ${state.traceSyncMode === "repo" ? "is-live" : "is-local"}`;
-    syncPill.textContent = state.traceSyncMsg;
+    syncPill.title = state.traceSyncMsg;
+    syncPill.textContent = state.traceSyncMode === "repo" ? `Repo JSON (${state.userTraces.length})` : state.traceSyncMsg;
     bar.appendChild(syncPill);
 
     const vp = document.getElementById("canvasViewport");
@@ -329,17 +382,20 @@
     state.drawTool = toolId;
     state.draftPointsPx = [];
     state.draftHoverPx = null;
+    if (toolId !== "pan") hideVectorDetailPopup();
     renderTraceToolBar();
     renderUserDraftLayer();
     const hud = document.getElementById("stageHud");
     if (hud) {
       const hints = {
-        pan: "Drag anywhere to pan · Scroll to zoom · Click box/vector to inspect · Shift/Space/Right-drag pans while redlining",
-        polyline: "Click vertices · Double-click or Enter to finish · Backspace undo · Esc cancel · Shift/Space/Right-drag pan",
-        polygon: "Click vertices · Click start or Double-click/Enter to close · Shift/Space/Right-drag pan",
-        circle: "Click circle center, then click edge radius · Esc cancel · Shift/Space/Right-drag pan",
-        freehand: "Press & drag red pencil · Release to finish & add comment · Shift/Space/Right-drag pan",
-        callout: "Click target arrow tip, then click comment anchor · Esc cancel · Shift/Space/Right-drag pan",
+        pan: "Drag anywhere to pan · Scroll to zoom · Click vector/box to inspect · Shift/Space/Right-drag pans",
+        crop: "ADVICE CROP: Drag or click two corners for target detail bbox_px · Esc cancel",
+        position: "ADVICE POSITION: Drag or click current point -> target ink for Δpx / Δft shift · Esc cancel",
+        polyline: "Click vertices · Double-click or Enter to finish · Backspace undo · Esc cancel",
+        polygon: "Click vertices · Click start or Double-click/Enter to close · Esc cancel",
+        circle: "Click circle center, then click edge radius · Esc cancel",
+        freehand: "Press & drag red pencil · Release to finish & add comment",
+        callout: "Click target arrow tip, then click comment anchor · Esc cancel",
       };
       hud.textContent = hints[toolId] || hints.pan;
     }
@@ -402,15 +458,20 @@
     if (!sheet) return;
     const roundedPx = ptsPx.map(([x, y]) => [Number(x.toFixed(2)), Number(y.toFixed(2))]);
     const sheetCount = state.userTraces.filter((t) => t.sheet_id === sheet.sheet_id).length + 1;
-    const det = resolveDetailForPx(sheet, roundedPx[0]);
+    const ctx = state.pendingAdviceContext && state.pendingAdviceContext.sheetId === sheet.sheet_id
+      ? state.pendingAdviceContext
+      : null;
+    state.pendingAdviceContext = null;
+    const det = resolveDetailForPx(sheet, roundedPx[0], ctx ? ctx.detailId : null);
     const trace = {
       id: `ut-${sheet.sheet_id}-${Date.now().toString(36)}`,
       sheet_id: sheet.sheet_id,
-      detail_id: det ? det.detail_id : null,
+      detail_id: det ? det.detail_id : (ctx ? ctx.detailId : null),
       kind,
       label: `Redline ${kind} #${sheetCount}`,
-      comment: "",
+      comment: ctx ? (ctx.defaultComment || "") : "",
       note: "",
+      target_prim_id: ctx ? (ctx.targetPrimId || null) : null,
       points_px: roundedPx,
       created_at: new Date().toISOString(),
     };
@@ -427,7 +488,8 @@
     const cmtInput = document.querySelector(`[data-trace-comment="${trace.id}"]`);
     if (cmtInput) {
       cmtInput.focus();
-      cmtInput.select();
+      if (!cmtInput.value) cmtInput.select();
+      else cmtInput.setSelectionRange(cmtInput.value.length, cmtInput.value.length);
     }
   }
 
@@ -470,8 +532,29 @@
     });
   }
 
+  function updateFilterButtonBadge() {
+    const btn = document.getElementById("filtersMenuBtn");
+    if (!btn || !state.bundle) return;
+    const totalMats = Object.keys(state.bundle.material_styles || {}).length + 1;
+    const totalKinds = KIND_GROUPS.length;
+    const shownMats = state.visibleMaterials.size;
+    const shownKinds = state.visibleKindGroups.size;
+    const filtered = shownMats < totalMats || shownKinds < totalKinds;
+    btn.textContent = filtered ? `Filters (${shownMats + shownKinds}/${totalMats + totalKinds}) \u25be` : "Filters \u25be";
+    btn.classList.toggle("has-active-filter", filtered);
+  }
+
+  function closeAllPopovers() {
+    document.querySelectorAll(".sv-popover").forEach((p) => { p.hidden = true; });
+    document.querySelectorAll(".sv-dropdown-btn").forEach((b) => {
+      b.classList.remove("is-open");
+      b.setAttribute("aria-expanded", "false");
+    });
+  }
+
   function renderMaterialBar() {
     const bar = document.getElementById("materialFilterBar");
+    if (!bar) return;
     bar.innerHTML = "";
     const styles = state.bundle.material_styles || {};
     const allMats = [...Object.entries(styles), ["datum", { stroke: "#e11d48", fill: "#e11d48", label: "Datum / Reg." }]];
@@ -485,6 +568,7 @@
       chk.addEventListener("change", () => {
         if (chk.checked) state.visibleMaterials.add(matId);
         else state.visibleMaterials.delete(matId);
+        updateFilterButtonBadge();
         renderStage();
       });
       const sw = document.createElement("span");
@@ -494,16 +578,13 @@
       chip.append(chk, sw, document.createTextNode(st.label));
       bar.appendChild(chip);
     });
+    updateFilterButtonBadge();
   }
 
   function renderKindBar() {
     const bar = document.getElementById("kindFilterBar");
     if (!bar) return;
     bar.innerHTML = "";
-    const lbl = document.createElement("span");
-    lbl.className = "sv-kind-label";
-    lbl.textContent = "CAD Layers:";
-    bar.appendChild(lbl);
 
     KIND_GROUPS.forEach((grp) => {
       const chip = document.createElement("label");
@@ -514,6 +595,7 @@
       chk.addEventListener("change", () => {
         if (chk.checked) state.visibleKindGroups.add(grp.id);
         else state.visibleKindGroups.delete(grp.id);
+        updateFilterButtonBadge();
         renderStage();
       });
       const sw = document.createElement("span");
@@ -523,6 +605,7 @@
       chip.append(chk, sw, document.createTextNode(grp.label));
       bar.appendChild(chip);
     });
+    updateFilterButtonBadge();
   }
 
   function resolvePrimCadStyle(prim, matStyles) {
@@ -817,12 +900,9 @@
       const isHi = prim.id === state.hoveredPrimId || prim.id === state.selectedPrimId;
       const baseSw = 1.0;
       const handleSelect = (ev) => {
+        if (state.drawTool !== "pan") return;
         ev.stopPropagation();
-        state.selectedPrimId = prim.id;
-        if (state.activeDetailId !== prim.detail_id) state.activeDetailId = prim.detail_id;
-        state.activeTab = "vectors";
-        renderAllPanels();
-        renderStage();
+        selectPrimitive(prim, { clientX: ev.clientX, clientY: ev.clientY });
       };
 
       if (prim.kind === "working_point") {
@@ -857,22 +937,34 @@
 
       if (pts.length < 2) return;
       const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      const hasFill = Boolean(prim.closed && state.showFills && cad.fillOp > 0);
       const shapeAttrs = {
         points: ptsAttr,
-        fill: (prim.closed && state.showFills) ? cad.fill : "none",
-        "fill-opacity": (prim.closed && state.showFills) ? String(cad.fillOp) : "0",
+        fill: hasFill ? cad.fill : "none",
+        "fill-opacity": hasFill ? String(cad.fillOp) : "0",
         stroke: cad.stroke,
         "stroke-width": (baseSw * cad.widthMul).toFixed(2),
-        class: `sv-vec-shape ${isHi ? "is-selected" : ""}`,
       };
+      if (!hasFill) shapeAttrs["pointer-events"] = "stroke";
       if (cad.dash) shapeAttrs["stroke-dasharray"] = cad.dash;
 
-      const shape = svgEl(prim.closed ? "polygon" : "polyline", shapeAttrs);
-      shape.dataset.primId = prim.id;
-      shape.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
-      shape.addEventListener("mouseleave", () => setHoveredPrim(null));
-      shape.addEventListener("click", handleSelect);
-      vecLayer.appendChild(shape);
+      const grp = svgEl("g", { class: `sv-vec-shape ${isHi ? "is-selected" : ""}` });
+      grp.dataset.primId = prim.id;
+      if (!hasFill) {
+        grp.appendChild(svgEl(prim.closed ? "polygon" : "polyline", {
+          points: ptsAttr,
+          fill: "none",
+          stroke: "transparent",
+          "stroke-width": "12",
+          "pointer-events": "stroke",
+          "vector-effect": "non-scaling-stroke",
+        }));
+      }
+      grp.appendChild(svgEl(prim.closed ? "polygon" : "polyline", shapeAttrs));
+      grp.addEventListener("mouseenter", () => setHoveredPrim(prim.id));
+      grp.addEventListener("mouseleave", () => setHoveredPrim(null));
+      grp.addEventListener("click", handleSelect);
+      vecLayer.appendChild(grp);
 
       if (prim.label && cad.bubble) {
         const [bx, by] = pts[0];
@@ -930,11 +1022,54 @@
         const pts = tr.points_px || [];
         if (!pts.length) return;
         const isSel = tr.id === state.selectedTraceId;
-        const col = isSel ? "#facc15" : "#ef4444";
+        const baseCol = tr.kind === "crop" ? "#f97316" : (tr.kind === "position" ? "#06b6d4" : "#ef4444");
+        const col = isSel ? "#facc15" : baseCol;
         const grp = svgEl("g", { class: `sv-user-shape ${isSel ? "is-selected" : ""}` });
         let anchorPx = pts[0];
 
-        if (tr.kind === "point") {
+        if (tr.kind === "crop" && pts.length >= 2) {
+          const x0 = Math.min(pts[0][0], pts[1][0]);
+          const y0 = Math.min(pts[0][1], pts[1][1]);
+          const x1 = Math.max(pts[0][0], pts[1][0]);
+          const y1 = Math.max(pts[0][1], pts[1][1]);
+          grp.appendChild(svgEl("rect", {
+            x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0),
+            fill: col, "fill-opacity": "0.12",
+            stroke: col, "stroke-width": "2.0", "stroke-dasharray": "6,3",
+          }));
+          [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].forEach(([cx, cy]) => {
+            grp.appendChild(svgEl("circle", { cx, cy, r: 2.3 * symScale, fill: col }));
+          });
+          anchorPx = [x0, y0];
+        } else if (tr.kind === "position" && pts.length >= 2) {
+          const [x0, y0] = pts[0];
+          const [ax, ay] = pts[1];
+          grp.appendChild(svgEl("line", {
+            x1: x0, y1: y0, x2: ax, y2: y0,
+            stroke: col, "stroke-width": "1.0", "stroke-dasharray": "3,3", "stroke-opacity": "0.75",
+          }));
+          grp.appendChild(svgEl("line", {
+            x1: ax, y1: y0, x2: ax, y2: ay,
+            stroke: col, "stroke-width": "1.0", "stroke-dasharray": "3,3", "stroke-opacity": "0.75",
+          }));
+          grp.appendChild(svgEl("line", {
+            x1: x0, y1: y0, x2: ax, y2: ay,
+            stroke: col, "stroke-width": "2.1", "stroke-linecap": "round",
+          }));
+          grp.appendChild(svgEl("circle", {
+            cx: x0, cy: y0, r: 3.2 * symScale,
+            fill: "#0f172a", stroke: col, "stroke-width": "1.8",
+          }));
+          const ang = Math.atan2(ay - y0, ax - x0);
+          const headLen = 9.0 * symScale;
+          const a1 = ang + Math.PI * 0.82;
+          const a2 = ang - Math.PI * 0.82;
+          grp.appendChild(svgEl("polygon", {
+            points: `${ax},${ay} ${(ax + headLen * Math.cos(a1)).toFixed(2)},${(ay + headLen * Math.sin(a1)).toFixed(2)} ${(ax + headLen * Math.cos(a2)).toFixed(2)},${(ay + headLen * Math.sin(a2)).toFixed(2)}`,
+            fill: col, stroke: col, "stroke-width": "1.0",
+          }));
+          anchorPx = [0.5 * (x0 + ax), 0.5 * (y0 + ay)];
+        } else if (tr.kind === "point") {
           const [px, py] = pts[0];
           const r = 4.2 * symScale;
           grp.appendChild(svgEl("circle", { cx: px, cy: py, r, fill: col, "fill-opacity": "0.35", stroke: col, "stroke-width": "1.6" }));
@@ -985,13 +1120,21 @@
             : pts[midIdx];
         }
 
-        const displayTxt = (tr.comment || tr.note || tr.label || "").trim();
+        let displayTxt = (tr.comment || tr.note || tr.label || "").trim();
+        if (tr.kind === "crop" && !(tr.comment || "").trim()) {
+          const m = tr.metrics || {};
+          displayTxt = `CROP ${tr.detail_id || ""} ${m.bbox_px ? `[${m.bbox_px.join(",")}]` : ""}`.trim();
+        } else if (tr.kind === "position" && !(tr.comment || "").trim()) {
+          const dx = (pts[1][0] - pts[0][0]).toFixed(1);
+          const dy = (pts[1][1] - pts[0][1]).toFixed(1);
+          displayTxt = `MOVE Δpx (${dx}, ${dy})`;
+        }
         if (displayTxt) {
           const [lx, ly] = anchorPx;
           const txt = svgEl("text", {
             x: lx + 6 * symScale,
             y: ly - 5 * symScale,
-            fill: "#dc2626",
+            fill: tr.kind === "crop" ? "#c2410c" : (tr.kind === "position" ? "#0e7490" : "#dc2626"),
             stroke: "#ffffff",
             "stroke-width": "2.6",
             "paint-order": "stroke",
@@ -1028,7 +1171,30 @@
     const pts = [...state.draftPointsPx];
     if (state.draftHoverPx) pts.push(state.draftHoverPx);
 
-    if (state.drawTool === "circle" && state.draftPointsPx.length === 1 && state.draftHoverPx) {
+    if (state.drawTool === "crop" && state.draftPointsPx.length === 1 && state.draftHoverPx) {
+      const x0 = Math.min(state.draftPointsPx[0][0], state.draftHoverPx[0]);
+      const y0 = Math.min(state.draftPointsPx[0][1], state.draftHoverPx[1]);
+      const x1 = Math.max(state.draftPointsPx[0][0], state.draftHoverPx[0]);
+      const y1 = Math.max(state.draftPointsPx[0][1], state.draftHoverPx[1]);
+      layer.appendChild(svgEl("rect", {
+        x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0),
+        fill: "#f97316", "fill-opacity": "0.14",
+        stroke: "#f97316", "stroke-width": "1.9", "stroke-dasharray": "5,3",
+        "vector-effect": "non-scaling-stroke",
+      }));
+    } else if (state.drawTool === "position" && state.draftPointsPx.length === 1 && state.draftHoverPx) {
+      const [x0, y0] = state.draftPointsPx[0];
+      const [x1, y1] = state.draftHoverPx;
+      layer.appendChild(svgEl("line", {
+        x1: x0, y1: y0, x2: x1, y2: y1,
+        stroke: "#06b6d4", "stroke-width": "2.0", "stroke-dasharray": "4,3",
+        "vector-effect": "non-scaling-stroke",
+      }));
+      layer.appendChild(svgEl("circle", {
+        cx: x0, cy: y0, r: 2.8 * symScale,
+        fill: "#0f172a", stroke: "#06b6d4", "stroke-width": "1.6", "vector-effect": "non-scaling-stroke",
+      }));
+    } else if (state.drawTool === "circle" && state.draftPointsPx.length === 1 && state.draftHoverPx) {
       const [cx, cy] = state.draftPointsPx[0];
       const [hx, hy] = state.draftHoverPx;
       const r = Math.hypot(hx - cx, hy - cy);
@@ -1069,6 +1235,151 @@
     document.querySelectorAll(".sv-card[data-prim-id]").forEach((el) => {
       el.classList.toggle("is-highlighted", el.dataset.primId === primId || el.dataset.primId === state.selectedPrimId);
     });
+  }
+
+  function hideVectorDetailPopup() {
+    const pop = document.getElementById("vectorDetailPopup");
+    if (pop) pop.hidden = true;
+  }
+
+  function scrollSelectedVectorCardIntoView() {
+    if (!state.selectedPrimId) return;
+    requestAnimationFrame(() => {
+      const card = Array.from(document.querySelectorAll("#tabVectors .sv-card[data-prim-id]"))
+        .find((el) => el.dataset.primId === state.selectedPrimId);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  function projectPrimCentroidToViewport(prim, sheet) {
+    const vp = document.getElementById("canvasViewport");
+    const grp = document.getElementById("stageTransformGroup");
+    const det = (sheet.details || []).find((d) => d.detail_id === prim.detail_id);
+    if (!vp || !grp || !det) return { x: 180, y: 120 };
+    const pts = (prim.points_ft || []).map((pt) => ftToSheetPx(pt, det)).filter(Boolean);
+    if (!pts.length) return { x: 180, y: 120 };
+    const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    const ctm = grp.getScreenCTM();
+    const vpRect = vp.getBoundingClientRect();
+    if (!ctm) return { x: vpRect.width * 0.5, y: vpRect.height * 0.35 };
+    const sp = new DOMPoint(mx, my).matrixTransform(ctm);
+    return { x: sp.x - vpRect.left, y: sp.y - vpRect.top };
+  }
+
+  function showVectorDetailPopup(prim, sheet, clientPt = null) {
+    const pop = document.getElementById("vectorDetailPopup");
+    const vp = document.getElementById("canvasViewport");
+    if (!pop || !vp || !prim || !sheet) return;
+    const styles = state.bundle.material_styles || {};
+    const st = styles[prim.fabrica_material_id];
+    const matLabel = st ? st.label : (prim.fabrica_material_id || "Datum / Ref.");
+    const swCol = st ? st.fill : "#e11d48";
+    const xs = prim.points_ft.map((pt) => pt[0]);
+    const ys = prim.points_ft.map((pt) => pt[1]);
+    const wFt = (Math.max(...xs) - Math.min(...xs)).toFixed(2);
+    const hFt = (Math.max(...ys) - Math.min(...ys)).toFixed(2);
+    const thkTxt = prim.thickness_in ? `${prim.thickness_in}"` : "—";
+
+    pop.innerHTML = `
+      <div class="sv-vec-popup-hdr">
+        <div>
+          <div class="sv-vec-popup-id">${prim.id}</div>
+          <div class="sv-card-meta" style="margin-top:2px;display:flex;align-items:center;gap:6px;">
+            <span class="sv-swatch" style="background:${swCol};"></span>
+            <span>${matLabel}</span>
+            <span>&middot; ${prim.kind}</span>
+          </div>
+        </div>
+        <button type="button" class="sv-btn-sm" id="closeVecPopupBtn" title="Close popup (Esc)">&#10005;</button>
+      </div>
+      <div class="sv-vec-popup-grid">
+        <span class="sv-vec-popup-k">Detail</span><span class="sv-vec-popup-v">${prim.detail_id}</span>
+        <span class="sv-vec-popup-k">Layer</span><span class="sv-vec-popup-v">${prim.ingetrazo_layer || "—"}</span>
+        <span class="sv-vec-popup-k">Extent</span><span class="sv-vec-popup-v">${wFt}' &times; ${hFt}' (${thkTxt})</span>
+        <span class="sv-vec-popup-k">Geom</span><span class="sv-vec-popup-v">${prim.closed ? "Closed Poly" : "Open Polyline"} &middot; ${prim.points_ft.length} pts</span>
+      </div>
+      ${prim.notes ? `<div class="sv-vec-popup-notes">${prim.notes}</div>` : ""}
+      <div class="sv-vec-popup-actions">
+        <button type="button" class="sv-btn-sm sv-tool-btn is-advice" id="vecPopPosBtn">Advise Position</button>
+        <button type="button" class="sv-btn-sm sv-tool-btn is-advice" id="vecPopCropBtn">Advise Crop</button>
+        <button type="button" class="sv-btn-sm" id="vecPopCalloutBtn">Callout</button>
+        <button type="button" class="sv-btn-sm" id="vecPopCopyBtn">Copy ID</button>
+      </div>
+    `;
+
+    pop.hidden = false;
+    const vpRect = vp.getBoundingClientRect();
+    let localX;
+    let localY;
+    if (clientPt) {
+      localX = clientPt.clientX - vpRect.left + 16;
+      localY = clientPt.clientY - vpRect.top + 16;
+    } else {
+      const cpt = projectPrimCentroidToViewport(prim, sheet);
+      localX = cpt.x + 16;
+      localY = cpt.y + 16;
+    }
+    const popW = pop.offsetWidth || 300;
+    const popH = pop.offsetHeight || 190;
+    if (localX + popW > vpRect.width - 12) localX = Math.max(12, localX - popW - 32);
+    if (localY + popH > vpRect.height - 12) localY = Math.max(12, localY - popH - 32);
+    pop.style.left = `${Math.round(Math.max(12, Math.min(vpRect.width - popW - 12, localX)))}px`;
+    pop.style.top = `${Math.round(Math.max(12, Math.min(vpRect.height - popH - 12, localY)))}px`;
+
+    document.getElementById("closeVecPopupBtn").addEventListener("click", () => hideVectorDetailPopup());
+    document.getElementById("vecPopPosBtn").addEventListener("click", () => {
+      state.pendingAdviceContext = {
+        sheetId: sheet.sheet_id,
+        detailId: prim.detail_id,
+        targetPrimId: prim.id,
+        defaultComment: `Move ${prim.id}: `,
+      };
+      hideVectorDetailPopup();
+      setDrawTool("position");
+    });
+    document.getElementById("vecPopCropBtn").addEventListener("click", () => {
+      state.pendingAdviceContext = {
+        sheetId: sheet.sheet_id,
+        detailId: prim.detail_id,
+        targetPrimId: prim.id,
+        defaultComment: `Crop ${prim.detail_id}: `,
+      };
+      hideVectorDetailPopup();
+      setDrawTool("crop");
+    });
+    document.getElementById("vecPopCalloutBtn").addEventListener("click", () => {
+      state.pendingAdviceContext = {
+        sheetId: sheet.sheet_id,
+        detailId: prim.detail_id,
+        targetPrimId: prim.id,
+        defaultComment: `${prim.id}: `,
+      };
+      hideVectorDetailPopup();
+      setDrawTool("callout");
+    });
+    document.getElementById("vecPopCopyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(prim.id);
+      const b = document.getElementById("vecPopCopyBtn");
+      if (b) {
+        b.textContent = "Copied!";
+        setTimeout(() => { b.textContent = "Copy ID"; }, 1000);
+      }
+    });
+  }
+
+  function selectPrimitive(prim, clientPt = null) {
+    const sheet = getActiveSheet();
+    if (!sheet || !prim) return;
+    state.selectedPrimId = prim.id;
+    state.activeTab = "vectors";
+    if (state.activeDetailId && state.activeDetailId !== prim.detail_id) {
+      state.activeDetailId = prim.detail_id;
+    }
+    renderAllPanels();
+    renderStage();
+    scrollSelectedVectorCardIntoView();
+    showVectorDetailPopup(prim, sheet, clientPt);
   }
 
   function buildWorldFrameFromEditor(draft) {
@@ -1169,9 +1480,7 @@
         card.addEventListener("mouseenter", () => setHoveredPrim(p.id));
         card.addEventListener("mouseleave", () => setHoveredPrim(null));
         card.addEventListener("click", () => {
-          state.selectedPrimId = p.id;
-          if (state.activeDetailId !== p.detail_id) selectDetail(p.detail_id, true);
-          else renderStage();
+          selectPrimitive(p, null);
         });
         vBox.appendChild(card);
       });
@@ -1365,14 +1674,26 @@
           const tSheet = state.bundle.sheets.find((s) => s.sheet_id === tr.sheet_id) || sheet;
           const m = tr.metrics || computeTraceMetrics(tr, tSheet);
           const card = document.createElement("div");
-          card.className = `sv-card sv-trace-card ${tr.id === state.selectedTraceId ? "is-highlighted" : ""}`;
+          const kindCls = tr.kind === "crop" ? "is-crop" : (tr.kind === "position" ? "is-position" : "");
+          const tagCls = tr.kind === "crop" ? "sv-tag-crop" : (tr.kind === "position" ? "sv-tag-position" : "");
+          card.className = `sv-card sv-trace-card ${kindCls} ${tr.id === state.selectedTraceId ? "is-highlighted" : ""}`;
 
           let metricSummary = `${(tr.points_px || []).length} pts px`;
           const pxs = tr.points_px || [];
           const dpxStr = pxs.length >= 2
             ? ` · Δpx (${(pxs[pxs.length - 1][0] - pxs[0][0]).toFixed(1)}, ${(pxs[pxs.length - 1][1] - pxs[0][1]).toFixed(1)})`
             : "";
-          if (tr.kind === "circle" && m.diameter_in !== undefined) {
+          let adviceHtml = "";
+          if (tr.kind === "crop" && m.bbox_px) {
+            metricSummary = `Crop [${m.bbox_px.join(", ")}] · ${m.width_px}×${m.height_px} px`;
+            const dBoxStr = m.delta_bbox_px ? `<br>Δ vs bbox: [${m.delta_bbox_px.map((v) => (v >= 0 ? `+${v}` : `${v}`)).join(", ")}]` : "";
+            adviceHtml = `<div class="sv-advice-box">bbox_px: [${m.bbox_px.join(", ")}]${dBoxStr}</div>`;
+          } else if (tr.kind === "position" && m.delta_px) {
+            const dftStr = m.delta_ft ? ` · Δft (${m.delta_ft[0] >= 0 ? "+" : ""}${m.delta_ft[0].toFixed(2)}', ${m.delta_ft[1] >= 0 ? "+" : ""}${m.delta_ft[1].toFixed(2)}')` : "";
+            const orgStr = m.suggested_origin_px ? `<br>Suggested origin_px: [${m.suggested_origin_px.join(", ")}]` : "";
+            metricSummary = `Δpx (${m.delta_px[0] >= 0 ? "+" : ""}${m.delta_px[0]}, ${m.delta_px[1] >= 0 ? "+" : ""}${m.delta_px[1]})${dftStr}`;
+            adviceHtml = `<div class="sv-advice-box">${metricSummary}${orgStr}</div>`;
+          } else if (tr.kind === "circle" && m.diameter_in !== undefined) {
             metricSummary = `Center (${m.center_ft[0].toFixed(2)}', ${m.center_ft[1].toFixed(2)}') · Dia ${m.diameter_in}" (${(m.radius_ft * 2).toFixed(2)}')`;
           } else if (m.length_ft !== undefined && (m.points_ft || []).length > 0) {
             const angStr = (m.segment_angles_deg || []).slice(0, 3).map((a) => `${a}°`).join(", ");
@@ -1381,20 +1702,28 @@
             metricSummary += dpxStr;
           }
           const cmtVal = tr.comment !== undefined ? tr.comment : (tr.note || "");
+          const curDid = tr.detail_id || (m && m.detail_id) || "";
+          const detOpts = [`<option value="">(Unassigned)</option>`].concat(
+            (tSheet.details || []).map((d) => `<option value="${d.detail_id}" ${d.detail_id === curDid ? "selected" : ""}>${d.detail_id}</option>`)
+          ).join("");
 
           card.innerHTML = `
             <div class="sv-card-hdr">
-              <span class="sv-tag">${tr.kind}</span>
-              <span class="sv-card-meta">${tr.sheet_id}${m.detail_id ? `:${m.detail_id}` : ""}</span>
-              <button type="button" class="sv-btn-sm" data-del-trace="${tr.id}" title="Delete redline">✕</button>
+              <span class="sv-tag ${tagCls}">${tr.kind.toUpperCase()}</span>
+              <select class="sv-trace-detail-select" data-trace-det="${tr.id}" title="Assign advice to detail">${detOpts}</select>
+              <span style="display:inline-flex;gap:4px;align-items:center;">
+                <button type="button" class="sv-btn-sm" data-copy-advice="${tr.id}" title="Copy advice JSON snippet">Copy</button>
+                <button type="button" class="sv-btn-sm" data-del-trace="${tr.id}" title="Delete redline">✕</button>
+              </span>
             </div>
-            <input type="text" class="sv-trace-input" data-trace-comment="${tr.id}" value="${cmtVal.replace(/"/g, "&quot;")}" placeholder="Comment on this redline (shows live on plan)..." />
-            <div class="sv-card-meta">${metricSummary}</div>
-            <textarea class="sv-trace-note" placeholder="Extra detail note for vector analysis...">${tr.note || ""}</textarea>
+            ${adviceHtml}
+            <input type="text" class="sv-trace-input" data-trace-comment="${tr.id}" value="${cmtVal.replace(/"/g, "&quot;")}" placeholder="Review note on this ${tr.kind}..." />
+            <div class="sv-card-meta">${adviceHtml ? `${tr.sheet_id}${tr.target_prim_id ? ` · ${tr.target_prim_id}` : ""}` : metricSummary}</div>
+            <textarea class="sv-trace-note" placeholder="Extra detail note for vector / placement analysis...">${tr.note || ""}</textarea>
           `;
 
           card.addEventListener("click", (ev) => {
-            if (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA" || ev.target.tagName === "BUTTON") return;
+            if (["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(ev.target.tagName)) return;
             state.selectedTraceId = tr.id;
             if (tr.sheet_id !== sheet.sheet_id) {
               selectSheet(tr.sheet_id, null, "full");
@@ -1403,6 +1732,32 @@
               renderUserTracesLayer();
               renderInspector(sheet);
             }
+          });
+
+          const detSel = card.querySelector("[data-trace-det]");
+          detSel.addEventListener("change", (ev) => {
+            tr.detail_id = ev.target.value || null;
+            tr.metrics = computeTraceMetrics(tr, tSheet);
+            renderUserTracesLayer();
+            renderInspector(sheet);
+            persistUserTraces();
+          });
+
+          const copyAdvBtn = card.querySelector("[data-copy-advice]");
+          copyAdvBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const snippet = {
+              sheet_id: tr.sheet_id,
+              detail_id: tr.detail_id || (m && m.detail_id) || null,
+              kind: tr.kind,
+              target_prim_id: tr.target_prim_id || null,
+              comment: tr.comment || "",
+              note: tr.note || "",
+              metrics: m,
+            };
+            navigator.clipboard?.writeText(JSON.stringify(snippet, null, 2));
+            copyAdvBtn.textContent = "Copied!";
+            setTimeout(() => { copyAdvBtn.textContent = "Copy"; }, 1000);
           });
 
           const cmtEl = card.querySelector("[data-trace-comment]");
@@ -1520,6 +1875,7 @@
     state.wfDraft = null;
     state.draftPointsPx = [];
     state.draftHoverPx = null;
+    hideVectorDetailPopup();
     resetPanZoom();
     renderAllPanels();
     renderStage();
@@ -1533,6 +1889,7 @@
     state.wfDraft = null;
     state.draftPointsPx = [];
     state.draftHoverPx = null;
+    hideVectorDetailPopup();
     resetPanZoom();
     renderAllPanels();
     renderStage();
@@ -1551,6 +1908,8 @@
     let dragging = false;
     let dragMoved = false;
     let freehandActive = false;
+    let twoPtDragActive = false;
+    let twoPtDownClient = null;
     let suppressNextClick = false;
     let spaceHeld = false;
     let downX = 0;
@@ -1600,6 +1959,7 @@
     }, true);
 
     vp.addEventListener("pointerdown", (ev) => {
+      closeAllPopovers();
       const panOverride = ev.button === 1 || ev.button === 2 || ev.shiftKey || spaceHeld;
       if (state.drawTool !== "pan" && !panOverride && ev.button === 0) {
         const sheet = getActiveSheet();
@@ -1610,6 +1970,16 @@
           state.draftPointsPx = [ptPx];
           state.draftHoverPx = ptPx;
           renderUserDraftLayer();
+        } else if (state.drawTool === "crop" || state.drawTool === "position") {
+          if (state.draftPointsPx.length === 0) {
+            state.draftPointsPx = [ptPx];
+            state.draftHoverPx = ptPx;
+            twoPtDragActive = true;
+            twoPtDownClient = { x: ev.clientX, y: ev.clientY };
+            renderUserDraftLayer();
+          } else {
+            addCommittedUserTrace(state.drawTool, [state.draftPointsPx[0], ptPx]);
+          }
         } else if (state.drawTool === "circle" || state.drawTool === "callout") {
           if (state.draftPointsPx.length === 0) {
             state.draftPointsPx = [ptPx];
@@ -1695,20 +2065,37 @@
         if (state.draftPointsPx.length > 0) renderUserDraftLayer();
 
         const sheet = getActiveSheet();
-        const det = resolveDetailForPx(sheet, ptPx);
+        const det = resolveDetailForPx(sheet, ptPx, state.pendingAdviceContext ? state.pendingAdviceContext.detailId : null);
         const ptFt = det ? sheetPxToFt(ptPx, det) : null;
         let hudTxt = `px (${ptPx[0].toFixed(1)}, ${ptPx[1].toFixed(1)})`;
         if (ptFt) hudTxt += ` · ft (${ptFt[0].toFixed(2)}', ${ptFt[1].toFixed(2)}')`;
-        if (state.draftPointsPx.length > 0 && det) {
+        if (state.draftPointsPx.length > 0) {
           const pPrev = state.draftPointsPx[state.draftPointsPx.length - 1];
-          const prevFt = sheetPxToFt(pPrev, det);
-          if (prevFt && ptFt) {
-            const dFt = Math.hypot(ptFt[0] - prevFt[0], ptFt[1] - prevFt[1]);
-            const ang = (Math.atan2(ptFt[1] - prevFt[1], ptFt[0] - prevFt[0]) * 180) / Math.PI;
-            if (state.drawTool === "circle") {
-              hudTxt += ` · Dia ${(dFt * 24).toFixed(1)}" (${(dFt * 2).toFixed(2)}')`;
-            } else {
-              hudTxt += ` · Seg ${formatFtTick(dFt)} (${dFt.toFixed(2)}') @ ${ang.toFixed(1)}°`;
+          if (state.drawTool === "crop") {
+            const bx0 = Math.round(Math.min(pPrev[0], ptPx[0]));
+            const by0 = Math.round(Math.min(pPrev[1], ptPx[1]));
+            const bx1 = Math.round(Math.max(pPrev[0], ptPx[0]));
+            const by1 = Math.round(Math.max(pPrev[1], ptPx[1]));
+            hudTxt = `Crop bbox_px [${bx0}, ${by0}, ${bx1}, ${by1}] (${bx1 - bx0}×${by1 - by0} px)`;
+          } else if (state.drawTool === "position") {
+            const dxPx = ptPx[0] - pPrev[0];
+            const dyPx = ptPx[1] - pPrev[1];
+            hudTxt = `Move Δpx (${dxPx >= 0 ? "+" : ""}${dxPx.toFixed(1)}, ${dyPx >= 0 ? "+" : ""}${dyPx.toFixed(1)})`;
+            const prevFt = det ? sheetPxToFt(pPrev, det) : null;
+            if (prevFt && ptFt) {
+              const dFt = Math.hypot(ptFt[0] - prevFt[0], ptFt[1] - prevFt[1]);
+              hudTxt += ` · ${formatFtTick(dFt)} (${dFt.toFixed(2)}')`;
+            }
+          } else if (det) {
+            const prevFt = sheetPxToFt(pPrev, det);
+            if (prevFt && ptFt) {
+              const dFt = Math.hypot(ptFt[0] - prevFt[0], ptFt[1] - prevFt[1]);
+              const ang = (Math.atan2(ptFt[1] - prevFt[1], ptFt[0] - prevFt[0]) * 180) / Math.PI;
+              if (state.drawTool === "circle") {
+                hudTxt += ` · Dia ${(dFt * 24).toFixed(1)}" (${(dFt * 2).toFixed(2)}')`;
+              } else {
+                hudTxt += ` · Seg ${formatFtTick(dFt)} (${dFt.toFixed(2)}') @ ${ang.toFixed(1)}°`;
+              }
             }
           }
         }
@@ -1717,13 +2104,23 @@
       }
     });
 
-    window.addEventListener("pointerup", () => {
+    window.addEventListener("pointerup", (ev) => {
       if (dragging && dragMoved) {
         suppressNextClick = true;
         setTimeout(() => { suppressNextClick = false; }, 0);
       }
       dragging = false;
       dragMoved = false;
+      if (twoPtDragActive) {
+        twoPtDragActive = false;
+        const dist = twoPtDownClient ? Math.hypot(ev.clientX - twoPtDownClient.x, ev.clientY - twoPtDownClient.y) : 0;
+        twoPtDownClient = null;
+        if (dist > 6 && state.draftPointsPx.length === 1) {
+          const endPx = clientToSheetPx(ev.clientX, ev.clientY);
+          addCommittedUserTrace(state.drawTool, [state.draftPointsPx[0], endPx]);
+          return;
+        }
+      }
       if (freehandActive) {
         freehandActive = false;
         if (state.draftPointsPx.length >= 2) {
@@ -1734,6 +2131,71 @@
           renderUserDraftLayer();
         }
       }
+    });
+
+    document.getElementById("stageSvg").addEventListener("click", (ev) => {
+      if (state.drawTool !== "pan") return;
+      if (ev.target.closest(".sv-vec-shape, .sv-bbox-group, .sv-user-shape")) return;
+      if (state.selectedPrimId) {
+        state.selectedPrimId = null;
+        renderAllPanels();
+        renderStage();
+      }
+      hideVectorDetailPopup();
+    });
+
+    const wirePopover = (btnId, popId) => {
+      const btn = document.getElementById(btnId);
+      const pop = document.getElementById(popId);
+      if (!btn || !pop) return;
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const willOpen = pop.hidden;
+        closeAllPopovers();
+        pop.hidden = !willOpen;
+        btn.classList.toggle("is-open", willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+    };
+    wirePopover("displayMenuBtn", "displayMenuPop");
+    wirePopover("filtersMenuBtn", "filtersMenuPop");
+    document.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".sv-dropdown")) closeAllPopovers();
+    });
+
+    const redlineMenuChk = document.getElementById("toggleRedlinesMenu");
+    if (redlineMenuChk) {
+      redlineMenuChk.checked = state.showUserTraces;
+      redlineMenuChk.addEventListener("change", (ev) => {
+        state.showUserTraces = ev.target.checked;
+        renderTraceToolBar();
+        renderUserTracesLayer();
+      });
+    }
+
+    const bindBatch = (id, fn) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", fn);
+    };
+    bindBatch("matsAllBtn", () => {
+      state.visibleMaterials = new Set([...Object.keys(state.bundle.material_styles || {}), "datum"]);
+      renderMaterialBar();
+      renderStage();
+    });
+    bindBatch("matsNoneBtn", () => {
+      state.visibleMaterials.clear();
+      renderMaterialBar();
+      renderStage();
+    });
+    bindBatch("kindsAllBtn", () => {
+      state.visibleKindGroups = new Set(KIND_GROUPS.map((g) => g.id));
+      renderKindBar();
+      renderStage();
+    });
+    bindBatch("kindsNoneBtn", () => {
+      state.visibleKindGroups.clear();
+      renderKindBar();
+      renderStage();
     });
 
     vp.addEventListener("wheel", (ev) => {
@@ -1840,11 +2302,13 @@
         return;
       }
       if (ev.key === "1") setDrawTool("pan");
-      else if (ev.key === "2") setDrawTool("polyline");
-      else if (ev.key === "3") setDrawTool("polygon");
-      else if (ev.key === "4") setDrawTool("circle");
-      else if (ev.key === "5") setDrawTool("freehand");
-      else if (ev.key === "6") setDrawTool("callout");
+      else if (ev.key === "2") setDrawTool("crop");
+      else if (ev.key === "3") setDrawTool("position");
+      else if (ev.key === "4") setDrawTool("callout");
+      else if (ev.key === "5") setDrawTool("polyline");
+      else if (ev.key === "6") setDrawTool("polygon");
+      else if (ev.key === "7") setDrawTool("circle");
+      else if (ev.key === "8") setDrawTool("freehand");
       else if (ev.key === "Enter" && state.drawTool !== "pan") {
         if (state.drawTool === "polyline" && state.draftPointsPx.length >= 2) {
           addCommittedUserTrace("polyline", state.draftPointsPx);
@@ -1858,6 +2322,16 @@
       } else if (ev.key === "[" || ev.key === "ArrowLeft" || ev.key === "h") stepSheet(-1);
       else if (ev.key === "]" || ev.key === "ArrowRight" || ev.key === "l") stepSheet(1);
       else if (ev.key === "Escape") {
+        const anyOpenPop = Array.from(document.querySelectorAll(".sv-popover")).some((p) => !p.hidden);
+        if (anyOpenPop) {
+          closeAllPopovers();
+          return;
+        }
+        const vecPop = document.getElementById("vectorDetailPopup");
+        if (vecPop && !vecPop.hidden) {
+          hideVectorDetailPopup();
+          return;
+        }
         if (state.drawTool !== "pan") {
           if (state.draftPointsPx.length > 0) {
             state.draftPointsPx = [];

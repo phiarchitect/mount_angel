@@ -6,8 +6,8 @@
   <title>Architectural Scriptorium Viewer — Mount Angel Abbey Library &bull; phi ARCHITECT</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="suite.css?v=20261218c" />
-  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261218c" />
+  <link rel="stylesheet" href="suite.css?v=20261218d" />
+  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261218d" />
 </head>
 <body class="sv-body">
   <header class="suite-header">
@@ -99,16 +99,51 @@
           </label>
         </div>
 
-        <div class="sv-toolbar-group sv-toggles">
-          <label class="sv-chk"><input type="checkbox" id="toggleBoxes" checked /> Boxes</label>
-          <label class="sv-chk"><input type="checkbox" id="toggleFills" checked /> Fills</label>
-          <label class="sv-chk"><input type="checkbox" id="toggleGrid" checked /> Grid</label>
-          <label class="sv-chk"><input type="checkbox" id="toggleOrigin" checked /> Origin</label>
+        <div class="sv-toolbar-group sv-menus">
+          <div class="sv-dropdown" id="displayDropdown">
+            <button type="button" id="displayMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="displayMenuPop">Display &#9662;</button>
+            <div class="sv-popover" id="displayMenuPop" hidden>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr"><span>Overlays &amp; Guides</span></div>
+                <div class="sv-popover-list">
+                  <label class="sv-chk"><input type="checkbox" id="toggleBoxes" checked /> Detail Boxes</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleFills" checked /> Material Fills</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleGrid" checked /> Imperial Grid</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleOrigin" checked /> Origin Crosshairs</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleRedlinesMenu" checked /> Redline Overlays</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sv-dropdown" id="filtersDropdown">
+            <button type="button" id="filtersMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="filtersMenuPop">Filters &#9662;</button>
+            <div class="sv-popover sv-popover-wide" id="filtersMenuPop" hidden>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr">
+                  <span>Materials</span>
+                  <span class="sv-popover-links">
+                    <button type="button" class="sv-mini-link" id="matsAllBtn">All</button>
+                    <button type="button" class="sv-mini-link" id="matsNoneBtn">None</button>
+                  </span>
+                </div>
+                <div class="sv-popover-grid" id="materialFilterBar"></div>
+              </div>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr">
+                  <span>CAD Layers</span>
+                  <span class="sv-popover-links">
+                    <button type="button" class="sv-mini-link" id="kindsAllBtn">All</button>
+                    <button type="button" class="sv-mini-link" id="kindsNoneBtn">None</button>
+                  </span>
+                </div>
+                <div class="sv-popover-grid" id="kindFilterBar"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="sv-material-bar" id="materialFilterBar"></div>
-      <div class="sv-material-bar sv-kind-bar" id="kindFilterBar"></div>
       <div class="sv-material-bar sv-trace-bar" id="traceToolBar"></div>
 
       <div class="sv-canvas-viewport" id="canvasViewport">
@@ -123,7 +158,8 @@
             <g id="originMarkerLayer"></g>
           </g>
         </svg>
-        <div class="sv-stage-hud" id="stageHud">Drag to pan &middot; Scroll to zoom &middot; Click any detail box to focus</div>
+        <div class="sv-stage-hud" id="stageHud">Drag to pan &middot; Scroll to zoom &middot; Click any detail box or vector to focus</div>
+        <div class="sv-vec-popup" id="vectorDetailPopup" hidden></div>
       </div>
     </section>
 
@@ -145,6 +181,6 @@
     </aside>
   </main>
 
-  <script src="scriptorium-viewer.js?v=20261218c"></script>
+  <script src="scriptorium-viewer.js?v=20261218d"></script>
 </body>
 </html>
