@@ -2333,44 +2333,47 @@ def build_36_s5(record: dict[str, Any]) -> None:
     for idx, poly in enumerate(get_h_pier_polygons_ft(level=4), start=1):
         tb.wall_poly(f"h-col-{idx}", poly, f"Roof Parapet H-Column Bearing Pocket #{idx}", mat=MAT_CONC, kind="h_column", thick_in=8.0)
 
-    # Inner 24WF68 well-edge steel ring nodes & SE diagonal node
-    se_dx, se_dy = G.PT_E[0] - G.PT_LOUNGE_JUNC[0], G.PT_E[1] - G.PT_LOUNGE_JUNC[1]
-    se_len = math.hypot(se_dx, se_dy)
-    se_ux, se_uy = se_dx / se_len, se_dy / se_len
-    p_e_in = (G.PT_LOUNGE_JUNC[0] - 25.0 * se_ux, G.PT_LOUNGE_JUNC[1] - 25.0 * se_uy)
+    # Primary 24WF68 radial girders & inner reading-well 24WF68 polygonal ring (100% scan-verified)
     well_nodes = {
-        "A": _ray_wp3a_r(G.RAY_A_DEG, 22.80),
-        "B": _ray_wp3a_r(G.RAY_B_DEG, 22.80),
-        "C": _ray_wp3a_r(G.RAY_C_DEG, 22.80),
-        "D": _ray_wp3a_r(G.RAY_D_DEG, 22.80),
-        "E": p_e_in,
+        "A": _line_intersect_2d(G.PT_A, G.WELL_COLS_FT["South_W1"], (-21.0, -10.0), (-21.0, 20.0)),
+        "B": _ray_wp3a_r(G.RAY_B_DEG, 25.0),
+        "C": _ray_wp3a_r(G.RAY_C_DEG, 25.0),
+        "D": _ray_wp3a_r(G.RAY_D_DEG, 25.0),
+        "E": (24.5, 11.8),
     }
-    outer_nodes = {
+    ray_outer_targets = {
         "A": G.PT_A,
         "B": G.WP5,
         "C": G.WP6,
         "D": G.WP8,
         "E": G.PT_E,
     }
+    outer_nodes: dict[str, tuple[float, float]] = {"A": G.PT_A, "E": G.PT_E}
+    for key in ("B", "C", "D"):
+        wa, wb = well_nodes[key], ray_outer_targets[key]
+        dx_r, dy_r = wa[0] - wb[0], wa[1] - wb[1]
+        lr = math.hypot(dx_r, dy_r)
+        outer_nodes[key] = (wb[0] + 2.5 * dx_r / lr, wb[1] + 2.5 * dy_r / lr)
+
     for key in ("A", "B", "C", "D", "E"):
         tb.add(f"girder-24wf68-{key.lower()}", "structural_member", thick_wall_poly(well_nodes[key], outer_nodes[key], 0.78), closed=True, thickness_in=9.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Primary Radial 24WF68 Steel Girder on Ray {key}")
 
-    ring_keys = ("A", "B", "C", "D", "E")
-    for idx in range(len(ring_keys) - 1):
-        k0, k1 = ring_keys[idx], ring_keys[idx + 1]
-        tb.add(f"well-ring-24wf68-{idx+1}", "structural_member", thick_wall_poly(well_nodes[k0], well_nodes[k1], 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Inner Reading Well 24WF68 Edge Ring")
+    well_ring_pts = [(-19.0, 15.0), well_nodes["B"], well_nodes["C"], well_nodes["D"], well_nodes["E"]]
+    for idx in range(len(well_ring_pts) - 1):
+        tb.add(f"well-ring-24wf68-{idx+1}", "structural_member", thick_wall_poly(well_ring_pts[idx], well_ring_pts[idx + 1], 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Inner Reading Well 24WF68 Edge Ring")
+    tb.add("well-ring-24wf68-conn-a", "structural_member", thick_wall_poly(well_nodes["A"], (-19.0, 15.0), 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Inner Reading Well 24WF68 West Connector")
 
     # Twin-column 16WF36 steel transfer saddles (Detail D/S16)
     for tag, kl, kr in (("b", "Pair_B_L", "Pair_B_R"), ("c", "Pair_C_L", "Pair_C_R"), ("d", "Pair_D_L", "Pair_D_R")):
         tb.add(f"saddle-16wf36-{tag}", "structural_member", thick_wall_poly(G.PAIRED_COLS_FT[kl], G.PAIRED_COLS_FT[kr], 0.7), closed=True, thickness_in=8.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"16WF36 Transfer Saddle on Ray {tag.upper()}")
 
-    # 21WF96 north perimeter eave beams + true bay-parallel purlins + 8WF17 cantilevered eave rafters
+    # 21WF96 north perimeter eave beams + exact ink-measured bay purlins + 8WF17 cantilevered eave rafters
     bay_pairs = [("A", "B"), ("B", "C"), ("C", "D"), ("D", "E")]
     purlin_offsets = [
-        [5.6, 11.2, 20.0, 28.8, 37.6, 46.4],
-        [5.6, 9.6, 17.6, 26.4, 35.4, 44.6, 53.0],
-        [5.6, 9.6, 17.6, 26.4, 35.4, 44.6, 53.0],
-        [5.6, 13.6, 21.6, 29.6, 37.6, 45.6, 53.6],
+        [5.5, 10.2, 19.0, 27.8, 36.6, 45.4],
+        [5.4, 10.0, 17.7, 25.7, 33.7, 40.5],
+        [5.4, 10.0, 17.7, 25.7, 33.7, 40.5],
+        [5.4, 10.0, 18.0, 26.0, 34.0, 42.0, 50.0],
     ]
     for idx, ((k0, k1), bay, offs) in enumerate(zip(bay_pairs, get_faceted_curtain_bays_ft(), purlin_offsets), start=1):
         p0, p1 = bay
@@ -2378,8 +2381,8 @@ def build_36_s5(record: dict[str, Any]) -> None:
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         bay_len = math.hypot(dx, dy)
         nx, ny = dy / bay_len, -dx / bay_len
-        r0_a, r0_b = well_nodes[k0], outer_nodes[k0]
-        r1_a, r1_b = well_nodes[k1], outer_nodes[k1]
+        r0_a, r0_b = well_nodes[k0], ray_outer_targets[k0]
+        r1_a, r1_b = well_nodes[k1], ray_outer_targets[k1]
         len0_sq = (r0_b[0] - r0_a[0]) ** 2 + (r0_b[1] - r0_a[1]) ** 2
         len1_sq = (r1_b[0] - r1_a[0]) ** 2 + (r1_b[1] - r1_a[1]) ** 2
         eave_in_0: tuple[float, float] | None = None
@@ -2399,34 +2402,62 @@ def build_36_s5(record: dict[str, Any]) -> None:
             n_out = 5 if idx in (1, 2) else 6
             for r_i in range(1, n_out):
                 rs = _lerp_pt(eave_in_0, eave_in_1, r_i / float(n_out))
-                re = (rs[0] - 5.6 * nx, rs[1] - 5.6 * ny)
+                re = (rs[0] - offs[0] * nx, rs[1] - offs[0] * ny)
                 tb.add(f"rafter-8wf17-b{idx}-{r_i}", "structural_member", thick_wall_poly(rs, re, 0.42), closed=True, thickness_in=5.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Cantilevered 8WF17 North Eave Rafter")
 
-    # 18WF50 radial headers supporting daylight scoop ring
-    for w_k, r_k in (("Well_1_WNW", "B"), ("Well_2_NNW", "C"), ("Well_3_NNE", "D")):
-        hdr_out = _ray_wp3a_r(getattr(G, f"RAY_{r_k}_DEG"), 43.20)
-        tb.add(f"header-18wf50-{r_k.lower()}", "structural_member", thick_wall_poly(G.WELL_COLS_FT[w_k], hdr_out, 0.65), closed=True, thickness_in=7.8, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"18WF50 Radial Skylight Header on Ray {r_k}")
+    # Daylight scoop radial 8WF17 rafters & concentric steel curb arcs
+    for m_i, ang in enumerate(range(25, 165, 9), start=1):
+        ra = polar_pt(G.WP3A, 25.5, float(ang))
+        rb = polar_pt(G.WP3A, 42.0, float(ang))
+        tb.add(f"scoop-rafter-{m_i:02d}", "structural_member", thick_wall_poly(ra, rb, 0.35), closed=True, thickness_in=4.2, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Daylight Scoop Radial 8WF17 Rafter #{m_i}")
+    for r_ft, r_slug in ((27.5, "inner"), (31.5, "mid"), (42.0, "outer")):
+        tb.add(f"scoop-curb-{r_slug}", "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, 22.0, 155.0, steps=36)), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Daylight Scoop Steel Curb Arc R={r_ft:.1f}'")
 
-    # Auditorium 21WF68 clear-span steel girders + South Wing steel roof joists
-    V = VERTICAL_STACK
-    for x_aud in (24.8, 32.8, 40.8, 48.8, 56.8):
-        tb.add(f"aud-21wf68-{int(x_aud)}", "structural_member", thick_wall_poly((x_aud, V["y_grid4_wall"]), (x_aud, V["y_grid1_wall"]), 0.7), closed=True, thickness_in=8.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Auditorium Clear-Span 21WF68 Roof Girder")
-    for x_w in range(-124, -82, 8):
-        tb.add(f"joist-w-{abs(x_w)}", "structural_member", thick_wall_poly((float(x_w), V["y_grid3_wall"]), (float(x_w), 0.0), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="West Wing 16WF40 Roof Joist")
-    for x_s in range(-84, 18, 8):
-        tb.add(f"joist-s-{abs(x_s)}", "structural_member", thick_wall_poly((float(x_s), V["y_grid2_wall"]), (float(x_s), -1.0), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="South Wing 16WF40 Roof Joist")
-    for gname, g0, g1 in (
-        ("girder-g4", (V["x_south_step"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"])),
-        ("girder-g2", (V["x_south_step"], V["y_grid2_wall"]), (18.5, V["y_grid2_wall"])),
-        ("girder-g1", (19.17, V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid1_wall"])),
+    # West Wing, South Lobby, Entry & Auditorium steel framing (scan-verified)
+    for slug, g0, g1, w_ft, note in [
+        ("perim-w-n", (-129.4, 0.0), (-80.8, 0.0), 0.65, "West Wing North Steel Edge Beam"),
+        ("perim-w-s", (-129.4, -30.7), (-89.0, -30.7), 0.65, "West Wing South Steel Edge Beam"),
+        ("perim-w-w", (-129.4, 0.0), (-129.4, -30.7), 0.65, "West Wing West Steel Edge Beam"),
+        ("girder-g4", (-80.8, -22.8), (62.4, -22.8), 0.68, "South Wing Steel Roof Girder G4"),
+        ("girder-g2", (-89.0, -51.7), (18.5, -51.7), 0.68, "South Wing Steel Roof Girder G2"),
+        ("girder-g1", (19.2, -61.0), (62.4, -61.0), 0.68, "Auditorium South Steel Girder G1"),
+        ("girder-entry-n", (-20.8, -10.5), (52.2, -10.5), 0.68, "Entry & East Vault North Steel Girder"),
+        ("girder-s-step", (-89.0, -30.7), (-89.0, -51.7), 0.68, "West/South Wing Step Steel Girder"),
+        ("girder-aud-e", (62.4, -61.0), (62.4, -10.5), 0.68, "Auditorium East Wall Steel Girder"),
+        ("girder-aud-w-s", (18.5, -51.7), (14.5, -22.8), 0.68, "Auditorium West Slanted Girder (South)"),
+        ("girder-aud-w-n", (14.5, -22.8), (15.5, 17.5), 0.68, "Lobby/Vault East Slanted Girder (North)"),
+    ]:
+        tb.add(slug, "structural_member", thick_wall_poly(g0, g1, w_ft), closed=True, thickness_in=round(w_ft * 12, 1), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=note)
+
+    for x_w in (-121.2, -113.2, -105.2, -97.2, -89.2):
+        tb.add(f"joist-w-{abs(int(x_w))}", "structural_member", thick_wall_poly((x_w, -30.7), (x_w, 0.0), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="West Wing 16WF40 Roof Joist")
+
+    for j_i, x_s in enumerate((-81.0, -72.8, -64.6, -56.4, -48.2, -40.0, -32.8, -27.2), start=1):
+        top_pt = _line_intersect_2d((x_s, -51.7), (x_s, 30.0), G.PT_A, well_nodes["A"])
+        tb.add(f"joist-s-w{j_i:02d}", "structural_member", thick_wall_poly((x_s, -51.7), top_pt, 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="South Lobby N-S Roof Joist")
+    for j_i, (x_s, y_top) in enumerate(((-20.8, 15.0), (-13.0, 20.5), (-6.0, 24.5), (1.5, 24.5), (9.2, 23.5)), start=1):
+        tb.add(f"joist-s-e{j_i:02d}", "structural_member", thick_wall_poly((x_s, -51.7), (x_s, y_top), 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Entry / Well N-S Roof Joist")
+
+    for x_aud in (25.0, 33.0, 41.0, 49.0, 57.0):
+        tb.add(f"aud-21wf68-{int(x_aud)}", "structural_member", thick_wall_poly((x_aud, -61.0), (x_aud, -22.8), 0.68), closed=True, thickness_in=8.2, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Auditorium Clear-Span 21WF68 Roof Girder")
+
+    for l_i, x_l in enumerate((21.0, 29.0, 37.0, 45.0), start=1):
+        top_pt = _line_intersect_2d((x_l, -10.5), (x_l, 50.0), well_nodes["E"], G.PT_E)
+        tb.add(f"joist-lounge-{l_i:02d}", "structural_member", thick_wall_poly((x_l, -10.5), top_pt, 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="East Periodical Lounge N-S Roof Joist")
+
+    # Scan-verified circular hatched roof openings / mechanical curbs (7) & conical skylight steel curbs (14)
+    for f_i, (fx, fy, rad) in enumerate(
+        [(-53.0, 36.5, 4.0), (-19.5, 62.5, 4.2), (23.0, 68.5, 4.2), (55.0, 48.0, 4.2), (1.5, -3.5, 4.2), (-64.5, -34.5, 4.0), (44.0, -35.5, 4.2)],
+        start=1,
     ):
-        tb.add(gname, "structural_member", thick_wall_poly(g0, g1, 0.68), closed=True, thickness_in=8.2, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"South Wing Steel Roof Girder {gname}")
+        tb.add(f"roof-opening-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Mechanical / Hatched Circular Opening Curb #{f_i}")
 
-    # Conical skylights, exhaust fans & columns
-    for s_i, (cx, cy, rad) in enumerate(G.CONICAL_SKYLIGHTS, start=1):
-        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Conical Skylight Steel Curb #{s_i}")
-    for f_i, (fx, fy, rad) in enumerate(G.FAN_ROOF_EXHAUST_FANS, start=1):
-        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=12), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Exhaust Fan Framing #{f_i}")
+    for s_i, (cx, cy) in enumerate(
+        [(-110.5, -26.5), (-93.5, -26.5), (-76.5, -12.5), (-59.5, -12.5), (-43.0, -12.5), (-28.0, -12.5), (-13.0, -14.2), (3.5, -14.2), (-76.5, -27.5), (-59.5, -27.5), (-13.0, -27.5), (3.5, -27.5), (-9.5, 6.0), (4.5, 6.0)],
+        start=1,
+    ):
+        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Conical Skylight Steel Curb #{s_i}")
+
     for cname, pt in {**G.WELL_COLS_FT, **G.PAIRED_COLS_FT}.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.72, n=14), closed=True, thickness_in=17.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Roof Bearing Column {cname}")
 

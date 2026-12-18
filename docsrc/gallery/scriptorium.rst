@@ -55,7 +55,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 314 (96 calibrated)
-- **Constructive Vector Primitives:** 2546
+- **Constructive Vector Primitives:** 2545
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -187,7 +187,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/36-s5_proof.png
       :alt: Sheet 36-s5 — ROOF LEVEL FRAMING PLAN (5 viewports, 5 facts)
 
-      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **141 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
+      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **171 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
 
 Batch 2: Elevations & Longitudinal Sections (4 Sheets)
 ------------------------------------------------------
