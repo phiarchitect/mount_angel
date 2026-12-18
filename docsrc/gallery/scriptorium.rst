@@ -115,7 +115,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/06-a6_proof.png
       :alt: Sheet 06-a6 — BASIC PLAN LAYOUT (5 viewports, 6 facts)
 
-      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **88 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/06-a6>`
+      ``06-a6`` — BASIC PLAN LAYOUT · **5 viewports** (1 calibrated) · **85 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/06-a6>`
 
 .. container:: ma-pair-grid
 

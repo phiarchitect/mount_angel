@@ -74,14 +74,14 @@
       ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
-      "px_per_ft_x": 40.5,
-      "px_per_ft_y": 40.5,
+      "px_per_ft_x": 40.49,
+      "px_per_ft_y": 40.24,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        116.0,
-        44.0
+        143.2,
+        3.6
       ],
-      "rot_deg": -27.0,
+      "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
         "subject": "West Brick Jamb Courser & Anchor Plate @ WP #4"
@@ -127,14 +127,14 @@
       ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
-      "px_per_ft_x": 40.5,
-      "px_per_ft_y": 40.5,
+      "px_per_ft_x": 40.49,
+      "px_per_ft_y": 40.24,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        274.0,
-        34.0
+        311.5,
+        19.5
       ],
-      "rot_deg": 38.0,
+      "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
         "subject": "East Brick Return & Saw-Cut Bricks @ WP #5/#6/#8"
@@ -180,14 +180,14 @@
       ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
-      "px_per_ft_x": 40.5,
-      "px_per_ft_y": 40.5,
+      "px_per_ft_x": 40.49,
+      "px_per_ft_y": 40.24,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        428.0,
-        48.0
+        476.0,
+        24.5
       ],
-      "rot_deg": -14.0,
+      "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
         "subject": "Obtuse Angle Mortar Fill & Rough Concrete Jamb @ Level 2"
@@ -3567,84 +3567,62 @@
           0.0
         ],
         [
-          0.75,
-          0.0
+          0.842,
+          -0.175
         ],
         [
-          0.75,
-          0.95
+          0.707,
+          -0.827
         ],
         [
-          0.0,
-          0.95
+          -0.341,
+          -0.61
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 8.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "8\"-11\" poured concrete H-pier core",
+      "notes": "8\" poured concrete west jamb core @ WP #4",
       "label": null
     },
     {
-      "id": "a6d1-002-brick-west",
+      "id": "a6d1-002-brick-veneer",
       "detail_id": "1/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.48,
-          -0.45
+          -0.428,
+          0.089
         ],
         [
-          -0.05,
-          -0.45
+          -0.086,
+          0.018
         ],
         [
-          -0.05,
-          1.0
+          -0.469,
+          -0.669
         ],
         [
-          -0.48,
-          1.0
+          0.69,
+          -0.909
+        ],
+        [
+          0.622,
+          -1.235
+        ],
+        [
+          -0.982,
+          -0.903
         ]
       ],
       "closed": true,
-      "thickness_in": 5.2,
+      "thickness_in": 4.0,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "West split-brick veneer jamb course",
-      "label": null
-    },
-    {
-      "id": "a6d1-003-brick-south",
-      "detail_id": "1/A6",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.48,
-          -0.45
-        ],
-        [
-          0.8,
-          -0.45
-        ],
-        [
-          0.8,
-          -0.08
-        ],
-        [
-          -0.48,
-          -0.08
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 4.5,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "South split-brick corner return",
+      "notes": "4\" mitered brick veneer + 1\" air cavity (5\" total) wrapping West Jamb @ WP #4",
       "label": null
     },
     {
@@ -3653,88 +3631,66 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.75,
-          0.0
-        ],
-        [
           0.0,
           0.0
         ],
         [
-          0.0,
-          0.95
+          -0.885,
+          -0.75
         ],
         [
-          -0.75,
-          0.95
+          -1.316,
+          -0.241
+        ],
+        [
+          -0.789,
+          0.206
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 8.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "8\"-11\" poured concrete H-pier core",
+      "notes": "8\" poured concrete acute east prow jamb core @ WP #10",
       "label": null
     },
     {
-      "id": "a6d2-002-brick-east",
+      "id": "a6d2-002-brick-veneer",
       "detail_id": "2/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.05,
-          -0.45
+          -0.4,
+          0.535
         ],
         [
-          0.48,
-          -0.45
+          -0.711,
+          0.271
         ],
         [
-          0.48,
-          1.0
+          0.176,
+          0.04
         ],
         [
-          0.05,
-          1.0
+          -0.831,
+          -0.814
+        ],
+        [
+          -0.615,
+          -1.068
+        ],
+        [
+          0.881,
+          0.201
         ]
       ],
       "closed": true,
-      "thickness_in": 5.2,
+      "thickness_in": 4.0,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "East split-brick veneer jamb course",
-      "label": null
-    },
-    {
-      "id": "a6d2-003-brick-south",
-      "detail_id": "2/A6",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.8,
-          -0.45
-        ],
-        [
-          0.48,
-          -0.45
-        ],
-        [
-          0.48,
-          -0.08
-        ],
-        [
-          -0.8,
-          -0.08
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 4.5,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "South split-brick corner return",
+      "notes": "4\" mitered brick veneer + 1\" air cavity (5\" total) wrapping East Jamb @ WP #10",
       "label": null
     },
     {
@@ -3743,88 +3699,66 @@
       "kind": "structural_wall",
       "points_ft": [
         [
+          -0.706,
+          0.184
+        ],
+        [
           0.0,
           0.0
         ],
         [
-          0.75,
-          0.0
+          -0.5,
+          -0.923
         ],
         [
-          0.75,
-          0.95
-        ],
-        [
-          0.0,
-          0.95
+          -1.206,
+          -0.739
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 8.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Level 2 notched concrete jamb core @ WP #9",
+      "notes": "8\" poured concrete obtuse jamb core @ H-Pier D Right Flange (East of WP #9)",
       "label": null
     },
     {
-      "id": "a6d3-002-brick-west",
+      "id": "a6d3-002-brick-veneer",
       "detail_id": "3/A6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.48,
-          -0.05
+          -1.621,
+          -0.631
         ],
         [
-          -0.06,
-          -0.05
+          -1.289,
+          -0.718
         ],
         [
-          -0.06,
-          1.15
+          -0.748,
+          0.281
         ],
         [
-          -0.48,
-          1.15
+          0.041,
+          0.075
+        ],
+        [
+          0.204,
+          0.377
+        ],
+        [
+          -0.917,
+          0.67
         ]
       ],
       "closed": true,
-      "thickness_in": 5.0,
+      "thickness_in": 4.0,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Obtuse-angle saw-cut brick outer course",
-      "label": null
-    },
-    {
-      "id": "a6d3-003-brick-top",
-      "detail_id": "3/A6",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.48,
-          0.98
-        ],
-        [
-          0.75,
-          0.98
-        ],
-        [
-          0.75,
-          1.38
-        ],
-        [
-          -0.48,
-          1.38
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 4.8,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Obtuse-angle brick jamb face",
+      "notes": "4\" mitered obtuse-angle brick veneer + 1\" air cavity (5\" total) @ H-Pier D",
       "label": null
     }
   ],

@@ -491,22 +491,22 @@ def build_06_a6(record: dict[str, Any]) -> None:
             det["rot_deg"] = 0.24
             det["status"] = "traced"
         elif did == "1/A6":
-            det["px_per_ft_x"] = 40.5
-            det["px_per_ft_y"] = 40.5
-            det["origin_px"] = [116.0, 44.0]
-            det["rot_deg"] = -27.0
+            det["px_per_ft_x"] = 40.49
+            det["px_per_ft_y"] = 40.24
+            det["origin_px"] = [143.2, 3.6]
+            det["rot_deg"] = 0.0
             det["status"] = "traced"
         elif did == "2/A6":
-            det["px_per_ft_x"] = 40.5
-            det["px_per_ft_y"] = 40.5
-            det["origin_px"] = [274.0, 34.0]
-            det["rot_deg"] = 38.0
+            det["px_per_ft_x"] = 40.49
+            det["px_per_ft_y"] = 40.24
+            det["origin_px"] = [311.5, 19.5]
+            det["rot_deg"] = 0.0
             det["status"] = "traced"
         elif did == "3/A6":
-            det["px_per_ft_x"] = 40.5
-            det["px_per_ft_y"] = 40.5
-            det["origin_px"] = [428.0, 48.0]
-            det["rot_deg"] = -14.0
+            det["px_per_ft_x"] = 40.49
+            det["px_per_ft_y"] = 40.24
+            det["origin_px"] = [476.0, 24.5]
+            det["rot_deg"] = 0.0
             det["status"] = "traced"
 
     _reconcile_measured_facts(record, "PLAN/A6", 6.748, 6.706)
@@ -583,21 +583,132 @@ def build_06_a6(record: dict[str, Any]) -> None:
     # Switchback radial stairs walls (canonical plumb West & East stair #2; no solid fills on A6)
     _add_switchback_stairs(tb, stair_mat=MAT_CONC, include_walls=True, include_flights=False, note_prefix="A6 Dashed Reference: ")
 
-    # Small Enlarged Jamb Details 1/A6, 2/A6, 3/A6 (each in detail-local feet, 1.5"=1'-0")
+    # Enlarged Jamb Details 1/A6, 2/A6, 3/A6 (true plan orientation, 1-1/2"=1'-0", concrete-vertex anchored)
+    t_c = ft(0, 8)
+    cav = ft(0, 1)
+    t_b = ft(0, 4)
+
+    # 1/A6: West Jamb @ WP #4 (origin (0,0) = G.WP4 NW concrete corner)
     tb1 = TraceBuilder("a6d1", "1/A6")
-    tb1.wall_poly("conc-core", rect_poly(0.0, 0.0, 0.75, 0.95), "8\"-11\" poured concrete H-pier core", mat=MAT_CONC, thick_in=9.0)
-    tb1.wall_poly("brick-west", rect_poly(-0.48, -0.45, -0.05, 1.0), "West split-brick veneer jamb course", mat=MAT_BRICK, thick_in=5.2)
-    tb1.wall_poly("brick-south", rect_poly(-0.48, -0.45, 0.80, -0.08), "South split-brick corner return", mat=MAT_BRICK, thick_in=4.5)
+    ra = math.radians(G.RAY_A_DEG - 180.0)
+    ux_a, uy_a = math.cos(ra), math.sin(ra)
+    nx_a, ny_a = uy_a, -ux_a  # outward SSW normal to Ray A
+    b1_ang = math.atan2(G.WP5[1] - G.WP4[1], G.WP5[0] - G.WP4[0])
+    bx1, by1 = math.cos(b1_ang), math.sin(b1_ang)
+    bnx1, bny1 = -by1, bx1  # outward WNW normal to Bay 1
+    a1_nw = (0.0, 0.0)
+    a1_sw = _line_intersect_2d(
+        (0.0, 0.0),
+        (-bx1, -by1),
+        (t_c * nx_a, t_c * ny_a),
+        (2.0 * ux_a + t_c * nx_a, 2.0 * uy_a + t_c * ny_a),
+    )
+    a1_ne = (0.86 * ux_a, 0.86 * uy_a)
+    a1_se = (a1_ne[0] + t_c * nx_a, a1_ne[1] + t_c * ny_a)
+    conc_1 = _pts_r([a1_nw, a1_ne, a1_se, a1_sw])
+    b1_in = ((cav * bnx1, cav * bny1), (cav * bnx1 - bx1, cav * bny1 - by1))
+    b1_out = (
+        ((cav + t_b) * bnx1, (cav + t_b) * bny1),
+        ((cav + t_b) * bnx1 - bx1, (cav + t_b) * bny1 - by1),
+    )
+    ra_in = (
+        (a1_sw[0] + cav * nx_a, a1_sw[1] + cav * ny_a),
+        (a1_se[0] + cav * nx_a, a1_se[1] + cav * ny_a),
+    )
+    ra_out = (
+        (a1_sw[0] + (cav + t_b) * nx_a, a1_sw[1] + (cav + t_b) * ny_a),
+        (a1_se[0] + (cav + t_b) * nx_a, a1_se[1] + (cav + t_b) * ny_a),
+    )
+    brick_1 = _pts_r(
+        [
+            _line_intersect_2d(*b1_out, a1_nw, a1_ne),
+            _line_intersect_2d(*b1_in, a1_nw, a1_ne),
+            _line_intersect_2d(*b1_in, *ra_in),
+            _line_intersect_2d(*ra_in, a1_ne, a1_se),
+            _line_intersect_2d(*ra_out, a1_ne, a1_se),
+            _line_intersect_2d(*b1_out, *ra_out),
+        ]
+    )
+    tb1.wall_poly("conc-core", conc_1, "8\" poured concrete west jamb core @ WP #4", mat=MAT_CONC, thick_in=8.0)
+    tb1.wall_poly("brick-veneer", brick_1, "4\" mitered brick veneer + 1\" air cavity (5\" total) wrapping West Jamb @ WP #4", mat=MAT_BRICK, thick_in=4.0)
 
+    # 2/A6: East Jamb @ WP #10 (origin (0,0) = G.WP10 acute concrete tip)
     tb2 = TraceBuilder("a6d2", "2/A6")
-    tb2.wall_poly("conc-core", rect_poly(-0.75, 0.0, 0.0, 0.95), "8\"-11\" poured concrete H-pier core", mat=MAT_CONC, thick_in=9.0)
-    tb2.wall_poly("brick-east", rect_poly(0.05, -0.45, 0.48, 1.0), "East split-brick veneer jamb course", mat=MAT_BRICK, thick_in=5.2)
-    tb2.wall_poly("brick-south", rect_poly(-0.80, -0.45, 0.48, -0.08), "South split-brick corner return", mat=MAT_BRICK, thick_in=4.5)
+    re = math.radians(G.RAY_E_DEG - 180.0)
+    ux_e, uy_e = math.cos(re), math.sin(re)
+    nx_e_in, ny_e_in = uy_e, -ux_e
+    nx_e_out, ny_e_out = -uy_e, ux_e
+    b4_ang = math.atan2(G.WP9[1] - G.WP10[1], G.WP9[0] - G.WP10[0])
+    bx4, by4 = math.cos(b4_ang), math.sin(b4_ang)
+    bnx4, bny4 = by4, -bx4
+    e2_tip = (0.0, 0.0)
+    e2_nw = _line_intersect_2d(
+        (0.0, 0.0),
+        (bx4, by4),
+        (t_c * nx_e_in, t_c * ny_e_in),
+        (2.0 * ux_e + t_c * nx_e_in, 2.0 * uy_e + t_c * ny_e_in),
+    )
+    e2_sw_out = (1.16 * ux_e, 1.16 * uy_e)
+    e2_sw_in = (e2_sw_out[0] + t_c * nx_e_in, e2_sw_out[1] + t_c * ny_e_in)
+    conc_2 = _pts_r([e2_tip, e2_sw_out, e2_sw_in, e2_nw])
+    b4_in = ((cav * bnx4, cav * bny4), (cav * bnx4 + bx4, cav * bny4 + by4))
+    b4_out = (
+        ((cav + t_b) * bnx4, (cav + t_b) * bny4),
+        ((cav + t_b) * bnx4 + bx4, (cav + t_b) * bny4 + by4),
+    )
+    re_in = ((cav * nx_e_out, cav * ny_e_out), (cav * nx_e_out + ux_e, cav * ny_e_out + uy_e))
+    re_out = (
+        ((cav + t_b) * nx_e_out, (cav + t_b) * ny_e_out),
+        ((cav + t_b) * nx_e_out + ux_e, (cav + t_b) * ny_e_out + uy_e),
+    )
+    brick_2 = _pts_r(
+        [
+            _line_intersect_2d(*b4_out, e2_nw, e2_sw_in),
+            _line_intersect_2d(*b4_in, e2_nw, e2_sw_in),
+            _line_intersect_2d(*b4_in, *re_in),
+            _line_intersect_2d(*re_in, e2_sw_out, e2_sw_in),
+            _line_intersect_2d(*re_out, e2_sw_out, e2_sw_in),
+            _line_intersect_2d(*b4_out, *re_out),
+        ]
+    )
+    tb2.wall_poly("conc-core", conc_2, "8\" poured concrete acute east prow jamb core @ WP #10", mat=MAT_CONC, thick_in=8.0)
+    tb2.wall_poly("brick-veneer", brick_2, "4\" mitered brick veneer + 1\" air cavity (5\" total) wrapping East Jamb @ WP #10", mat=MAT_BRICK, thick_in=4.0)
 
+    # 3/A6: Obtuse Angle Jamb East of WP #9 @ H-Pier D Right Flange (origin (0,0) = hp_d[5] NE corner)
     tb3 = TraceBuilder("a6d3", "3/A6")
-    tb3.wall_poly("conc-core", rect_poly(0.0, 0.0, 0.75, 0.95), "Level 2 notched concrete jamb core @ WP #9", mat=MAT_CONC, thick_in=9.0)
-    tb3.wall_poly("brick-west", rect_poly(-0.48, -0.05, -0.06, 1.15), "Obtuse-angle saw-cut brick outer course", mat=MAT_BRICK, thick_in=5.0)
-    tb3.wall_poly("brick-top", rect_poly(-0.48, 0.98, 0.75, 1.38), "Obtuse-angle brick jamb face", mat=MAT_BRICK, thick_in=4.8)
+    hp_d = get_h_pier_polygons_ft(level=3)[2]
+    orig3 = hp_d[5]
+    dx_d, dy_d = hp_d[6][0] - hp_d[5][0], hp_d[6][1] - hp_d[5][1]
+    Ld = math.hypot(dx_d, dy_d)
+    ux_d, uy_d = dx_d / Ld, dy_d / Ld
+    wnx3, wny3 = uy_d, -ux_d
+    p3_ne = (0.0, 0.0)
+    p3_nw = (hp_d[4][0] - orig3[0], hp_d[4][1] - orig3[1])
+    p3_se = (1.05 * ux_d, 1.05 * uy_d)
+    p3_sw = (p3_nw[0] + 1.05 * ux_d, p3_nw[1] + 1.05 * uy_d)
+    conc_3 = _pts_r([p3_nw, p3_ne, p3_se, p3_sw])
+    w3_in = ((p3_nw[0] + cav * wnx3, p3_nw[1] + cav * wny3), (p3_sw[0] + cav * wnx3, p3_sw[1] + cav * wny3))
+    w3_out = (
+        (p3_nw[0] + (cav + t_b) * wnx3, p3_nw[1] + (cav + t_b) * wny3),
+        (p3_sw[0] + (cav + t_b) * wnx3, p3_sw[1] + (cav + t_b) * wny3),
+    )
+    n3_in = ((p3_nw[0] + cav * bnx4, p3_nw[1] + cav * bny4), (p3_ne[0] + cav * bnx4, p3_ne[1] + cav * bny4))
+    n3_out = (
+        (p3_nw[0] + (cav + t_b) * bnx4, p3_nw[1] + (cav + t_b) * bny4),
+        (p3_ne[0] + (cav + t_b) * bnx4, p3_ne[1] + (cav + t_b) * bny4),
+    )
+    brick_3 = _pts_r(
+        [
+            _line_intersect_2d(*w3_out, p3_sw, p3_se),
+            _line_intersect_2d(*w3_in, p3_sw, p3_se),
+            _line_intersect_2d(*w3_in, *n3_in),
+            _line_intersect_2d(*n3_in, p3_ne, p3_se),
+            _line_intersect_2d(*n3_out, p3_ne, p3_se),
+            _line_intersect_2d(*w3_out, *n3_out),
+        ]
+    )
+    tb3.wall_poly("conc-core", conc_3, "8\" poured concrete obtuse jamb core @ H-Pier D Right Flange (East of WP #9)", mat=MAT_CONC, thick_in=8.0)
+    tb3.wall_poly("brick-veneer", brick_3, "4\" mitered obtuse-angle brick veneer + 1\" air cavity (5\" total) @ H-Pier D", mat=MAT_BRICK, thick_in=4.0)
 
     record["primitives"] = tb.items + tb1.items + tb2.items + tb3.items
 
