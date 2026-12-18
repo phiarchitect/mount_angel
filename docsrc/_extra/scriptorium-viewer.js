@@ -1182,8 +1182,8 @@
         state.wfDraft = { ...initWfDraft(targetDet), _forKey: `${sheet.sheet_id}:${targetDet.detail_id}` };
       }
       const d3dUrl = targetDet.has_3d_placement
-        ? `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${targetDet.detail_id}`)}`
-        : "library-3d.html?details=all";
+        ? `scriptorium-3d.html?artifact=${encodeURIComponent(`${sheet.sheet_id}:${targetDet.detail_id}`)}`
+        : "scriptorium-3d.html";
 
       const card = document.createElement("div");
       card.className = "sv-card";
@@ -1192,9 +1192,9 @@
           <span class="sv-card-id">${sheet.sheet_id}:${targetDet.detail_id}</span>
           <span class="sv-tag ${targetDet.has_3d_placement ? "sv-tag-3d" : ""}">${targetDet.has_3d_placement ? "Placed in 3D" : "Unplaced"}</span>
         </div>
-        <div class="sv-card-meta">${targetDet.world_frame ? (targetDet.world_frame.placement_note || "") : "Configure a world_frame datum in architectural feet below to place this detail in 3D space."}</div>
+        <div class="sv-card-meta">${targetDet.world_frame ? (targetDet.world_frame.placement_note || "") : "Configure a world_frame datum in architectural feet below to place this artifact in 3D space."}</div>
         <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-          <a href="${d3dUrl}" class="sv-btn sv-btn-accent">${targetDet.has_3d_placement ? "Inspect Detail in 3D Model ↗" : "Browse All 3D Details ↗"}</a>
+          <a href="${d3dUrl}" class="sv-btn sv-btn-accent">${targetDet.has_3d_placement ? "Inspect in 3D Artifacts ↗" : "Browse 3D Artifacts ↗"}</a>
         </div>
       `;
       sBox.appendChild(card);
@@ -1438,16 +1438,16 @@
     const det = getActiveDetail(sheet);
     const open3d = document.getElementById("openIn3dBtn");
     if (det && det.has_3d_placement) {
-      open3d.href = `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${det.detail_id}`)}`;
-      open3d.innerHTML = `&#9670; Place ${det.detail_id} in 3D &#8599;`;
+      open3d.href = `scriptorium-3d.html?artifact=${encodeURIComponent(`${sheet.sheet_id}:${det.detail_id}`)}`;
+      open3d.innerHTML = `&#9670; ${det.detail_id} in 3D Artifacts &#8599;`;
     } else {
       const firstPlaced = (sheet.details || []).find((d) => d.has_3d_placement);
       if (firstPlaced) {
-        open3d.href = `library-3d.html?detail=${encodeURIComponent(`${sheet.sheet_id}:${firstPlaced.detail_id}`)}`;
-        open3d.innerHTML = `&#9670; Open ${firstPlaced.detail_id} in 3D &#8599;`;
+        open3d.href = `scriptorium-3d.html?artifact=${encodeURIComponent(`${sheet.sheet_id}:${firstPlaced.detail_id}`)}`;
+        open3d.innerHTML = `&#9670; ${firstPlaced.detail_id} in 3D Artifacts &#8599;`;
       } else {
-        open3d.href = "library-3d.html?details=all";
-        open3d.innerHTML = "&#9670; Browse 3D Details &#8599;";
+        open3d.href = "scriptorium-3d.html";
+        open3d.innerHTML = "&#9670; Open 3D Artifacts &#8599;";
       }
     }
 

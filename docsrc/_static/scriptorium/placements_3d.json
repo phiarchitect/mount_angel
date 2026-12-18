@@ -1,6 +1,290 @@
 {
   "schema_version": "1.0",
   "placement_count": 56,
+  "material_styles": {
+    "concrete_board_formed": {
+      "stroke": "#1d4ed8",
+      "fill": "#3b82f6",
+      "label": "Concrete"
+    },
+    "brick_fired_clay": {
+      "stroke": "#b45309",
+      "fill": "#f59e0b",
+      "label": "Brick"
+    },
+    "steel_a36": {
+      "stroke": "#be123c",
+      "fill": "#fb7185",
+      "label": "Steel/Metal"
+    },
+    "timber_douglas_fir": {
+      "stroke": "#78350f",
+      "fill": "#d97706",
+      "label": "Timber"
+    },
+    "clt_plywood_laminated": {
+      "stroke": "#a16207",
+      "fill": "#facc15",
+      "label": "Wood/Plywood"
+    },
+    "insulation_xps_rigid": {
+      "stroke": "#c026d3",
+      "fill": "#e879f9",
+      "label": "Insulation"
+    },
+    "glass_architectural": {
+      "stroke": "#0284c7",
+      "fill": "#38bdf8",
+      "label": "Glass"
+    },
+    "stone_oregon_basalt": {
+      "stroke": "#334155",
+      "fill": "#64748b",
+      "label": "Basalt/Gravel"
+    }
+  },
+  "scaffold": {
+    "z_min_m": -13.8684,
+    "z_max_m": 6.4008,
+    "working_points": [
+      {
+        "id": "WP1",
+        "label": "WP #1",
+        "xy_m": [
+          19.0246,
+          -18.5928
+        ]
+      },
+      {
+        "id": "WP2",
+        "label": "WP #2",
+        "xy_m": [
+          0.8636,
+          -1.6002
+        ]
+      },
+      {
+        "id": "WP3",
+        "label": "WP #3",
+        "xy_m": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "WP3A",
+        "label": "WP #3A",
+        "xy_m": [
+          0.4915,
+          1.032
+        ]
+      },
+      {
+        "id": "WP4",
+        "label": "WP #4",
+        "xy_m": [
+          -27.1399,
+          4.21
+        ]
+      },
+      {
+        "id": "WP5",
+        "label": "WP #5",
+        "xy_m": [
+          -19.3802,
+          18.0848
+        ]
+      },
+      {
+        "id": "WP6",
+        "label": "WP #6",
+        "xy_m": [
+          -4.4958,
+          27.2542
+        ]
+      },
+      {
+        "id": "WP7",
+        "label": "WP #7",
+        "xy_m": [
+          -4.4271,
+          26.8376
+        ]
+      },
+      {
+        "id": "WP8",
+        "label": "WP #8",
+        "xy_m": [
+          12.9794,
+          27.2542
+        ]
+      },
+      {
+        "id": "WP9",
+        "label": "WP #9",
+        "xy_m": [
+          12.7978,
+          26.873
+        ]
+      },
+      {
+        "id": "WP10",
+        "label": "WP #10",
+        "xy_m": [
+          29.3624,
+          22.5552
+        ]
+      }
+    ],
+    "rays": [
+      {
+        "label": "Ray A",
+        "p0_m": [
+          0.8636,
+          -1.6002
+        ],
+        "p1_m": [
+          -31.3181,
+          5.077
+        ]
+      },
+      {
+        "label": "Ray B",
+        "p0_m": [
+          0.0,
+          0.0
+        ],
+        "p1_m": [
+          -22.5,
+          20.9961
+        ]
+      },
+      {
+        "label": "Ray C",
+        "p0_m": [
+          0.0,
+          0.0
+        ],
+        "p1_m": [
+          -5.1903,
+          31.4645
+        ]
+      },
+      {
+        "label": "Ray D",
+        "p0_m": [
+          0.0,
+          0.0
+        ],
+        "p1_m": [
+          14.8142,
+          31.1068
+        ]
+      },
+      {
+        "label": "Ray E",
+        "p0_m": [
+          0.8636,
+          -1.6002
+        ],
+        "p1_m": [
+          32.6176,
+          25.3143
+        ]
+      }
+    ],
+    "grids": [
+      {
+        "label": "Grid 6",
+        "y_ft": 0.0,
+        "y_m": 0.0,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      },
+      {
+        "label": "Grid 5",
+        "y_ft": -8.8333,
+        "y_m": -2.6924,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      },
+      {
+        "label": "Grid 4",
+        "y_ft": -21.5,
+        "y_m": -6.5532,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      },
+      {
+        "label": "Grid 3",
+        "y_ft": -29.0,
+        "y_m": -8.8392,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      },
+      {
+        "label": "Grid 2",
+        "y_ft": -51.6667,
+        "y_m": -15.748,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      },
+      {
+        "label": "Grid 1",
+        "y_ft": -61.0,
+        "y_m": -18.5928,
+        "x0_m": -41.148,
+        "x1_m": 21.336
+      }
+    ],
+    "datums": [
+      {
+        "label": "Footing (-44'-0\")",
+        "z_ft": -44.0,
+        "z_m": -13.4112
+      },
+      {
+        "label": "Level 1 (-28'-6\")",
+        "z_ft": -28.5,
+        "z_m": -8.6868
+      },
+      {
+        "label": "L1 RCP (-15'-6\")",
+        "z_ft": -15.5,
+        "z_m": -4.7244
+      },
+      {
+        "label": "Level 2 (-14'-0\")",
+        "z_ft": -14.0,
+        "z_m": -4.2672
+      },
+      {
+        "label": "L2 RCP (-2'-6\")",
+        "z_ft": -2.5,
+        "z_m": -0.762
+      },
+      {
+        "label": "Level 3 (0'-0\")",
+        "z_ft": 0.0,
+        "z_m": 0.0
+      },
+      {
+        "label": "L3 RCP (+11'-4\")",
+        "z_ft": 11.3333,
+        "z_m": 3.4544
+      },
+      {
+        "label": "Roof Steel (+15'-3\")",
+        "z_ft": 15.2813,
+        "z_m": 4.6577
+      },
+      {
+        "label": "Roof Parapet (+16'-7\")",
+        "z_ft": 16.583333333333332,
+        "z_m": 5.0546
+      }
+    ]
+  },
   "placements": [
     {
       "sheet_id": "02-a2",
@@ -368,7 +652,31 @@
         }
       ],
       "key": "02-a2:PLAN/A2",
-      "crop_url": "_static/scriptorium/details/02-a2/plan_a2_crop.png"
+      "crop_url": "_static/scriptorium/details/02-a2/plan_a2_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A2-PLAN-001",
+          "category": "dimension",
+          "subject": "New Library Building East-West Footprint Width at Site Scale",
+          "raw_ink_text": "NEW LIBRARY BUILDING (191'-10\" overall width)",
+          "nominal_value": 191.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A2-PLAN-002",
+          "category": "cross_reference",
+          "subject": "Adjacent Existing Monastery & Seminary Buildings",
+          "raw_ink_text": "MINOR SEMINARY EXISTING BUILDING / MAJOR SEMINARY EXISTING BUILDING / EXISTING ROAD",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        }
+      ]
     },
     {
       "sheet_id": "03-a3",
@@ -4085,7 +4393,51 @@
         }
       ],
       "key": "03-a3:PLAN/A3",
-      "crop_url": "_static/scriptorium/details/03-a3/plan_a3_crop.png"
+      "crop_url": "_static/scriptorium/details/03-a3/plan_a3_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A3-PLAN-001",
+          "category": "elevation",
+          "subject": "Level 1 Finished Floor Datum",
+          "raw_ink_text": "FL. ELEV. +100'-0\" (28'-6\" below Level 3)",
+          "nominal_value": 100.0,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A3-PLAN-002",
+          "category": "dimension",
+          "subject": "Survey Grid 6 to WP #10 East Prow Radial Y Extent",
+          "raw_ink_text": "74'-0\" (WP #3 to WP #10 Y-offset)",
+          "nominal_value": 74.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A3-PLAN-003",
+          "category": "dimension",
+          "subject": "Fan North Extent WP #3 to WP #6 / WP #8",
+          "raw_ink_text": "89'-5\" (WP #3 to WP #6 & WP #8 Y-coordinate)",
+          "nominal_value": 89.4167,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A3-PLAN-004",
+          "category": "material_layer",
+          "subject": "5-Sided Level 1 Concrete Retaining Core & Blind Area",
+          "raw_ink_text": "ELECTRICAL EQUIP. RM 109 / CLASSROOM 112 / CRAWL SPACE SOUTH OF CORE",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "04-a4",
@@ -12381,7 +12733,71 @@
         }
       ],
       "key": "04-a4:PLAN/A4",
-      "crop_url": "_static/scriptorium/details/04-a4/plan_a4_crop.png"
+      "crop_url": "_static/scriptorium/details/04-a4/plan_a4_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A4-PLAN-001",
+          "category": "elevation",
+          "subject": "Level Two Finished Floor Datum",
+          "raw_ink_text": "FLOOR ELEV. +114'-6\" (14'-0\" below Level 3)",
+          "nominal_value": 114.5,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A4-PLAN-002",
+          "category": "radius",
+          "subject": "Level 2 Curved Reading Well Outer Wall Radius",
+          "raw_ink_text": "R = 31'-10\" (from WP #3A)",
+          "nominal_value": 31.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A4-PLAN-003",
+          "category": "radius",
+          "subject": "Level 2 / Mezzanine Inner Curved Wall Radius",
+          "raw_ink_text": "R = 22'-0\" (from WP #3A)",
+          "nominal_value": 22.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A4-PLAN-004",
+          "category": "dimension",
+          "subject": "Total East-West Building Width on Level Two",
+          "raw_ink_text": "191'-10\" (West Wing Receiving -129'-5\" to +62'-5\" E)",
+          "nominal_value": 191.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "brick_fired_clay"
+        },
+        {
+          "fact_id": "F-A4-PLAN-005",
+          "category": "schedule_entry",
+          "subject": "Level 2 Enclosed Perimeter Study Cubicles & Special Rooms",
+          "raw_ink_text": "ROOMS 225-244 ENCLOSED STUDY CARRELS / VERTICAL FILE 220 (Built as Rare Books) / SEMINAR 214 / BENEDICTINA 216",
+          "nominal_value": 20,
+          "unit": "cubicles",
+          "verification": "verified_ink",
+          "fabrica_material_id": "timber_douglas_fir"
+        },
+        {
+          "fact_id": "F-A4-PLAN-006",
+          "category": "structural_member",
+          "subject": "Level 2 Solid-Faced Perimeter H-Column Chase Closure",
+          "raw_ink_text": "PERIMETER H-PIERS B, C, D WITH INNER FLUSH CHASE WALL ALIGNED TO CARREL CORRIDOR",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "05-a5",
@@ -23411,7 +23827,91 @@
         }
       ],
       "key": "05-a5:PLAN/A5",
-      "crop_url": "_static/scriptorium/details/05-a5/plan_a5_crop.png"
+      "crop_url": "_static/scriptorium/details/05-a5/plan_a5_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A5-PLAN-001",
+          "category": "elevation",
+          "subject": "Level 3 Finished Floor Datum",
+          "raw_ink_text": "FL. ELEV. +128'-6\"",
+          "nominal_value": 128.5,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A5-PLAN-002",
+          "category": "dimension",
+          "subject": "Total East-West Building Footprint Span",
+          "raw_ink_text": "191'-10\" (129'-5\" W to +62'-5\" E of WP #3)",
+          "nominal_value": 191.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "brick_fired_clay"
+        },
+        {
+          "fact_id": "F-A5-PLAN-003",
+          "category": "dimension",
+          "subject": "South Wing Grid 6 to Grid 1 Depth",
+          "raw_ink_text": "61'-0\" (Grid 6 to Grid 1)",
+          "nominal_value": 61.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A5-PLAN-004",
+          "category": "radius",
+          "subject": "Reading Well Structural Column Ring Radius",
+          "raw_ink_text": "R = 32'-0\" (from WP #3A)",
+          "nominal_value": 32.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A5-PLAN-005",
+          "category": "radius",
+          "subject": "Level 3 Double-Height Well Opening Radius",
+          "raw_ink_text": "R = 44'-0\" (Well opening parapet)",
+          "nominal_value": 44.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A5-PLAN-006",
+          "category": "dimension",
+          "subject": "WP #3 to WP #3A Offset along Ray D",
+          "raw_ink_text": "3'-9\" along Ray D from WP #3",
+          "nominal_value": 3.75,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        },
+        {
+          "fact_id": "F-A5-PLAN-007",
+          "category": "material_layer",
+          "subject": "North Fan & South Wing Exterior Brick Walls",
+          "raw_ink_text": "FACE BRICK CAVITY WALL",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "brick_fired_clay"
+        },
+        {
+          "fact_id": "F-A5-PLAN-008",
+          "category": "material_layer",
+          "subject": "Lobby & North Clerestory Curtain Glazing",
+          "raw_ink_text": "ALUM. WINDOW WALL / CLERESTORY GLAZING",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "glass_architectural"
+        }
+      ]
     },
     {
       "sheet_id": "06-a6",
@@ -27162,7 +27662,51 @@
         }
       ],
       "key": "06-a6:PLAN/A6",
-      "crop_url": "_static/scriptorium/details/06-a6/plan_a6_crop.png"
+      "crop_url": "_static/scriptorium/details/06-a6/plan_a6_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A6-PLAN-001",
+          "category": "dimension",
+          "subject": "North Inner Bay Chord Width between Ray C (WP #6) and Ray D (WP #8)",
+          "raw_ink_text": "57'-4\" (between WP #6 -14'-9\" and WP #8 +42'-7\" at Y = +89'-5\")",
+          "nominal_value": 57.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A6-PLAN-002",
+          "category": "dimension",
+          "subject": "Paired Column Center-to-Center Spacing Straddling Rays B, C, D",
+          "raw_ink_text": "5'-0\" C/C (2'-6\" + 2'-6\" straddling radial axes)",
+          "nominal_value": 5.0,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A6-PLAN-003",
+          "category": "structural_member",
+          "subject": "Fan Interior Column Diameter Progression Across Levels 1-3",
+          "raw_ink_text": "18\" DIA ON LEVEL 3 / 18\" DIA ON LEVEL 2 / 24\" DIA ON LEVEL 1 (outer); 16\" DIA ON BOTH LEVELS 2 & 3 (well ring)",
+          "nominal_value": 18.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A6-PLAN-004",
+          "category": "dimension",
+          "subject": "Double Working Point Step Offset (WP #6 -> WP #7 & WP #8 -> WP #9)",
+          "raw_ink_text": "1'-4 5/8\" inward along Rays C and D",
+          "nominal_value": 1.3854,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "06-a6",
@@ -27338,7 +27882,21 @@
         }
       ],
       "key": "06-a6:1/A6",
-      "crop_url": "_static/scriptorium/details/06-a6/1_a6_crop.png"
+      "crop_url": "_static/scriptorium/details/06-a6/1_a6_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-A6-DET1-001",
+          "category": "material_layer",
+          "subject": "West Brick Jamb Saw-Cut Wedge & Anchor Plate",
+          "raw_ink_text": "ALTERNATING BRICK COURSER JOINTS SHOWN DOTTED / WIRE-CUT OR SAW BRICKS TO CONFORM TO ANGLE / DOVETAIL ANCHOR SLOTS",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "brick_fired_clay"
+        }
+      ]
     },
     {
       "sheet_id": "06-a6",
@@ -27514,7 +28072,10 @@
         }
       ],
       "key": "06-a6:2/A6",
-      "crop_url": "_static/scriptorium/details/06-a6/2_a6_crop.png"
+      "crop_url": "_static/scriptorium/details/06-a6/2_a6_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "06-a6",
@@ -27690,7 +28251,21 @@
         }
       ],
       "key": "06-a6:3/A6",
-      "crop_url": "_static/scriptorium/details/06-a6/3_a6_crop.png"
+      "crop_url": "_static/scriptorium/details/06-a6/3_a6_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-A6-DET3-001",
+          "category": "material_layer",
+          "subject": "H-Pier Masonry-to-Concrete Level 2/3 Jamb Transition",
+          "raw_ink_text": "AT LEVEL 2 ROUGH CONCRETE TO FOREGOING JAMB (obtuse angle)",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "07-a7",
@@ -31376,7 +31951,51 @@
         }
       ],
       "key": "07-a7:PLAN/A7",
-      "crop_url": "_static/scriptorium/details/07-a7/plan_a7_crop.png"
+      "crop_url": "_static/scriptorium/details/07-a7/plan_a7_crop.png",
+      "view_type": "plan",
+      "category": "plans",
+      "facts": [
+        {
+          "fact_id": "F-A7-PLAN-001",
+          "category": "radius",
+          "subject": "North Daylight Monitor Copper Ridge Peak Radius",
+          "raw_ink_text": "R = 34'-9\" (from WP #3A)",
+          "nominal_value": 34.75,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A7-PLAN-002",
+          "category": "radius",
+          "subject": "Daylight Monitor Lower Back Copper Curb Radius",
+          "raw_ink_text": "R = 24'-2\" (from WP #3A)",
+          "nominal_value": 24.1667,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A7-PLAN-003",
+          "category": "radius",
+          "subject": "Daylight Monitor Outer Sloped Curb Toe Radius",
+          "raw_ink_text": "R = 38'-1 1/2\" (from WP #3A)",
+          "nominal_value": 38.125,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A7-PLAN-004",
+          "category": "schedule_entry",
+          "subject": "South Wing & Core Conical Roof Dome Skylights Count",
+          "raw_ink_text": "14 CIRCULAR CONICAL SKYLIGHT DOMES (including triple cluster at Control Desk & linear corridor lights)",
+          "nominal_value": 14,
+          "unit": "units",
+          "verification": "verified_ink",
+          "fabrica_material_id": "glass_architectural"
+        }
+      ]
     },
     {
       "sheet_id": "08-a8",
@@ -33814,7 +34433,51 @@
         }
       ],
       "key": "08-a8:PLAN/A8",
-      "crop_url": "_static/scriptorium/details/08-a8/plan_a8_crop.png"
+      "crop_url": "_static/scriptorium/details/08-a8/plan_a8_crop.png",
+      "view_type": "rcp",
+      "category": "rcps",
+      "facts": [
+        {
+          "fact_id": "F-A8-RCP-001",
+          "category": "dimension",
+          "subject": "Level 1 Fan Radial Depth WP #3 to WP #6",
+          "raw_ink_text": "89'-5\" N (WP #3 to outer plaster soffit along Ray C)",
+          "nominal_value": 89.4167,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A8-RCP-002",
+          "category": "structural_member",
+          "subject": "Level 1 Stack Room Lighting & Slab Soffit Fixtures",
+          "raw_ink_text": "CONTINUOUS RADIAL LINEAR STACK AISLE FLUORESCENT STRIPS / TYP. HEAT DETECTOR / TYP. DIFFUSER",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A8-RCP-003",
+          "category": "material_layer",
+          "subject": "Level 1 Perimeter & Retaining Core Plaster Ceiling Soffits",
+          "raw_ink_text": "PLASTER SOFFIT TYP. AROUND CORE ROOMS & PERIMETER / EXPOSED CONCRETE RIB SOFFIT",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A8-RCP-004",
+          "category": "cross_reference",
+          "subject": "Continuous Concrete Beam / Piping Penetration Note at Core",
+          "raw_ink_text": "PLUMBING & DUCTWORK SOFFITS OVER JAN., WOMEN, MEN, STAIR #4 & BOOKBINDING CORRIDOR",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        }
+      ]
     },
     {
       "sheet_id": "09-a9",
@@ -36613,7 +37276,41 @@
         }
       ],
       "key": "09-a9:PLAN/A9",
-      "crop_url": "_static/scriptorium/details/09-a9/plan_a9_crop.png"
+      "crop_url": "_static/scriptorium/details/09-a9/plan_a9_crop.png",
+      "view_type": "rcp",
+      "category": "rcps",
+      "facts": [
+        {
+          "fact_id": "F-A9-RCP-001",
+          "category": "radius",
+          "subject": "Level 2 Ceiling Well Edge Opening Radius (Open to Level 3)",
+          "raw_ink_text": "OPEN TO FLOOR ABOVE (R = 44'-0\" curved parapet beam soffit)",
+          "nominal_value": 44.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A9-RCP-002",
+          "category": "structural_member",
+          "subject": "Level 2 Carrel Round Drum Ceiling Fixtures & Corridor Diffusers",
+          "raw_ink_text": "SURFACE ROUND CEILING DRUM LIGHTS IN EVERY PERIMETER STUDY CARREL + CONCENTRIC CORRIDOR ROUND LIGHTS",
+          "nominal_value": 20,
+          "unit": "cubicles",
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        },
+        {
+          "fact_id": "F-A9-RCP-003",
+          "category": "cross_reference",
+          "subject": "Level 2 Receiving, Seminar 214 & Benedictina 216 Lighting",
+          "raw_ink_text": "LINEAR FLUORESCENT TROFFERS IN RECEIVING, STORAGE, BENEDICTINA 216, SEMINAR 214 & VERTICAL FILE 220",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        }
+      ]
     },
     {
       "sheet_id": "10-a10",
@@ -41080,7 +41777,41 @@
         }
       ],
       "key": "10-a10:PLAN/A10",
-      "crop_url": "_static/scriptorium/details/10-a10/plan_a10_crop.png"
+      "crop_url": "_static/scriptorium/details/10-a10/plan_a10_crop.png",
+      "view_type": "rcp",
+      "category": "rcps",
+      "facts": [
+        {
+          "fact_id": "F-A10-RCP-001",
+          "category": "elevation",
+          "subject": "Level 3 Fan Room Flat Plaster Ceiling Datum",
+          "raw_ink_text": "CEILING ELEV. +139'-10\" (+11'-4\" above Level 3 Floor)",
+          "nominal_value": 139.8333,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": null
+        },
+        {
+          "fact_id": "F-A10-DET12-001",
+          "category": "radius",
+          "subject": "Control Desk Slatted Wood Drum Outer Radius Centered on WP #3",
+          "raw_ink_text": "RADIUS TO WP #3 = 22'-0\" (per Det. 12 callout)",
+          "nominal_value": 22.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "timber_douglas_fir"
+        },
+        {
+          "fact_id": "F-A10-RCP-002",
+          "category": "dimension",
+          "subject": "Daylight Scoop Ceiling Opening Radial Width (R=28'-10\" to R=41'-2\")",
+          "raw_ink_text": "12'-4\" SKYLIGHT OPENING AT CEILING PLANE",
+          "nominal_value": 12.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": null
+        }
+      ]
     },
     {
       "sheet_id": "13-a13",
@@ -41272,7 +42003,31 @@
         }
       ],
       "key": "13-a13:SEC_BB/A13",
-      "crop_url": "_static/scriptorium/details/13-a13/sec_bb_a13_crop.png"
+      "crop_url": "_static/scriptorium/details/13-a13/sec_bb_a13_crop.png",
+      "view_type": "section",
+      "category": "sections",
+      "facts": [
+        {
+          "fact_id": "F-A13-BB-001",
+          "category": "dimension",
+          "subject": "Transverse East-West Building Width in Section B-B",
+          "raw_ink_text": "191'-10\" (Rare Book Vault East Wall +62'-5\" to West Wing -129'-5\")",
+          "nominal_value": 191.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A13-BB-002",
+          "category": "elevation",
+          "subject": "South Entry Lobby & Upper Wing Finished Floor Datum",
+          "raw_ink_text": "UPPER LEVEL (LOBBY / VAULT / CORRIDOR) EL. +129'-10\" (+1'-4\" above Level 3 Fan Room)",
+          "nominal_value": 1.3333,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "13-a13",
@@ -41510,7 +42265,51 @@
         }
       ],
       "key": "13-a13:SEC_AA/A13",
-      "crop_url": "_static/scriptorium/details/13-a13/sec_aa_a13_crop.png"
+      "crop_url": "_static/scriptorium/details/13-a13/sec_aa_a13_crop.png",
+      "view_type": "section",
+      "category": "sections",
+      "facts": [
+        {
+          "fact_id": "F-A13-AA-001",
+          "category": "dimension",
+          "subject": "Vertical Structural Drop from Level 3 to Level 1 Slab",
+          "raw_ink_text": "28'-6\" (LEVEL #3 EL. +128'-6\" TO LEVEL #1 EL. +100'-0\")",
+          "nominal_value": 28.5,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A13-AA-002",
+          "category": "elevation",
+          "subject": "Daylight Scoop Ridge Height Above Level 3 Finished Floor",
+          "raw_ink_text": "20'-3\" ABOVE LEVEL 3 (EL. +148'-9\" TOP OF COPPER FLASHING)",
+          "nominal_value": 20.25,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A13-AA-003",
+          "category": "dimension",
+          "subject": "Semicircular Reading Mezzanine Drop Below Level 3 Datum",
+          "raw_ink_text": "5'-4\" DROP TO READING LEVEL EL. +123'-2\" (10R down from L3)",
+          "nominal_value": 5.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A13-AA-004",
+          "category": "elevation",
+          "subject": "Fan Reading Room Ceiling Plenum Soffit Datum",
+          "raw_ink_text": "EL. +139'-10\" PLASTER CEILING SOFFIT (+11'-4\" above L3 below 3'-11 3/4\" 24WF68 roof plenum)",
+          "nominal_value": 11.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": null
+        }
+      ]
     },
     {
       "sheet_id": "18-a18",
@@ -41681,7 +42480,91 @@
         }
       ],
       "key": "18-a18:4/A18",
-      "crop_url": "_static/scriptorium/details/18-a18/4_a18_crop.png"
+      "crop_url": "_static/scriptorium/details/18-a18/4_a18_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A18-4-001",
+          "category": "dimension",
+          "subject": "Daylight Scoop Ceiling Opening Width",
+          "raw_ink_text": "12'-4\" (R=28'-10\" to R=41'-2\" from WP #3A)",
+          "nominal_value": 12.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": null
+        },
+        {
+          "fact_id": "F-A18-4-002",
+          "category": "radius",
+          "subject": "Concave Daylight Reflector Vault Radius",
+          "raw_ink_text": "RADIUS = 7'-4\"",
+          "nominal_value": 7.3333,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A18-4-003",
+          "category": "dimension",
+          "subject": "Scoop Copper Back-Slope Horizontal Run",
+          "raw_ink_text": "10'-7\"",
+          "nominal_value": 10.5833,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A18-4-004",
+          "category": "dimension",
+          "subject": "Scoop North Glazing Slope Horizontal Run",
+          "raw_ink_text": "6'-5\"",
+          "nominal_value": 6.4167,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "glass_architectural"
+        },
+        {
+          "fact_id": "F-A18-4-005",
+          "category": "elevation",
+          "subject": "Fan Reading Room Plaster Ceiling Datum",
+          "raw_ink_text": "PLASTER CEILING EL. 139'-10\" (+11'-4\")",
+          "nominal_value": 11.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A18-4-006",
+          "category": "elevation",
+          "subject": "Daylight Scoop Steel Ridge Underside Height",
+          "raw_ink_text": "BOTT. OF L4x3 (+8'-4\" above ceiling = EL. 148'-2\")",
+          "nominal_value": 19.6667,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A18-4-007",
+          "category": "material_layer",
+          "subject": "Curved Scoop Roof Assembly Stack",
+          "raw_ink_text": "16 OZ. COPPER ROOFING / 2 LAYERS 15# ASPHALT FELT / 5\" LT. WT. CONC. FILL / 1-1/2\" STEEL DECK",
+          "nominal_value": 5.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-A18-4-008",
+          "category": "cross_reference",
+          "subject": "Scoop Truss Structural Steel Framing Reference",
+          "raw_ink_text": "SEE STRUCT. DWGS FOR FRAMING STEEL",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -41923,7 +42806,21 @@
         }
       ],
       "key": "21-a21:1/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/1_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/1_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D01-001",
+          "category": "material_layer",
+          "subject": "Detail 1/A21 Assembly: HEAD - READING ROOM NORTH WALL, LEVEL #3",
+          "raw_ink_text": "1/A21 (3\" = 1'-0\"): HEAD - READING ROOM NORTH WALL, LEVEL #3 [5 assembly zones]",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -42198,7 +43095,31 @@
         }
       ],
       "key": "21-a21:4/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/4_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/4_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D04-001",
+          "category": "material_layer",
+          "subject": "Detail 4/A21 Assembly: SILL - READING ROOM NORTH WALL, LEVEL #3",
+          "raw_ink_text": "4/A21 (3\" = 1'-0\"): SILL - READING ROOM NORTH WALL, LEVEL #3 [6 assembly zones]",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-A21-NUM-002",
+          "category": "dimension",
+          "subject": "Laminated Wood Stool Depth at North Reading Room Sill",
+          "raw_ink_text": "4/A21: LAMINATED PLASTIC ON 5/8\" WOOD STOOL OVER 8\" CONC. CURB (15\" TOTAL SILL DEPTH)",
+          "nominal_value": 1.25,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "clt_plywood_laminated"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -42473,7 +43394,21 @@
         }
       ],
       "key": "21-a21:5/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/5_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/5_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D05-001",
+          "category": "material_layer",
+          "subject": "Detail 5/A21 Assembly: HEAD - READING ROOM / CARREL WALL, LEVEL #3",
+          "raw_ink_text": "5/A21 (3\" = 1'-0\"): HEAD - READING ROOM / CARREL WALL, LEVEL #3 [6 assembly zones]",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -42682,7 +43617,21 @@
         }
       ],
       "key": "21-a21:15/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/15_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/15_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D15-001",
+          "category": "material_layer",
+          "subject": "Detail 15/A21 Assembly: HEAD - LOBBY SOUTH WALL",
+          "raw_ink_text": "15/A21 (3\" = 1'-0\"): HEAD - LOBBY SOUTH WALL [4 assembly zones]",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -42891,7 +43840,21 @@
         }
       ],
       "key": "21-a21:20/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/20_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/20_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D20-001",
+          "category": "material_layer",
+          "subject": "Detail 20/A21 Assembly: SILL CURB - LOBBY SOUTH WALL",
+          "raw_ink_text": "20/A21 (3\" = 1'-0\"): SILL CURB - LOBBY SOUTH WALL [4 assembly zones]",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "21-a21",
@@ -43063,7 +44026,21 @@
         }
       ],
       "key": "21-a21:27/A21",
-      "crop_url": "_static/scriptorium/details/21-a21/27_a21_crop.png"
+      "crop_url": "_static/scriptorium/details/21-a21/27_a21_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-A21-D27-001",
+          "category": "dimension",
+          "subject": "Detail 27/A21 Assembly: HEAD DETAIL - LOBBY",
+          "raw_ink_text": "27/A21 (FULL SIZE): HEAD DETAIL - LOBBY [3 assembly zones]",
+          "nominal_value": 5.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "33-s2",
@@ -47387,7 +48364,51 @@
         }
       ],
       "key": "33-s2:PLAN/S2",
-      "crop_url": "_static/scriptorium/details/33-s2/plan_s2_crop.png"
+      "crop_url": "_static/scriptorium/details/33-s2/plan_s2_crop.png",
+      "view_type": "plan",
+      "category": "structural_plans",
+      "facts": [
+        {
+          "fact_id": "F-S2-PLAN-001",
+          "category": "elevation",
+          "subject": "Level 1 Slab-on-Grade Structural Datum",
+          "raw_ink_text": "5\" THK. CONC. SLAB ON GRADE (EL. +100'-0\" = TOP OF SLAB)",
+          "nominal_value": 100.0,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S2-PLAN-002",
+          "category": "dimension",
+          "subject": "Fan Radial Span WP #3 to WP #6",
+          "raw_ink_text": "89'-5\" N (WP #3 to outer perimeter caisson line)",
+          "nominal_value": 89.4167,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S2-PLAN-003",
+          "category": "structural_member",
+          "subject": "Downhill North Fan Belled Drilled Caissons System",
+          "raw_ink_text": "DRILLED BELLED CONCRETE CAISSONS C-1..C-32 (TOP EL. +96'-0\" TO +99'-0\") + CONTINUOUS GRADE BEAMS",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S2-PLAN-004",
+          "category": "material_layer",
+          "subject": "5-Sided Level 1 Cantilevered Retaining Core Wall & Slab",
+          "raw_ink_text": "5-SIDED CONCRETE RETAINING WALL WITH 4,000 PSI CLASS A CONCRETE & ELEVATOR PIT",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "34-s3",
@@ -51342,7 +52363,61 @@
         }
       ],
       "key": "34-s3:PLAN/S3",
-      "crop_url": "_static/scriptorium/details/34-s3/plan_s3_crop.png"
+      "crop_url": "_static/scriptorium/details/34-s3/plan_s3_crop.png",
+      "view_type": "plan",
+      "category": "structural_plans",
+      "facts": [
+        {
+          "fact_id": "F-S3-PLAN-001",
+          "category": "elevation",
+          "subject": "Level Two Structural Concrete Top-of-Slab Datum",
+          "raw_ink_text": "6-1/2\" THK. CONC. SLAB (150 PSF LIVE LOAD) / FLOOR EL. +114'-6\"",
+          "nominal_value": 114.5,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S3-PLAN-002",
+          "category": "dimension",
+          "subject": "Total East-West Structural Footprint Width",
+          "raw_ink_text": "191'-10\" (-129'-5\" W to +62'-5\" E)",
+          "nominal_value": 191.8333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S3-PLAN-003",
+          "category": "structural_member",
+          "subject": "Level 2 Monolithic Radial Concrete Beams & Tangential Girders",
+          "raw_ink_text": "GIRDERS G2.1-G2.9 & RADIAL T-BEAM RIBS BM 2.1-BM 2.40+ MONOLITHICALLY POURED WITH 6-1/2\" SLAB",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S3-PLAN-004",
+          "category": "structural_member",
+          "subject": "South Wing Grade Beams & Suspended Slab Over Crawl Space",
+          "raw_ink_text": "7\" THK. CONC. (SUSPENDED) SLAB OVER CRAWL SPACE BELOW / GRADE BEAMS & SPREAD FOOTINGS",
+          "nominal_value": 7.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S3-PLAN-005",
+          "category": "dimension",
+          "subject": "Mezzanine Reading Gallery Slab Thickness (R=22'-0\"..31'-10\")",
+          "raw_ink_text": "1'-0\" THK. CONC. MEZZANINE SLAB (EL. +123'-2\")",
+          "nominal_value": 1.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "35-s4",
@@ -56879,7 +57954,61 @@
         }
       ],
       "key": "35-s4:PLAN/S4",
-      "crop_url": "_static/scriptorium/details/35-s4/plan_s4_crop.png"
+      "crop_url": "_static/scriptorium/details/35-s4/plan_s4_crop.png",
+      "view_type": "plan",
+      "category": "structural_plans",
+      "facts": [
+        {
+          "fact_id": "F-S4-PLAN-001",
+          "category": "elevation",
+          "subject": "Level Three Main Fan Deck Datum",
+          "raw_ink_text": "6-1/2\" THK. CONC. SLAB (150 PSF) / FL. EL. +128'-6\"; SOUTH ENTRY & AUDITORIUM +129'-10\" / +128'-6\"",
+          "nominal_value": 128.5,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S4-PLAN-002",
+          "category": "dimension",
+          "subject": "Grid 6 to Grid 1 South Foundation Depth",
+          "raw_ink_text": "61'-0\" (Grid 6 to Grid 1 South Auditorium & Lobby line)",
+          "nominal_value": 61.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S4-PLAN-003",
+          "category": "radius",
+          "subject": "Level 3 Cantilevered Ring Beam & Well Opening Radius",
+          "raw_ink_text": "R = 44'-0\" (12\" THK. CONC. PARAPET CURB AROUND READING WELL)",
+          "nominal_value": 44.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S4-PLAN-004",
+          "category": "structural_member",
+          "subject": "Level 3 Radial Concrete Girders & Cantilevered Rib System",
+          "raw_ink_text": "GIRDERS G3.1-G3.12 + CANTILEVERED RADIAL BEAMS BM 3.1-BM 3.55+ WITH TANGENTIAL RING GIRDER",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S4-PLAN-005",
+          "category": "structural_member",
+          "subject": "South Entrance Wing & Auditorium Spread Footings F1-F22",
+          "raw_ink_text": "UPLIFT & GRAVITY SPREAD FOOTINGS UNDER SOUTH WING WALLS + 7\" CONC. SLAB OVER CRAWL SPACE",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "36-s5",
@@ -62533,7 +63662,51 @@
         }
       ],
       "key": "36-s5:PLAN/S5",
-      "crop_url": "_static/scriptorium/details/36-s5/plan_s5_crop.png"
+      "crop_url": "_static/scriptorium/details/36-s5/plan_s5_crop.png",
+      "view_type": "plan",
+      "category": "structural_plans",
+      "facts": [
+        {
+          "fact_id": "F-S5-PLAN-001",
+          "category": "elevation",
+          "subject": "Main Fan Roof Top-of-Steel Datum",
+          "raw_ink_text": "T.O. WF EL. +143'-9 3/8\" (main fan) / +144'-7 3/8\" (+10\" raised north eave 21WF96)",
+          "nominal_value": 143.7813,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-S5-PLAN-002",
+          "category": "structural_member",
+          "subject": "Radial Fan Primary Wide-Flange Steel Girders & Saddles",
+          "raw_ink_text": "24WF68 RADIAL GIRDERS BEARING ON 16WF36 TRANSFER SADDLES (PAIR_B/C/D) & H-COL GROUT POCKETS + 24WF68 INNER RING",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-S5-PLAN-003",
+          "category": "structural_member",
+          "subject": "Auditorium Clear-Span 21WF68 Steel Girders at 8'-0\" O.C.",
+          "raw_ink_text": "5 x 21WF68 @ 8'-0\" O.C. SPANNING ~39'-6\" COLUMN-FREE (T.O. WF EL. +146'-1\")",
+          "nominal_value": 5,
+          "unit": "girders",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-S5-PLAN-004",
+          "category": "dimension",
+          "subject": "North Skylight Ceiling Opening Width Between Concentric Steel Rings",
+          "raw_ink_text": "12'-4\" OPENING (R=28'-10\" to R=41'-2\" around WP #3A; 18WF50 Radial Headers)",
+          "nominal_value": 12.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "45-s14",
@@ -62672,7 +63845,10 @@
         }
       ],
       "key": "45-s14:A1/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/a1_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/a1_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -62815,7 +63991,10 @@
         }
       ],
       "key": "45-s14:A2/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/a2_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/a2_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -62958,7 +64137,10 @@
         }
       ],
       "key": "45-s14:A3/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/a3_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/a3_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -63111,7 +64293,10 @@
         }
       ],
       "key": "45-s14:A4/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/a4_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/a4_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -63333,7 +64518,10 @@
         }
       ],
       "key": "45-s14:B1/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/b1_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/b1_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -63579,7 +64767,10 @@
         }
       ],
       "key": "45-s14:B2/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/b2_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/b2_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -63825,7 +65016,10 @@
         }
       ],
       "key": "45-s14:B3/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/b3_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/b3_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -63978,7 +65172,10 @@
         }
       ],
       "key": "45-s14:B4/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/b4_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/b4_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -64200,7 +65397,10 @@
         }
       ],
       "key": "45-s14:C1/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/c1_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/c1_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -64446,7 +65646,10 @@
         }
       ],
       "key": "45-s14:C2/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/c2_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/c2_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -64692,7 +65895,21 @@
         }
       ],
       "key": "45-s14:C3/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/c3_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/c3_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-S14-L2H-001",
+          "category": "dimension",
+          "subject": "Level 2 H-Column Deeper Inner Leg & Solid Interior Chase Closure",
+          "raw_ink_text": "ROW 3 SECT. BETW. LEVEL 3 & LEVEL 2: INNER H-LEGS EXTEND ~8'-0\" DEEP WITH SOLID FLUSH INNER WALL AT CARREL CORRIDOR",
+          "nominal_value": 8.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "45-s14",
@@ -64845,7 +66062,21 @@
         }
       ],
       "key": "45-s14:C4/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/c4_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/c4_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-S14-L1H-001",
+          "category": "dimension",
+          "subject": "Level 1 H-Column Foundation Pier Step Offset (+1'-6\")",
+          "raw_ink_text": "ROW 4 SECT. BETW. LEVEL 2 & LEVEL 1: RECESSED U-CHANNEL FOUNDATION PIER STEPPED INWARD +1'-6\"",
+          "nominal_value": 1.5,
+          "unit": "ft",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "45-s14",
@@ -65067,7 +66298,10 @@
         }
       ],
       "key": "45-s14:D1/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/d1_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/d1_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -65313,7 +66547,21 @@
         }
       ],
       "key": "45-s14:D2/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/d2_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/d2_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-S14-MT-HOOD-001",
+          "category": "cross_reference",
+          "subject": "H-Pier D Axial Vista & Punched Level 3 Web Window to Mt. Hood",
+          "raw_ink_text": "H-COLUMN @ WP #8 & #9 ALIGNS ALONG RAY D WITH LEVEL 3 WEB WINDOW OPENING",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "cross_checked",
+          "fabrica_material_id": "glass_architectural"
+        }
+      ]
     },
     {
       "sheet_id": "45-s14",
@@ -65559,7 +66807,10 @@
         }
       ],
       "key": "45-s14:D3/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/d3_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/d3_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -65712,7 +66963,10 @@
         }
       ],
       "key": "45-s14:D4/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/d4_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/d4_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -65841,7 +67095,10 @@
         }
       ],
       "key": "45-s14:E1/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/e1_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/e1_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -65974,7 +67231,10 @@
         }
       ],
       "key": "45-s14:E2/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/e2_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/e2_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -66107,7 +67367,10 @@
         }
       ],
       "key": "45-s14:E3/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/e3_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/e3_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -66250,7 +67513,10 @@
         }
       ],
       "key": "45-s14:E4/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/e4_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/e4_s14_crop.png",
+      "view_type": "detail_plan",
+      "category": "h_columns",
+      "facts": []
     },
     {
       "sheet_id": "45-s14",
@@ -66640,7 +67906,31 @@
         }
       ],
       "key": "45-s14:F/S14",
-      "crop_url": "_static/scriptorium/details/45-s14/f_s14_crop.png"
+      "crop_url": "_static/scriptorium/details/45-s14/f_s14_crop.png",
+      "view_type": "detail_section",
+      "category": "h_columns",
+      "facts": [
+        {
+          "fact_id": "F-S14-HCOL-001",
+          "category": "dimension",
+          "subject": "H-Column Vertical Pier Rise Level 1 to Level 3",
+          "raw_ink_text": "28'-6\" (LEVEL 1 EL. +100'-0\" TO LEVEL 3 EL. +128'-6\", RISING THROUGH +143'-9 3/8\" 24WF68 POCKET)",
+          "nominal_value": 28.5,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "concrete_board_formed"
+        },
+        {
+          "fact_id": "F-S14-REBAR-001",
+          "category": "structural_member",
+          "subject": "Perimeter H-Column Vertical Bar & Closed Tie Schedule",
+          "raw_ink_text": "VERTICAL #8 / #10 DEFORMED BARS WITH #4 @ 12\" CLOSED TIES + GROUTED POCKET FOR 24WF68 RADIAL GIRDER",
+          "nominal_value": 12.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -66811,7 +68101,21 @@
         }
       ],
       "key": "48-s17:A/S17",
-      "crop_url": "_static/scriptorium/details/48-s17/a_s17_crop.png"
+      "crop_url": "_static/scriptorium/details/48-s17/a_s17_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S17-A-001",
+          "category": "structural_member",
+          "subject": "21WF Header Beam to Cross Girder Gusset & Knee Brace (A/S17)",
+          "raw_ink_text": "A/S17: HEADER BEAM TO 21 WF @ EL. +143'-2\"? WITH 3/8\" GUSSET & 2L KNEE BRACE",
+          "nominal_value": 13.1667,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -66987,7 +68291,21 @@
         }
       ],
       "key": "48-s17:B/S17",
-      "crop_url": "_static/scriptorium/details/48-s17/b_s17_crop.png"
+      "crop_url": "_static/scriptorium/details/48-s17/b_s17_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S17-B-001",
+          "category": "structural_member",
+          "subject": "Header Beam Seated on Concrete Well Column (B/S17)",
+          "raw_ink_text": "B/S17: HEADER BEAM ON GROUT PAD & 2-1\"\u00d8x1'-6\" ANCHOR BOLTS ON CONCRETE WELL COLUMN",
+          "nominal_value": null,
+          "unit": null,
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -67318,7 +68636,31 @@
         }
       ],
       "key": "48-s17:D/S17",
-      "crop_url": "_static/scriptorium/details/48-s17/d_s17_crop.png"
+      "crop_url": "_static/scriptorium/details/48-s17/d_s17_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S17-DS17-001",
+          "category": "dimension",
+          "subject": "Daylight Scoop Ceiling Opening Width Across Curved Steel Truss",
+          "raw_ink_text": "12'-4\" BETWEEN DAYLIGHT REFERENCE LINE (R=28'-10\") AND OUTER STEEL EDGE (R=41'-2\")",
+          "nominal_value": 12.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-S17-DS17-002",
+          "category": "dimension",
+          "subject": "Daylight Scoop Steel Truss Peak Height Above EL. +139'-10\" Ceiling",
+          "raw_ink_text": "8'-4\" RISE ABOVE CEILING SOFFIT EL. +139'-10\" TO BOTT. OF RIDGE STEEL EL. +148'-2\"",
+          "nominal_value": 8.3333,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -67494,7 +68836,21 @@
         }
       ],
       "key": "48-s17:F/S17",
-      "crop_url": "_static/scriptorium/details/48-s17/f_s17_crop.png"
+      "crop_url": "_static/scriptorium/details/48-s17/f_s17_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S17-F-001",
+          "category": "structural_member",
+          "subject": "24WF68 Inner Polygonal Ring Continuous Flange Splice Plates",
+          "raw_ink_text": "F/S17: 1\"x8\"x1'-2\" BOTT. TIE PLATE + 3/8\"x4\"x12\" TOP TIE PLATE + 3/8\" WEB STIFFENERS @ EL. +143'-9 3/8\"",
+          "nominal_value": 15.2813,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "48-s17",
@@ -67670,7 +69026,21 @@
         }
       ],
       "key": "48-s17:G/S17",
-      "crop_url": "_static/scriptorium/details/48-s17/g_s17_crop.png"
+      "crop_url": "_static/scriptorium/details/48-s17/g_s17_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S17-G-001",
+          "category": "dimension",
+          "subject": "8WF17 North Eave Rafters Upward Step-Up to 21WF96 Edge Beam",
+          "raw_ink_text": "G/S17: +10\" EAVE RISE FROM T.O. WF EL. +143'-9 3/8\" TO NORTH EDGE BEAM 21WF96 EL. +144'-7 3/8\"",
+          "nominal_value": 16.5833,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "49-s18",
@@ -67846,7 +69216,21 @@
         }
       ],
       "key": "49-s18:A1/S18",
-      "crop_url": "_static/scriptorium/details/49-s18/a1_s18_crop.png"
+      "crop_url": "_static/scriptorium/details/49-s18/a1_s18_crop.png",
+      "view_type": "detail_plan",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S18-A1-001",
+          "category": "structural_member",
+          "subject": "Entry Canopy Concrete Grade Beams 1, 2 & 3 Layout",
+          "raw_ink_text": "A1/S18: U-SHAPED GRADE BEAMS 1-3 CONNECTING 4 x 5\"\u00d8 PIPE COLS TO FOUNDATION WALL",
+          "nominal_value": 4,
+          "unit": "columns",
+          "verification": "verified_ink",
+          "fabrica_material_id": "concrete_board_formed"
+        }
+      ]
     },
     {
       "sheet_id": "49-s18",
@@ -67990,7 +69374,31 @@
         }
       ],
       "key": "49-s18:B1/S18",
-      "crop_url": "_static/scriptorium/details/49-s18/b1_s18_crop.png"
+      "crop_url": "_static/scriptorium/details/49-s18/b1_s18_crop.png",
+      "view_type": "detail_plan",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S18-CANOPY-001",
+          "category": "dimension",
+          "subject": "South Entry Canopy Structural Steel Column Grid Width E-W",
+          "raw_ink_text": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 PIPE COLUMN GRID (vs. 3 front cols in envelope_and_south_wing.py)",
+          "nominal_value": 17.0,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        },
+        {
+          "fact_id": "F-S18-CANOPY-002",
+          "category": "dimension",
+          "subject": "South Entry Canopy Structural Steel Grid Depth N-S",
+          "raw_ink_text": "16'-6\" N-S SPAN BETWEEN LOBBY WALL LINE & FRONT 5\" PIPE COLUMNS",
+          "nominal_value": 16.5,
+          "unit": "ft",
+          "verification": "cross_checked",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "49-s18",
@@ -68162,7 +69570,10 @@
         }
       ],
       "key": "49-s18:A2/S18",
-      "crop_url": "_static/scriptorium/details/49-s18/a2_s18_crop.png"
+      "crop_url": "_static/scriptorium/details/49-s18/a2_s18_crop.png",
+      "view_type": "detail_elevation",
+      "category": "details",
+      "facts": []
     },
     {
       "sheet_id": "49-s18",
@@ -68334,7 +69745,21 @@
         }
       ],
       "key": "49-s18:A5/S18",
-      "crop_url": "_static/scriptorium/details/49-s18/a5_s18_crop.png"
+      "crop_url": "_static/scriptorium/details/49-s18/a5_s18_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S18-A5-001",
+          "category": "structural_member",
+          "subject": "Canopy Column Top Twin 8C18.75 Girder Connection (A5/S18)",
+          "raw_ink_text": "A5/S18: TWIN 8C18.75 GIRDERS ON 1\"x8\"x9\" CAP PLATE ATOP 5\"\u00d8 X-STG PIPE COL",
+          "nominal_value": 5.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     },
     {
       "sheet_id": "49-s18",
@@ -68506,7 +69931,21 @@
         }
       ],
       "key": "49-s18:A8/S18",
-      "crop_url": "_static/scriptorium/details/49-s18/a8_s18_crop.png"
+      "crop_url": "_static/scriptorium/details/49-s18/a8_s18_crop.png",
+      "view_type": "detail_section",
+      "category": "details",
+      "facts": [
+        {
+          "fact_id": "F-S18-A8-001",
+          "category": "structural_member",
+          "subject": "Canopy 5\"\u00d8 Pipe Column Base Plate & Anchor Bolts",
+          "raw_ink_text": "A8/S18: 5\"\u00d8 X-STG PIPE COL ON 1\"x12\"x12\" BASE PLATE & 4-3/4\"\u00d8 ANCHOR BOLTS",
+          "nominal_value": 1.0,
+          "unit": "in",
+          "verification": "verified_ink",
+          "fabrica_material_id": "steel_a36"
+        }
+      ]
     }
   ]
 }

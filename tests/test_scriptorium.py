@@ -377,7 +377,14 @@ def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
 
     assert bundle_path.exists()
     assert placements_path.exists()
-    for name in ("scriptorium-viewer.html", "scriptorium-viewer.css", "scriptorium-viewer.js"):
+    for name in (
+        "scriptorium-viewer.html",
+        "scriptorium-viewer.css",
+        "scriptorium-viewer.js",
+        "scriptorium-3d.html",
+        "scriptorium-3d.css",
+        "scriptorium-3d.js",
+    ):
         assert (extra_dir / name).exists()
 
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
@@ -385,12 +392,17 @@ def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
     assert len(bundle["sheets"]) == 47
 
     placements = json.loads(placements_path.read_text(encoding="utf-8"))
-    assert placements["placement_count"] >= 15
+    assert placements["placement_count"] >= 56
+    assert "scaffold" in placements
+    for skey in ("working_points", "rays", "grids", "datums"):
+        assert len(placements["scaffold"][skey]) >= 5
     keys = {p["key"] for p in placements["placements"]}
     assert "48-s17:D/S17" in keys
     assert "49-s18:B1/S18" in keys
     assert "21-a21:27/A21" in keys
     for p in placements["placements"]:
+        assert p.get("category") in {"plans", "rcps", "structural_plans", "sections", "h_columns", "details"}
+        assert "view_type" in p
         assert len(p["quad_corners_m"]) == 4
         assert p["crop_url"] is None or (REPO_ROOT / "docsrc" / p["crop_url"]).exists()
 

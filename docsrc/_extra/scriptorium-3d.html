@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Artifact Space — Mount Angel Abbey Library &bull; phi ARCHITECT</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="suite.css?v=20261217e" />
+  <link rel="stylesheet" href="scriptorium-3d.css?v=20261217e" />
+</head>
+<body class="s3d-body">
+  <header class="suite-header">
+    <a href="index.html" class="suite-brand" title="Mount Angel Abbey Library — Project Overview">
+      <span class="suite-crest">
+        <img src="angel-logo.svg" alt="" width="24" height="19" />
+      </span>
+      <span class="suite-brand-text">
+        <span class="suite-brand-title">Mount Angel Abbey Library</span>
+        <span class="suite-brand-sub" id="s3dHeaderSub">3D Artifact Space &middot; Pure Vector &amp; Scan Workbench</span>
+      </span>
+    </a>
+
+    <div class="s3d-header-tools">
+      <button type="button" id="hdrOrthoBtn" class="s3d-btn" title="Toggle Orthographic / Perspective (Hotkey: O)">Ortho</button>
+      <button type="button" id="hdrPerpBtn" class="s3d-btn s3d-btn-accent" title="Fly Perpendicular to Active Artifact (Hotkey: P)">Perpendicular</button>
+      <button type="button" id="hdrCutBtn" class="s3d-btn" title="Cycle Section Cut: Off -> Half-Space -> Slice (Hotkey: X)">Cut: Off</button>
+      <button type="button" id="hdrFlipCutBtn" class="s3d-btn" title="Flip Section Cut Normal Side (Hotkey: F)">Flip Cut</button>
+      <button type="button" id="hdrResetCamBtn" class="s3d-btn" title="Reset 3D Orbit Framing (Hotkey: R)">Reset</button>
+    </div>
+
+    <nav class="suite-nav" aria-label="Project Suite">
+      <a href="index.html" class="suite-link">Home</a>
+      <a href="gallery/scriptorium.html" class="suite-link">Gallery</a>
+      <a href="scriptorium-viewer.html" class="suite-link">2D Scriptorium</a>
+      <a href="scriptorium-3d.html" class="suite-link suite-link-3d is-active">3D Artifacts</a>
+      <a href="library-3d.html" class="suite-link">Legacy 3D</a>
+    </nav>
+  </header>
+
+  <main class="s3d-workspace">
+    <!-- Left Sidebar: Spatial Artifacts Browser & Regulating Scaffold -->
+    <aside class="s3d-sidebar">
+      <div class="s3d-side-top">
+        <div class="s3d-preset-row" id="presetBar">
+          <button type="button" class="s3d-pill active" data-preset="all">All (<span id="totalArtifactCount">56</span>)</button>
+          <button type="button" class="s3d-pill" data-preset="plans_rcp">Plans + RCP</button>
+          <button type="button" class="s3d-pill" data-preset="h_columns">H-Cols</button>
+          <button type="button" class="s3d-pill" data-preset="details">Details</button>
+        </div>
+        <input type="search" id="artifactSearchInput" class="s3d-search" placeholder="Search artifact, sheet, or callout..." />
+      </div>
+
+      <div class="s3d-tree" id="artifactTree"></div>
+
+      <div class="s3d-scaffold-box">
+        <div class="s3d-sec-title">Regulating Geometry Scaffold</div>
+        <div class="s3d-chk-grid">
+          <label class="s3d-chk"><input type="checkbox" id="chkScaffoldWps" checked /> WP Plumb Axes</label>
+          <label class="s3d-chk"><input type="checkbox" id="chkScaffoldRays" checked /> Rays A&ndash;E</label>
+          <label class="s3d-chk"><input type="checkbox" id="chkScaffoldGrids" checked /> Grids 1&ndash;6</label>
+          <label class="s3d-chk"><input type="checkbox" id="chkScaffoldLabels" checked /> 3D Labels</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center 3D WebGL2 Artifact Stage -->
+    <section class="s3d-stage">
+      <div class="s3d-toolbar">
+        <div class="s3d-tool-group" id="displayModePills">
+          <button type="button" class="s3d-pill active" data-display="both">Scan + Vec</button>
+          <button type="button" class="s3d-pill" data-display="vectors">Vectors Only</button>
+          <button type="button" class="s3d-pill" data-display="scans">Scans Only</button>
+        </div>
+
+        <div class="s3d-tool-group s3d-sliders">
+          <label class="s3d-slider-lbl" title="Scan opacity of unselected artifacts (selected artifact stays clear)">
+            <span>Scan</span>
+            <input type="range" id="scanAlphaSlider" min="0" max="95" step="2" value="36" />
+            <span id="scanAlphaVal">36%</span>
+          </label>
+          <label class="s3d-slider-lbl" title="Expand vertical spacing between floor, RCP, and framing plans">
+            <span>Z-Spread</span>
+            <input type="range" id="zSpreadSlider" min="100" max="260" step="5" value="100" />
+            <span id="zSpreadVal">1.0&times;</span>
+          </label>
+        </div>
+
+        <div class="s3d-tool-group s3d-mat-bar" id="materialFilterBar"></div>
+      </div>
+
+      <div class="s3d-canvas-wrap" id="s3dCanvasWrap">
+        <canvas id="s3dCanvas"></canvas>
+        <div id="s3dLabelsOverlay" class="s3d-labels-overlay"></div>
+        <div id="s3dHoverTip" class="s3d-hover-tip" hidden></div>
+
+        <div class="s3d-hud" id="s3dHud">
+          <div class="s3d-hud-title" id="hudTitle">All Spatial Artifacts (Pure Vector Space)</div>
+          <div class="s3d-hud-sub" id="hudSub">Click any drawing artifact in 3D to fly perpendicular &amp; cut &middot; Drag Orbit &middot; Right/Shift Pan &middot; Scroll Zoom</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Active Artifact & Live Section Cut Plane -->
+    <aside class="s3d-inspector">
+      <div class="s3d-insp-hdr">
+        <div class="s3d-insp-eyebrow" id="inspEyebrow">No Active Artifact</div>
+        <h2 class="s3d-insp-title" id="inspTitle">Select an Artifact</h2>
+        <div class="s3d-insp-note" id="inspNote">Click any floating plan, ceiling plan, section, H-column cut, or wall detail directly in the 3D viewport or sidebar list.</div>
+      </div>
+
+      <div class="s3d-insp-section">
+        <div class="s3d-sec-title">Camera &amp; Alignment</div>
+        <div class="s3d-btn-row">
+          <button type="button" id="inspPerpBtn" class="s3d-btn s3d-btn-accent" disabled>Perpendicular (P)</button>
+          <button type="button" id="inspFlipSideBtn" class="s3d-btn" disabled>Flip Side</button>
+        </div>
+        <div class="s3d-btn-row" style="margin-top:6px;">
+          <button type="button" id="inspSoloBtn" class="s3d-btn" disabled>Solo Artifact</button>
+          <a id="insp2dLink" href="scriptorium-viewer.html" class="s3d-btn">2D Scriptorium &#8599;</a>
+        </div>
+      </div>
+
+      <div class="s3d-insp-section">
+        <div class="s3d-sec-title">
+          <span>Section Cut at Artifact Plane</span>
+          <span class="s3d-cut-badge" id="inspCutBadge">Off</span>
+        </div>
+        <div class="s3d-cut-pills" id="cutModePills">
+          <button type="button" class="s3d-pill active" data-cut="off">Off</button>
+          <button type="button" class="s3d-pill" data-cut="half">Half-Space</button>
+          <button type="button" class="s3d-pill" data-cut="slice">Slice &plusmn;2m</button>
+        </div>
+        <div class="s3d-btn-row" style="margin-top:6px;">
+          <button type="button" id="inspFlipCutBtn" class="s3d-btn">Flip Cut Normal (F)</button>
+        </div>
+        <label class="s3d-slider-block">
+          <div class="s3d-slider-meta">
+            <span>Plane Offset along Normal</span>
+            <span id="cutOffsetVal">0.00 m</span>
+          </div>
+          <input type="range" id="cutOffsetSlider" min="-6.0" max="6.0" step="0.05" value="0" />
+        </label>
+        <label class="s3d-slider-block" id="sliceHalfRow">
+          <div class="s3d-slider-meta">
+            <span>Slice Half-Thickness</span>
+            <span id="sliceHalfVal">2.0 m</span>
+          </div>
+          <input type="range" id="sliceHalfSlider" min="0.25" max="8.0" step="0.25" value="2.0" />
+        </label>
+      </div>
+
+      <div class="s3d-insp-section">
+        <div class="s3d-sec-title">Vector Primitives &amp; Materials</div>
+        <div id="inspMatBreakdown" class="s3d-mat-chips"></div>
+      </div>
+
+      <div class="s3d-insp-section s3d-facts-wrap">
+        <div class="s3d-sec-title">
+          <span>Captured WorkFacts</span>
+          <span class="s3d-badge" id="inspFactCount">0</span>
+        </div>
+        <div id="inspFactsList" class="s3d-facts-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="scriptorium-3d.js?v=20261217e"></script>
+</body>
+</html>

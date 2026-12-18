@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ from phiarchitect.mountangel.scriptorium import (
     detail_slug,
     project_detail_to_3d,
 )
+from phiarchitect.mountangel.vectors import AaltoGeometry, ft, polar_pt
 
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 MANIFEST_PATH = REPO_ROOT / "drawings" / "manifest.json"
@@ -29,6 +31,86 @@ STATIC_SCRIPTORIUM_DIR = REPO_ROOT / "docsrc" / "_static" / "scriptorium"
 STATIC_DETAILS_DIR = STATIC_SCRIPTORIUM_DIR / "details"
 BUNDLE_PATH = STATIC_SCRIPTORIUM_DIR / "scriptorium_bundle.json"
 PLACEMENTS_PATH = STATIC_SCRIPTORIUM_DIR / "placements_3d.json"
+
+
+def _classify_artifact_category(sheet_id: str, detail_id: str, view_type: str) -> str:
+    """Group each 3D drawing artifact into a clean architectural discovery category."""
+    if sheet_id in {"08-a8", "09-a9", "10-a10"}:
+        return "rcps"
+    if sheet_id in {"33-s2", "34-s3", "35-s4", "36-s5"}:
+        return "structural_plans"
+    if sheet_id == "45-s14" or (sheet_id == "06-a6" and detail_id in {"1/A6", "2/A6", "3/A6"}):
+        return "h_columns"
+    if sheet_id in {"13-a13", "11-a11", "12-a12", "14-a14"} or view_type == "section":
+        return "sections"
+    if sheet_id in {"02-a2", "03-a3", "04-a4", "05-a5", "06-a6", "07-a7"}:
+        return "plans"
+    return "details"
+
+
+def _build_3d_scaffold() -> dict[str, Any]:
+    """Export canonical AaltoGeometry regulating scaffold (WPs, rays, grids, datums) in metres."""
+    G = AaltoGeometry
+    ft_to_m = 0.3048
+
+    def xy_m(pt_ft: tuple[float, float]) -> list[float]:
+        return [round(float(pt_ft[0]) * ft_to_m, 4), round(float(pt_ft[1]) * ft_to_m, 4)]
+
+    wp_points = [
+        ("WP1", "WP #1", G.WP1),
+        ("WP2", "WP #2", G.WP2),
+        ("WP3", "WP #3", G.WP3),
+        ("WP3A", "WP #3A", G.WP3A),
+        ("WP4", "WP #4", G.WP4),
+        ("WP5", "WP #5", G.WP5),
+        ("WP6", "WP #6", G.WP6),
+        ("WP7", "WP #7", G.WP7),
+        ("WP8", "WP #8", G.WP8),
+        ("WP9", "WP #9", G.WP9),
+        ("WP10", "WP #10", G.WP10),
+    ]
+    ray_specs = [
+        ("A", G.WP2, G.WP4, G.RAY_A_DEG),
+        ("B", G.WP3, G.WP5, G.RAY_B_DEG),
+        ("C", G.WP3, G.WP6, G.RAY_C_DEG),
+        ("D", G.WP3, G.WP8, G.RAY_D_DEG),
+        ("E", G.WP2, G.WP10, G.RAY_E_DEG),
+    ]
+    rays: list[dict[str, Any]] = []
+    for lbl, hub, wp_out, ang in ray_specs:
+        ext_len = math.hypot(wp_out[0] - hub[0], wp_out[1] - hub[1]) + 14.0
+        p1 = polar_pt(hub, ext_len, ang)
+        rays.append({"label": f"Ray {lbl}", "p0_m": xy_m(hub), "p1_m": xy_m(p1)})
+
+    grids = [
+        {
+            "label": f"Grid {k}",
+            "y_ft": round(float(y_ft), 4),
+            "y_m": round(float(y_ft) * ft_to_m, 4),
+            "x0_m": round(-135.0 * ft_to_m, 4),
+            "x1_m": round(70.0 * ft_to_m, 4),
+        }
+        for k, y_ft in G.GRID_Y.items()
+    ]
+    datums = [
+        {"label": "Footing (-44'-0\")", "z_ft": -44.0, "z_m": round(-44.0 * ft_to_m, 4)},
+        {"label": "Level 1 (-28'-6\")", "z_ft": -28.5, "z_m": round(-28.5 * ft_to_m, 4)},
+        {"label": "L1 RCP (-15'-6\")", "z_ft": -15.5, "z_m": round(-15.5 * ft_to_m, 4)},
+        {"label": "Level 2 (-14'-0\")", "z_ft": -14.0, "z_m": round(-14.0 * ft_to_m, 4)},
+        {"label": "L2 RCP (-2'-6\")", "z_ft": -2.5, "z_m": round(-2.5 * ft_to_m, 4)},
+        {"label": "Level 3 (0'-0\")", "z_ft": 0.0, "z_m": 0.0},
+        {"label": "L3 RCP (+11'-4\")", "z_ft": 11.3333, "z_m": round(11.3333 * ft_to_m, 4)},
+        {"label": "Roof Steel (+15'-3\")", "z_ft": 15.2813, "z_m": round(15.2813 * ft_to_m, 4)},
+        {"label": "Roof Parapet (+16'-7\")", "z_ft": ft(16, 7), "z_m": round(ft(16, 7) * ft_to_m, 4)},
+    ]
+    return {
+        "z_min_m": round(-45.5 * ft_to_m, 4),
+        "z_max_m": round(21.0 * ft_to_m, 4),
+        "working_points": [{"id": wid, "label": wlbl, "xy_m": xy_m(pt)} for wid, wlbl, pt in wp_points],
+        "rays": rays,
+        "grids": grids,
+        "datums": datums,
+    }
 
 
 def _sync_detail_crops(sheet_ids: list[str]) -> int:
@@ -83,8 +165,26 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
             proj = project_detail_to_3d(record, det)
             det_copy["has_3d_placement"] = proj is not None
             if proj is not None:
-                proj["key"] = f"{sid}:{det['detail_id']}"
+                did_str = str(det["detail_id"])
+                vtype = str(det.get("view_type", "detail"))
+                proj["key"] = f"{sid}:{did_str}"
                 proj["crop_url"] = det_copy["crop_url"]
+                proj["view_type"] = vtype
+                proj["category"] = _classify_artifact_category(sid, did_str, vtype)
+                proj["facts"] = [
+                    {
+                        "fact_id": f.get("fact_id"),
+                        "category": f.get("category"),
+                        "subject": f.get("subject"),
+                        "raw_ink_text": f.get("raw_ink_text"),
+                        "nominal_value": f.get("nominal_value"),
+                        "unit": f.get("unit"),
+                        "verification": f.get("verification"),
+                        "fabrica_material_id": f.get("fabrica_material_id"),
+                    }
+                    for f in record.get("facts", [])
+                    if str(f.get("detail_id")) == did_str
+                ]
                 placements.append(proj)
 
             enriched_details.append(det_copy)
@@ -126,6 +226,8 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
     placements_doc = {
         "schema_version": "1.0",
         "placement_count": len(placements),
+        "material_styles": FABRICA_MATERIAL_STYLES,
+        "scaffold": _build_3d_scaffold(),
         "placements": placements,
     }
     return bundle, placements_doc
