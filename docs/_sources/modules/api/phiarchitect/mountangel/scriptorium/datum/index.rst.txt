@@ -18,6 +18,16 @@ Attributes
    phiarchitect.mountangel.scriptorium.datum.SCAN_ROOF_OPENINGS_FT
    phiarchitect.mountangel.scriptorium.datum.PARALLEL_BAY_SPECS
    phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK
+   phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT
+   phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params
 
 
 Module Contents
@@ -36,4 +46,17 @@ Module Contents
 
 .. py:data:: VERTICAL_STACK
    :type:  dict[str, Any]
+
+.. py:data:: BOOKCASE_MODULE_FT
+   :type:  float
+   :value: 3.0
+
+
+.. py:data:: BOOKCASE_CENTERLINES
+   :type:  dict[str, tuple[dict[str, Any], ...]]
+
+.. py:function:: bookcase_centerline_params(spec: dict[str, Any]) -> dict[str, Any]
+
+   Convert a ``BOOKCASE_CENTERLINES`` record into ``add_aalto_bookcase_ft`` kwargs.
+
 

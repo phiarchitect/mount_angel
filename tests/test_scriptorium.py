@@ -27,6 +27,11 @@ from phiarchitect.mountangel.scriptorium.cad import (
     fit_wp_calibration,
     thick_wall_poly,
 )
+from phiarchitect.mountangel.scriptorium.datum import (
+    BOOKCASE_CENTERLINES,
+    BOOKCASE_MODULE_FT,
+    bookcase_centerline_params,
+)
 from phiarchitect.mountangel.vectors import AaltoGeometry
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -596,3 +601,44 @@ def test_scriptorium_cad_helpers() -> None:
     assert abs(fit["px_per_ft_x"] - true_sx) < 1e-3
     assert abs(fit["px_per_ft_y"] - true_sy) < 1e-3
     assert abs(fit["rot_deg"] - true_r_deg) < 0.02
+
+
+def test_bookcase_centerlines_integrity() -> None:
+    """Verify canonical BOOKCASE_CENTERLINES and emitted L-FURN-STACK open centerlines on F1-F3."""
+    expected_counts = {
+        "level_1": 40,
+        "level_2": 50,
+        "level_3": 38,
+    }
+    for level_key, count in expected_counts.items():
+        specs = BOOKCASE_CENTERLINES[level_key]
+        assert len(specs) == count
+        seen_ids: set[str] = set()
+        for spec in specs:
+            assert spec["id"] not in seen_ids
+            seen_ids.add(spec["id"])
+            assert spec["faced"] in {"double", "single"}
+            x0, y0 = spec["p0_ft"]
+            x1, y1 = spec["p1_ft"]
+            dist_ft = math.hypot(x1 - x0, y1 - y0)
+            target_ft = spec["units"] * BOOKCASE_MODULE_FT
+            assert abs(dist_ft - target_ft) <= 0.15, f"{spec['id']}: {dist_ft:.3f} vs {target_ft:.3f}"
+            params = bookcase_centerline_params(spec)
+            assert params["units"] == spec["units"]
+            assert params["double_sided"] == (spec["faced"] == "double")
+            assert abs(params["length_ft"] - dist_ft) < 1e-3
+            assert abs(params["center_ft"][0] - 0.5 * (x0 + x1)) < 1e-3
+            assert abs(params["center_ft"][1] - 0.5 * (y0 + y1)) < 1e-3
+
+    sheet_expectations = (
+        ("29-f1", 50),
+        ("30-f2", 38),
+        ("31-f3", 40),
+    )
+    for sid, expected_len in sheet_expectations:
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        stacks = [p for p in rec["primitives"] if p.get("ingetrazo_layer") == "L-FURN-STACK"]
+        assert len(stacks) == expected_len, f"{sid}: expected {expected_len}, got {len(stacks)}"
+        for prim in stacks:
+            assert prim["closed"] is False
+            assert len(prim["points_ft"]) == 2

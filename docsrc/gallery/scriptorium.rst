@@ -156,19 +156,19 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/29-f1_proof.png
       :alt: Sheet 29-f1 — STACK LAYOUT LEVEL #2 (2 viewports, 5 facts)
 
-      ``29-f1`` — STACK LAYOUT LEVEL #2 · **2 viewports** (1 calibrated) · **110 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/29-f1>`
+      ``29-f1`` — STACK LAYOUT LEVEL #2 · **2 viewports** (1 calibrated) · **116 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/29-f1>`
 
    .. figure:: /_static/scriptorium/proofs/30-f2_proof.png
       :alt: Sheet 30-f2 — STACK LAYOUT LEVEL #3 (3 viewports, 5 facts)
 
-      ``30-f2`` — STACK LAYOUT LEVEL #3 · **3 viewports** (1 calibrated) · **82 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/30-f2>`
+      ``30-f2`` — STACK LAYOUT LEVEL #3 · **3 viewports** (1 calibrated) · **94 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/30-f2>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/31-f3_proof.png
       :alt: Sheet 31-f3 — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) (3 viewports, 5 facts)
 
-      ``31-f3`` — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) · **3 viewports** (1 calibrated) · **97 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/31-f3>`
+      ``31-f3`` — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) · **3 viewports** (1 calibrated) · **104 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/31-f3>`
 
    .. figure:: /_static/scriptorium/proofs/32-s1_proof.png
       :alt: Sheet 32-s1 — GENERAL NOTES & TYPICAL DETAILS (9 viewports, 5 facts)

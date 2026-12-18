@@ -17,6 +17,7 @@ for p in (SRC_DIR, SCRIPTS_DIR):
         sys.path.insert(0, str(p))
 
 from phiarchitect.mountangel.scriptorium import validate_sheet_record
+from phiarchitect.mountangel.scriptorium.datum import BOOKCASE_CENTERLINES
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry as G,
 )
@@ -57,30 +58,27 @@ from trace_core_plans import (
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 
 
-def _add_radial_stack(
-    tb: TraceBuilder,
-    slug: str,
-    r0: float,
-    r1: float,
-    deg: float,
-    *,
-    width_ft: float = 2.0,
-    hub_ft: tuple[float, float] = G.WP3A,
-    notes: str = "",
-) -> None:
-    """Emit a double-faced radial bookstack range aligned along ray from hub_ft."""
-    p0 = polar_pt(hub_ft, r0, deg)
-    p1 = polar_pt(hub_ft, r1, deg)
-    tb.add(
-        slug,
-        "millwork_outline",
-        thick_wall_poly(p0, p1, width_ft),
-        closed=True,
-        thickness_in=round(width_ft * 12.0, 1),
-        fabrica_material_id=MAT_CASEWORK,
-        ingetrazo_layer="L-FURN-STACK",
-        notes=notes or f"Radial bookstack range @ {deg:.1f}° (R={r0:.1f}'..{r1:.1f}')",
-    )
+def _add_bookcase_centerlines(tb: TraceBuilder, level_key: str, level_num: int) -> None:
+    """Emit scan-locked open 2-point bookcase centerline segments from ``BOOKCASE_CENTERLINES``."""
+    for spec in BOOKCASE_CENTERLINES[level_key]:
+        p0 = (float(spec["p0_ft"][0]), float(spec["p0_ft"][1]))
+        p1 = (float(spec["p1_ft"][0]), float(spec["p1_ft"][1]))
+        units = int(spec["units"])
+        length_ft = float(spec["length_ft"])
+        faced = str(spec["faced"])
+        ring = str(spec["ring"])
+        bay = int(spec["bay"])
+        loc = "Rare Book Vault" if bay == 0 else f"Bay {bay}"
+        tb.add(
+            str(spec["id"]),
+            "millwork_outline",
+            _pts_r([p0, p1]),
+            closed=False,
+            thickness_in=22.0 if faced == "double" else 12.0,
+            fabrica_material_id=MAT_CASEWORK,
+            ingetrazo_layer="L-FURN-STACK",
+            notes=f"L{level_num} {ring} bookcase centerline ({units}×3'-0\"={length_ft:.0f}', {faced}-faced, {loc})",
+        )
 
 
 def _add_concentric_arc(
@@ -154,30 +152,8 @@ def build_29_f1(record: dict[str, Any]) -> None:
     _add_concentric_arc(tb, "stack-ring1-aisle", 38.2, 48.0, 138.0, "L2 Stack Inner/Middle Ring Aisle Arc")
     _add_concentric_arc(tb, "stack-ring2-aisle", 57.5, 42.0, 164.0, "L2 Stack Middle/Outer Ring Aisle Arc")
 
-    # Inner Ring (R = 24.5'..35.5'): 9 ranges around reading well
-    inner_angs = [125.0, 116.5, 108.0, 99.5, 90.5, 81.5, 72.5, 64.0, 55.5]
-    for i, ang in enumerate(inner_angs, start=1):
-        _add_radial_stack(tb, f"stk-l2-in-{i:02d}", 24.5, 35.5, ang, width_ft=1.8, notes=f"L2 Inner Stack Range #{i} ({ang:.1f}°)")
-
-    # Middle Ring (R = 40.5'..55.5'): 15 ranges across core fan
-    mid_angs = [136.5, 129.5, 122.5, 115.5, 108.5, 101.5, 94.5, 87.5, 80.5, 73.5, 66.5, 59.5, 53.0, 47.0]
-    for i, ang in enumerate(mid_angs, start=1):
-        _add_radial_stack(tb, f"stk-l2-mid-{i:02d}", 40.5, 55.5, ang, width_ft=2.0, notes=f"L2 Middle Stack Range #{i} ({ang:.1f}°)")
-
-    # Outer Ring (R = 59.5'..75.5'): West wing + fan perimeter ranges
-    west_long = [(50.5, 78.0, 162.5), (49.5, 76.5, 155.5)]
-    for i, (r0, r1, ang) in enumerate(west_long, start=1):
-        _add_radial_stack(tb, f"stk-l2-west-{i:02d}", r0, r1, ang, width_ft=2.0, notes=f"L2 West Wing Extended Stack #{i} ({ang:.1f}°)")
-
-    outer_specs = [
-        (148.5, 60.0, 74.5), (142.0, 59.5, 74.0), (135.5, 59.5, 74.5), (129.0, 59.5, 75.0),
-        (122.5, 59.5, 75.0), (116.0, 59.5, 75.5), (109.5, 59.5, 76.0), (103.0, 59.5, 76.5),
-        (96.5, 59.5, 77.0), (90.0, 59.5, 76.5), (83.5, 59.5, 76.0), (77.0, 59.5, 76.0),
-        (70.5, 59.5, 76.5), (60.5, 59.5, 75.5), (56.0, 59.5, 75.0), (51.5, 59.5, 75.0),
-        (47.0, 59.5, 74.5), (42.5, 59.5, 74.0), (38.5, 60.0, 73.5),
-    ]
-    for i, (ang, r0, r1) in enumerate(outer_specs, start=1):
-        _add_radial_stack(tb, f"stk-l2-out-{i:02d}", r0, r1, ang, width_ft=2.0, notes=f"L2 Outer Stack Range #{i} ({ang:.1f}°)")
+    # Scan-locked bookcase centerlines (50 ranges: 228 double-faced + 4 single-faced units)
+    _add_bookcase_centerlines(tb, "level_2", 2)
 
     # Preserve non-PLAN primitives if any
     keep = [p for p in record.get("primitives", []) if p.get("detail_id") != "PLAN/F1"]
@@ -239,48 +215,8 @@ def build_30_f2(record: dict[str, Any]) -> None:
     ])
     tb.add("control-desk", "millwork_outline", desk_poly, closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Level 3 Control Counter Crescent")
 
-    # 20 Main Reading Room Radial Stack Ranges across Bays A-E
-    l3_stack_specs = [
-        (169.5, 50.0, 81.5), (163.5, 50.0, 80.5), (156.5, 49.5, 78.5), (149.5, 49.0, 76.5),
-        (135.5, 49.0, 76.5), (128.0, 49.0, 75.5), (120.5, 49.0, 75.5), (113.0, 49.0, 76.5), (105.5, 49.0, 77.5),
-        (96.5, 48.5, 77.5), (90.0, 48.5, 76.5), (83.5, 48.5, 76.5), (77.0, 48.5, 77.0), (70.5, 48.5, 77.5),
-        (60.5, 48.5, 76.5), (56.0, 48.5, 76.5), (51.5, 48.5, 76.5), (47.0, 48.5, 76.5), (42.5, 49.0, 76.0), (38.0, 50.0, 75.0),
-    ]
-    for i, (ang, r0, r1) in enumerate(l3_stack_specs, start=1):
-        _add_radial_stack(tb, f"stk-l3-{i:02d}", r0, r1, ang, width_ft=2.0, notes=f"L3 Reading Room Stack Range #{i} ({ang:.1f}°)")
-
-    # SE Periodical Lounge wall-mounted stack units (along PT_LOUNGE_JUNC -> PT_E)
-    dx_e = G.PT_E[0] - G.PT_LOUNGE_JUNC[0]
-    dy_e = G.PT_E[1] - G.PT_LOUNGE_JUNC[1]
-    L_e = math.hypot(dx_e, dy_e)
-    uxe, uye = dx_e / L_e, dy_e / L_e
-    nxe, nye = -uye, uxe
-    tb.add(
-        "stk-l3-se-wall",
-        "millwork_outline",
-        _pts_r([
-            (G.PT_LOUNGE_JUNC[0] + 6.0 * uxe + 1.1 * nxe, G.PT_LOUNGE_JUNC[1] + 6.0 * uye + 1.1 * nye),
-            (G.PT_LOUNGE_JUNC[0] + 24.0 * uxe + 1.1 * nxe, G.PT_LOUNGE_JUNC[1] + 24.0 * uye + 1.1 * nye),
-            (G.PT_LOUNGE_JUNC[0] + 24.0 * uxe + 3.0 * nxe, G.PT_LOUNGE_JUNC[1] + 24.0 * uye + 3.0 * nye),
-            (G.PT_LOUNGE_JUNC[0] + 6.0 * uxe + 3.0 * nxe, G.PT_LOUNGE_JUNC[1] + 6.0 * uye + 3.0 * nye),
-        ]),
-        closed=True,
-        fabrica_material_id=MAT_CASEWORK,
-        ingetrazo_layer="L-FURN-STACK",
-        notes="14 Library stack units wall-mounted at Periodical Lounge SE wall",
-    )
-
-    # Rare Book Vault island stacks (east of AV storage, x=34..52, y=-19.5..-9.5)
-    for k, vx in enumerate((34.0, 38.5, 43.0, 47.5, 52.0), start=1):
-        tb.add(
-            f"stk-rb-vault-{k}",
-            "millwork_outline",
-            rect_poly(vx - 0.85, -19.5, vx + 0.85, -9.5),
-            closed=True,
-            fabrica_material_id=MAT_CASEWORK,
-            ingetrazo_layer="L-FURN-STACK",
-            notes=f"Rare Book Vault Bookstack #{k}",
-        )
+    # Scan-locked bookcase centerlines (38 ranges: 219 double-faced + 22 single-faced units)
+    _add_bookcase_centerlines(tb, "level_3", 3)
 
     keep = [p for p in record.get("primitives", []) if p.get("detail_id") != "PLAN/F2"]
     record["primitives"] = tb.items + keep
@@ -325,22 +261,8 @@ def build_31_f3(record: dict[str, Any]) -> None:
 
     _add_concentric_arc(tb, "stack-l1-aisle-arc", 55.2, 36.0, 165.0, "Level 1 Stack Inner/Outer Aisle Arc")
 
-    # Inner Ring (R = 37.5'..53.0'): 12 ranges between switchback stairs
-    l1_in_angs = [135.5, 128.5, 121.0, 113.5, 106.0, 98.5, 91.5, 84.5, 77.0, 69.5, 62.0, 54.5]
-    for i, ang in enumerate(l1_in_angs, start=1):
-        _add_radial_stack(tb, f"stk-l1-in-{i:02d}", 37.5, 53.0, ang, width_ft=2.0, notes=f"L1 Inner Stack Range #{i} ({ang:.1f}°)")
-
-    # Outer Ring (R = 57.5'..73.0'): 21 ranges around north stepped retaining wall
-    l1_out_specs = [
-        (161.5, 56.5, 72.5), (155.0, 56.5, 72.0), (148.5, 57.0, 72.0), (142.0, 57.0, 72.0),
-        (135.5, 57.5, 72.5), (129.0, 57.5, 73.0), (122.5, 57.5, 73.5), (116.0, 57.5, 74.0),
-        (109.5, 57.5, 74.5), (103.0, 57.5, 74.5), (96.5, 57.5, 75.0), (90.0, 57.5, 74.5),
-        (83.5, 57.5, 74.0), (77.0, 57.5, 73.5), (70.5, 57.5, 73.5), (60.5, 57.5, 73.0),
-        (56.0, 57.5, 72.5), (51.5, 57.5, 72.0), (47.0, 57.5, 71.5), (42.5, 57.5, 71.0),
-        (38.5, 58.0, 70.0),
-    ]
-    for i, (ang, r0, r1) in enumerate(l1_out_specs, start=1):
-        _add_radial_stack(tb, f"stk-l1-out-{i:02d}", r0, r1, ang, width_ft=2.0, notes=f"L1 Outer Stack Range #{i} ({ang:.1f}°)")
+    # Scan-locked bookcase centerlines (40 ranges: 199 double-faced units)
+    _add_bookcase_centerlines(tb, "level_1", 1)
 
     keep = [p for p in record.get("primitives", []) if p.get("detail_id") != "PLAN/F3"]
     record["primitives"] = tb.items + keep

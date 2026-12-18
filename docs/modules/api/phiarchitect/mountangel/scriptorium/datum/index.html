@@ -115,6 +115,22 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK" title="phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VERTICAL_STACK</span></code></a></p></td>
         <td><p></p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT" title="phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BOOKCASE_MODULE_FT</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES" title="phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params" title="phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookcase_centerline_params</span></code></a>(→ dict[str, Any])</p></td>
+        <td><p>Convert a <code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code> record into <code class="docutils literal notranslate"><span class="pre">add_aalto_bookcase_ft</span></code> kwargs.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -139,6 +155,22 @@
         <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK">
         <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">VERTICAL_STACK</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">BOOKCASE_MODULE_FT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3.0</span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">BOOKCASE_CENTERLINES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">bookcase_centerline_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params" title="Link to this definition">¶</a></dt>
+        <dd><p>Convert a <code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code> record into <code class="docutils literal notranslate"><span class="pre">add_aalto_bookcase_ft</span></code> kwargs.</p>
+        </dd></dl>
 
         </section>
         </section>
