@@ -55,7 +55,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 314 (96 calibrated)
-- **Constructive Vector Primitives:** 2430
+- **Constructive Vector Primitives:** 2546
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -175,7 +175,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/34-s3_proof.png
       :alt: Sheet 34-s3 — LEVEL TWO FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
 
-      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **125 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/34-s3>`
+      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **124 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/34-s3>`
 
 .. container:: ma-pair-grid
 

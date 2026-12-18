@@ -1862,6 +1862,60 @@ def _fan_ring_geometry() -> dict[str, Any]:
     }
 
 
+_PARALLEL_BAY_SPECS: tuple[tuple[float, tuple[float, ...]], ...] = (
+    (150.78, (9.5, 17.5, 25.5, 33.5)),
+    (118.0, (7.8, 15.6, 23.4, 31.2, 39.0)),
+    (81.33, (9.5, 16.6, 23.7, 30.8, 37.9)),
+    (61.5, (6.8, 15.6, 24.4, 33.2, 41.2)),
+)
+
+
+def _parallel_bay_segment(
+    o0: tuple[float, float],
+    o1: tuple[float, float],
+    i0: tuple[float, float],
+    i1: tuple[float, float],
+    ang_deg: float,
+    s_ft: float,
+    clip_se: tuple[tuple[float, float], tuple[float, float]] | None = None,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Compute outer-to-inner endpoints along fixed beam angle `ang_deg` at offset `s_ft` along bay `o0->o1`."""
+    dx, dy = o1[0] - o0[0], o1[1] - o0[1]
+    L = math.hypot(dx, dy)
+    po = (o0[0] + s_ft * dx / L, o0[1] + s_ft * dy / L)
+    rad = math.radians(ang_deg)
+    ray_pt = (po[0] - math.cos(rad), po[1] - math.sin(rad))
+    pi = _line_intersect_2d(po, ray_pt, i0, i1)
+    if clip_se is not None:
+        pi_se = _line_intersect_2d(po, ray_pt, clip_se[0], clip_se[1])
+        if math.hypot(po[0] - pi_se[0], po[1] - pi_se[1]) < math.hypot(po[0] - pi[0], po[1] - pi[1]):
+            pi = pi_se
+    return pi, po
+
+
+def _clip_segment_to_well_circle(
+    p_start: tuple[float, float],
+    p_toward: tuple[float, float],
+    radius_ft: float = 46.2,
+) -> tuple[float, float] | None:
+    """Clip inward ray p_start->p_toward where it enters circle `radius_ft` centered on WP #3A."""
+    dx, dy = p_toward[0] - p_start[0], p_toward[1] - p_start[1]
+    L = math.hypot(dx, dy)
+    if L < 1e-6:
+        return None
+    ux, uy = dx / L, dy / L
+    fx, fy = p_start[0] - G.WP3A[0], p_start[1] - G.WP3A[1]
+    b_coef = 2.0 * (fx * ux + fy * uy)
+    c_coef = fx * fx + fy * fy - radius_ft ** 2
+    disc = b_coef * b_coef - 4.0 * c_coef
+    if disc < 0.0:
+        return None
+    s_hit = (-b_coef - math.sqrt(disc)) / 2.0
+    if s_hit <= 0.0:
+        return None
+    return (p_start[0] + s_hit * ux, p_start[1] + s_hit * uy)
+
+
 def _emit_cantilever_fan_beams(
     tb: TraceBuilder,
     bays: list[tuple[tuple[float, float], tuple[float, float]]],
@@ -1871,54 +1925,29 @@ def _emit_cantilever_fan_beams(
     thick_in: float,
     slug_prefix: str,
     note_prefix: str,
-    ray_dir_4_deg: float = 59.0,
-    n_spaces_2: int = 6,
-    n_spaces_3: int = 7,
+    clip_bay4_to_se: bool = True,
 ) -> None:
-    """Emit cantilevered Bay 1–4 ribs anchored to outer north wall and inner chord/wall."""
-    b1_p0, b1_p1 = bays[0]
-    b1_L = math.hypot(b1_p1[0] - b1_p0[0], b1_p1[1] - b1_p0[1])
-    u1x, u1y = (b1_p1[0] - b1_p0[0]) / b1_L, (b1_p1[1] - b1_p0[1]) / b1_L
-    n1x, n1y = u1y, -u1x
-
+    """Emit all 19 parallel cantilevered Bay 1–4 ribs anchored to outer north wall and inner chord/wall."""
     idx = 0
-    # Bay 1: 4 parallel beams perpendicular to Bay 1 @ 8'-0" O.C.
-    i1_a, i1_b = inner_spans[0]
-    for s in (9.5, 17.5, 25.5, 33.5):
-        po = (b1_p0[0] + s * u1x, b1_p0[1] + s * u1y)
-        pi = _line_intersect_2d(po, (po[0] + n1x, po[1] + n1y), i1_a, i1_b)
-        idx += 1
-        tb.wall_poly(f"{slug_prefix}-{idx:02d}", thick_wall_poly(pi, po, width_ft), f"{note_prefix} Bay 1 #{idx}", mat=MAT_CONC, kind="structural_member", thick_in=thick_in)
-
-    # Bay 2 & Bay 3: fanned beams across equal bay divisions
-    for bay_idx, n_sp in ((1, n_spaces_2), (2, n_spaces_3)):
+    for bay_idx, (ang_deg, s_list) in enumerate(_PARALLEL_BAY_SPECS):
         o0, o1 = bays[bay_idx]
         i0, i1 = inner_spans[bay_idx]
-        for k in range(1, n_sp):
-            t = k / float(n_sp)
-            pi = _lerp_pt(i0, i1, t)
-            po = _lerp_pt(o0, o1, t)
+        clip_se = (i1, G.PT_E) if (clip_bay4_to_se and bay_idx == 3 and i1 != G.PT_E) else None
+        for s in s_list:
+            pi, po = _parallel_bay_segment(o0, o1, i0, i1, ang_deg, s, clip_se=clip_se)
             idx += 1
-            tb.wall_poly(f"{slug_prefix}-{idx:02d}", thick_wall_poly(pi, po, width_ft), f"{note_prefix} Bay {bay_idx + 1} #{idx}", mat=MAT_CONC, kind="structural_member", thick_in=thick_in)
-
-    # Bay 4: 5 parallel beams along 59.0 deg from middle girder / SE diagonal wall
-    b4_p0, b4_p1 = bays[3]
-    b4_L = math.hypot(b4_p1[0] - b4_p0[0], b4_p1[1] - b4_p0[1])
-    u4x, u4y = (b4_p1[0] - b4_p0[0]) / b4_L, (b4_p1[1] - b4_p0[1]) / b4_L
-    ang4 = math.radians(ray_dir_4_deg)
-    r4x, r4y = math.cos(ang4), math.sin(ang4)
-    i4_a, i4_b = inner_spans[3]
-    for s in (6.8, 15.6, 24.4, 33.2, 41.2):
-        po = (b4_p0[0] + s * u4x, b4_p0[1] + s * u4y)
-        pi_g = _line_intersect_2d(po, (po[0] - r4x, po[1] - r4y), i4_a, i4_b)
-        pi_se = _line_intersect_2d(po, (po[0] - r4x, po[1] - r4y), i4_b, G.PT_E)
-        pi = pi_g if math.hypot(po[0] - pi_g[0], po[1] - pi_g[1]) < math.hypot(po[0] - pi_se[0], po[1] - pi_se[1]) else pi_se
-        idx += 1
-        tb.wall_poly(f"{slug_prefix}-{idx:02d}", thick_wall_poly(pi, po, width_ft), f"{note_prefix} Bay 4 #{idx}", mat=MAT_CONC, kind="structural_member", thick_in=thick_in)
+            tb.wall_poly(
+                f"{slug_prefix}-{idx:02d}",
+                thick_wall_poly(pi, po, width_ft),
+                f"{note_prefix} Bay {bay_idx + 1} #{idx}",
+                mat=MAT_CONC,
+                kind="structural_member",
+                thick_in=thick_in,
+            )
 
 
 def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
-    """Emit Level 2 or Level 3 girders, fulcrum cantilever beams, T-beams, and well framing."""
+    """Emit Level 2 or Level 3 girders, fulcrum cantilever beams, parallel T-beams, and well framing."""
     fg = _fan_ring_geometry()
     bays = fg["bays"]
     l1_bays = fg["l1_bays"]
@@ -1939,11 +1968,11 @@ def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
     tb.wall_poly("edge-girder-w", thick_wall_poly(G.PT_A, G.PT_A_INNER_JUNC, 0.85, offset_ratio=-0.5), f"Level {level} West Edge Girder", mat=MAT_CONC, kind="structural_member", thick_in=10.2)
     tb.wall_poly("edge-girder-e", thick_wall_poly(G.PT_LOUNGE_JUNC, G.PT_E, 0.85, offset_ratio=-0.5), f"Level {level} East Diagonal Edge Girder", mat=MAT_CONC, kind="structural_member", thick_in=10.2)
 
-    # 2. Outer cantilever fulcrum girders (G2.5-G2.8 / G3.5-G3.8) along L1 retaining wall line
+    # 2. Outer cantilever fulcrum girders (G2.5-G2.8 / G3.5-G3.8) centered on L1 wall line / C-9..C-12
     for b_idx, (q0, q1) in enumerate(l1_bays, start=1):
         tb.wall_poly(
             f"fulcrum-g{level}-{4 + b_idx}",
-            thick_wall_poly(q0, q1, 1.25, offset_ratio=-0.5),
+            thick_wall_poly(q0, q1, 1.25, offset_ratio=0.0),
             f"Level {level} Cantilever Fulcrum Girder G{level}.{4 + b_idx} (inset ~5'-8\" over L1 wall)",
             mat=MAT_CONC,
             kind="structural_member",
@@ -1976,7 +2005,7 @@ def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
         tb.wall_poly(f"bm-hcol-{idx}l", thick_wall_poly(pl, l_out, 0.95), f"Level {level} H-Col #{idx} Left Flange Beam", mat=MAT_CONC, kind="structural_member", thick_in=12.0)
         tb.wall_poly(f"bm-hcol-{idx}r", thick_wall_poly(pr, r_out, 0.95), f"Level {level} H-Col #{idx} Right Flange Beam", mat=MAT_CONC, kind="structural_member", thick_in=12.0)
 
-    # 5. Outer bay cantilevered T-beams (running across fulcrum girder to perimeter)
+    # 5. Outer bay parallel cantilevered T-beams (running across fulcrum girder to perimeter)
     _emit_cantilever_fan_beams(
         tb,
         bays,
@@ -2000,11 +2029,18 @@ def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
         ]:
             tb.wall_poly(slug, thick_wall_poly(a, b, 0.80), f"Level 2 Inner Fan Radial Beam {slug}", mat=MAT_CONC, kind="structural_member", thick_in=9.6)
         mid_idx = 0
-        for o0, o1, i0, i1 in [(p_c15, p_c16, w_pts[1], w_pts[2]), (p_c17, p_c18, w_pts[2], w_pts[3])]:
-            for k in range(1, 4):
-                t = k / 4.0
+        for bay_idx, o0, o1, i0, i1, s_sub in [
+            (1, p_c15, p_c16, w_pts[1], w_pts[2], (15.6, 23.4, 31.2)),
+            (2, p_c17, p_c18, w_pts[2], w_pts[3], (9.5, 16.6, 23.7)),
+        ]:
+            ang_deg = _PARALLEL_BAY_SPECS[bay_idx][0]
+            b_o0, b_o1 = bays[bay_idx]
+            for s in s_sub:
+                p_mid, _ = _parallel_bay_segment(b_o0, b_o1, o0, o1, ang_deg, s)
+                rad = math.radians(ang_deg)
+                p_in = _line_intersect_2d(p_mid, (p_mid[0] - math.cos(rad), p_mid[1] - math.sin(rad)), i0, i1)
                 mid_idx += 1
-                tb.wall_poly(f"bm-mid-{mid_idx:02d}", thick_wall_poly(_lerp_pt(o0, o1, t), _lerp_pt(i0, i1, t), 0.78), f"Level 2 Inner Fan Beam #{mid_idx}", mat=MAT_CONC, kind="structural_member", thick_in=9.4)
+                tb.wall_poly(f"bm-mid-{mid_idx:02d}", thick_wall_poly(p_mid, p_in, 0.78), f"Level 2 Inner Parallel Fan Beam #{mid_idx}", mat=MAT_CONC, kind="structural_member", thick_in=9.4)
         tb.add("l2-well-edge-arc", "construction_arc", _pts_r(arc_pts(G.WP3A, 22.0, 18.0, 162.0, steps=36)), ingetrazo_layer="L-WELL-ARC", notes="Level 2 Reading Well Curved Opening Edge R=22'-0\"")
         _add_inner_well_piers(tb, note_prefix="Level 2 ")
     else:
@@ -2012,24 +2048,24 @@ def _add_fan_concrete_framing(tb: TraceBuilder, level: int) -> None:
         tb.add("well-edge-beam", "construction_arc", _pts_r(arc_pts(G.WP3A, G.R_WELL_L2_WALL, 22.0, 152.0, steps=40)), ingetrazo_layer="L-WELL-ARC", notes="Level 3 12\" Concrete Mezzanine Cantilever Edge R=31'-10\"")
         tb.add("l3-inner-well-ring", "construction_arc", _pts_r(arc_pts(G.WP3A, 21.33, 22.0, 152.0, steps=40)), ingetrazo_layer="L-WELL-ARC", notes="Level 3 Inner Reading Well Curved Beam Ring BM 3.55–3.59")
         rib_idx = 0
-        for o0, o1, i0, i1 in [(p_c15, p_c16, w_pts[1], w_pts[2]), (p_c17, p_c18, w_pts[2], w_pts[3])]:
-            for k in range(5):
-                t = k / 4.0
-                a = _lerp_pt(o0, o1, t)
-                b_tgt = _lerp_pt(i0, i1, t)
-                dx, dy = b_tgt[0] - a[0], b_tgt[1] - a[1]
-                L = math.hypot(dx, dy)
-                ux, uy = dx / L, dy / L
-                fx, fy = a[0] - G.WP3A[0], a[1] - G.WP3A[1]
-                b_coef = 2.0 * (fx * ux + fy * uy)
-                c_coef = fx * fx + fy * fy - 46.2 ** 2
-                disc = b_coef * b_coef - 4.0 * c_coef
-                if disc >= 0.0:
-                    s_hit = (-b_coef - math.sqrt(disc)) / 2.0
-                    if s_hit > 0.0:
-                        rib_idx += 1
-                        b_hit = (a[0] + s_hit * ux, a[1] + s_hit * uy)
-                        tb.wall_poly(f"bm-mezz-rib-{rib_idx:02d}", thick_wall_poly(a, b_hit, 0.72), f"Level 3 Mezzanine Radial Cantilever Rib #{rib_idx}", mat=MAT_CONC, kind="structural_member", thick_in=8.6)
+        for a, b_tgt in [(p_c15, w_pts[1]), (p_c16, w_pts[2]), (p_c17, w_pts[2]), (p_c18, w_pts[3])]:
+            b_hit = _clip_segment_to_well_circle(a, b_tgt, 46.2)
+            if b_hit is not None:
+                rib_idx += 1
+                tb.wall_poly(f"bm-mezz-rib-{rib_idx:02d}", thick_wall_poly(a, b_hit, 0.72), f"Level 3 Mezzanine Radial Cantilever Rib #{rib_idx}", mat=MAT_CONC, kind="structural_member", thick_in=8.6)
+        for bay_idx, o0, o1, s_sub in [
+            (1, p_c15, p_c16, (15.6, 23.4, 31.2)),
+            (2, p_c17, p_c18, (9.5, 16.6, 23.7, 30.8)),
+        ]:
+            ang_deg = _PARALLEL_BAY_SPECS[bay_idx][0]
+            b_o0, b_o1 = bays[bay_idx]
+            rad = math.radians(ang_deg)
+            for s in s_sub:
+                p_mid, _ = _parallel_bay_segment(b_o0, b_o1, o0, o1, ang_deg, s)
+                b_hit = _clip_segment_to_well_circle(p_mid, (p_mid[0] - math.cos(rad), p_mid[1] - math.sin(rad)), 46.2)
+                if b_hit is not None:
+                    rib_idx += 1
+                    tb.wall_poly(f"bm-mezz-rib-{rib_idx:02d}", thick_wall_poly(p_mid, b_hit, 0.72), f"Level 3 Mezzanine Parallel Cantilever Rib #{rib_idx}", mat=MAT_CONC, kind="structural_member", thick_in=8.6)
 
 
 def build_07_a7(record: dict[str, Any]) -> None:
@@ -2105,12 +2141,12 @@ def build_33_s2(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 1 Framing & Foundation Plan 33-s2."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S2":
-            det["origin_px"] = [620.69, 418.51]
-            det["px_per_ft_x"] = 3.3689
-            det["px_per_ft_y"] = 3.3752
-            det["rot_deg"] = 0.125
+            det["origin_px"] = [619.7, 417.5]
+            det["px_per_ft_x"] = 3.372
+            det["px_per_ft_y"] = 3.388
+            det["rot_deg"] = 0.14
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/S2", 3.3689, 3.3752)
+    _reconcile_measured_facts(record, "PLAN/S2", 3.372, 3.388)
 
     tb = TraceBuilder("s2", "PLAN/S2")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
@@ -2137,8 +2173,6 @@ def build_33_s2(record: dict[str, Any]) -> None:
         thick_in=11.0,
         slug_prefix="cant-rib",
         note_prefix="Level 1 North Cantilever Counterfort Rib",
-        n_spaces_2=6,
-        n_spaces_3=6,
     )
 
     pent = get_l1_inner_pentagon_ft()
@@ -2190,12 +2224,12 @@ def build_34_s3(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 2 Framing & Foundation Plan 34-s3."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S3":
-            det["origin_px"] = [619.08, 418.44]
-            det["px_per_ft_x"] = 3.3615
-            det["px_per_ft_y"] = 3.3707
-            det["rot_deg"] = 0.385
+            det["origin_px"] = [617.7, 417.0]
+            det["px_per_ft_x"] = 3.368
+            det["px_per_ft_y"] = 3.384
+            det["rot_deg"] = 0.36
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/S3", 3.3615, 3.3707)
+    _reconcile_measured_facts(record, "PLAN/S3", 3.368, 3.384)
 
     tb = TraceBuilder("s3", "PLAN/S3")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
@@ -2231,12 +2265,12 @@ def build_35_s4(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 3 Framing & Foundation Plan 35-s4."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S4":
-            det["origin_px"] = [619.16, 418.61]
-            det["px_per_ft_x"] = 3.3645
-            det["px_per_ft_y"] = 3.3792
-            det["rot_deg"] = 0.325
+            det["origin_px"] = [617.8, 417.3]
+            det["px_per_ft_x"] = 3.369
+            det["px_per_ft_y"] = 3.390
+            det["rot_deg"] = 0.31
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/S4", 3.3645, 3.3792)
+    _reconcile_measured_facts(record, "PLAN/S4", 3.369, 3.390)
 
     tb = TraceBuilder("s4", "PLAN/S4")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
@@ -2285,12 +2319,12 @@ def build_36_s5(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S5":
             det["bbox_px"] = [52, 104, 1066, 695]
-            det["origin_px"] = [619.09, 419.52]
-            det["px_per_ft_x"] = 3.3632
-            det["px_per_ft_y"] = 3.3771
-            det["rot_deg"] = -0.050
+            det["origin_px"] = [618.2, 418.2]
+            det["px_per_ft_x"] = 3.367
+            det["px_per_ft_y"] = 3.388
+            det["rot_deg"] = -0.05
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/S5", 3.3632, 3.3771)
+    _reconcile_measured_facts(record, "PLAN/S5", 3.367, 3.388)
 
     tb = TraceBuilder("s5", "PLAN/S5")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=105.0, include_all_wps=True)
