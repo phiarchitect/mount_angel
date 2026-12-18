@@ -626,13 +626,351 @@ def build_12_a12(record: dict[str, Any]) -> None:
     record["primitives"] = tbs.items + tbn.items + keep
 
 
+# ---------------------------------------------------------------------------
+# Wave 3 — Wall Sections (17-a17, 18-a18), Roof Details (07-a7), Steel (47-s16)
+# ---------------------------------------------------------------------------
+
+
+def build_17_a17(record: dict[str, Any]) -> None:
+    """Trace Typical Wall Sections 1/A17..5/A17 & PILASTER/A17 (17-a17) at 1/2\"=1'-0\"."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "1/A17":
+            det["origin_px"] = [955.0, 285.0]
+            det["px_per_ft_x"] = 13.78
+            det["px_per_ft_y"] = 13.78
+            det["status"] = "traced"
+        elif did == "2/A17":
+            det["origin_px"] = [698.0, 285.0]
+            det["px_per_ft_x"] = 13.78
+            det["px_per_ft_y"] = 13.78
+            det["status"] = "traced"
+        elif did == "3/A17":
+            det["origin_px"] = [492.0, 285.0]
+            det["px_per_ft_x"] = 13.78
+            det["px_per_ft_y"] = 13.78
+            det["status"] = "traced"
+        elif did == "4/A17":
+            det["origin_px"] = [232.0, 265.0]
+            det["px_per_ft_x"] = 13.78
+            det["px_per_ft_y"] = 13.78
+            det["status"] = "traced"
+        elif did == "5/A17":
+            det["origin_px"] = [180.0, 683.4]
+            det["px_per_ft_x"] = 13.78
+            det["px_per_ft_y"] = 13.78
+            det["status"] = "traced"
+        elif did == "PILASTER/A17":
+            det["origin_px"] = [920.0, 622.0]
+            det["px_per_ft_x"] = 40.5
+            det["px_per_ft_y"] = 40.5
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "1/A17", 13.78, 13.78)
+
+    items: list[dict[str, Any]] = []
+
+    # 1/A17 — 3-Story North Curtain Wall Section (u=0 outer brick face, interior left u<0, v=+Z)
+    tb1 = TraceBuilder("a17d1", "1/A17")
+    for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3"), (11.333, "Ceil"), (17.95, "NPara")):
+        tb1.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-11.5, z), (3.5, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"1/A17 {lbl}")
+    tb1.wall_poly("footing", rect_poly(-4.5, -31.0, -0.8, -29.2), "North Wall Concrete Spread Footing", mat=MAT_CONC, thick_in=22.0)
+    tb1.wall_poly("l1-wall", rect_poly(-3.8, -29.2, -2.5, -14.0), "Level 1 Exposed Concrete Retaining Wall (stepped back 2'-6\")", mat=MAT_CONC, thick_in=15.0)
+    tb1.wall_poly("l2-spandrel", rect_poly(-1.1, -14.8, 0.0, -10.5), "Level 2 Exterior Brick Spandrel & Concrete Curb", mat=MAT_BRICK, thick_in=13.0)
+    tb1.wall_poly("l3-spandrel", rect_poly(-1.1, -0.8, 0.0, 3.2), "Level 3 Brick Sill Wall & Concrete Edge Beam", mat=MAT_BRICK, thick_in=13.0)
+    tb1.wall_poly("roof-parapet", rect_poly(-1.1, 14.5, 0.0, 17.95), "North Roof Coping Parapet & Steel Eave Cantilever", mat=MAT_BRICK, thick_in=13.0)
+    tb1.wall_poly("slab-l1", rect_poly(-11.0, -29.2, -3.5, -28.5), "L1 Slab on Grade", mat=MAT_CONC, kind="structural_slab", thick_in=8.5)
+    tb1.wall_poly("slab-l2", rect_poly(-11.0, -14.8, -0.8, -14.0), "L2 Structural Concrete Slab & Beam", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tb1.wall_poly("slab-l3", rect_poly(-11.0, -0.8, -0.8, 0.0), "L3 Reading Room Slab & Edge Girder", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tb1.wall_poly("roof-deck", rect_poly(-11.0, 11.33, 0.0, 15.6), "Cantilevered North Eave Steel & Wood Ceiling Deck", mat=MAT_WOOD_STRUCT, thick_in=10.0)
+    tb1.add("win-l2", "curtain_glazing", rect_poly(-0.7, -10.5, -0.2, -3.8), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Level 2 Carrel Glazing Unit")
+    tb1.add("win-l3", "curtain_glazing", rect_poly(-0.7, 9.2, -0.2, 14.5), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Level 3 North Clerestory Glazing")
+    tb1.add("carrel-desk", "millwork_outline", rect_poly(-5.5, 0.0, -1.2, 2.5), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="North Perimeter Reading Desk")
+    items.extend(tb1.items)
+
+    # 2/A17 — East Wall Section (Periodical Lounge / Seminar)
+    tb2 = TraceBuilder("a17d2", "2/A17")
+    tb2.wall_poly("footing", rect_poly(-3.0, -22.0, 0.5, -20.0), "East Wall Concrete Footing", mat=MAT_CONC, thick_in=24.0)
+    tb2.wall_poly("l12-wall", rect_poly(-1.2, -20.0, 0.0, -10.5), "East Foundation & Seminar Lower Wall", mat=MAT_CONC, thick_in=14.0)
+    tb2.wall_poly("l23-spandrel", rect_poly(-1.1, -3.5, 0.0, 4.0), "Level 2/3 East Brick Spandrel", mat=MAT_BRICK, thick_in=13.0)
+    tb2.wall_poly("parapet", rect_poly(-1.1, 13.8, 0.0, 17.95), "East Wall Parapet & Coping", mat=MAT_BRICK, thick_in=13.0)
+    tb2.wall_poly("slab-l2", rect_poly(-8.5, -14.8, -1.0, -14.0), "Seminar L2 Concrete Slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tb2.wall_poly("slab-l3", rect_poly(-8.5, -0.8, -1.0, 0.0), "Periodical Lounge L3 Slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tb2.wall_poly("roof-deck", rect_poly(-8.5, 13.2, 0.0, 14.3), "Roof Framing & Metal Deck", mat=MAT_STEEL, thick_in=12.0)
+    tb2.add("win-l2", "curtain_glazing", rect_poly(-0.7, -10.5, -0.2, -3.5), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Seminar East Glazing")
+    tb2.add("win-l3", "curtain_glazing", rect_poly(-0.7, 4.0, -0.2, 13.2), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Periodical Lounge Curtain Glazing")
+    items.extend(tb2.items)
+
+    # 3/A17 — West Wing North & West Walls (Receiving / Bindery / Reproduction)
+    tb3 = TraceBuilder("a17d3", "3/A17")
+    tb3.wall_poly("footing", rect_poly(-2.5, -26.0, 1.0, -24.0), "West Wing Foundation Footing", mat=MAT_CONC, thick_in=24.0)
+    tb3.wall_poly("wall-l12", rect_poly(-1.1, -24.0, 0.0, -10.0), "Bindery Concrete Retaining Wall", mat=MAT_CONC, thick_in=13.0)
+    tb3.wall_poly("wall-l23", rect_poly(-1.1, -4.5, 0.0, 4.5), "West Wing Brick Wall", mat=MAT_BRICK, thick_in=13.0)
+    tb3.wall_poly("parapet", rect_poly(-1.1, 13.8, 0.0, 15.0), "West Wing South/North Parapet", mat=MAT_BRICK, thick_in=13.0)
+    tb3.wall_poly("slab-l2", rect_poly(-10.0, -14.8, -1.0, -14.0), "Receiving / Bindery L2 Concrete Slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tb3.wall_poly("slab-l3", rect_poly(-10.0, -0.8, -1.0, 0.0), "Reproduction / Cataloging L3 Slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tb3.wall_poly("roof", rect_poly(-10.0, 13.2, 0.0, 14.1), "West Wing Roof Slab", mat=MAT_STEEL, thick_in=10.5)
+    tb3.add("win-l2", "curtain_glazing", rect_poly(-0.7, -10.0, -0.2, -4.5), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Bindery L2 Window")
+    tb3.add("win-l3", "curtain_glazing", rect_poly(-0.7, 4.5, -0.2, 13.2), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Reproduction L3 Clerestory Window")
+    items.extend(tb3.items)
+
+    # 4/A17 — South & West Walls (Librarian & Staff)
+    tb4 = TraceBuilder("a17d4", "4/A17")
+    tb4.wall_poly("footing", rect_poly(-1.2, -5.0, 1.5, -1.0), "Grade Beam & Pier @ South Office Wall", mat=MAT_CONC, thick_in=18.0)
+    tb4.wall_poly("sill-wall", rect_poly(0.0, 1.33, 1.1, 5.2), "South Wall Brick Sill Below Office Window", mat=MAT_BRICK, thick_in=13.0)
+    tb4.wall_poly("parapet", rect_poly(0.0, 11.4, 1.1, 15.0), "South Wing Wall & Copper Parapet", mat=MAT_BRICK, thick_in=13.0)
+    tb4.wall_poly("slab-lobby", rect_poly(0.5, 0.5, 7.5, 1.33), "Librarian / Staff Slab (+1'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tb4.wall_poly("roof-deck", rect_poly(0.0, 13.2, 7.5, 14.0), "South Wing Roof Framing", mat=MAT_STEEL, thick_in=10.0)
+    tb4.add("win-office", "curtain_glazing", rect_poly(0.2, 5.2, 0.7, 11.4), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="South Office Window & Slat Unit")
+    items.extend(tb4.items)
+
+    # 5/A17 — Rare Book & Meeting Room (Auditorium) High Wall Section
+    tb5 = TraceBuilder("a17d5", "5/A17")
+    tb5.wall_poly("aud-base", rect_poly(-0.8, -1.5, 1.2, 6.2), "Rare Book Concrete & Brick Lower Wall", mat=MAT_BRICK, thick_in=14.0)
+    tb5.wall_poly("aud-parapet", rect_poly(0.0, 16.2, 1.1, 19.28), "Rare Book High Terrace Brick Parapet (+19'-3\")", mat=MAT_BRICK, thick_in=13.0)
+    tb5.wall_poly("aud-slab", rect_poly(0.8, 0.5, 9.0, 1.33), "Rare Book / Meeting Room Floor Slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tb5.wall_poly("aud-roof", rect_poly(0.5, 16.5, 9.0, 17.6), "Auditorium Sloped Roof Beam & Acoustic Soffit", mat=MAT_CONC, kind="structural_member", thick_in=13.0)
+    tb5.add("aud-win", "curtain_glazing", rect_poly(0.2, 6.2, 0.7, 16.2), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="Rare Book Room Clerestory & Slat Window")
+    items.extend(tb5.items)
+
+    # PILASTER/A17 — Exterior Pilaster Plan Detail (1-1/2"=1'-0")
+    tbp = TraceBuilder("a17pil", "PILASTER/A17")
+    tbp.wall_poly("pil-conc", rect_poly(-0.8, -0.5, 0.8, 0.6), "Reinforced Concrete Pilaster Core", mat=MAT_CONC, thick_in=14.0)
+    tbp.wall_poly("pil-brick", rect_poly(-1.2, -0.9, 1.4, -0.5), "Flared Brick Facing Jamb Return", mat=MAT_BRICK, thick_in=5.0)
+    items.extend(tbp.items)
+
+    record["primitives"] = items
+
+
+def build_18_a18(record: dict[str, Any]) -> None:
+    """Trace South Wall & Daylight Scoop Sections (18-a18: 1/A18..7/A18) with high-detail CAD curves."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "3/A18":
+            det["origin_px"] = [204.0, 293.7]
+            det["px_per_ft_x"] = 20.8
+            det["px_per_ft_y"] = 20.8
+            det["status"] = "traced"
+        elif did == "2/A18":
+            det["origin_px"] = [450.0, 293.7]
+            det["px_per_ft_x"] = 20.8
+            det["px_per_ft_y"] = 20.8
+            det["status"] = "traced"
+        elif did == "1/A18":
+            det["origin_px"] = [804.0, 293.7]
+            det["px_per_ft_x"] = 20.8
+            det["px_per_ft_y"] = 20.8
+            det["status"] = "traced"
+        elif did == "6/A18":
+            det["origin_px"] = [186.0, 376.0]
+            det["px_per_ft_x"] = 40.5
+            det["px_per_ft_y"] = 40.5
+            det["status"] = "traced"
+        elif did == "7/A18":
+            det["origin_px"] = [186.0, 626.0]
+            det["px_per_ft_x"] = 40.5
+            det["px_per_ft_y"] = 40.5
+            det["status"] = "traced"
+        elif did == "5/A18":
+            det["origin_px"] = [396.0, 528.0]
+            det["px_per_ft_x"] = 20.25
+            det["px_per_ft_y"] = 20.25
+            det["status"] = "traced"
+        elif did == "4/A18":
+            det["origin_px"] = [681.0, 613.0]
+            det["px_per_ft_x"] = 22.05
+            det["px_per_ft_y"] = 22.05
+            det["status"] = "traced"
+
+    items: list[dict[str, Any]] = []
+
+    # Helper for 1/A18, 2/A18, 3/A18 South Wall Sections (u=0 outer brick face, v=Z ft)
+    def add_south_wall_sec(did: str, slug_pre: str, has_lobby_door: bool = False, has_skylight: bool = False) -> None:
+        tb = TraceBuilder(slug_pre, did)
+        tb.wall_poly("grade-beam", rect_poly(-0.3, -1.5, 1.5, 0.7), "South Wall Concrete Grade Beam", mat=MAT_CONC, thick_in=18.0)
+        tb.wall_poly("lobby-slab", rect_poly(0.8, 0.7, 5.8, 1.33), "Lobby Level Floor Slab (+1'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=7.5)
+        tb.wall_poly("sill-brick", rect_poly(0.0, 1.33, 1.1, 2.2), "South Brick Sill Curb", mat=MAT_BRICK, thick_in=13.0)
+        tb.wall_poly("head-brick", rect_poly(0.0, 11.4, 1.1, 15.0), "Upper South Wall Brick Fascia & Parapet (+15'-0\")", mat=MAT_BRICK, thick_in=13.0)
+        tb.wall_poly("roof-deck", rect_poly(0.5, 11.6, 5.8, 12.6), "Roof Framing, Metal Deck & Lath/Plaster Soffit", mat=MAT_STEEL, thick_in=12.0)
+        tb.add("curtain-glz", "curtain_glazing", rect_poly(0.25, 2.2, 0.65, 11.4), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes=f"{did} Aluminum Curtain Wall / Door Elevation")
+        if has_lobby_door:
+            tb.add("transom", "curtain_glazing", _pts_r([(0.25, 8.33), (5.5, 8.33)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-GLAZ", notes="8'-4\" Lobby Entrance Door Transom Bar")
+        if has_skylight:
+            tb.add("conical-well", "window_opening", _pts_r([(2.5, 11.6), (3.1, 15.2), (4.7, 15.2), (5.3, 11.6)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes="Conical Dome Skylight Well & Splayed Curb")
+        items.extend(tb.items)
+
+    add_south_wall_sec("3/A18", "a18d3")
+    add_south_wall_sec("2/A18", "a18d2", has_lobby_door=True)
+    add_south_wall_sec("1/A18", "a18d1", has_skylight=True)
+
+    # 4/A18 — High-Detail Parabolic North Daylight Scoop Architectural Section (30+ primitives)
+    tb4 = TraceBuilder("a18d4", "4/A18")
+    tb4.add("ceiling-opening", "opening_span", _pts_r([[0.0, 0.0], [12.3333, 0.0]]), ingetrazo_layer="L-SECT-ANNO", notes="12'-4\" Ceiling Opening Span from Inner Scoop Face")
+    # Parabolic acoustic lath & plaster vault (0,0) curving smoothly up to skylight crest (5.92, 8.33)
+    vault_pts = [[_r(5.92 * (1.0 - math.cos(t))), _r(8.33 * math.sin(t))] for t in [i * (math.pi * 0.5) / 18 for i in range(19)]]
+    tb4.add("plaster-vault-inner", "roof_profile", vault_pts, fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-PLASTER", notes="3/4\" Lath & Plaster Acoustic Cove Inner Curve (R=7'-8\")")
+    vault_out = [[_r(p[0] - 0.35), _r(p[1] + 0.15)] for p in vault_pts]
+    tb4.wall_poly("plaster-cove-shell", vault_pts + list(reversed(vault_out)), "Curved Metal Furring & Plaster Acoustic Cove", mat=MAT_GYPSUM, thick_in=4.0)
+    # Sloped Copper Monitor Roof & Zonolite Lightweight Concrete Fill over Metal Deck
+    tb4.add("copper-roof-south", "roof_profile", _pts_r([(-5.2, 4.9), (6.1, 8.65)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-ROOF", notes="16 oz Copper Standing-Seam Scoop Roof & 2\" Zonolite Fill")
+    tb4.wall_poly("metal-deck-south", _pts_r([(-5.2, 3.6), (6.1, 8.35), (6.1, 8.0), (-5.2, 3.2)]), "1-1/2\" Steel Deck Supporting Copper Scoop", mat=MAT_STEEL, kind="structural_member", thick_in=4.0)
+    # North Sloped Wire-Glass Skylight Assembly (6.1, 8.5) -> (12.33, 0.0)
+    tb4.wall_poly("skylight-curb-top", rect_poly(5.4, 8.0, 6.5, 8.95), "Skylight Ridge Structural Curb & Copper Flashing", mat=MAT_STEEL, kind="structural_member", thick_in=8.0)
+    tb4.add("skylight-glazing", "curtain_glazing", _pts_r([[6.05, 8.45], [12.333, 0.0]]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="North Sloped 1/4\" Wire-Glass Skylight Monitor")
+    tb4.add("skylight-glazing-in", "curtain_glazing", _pts_r([[5.85, 8.15], [12.05, 0.0]]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Skylight Aluminum Mullion Inner Chord")
+    # Roof Steel Framing Beams (24WF68 / 18WF50 / 12WF27) & North Roof Deck beyond scoop
+    tb4.wall_poly("beam-18wf50", rect_poly(-0.35, 3.4, 0.35, 4.9), "18WF50 / 24WF68 Daylight Scoop Support Girder", mat=MAT_STEEL, kind="structural_member", thick_in=8.4)
+    tb4.wall_poly("beam-12wf27-mid", rect_poly(-3.8, 3.4, -3.2, 4.5), "12WF27 Monitor Roof Purlin", mat=MAT_STEEL, kind="structural_member", thick_in=6.5)
+    tb4.wall_poly("north-fan-deck", rect_poly(9.0, 3.5, 14.5, 4.25), "North Fan Roof 1-1/2\" Steel Deck & Built-Up Roofing", mat=MAT_STEEL, thick_in=9.0)
+    tb4.wall_poly("beam-north-ring", rect_poly(12.2, 2.2, 13.0, 3.8), "24WF68 North Skylight Ring Girder", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    tb4.wall_poly("well-col-stub", rect_poly(-1.0, -2.5, 0.0, 0.2), "Concrete Well Column Support Edge", mat=MAT_CONC, thick_in=12.0)
+    tb4.add("ceiling-cove-soffit", "roof_profile", _pts_r([(-6.5, 0.0), (0.0, 0.0)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Level 3 Acoustic Plaster Ceiling Soffit")
+    items.extend(tb4.items)
+
+    # 5/A18 — Typical Well Wall / Column Skylight Section (u=-3..+3, v=-3..+8)
+    tb5 = TraceBuilder("a18d5", "5/A18")
+    tb5.wall_poly("well-wall", rect_poly(-1.8, -2.0, -0.6, 5.2), "Skylight Well Curb & Lath/Plaster Wall", mat=MAT_GYPSUM, thick_in=12.0)
+    tb5.wall_poly("hdr-24wf68", rect_poly(-0.7, -2.5, 0.7, -0.5), "24WF68 Girder Plastered Soffit", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    tb5.wall_poly("top-cap", rect_poly(-1.9, 5.2, 1.8, 5.8), "Skylight Roof Edge Coping", mat=MAT_STEEL, thick_in=6.0)
+    items.extend(tb5.items)
+
+    # 6/A18 & 7/A18 — Copper Fascia Detail & Corner Plan Detail (1-1/2"=1'-0")
+    tb6 = TraceBuilder("a18d6", "6/A18")
+    tb6.wall_poly("fascia-stud", rect_poly(0.0, -3.5, 0.7, 0.0), "16 oz Copper Standing-Seam Fascia & 16 Ga. Steel Studs", mat=MAT_STEEL, thick_in=8.0)
+    tb6.wall_poly("roof-cant", rect_poly(0.0, -0.6, 2.6, 0.2), "Built-up Roofing on Zonolite & Wood Blocking", mat=MAT_WOOD_STRUCT, thick_in=8.0)
+    items.extend(tb6.items)
+
+    tb7 = TraceBuilder("a18d7", "7/A18")
+    tb7.wall_poly("corner-l", _pts_r([(0.0, 0.0), (2.2, 0.0), (2.2, 0.7), (0.7, 0.7), (0.7, 2.2), (0.0, 2.2)]), "Copper Fascia Corner Return Plan", mat=MAT_STEEL, thick_in=8.0)
+    items.extend(tb7.items)
+
+    record["primitives"] = items
+
+
+def build_07_a7_details(record: dict[str, Any]) -> None:
+    """Calibrate and trace 07-a7 Roof, Skylight & Parapet Details while preserving PLAN/A7 primitives."""
+    det_cals = {
+        "9/A7": ([195.0, 80.0], 81.0),
+        "10/A7": ([275.0, 60.0], 81.0),
+        "11/A7": ([415.0, 80.0], 81.0),
+        "12/A7": ([760.0, 60.0], 81.0),
+        "1/A7": ([980.0, 90.0], 40.5),
+        "8/A7": ([200.0, 270.0], 81.0),
+        "13/A7": ([180.0, 430.0], 40.5),
+        "2/A7": ([975.0, 460.0], 40.5),
+        "COPPER_EAVE/A7": ([160.0, 590.0], 40.5),
+    }
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did in det_cals:
+            org, px = det_cals[did]
+            det["origin_px"] = org
+            det["px_per_ft_x"] = px
+            det["px_per_ft_y"] = px
+            det["status"] = "traced"
+
+    # Keep all verified PLAN/A7 primitives intact!
+    plan_prims = [p for p in record.get("primitives", []) if p.get("detail_id") == "PLAN/A7"]
+    det_items: list[dict[str, Any]] = []
+
+    # 8/A7 Skylight Sill Curb
+    tb8 = TraceBuilder("a7d8", "8/A7")
+    tb8.wall_poly("sill-curb", rect_poly(-0.5, -0.8, 0.4, 0.1), "Skylight Sill Concrete Curb & Copper Flashing", mat=MAT_CONC, thick_in=10.0)
+    tb8.add("sill-glz", "curtain_glazing", _pts_r([(-0.05, 0.05), (-1.4, 1.9)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Sloped 1/4\" Wire-Glass Panel from Sill Shoe")
+    det_items.extend(tb8.items)
+
+    # 9/A7 Skylight Head / Ridge
+    tb9 = TraceBuilder("a7d9", "9/A7")
+    tb9.wall_poly("head-angle", rect_poly(-0.3, -0.2, 0.4, 0.5), "Structural Steel L3x2 Ridge Frame & Copper Cap", mat=MAT_STEEL, thick_in=6.0)
+    tb9.add("head-glz", "curtain_glazing", _pts_r([(0.1, -0.05), (-1.2, -1.6)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Skylight Head Glass Seat")
+    det_items.extend(tb9.items)
+
+    # 10/A7 Vertical Skylight Mullion Plan
+    tb10 = TraceBuilder("a7d10", "10/A7")
+    tb10.wall_poly("mull-cap", rect_poly(-0.15, -0.25, 0.15, 0.25), "Extruded Aluminum Skylight Mullion Bar", mat=MAT_STEEL, thick_in=3.5)
+    tb10.add("mull-glass-l", "curtain_glazing", _pts_r([(-0.5, 0.0), (-0.15, 0.0)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Left")
+    tb10.add("mull-glass-r", "curtain_glazing", _pts_r([(0.15, 0.0), (0.5, 0.0)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Right")
+    det_items.extend(tb10.items)
+
+    # 11/A7 Conical Dome Skylight Curb
+    tb11 = TraceBuilder("a7d11", "11/A7")
+    tb11.wall_poly("curb-wall", rect_poly(-0.6, -1.0, 0.0, 0.7), "Circular Steel/Plywood Skylight Curb & Plaster Liner", mat=MAT_STEEL, thick_in=7.0)
+    tb11.wall_poly("roof-slab", rect_poly(0.0, -0.5, 1.1, -0.1), "1-1/2\" Steel Deck & Built-Up Roofing", mat=MAT_STEEL, thick_in=5.0)
+    tb11.add("dome-arc", "curtain_glazing", _pts_r([(0.0, 0.7), (-0.4, 0.9), (-0.8, 0.8)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes="Double Acrylic Conical Skylight Dome Rim")
+    det_items.extend(tb11.items)
+
+    # 12/A7 Overflow Scupper & Curb
+    tb12 = TraceBuilder("a7d12", "12/A7")
+    tb12.wall_poly("scupper-parapet", rect_poly(-0.6, -0.6, 0.4, 0.7), "Brick Parapet & Copper Overflow Scupper Liner", mat=MAT_BRICK, thick_in=12.0)
+    det_items.extend(tb12.items)
+
+    # 1/A7 & 2/A7 Parapet Wall Sections
+    for did, pre in (("1/A7", "a7d1"), ("2/A7", "a7d2")):
+        tbp = TraceBuilder(pre, did)
+        tbp.wall_poly("brick-para", rect_poly(-0.8, -2.5, 0.2, 2.5), f"{did} Brick Parapet & 24 Ga. Copper Coping", mat=MAT_BRICK, thick_in=12.0)
+        tbp.wall_poly("deck-tie", rect_poly(-2.0, -1.0, -0.8, -0.3), f"{did} Cantilevered Roof Deck & Cant Strip", mat=MAT_STEEL, thick_in=8.0)
+        det_items.extend(tbp.items)
+
+    # 13/A7 Window Washer Anchor Parapet
+    tb13 = TraceBuilder("a7d13", "13/A7")
+    tb13.wall_poly("washer-para", rect_poly(-0.5, -1.6, 0.5, 1.5), "North Parapet with Cast Aluminum Window Washer Eye Bolt", mat=MAT_BRICK, thick_in=12.0)
+    det_items.extend(tb13.items)
+
+    # COPPER_EAVE/A7 Sloped Copper Eave
+    tbe = TraceBuilder("a7deave", "COPPER_EAVE/A7")
+    tbe.wall_poly("eave-fascia", rect_poly(-0.4, -1.6, 0.2, 0.2), "Sloped 16 oz Standing-Seam Copper Eave Edge", mat=MAT_STEEL, thick_in=7.0)
+    tbe.add("eave-slope", "roof_profile", _pts_r([(0.2, 0.2), (1.8, 1.2)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-SECT-ROOF", notes="Wood Nailers & Zonolite Roof Slope")
+    det_items.extend(tbe.items)
+
+    record["primitives"] = plan_prims + det_items
+
+
+def build_47_s16(record: dict[str, Any]) -> None:
+    """Calibrate and trace key 47-s16 Structural Steel Roof Connections (A, B/B1/C, D)."""
+    det_cals = {
+        "ROOF_DECK_A/S16": ([480.0, 100.0], 40.5),
+        "B_B1_C/S16": ([350.0, 295.0], 20.25),
+        "D_S16/S16": ([740.0, 295.0], 20.25),
+    }
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did in det_cals:
+            org, px = det_cals[did]
+            det["origin_px"] = org
+            det["px_per_ft_x"] = px
+            det["px_per_ft_y"] = px
+            det["status"] = "traced"
+
+    items: list[dict[str, Any]] = []
+    tba = TraceBuilder("s16a", "ROOF_DECK_A/S16")
+    tba.wall_poly("deck-sheet", rect_poly(-10.0, 0.0, 10.0, 0.4), "1-1/2\" 18 Ga. Ribbed Metal Roof Deck over WF Beams", mat=MAT_STEEL, kind="structural_member", thick_in=4.5)
+    tba.wall_poly("deck-beam", rect_poly(-0.4, -1.2, 0.4, 0.0), "24WF / 16WF Roof Beam Supporting Deck Plug Welds", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    items.extend(tba.items)
+
+    tbc = TraceBuilder("s16bc", "B_B1_C/S16")
+    tbc.wall_poly("hcol-pocket", rect_poly(-0.6, -2.5, 0.6, 0.5), "Concrete H-Column Pocket with Grout Bed", mat=MAT_CONC, thick_in=14.0)
+    tbc.wall_poly("girder-24wf68", rect_poly(-0.8, 0.5, 4.5, 2.5), "24WF68 Radial Girder Anchor-Bolted to H-Column", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    items.extend(tbc.items)
+
+    tbd = TraceBuilder("s16d", "D_S16/S16")
+    tbd.wall_poly("saddle-16wf36", rect_poly(-1.5, -0.5, 1.5, 0.9), "16WF36 Twin-Column Transfer Saddle Girder", mat=MAT_STEEL, kind="structural_member", thick_in=7.0)
+    tbd.wall_poly("girder-24wf68", rect_poly(-0.5, 0.9, 0.5, 2.9), "24WF68 Radial Girder Bearing on Saddle", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    tbd.wall_poly("col-pair", rect_poly(-0.7, -3.5, 0.7, -0.5), "16\" Ø Twin Concrete Column Pair Bearing", mat=MAT_CONC, thick_in=16.0)
+    items.extend(tbd.items)
+
+    record["primitives"] = items
+
+
 SHEET_BUILDERS: dict[str, Any] = {
+    "07-a7": build_07_a7_details,
     "11-a11": build_11_a11,
     "12-a12": build_12_a12,
     "13-a13": build_13_a13,
+    "17-a17": build_17_a17,
+    "18-a18": build_18_a18,
     "29-f1": build_29_f1,
     "30-f2": build_30_f2,
     "31-f3": build_31_f3,
+    "47-s16": build_47_s16,
 }
 
 

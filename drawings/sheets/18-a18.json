@@ -21,10 +21,13 @@
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 20.25,
-      "px_per_ft_y": 20.25,
+      "px_per_ft_x": 20.8,
+      "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        204.0,
+        293.7
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XZ",
@@ -33,7 +36,30 @@
       "parent_refs": [
         "05-a5:PLAN/A5"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -10.0,
+          -51.6667,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -3.048,
+          "flip": false
+        },
+        "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2"
+      }
     },
     {
       "detail_id": "2/A18",
@@ -48,10 +74,13 @@
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 20.25,
-      "px_per_ft_y": 20.25,
+      "px_per_ft_x": 20.8,
+      "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        450.0,
+        293.7
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XZ",
@@ -60,7 +89,30 @@
       "parent_refs": [
         "05-a5:PLAN/A5"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -3.0,
+          -51.6667,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -0.914,
+          "flip": false
+        },
+        "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2"
+      }
     },
     {
       "detail_id": "1/A18",
@@ -75,10 +127,13 @@
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 20.25,
-      "px_per_ft_y": 20.25,
+      "px_per_ft_x": 20.8,
+      "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        804.0,
+        293.7
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XZ",
@@ -87,7 +142,30 @@
       "parent_refs": [
         "05-a5:PLAN/A5"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -42.0,
+          -51.6667,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -12.802,
+          "flip": false
+        },
+        "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2"
+      }
     },
     {
       "detail_id": "6/A18",
@@ -105,7 +183,10 @@
       "px_per_ft_x": 40.5,
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        186.0,
+        376.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
@@ -114,7 +195,26 @@
       "parent_refs": [
         "18-a18:3/A18"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          16.0
+        ],
+        "u_axis": [
+          -0.762844,
+          -0.646582,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "16 oz Standing-Seam Copper Fascia Detail 6/A18 @ WP #10 Roof Eave"
+      }
     },
     {
       "detail_id": "7/A18",
@@ -132,7 +232,10 @@
       "px_per_ft_x": 40.5,
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        186.0,
+        626.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
@@ -141,7 +244,26 @@
       "parent_refs": [
         "18-a18:3/A18"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          96.3333,
+          74.0,
+          17.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Copper Fascia Corner Plan Detail 7/A18 @ WP #10"
+      }
     },
     {
       "detail_id": "5/A18",
@@ -159,7 +281,10 @@
       "px_per_ft_x": 20.25,
       "px_per_ft_y": 20.25,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        396.0,
+        528.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
@@ -168,7 +293,30 @@
       "parent_refs": [
         "18-a18:4/A18"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -19.4682,
+          23.0572,
+          11.3333
+        ],
+        "u_axis": [
+          -0.731119,
+          0.68225,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 136.98,
+          "flip": false
+        },
+        "placement_note": "Skylight Well Column & 24WF68 Header Section 5/A18 on Ray B"
+      }
     },
     {
       "detail_id": "4/A18",
@@ -229,7 +377,599 @@
   ],
   "primitives": [
     {
-      "id": "V-A18-4-CEILING-OPENING",
+      "id": "a18d3-001-grade-beam",
+      "detail_id": "3/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.3,
+          -1.5
+        ],
+        [
+          1.5,
+          -1.5
+        ],
+        [
+          1.5,
+          0.7
+        ],
+        [
+          -0.3,
+          0.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "South Wall Concrete Grade Beam",
+      "label": null
+    },
+    {
+      "id": "a18d3-002-lobby-slab",
+      "detail_id": "3/A18",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.8,
+          0.7
+        ],
+        [
+          5.8,
+          0.7
+        ],
+        [
+          5.8,
+          1.33
+        ],
+        [
+          0.8,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lobby Level Floor Slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a18d3-003-sill-brick",
+      "detail_id": "3/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          1.33
+        ],
+        [
+          1.1,
+          1.33
+        ],
+        [
+          1.1,
+          2.2
+        ],
+        [
+          0.0,
+          2.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Brick Sill Curb",
+      "label": null
+    },
+    {
+      "id": "a18d3-004-head-brick",
+      "detail_id": "3/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          11.4
+        ],
+        [
+          1.1,
+          11.4
+        ],
+        [
+          1.1,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
+      "label": null
+    },
+    {
+      "id": "a18d3-005-roof-deck",
+      "detail_id": "3/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.5,
+          11.6
+        ],
+        [
+          5.8,
+          11.6
+        ],
+        [
+          5.8,
+          12.6
+        ],
+        [
+          0.5,
+          12.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d3-006-curtain-glz",
+      "detail_id": "3/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.25,
+          2.2
+        ],
+        [
+          0.65,
+          2.2
+        ],
+        [
+          0.65,
+          11.4
+        ],
+        [
+          0.25,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "3/A18 Aluminum Curtain Wall / Door Elevation",
+      "label": null
+    },
+    {
+      "id": "a18d2-001-grade-beam",
+      "detail_id": "2/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.3,
+          -1.5
+        ],
+        [
+          1.5,
+          -1.5
+        ],
+        [
+          1.5,
+          0.7
+        ],
+        [
+          -0.3,
+          0.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "South Wall Concrete Grade Beam",
+      "label": null
+    },
+    {
+      "id": "a18d2-002-lobby-slab",
+      "detail_id": "2/A18",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.8,
+          0.7
+        ],
+        [
+          5.8,
+          0.7
+        ],
+        [
+          5.8,
+          1.33
+        ],
+        [
+          0.8,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lobby Level Floor Slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a18d2-003-sill-brick",
+      "detail_id": "2/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          1.33
+        ],
+        [
+          1.1,
+          1.33
+        ],
+        [
+          1.1,
+          2.2
+        ],
+        [
+          0.0,
+          2.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Brick Sill Curb",
+      "label": null
+    },
+    {
+      "id": "a18d2-004-head-brick",
+      "detail_id": "2/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          11.4
+        ],
+        [
+          1.1,
+          11.4
+        ],
+        [
+          1.1,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
+      "label": null
+    },
+    {
+      "id": "a18d2-005-roof-deck",
+      "detail_id": "2/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.5,
+          11.6
+        ],
+        [
+          5.8,
+          11.6
+        ],
+        [
+          5.8,
+          12.6
+        ],
+        [
+          0.5,
+          12.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d2-006-curtain-glz",
+      "detail_id": "2/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.25,
+          2.2
+        ],
+        [
+          0.65,
+          2.2
+        ],
+        [
+          0.65,
+          11.4
+        ],
+        [
+          0.25,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "2/A18 Aluminum Curtain Wall / Door Elevation",
+      "label": null
+    },
+    {
+      "id": "a18d2-007-transom",
+      "detail_id": "2/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.25,
+          8.33
+        ],
+        [
+          5.5,
+          8.33
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "8'-4\" Lobby Entrance Door Transom Bar",
+      "label": null
+    },
+    {
+      "id": "a18d1-001-grade-beam",
+      "detail_id": "1/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.3,
+          -1.5
+        ],
+        [
+          1.5,
+          -1.5
+        ],
+        [
+          1.5,
+          0.7
+        ],
+        [
+          -0.3,
+          0.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "South Wall Concrete Grade Beam",
+      "label": null
+    },
+    {
+      "id": "a18d1-002-lobby-slab",
+      "detail_id": "1/A18",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.8,
+          0.7
+        ],
+        [
+          5.8,
+          0.7
+        ],
+        [
+          5.8,
+          1.33
+        ],
+        [
+          0.8,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lobby Level Floor Slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a18d1-003-sill-brick",
+      "detail_id": "1/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          1.33
+        ],
+        [
+          1.1,
+          1.33
+        ],
+        [
+          1.1,
+          2.2
+        ],
+        [
+          0.0,
+          2.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Brick Sill Curb",
+      "label": null
+    },
+    {
+      "id": "a18d1-004-head-brick",
+      "detail_id": "1/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          11.4
+        ],
+        [
+          1.1,
+          11.4
+        ],
+        [
+          1.1,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
+      "label": null
+    },
+    {
+      "id": "a18d1-005-roof-deck",
+      "detail_id": "1/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.5,
+          11.6
+        ],
+        [
+          5.8,
+          11.6
+        ],
+        [
+          5.8,
+          12.6
+        ],
+        [
+          0.5,
+          12.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d1-006-curtain-glz",
+      "detail_id": "1/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.25,
+          2.2
+        ],
+        [
+          0.65,
+          2.2
+        ],
+        [
+          0.65,
+          11.4
+        ],
+        [
+          0.25,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "1/A18 Aluminum Curtain Wall / Door Elevation",
+      "label": null
+    },
+    {
+      "id": "a18d1-007-conical-well",
+      "detail_id": "1/A18",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          2.5,
+          11.6
+        ],
+        [
+          3.1,
+          15.2
+        ],
+        [
+          4.7,
+          15.2
+        ],
+        [
+          5.3,
+          11.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Dome Skylight Well & Splayed Curb",
+      "label": null
+    },
+    {
+      "id": "a18d4-001-ceiling-opening",
       "detail_id": "4/A18",
       "kind": "opening_span",
       "points_ft": [
@@ -238,7 +978,7 @@
           0.0
         ],
         [
-          12.3333,
+          12.333,
           0.0
         ]
       ],
@@ -246,70 +986,751 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
-      "notes": "12'-4\" horizontal skylight ceiling opening from R_SCOOP_INNER (28'-10\") to R_SCOOP_OUTER (41'-2\") at EL. 139'-10\""
+      "ingetrazo_layer": "L-SECT-ANNO",
+      "notes": "12'-4\" Ceiling Opening Span from Inner Scoop Face",
+      "label": null
     },
     {
-      "id": "V-A18-4-PLASTER-VAULT",
+      "id": "a18d4-002-plaster-vault-inner",
       "detail_id": "4/A18",
-      "kind": "plaster_vault_arc",
+      "kind": "roof_profile",
       "points_ft": [
         [
           0.0,
           0.0
         ],
         [
-          0.0,
-          1.0
+          0.023,
+          0.726
         ],
         [
-          0.25,
-          2.9
+          0.09,
+          1.446
         ],
         [
-          0.98,
-          4.67
+          0.202,
+          2.156
         ],
         [
-          2.15,
-          6.19
+          0.357,
+          2.849
         ],
         [
-          3.67,
-          7.35
+          0.555,
+          3.52
         ],
         [
-          5.9167,
-          8.3333
+          0.793,
+          4.165
+        ],
+        [
+          1.071,
+          4.778
+        ],
+        [
+          1.385,
+          5.354
+        ],
+        [
+          1.734,
+          5.89
+        ],
+        [
+          2.115,
+          6.381
+        ],
+        [
+          2.524,
+          6.824
+        ],
+        [
+          2.96,
+          7.214
+        ],
+        [
+          3.418,
+          7.55
+        ],
+        [
+          3.895,
+          7.828
+        ],
+        [
+          4.388,
+          8.046
+        ],
+        [
+          4.892,
+          8.203
+        ],
+        [
+          5.404,
+          8.298
+        ],
+        [
+          5.92,
+          8.33
         ]
       ],
       "closed": false,
-      "thickness_in": 0.75,
-      "material_id": "PLASTER_LATH",
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
-      "notes": "Concave R = 7'-4\" curved plaster reflector cove tangent at EL. +139'-10\" rising to ridge"
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-SECT-PLASTER",
+      "notes": "3/4\" Lath & Plaster Acoustic Cove Inner Curve (R=7'-8\")",
+      "label": null
     },
     {
-      "id": "V-A18-4-SKYLIGHT-GLAZING",
+      "id": "a18d4-003-plaster-cove-shell",
       "detail_id": "4/A18",
-      "kind": "glazing",
+      "kind": "structural_wall",
       "points_ft": [
         [
-          5.9167,
-          8.3333
+          0.0,
+          0.0
         ],
         [
-          12.3333,
+          0.023,
+          0.726
+        ],
+        [
+          0.09,
+          1.446
+        ],
+        [
+          0.202,
+          2.156
+        ],
+        [
+          0.357,
+          2.849
+        ],
+        [
+          0.555,
+          3.52
+        ],
+        [
+          0.793,
+          4.165
+        ],
+        [
+          1.071,
+          4.778
+        ],
+        [
+          1.385,
+          5.354
+        ],
+        [
+          1.734,
+          5.89
+        ],
+        [
+          2.115,
+          6.381
+        ],
+        [
+          2.524,
+          6.824
+        ],
+        [
+          2.96,
+          7.214
+        ],
+        [
+          3.418,
+          7.55
+        ],
+        [
+          3.895,
+          7.828
+        ],
+        [
+          4.388,
+          8.046
+        ],
+        [
+          4.892,
+          8.203
+        ],
+        [
+          5.404,
+          8.298
+        ],
+        [
+          5.92,
+          8.33
+        ],
+        [
+          5.57,
+          8.48
+        ],
+        [
+          5.054,
+          8.448
+        ],
+        [
+          4.542,
+          8.353
+        ],
+        [
+          4.038,
+          8.196
+        ],
+        [
+          3.545,
+          7.978
+        ],
+        [
+          3.068,
+          7.7
+        ],
+        [
+          2.61,
+          7.364
+        ],
+        [
+          2.174,
+          6.974
+        ],
+        [
+          1.765,
+          6.531
+        ],
+        [
+          1.384,
+          6.04
+        ],
+        [
+          1.035,
+          5.504
+        ],
+        [
+          0.721,
+          4.928
+        ],
+        [
+          0.443,
+          4.315
+        ],
+        [
+          0.205,
+          3.67
+        ],
+        [
+          0.007,
+          2.999
+        ],
+        [
+          -0.148,
+          2.306
+        ],
+        [
+          -0.26,
+          1.596
+        ],
+        [
+          -0.327,
+          0.876
+        ],
+        [
+          -0.35,
+          0.15
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Curved Metal Furring & Plaster Acoustic Cove",
+      "label": null
+    },
+    {
+      "id": "a18d4-004-copper-roof-south",
+      "detail_id": "4/A18",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          -5.2,
+          4.9
+        ],
+        [
+          6.1,
+          8.65
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-SECT-ROOF",
+      "notes": "16 oz Copper Standing-Seam Scoop Roof & 2\" Zonolite Fill",
+      "label": null
+    },
+    {
+      "id": "a18d4-005-metal-deck-south",
+      "detail_id": "4/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -5.2,
+          3.6
+        ],
+        [
+          6.1,
+          8.35
+        ],
+        [
+          6.1,
+          8.0
+        ],
+        [
+          -5.2,
+          3.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "1-1/2\" Steel Deck Supporting Copper Scoop",
+      "label": null
+    },
+    {
+      "id": "a18d4-006-skylight-curb-top",
+      "detail_id": "4/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          5.4,
+          8.0
+        ],
+        [
+          6.5,
+          8.0
+        ],
+        [
+          6.5,
+          8.95
+        ],
+        [
+          5.4,
+          8.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Skylight Ridge Structural Curb & Copper Flashing",
+      "label": null
+    },
+    {
+      "id": "a18d4-007-skylight-glazing",
+      "detail_id": "4/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          6.05,
+          8.45
+        ],
+        [
+          12.333,
           0.0
         ]
       ],
       "closed": false,
-      "thickness_in": 1.0,
-      "material_id": "SKYLIGHT_GLASS",
+      "thickness_in": null,
+      "material_id": null,
       "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "7_Roof_And_Daylight_Scoop",
-      "notes": "52.4 deg north daylight scoop glazing sloping from ridge down to outer ceiling line (12'-4\" opening)"
+      "ingetrazo_layer": "L-SECT-SKYLIGHT",
+      "notes": "North Sloped 1/4\" Wire-Glass Skylight Monitor",
+      "label": null
+    },
+    {
+      "id": "a18d4-008-skylight-glazing-in",
+      "detail_id": "4/A18",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          5.85,
+          8.15
+        ],
+        [
+          12.05,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-SKYLIGHT",
+      "notes": "Skylight Aluminum Mullion Inner Chord",
+      "label": null
+    },
+    {
+      "id": "a18d4-009-beam-18wf50",
+      "detail_id": "4/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.35,
+          3.4
+        ],
+        [
+          0.35,
+          3.4
+        ],
+        [
+          0.35,
+          4.9
+        ],
+        [
+          -0.35,
+          4.9
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "18WF50 / 24WF68 Daylight Scoop Support Girder",
+      "label": null
+    },
+    {
+      "id": "a18d4-010-beam-12wf27-mid",
+      "detail_id": "4/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -3.8,
+          3.4
+        ],
+        [
+          -3.2,
+          3.4
+        ],
+        [
+          -3.2,
+          4.5
+        ],
+        [
+          -3.8,
+          4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "12WF27 Monitor Roof Purlin",
+      "label": null
+    },
+    {
+      "id": "a18d4-011-north-fan-deck",
+      "detail_id": "4/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          9.0,
+          3.5
+        ],
+        [
+          14.5,
+          3.5
+        ],
+        [
+          14.5,
+          4.25
+        ],
+        [
+          9.0,
+          4.25
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Fan Roof 1-1/2\" Steel Deck & Built-Up Roofing",
+      "label": null
+    },
+    {
+      "id": "a18d4-012-beam-north-ring",
+      "detail_id": "4/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          12.2,
+          2.2
+        ],
+        [
+          13.0,
+          2.2
+        ],
+        [
+          13.0,
+          3.8
+        ],
+        [
+          12.2,
+          3.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "24WF68 North Skylight Ring Girder",
+      "label": null
+    },
+    {
+      "id": "a18d4-013-well-col-stub",
+      "detail_id": "4/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.0,
+          -2.5
+        ],
+        [
+          0.0,
+          -2.5
+        ],
+        [
+          0.0,
+          0.2
+        ],
+        [
+          -1.0,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Concrete Well Column Support Edge",
+      "label": null
+    },
+    {
+      "id": "a18d4-014-ceiling-cove-soffit",
+      "detail_id": "4/A18",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          -6.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-SECT-CEIL",
+      "notes": "Level 3 Acoustic Plaster Ceiling Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d5-001-well-wall",
+      "detail_id": "5/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.8,
+          -2.0
+        ],
+        [
+          -0.6,
+          -2.0
+        ],
+        [
+          -0.6,
+          5.2
+        ],
+        [
+          -1.8,
+          5.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Skylight Well Curb & Lath/Plaster Wall",
+      "label": null
+    },
+    {
+      "id": "a18d5-002-hdr-24wf68",
+      "detail_id": "5/A18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.7,
+          -2.5
+        ],
+        [
+          0.7,
+          -2.5
+        ],
+        [
+          0.7,
+          -0.5
+        ],
+        [
+          -0.7,
+          -0.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "24WF68 Girder Plastered Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d5-003-top-cap",
+      "detail_id": "5/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.9,
+          5.2
+        ],
+        [
+          1.8,
+          5.2
+        ],
+        [
+          1.8,
+          5.8
+        ],
+        [
+          -1.9,
+          5.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Skylight Roof Edge Coping",
+      "label": null
+    },
+    {
+      "id": "a18d6-001-fascia-stud",
+      "detail_id": "6/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -3.5
+        ],
+        [
+          0.7,
+          -3.5
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "16 oz Copper Standing-Seam Fascia & 16 Ga. Steel Studs",
+      "label": null
+    },
+    {
+      "id": "a18d6-002-roof-cant",
+      "detail_id": "6/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -0.6
+        ],
+        [
+          2.6,
+          -0.6
+        ],
+        [
+          2.6,
+          0.2
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Built-up Roofing on Zonolite & Wood Blocking",
+      "label": null
+    },
+    {
+      "id": "a18d7-001-corner-l",
+      "detail_id": "7/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.2,
+          0.0
+        ],
+        [
+          2.2,
+          0.7
+        ],
+        [
+          0.7,
+          0.7
+        ],
+        [
+          0.7,
+          2.2
+        ],
+        [
+          0.0,
+          2.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Copper Fascia Corner Return Plan",
+      "label": null
     }
   ],
   "facts": [

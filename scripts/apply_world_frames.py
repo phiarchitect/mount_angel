@@ -17,6 +17,7 @@ from phiarchitect.mountangel.scriptorium import validate_sheet_record
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry,
     ft,
+    get_faceted_curtain_bays_ft,
     get_h_pier_polygons_ft,
     polar_pt,
 )
@@ -399,6 +400,229 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
         "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_C_DEG, 2), "flip": False},
         "placement_note": "H-Column Typical Vertical Section F/S14 on Ray C (99.37°) from Footing (-44') to 24WF68 Roof Pocket (+16.6')",
     }
+    # Wave 3: 07-a7 Roof Details, 17-a17 & 18-a18 Wall Sections, 47-s16 / 48-s17 / 49-s18 Remaining Details
+    mid_bc_deg = 0.5 * (g.RAY_B_DEG + g.RAY_C_DEG)
+    bays = get_faceted_curtain_bays_ft()
+    bc_mid_ft = (0.5 * (bays[1][0][0] + bays[1][1][0]), 0.5 * (bays[1][0][1] + bays[1][1][1]))
+    canopy_col_sw = (x_can_sw + 0.8, y_can_s + 0.8)
+
+    wave3_specs: dict[tuple[str, str], dict[str, Any]] = {
+        # 17-a17 Wall Sections
+        ("17-a17", "1/A17"): {
+            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), 0.0],
+            "u_axis": _radial_u(mid_bc_deg, inward=False),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
+            "placement_note": "3-Story North Wall Section 1/A17 on Bay B-C centerline",
+        },
+        ("17-a17", "2/A17"): {
+            "origin_ft": [round(g.X_LOUNGE_E, 4), 12.0, 0.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "y", "pos_m": round(12.0 * 0.3048, 3), "flip": False},
+            "placement_note": "East Wall Section 2/A17 @ Periodical Lounge & Seminar",
+        },
+        ("17-a17", "3/A17"): {
+            "origin_ft": [-108.0, 0.0, 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-108.0 * 0.3048, 3), "flip": False},
+            "placement_note": "West Wing North Wall Section 3/A17 (Receiving/Bindery/Reproduction)",
+        },
+        ("17-a17", "4/A17"): {
+            "origin_ft": [-72.0, round(y_g2, 4), 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-72.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Office Wall Section 4/A17 along Grid 2",
+        },
+        ("17-a17", "5/A17"): {
+            "origin_ft": [42.0, round(g.GRID_Y["1"], 4), 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(42.0 * 0.3048, 3), "flip": False},
+            "placement_note": "Rare Book / Meeting Room Wall Section 5/A17 along Grid 1",
+        },
+        ("17-a17", "PILASTER/A17"): {
+            "origin_ft": [round(g.PT_A[0], 4), round(g.PT_A[1], 4), 4.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "Flared Brick & Concrete Exterior Pilaster Plan Detail @ West Prow",
+        },
+        # 18-a18 South Wall & Skylight Sections
+        ("18-a18", "3/A18"): {
+            "origin_ft": [-10.0, round(y_g2, 4), 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-10.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2",
+        },
+        ("18-a18", "2/A18"): {
+            "origin_ft": [-3.0, round(y_g2, 4), 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-3.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2",
+        },
+        ("18-a18", "1/A18"): {
+            "origin_ft": [-42.0, round(y_g2, 4), 0.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-42.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2",
+        },
+        ("18-a18", "5/A18"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_INNER, g.RAY_B_DEG, g.Z_FAN_CEIL_FT),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_B_DEG, 2), "flip": False},
+            "placement_note": "Skylight Well Column & 24WF68 Header Section 5/A18 on Ray B",
+        },
+        ("18-a18", "6/A18"): {
+            "origin_ft": [round(g.PT_E[0], 4), round(g.PT_E[1], 4), 16.0],
+            "u_axis": _radial_u(g.RAY_E_DEG, inward=True),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "16 oz Standing-Seam Copper Fascia Detail 6/A18 @ WP #10 Roof Eave",
+        },
+        ("18-a18", "7/A18"): {
+            "origin_ft": [round(g.PT_E[0], 4), round(g.PT_E[1], 4), 17.5],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "Copper Fascia Corner Plan Detail 7/A18 @ WP #10",
+        },
+        # 07-a7 Roof, Skylight & Parapet Details
+        ("07-a7", "8/A7"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_OUTER, g.RAY_B_DEG, 17.2),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Daylight Scoop Skylight Sill Curb Detail 8/A7 on Ray B",
+        },
+        ("07-a7", "9/A7"): {
+            "origin_ft": _radial_pt(g.WP3A, 34.5, g.RAY_B_DEG, 20.2),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Daylight Scoop Skylight Head & Ridge Frame 9/A7 on Ray B",
+        },
+        ("07-a7", "10/A7"): {
+            "origin_ft": _radial_pt(g.WP3A, 37.8, g.RAY_D_DEG, 19.0),
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "Skylight Vertical Aluminum Mullion Plan 10/A7 on Ray D",
+        },
+        ("07-a7", "11/A7"): {
+            "origin_ft": [round(g.CONICAL_SKYLIGHTS[0][0], 4), round(g.CONICAL_SKYLIGHTS[0][1], 4), 16.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Conical Acrylic Dome Skylight Curb 11/A7 @ Skylight #1",
+        },
+        ("07-a7", "12/A7"): {
+            "origin_ft": [round(g.WP6[0], 4), round(g.WP6[1], 4), 17.5],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Roof Overflow Scupper & Parapet Curb 12/A7 near WP #6",
+        },
+        ("07-a7", "1/A7"): {
+            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), 17.2],
+            "u_axis": _radial_u(mid_bc_deg),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "North Sloped Roof Parapet Wall Section 1/A7",
+        },
+        ("07-a7", "2/A7"): {
+            "origin_ft": [-40.0, round(g.GRID_Y["2"], 4), 14.5],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Typical South Wing Brick Parapet Detail 2/A7",
+        },
+        ("07-a7", "13/A7"): {
+            "origin_ft": [round(g.WP5[0], 4), round(g.WP5[1], 4), 17.4],
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "North Parapet & Window Washer Safety Anchor 13/A7 @ WP #5",
+        },
+        ("07-a7", "COPPER_EAVE/A7"): {
+            "origin_ft": [round(g.PT_D[0], 4), round(g.PT_D[1], 4), 17.0],
+            "u_axis": _radial_u(g.RAY_D_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Standing-Seam Sloped Copper Eave Section @ Bay D",
+        },
+        # 47-s16, 48-s17, 49-s18 Remaining Steel & Canopy Details
+        ("47-s16", "ROOF_DECK_A/S16"): {
+            "origin_ft": _radial_pt(g.WP3, 62.0, g.RAY_C_DEG, 15.28),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "1-1/2\" Steel Roof Deck & Plug Weld Details A/S16 @ Roof Level",
+        },
+        ("47-s16", "B_B1_C/S16"): {
+            "origin_ft": [round(g.WP5[0], 4), round(g.WP5[1], 4), 15.28],
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "24WF68 Girder Bearing Pocket on Concrete H-Column B_B1_C/S16 @ WP #5",
+        },
+        ("47-s16", "D_S16/S16"): {
+            "origin_ft": [round(g.PAIRED_COLS_FT["Pair_C_L"][0], 4), round(g.PAIRED_COLS_FT["Pair_C_L"][1], 4), 15.28],
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "24WF68 Radial Girder to 16WF36 Twin-Column Transfer Saddle D/S16",
+        },
+        ("48-s17", "C/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_OUTER, g.RAY_E_DEG, g.Z_HEADER_BEAM_BOT_FT),
+            "u_axis": _radial_u(g.RAY_E_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Header Beam to Concrete Wall Pocket Detail C/S17",
+        },
+        ("48-s17", "E_E1/S17"): {
+            "origin_ft": _radial_pt(g.WP3A, 48.0, g.RAY_C_DEG, 15.28),
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Skewed Beam-to-WF Side Shear Connection E_E1/S17",
+        },
+        ("49-s18", "B2/S18"): {
+            "origin_ft": [x_can_sw, y_can_s + 16.5, round(g.Z_LOBBY_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "South Entry Canopy Grade Beam 2 Elevation B2/S18",
+        },
+        ("49-s18", "A6/S18"): {
+            "origin_ft": [round(canopy_col_sw[0], 4), round(canopy_col_sw[1] + 8.0, 4), round(g.Z_CANOPY_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "8C8.5 Joist to Twin 8C18.75 Girder Connection A6/S18",
+        },
+        ("49-s18", "A7/S18"): {
+            "origin_ft": [x_can_sw, y_can_s, round(g.Z_CANOPY_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "8C8.5 Joist to 10C15.3 Perimeter Fascia Channel A7/S18",
+        },
+        ("49-s18", "A9/S18"): {
+            "origin_ft": [x_can_sw + 17.0, y_can_s, round(g.Z_CANOPY_FT + 0.1, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": None,
+            "placement_note": "Canopy SE Fascia Corner Miter Plan A9/S18 (10C15.3)",
+        },
+    }
+    specs.update(wave3_specs)
     return specs
 
 
