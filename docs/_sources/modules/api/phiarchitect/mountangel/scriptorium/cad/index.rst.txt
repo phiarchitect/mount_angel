@@ -1,0 +1,127 @@
+phiarchitect.mountangel.scriptorium.cad
+=======================================
+
+.. py:module:: phiarchitect.mountangel.scriptorium.cad
+
+.. autoapi-nested-parse::
+
+   Reusable CAD geometry primitives, TraceBuilder, and WP calibration fitter for Scriptorium sheets.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.cad.MAT_CONC
+   phiarchitect.mountangel.scriptorium.cad.MAT_BRICK
+   phiarchitect.mountangel.scriptorium.cad.MAT_STEEL
+   phiarchitect.mountangel.scriptorium.cad.MAT_GLASS
+   phiarchitect.mountangel.scriptorium.cad.MAT_GYPSUM
+   phiarchitect.mountangel.scriptorium.cad.MAT_CASEWORK
+   phiarchitect.mountangel.scriptorium.cad.MAT_WOOD_STRUCT
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.cad.TraceBuilder
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.cad.rect_poly
+   phiarchitect.mountangel.scriptorium.cad.thick_wall_poly
+   phiarchitect.mountangel.scriptorium.cad.circle_poly
+   phiarchitect.mountangel.scriptorium.cad.fit_wp_calibration
+
+
+Module Contents
+---------------
+
+.. py:data:: MAT_CONC
+   :value: 'concrete_board_formed'
+
+
+.. py:data:: MAT_BRICK
+   :value: 'brick_fired_clay'
+
+
+.. py:data:: MAT_STEEL
+   :value: 'steel_a36'
+
+
+.. py:data:: MAT_GLASS
+   :value: 'glass_architectural'
+
+
+.. py:data:: MAT_GYPSUM
+   :value: 'clt_plywood_laminated'
+
+
+.. py:data:: MAT_CASEWORK
+   :value: 'timber_douglas_fir'
+
+
+.. py:data:: MAT_WOOD_STRUCT
+   :value: 'timber_douglas_fir'
+
+
+.. py:function:: rect_poly(x0: float, y0: float, x1: float, y1: float) -> list[list[float]]
+
+   Return rounded counter-clockwise rectangle vertices in feet.
+
+
+.. py:function:: thick_wall_poly(p0: tuple[float, float], p1: tuple[float, float], thickness_ft: float, offset_ratio: float = 0.0) -> list[list[float]]
+
+   Extrude segment p0->p1 into a closed wall polygon of given thickness (ft).
+
+   ``offset_ratio=0.0`` centers on the segment; ``+0.5`` shifts left of p0->p1; ``-0.5`` shifts right.
+
+
+.. py:function:: circle_poly(cx: float, cy: float, r_ft: float, n: int = 18) -> list[list[float]]
+
+   Return rounded N-gon approximation of a circle of radius ``r_ft`` centered at ``(cx, cy)``.
+
+
+.. py:class:: TraceBuilder(prefix: str, detail_id: str)
+
+   Fluent builder for validated Scriptorium semantic primitives.
+
+
+   .. py:attribute:: prefix
+
+
+   .. py:attribute:: detail_id
+
+
+   .. py:attribute:: items
+      :type:  list[dict[str, Any]]
+      :value: []
+
+
+
+   .. py:method:: add(slug: str, kind: str, points_ft: list[list[float]], *, closed: bool = False, thickness_in: float | None = None, fabrica_material_id: str | None = None, ingetrazo_layer: str = 'L-ARCH-TRACED', notes: str = '', label: str | None = None) -> None
+
+
+   .. py:method:: wall_poly(slug: str, pts: list[list[float]], notes: str = '', mat: str = MAT_CONC, kind: str = 'structural_wall', thick_in: float = 12.0) -> None
+
+
+   .. py:method:: part_seg(slug: str, p0: tuple[float, float], p1: tuple[float, float], thick_ft: float = 0.5, notes: str = '', mat: str = MAT_GYPSUM) -> None
+
+
+.. py:function:: fit_wp_calibration(pairs: list[tuple[tuple[float, float], tuple[float, float]]], *, anisotropic: bool = True) -> dict[str, Any]
+
+   Fit 2D scan calibration from ``(world_ft, pixel_xy)`` landmark pairs.
+
+   Matches the Scriptorium coordinate model:
+   ``px_x = ox + px_per_ft_x * (u*cos(r) - v*sin(r))``
+   ``px_y = oy - px_per_ft_y * (u*sin(r) + v*cos(r))``
+
+

@@ -22,6 +22,11 @@ from phiarchitect.mountangel.scriptorium import (
     render_sheet_segmentation_svg,
     validate_sheet_record,
 )
+from phiarchitect.mountangel.scriptorium.cad import (
+    TraceBuilder,
+    fit_wp_calibration,
+    thick_wall_poly,
+)
 from phiarchitect.mountangel.vectors import AaltoGeometry
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -529,3 +534,65 @@ def test_vertical_items_stack_plumb_across_plans() -> None:
     ):
         assert item in by_item
         assert by_item[item]["max_drift_ft"] <= 0.005
+
+
+def test_no_legacy_model_leaks_in_trace_core_plans() -> None:
+    """Guard against reintroducing legacy unverified skylight/fan/joist assumptions."""
+    src_text = (REPO_ROOT / "scripts" / "trace_core_plans.py").read_text(encoding="utf-8")
+    for forbidden in (
+        "G.CONICAL_SKYLIGHTS",
+        "G.FAN_ROOF_EXHAUST_FANS",
+        "range(-124",
+        "range(-84",
+    ):
+        assert forbidden not in src_text, f"Legacy assumption leaked back: {forbidden}"
+
+
+def test_track2_atomic_artifacts_and_world_frames() -> None:
+    """Newly atomized Track 2 sheets are traced, valid, and anchored in 3D space."""
+    expected: dict[str, tuple[str, ...]] = {
+        "38-s7": ("A/S7", "B/S7", "C/S7", "D/S7", "E/S7", "F/S7", "J/S7", "L/S7"),
+        "39-s8": ("A/S8", "B/S8", "C/S8", "D/S8", "E/S8", "F/S8"),
+        "43-s12": ("J/S12", "K/S12", "L/S12", "M/S12", "N/S12", "P/S12", "Q/S12", "R/S12"),
+        "46-s15": ("MEZZ_N1_N2/S15",),
+        "36-s5": ("PLAN/S5", "VAULT_CEIL/S5"),
+    }
+    for sid, detail_ids in expected.items():
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        assert len(rec.get("primitives", [])) > 0
+        by_id = {d["detail_id"]: d for d in rec["details"]}
+        prim_dids = {p["detail_id"] for p in rec["primitives"]}
+        for did in detail_ids:
+            assert did in by_id, f"Missing atomic detail {did} in {sid}"
+            assert by_id[did]["status"] == "traced"
+            assert did in prim_dids, f"No primitives emitted for {did} in {sid}"
+            wf = by_id[did].get("world_frame")
+            assert isinstance(wf, dict) and len(wf["origin_ft"]) == 3
+
+
+def test_scriptorium_cad_helpers() -> None:
+    """Unit test extracted scriptorium.cad geometry builder and WP calibration fitter."""
+    tb = TraceBuilder("unit", "PLAN/UNIT")
+    tb.wall_poly("w1", thick_wall_poly((0.0, 0.0), (10.0, 0.0), 1.0), "Unit Wall")
+    assert len(tb.items) == 1
+    assert tb.items[0]["id"] == "unit-001-w1"
+    assert tb.items[0]["closed"] is True
+    assert len(tb.items[0]["points_ft"]) == 4
+
+    true_ox, true_oy = 618.2, 418.2
+    true_sx, true_sy = 3.367, 3.388
+    true_r_deg = 1.25
+    rad = math.radians(true_r_deg)
+    cr, sr = math.cos(rad), math.sin(rad)
+    world_pts = [(-89.0, 13.8), (-14.75, 89.4), (62.4, -61.0), (1.6, 3.4)]
+    pairs = [
+        ((u, v), (true_ox + true_sx * (u * cr - v * sr), true_oy - true_sy * (u * sr + v * cr)))
+        for u, v in world_pts
+    ]
+    fit = fit_wp_calibration(pairs)
+    assert fit["rms_px"] < 1e-2
+    assert abs(fit["origin_px"][0] - true_ox) < 0.05
+    assert abs(fit["origin_px"][1] - true_oy) < 0.05
+    assert abs(fit["px_per_ft_x"] - true_sx) < 1e-3
+    assert abs(fit["px_per_ft_y"] - true_sy) < 1e-3
+    assert abs(fit["rot_deg"] - true_r_deg) < 0.02

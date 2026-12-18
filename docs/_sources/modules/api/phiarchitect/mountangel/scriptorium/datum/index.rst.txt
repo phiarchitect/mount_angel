@@ -1,0 +1,39 @@
+phiarchitect.mountangel.scriptorium.datum
+=========================================
+
+.. py:module:: phiarchitect.mountangel.scriptorium.datum
+
+.. autoapi-nested-parse::
+
+   Canonical scan-verified datum constants and vertical stack geometry tables.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.datum.SCAN_CONICAL_SKYLIGHTS_FT
+   phiarchitect.mountangel.scriptorium.datum.SCAN_ROOF_OPENINGS_FT
+   phiarchitect.mountangel.scriptorium.datum.PARALLEL_BAY_SPECS
+   phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK
+
+
+Module Contents
+---------------
+
+.. py:data:: SCAN_CONICAL_SKYLIGHTS_FT
+   :type:  list[tuple[float, float]]
+
+.. py:data:: SCAN_ROOF_OPENINGS_FT
+   :type:  list[tuple[float, float, float]]
+
+.. py:data:: PARALLEL_BAY_SPECS
+   :type:  tuple[tuple[float, tuple[float, ...]], ...]
+   :value: ((150.78, (9.5, 17.5, 25.5, 33.5)), (118.0, (7.8, 15.6, 23.4, 31.2, 39.0)), (81.33, (9.5, 16.6,...
+
+
+.. py:data:: VERTICAL_STACK
+   :type:  dict[str, Any]
+

@@ -13,6 +13,31 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from phiarchitect.mountangel.scriptorium.cad import (
+    MAT_BRICK,
+    MAT_CASEWORK,
+    MAT_CONC,
+    MAT_GLASS,
+    MAT_GYPSUM,
+    MAT_STEEL,
+    MAT_WOOD_STRUCT,
+    TraceBuilder,
+    _clip_ray_to_box,
+    _lerp_pt,
+    _midpt,
+    _pts_r,
+    _r,
+    circle_poly,
+    fit_wp_calibration,
+    rect_poly,
+    thick_wall_poly,
+)
+from phiarchitect.mountangel.scriptorium.datum import (
+    PARALLEL_BAY_SPECS,
+    SCAN_CONICAL_SKYLIGHTS_FT,
+    SCAN_ROOF_OPENINGS_FT,
+    VERTICAL_STACK,
+)
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry as G,
 )
@@ -31,95 +56,24 @@ from phiarchitect.mountangel.vectors import (
 )
 
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
-
-MAT_CONC = "concrete_board_formed"
-MAT_BRICK = "brick_fired_clay"
-MAT_STEEL = "steel_a36"
-MAT_GLASS = "glass_architectural"
-MAT_GYPSUM = "clt_plywood_laminated"
-MAT_CASEWORK = "timber_douglas_fir"
-MAT_WOOD_STRUCT = "timber_douglas_fir"
-
-SCAN_CONICAL_SKYLIGHTS_FT: list[tuple[float, float]] = [
-    (-110.5, -26.5),
-    (-93.5, -26.5),
-    (-76.5, -12.5),
-    (-59.5, -12.5),
-    (-43.0, -12.5),
-    (-28.0, -12.5),
-    (-13.0, -14.2),
-    (3.5, -14.2),
-    (-76.5, -27.5),
-    (-59.5, -27.5),
-    (-13.0, -27.5),
-    (3.5, -27.5),
-    (-9.5, 6.0),
-    (4.5, 6.0),
+__all__ = [
+    "MAT_BRICK",
+    "MAT_CASEWORK",
+    "MAT_CONC",
+    "MAT_GLASS",
+    "MAT_GYPSUM",
+    "MAT_STEEL",
+    "MAT_WOOD_STRUCT",
+    "PARALLEL_BAY_SPECS",
+    "SCAN_CONICAL_SKYLIGHTS_FT",
+    "SCAN_ROOF_OPENINGS_FT",
+    "VERTICAL_STACK",
+    "TraceBuilder",
+    "circle_poly",
+    "fit_wp_calibration",
+    "rect_poly",
+    "thick_wall_poly",
 ]
-
-SCAN_ROOF_OPENINGS_FT: list[tuple[float, float, float]] = [
-    (-53.0, 36.5, 4.0),
-    (-19.5, 62.5, 4.2),
-    (23.0, 68.5, 4.2),
-    (55.0, 48.0, 4.2),
-    (1.5, -3.5, 4.2),
-    (-64.5, -34.5, 4.0),
-    (44.0, -35.5, 4.2),
-]
-
-
-# Single canonical plumb geometry table anchored to double-scale 06-a6 + AaltoGeometry
-VERTICAL_STACK: dict[str, Any] = {
-    "x_west_wing": G.X_WEST_WING,     # -129.417 ft
-    "x_south_step": G.X_SOUTH_STEP,   # -91.167 ft
-    "x_elev_e": G.X_ELEV_E,           # -80.833 ft
-    "x_lounge_e": G.X_LOUNGE_E,       # +52.167 ft
-    "x_aud_e": G.X_AUD_E,             # +62.417 ft
-    "y_grid5_wall": -7.8,
-    "y_grid4_wall": -21.8,
-    "y_grid3_wall": -30.7,
-    "y_grid2_wall": G.GRID_Y["2"],    # -51.667 ft
-    "y_grid1_wall": G.GRID_Y["1"],    # -61.000 ft
-    "elev": {
-        "x_w": -87.2,
-        "x_e": G.X_ELEV_E,
-        "y_n": 0.4,
-        "y_s": -8.0,
-        "thick": 0.85,
-    },
-    "stair14": {
-        "x_w": -74.8,
-        "x_mid": -70.8,
-        "x_e": -66.5,
-        "y_n": 0.4,
-        "y_s": -21.8,
-    },
-    "west_stair_walls": [
-        ("sw2-w-nw", (-46.0, 23.1), (-38.0, 20.1)),
-        ("sw2-w-ne", (-35.0, 18.9), (-26.5, 15.7)),
-        ("sw2-w-end", (-46.0, 23.1), (-47.8, 18.0)),
-        ("sw2-w-mid", (-47.8, 18.0), (-32.0, 12.1)),
-        ("sw2-w-s", (-49.2, 13.2), (-33.5, 7.3)),
-    ],
-    "east_stair_walls": [
-        ("sw2-e-nw", (21.0, 28.7), (29.0, 36.1)),
-        ("sw2-e-ne", (31.5, 38.5), (38.0, 45.0)),
-        ("sw2-e-end", (37.6, 45.4), (41.6, 41.7)),
-        ("sw2-e-mid", (29.4, 30.7), (41.6, 41.7)),
-        ("sw2-e-s", (33.1, 27.1), (44.9, 38.1)),
-    ],
-    "inner_well_piers": [
-        ((-18.5, 10.6), (-15.7, 9.6)),
-        ((-11.8, 20.1), (-10.0, 17.8)),
-        ((-1.9, 24.5), (-1.5, 21.5)),
-        ((8.8, 23.6), (7.9, 20.7)),
-        ((17.6, 17.5), (15.4, 15.6)),
-    ],
-    "l2_inner_cols": [
-        ("well-bot-w", (-3.0, 2.2)),
-        ("well-bot-e", (11.6, 2.2)),
-    ],
-}
 
 
 def _l1_north_bay_segments() -> tuple[
@@ -176,86 +130,7 @@ def _reconcile_measured_facts(
         fact["residual_in"] = res_in
 
 
-def _r(val: float) -> float:
-    return round(float(val), 3)
-
-
-def _pts_r(pts: list[tuple[float, float]]) -> list[list[float]]:
-    return [[_r(x), _r(y)] for x, y in pts]
-
-
-def rect_poly(x0: float, y0: float, x1: float, y1: float) -> list[list[float]]:
-    return _pts_r([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
-
-
-def thick_wall_poly(
-    p0: tuple[float, float],
-    p1: tuple[float, float],
-    thickness_ft: float,
-    offset_ratio: float = 0.0,
-) -> list[list[float]]:
-    """Extrude segment p0->p1 into a closed wall polygon of given thickness (ft).
-
-    ``offset_ratio=0.0`` centers on the segment; ``+0.5`` shifts left of p0->p1; ``-0.5`` shifts right.
-    """
-    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
-    length = math.hypot(dx, dy)
-    if length < 1e-6:
-        return rect_poly(p0[0], p0[1], p0[0] + 0.1, p0[1] + 0.1)
-    nx, ny = -dy / length, dx / length
-    c = offset_ratio * thickness_ft
-    d_lo = c - 0.5 * thickness_ft
-    d_hi = c + 0.5 * thickness_ft
-    return _pts_r([
-        (p0[0] + nx * d_lo, p0[1] + ny * d_lo),
-        (p1[0] + nx * d_lo, p1[1] + ny * d_lo),
-        (p1[0] + nx * d_hi, p1[1] + ny * d_hi),
-        (p0[0] + nx * d_hi, p0[1] + ny * d_hi),
-    ])
-
-
-def circle_poly(cx: float, cy: float, r_ft: float, n: int = 18) -> list[list[float]]:
-    pts: list[list[float]] = []
-    for i in range(n):
-        a = 2.0 * math.pi * i / n
-        pts.append([_r(cx + r_ft * math.cos(a)), _r(cy + r_ft * math.sin(a))])
-    return pts
-
-
-def _clip_ray_to_box(
-    p0: tuple[float, float],
-    p1: tuple[float, float],
-    xmin: float,
-    ymin: float,
-    xmax: float,
-    ymax: float,
-) -> list[list[float]] | None:
-    """Liang-Barsky line clipping so rays stay cleanly within visible sheet margins."""
-    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
-    t0, t1 = 0.0, 1.0
-    for p, q in (
-        (-dx, p0[0] - xmin),
-        (dx, xmax - p0[0]),
-        (-dy, p0[1] - ymin),
-        (dy, ymax - p0[1]),
-    ):
-        if abs(p) < 1e-9:
-            if q < 0:
-                return None
-        else:
-            r = q / p
-            if p < 0:
-                if r > t1:
-                    return None
-                t0 = max(t0, r)
-            else:
-                if r < t0:
-                    return None
-                t1 = min(t1, r)
-    return _pts_r([
-        (p0[0] + t0 * dx, p0[1] + t0 * dy),
-        (p0[0] + t1 * dx, p0[1] + t1 * dy),
-    ])
+# Extracted to phiarchitect.mountangel.scriptorium.cad
 
 
 def _stair_treads(
@@ -298,46 +173,7 @@ def _bay_curtain_lines(bays: list[tuple[tuple[float, float], tuple[float, float]
     return out
 
 
-class TraceBuilder:
-    def __init__(self, prefix: str, detail_id: str) -> None:
-        self.prefix = prefix
-        self.detail_id = detail_id
-        self.items: list[dict[str, Any]] = []
-        self._seq = 0
-
-    def add(
-        self,
-        slug: str,
-        kind: str,
-        points_ft: list[list[float]],
-        *,
-        closed: bool = False,
-        thickness_in: float | None = None,
-        fabrica_material_id: str | None = None,
-        ingetrazo_layer: str = "L-ARCH-TRACED",
-        notes: str = "",
-        label: str | None = None,
-    ) -> None:
-        self._seq += 1
-        self.items.append({
-            "id": f"{self.prefix}-{self._seq:03d}-{slug}",
-            "detail_id": self.detail_id,
-            "kind": kind,
-            "points_ft": points_ft,
-            "closed": closed,
-            "thickness_in": thickness_in,
-            "material_id": None,
-            "fabrica_material_id": fabrica_material_id,
-            "ingetrazo_layer": ingetrazo_layer,
-            "notes": notes,
-            "label": label,
-        })
-
-    def wall_poly(self, slug: str, pts: list[list[float]], notes: str = "", mat: str = MAT_CONC, kind: str = "structural_wall", thick_in: float = 12.0) -> None:
-        self.add(slug, kind, pts, closed=True, thickness_in=thick_in, fabrica_material_id=mat, ingetrazo_layer="L-WALL-CONC" if mat == MAT_CONC else "L-WALL-BRICK", notes=notes)
-
-    def part_seg(self, slug: str, p0: tuple[float, float], p1: tuple[float, float], thick_ft: float = 0.5, notes: str = "", mat: str = MAT_GYPSUM) -> None:
-        self.add(slug, "interior_partition", thick_wall_poly(p0, p1, thick_ft), closed=True, thickness_in=round(thick_ft * 12, 1), fabrica_material_id=mat, ingetrazo_layer="L-WALL-INT", notes=notes)
+# TraceBuilder moved to phiarchitect.mountangel.scriptorium.cad
 
 
 def _add_wps(tb: TraceBuilder, xmin: float, ymin: float, xmax: float, ymax: float, *, include_all_wps: bool = False) -> None:
@@ -1849,14 +1685,6 @@ def _ray_wp3a_r(ray_deg: float, r_wp3a_ft: float) -> tuple[float, float]:
     return (t * ux, t * uy)
 
 
-def _midpt(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
-    return ((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5)
-
-
-def _lerp_pt(a: tuple[float, float], b: tuple[float, float], t: float) -> tuple[float, float]:
-    return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
-
-
 def _fan_ring_geometry() -> dict[str, Any]:
     """Return canonical structural bay, fulcrum, paired-girder, and inner-well nodes."""
     bays = get_faceted_curtain_bays_ft()
@@ -1889,12 +1717,7 @@ def _fan_ring_geometry() -> dict[str, Any]:
     }
 
 
-_PARALLEL_BAY_SPECS: tuple[tuple[float, tuple[float, ...]], ...] = (
-    (150.78, (9.5, 17.5, 25.5, 33.5)),
-    (118.0, (7.8, 15.6, 23.4, 31.2, 39.0)),
-    (81.33, (9.5, 16.6, 23.7, 30.8, 37.9)),
-    (61.5, (6.8, 15.6, 24.4, 33.2, 41.2)),
-)
+_PARALLEL_BAY_SPECS = PARALLEL_BAY_SPECS
 
 
 def _parallel_bay_segment(
