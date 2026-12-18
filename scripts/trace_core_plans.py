@@ -1073,12 +1073,12 @@ def _add_rcp_fan_columns(tb: TraceBuilder, *, col_r: float = 0.67) -> None:
 def build_10_a10(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A10":
-            det["origin_px"] = [596.2, 385.0]
-            det["px_per_ft_x"] = 3.045
-            det["px_per_ft_y"] = 3.045
-            det["rot_deg"] = 0.25
+            det["origin_px"] = [623.4, 422.2]
+            det["px_per_ft_x"] = 3.367
+            det["px_per_ft_y"] = 3.349
+            det["rot_deg"] = 0.02
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A10", 3.045, 3.045)
+    _reconcile_measured_facts(record, "PLAN/A10", 3.367, 3.349)
 
     tb = TraceBuilder("a10", "PLAN/A10")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=108.0, include_all_wps=True, emit_wps=False)

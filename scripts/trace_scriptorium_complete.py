@@ -112,7 +112,7 @@ def build_29_f1(record: dict[str, Any]) -> None:
     """Trace Level 2 Stack Layout (29-f1, PLAN/F1): envelope, H-cols, and 3 concentric stack rings."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/F1":
-            det["origin_px"] = [616.5, 415.2]
+            det["origin_px"] = [615.26, 418.15]
             det["px_per_ft_x"] = 3.36
             det["px_per_ft_y"] = 3.33
             det["rot_deg"] = 0.0
@@ -188,7 +188,7 @@ def build_30_f2(record: dict[str, Any]) -> None:
     """Trace Level 3 Stack Layout (30-f2, PLAN/F2): 20 main reading room radial stack ranges + perimeter."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/F2":
-            det["origin_px"] = [616.5, 415.2]
+            det["origin_px"] = [619.34, 418.49]
             det["px_per_ft_x"] = 3.36
             det["px_per_ft_y"] = 3.33
             det["rot_deg"] = 0.0
@@ -290,7 +290,7 @@ def build_31_f3(record: dict[str, Any]) -> None:
     """Trace Level 1 Stack Layout (31-f3, PLAN/F3): Pentagonal core + stepped L1 north wall + 2 stack rings."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/F3":
-            det["origin_px"] = [615.0, 414.0]
+            det["origin_px"] = [616.02, 424.22]
             det["px_per_ft_x"] = 3.34
             det["px_per_ft_y"] = 3.31
             det["rot_deg"] = -0.1
