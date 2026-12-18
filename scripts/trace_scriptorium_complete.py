@@ -346,7 +346,290 @@ def build_31_f3(record: dict[str, Any]) -> None:
     record["primitives"] = tb.items + keep
 
 
+# ---------------------------------------------------------------------------
+# Wave 2 — Building Sections (13-a13) & Exterior Elevations (11-a11, 12-a12)
+# ---------------------------------------------------------------------------
+
+
+def _add_elevation_window_band(
+    tb: TraceBuilder,
+    prefix: str,
+    u0: float,
+    u1: float,
+    v0: float,
+    v1: float,
+    n_bays: int,
+    *,
+    slats: bool = False,
+    notes: str = "Window ribbon",
+) -> None:
+    """Draw a continuous architectural window band with vertical mullions (or wood slats)."""
+    tb.add(f"{prefix}-frame", "curtain_glazing", rect_poly(u0, v0, u1, v1), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ELEV-GLAZ", notes=notes)
+    for k in range(1, n_bays):
+        uk = u0 + (u1 - u0) * (k / n_bays)
+        tb.add(f"{prefix}-m{k:02d}", "curtain_glazing", _pts_r([(uk, v0), (uk, v1)]), fabrica_material_id=MAT_WOOD_STRUCT if slats else MAT_GLASS, ingetrazo_layer="L-ELEV-MULL", notes=notes)
+
+
+def build_13_a13(record: dict[str, Any]) -> None:
+    """Trace Building Sections A-A & B-B (13-a13) with full vertical slabs, footings, walls & scoop."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "SEC_BB/A13":
+            det["origin_px"] = [416.8, 149.0]
+            det["px_per_ft_x"] = 3.394
+            det["px_per_ft_y"] = 3.380
+            det["rot_deg"] = -0.1
+            det["status"] = "traced"
+        elif did == "SEC_AA/A13":
+            det["origin_px"] = [424.5, 520.0]
+            det["px_per_ft_x"] = 3.395
+            det["px_per_ft_y"] = 3.380
+            det["rot_deg"] = -0.1
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "SEC_BB/A13", 3.394, 3.380)
+    _reconcile_measured_facts(record, "SEC_AA/A13", 3.395, 3.380)
+
+    # --- Section B-B (East-West along Y = -26.4', u = -X so East +62.4 is u=-62.4 on left, West -129.4 is u=+129.4 on right) ---
+    tbb = TraceBuilder("a13bb", "SEC_BB/A13")
+    for z, lbl in ((-28.5, "L1 -28.5'"), (-14.0, "L2 -14.0'"), (0.0, "L3 0.0'"), (1.333, "Lobby +1.33'"), (13.667, "Roof +13.67'"), (19.28, "Aud +19.28'")):
+        tbb.add(f"dat-{lbl.split()[0].lower()}", "datum_line", _pts_r([(-64.0, z), (131.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Datum {lbl}")
+    tbb.add("sec-aa-cut", "section_cut", _pts_r([(14.0, -34.0), (14.0, 22.0)]), ingetrazo_layer="L-ANNO-SEC", notes="Section A-A cut reference", label="A-A")
+
+    # Continuous concrete slabs (L2 slab spans Auditorium..West Wing, L3 slab & Lobby raised slab, L1 core stair pit)
+    tbb.wall_poly("bb-l2-slab", rect_poly(-62.4, -14.7, 129.4, -14.0), "Level 2 structural concrete slab", mat=MAT_CONC, kind="structural_slab", thick_in=8.5)
+    tbb.wall_poly("bb-l3-slab-aud", rect_poly(-62.4, -0.75, -18.5, 0.0), "Rare Book / Auditorium floor slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tbb.wall_poly("bb-l3-slab-lobby", rect_poly(-18.5, 0.55, 34.0, 1.33), "Main Lobby elevated floor slab (+1'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tbb.wall_poly("bb-l3-slab-w", rect_poly(34.0, -0.75, 129.4, 0.0), "West Wing / Corridor Level 3 concrete slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.0)
+    tbb.wall_poly("bb-l1-stair-slab", rect_poly(65.5, -29.3, 80.5, -28.5), "Level 1 Service Core / Stair #4 base slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+
+    # Roof slabs & Rare Book Terrace
+    tbb.wall_poly("bb-roof-aud", rect_poly(-62.4, 18.2, -19.2, 19.3), "Rare Book Vault & Roof Terrace high roof", mat=MAT_CONC, kind="structural_slab", thick_in=13.0)
+    tbb.wall_poly("bb-roof-aud-low", rect_poly(-62.4, 12.2, -25.0, 13.0), "Rare Book Vault ceiling concrete slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tbb.wall_poly("bb-roof-main", rect_poly(-14.0, 13.0, 129.4, 14.0), "Main South Wing flat roof steel & concrete deck", mat=MAT_STEEL, kind="structural_member", thick_in=12.0)
+
+    # Vertical exterior/core concrete & brick walls
+    for slug, u0, u1, z0, z1, mat in (
+        ("bb-wall-east", -62.4, -61.2, -14.7, 19.3, MAT_BRICK),
+        ("bb-wall-aud-step", -25.5, -24.5, -0.75, 19.3, MAT_BRICK),
+        ("bb-wall-lobby-e", -19.2, -18.0, -14.7, 19.3, MAT_CONC),
+        ("bb-wall-st4-e", 66.0, 66.8, -29.3, 14.0, MAT_CONC),
+        ("bb-wall-st4-w", 74.3, 75.1, -29.3, 14.0, MAT_CONC),
+        ("bb-wall-elev-w", 79.5, 80.3, -29.3, 14.0, MAT_CONC),
+        ("bb-wall-west", 128.3, 129.4, -14.7, 14.0, MAT_BRICK),
+    ):
+        tbb.wall_poly(slug, rect_poly(u0, z0, u1, z1), f"Section B-B vertical wall {slug}", mat=mat, thick_in=12.0)
+
+    # Perimeter caissons / foundation piers below L2 mechanical level
+    for k, ux in enumerate((-61.8, -42.0, -24.8, -14.0, 10.0, 35.0, 58.0, 100.0, 128.8), start=1):
+        tbb.wall_poly(f"bb-pier-{k}", rect_poly(ux - 0.75, -28.5, ux + 0.75, -14.7), f"Section B-B Sub-basement concrete caisson #{k}", mat=MAT_CONC, thick_in=18.0)
+
+    # Lobby glazing & interior doors
+    _add_elevation_window_band(tbb, "bb-lobby-glz", -14.0, 32.0, 1.33, 11.8, 7, notes="Lobby interior/entry glazing bays")
+    # 5 Conical dome skylights visible along B-B roof
+    for k, su in enumerate((-1.5, 16.5, 62.0, 81.5, 108.0), start=1):
+        tbb.add(f"bb-skylight-{k}", "window_opening", _pts_r([(su - 2.2, 14.0), (su - 1.5, 17.5), (su + 1.5, 17.5), (su + 2.2, 14.0)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Conical Roof Skylight #{k}")
+
+    # --- Section A-A (North-South along X = -11.2', u = +Y so South Canopy -68.2 on left, North Wall +84.7 on right) ---
+    tba = TraceBuilder("a13aa", "SEC_AA/A13")
+    for z, lbl in ((-44.0, "Ftg -44.0'"), (-28.5, "L1 -28.5'"), (-14.0, "L2 -14.0'"), (0.0, "L3 0.0'"), (11.333, "Ceil +11.33'"), (15.0, "SPara +15.0'"), (17.95, "NPara +17.95'"), (20.25, "Ridge +20.25'")):
+        tba.add(f"dat-{lbl.split()[0].lower()}", "datum_line", _pts_r([(-70.0, z), (88.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Datum {lbl}")
+    tba.add("wp3-grid6", "grid_line", _pts_r([(0.0, -45.0), (0.0, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="WP #3 / Grid 6 Axis", label="WP3")
+
+    # Stepped floor slabs + footing foundations + crawl space slab
+    tba.wall_poly("aa-l1-slab", rect_poly(0.0, -29.3, 84.5, -28.5), "Level 1 Stack Room Slab (-28'-6\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tba.wall_poly("aa-l2-slab", rect_poly(-25.5, -14.8, 84.5, -14.0), "Level 2 Mezzanine & Mechanical Slab (-14'-0\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tba.wall_poly("aa-mezz-well", rect_poly(26.5, -6.2, 44.5, -5.33), "Lower Reading Well Stepped Deck (-5'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=10.0)
+    tba.wall_poly("aa-l3-north", rect_poly(44.5, -0.8, 84.5, 0.0), "Level 3 North Reading Room Floor Slab (0'-0\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+    tba.wall_poly("aa-l3-lobby", rect_poly(-52.5, 0.5, 25.0, 1.33), "Lobby & Control Desk Slab (+1'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+
+    # Vertical walls: South Lobby wall (Grid 2), Mechanical Retaining wall (WP3), Inner Core Pentagonal wall (R=32), North 3-story Curtain/Concrete Wall
+    for slug, u0, u1, z0, z1, mat in (
+        ("aa-wall-grid2", -52.5, -51.4, -3.5, 15.2, MAT_BRICK),
+        ("aa-wall-ret-mid", -26.5, -25.5, -15.5, 0.5, MAT_CONC),
+        ("aa-wall-ret-wp3", -1.0, 0.0, -31.0, 1.33, MAT_CONC),
+        ("aa-wall-core-well", 26.0, 27.0, -32.0, -5.33, MAT_CONC),
+        ("aa-wall-north-l1", 79.8, 80.8, -44.0, -14.0, MAT_CONC),
+        ("aa-wall-north-l23", 83.6, 84.6, -14.8, 17.95, MAT_BRICK),
+    ):
+        tba.wall_poly(slug, rect_poly(u0, z0, u1, z1), f"Section A-A Vertical Wall {slug}", mat=mat, thick_in=12.0)
+
+    # South Entry Canopy profile (u = -68.2 .. -52.5)
+    tba.wall_poly("aa-canopy-deck", rect_poly(-68.2, 10.2, -52.5, 11.1), "South Entry Canopy Roof Deck (+10'-10\")", mat=MAT_WOOD_STRUCT, thick_in=10.0)
+    tba.wall_poly("aa-canopy-col-s", rect_poly(-67.2, 0.0, -66.5, 10.2), "South Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tba.wall_poly("aa-canopy-col-n", rect_poly(-54.8, 0.0, -54.1, 10.2), "Entry Canopy North 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+
+    # North Reading Room Ceiling + Iconic Parabolic Daylight Scoop Vault + Sloped Wire-Glass Skylight + South Roof
+    tba.wall_poly("aa-roof-south", rect_poly(-52.5, 13.0, 25.0, 14.0), "South Wing Roof Framing & Slab", mat=MAT_STEEL, kind="structural_member", thick_in=12.0)
+    tba.add("aa-ceiling-fan", "roof_profile", _pts_r([(44.0, 11.33), (78.0, 11.33), (84.0, 14.2)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Level 3 Fan Ceiling & Sloped North Eave Soffit")
+    tba.add("aa-roof-north-slope", "roof_profile", _pts_r([(42.5, 16.5), (84.6, 17.95)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-ROOF", notes="North Fan Sloped Copper Roof & Parapet")
+    # Parabolic lath-and-plaster acoustic cove from u=27 (ceiling) curving smoothly up to u=32.5, z=20.25 (scoop ridge)
+    cove_pts = [(27.0 + 5.5 * (1.0 - math.cos(t)), 11.33 + 8.92 * math.sin(t)) for t in [i * (math.pi * 0.5) / 14 for i in range(15)]]
+    tba.add("aa-scoop-cove", "roof_profile", _pts_r(cove_pts), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-SCOOP", notes="North Daylight Scoop Parabolic Plaster Cove")
+    tba.add("aa-scoop-skylight", "curtain_glazing", _pts_r([(32.5, 20.25), (42.5, 16.5), (42.5, 11.33)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Daylight Scoop North Sloped Skylight & Light Curb")
+
+    # Conical skylights above Lobby + Control Counter + North Window Bands + Hillside Grade Line
+    for k, su in enumerate((-37.0, -25.0, 3.5), start=1):
+        tba.add(f"aa-skylight-{k}", "window_opening", _pts_r([(su - 2.0, 14.0), (su - 1.4, 17.2), (su + 1.4, 17.2), (su + 2.0, 14.0)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Lobby/Core Conical Skylight #{k}")
+    tba.add("aa-control-desk", "millwork_outline", rect_poly(-2.5, 1.33, 14.0, 4.4), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Main Level 3 Control Counter Section")
+    _add_elevation_window_band(tba, "aa-north-win-l3", 83.6, 84.6, 4.5, 11.2, 1, notes="North L3 Clerestory Window Cut")
+    _add_elevation_window_band(tba, "aa-north-win-l2", 83.6, 84.6, -10.5, -4.0, 1, notes="North L2 Window Cut")
+    _add_elevation_window_band(tba, "aa-north-win-l1", 79.8, 80.8, -22.5, -18.0, 1, notes="North L1 Clerestory Window Cut")
+    tba.add("aa-grade-profile", "datum_line", _pts_r([(-70.0, -0.5), (-46.0, -1.0), (-22.0, -14.5), (1.0, -29.2), (45.0, -32.5), (80.5, -31.0), (110.0, -39.0)]), ingetrazo_layer="L-SITE-GRADE", notes="Existing / Finish Hillside Excavation & Grade Profile")
+
+    keep = [p for p in record.get("primitives", []) if p.get("detail_id") not in {"SEC_BB/A13", "SEC_AA/A13"}]
+    record["primitives"] = tbb.items + tba.items + keep
+
+
+def build_11_a11(record: dict[str, Any]) -> None:
+    """Trace East & West Exterior Elevations (11-a11: EAST/A11, WEST/A11) at 1/8\"=1'-0\"."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "EAST/A11":
+            det["origin_px"] = [474.0, 122.0]
+            det["px_per_ft_x"] = 3.39
+            det["px_per_ft_y"] = 3.36
+            det["status"] = "traced"
+        elif did == "WEST/A11":
+            det["origin_px"] = [568.0, 349.0]
+            det["px_per_ft_x"] = 3.39
+            det["px_per_ft_y"] = 3.36
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "EAST/A11", 3.39, 3.36)
+    _reconcile_measured_facts(record, "WEST/A11", 3.39, 3.36)
+
+    # --- EAST/A11 (u = +Y: South Grid 1 = -61.0 on left, North WP8 = +89.4 on right) ---
+    tbe = TraceBuilder("a11e", "EAST/A11")
+    for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3"), (15.0, "SPara"), (17.95, "NPara"), (20.25, "Ridge")):
+        tbe.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-64.0, z), (92.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"East Elev {lbl}")
+    tbe.add("grid-6", "grid_line", _pts_r([(0.0, -32.0), (0.0, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="Grid 6 Axis", label="6")
+    tbe.add("grid-1", "grid_line", _pts_r([(-61.0, -32.0), (-61.0, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="Grid 1 South Wall", label="1")
+
+    # Massing silhouettes: South Rare Book Wing (-61..-8, +1.3..+19.3), Lounge & Fan (-8..+84.5, -28.5..+17.95)
+    tbe.wall_poly("e-aud-masonry", rect_poly(-61.0, 1.33, -7.8, 15.2), "Auditorium / Workroom East Brick Massing", mat=MAT_BRICK, thick_in=12.0)
+    tbe.wall_poly("e-aud-terrace", rect_poly(-24.0, 15.2, -9.0, 19.3), "Rare Book Roof Terrace Parapet Massing", mat=MAT_BRICK, thick_in=12.0)
+    tbe.wall_poly("e-fan-upper", rect_poly(-7.8, -14.0, 84.5, 17.95), "East Periodical Lounge & Fan Curve Brick Massing", mat=MAT_BRICK, thick_in=12.0)
+    tbe.wall_poly("e-fan-l1", rect_poly(22.0, -28.5, 76.0, -14.0), "Level 1 Exposed Board-Formed Concrete Retaining Base", mat=MAT_CONC, thick_in=12.0)
+    tbe.wall_poly("e-hcol-d-mask", rect_poly(74.0, -14.0, 84.5, 17.95), "East Prow WP #10 / H-Column D Brick Pier", mat=MAT_BRICK, thick_in=14.0)
+
+    # Ribbon Windows & Vertical Wood-Slat Sunscreens
+    _add_elevation_window_band(tbe, "e-aud-win", -46.0, -23.0, 6.0, 12.2, 6, slats=True, notes="Rare Book & Meeting Room East Window & Wood Screen")
+    _add_elevation_window_band(tbe, "e-lounge-l3-win", -6.0, 34.0, 4.5, 14.5, 12, slats=False, notes="Periodical Lounge Level 3 Window Wall")
+    _add_elevation_window_band(tbe, "e-lounge-l2-win", 8.0, 34.0, -10.5, -5.0, 7, slats=True, notes="Benedictina Level 2 Window Band")
+    _add_elevation_window_band(tbe, "e-north-l3-slat", 69.0, 82.0, 8.2, 16.5, 8, slats=True, notes="North-East Clerestory & Wood Slat Screen")
+    _add_elevation_window_band(tbe, "e-north-l2-slat", 68.0, 82.0, -11.0, -4.5, 8, slats=True, notes="North-East Level 2 Window & Wood Slat Screen")
+    _add_elevation_window_band(tbe, "e-north-l1-win", 64.0, 74.0, -20.5, -16.8, 5, notes="Level 1 East Clerestory Windows")
+
+    # Daylight scoop & hillside grade
+    tbe.add("e-scoop-roof", "roof_profile", _pts_r([(16.0, 17.95), (22.0, 20.25), (36.5, 20.25), (39.5, 17.95)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ELEV-ROOF", notes="North Daylight Scoop Copper & Glazed Gable")
+    tbe.add("e-grade", "datum_line", _pts_r([(-68.0, 1.3), (-34.0, 1.3), (-10.0, -11.5), (34.0, -28.8), (85.0, -29.2), (96.0, -34.0)]), ingetrazo_layer="L-SITE-GRADE", notes="East Hillside Finish Grade Line")
+
+    # --- WEST/A11 (u = -Y: North WP6 = -89.4 on left, South Canopy = +68.2 on right) ---
+    tbw = TraceBuilder("a11w", "WEST/A11")
+    for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3"), (15.0, "SPara"), (17.95, "NPara"), (20.25, "Ridge")):
+        tbw.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-92.0, z), (70.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"West Elev {lbl}")
+    tbw.add("grid-6", "grid_line", _pts_r([(0.0, -32.0), (0.0, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="Grid 6 Axis", label="6")
+
+    # Massing silhouettes: Fan West Facade (-84..-13.8), West Wing (-13.8..+30.7), South Lobby Step (+30.7..+51.7), Canopy (+51.7..+68.2)
+    tbw.wall_poly("w-fan-upper", rect_poly(-83.5, -14.0, -13.8, 17.95), "West Fan Curve Brick Upper Facade", mat=MAT_BRICK, thick_in=12.0)
+    tbw.wall_poly("w-fan-l1", rect_poly(-75.5, -28.5, -16.0, -14.0), "West Fan Level 1 Concrete Base", mat=MAT_CONC, thick_in=12.0)
+    tbw.wall_poly("w-wing-brick", rect_poly(-13.8, -14.0, 30.7, 15.0), "West Wing Brick Massing (Grid 6 to Grid 3)", mat=MAT_BRICK, thick_in=12.0)
+    tbw.wall_poly("w-south-step", rect_poly(30.7, -3.0, 51.7, 15.0), "West Entry Return Brick Wall (Grid 3 to Grid 2)", mat=MAT_BRICK, thick_in=12.0)
+    tbw.wall_poly("w-penthouse-core", rect_poly(7.0, 15.0, 18.0, 21.0), "Elevator & Mechanical Penthouse Roof Housing", mat=MAT_CONC, thick_in=12.0)
+
+    # Ribbon Clerestory + Carrel Windows + Wood Slat Screens + L1 Clerestory
+    _add_elevation_window_band(tbw, "w-clerestory-bc", -82.5, -60.0, 9.0, 15.8, 10, slats=True, notes="West Bay B-C North Clerestory & Wood Slats")
+    _add_elevation_window_band(tbw, "w-clerestory-ab", -56.0, -16.0, 9.0, 15.8, 16, slats=True, notes="West Bay A-B Clerestory & Wood Slats")
+    _add_elevation_window_band(tbw, "w-carrel-bc", -80.0, -61.5, -10.5, -3.8, 6, slats=True, notes="Level 2 West Reading Window Band (B-C)")
+    _add_elevation_window_band(tbw, "w-carrel-ab", -52.0, -19.0, -10.5, -3.8, 10, slats=True, notes="Level 2 West Reading Window Band (A-B)")
+    _add_elevation_window_band(tbw, "w-l1-clerestory", -72.0, -25.0, -20.5, -17.0, 10, notes="Level 1 Concrete Base Window Ribbon")
+
+    # Canopy & Roof Scoop & West Wing Stair Grade
+    tbw.wall_poly("w-canopy-deck", rect_poly(51.7, 10.2, 68.2, 11.1), "South Entry Canopy Profile on West Elevation", mat=MAT_WOOD_STRUCT, thick_in=10.0)
+    tbw.wall_poly("w-canopy-col", rect_poly(66.5, 1.33, 67.2, 10.2), "Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tbw.add("w-scoop-roof", "roof_profile", _pts_r([(-41.0, 17.95), (-35.0, 20.25), (-18.0, 20.25), (-15.0, 17.95)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ELEV-ROOF", notes="North Daylight Scoop Profile from West")
+    tbw.add("w-grade", "datum_line", _pts_r([(-92.0, -35.0), (-75.0, -29.0), (-24.0, -29.0), (26.0, -14.0), (54.0, 1.3), (70.0, 1.3)]), ingetrazo_layer="L-SITE-GRADE", notes="West Hillside Finish Grade Line")
+
+    keep = [p for p in record.get("primitives", []) if p.get("detail_id") not in {"EAST/A11", "WEST/A11"}]
+    record["primitives"] = tbe.items + tbw.items + keep
+
+
+def build_12_a12(record: dict[str, Any]) -> None:
+    """Trace South & North Exterior Elevations (12-a12: SOUTH/A12, NORTH/A12) at 1/8\"=1'-0\"."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "SOUTH/A12":
+            det["origin_px"] = [667.5, 150.5]
+            det["px_per_ft_x"] = 3.404
+            det["px_per_ft_y"] = 3.36
+            det["status"] = "traced"
+        elif did == "NORTH/A12":
+            det["origin_px"] = [473.0, 325.0]
+            det["px_per_ft_x"] = 3.39
+            det["px_per_ft_y"] = 3.36
+            det["status"] = "traced"
+    _reconcile_measured_facts(record, "SOUTH/A12", 3.404, 3.36)
+    _reconcile_measured_facts(record, "NORTH/A12", 3.39, 3.36)
+
+    # --- SOUTH/A12 (u = +X: West -129.4 on left, East +62.4 on right) ---
+    tbs = TraceBuilder("a12s", "SOUTH/A12")
+    for z, lbl in ((0.0, "L3"), (1.333, "Lobby"), (10.833, "Canopy"), (15.0, "SPara"), (19.28, "AudPara")):
+        tbs.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-132.0, z), (65.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"South Elev {lbl}")
+    tbs.add("bounds-w", "grid_line", _pts_r([(-129.417, -4.0), (-129.417, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="West Wing Outer Face")
+    tbs.add("bounds-e", "grid_line", _pts_r([(62.417, -4.0), (62.417, 22.0)]), ingetrazo_layer="L-ANNO-GRID", notes="Auditorium East Face")
+
+    # Massing: West Wing (-129.4..-91.2, 1.3..15.0), Central South Wall (-91.2..19.2, 1.3..15.0), Auditorium (+19.2..+62.4, 1.3..19.3)
+    tbs.wall_poly("s-west-wing", rect_poly(-129.4, 1.33, -91.2, 15.0), "West Wing South Brick Elevation", mat=MAT_BRICK, thick_in=12.0)
+    tbs.wall_poly("s-main-brick", rect_poly(-91.2, 1.33, 19.2, 15.0), "Main South Wall Brick Masonry", mat=MAT_BRICK, thick_in=12.0)
+    tbs.wall_poly("s-aud-brick", rect_poly(19.2, 1.33, 62.4, 19.28), "Rare Book / Auditorium High Brick Massing", mat=MAT_BRICK, thick_in=12.0)
+
+    # Ribbon Windows & Wood Screens on South Facade
+    _add_elevation_window_band(tbs, "s-off-win", -84.0, -40.0, 5.5, 11.2, 10, slats=True, notes="South Office & Lounge Ribbon Window & Wood Screen")
+    _add_elevation_window_band(tbs, "s-lobby-win", -26.0, 12.0, 1.33, 11.0, 8, notes="Main Entrance Glazed Lobby Curtain Wall")
+    _add_elevation_window_band(tbs, "s-aud-win", 23.0, 50.0, 11.0, 16.5, 7, slats=True, notes="Rare Book / Meeting Room South High Window")
+
+    # Entry Canopy + 5" Pipe Columns + Roof Conical Skylights + Scoop Behind
+    tbs.wall_poly("s-canopy-fascia", rect_poly(-18.5, 9.8, 0.5, 10.9), "South Entry Canopy Copper Fascia (-17.5' to -0.5')", mat=MAT_WOOD_STRUCT, thick_in=13.0)
+    tbs.wall_poly("s-canopy-col-w", rect_poly(-17.2, 1.33, -16.6, 9.8), "Canopy West 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tbs.wall_poly("s-canopy-col-e", rect_poly(-1.4, 1.33, -0.8, 9.8), "Canopy East 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tbs.add("s-scoop-ridge", "roof_profile", _pts_r([(-28.0, 15.0), (-23.0, 20.25), (16.0, 20.25), (19.2, 15.0)]), ingetrazo_layer="L-ELEV-ROOF", notes="North Daylight Scoop Copper Peak Behind")
+    for k, su in enumerate((-108.0, -82.0, -61.0, -37.0, -14.0, 8.0), start=1):
+        tbs.add(f"s-conical-{k}", "window_opening", _pts_r([(su - 1.6, 15.0), (su - 1.0, 17.8), (su + 1.0, 17.8), (su + 1.6, 15.0)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"South Roof Conical Skylight #{k}")
+
+    # --- NORTH/A12 (u = -X: East WP10 = -96.3 on left, WP8 = -42.6, WP6 = +14.8, WP5 = +63.6, WP4 = +89.0, West = +129.4 on right) ---
+    tbn = TraceBuilder("a12n", "NORTH/A12")
+    for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3"), (15.0, "SPara"), (17.95, "NPara"), (20.25, "Ridge")):
+        tbn.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-98.0, z), (132.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"North Elev {lbl}")
+
+    # Architectural Massing: Fan Bays (-96.3..+89.0) & West Wing (+89.0..+129.4)
+    tbn.wall_poly("n-fan-brick", rect_poly(-96.3, -14.0, 89.0, 17.95), "North Fan Faceted Brick Facade (WP #10 to WP #4)", mat=MAT_BRICK, thick_in=12.0)
+    tbn.wall_poly("n-fan-l1-conc", rect_poly(-87.0, -28.5, 81.0, -14.0), "North Level 1 Exposed Board-Formed Concrete Wall", mat=MAT_CONC, thick_in=12.0)
+    tbn.wall_poly("n-west-wing", rect_poly(89.0, -14.0, 129.4, 15.0), "West Wing North Brick Facade (+89.0' to +129.4')", mat=MAT_BRICK, thick_in=12.0)
+
+    # 3 Prominent Brick-Veneered H-Column Piers (WP8 @ -42.6, WP6 @ +14.8, WP5 @ +63.6) + WP10 East & WP4 West Prows
+    for k, hu in enumerate((-42.6, 14.8, 63.6), start=1):
+        tbn.wall_poly(f"n-hcol-pier-{k}", rect_poly(hu - 4.2, -14.0, hu + 4.2, 17.95), f"North H-Column Pier #{4-k} Brick Projection", mat=MAT_BRICK, kind="h_column", thick_in=14.0)
+
+    # Faceted Ribbon Windows: L3 Clerestory + L2 Carrel Band + L1 Exposed Concrete Clerestory across all 4 bays
+    north_bays_u = [(-93.0, -47.0, 10), (-38.0, 10.5, 11), (19.0, 59.0, 10), (67.5, 87.5, 7)]
+    for b_idx, (u0, u1, nb) in enumerate(north_bays_u, start=1):
+        _add_elevation_window_band(tbn, f"n-l3-clere-b{b_idx}", u0, u1, 9.2, 15.6, nb, slats=True, notes=f"North L3 Clerestory & Copper/Wood Fins Bay #{b_idx}")
+        _add_elevation_window_band(tbn, f"n-l2-band-b{b_idx}", u0, u1, -10.5, -3.8, nb, slats=(b_idx >= 3), notes=f"North L2 Reading Room Window Band Bay #{b_idx}")
+        _add_elevation_window_band(tbn, f"n-l1-band-b{b_idx}", u0 + 4.0, u1 - 2.0, -20.5, -17.0, max(4, nb // 2), notes=f"North L1 Concrete Clerestory Ribbon Bay #{b_idx}")
+
+    # West wing north windows & North Daylight Scoop monitor rising behind WP8..WP5
+    _add_elevation_window_band(tbn, "n-ww-l3-win", 93.0, 112.0, 5.5, 11.2, 4, notes="West Wing Level 3 Window Band")
+    _add_elevation_window_band(tbn, "n-ww-l2-win", 93.0, 108.0, -9.5, -4.5, 3, notes="West Wing Level 2 Window Band")
+    tbn.add("n-scoop-skylight", "curtain_glazing", rect_poly(-45.0, 17.95, 45.0, 20.25), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ELEV-ROOF", notes="North Daylight Scoop Sloped Wire-Glass Monitor (+20'-3\")")
+    tbn.add("n-grade", "datum_line", _pts_r([(-98.0, -33.0), (-50.0, -32.0), (14.0, -31.5), (65.0, -28.8), (110.0, -19.0), (132.0, -14.0)]), ingetrazo_layer="L-SITE-GRADE", notes="North Hillside Stepped Grade Profile")
+
+    keep = [p for p in record.get("primitives", []) if p.get("detail_id") not in {"SOUTH/A12", "NORTH/A12"}]
+    record["primitives"] = tbs.items + tbn.items + keep
+
+
 SHEET_BUILDERS: dict[str, Any] = {
+    "11-a11": build_11_a11,
+    "12-a12": build_12_a12,
+    "13-a13": build_13_a13,
     "29-f1": build_29_f1,
     "30-f2": build_30_f2,
     "31-f3": build_31_f3,

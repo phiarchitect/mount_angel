@@ -13,28 +13,63 @@
       "callout_number": "EAST",
       "title": "East Exterior Elevation (Periodical Lounge, Auditorium Step & East Diagonal)",
       "view_type": "elevation",
-      "bbox_px": [228, 12, 875, 255],
+      "bbox_px": [
+        228,
+        12,
+        875,
+        255
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.39,
       "px_per_ft_y": 3.36,
       "scale_source": "calibrated",
-      "origin_px": [474.0, 122.0],
+      "origin_px": [
+        474.0,
+        122.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "elev_east",
         "origin_wp": "WP #3",
         "datum_el_ft": 128.5
       },
-      "parent_refs": ["05-a5:PLAN/A5", "07-a7:PLAN/A7"],
-      "status": "traced"
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "07-a7:PLAN/A7"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          98.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "East Exterior Elevation anchored outside WP #10 prow @ X = +98'-0\""
+      }
     },
     {
       "detail_id": "NORTH_INSET/A11",
       "callout_number": "NORTH",
       "title": "Partial North Elevation Return at Level 2-3",
       "view_type": "detail_elevation",
-      "bbox_px": [110, 145, 224, 272],
+      "bbox_px": [
+        110,
+        145,
+        224,
+        272
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.39,
@@ -46,7 +81,9 @@
         "plane": "elev_north",
         "subject": "Stepped North Curtain & L2/L3 Sill Returns"
       },
-      "parent_refs": ["12-a12:NORTH/A12"],
+      "parent_refs": [
+        "12-a12:NORTH/A12"
+      ],
       "status": "segmented"
     },
     {
@@ -54,28 +91,63 @@
       "callout_number": "WEST",
       "title": "West Exterior Elevation (West Fan Curve, Stair #4 Core & Entry Canopy)",
       "view_type": "elevation",
-      "bbox_px": [186, 256, 845, 502],
+      "bbox_px": [
+        186,
+        256,
+        845,
+        502
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.39,
       "px_per_ft_y": 3.36,
       "scale_source": "calibrated",
-      "origin_px": [568.0, 349.0],
+      "origin_px": [
+        568.0,
+        349.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "elev_west",
         "origin_wp": "WP #3",
         "datum_el_ft": 128.5
       },
-      "parent_refs": ["05-a5:PLAN/A5", "03-a3:PLAN/A3"],
-      "status": "traced"
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "03-a3:PLAN/A3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -132.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "West Exterior Elevation anchored outside West Wing wall @ X = -132'-0\""
+      }
     },
     {
       "detail_id": "8A/A11",
       "callout_number": "8A",
       "title": "Section @ Wood Slat Steel Support Angle",
       "view_type": "detail_section",
-      "bbox_px": [66, 0, 222, 118],
+      "bbox_px": [
+        66,
+        0,
+        222,
+        118
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -87,7 +159,10 @@
         "plane": "vertical_detail",
         "subject": "Bolt-Through Wood Louver Support Bracket"
       },
-      "parent_refs": ["EAST/A11", "WEST/A11"],
+      "parent_refs": [
+        "EAST/A11",
+        "WEST/A11"
+      ],
       "status": "segmented"
     },
     {
@@ -95,7 +170,12 @@
       "callout_number": "9",
       "title": "End Slat @ Reading Room Section",
       "view_type": "detail_section",
-      "bbox_px": [58, 280, 184, 452],
+      "bbox_px": [
+        58,
+        280,
+        184,
+        452
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -107,15 +187,22 @@
         "plane": "vertical_detail",
         "subject": "Brick & Concrete Reveal at Perimeter Louver End"
       },
-      "parent_refs": ["WEST/A11"],
+      "parent_refs": [
+        "WEST/A11"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "10/A11",
       "callout_number": "10",
-      "title": "Fixed Slats — Reading Room Head Level 2",
+      "title": "Fixed Slats \u2014 Reading Room Head Level 2",
       "view_type": "detail_section",
-      "bbox_px": [58, 456, 184, 566],
+      "bbox_px": [
+        58,
+        456,
+        184,
+        566
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -127,15 +214,22 @@
         "plane": "vertical_detail",
         "subject": "Vertical Fixed Sun-Shade Wood Louver Head @ Level 2"
       },
-      "parent_refs": ["WEST/A11"],
+      "parent_refs": [
+        "WEST/A11"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "11/A11",
       "callout_number": "11",
-      "title": "Fixed Slats — Reading Room Head Level 3",
+      "title": "Fixed Slats \u2014 Reading Room Head Level 3",
       "view_type": "detail_section",
-      "bbox_px": [58, 568, 184, 698],
+      "bbox_px": [
+        58,
+        568,
+        184,
+        698
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -147,7 +241,10 @@
         "plane": "vertical_detail",
         "subject": "Clerestory Fixed Timber Louver Head @ Level 3"
       },
-      "parent_refs": ["WEST/A11", "12-a12:NORTH/A12"],
+      "parent_refs": [
+        "WEST/A11",
+        "12-a12:NORTH/A12"
+      ],
       "status": "segmented"
     },
     {
@@ -155,7 +252,12 @@
       "callout_number": "DET",
       "title": "Operable Wood Louver Elevation & Steel Frame Section",
       "view_type": "detail_elevation",
-      "bbox_px": [188, 535, 514, 698],
+      "bbox_px": [
+        188,
+        535,
+        514,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -167,7 +269,9 @@
         "plane": "vertical_detail",
         "subject": "1-5/8\" x 5-5/8\" Douglas Fir Louver Blades & L-Bar Supports"
       },
-      "parent_refs": ["EAST/A11"],
+      "parent_refs": [
+        "EAST/A11"
+      ],
       "status": "segmented"
     },
     {
@@ -175,7 +279,12 @@
       "callout_number": "HEAD",
       "title": "Wood Screen Head Elevation & Section (Operable Pivots)",
       "view_type": "detail_section",
-      "bbox_px": [518, 434, 762, 698],
+      "bbox_px": [
+        518,
+        434,
+        762,
+        698
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -187,15 +296,23 @@
         "plane": "vertical_detail",
         "subject": "Double-Strap Galvanized Hinge Bar & Lag Screw Head Detail"
       },
-      "parent_refs": ["1_2_3/A11", "3A_4_5_6/A11"],
+      "parent_refs": [
+        "1_2_3/A11",
+        "3A_4_5_6/A11"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "1_2_3/A11",
       "callout_number": "1/2/3",
-      "title": "Surface Wood Screen Plan — Periodical Lounge East Wall Flr. #3",
+      "title": "Surface Wood Screen Plan \u2014 Periodical Lounge East Wall Flr. #3",
       "view_type": "detail_plan",
-      "bbox_px": [765, 395, 1068, 558],
+      "bbox_px": [
+        765,
+        395,
+        1068,
+        558
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -207,15 +324,22 @@
         "plane": "XY",
         "subject": "Jamb (1), Column (2), Corner (3) Wood Screen @ Lounge 324"
       },
-      "parent_refs": ["EAST/A11"],
+      "parent_refs": [
+        "EAST/A11"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "3A_4_5_6/A11",
       "callout_number": "3A/4/5/6",
-      "title": "Recessed Wood Screen Plan — Seminar & Benedictina East Wall Flr. #2",
+      "title": "Recessed Wood Screen Plan \u2014 Seminar & Benedictina East Wall Flr. #2",
       "view_type": "detail_plan",
-      "bbox_px": [765, 560, 1068, 698],
+      "bbox_px": [
+        765,
+        560,
+        1068,
+        698
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -227,166 +351,3082 @@
         "plane": "XY",
         "subject": "Jamb (3A/4), Column (5), Corner (6) Recessed Screen @ Flr. 2"
       },
-      "parent_refs": ["EAST/A11"],
+      "parent_refs": [
+        "EAST/A11"
+      ],
       "status": "segmented"
     }
   ],
   "primitives": [
     {
-      "id": "V-A11-E-L1",
+      "id": "a11e-001-dat-l1",
       "detail_id": "EAST/A11",
       "kind": "datum_line",
-      "points_ft": [[-61.0, -28.5], [89.4167, -28.5]],
+      "points_ft": [
+        [
+          -64.0,
+          -28.5
+        ],
+        [
+          92.0,
+          -28.5
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "East Elevation Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev L1",
+      "label": null
     },
     {
-      "id": "V-A11-E-L2",
+      "id": "a11e-002-dat-l2",
       "detail_id": "EAST/A11",
       "kind": "datum_line",
-      "points_ft": [[-61.0, -14.0], [89.4167, -14.0]],
+      "points_ft": [
+        [
+          -64.0,
+          -14.0
+        ],
+        [
+          92.0,
+          -14.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "East Elevation Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev L2",
+      "label": null
     },
     {
-      "id": "V-A11-E-L3",
+      "id": "a11e-003-dat-l3",
       "detail_id": "EAST/A11",
       "kind": "datum_line",
-      "points_ft": [[-61.0, 0.0], [89.4167, 0.0]],
+      "points_ft": [
+        [
+          -64.0,
+          0.0
+        ],
+        [
+          92.0,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "East Elevation Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev L3",
+      "label": null
     },
     {
-      "id": "V-A11-E-NPARA",
+      "id": "a11e-004-dat-spara",
       "detail_id": "EAST/A11",
-      "kind": "roof_profile",
-      "points_ft": [[0.0, 17.9479], [89.4167, 17.9479]],
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -64.0,
+          15.0
+        ],
+        [
+          92.0,
+          15.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_COPPER",
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev SPara",
+      "label": null
+    },
+    {
+      "id": "a11e-005-dat-npara",
+      "detail_id": "EAST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -64.0,
+          17.95
+        ],
+        [
+          92.0,
+          17.95
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev NPara",
+      "label": null
+    },
+    {
+      "id": "a11e-006-dat-ridge",
+      "detail_id": "EAST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -64.0,
+          20.25
+        ],
+        [
+          92.0,
+          20.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "East Elev Ridge",
+      "label": null
+    },
+    {
+      "id": "a11e-007-grid-6",
+      "detail_id": "EAST/A11",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          0.0,
+          -32.0
+        ],
+        [
+          0.0,
+          22.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Grid 6 Axis",
+      "label": "6"
+    },
+    {
+      "id": "a11e-008-grid-1",
+      "detail_id": "EAST/A11",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -61.0,
+          -32.0
+        ],
+        [
+          -61.0,
+          22.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Grid 1 South Wall",
+      "label": "1"
+    },
+    {
+      "id": "a11e-009-e-aud-masonry",
+      "detail_id": "EAST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -61.0,
+          1.33
+        ],
+        [
+          -7.8,
+          1.33
+        ],
+        [
+          -7.8,
+          15.2
+        ],
+        [
+          -61.0,
+          15.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "North Fan Brick Parapet Coping (Z = +17'-11 3/8\", EL. +146'-5 3/8\" up to WP #6/#8 Y = +89'-5\")"
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Auditorium / Workroom East Brick Massing",
+      "label": null
     },
     {
-      "id": "V-A11-E-RIDGE",
+      "id": "a11e-010-e-aud-terrace",
       "detail_id": "EAST/A11",
-      "kind": "roof_profile",
-      "points_ft": [[-61.0, 20.25], [89.4167, 20.25]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": "ROOF_COPPER",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "Daylight Scoop Ridge Coping Line (Z = +20'-3\", EL. +148'-9\")"
-    },
-    {
-      "id": "V-A11-E-GRID6",
-      "detail_id": "EAST/A11",
-      "kind": "grid_line",
-      "points_ft": [[0.0, -32.0], [0.0, 22.0]],
-      "closed": false,
-      "thickness_in": null,
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -24.0,
+          15.2
+        ],
+        [
+          -9.0,
+          15.2
+        ],
+        [
+          -9.0,
+          19.3
+        ],
+        [
+          -24.0,
+          19.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
       "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Vertical WP #3 / Grid 6 Datum (Y = 0'-0\")"
-    },
-    {
-      "id": "V-A11-E-GRID1",
-      "detail_id": "EAST/A11",
-      "kind": "grid_line",
-      "points_ft": [[-61.0, -32.0], [-61.0, 22.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Auditorium South Face Grid 1 (Y = -61'-0\")"
-    },
-    {
-      "id": "V-A11-W-L1",
-      "detail_id": "WEST/A11",
-      "kind": "datum_line",
-      "points_ft": [[-89.4167, -28.5], [61.0, -28.5]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "West Elevation Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
-    },
-    {
-      "id": "V-A11-W-L2",
-      "detail_id": "WEST/A11",
-      "kind": "datum_line",
-      "points_ft": [[-89.4167, -14.0], [61.0, -14.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "West Elevation Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
-    },
-    {
-      "id": "V-A11-W-L3",
-      "detail_id": "WEST/A11",
-      "kind": "datum_line",
-      "points_ft": [[-89.4167, 0.0], [61.0, 0.0]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "West Elevation Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
-    },
-    {
-      "id": "V-A11-W-NPARA",
-      "detail_id": "WEST/A11",
-      "kind": "roof_profile",
-      "points_ft": [[-89.4167, 17.9479], [0.0, 17.9479]],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": "ROOF_COPPER",
       "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "West Fan North Brick Parapet Coping (Z = +17'-11 3/8\")"
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book Roof Terrace Parapet Massing",
+      "label": null
     },
     {
-      "id": "V-A11-W-RIDGE",
-      "detail_id": "WEST/A11",
-      "kind": "roof_profile",
-      "points_ft": [[-89.4167, 20.25], [61.0, 20.25]],
+      "id": "a11e-011-e-fan-upper",
+      "detail_id": "EAST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -7.8,
+          -14.0
+        ],
+        [
+          84.5,
+          -14.0
+        ],
+        [
+          84.5,
+          17.95
+        ],
+        [
+          -7.8,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "East Periodical Lounge & Fan Curve Brick Massing",
+      "label": null
+    },
+    {
+      "id": "a11e-012-e-fan-l1",
+      "detail_id": "EAST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          22.0,
+          -28.5
+        ],
+        [
+          76.0,
+          -28.5
+        ],
+        [
+          76.0,
+          -14.0
+        ],
+        [
+          22.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Exposed Board-Formed Concrete Retaining Base",
+      "label": null
+    },
+    {
+      "id": "a11e-013-e-hcol-d-mask",
+      "detail_id": "EAST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          74.0,
+          -14.0
+        ],
+        [
+          84.5,
+          -14.0
+        ],
+        [
+          84.5,
+          17.95
+        ],
+        [
+          74.0,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "East Prow WP #10 / H-Column D Brick Pier",
+      "label": null
+    },
+    {
+      "id": "a11e-014-e-aud-win-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -46.0,
+          6.0
+        ],
+        [
+          -23.0,
+          6.0
+        ],
+        [
+          -23.0,
+          12.2
+        ],
+        [
+          -46.0,
+          12.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-015-e-aud-win-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -42.167,
+          6.0
+        ],
+        [
+          -42.167,
+          12.2
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_COPPER",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "West Elevation Scoop Ridge Datum (Z = +20'-3\")"
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
     },
     {
-      "id": "V-A11-W-GRID6",
-      "detail_id": "WEST/A11",
-      "kind": "grid_line",
-      "points_ft": [[0.0, -32.0], [0.0, 22.0]],
+      "id": "a11e-016-e-aud-win-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -38.333,
+          6.0
+        ],
+        [
+          -38.333,
+          12.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-017-e-aud-win-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -34.5,
+          6.0
+        ],
+        [
+          -34.5,
+          12.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-018-e-aud-win-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -30.667,
+          6.0
+        ],
+        [
+          -30.667,
+          12.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-019-e-aud-win-m05",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -26.833,
+          6.0
+        ],
+        [
+          -26.833,
+          12.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Rare Book & Meeting Room East Window & Wood Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-020-e-lounge-l3-win-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -6.0,
+          4.5
+        ],
+        [
+          34.0,
+          4.5
+        ],
+        [
+          34.0,
+          14.5
+        ],
+        [
+          -6.0,
+          14.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-021-e-lounge-l3-win-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -2.667,
+          4.5
+        ],
+        [
+          -2.667,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-022-e-lounge-l3-win-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.667,
+          4.5
+        ],
+        [
+          0.667,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-023-e-lounge-l3-win-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          4.0,
+          4.5
+        ],
+        [
+          4.0,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-024-e-lounge-l3-win-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          7.333,
+          4.5
+        ],
+        [
+          7.333,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-025-e-lounge-l3-win-m05",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          10.667,
+          4.5
+        ],
+        [
+          10.667,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-026-e-lounge-l3-win-m06",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          14.0,
+          4.5
+        ],
+        [
+          14.0,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-027-e-lounge-l3-win-m07",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          17.333,
+          4.5
+        ],
+        [
+          17.333,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-028-e-lounge-l3-win-m08",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          20.667,
+          4.5
+        ],
+        [
+          20.667,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-029-e-lounge-l3-win-m09",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          24.0,
+          4.5
+        ],
+        [
+          24.0,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-030-e-lounge-l3-win-m10",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          27.333,
+          4.5
+        ],
+        [
+          27.333,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-031-e-lounge-l3-win-m11",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          30.667,
+          4.5
+        ],
+        [
+          30.667,
+          14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Periodical Lounge Level 3 Window Wall",
+      "label": null
+    },
+    {
+      "id": "a11e-032-e-lounge-l2-win-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          8.0,
+          -10.5
+        ],
+        [
+          34.0,
+          -10.5
+        ],
+        [
+          34.0,
+          -5.0
+        ],
+        [
+          8.0,
+          -5.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-033-e-lounge-l2-win-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          11.714,
+          -10.5
+        ],
+        [
+          11.714,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-034-e-lounge-l2-win-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          15.429,
+          -10.5
+        ],
+        [
+          15.429,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-035-e-lounge-l2-win-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          19.143,
+          -10.5
+        ],
+        [
+          19.143,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-036-e-lounge-l2-win-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          22.857,
+          -10.5
+        ],
+        [
+          22.857,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-037-e-lounge-l2-win-m05",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          26.571,
+          -10.5
+        ],
+        [
+          26.571,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-038-e-lounge-l2-win-m06",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          30.286,
+          -10.5
+        ],
+        [
+          30.286,
+          -5.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Benedictina Level 2 Window Band",
+      "label": null
+    },
+    {
+      "id": "a11e-039-e-north-l3-slat-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          69.0,
+          8.2
+        ],
+        [
+          82.0,
+          8.2
+        ],
+        [
+          82.0,
+          16.5
+        ],
+        [
+          69.0,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-040-e-north-l3-slat-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          70.625,
+          8.2
+        ],
+        [
+          70.625,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-041-e-north-l3-slat-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          72.25,
+          8.2
+        ],
+        [
+          72.25,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-042-e-north-l3-slat-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          73.875,
+          8.2
+        ],
+        [
+          73.875,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-043-e-north-l3-slat-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          75.5,
+          8.2
+        ],
+        [
+          75.5,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-044-e-north-l3-slat-m05",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          77.125,
+          8.2
+        ],
+        [
+          77.125,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-045-e-north-l3-slat-m06",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          78.75,
+          8.2
+        ],
+        [
+          78.75,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-046-e-north-l3-slat-m07",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          80.375,
+          8.2
+        ],
+        [
+          80.375,
+          16.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Clerestory & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-047-e-north-l2-slat-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          68.0,
+          -11.0
+        ],
+        [
+          82.0,
+          -11.0
+        ],
+        [
+          82.0,
+          -4.5
+        ],
+        [
+          68.0,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-048-e-north-l2-slat-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          69.75,
+          -11.0
+        ],
+        [
+          69.75,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-049-e-north-l2-slat-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          71.5,
+          -11.0
+        ],
+        [
+          71.5,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-050-e-north-l2-slat-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          73.25,
+          -11.0
+        ],
+        [
+          73.25,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-051-e-north-l2-slat-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          75.0,
+          -11.0
+        ],
+        [
+          75.0,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-052-e-north-l2-slat-m05",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          76.75,
+          -11.0
+        ],
+        [
+          76.75,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-053-e-north-l2-slat-m06",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          78.5,
+          -11.0
+        ],
+        [
+          78.5,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-054-e-north-l2-slat-m07",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          80.25,
+          -11.0
+        ],
+        [
+          80.25,
+          -4.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "North-East Level 2 Window & Wood Slat Screen",
+      "label": null
+    },
+    {
+      "id": "a11e-055-e-north-l1-win-frame",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          64.0,
+          -20.5
+        ],
+        [
+          74.0,
+          -20.5
+        ],
+        [
+          74.0,
+          -16.8
+        ],
+        [
+          64.0,
+          -16.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Level 1 East Clerestory Windows",
+      "label": null
+    },
+    {
+      "id": "a11e-056-e-north-l1-win-m01",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          66.0,
+          -20.5
+        ],
+        [
+          66.0,
+          -16.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 East Clerestory Windows",
+      "label": null
+    },
+    {
+      "id": "a11e-057-e-north-l1-win-m02",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          68.0,
+          -20.5
+        ],
+        [
+          68.0,
+          -16.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 East Clerestory Windows",
+      "label": null
+    },
+    {
+      "id": "a11e-058-e-north-l1-win-m03",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          70.0,
+          -20.5
+        ],
+        [
+          70.0,
+          -16.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 East Clerestory Windows",
+      "label": null
+    },
+    {
+      "id": "a11e-059-e-north-l1-win-m04",
+      "detail_id": "EAST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          72.0,
+          -20.5
+        ],
+        [
+          72.0,
+          -16.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 East Clerestory Windows",
+      "label": null
+    },
+    {
+      "id": "a11e-060-e-scoop-roof",
+      "detail_id": "EAST/A11",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          16.0,
+          17.95
+        ],
+        [
+          22.0,
+          20.25
+        ],
+        [
+          36.5,
+          20.25
+        ],
+        [
+          39.5,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-ROOF",
+      "notes": "North Daylight Scoop Copper & Glazed Gable",
+      "label": null
+    },
+    {
+      "id": "a11e-061-e-grade",
+      "detail_id": "EAST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -68.0,
+          1.3
+        ],
+        [
+          -34.0,
+          1.3
+        ],
+        [
+          -10.0,
+          -11.5
+        ],
+        [
+          34.0,
+          -28.8
+        ],
+        [
+          85.0,
+          -29.2
+        ],
+        [
+          96.0,
+          -34.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Vertical WP #3 / Grid 6 Datum (u = -Y = 0'-0\")"
+      "ingetrazo_layer": "L-SITE-GRADE",
+      "notes": "East Hillside Finish Grade Line",
+      "label": null
+    },
+    {
+      "id": "a11w-001-dat-l1",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          -28.5
+        ],
+        [
+          70.0,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev L1",
+      "label": null
+    },
+    {
+      "id": "a11w-002-dat-l2",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          -14.0
+        ],
+        [
+          70.0,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev L2",
+      "label": null
+    },
+    {
+      "id": "a11w-003-dat-l3",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          0.0
+        ],
+        [
+          70.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev L3",
+      "label": null
+    },
+    {
+      "id": "a11w-004-dat-spara",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          15.0
+        ],
+        [
+          70.0,
+          15.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev SPara",
+      "label": null
+    },
+    {
+      "id": "a11w-005-dat-npara",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          17.95
+        ],
+        [
+          70.0,
+          17.95
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev NPara",
+      "label": null
+    },
+    {
+      "id": "a11w-006-dat-ridge",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          20.25
+        ],
+        [
+          70.0,
+          20.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "West Elev Ridge",
+      "label": null
+    },
+    {
+      "id": "a11w-007-grid-6",
+      "detail_id": "WEST/A11",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          0.0,
+          -32.0
+        ],
+        [
+          0.0,
+          22.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Grid 6 Axis",
+      "label": "6"
+    },
+    {
+      "id": "a11w-008-w-fan-upper",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -83.5,
+          -14.0
+        ],
+        [
+          -13.8,
+          -14.0
+        ],
+        [
+          -13.8,
+          17.95
+        ],
+        [
+          -83.5,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Fan Curve Brick Upper Facade",
+      "label": null
+    },
+    {
+      "id": "a11w-009-w-fan-l1",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -75.5,
+          -28.5
+        ],
+        [
+          -16.0,
+          -28.5
+        ],
+        [
+          -16.0,
+          -14.0
+        ],
+        [
+          -75.5,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "West Fan Level 1 Concrete Base",
+      "label": null
+    },
+    {
+      "id": "a11w-010-w-wing-brick",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -13.8,
+          -14.0
+        ],
+        [
+          30.7,
+          -14.0
+        ],
+        [
+          30.7,
+          15.0
+        ],
+        [
+          -13.8,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing Brick Massing (Grid 6 to Grid 3)",
+      "label": null
+    },
+    {
+      "id": "a11w-011-w-south-step",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          30.7,
+          -3.0
+        ],
+        [
+          51.7,
+          -3.0
+        ],
+        [
+          51.7,
+          15.0
+        ],
+        [
+          30.7,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Entry Return Brick Wall (Grid 3 to Grid 2)",
+      "label": null
+    },
+    {
+      "id": "a11w-012-w-penthouse-core",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          7.0,
+          15.0
+        ],
+        [
+          18.0,
+          15.0
+        ],
+        [
+          18.0,
+          21.0
+        ],
+        [
+          7.0,
+          21.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator & Mechanical Penthouse Roof Housing",
+      "label": null
+    },
+    {
+      "id": "a11w-013-w-clerestory-bc-frame",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -82.5,
+          9.0
+        ],
+        [
+          -60.0,
+          9.0
+        ],
+        [
+          -60.0,
+          15.8
+        ],
+        [
+          -82.5,
+          15.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-014-w-clerestory-bc-m01",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -80.25,
+          9.0
+        ],
+        [
+          -80.25,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-015-w-clerestory-bc-m02",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -78.0,
+          9.0
+        ],
+        [
+          -78.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-016-w-clerestory-bc-m03",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -75.75,
+          9.0
+        ],
+        [
+          -75.75,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-017-w-clerestory-bc-m04",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -73.5,
+          9.0
+        ],
+        [
+          -73.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-018-w-clerestory-bc-m05",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -71.25,
+          9.0
+        ],
+        [
+          -71.25,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-019-w-clerestory-bc-m06",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -69.0,
+          9.0
+        ],
+        [
+          -69.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-020-w-clerestory-bc-m07",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -66.75,
+          9.0
+        ],
+        [
+          -66.75,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-021-w-clerestory-bc-m08",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -64.5,
+          9.0
+        ],
+        [
+          -64.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-022-w-clerestory-bc-m09",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -62.25,
+          9.0
+        ],
+        [
+          -62.25,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay B-C North Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-023-w-clerestory-ab-frame",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -56.0,
+          9.0
+        ],
+        [
+          -16.0,
+          9.0
+        ],
+        [
+          -16.0,
+          15.8
+        ],
+        [
+          -56.0,
+          15.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-024-w-clerestory-ab-m01",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -53.5,
+          9.0
+        ],
+        [
+          -53.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-025-w-clerestory-ab-m02",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -51.0,
+          9.0
+        ],
+        [
+          -51.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-026-w-clerestory-ab-m03",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -48.5,
+          9.0
+        ],
+        [
+          -48.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-027-w-clerestory-ab-m04",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -46.0,
+          9.0
+        ],
+        [
+          -46.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-028-w-clerestory-ab-m05",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -43.5,
+          9.0
+        ],
+        [
+          -43.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-029-w-clerestory-ab-m06",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -41.0,
+          9.0
+        ],
+        [
+          -41.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-030-w-clerestory-ab-m07",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -38.5,
+          9.0
+        ],
+        [
+          -38.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-031-w-clerestory-ab-m08",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -36.0,
+          9.0
+        ],
+        [
+          -36.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-032-w-clerestory-ab-m09",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -33.5,
+          9.0
+        ],
+        [
+          -33.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-033-w-clerestory-ab-m10",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -31.0,
+          9.0
+        ],
+        [
+          -31.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-034-w-clerestory-ab-m11",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -28.5,
+          9.0
+        ],
+        [
+          -28.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-035-w-clerestory-ab-m12",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -26.0,
+          9.0
+        ],
+        [
+          -26.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-036-w-clerestory-ab-m13",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -23.5,
+          9.0
+        ],
+        [
+          -23.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-037-w-clerestory-ab-m14",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -21.0,
+          9.0
+        ],
+        [
+          -21.0,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-038-w-clerestory-ab-m15",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -18.5,
+          9.0
+        ],
+        [
+          -18.5,
+          15.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "West Bay A-B Clerestory & Wood Slats",
+      "label": null
+    },
+    {
+      "id": "a11w-039-w-carrel-bc-frame",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -80.0,
+          -10.5
+        ],
+        [
+          -61.5,
+          -10.5
+        ],
+        [
+          -61.5,
+          -3.8
+        ],
+        [
+          -80.0,
+          -3.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-040-w-carrel-bc-m01",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -76.917,
+          -10.5
+        ],
+        [
+          -76.917,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-041-w-carrel-bc-m02",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -73.833,
+          -10.5
+        ],
+        [
+          -73.833,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-042-w-carrel-bc-m03",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -70.75,
+          -10.5
+        ],
+        [
+          -70.75,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-043-w-carrel-bc-m04",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -67.667,
+          -10.5
+        ],
+        [
+          -67.667,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-044-w-carrel-bc-m05",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -64.583,
+          -10.5
+        ],
+        [
+          -64.583,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (B-C)",
+      "label": null
+    },
+    {
+      "id": "a11w-045-w-carrel-ab-frame",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -52.0,
+          -10.5
+        ],
+        [
+          -19.0,
+          -10.5
+        ],
+        [
+          -19.0,
+          -3.8
+        ],
+        [
+          -52.0,
+          -3.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-046-w-carrel-ab-m01",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -48.7,
+          -10.5
+        ],
+        [
+          -48.7,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-047-w-carrel-ab-m02",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -45.4,
+          -10.5
+        ],
+        [
+          -45.4,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-048-w-carrel-ab-m03",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -42.1,
+          -10.5
+        ],
+        [
+          -42.1,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-049-w-carrel-ab-m04",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -38.8,
+          -10.5
+        ],
+        [
+          -38.8,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-050-w-carrel-ab-m05",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -35.5,
+          -10.5
+        ],
+        [
+          -35.5,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-051-w-carrel-ab-m06",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -32.2,
+          -10.5
+        ],
+        [
+          -32.2,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-052-w-carrel-ab-m07",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -28.9,
+          -10.5
+        ],
+        [
+          -28.9,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-053-w-carrel-ab-m08",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -25.6,
+          -10.5
+        ],
+        [
+          -25.6,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-054-w-carrel-ab-m09",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -22.3,
+          -10.5
+        ],
+        [
+          -22.3,
+          -3.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 2 West Reading Window Band (A-B)",
+      "label": null
+    },
+    {
+      "id": "a11w-055-w-l1-clerestory-frame",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -72.0,
+          -20.5
+        ],
+        [
+          -25.0,
+          -20.5
+        ],
+        [
+          -25.0,
+          -17.0
+        ],
+        [
+          -72.0,
+          -17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-056-w-l1-clerestory-m01",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -67.3,
+          -20.5
+        ],
+        [
+          -67.3,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-057-w-l1-clerestory-m02",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -62.6,
+          -20.5
+        ],
+        [
+          -62.6,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-058-w-l1-clerestory-m03",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -57.9,
+          -20.5
+        ],
+        [
+          -57.9,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-059-w-l1-clerestory-m04",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -53.2,
+          -20.5
+        ],
+        [
+          -53.2,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-060-w-l1-clerestory-m05",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -48.5,
+          -20.5
+        ],
+        [
+          -48.5,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-061-w-l1-clerestory-m06",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -43.8,
+          -20.5
+        ],
+        [
+          -43.8,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-062-w-l1-clerestory-m07",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -39.1,
+          -20.5
+        ],
+        [
+          -39.1,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-063-w-l1-clerestory-m08",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -34.4,
+          -20.5
+        ],
+        [
+          -34.4,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-064-w-l1-clerestory-m09",
+      "detail_id": "WEST/A11",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -29.7,
+          -20.5
+        ],
+        [
+          -29.7,
+          -17.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Level 1 Concrete Base Window Ribbon",
+      "label": null
+    },
+    {
+      "id": "a11w-065-w-canopy-deck",
+      "detail_id": "WEST/A11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          51.7,
+          10.2
+        ],
+        [
+          68.2,
+          10.2
+        ],
+        [
+          68.2,
+          11.1
+        ],
+        [
+          51.7,
+          11.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Entry Canopy Profile on West Elevation",
+      "label": null
+    },
+    {
+      "id": "a11w-066-w-canopy-col",
+      "detail_id": "WEST/A11",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          66.5,
+          1.33
+        ],
+        [
+          67.2,
+          1.33
+        ],
+        [
+          67.2,
+          10.2
+        ],
+        [
+          66.5,
+          10.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Entry Canopy 5\" Pipe Column",
+      "label": null
+    },
+    {
+      "id": "a11w-067-w-scoop-roof",
+      "detail_id": "WEST/A11",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          -41.0,
+          17.95
+        ],
+        [
+          -35.0,
+          20.25
+        ],
+        [
+          -18.0,
+          20.25
+        ],
+        [
+          -15.0,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-ROOF",
+      "notes": "North Daylight Scoop Profile from West",
+      "label": null
+    },
+    {
+      "id": "a11w-068-w-grade",
+      "detail_id": "WEST/A11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -92.0,
+          -35.0
+        ],
+        [
+          -75.0,
+          -29.0
+        ],
+        [
+          -24.0,
+          -29.0
+        ],
+        [
+          26.0,
+          -14.0
+        ],
+        [
+          54.0,
+          1.3
+        ],
+        [
+          70.0,
+          1.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-GRADE",
+      "notes": "West Hillside Finish Grade Line",
+      "label": null
     }
   ],
   "facts": [
@@ -406,7 +3446,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
-      "cross_refs": ["11-a11:WEST/A11", "13-a13:SEC_AA/A13"]
+      "cross_refs": [
+        "11-a11:WEST/A11",
+        "13-a13:SEC_AA/A13"
+      ]
     },
     {
       "fact_id": "F-A11-EAST-002",
@@ -420,11 +3463,14 @@
       "measure_axis": "x",
       "measured_px": 509.91,
       "measured_ft": 150.4159,
-      "residual_in": 0.009,
+      "residual_in": -0.01,
       "verification": "cross_checked",
       "fabrica_material_id": "brick_fired_clay",
       "model_binding": "AaltoGeometry.GRID_Y_1_ABS",
-      "cross_refs": ["05-a5:PLAN/A5", "13-a13:SEC_AA/A13"]
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "13-a13:SEC_AA/A13"
+      ]
     },
     {
       "fact_id": "F-A11-WEST-001",
@@ -442,7 +3488,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_SCOOP_RIDGE_FT",
-      "cross_refs": ["18-a18:4/A18", "13-a13:SEC_AA/A13"]
+      "cross_refs": [
+        "18-a18:4/A18",
+        "13-a13:SEC_AA/A13"
+      ]
     },
     {
       "fact_id": "F-A11-DET1-001",
@@ -450,7 +3499,7 @@
       "detail_id": "1_2_3/A11",
       "category": "material_layer",
       "subject": "Periodical Lounge #324 Surface Operable Wood Screen Assembly",
-      "raw_ink_text": "SURFACE WOOD SCREEN PLAN — PERIODICAL LOUNGE EAST WALL FLR. #3 (OPERABLE WOOD SCREEN UNITS, 1x3 V.G. DF)",
+      "raw_ink_text": "SURFACE WOOD SCREEN PLAN \u2014 PERIODICAL LOUNGE EAST WALL FLR. #3 (OPERABLE WOOD SCREEN UNITS, 1x3 V.G. DF)",
       "nominal_value": null,
       "unit": null,
       "measured_px": null,
@@ -459,7 +3508,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["05-a5:PLAN/A5", "11-a11:EAST/A11"]
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "11-a11:EAST/A11"
+      ]
     },
     {
       "fact_id": "F-A11-DET3A-001",
@@ -467,7 +3519,7 @@
       "detail_id": "3A_4_5_6/A11",
       "category": "material_layer",
       "subject": "Seminar & Benedictina East Wall Recessed Wood Louver Screens",
-      "raw_ink_text": "RECESSED WOOD SCREEN PLAN — SEMINAR & BENEDICTINA EAST WALL FLR. #2 (FIXED & OPERABLE UNITS @ 4\" O.C.)",
+      "raw_ink_text": "RECESSED WOOD SCREEN PLAN \u2014 SEMINAR & BENEDICTINA EAST WALL FLR. #2 (FIXED & OPERABLE UNITS @ 4\" O.C.)",
       "nominal_value": 4.0,
       "unit": "in",
       "measured_px": null,
@@ -476,7 +3528,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["04-a4:PLAN/A4", "11-a11:EAST/A11"]
+      "cross_refs": [
+        "04-a4:PLAN/A4",
+        "11-a11:EAST/A11"
+      ]
     },
     {
       "fact_id": "F-A11-SLAT-001",
@@ -484,7 +3539,7 @@
       "detail_id": "10/A11",
       "category": "material_layer",
       "subject": "Reading Room North Clerestory Fixed Timber Sun-Shade Slats",
-      "raw_ink_text": "FIXED SLATS — READING RM. HEAD LEVEL 2 & 3 (VERTICAL DOUGLAS FIR BLADES IN STEEL SUPPORT CHANNELS)",
+      "raw_ink_text": "FIXED SLATS \u2014 READING RM. HEAD LEVEL 2 & 3 (VERTICAL DOUGLAS FIR BLADES IN STEEL SUPPORT CHANNELS)",
       "nominal_value": null,
       "unit": null,
       "measured_px": null,
@@ -493,7 +3548,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["11-a11:11/A11", "12-a12:NORTH/A12"]
+      "cross_refs": [
+        "11-a11:11/A11",
+        "12-a12:NORTH/A12"
+      ]
     }
   ],
   "notes": "East and West Exterior Elevations calibrated at true 1/8\" = 1'-0\" scan scale (~3.39 px/ft X, ~3.36 px/ft Y) plus 9 window slat & screen details."

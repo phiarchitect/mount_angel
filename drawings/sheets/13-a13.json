@@ -21,12 +21,12 @@
       ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
-      "px_per_ft_x": 3.395,
+      "px_per_ft_x": 3.394,
       "px_per_ft_y": 3.38,
       "scale_source": "calibrated",
       "origin_px": [
-        416.0,
-        185.0
+        416.8,
+        149.0
       ],
       "rot_deg": -0.1,
       "anchor": {
@@ -78,11 +78,11 @@
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.395,
-      "px_per_ft_y": 3.378,
+      "px_per_ft_y": 3.38,
       "scale_source": "calibrated",
       "origin_px": [
-        425.5,
-        523.75
+        424.5,
+        520.0
       ],
       "rot_deg": -0.1,
       "anchor": {
@@ -341,16 +341,16 @@
   ],
   "primitives": [
     {
-      "id": "V-A13-BB-L1",
+      "id": "a13bb-001-dat-l1",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          -62.4167,
+          -64.0,
           -28.5
         ],
         [
-          129.4167,
+          131.0,
           -28.5
         ]
       ],
@@ -358,20 +358,21 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section B-B Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L1 -28.5'",
+      "label": null
     },
     {
-      "id": "V-A13-BB-L2",
+      "id": "a13bb-002-dat-l2",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          -62.4167,
+          -64.0,
           -14.0
         ],
         [
-          129.4167,
+          131.0,
           -14.0
         ]
       ],
@@ -379,20 +380,21 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section B-B Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L2 -14.0'",
+      "label": null
     },
     {
-      "id": "V-A13-BB-L3",
+      "id": "a13bb-003-dat-l3",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          -62.4167,
+          -64.0,
           0.0
         ],
         [
-          129.4167,
+          131.0,
           0.0
         ]
       ],
@@ -400,125 +402,1207 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section B-B Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L3 0.0'",
+      "label": null
     },
     {
-      "id": "V-A13-BB-LOBBY",
+      "id": "a13bb-004-dat-lobby",
       "detail_id": "SEC_BB/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          -62.4167,
-          1.3333
+          -64.0,
+          1.333
         ],
         [
-          129.4167,
-          1.3333
+          131.0,
+          1.333
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section B-B Lobby & Upper Wing Datum (EL. +129'-10\", Z = +1'-4\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Lobby +1.33'",
+      "label": null
     },
     {
-      "id": "V-A13-BB-ROOF",
+      "id": "a13bb-005-dat-roof",
       "detail_id": "SEC_BB/A13",
-      "kind": "roof_profile",
+      "kind": "datum_line",
       "points_ft": [
         [
-          -62.4167,
-          13.6667
+          -64.0,
+          13.667
         ],
         [
-          129.4167,
-          13.6667
+          131.0,
+          13.667
         ]
       ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_MEMBRANE",
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Roof +13.67'",
+      "label": null
+    },
+    {
+      "id": "a13bb-006-dat-aud",
+      "detail_id": "SEC_BB/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -64.0,
+          19.28
+        ],
+        [
+          131.0,
+          19.28
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Aud +19.28'",
+      "label": null
+    },
+    {
+      "id": "a13bb-007-sec-aa-cut",
+      "detail_id": "SEC_BB/A13",
+      "kind": "section_cut",
+      "points_ft": [
+        [
+          14.0,
+          -34.0
+        ],
+        [
+          14.0,
+          22.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-SEC",
+      "notes": "Section A-A cut reference",
+      "label": "A-A"
+    },
+    {
+      "id": "a13bb-008-bb-l2-slab",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -62.4,
+          -14.7
+        ],
+        [
+          129.4,
+          -14.7
+        ],
+        [
+          129.4,
+          -14.0
+        ],
+        [
+          -62.4,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 structural concrete slab",
+      "label": null
+    },
+    {
+      "id": "a13bb-009-bb-l3-slab-aud",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -62.4,
+          -0.75
+        ],
+        [
+          -18.5,
+          -0.75
+        ],
+        [
+          -18.5,
+          0.0
+        ],
+        [
+          -62.4,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book / Auditorium floor slab",
+      "label": null
+    },
+    {
+      "id": "a13bb-010-bb-l3-slab-lobby",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -18.5,
+          0.55
+        ],
+        [
+          34.0,
+          0.55
+        ],
+        [
+          34.0,
+          1.33
+        ],
+        [
+          -18.5,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Main Lobby elevated floor slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a13bb-011-bb-l3-slab-w",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          34.0,
+          -0.75
+        ],
+        [
+          129.4,
+          -0.75
+        ],
+        [
+          129.4,
+          0.0
+        ],
+        [
+          34.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "West Wing / Corridor Level 3 concrete slab",
+      "label": null
+    },
+    {
+      "id": "a13bb-012-bb-l1-stair-slab",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          65.5,
+          -29.3
+        ],
+        [
+          80.5,
+          -29.3
+        ],
+        [
+          80.5,
+          -28.5
+        ],
+        [
+          65.5,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Service Core / Stair #4 base slab",
+      "label": null
+    },
+    {
+      "id": "a13bb-013-bb-roof-aud",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -62.4,
+          18.2
+        ],
+        [
+          -19.2,
+          18.2
+        ],
+        [
+          -19.2,
+          19.3
+        ],
+        [
+          -62.4,
+          19.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book Vault & Roof Terrace high roof",
+      "label": null
+    },
+    {
+      "id": "a13bb-014-bb-roof-aud-low",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -62.4,
+          12.2
+        ],
+        [
+          -25.0,
+          12.2
+        ],
+        [
+          -25.0,
+          13.0
+        ],
+        [
+          -62.4,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book Vault ceiling concrete slab",
+      "label": null
+    },
+    {
+      "id": "a13bb-015-bb-roof-main",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -14.0,
+          13.0
+        ],
+        [
+          129.4,
+          13.0
+        ],
+        [
+          129.4,
+          14.0
+        ],
+        [
+          -14.0,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "Lower South Wing / Lobby Roof Deck Datum (Z = +13'-8\", EL. +142'-2\")"
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Main South Wing flat roof steel & concrete deck",
+      "label": null
     },
     {
-      "id": "V-A13-AA-L1",
-      "detail_id": "SEC_AA/A13",
-      "kind": "datum_line",
+      "id": "a13bb-016-bb-wall-east",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
       "points_ft": [
         [
-          -61.0,
+          -62.4,
+          -14.7
+        ],
+        [
+          -61.2,
+          -14.7
+        ],
+        [
+          -61.2,
+          19.3
+        ],
+        [
+          -62.4,
+          19.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Section B-B vertical wall bb-wall-east",
+      "label": null
+    },
+    {
+      "id": "a13bb-017-bb-wall-aud-step",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -25.5,
+          -0.75
+        ],
+        [
+          -24.5,
+          -0.75
+        ],
+        [
+          -24.5,
+          19.3
+        ],
+        [
+          -25.5,
+          19.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Section B-B vertical wall bb-wall-aud-step",
+      "label": null
+    },
+    {
+      "id": "a13bb-018-bb-wall-lobby-e",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -19.2,
+          -14.7
+        ],
+        [
+          -18.0,
+          -14.7
+        ],
+        [
+          -18.0,
+          19.3
+        ],
+        [
+          -19.2,
+          19.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B vertical wall bb-wall-lobby-e",
+      "label": null
+    },
+    {
+      "id": "a13bb-019-bb-wall-st4-e",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          66.0,
+          -29.3
+        ],
+        [
+          66.8,
+          -29.3
+        ],
+        [
+          66.8,
+          14.0
+        ],
+        [
+          66.0,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B vertical wall bb-wall-st4-e",
+      "label": null
+    },
+    {
+      "id": "a13bb-020-bb-wall-st4-w",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          74.3,
+          -29.3
+        ],
+        [
+          75.1,
+          -29.3
+        ],
+        [
+          75.1,
+          14.0
+        ],
+        [
+          74.3,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B vertical wall bb-wall-st4-w",
+      "label": null
+    },
+    {
+      "id": "a13bb-021-bb-wall-elev-w",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          79.5,
+          -29.3
+        ],
+        [
+          80.3,
+          -29.3
+        ],
+        [
+          80.3,
+          14.0
+        ],
+        [
+          79.5,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B vertical wall bb-wall-elev-w",
+      "label": null
+    },
+    {
+      "id": "a13bb-022-bb-wall-west",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          128.3,
+          -14.7
+        ],
+        [
+          129.4,
+          -14.7
+        ],
+        [
+          129.4,
+          14.0
+        ],
+        [
+          128.3,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Section B-B vertical wall bb-wall-west",
+      "label": null
+    },
+    {
+      "id": "a13bb-023-bb-pier-1",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -62.55,
           -28.5
         ],
         [
-          89.4167,
+          -61.05,
           -28.5
+        ],
+        [
+          -61.05,
+          -14.7
+        ],
+        [
+          -62.55,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #1",
+      "label": null
+    },
+    {
+      "id": "a13bb-024-bb-pier-2",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -42.75,
+          -28.5
+        ],
+        [
+          -41.25,
+          -28.5
+        ],
+        [
+          -41.25,
+          -14.7
+        ],
+        [
+          -42.75,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #2",
+      "label": null
+    },
+    {
+      "id": "a13bb-025-bb-pier-3",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -25.55,
+          -28.5
+        ],
+        [
+          -24.05,
+          -28.5
+        ],
+        [
+          -24.05,
+          -14.7
+        ],
+        [
+          -25.55,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #3",
+      "label": null
+    },
+    {
+      "id": "a13bb-026-bb-pier-4",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -14.75,
+          -28.5
+        ],
+        [
+          -13.25,
+          -28.5
+        ],
+        [
+          -13.25,
+          -14.7
+        ],
+        [
+          -14.75,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #4",
+      "label": null
+    },
+    {
+      "id": "a13bb-027-bb-pier-5",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          9.25,
+          -28.5
+        ],
+        [
+          10.75,
+          -28.5
+        ],
+        [
+          10.75,
+          -14.7
+        ],
+        [
+          9.25,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #5",
+      "label": null
+    },
+    {
+      "id": "a13bb-028-bb-pier-6",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          34.25,
+          -28.5
+        ],
+        [
+          35.75,
+          -28.5
+        ],
+        [
+          35.75,
+          -14.7
+        ],
+        [
+          34.25,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #6",
+      "label": null
+    },
+    {
+      "id": "a13bb-029-bb-pier-7",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          57.25,
+          -28.5
+        ],
+        [
+          58.75,
+          -28.5
+        ],
+        [
+          58.75,
+          -14.7
+        ],
+        [
+          57.25,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #7",
+      "label": null
+    },
+    {
+      "id": "a13bb-030-bb-pier-8",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          99.25,
+          -28.5
+        ],
+        [
+          100.75,
+          -28.5
+        ],
+        [
+          100.75,
+          -14.7
+        ],
+        [
+          99.25,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #8",
+      "label": null
+    },
+    {
+      "id": "a13bb-031-bb-pier-9",
+      "detail_id": "SEC_BB/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          128.05,
+          -28.5
+        ],
+        [
+          129.55,
+          -28.5
+        ],
+        [
+          129.55,
+          -14.7
+        ],
+        [
+          128.05,
+          -14.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section B-B Sub-basement concrete caisson #9",
+      "label": null
+    },
+    {
+      "id": "a13bb-032-bb-lobby-glz-frame",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -14.0,
+          1.33
+        ],
+        [
+          32.0,
+          1.33
+        ],
+        [
+          32.0,
+          11.8
+        ],
+        [
+          -14.0,
+          11.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
+    },
+    {
+      "id": "a13bb-033-bb-lobby-glz-m01",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -7.429,
+          1.33
+        ],
+        [
+          -7.429,
+          11.8
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section A-A Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
     },
     {
-      "id": "V-A13-AA-L2",
-      "detail_id": "SEC_AA/A13",
-      "kind": "datum_line",
+      "id": "a13bb-034-bb-lobby-glz-m02",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
       "points_ft": [
         [
-          -61.0,
-          -14.0
+          -0.857,
+          1.33
         ],
         [
-          89.4167,
-          -14.0
+          -0.857,
+          11.8
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section A-A Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
     },
     {
-      "id": "V-A13-AA-MEZZ",
-      "detail_id": "SEC_AA/A13",
-      "kind": "datum_line",
+      "id": "a13bb-035-bb-lobby-glz-m03",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
       "points_ft": [
+        [
+          5.714,
+          1.33
+        ],
+        [
+          5.714,
+          11.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
+    },
+    {
+      "id": "a13bb-036-bb-lobby-glz-m04",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          12.286,
+          1.33
+        ],
+        [
+          12.286,
+          11.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
+    },
+    {
+      "id": "a13bb-037-bb-lobby-glz-m05",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          18.857,
+          1.33
+        ],
+        [
+          18.857,
+          11.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
+    },
+    {
+      "id": "a13bb-038-bb-lobby-glz-m06",
+      "detail_id": "SEC_BB/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          25.429,
+          1.33
+        ],
+        [
+          25.429,
+          11.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-MULL",
+      "notes": "Lobby interior/entry glazing bays",
+      "label": null
+    },
+    {
+      "id": "a13bb-039-bb-skylight-1",
+      "detail_id": "SEC_BB/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -3.7,
+          14.0
+        ],
+        [
+          -3.0,
+          17.5
+        ],
+        [
+          0.0,
+          17.5
+        ],
+        [
+          0.7,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Roof Skylight #1",
+      "label": null
+    },
+    {
+      "id": "a13bb-040-bb-skylight-2",
+      "detail_id": "SEC_BB/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          14.3,
+          14.0
+        ],
+        [
+          15.0,
+          17.5
+        ],
         [
           18.0,
-          -5.3333
+          17.5
         ],
         [
-          44.0,
-          -5.3333
+          18.7,
+          14.0
         ]
       ],
-      "closed": false,
-      "thickness_in": 12.0,
-      "material_id": "CONCRETE_SLAB",
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "3_Floors_Slabs",
-      "notes": "Section A-A Reading Mezzanine Slab Datum (EL. +123'-2\", Z = -5'-4\")"
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Roof Skylight #2",
+      "label": null
     },
     {
-      "id": "V-A13-AA-L3",
+      "id": "a13bb-041-bb-skylight-3",
+      "detail_id": "SEC_BB/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          59.8,
+          14.0
+        ],
+        [
+          60.5,
+          17.5
+        ],
+        [
+          63.5,
+          17.5
+        ],
+        [
+          64.2,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Roof Skylight #3",
+      "label": null
+    },
+    {
+      "id": "a13bb-042-bb-skylight-4",
+      "detail_id": "SEC_BB/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          79.3,
+          14.0
+        ],
+        [
+          80.0,
+          17.5
+        ],
+        [
+          83.0,
+          17.5
+        ],
+        [
+          83.7,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Roof Skylight #4",
+      "label": null
+    },
+    {
+      "id": "a13bb-043-bb-skylight-5",
+      "detail_id": "SEC_BB/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          105.8,
+          14.0
+        ],
+        [
+          106.5,
+          17.5
+        ],
+        [
+          109.5,
+          17.5
+        ],
+        [
+          110.2,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Conical Roof Skylight #5",
+      "label": null
+    },
+    {
+      "id": "a13aa-001-dat-ftg",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          -61.0,
+          -70.0,
+          -44.0
+        ],
+        [
+          88.0,
+          -44.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Ftg -44.0'",
+      "label": null
+    },
+    {
+      "id": "a13aa-002-dat-l1",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
+          -28.5
+        ],
+        [
+          88.0,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L1 -28.5'",
+      "label": null
+    },
+    {
+      "id": "a13aa-003-dat-l2",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
+          -14.0
+        ],
+        [
+          88.0,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L2 -14.0'",
+      "label": null
+    },
+    {
+      "id": "a13aa-004-dat-l3",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
           0.0
         ],
         [
-          89.4167,
+          88.0,
           0.0
         ]
       ],
@@ -526,59 +1610,106 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Section A-A Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum L3 0.0'",
+      "label": null
     },
     {
-      "id": "V-A13-AA-CEIL",
+      "id": "a13aa-005-dat-ceil",
       "detail_id": "SEC_AA/A13",
       "kind": "datum_line",
       "points_ft": [
         [
-          0.0,
-          11.3333
+          -70.0,
+          11.333
         ],
         [
-          89.4167,
-          11.3333
+          88.0,
+          11.333
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "Fan Ceiling Plaster Soffit below 24WF68 Plenum (EL. +139'-10\", Z = +11'-4\")"
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Ceil +11.33'",
+      "label": null
     },
     {
-      "id": "V-A13-AA-RIDGE",
+      "id": "a13aa-006-dat-spara",
       "detail_id": "SEC_AA/A13",
-      "kind": "roof_profile",
+      "kind": "datum_line",
       "points_ft": [
         [
-          0.0,
+          -70.0,
+          15.0
+        ],
+        [
+          88.0,
+          15.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum SPara +15.0'",
+      "label": null
+    },
+    {
+      "id": "a13aa-007-dat-npara",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
+          17.95
+        ],
+        [
+          88.0,
+          17.95
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum NPara +17.95'",
+      "label": null
+    },
+    {
+      "id": "a13aa-008-dat-ridge",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
           20.25
         ],
         [
-          89.4167,
+          88.0,
           20.25
         ]
       ],
       "closed": false,
       "thickness_in": null,
-      "material_id": "ROOF_COPPER",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "Daylight Scoop Copper Ridge Peak (EL. +148'-9\", Z = +20'-3\")"
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Datum Ridge +20.25'",
+      "label": null
     },
     {
-      "id": "V-A13-AA-WP3",
+      "id": "a13aa-009-wp3-grid6",
       "detail_id": "SEC_AA/A13",
       "kind": "grid_line",
       "points_ft": [
         [
           0.0,
-          -34.0
+          -45.0
         ],
         [
           0.0,
@@ -589,8 +1720,859 @@
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Vertical WP #3 / Grid 6 Datum (Y = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "WP #3 / Grid 6 Axis",
+      "label": "WP3"
+    },
+    {
+      "id": "a13aa-010-aa-l1-slab",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.0,
+          -29.3
+        ],
+        [
+          84.5,
+          -29.3
+        ],
+        [
+          84.5,
+          -28.5
+        ],
+        [
+          0.0,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Stack Room Slab (-28'-6\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-011-aa-l2-slab",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -25.5,
+          -14.8
+        ],
+        [
+          84.5,
+          -14.8
+        ],
+        [
+          84.5,
+          -14.0
+        ],
+        [
+          -25.5,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 2 Mezzanine & Mechanical Slab (-14'-0\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-012-aa-mezz-well",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          26.5,
+          -6.2
+        ],
+        [
+          44.5,
+          -6.2
+        ],
+        [
+          44.5,
+          -5.33
+        ],
+        [
+          26.5,
+          -5.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lower Reading Well Stepped Deck (-5'-4\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-013-aa-l3-north",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          44.5,
+          -0.8
+        ],
+        [
+          84.5,
+          -0.8
+        ],
+        [
+          84.5,
+          0.0
+        ],
+        [
+          44.5,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 3 North Reading Room Floor Slab (0'-0\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-014-aa-l3-lobby",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -52.5,
+          0.5
+        ],
+        [
+          25.0,
+          0.5
+        ],
+        [
+          25.0,
+          1.33
+        ],
+        [
+          -52.5,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lobby & Control Desk Slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-015-aa-wall-grid2",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -52.5,
+          -3.5
+        ],
+        [
+          -51.4,
+          -3.5
+        ],
+        [
+          -51.4,
+          15.2
+        ],
+        [
+          -52.5,
+          15.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Section A-A Vertical Wall aa-wall-grid2",
+      "label": null
+    },
+    {
+      "id": "a13aa-016-aa-wall-ret-mid",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -26.5,
+          -15.5
+        ],
+        [
+          -25.5,
+          -15.5
+        ],
+        [
+          -25.5,
+          0.5
+        ],
+        [
+          -26.5,
+          0.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section A-A Vertical Wall aa-wall-ret-mid",
+      "label": null
+    },
+    {
+      "id": "a13aa-017-aa-wall-ret-wp3",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.0,
+          -31.0
+        ],
+        [
+          0.0,
+          -31.0
+        ],
+        [
+          0.0,
+          1.33
+        ],
+        [
+          -1.0,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section A-A Vertical Wall aa-wall-ret-wp3",
+      "label": null
+    },
+    {
+      "id": "a13aa-018-aa-wall-core-well",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          26.0,
+          -32.0
+        ],
+        [
+          27.0,
+          -32.0
+        ],
+        [
+          27.0,
+          -5.33
+        ],
+        [
+          26.0,
+          -5.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section A-A Vertical Wall aa-wall-core-well",
+      "label": null
+    },
+    {
+      "id": "a13aa-019-aa-wall-north-l1",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          79.8,
+          -44.0
+        ],
+        [
+          80.8,
+          -44.0
+        ],
+        [
+          80.8,
+          -14.0
+        ],
+        [
+          79.8,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Section A-A Vertical Wall aa-wall-north-l1",
+      "label": null
+    },
+    {
+      "id": "a13aa-020-aa-wall-north-l23",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          83.6,
+          -14.8
+        ],
+        [
+          84.6,
+          -14.8
+        ],
+        [
+          84.6,
+          17.95
+        ],
+        [
+          83.6,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Section A-A Vertical Wall aa-wall-north-l23",
+      "label": null
+    },
+    {
+      "id": "a13aa-021-aa-canopy-deck",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -68.2,
+          10.2
+        ],
+        [
+          -52.5,
+          10.2
+        ],
+        [
+          -52.5,
+          11.1
+        ],
+        [
+          -68.2,
+          11.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Entry Canopy Roof Deck (+10'-10\")",
+      "label": null
+    },
+    {
+      "id": "a13aa-022-aa-canopy-col-s",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -67.2,
+          0.0
+        ],
+        [
+          -66.5,
+          0.0
+        ],
+        [
+          -66.5,
+          10.2
+        ],
+        [
+          -67.2,
+          10.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Entry Canopy 5\" Pipe Column",
+      "label": null
+    },
+    {
+      "id": "a13aa-023-aa-canopy-col-n",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -54.8,
+          0.0
+        ],
+        [
+          -54.1,
+          0.0
+        ],
+        [
+          -54.1,
+          10.2
+        ],
+        [
+          -54.8,
+          10.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Entry Canopy North 5\" Pipe Column",
+      "label": null
+    },
+    {
+      "id": "a13aa-024-aa-roof-south",
+      "detail_id": "SEC_AA/A13",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -52.5,
+          13.0
+        ],
+        [
+          25.0,
+          13.0
+        ],
+        [
+          25.0,
+          14.0
+        ],
+        [
+          -52.5,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Wing Roof Framing & Slab",
+      "label": null
+    },
+    {
+      "id": "a13aa-025-aa-ceiling-fan",
+      "detail_id": "SEC_AA/A13",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          44.0,
+          11.33
+        ],
+        [
+          78.0,
+          11.33
+        ],
+        [
+          84.0,
+          14.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-SECT-CEIL",
+      "notes": "Level 3 Fan Ceiling & Sloped North Eave Soffit",
+      "label": null
+    },
+    {
+      "id": "a13aa-026-aa-roof-north-slope",
+      "detail_id": "SEC_AA/A13",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          42.5,
+          16.5
+        ],
+        [
+          84.6,
+          17.95
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-SECT-ROOF",
+      "notes": "North Fan Sloped Copper Roof & Parapet",
+      "label": null
+    },
+    {
+      "id": "a13aa-027-aa-scoop-cove",
+      "detail_id": "SEC_AA/A13",
+      "kind": "roof_profile",
+      "points_ft": [
+        [
+          27.0,
+          11.33
+        ],
+        [
+          27.035,
+          12.329
+        ],
+        [
+          27.138,
+          13.315
+        ],
+        [
+          27.309,
+          14.276
+        ],
+        [
+          27.545,
+          15.2
+        ],
+        [
+          27.843,
+          16.076
+        ],
+        [
+          28.2,
+          16.892
+        ],
+        [
+          28.611,
+          17.637
+        ],
+        [
+          29.071,
+          18.304
+        ],
+        [
+          29.574,
+          18.883
+        ],
+        [
+          30.114,
+          19.367
+        ],
+        [
+          30.683,
+          19.749
+        ],
+        [
+          31.276,
+          20.026
+        ],
+        [
+          31.884,
+          20.194
+        ],
+        [
+          32.5,
+          20.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-SECT-SCOOP",
+      "notes": "North Daylight Scoop Parabolic Plaster Cove",
+      "label": null
+    },
+    {
+      "id": "a13aa-028-aa-scoop-skylight",
+      "detail_id": "SEC_AA/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          32.5,
+          20.25
+        ],
+        [
+          42.5,
+          16.5
+        ],
+        [
+          42.5,
+          11.33
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-SKYLIGHT",
+      "notes": "Daylight Scoop North Sloped Skylight & Light Curb",
+      "label": null
+    },
+    {
+      "id": "a13aa-029-aa-skylight-1",
+      "detail_id": "SEC_AA/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -39.0,
+          14.0
+        ],
+        [
+          -38.4,
+          17.2
+        ],
+        [
+          -35.6,
+          17.2
+        ],
+        [
+          -35.0,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Lobby/Core Conical Skylight #1",
+      "label": null
+    },
+    {
+      "id": "a13aa-030-aa-skylight-2",
+      "detail_id": "SEC_AA/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          -27.0,
+          14.0
+        ],
+        [
+          -26.4,
+          17.2
+        ],
+        [
+          -23.6,
+          17.2
+        ],
+        [
+          -23.0,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Lobby/Core Conical Skylight #2",
+      "label": null
+    },
+    {
+      "id": "a13aa-031-aa-skylight-3",
+      "detail_id": "SEC_AA/A13",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          1.5,
+          14.0
+        ],
+        [
+          2.1,
+          17.2
+        ],
+        [
+          4.9,
+          17.2
+        ],
+        [
+          5.5,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ROOF-SKY",
+      "notes": "Lobby/Core Conical Skylight #3",
+      "label": null
+    },
+    {
+      "id": "a13aa-032-aa-control-desk",
+      "detail_id": "SEC_AA/A13",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -2.5,
+          1.33
+        ],
+        [
+          14.0,
+          1.33
+        ],
+        [
+          14.0,
+          4.4
+        ],
+        [
+          -2.5,
+          4.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Main Level 3 Control Counter Section",
+      "label": null
+    },
+    {
+      "id": "a13aa-033-aa-north-win-l3-frame",
+      "detail_id": "SEC_AA/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          83.6,
+          4.5
+        ],
+        [
+          84.6,
+          4.5
+        ],
+        [
+          84.6,
+          11.2
+        ],
+        [
+          83.6,
+          11.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "North L3 Clerestory Window Cut",
+      "label": null
+    },
+    {
+      "id": "a13aa-034-aa-north-win-l2-frame",
+      "detail_id": "SEC_AA/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          83.6,
+          -10.5
+        ],
+        [
+          84.6,
+          -10.5
+        ],
+        [
+          84.6,
+          -4.0
+        ],
+        [
+          83.6,
+          -4.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "North L2 Window Cut",
+      "label": null
+    },
+    {
+      "id": "a13aa-035-aa-north-win-l1-frame",
+      "detail_id": "SEC_AA/A13",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          79.8,
+          -22.5
+        ],
+        [
+          80.8,
+          -22.5
+        ],
+        [
+          80.8,
+          -18.0
+        ],
+        [
+          79.8,
+          -18.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-ELEV-GLAZ",
+      "notes": "North L1 Clerestory Window Cut",
+      "label": null
+    },
+    {
+      "id": "a13aa-036-aa-grade-profile",
+      "detail_id": "SEC_AA/A13",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -70.0,
+          -0.5
+        ],
+        [
+          -46.0,
+          -1.0
+        ],
+        [
+          -22.0,
+          -14.5
+        ],
+        [
+          1.0,
+          -29.2
+        ],
+        [
+          45.0,
+          -32.5
+        ],
+        [
+          80.5,
+          -31.0
+        ],
+        [
+          110.0,
+          -39.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-GRADE",
+      "notes": "Existing / Finish Hillside Excavation & Grade Profile",
+      "label": null
     }
   ],
   "facts": [
@@ -604,9 +2586,9 @@
       "nominal_value": 28.5,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 96.27,
-      "measured_ft": 28.4991,
-      "residual_in": 0.011,
+      "measured_px": 96.33,
+      "measured_ft": 28.5,
+      "residual_in": 0.0,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
@@ -625,9 +2607,9 @@
       "nominal_value": 20.25,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 68.4,
-      "measured_ft": 20.2487,
-      "residual_in": 0.016,
+      "measured_px": 68.44,
+      "measured_ft": 20.2485,
+      "residual_in": -0.018,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_SCOOP_RIDGE_FT",
@@ -646,9 +2628,9 @@
       "nominal_value": 5.3333,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 18.02,
-      "measured_ft": 5.3345,
-      "residual_in": 0.014,
+      "measured_px": 18.03,
+      "measured_ft": 5.3343,
+      "residual_in": 0.012,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_REF_GALLERY_FT",
@@ -687,9 +2669,9 @@
       "nominal_value": 191.8333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 651.27,
-      "measured_ft": 191.8321,
-      "residual_in": 0.015,
+      "measured_px": 651.08,
+      "measured_ft": 191.8326,
+      "residual_in": -0.008,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
