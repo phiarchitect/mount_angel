@@ -58,9 +58,12 @@
     hoveredKey: null,
     soloSavedKeys: null,
     cutMode: "off", // "off" | "half" | "slice"
+    cutPlanePreset: "artifact", // "artifact" | "bay1" | "bay2" | "bay3" | "bay4"
     cutFlip: false,
     cutOffsetM: 0.0,
     sliceHalfM: 2.0,
+    measureMode: false,
+    measurePts: [],
     showWps: true,
     showRays: true,
     showGrids: true,
@@ -211,6 +214,14 @@
   const activeLineMesh = makeColVao();
   const scaffoldMesh = makeColVao();
   const hoverLineMesh = makeColVao();
+  const measureMesh = makeColVao();
+
+  const BAY_CUT_PRESETS = {
+    bay1: { deg: 150.78, ptM: [-15.2, 7.6, 0.0], label: "Bay 1 Cantilever (150.8°)" },
+    bay2: { deg: 118.0, ptM: [-8.5, 15.8, 0.0], label: "Bay 2 Cantilever (118.0°)" },
+    bay3: { deg: 81.33, ptM: [3.0, 18.9, 0.0], label: "Bay 3 Cantilever (81.3°)" },
+    bay4: { deg: 61.5, ptM: [15.8, 18.3, 0.0], label: "Bay 4 Cantilever (61.5°)" },
+  };
 
   // ---------- Matrix & Geometry Helpers ----------
   function vecSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
@@ -408,14 +419,24 @@
   }
 
   function getClipUniforms() {
-    const active = getActiveArtifact();
-    if (!active || state.cutMode === "off") {
+    if (state.cutMode === "off") {
       return { mode: 0, plane: [0, 0, 1, 0], half: state.sliceHalfM };
     }
-    const baseN = active.normal || [0, 0, 1];
     const sgn = state.cutFlip ? -1.0 : 1.0;
+    const baySpec = BAY_CUT_PRESETS[state.cutPlanePreset];
+    let baseN;
+    let ctr;
+    if (baySpec) {
+      const rad = (baySpec.deg * Math.PI) / 180.0;
+      baseN = [-Math.sin(rad), Math.cos(rad), 0.0];
+      ctr = baySpec.ptM;
+    } else {
+      const active = getActiveArtifact();
+      if (!active) return { mode: 0, plane: [0, 0, 1, 0], half: state.sliceHalfM };
+      baseN = active.normal || [0, 0, 1];
+      ctr = applyZSpread(active.center_m, active);
+    }
     const n = [baseN[0] * sgn, baseN[1] * sgn, baseN[2] * sgn];
-    const ctr = applyZSpread(active.center_m, active);
     const px = ctr[0] + n[0] * state.cutOffsetM;
     const py = ctr[1] + n[1] * state.cutOffsetM;
     const pz = ctr[2] + n[2] * state.cutOffsetM;
@@ -425,6 +446,52 @@
       plane: [n[0], n[1], n[2], d],
       half: state.sliceHalfM,
     };
+  }
+
+  function artifactBoxM(art, padM = 0.0) {
+    const cs = (art.quad_corners_m || []).map(pt => applyZSpread(pt, art));
+    if (!cs.length) return null;
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const c of cs) {
+      if (c[0] < minX) minX = c[0];
+      if (c[1] < minY) minY = c[1];
+      if (c[2] < minZ) minZ = c[2];
+      if (c[0] > maxX) maxX = c[0];
+      if (c[1] > maxY) maxY = c[1];
+      if (c[2] > maxZ) maxZ = c[2];
+    }
+    return [minX - padM, minY - padM, minZ - padM, maxX + padM, maxY + padM, maxZ + padM];
+  }
+
+  function boxesOverlap(a, b) {
+    return a[0] <= b[3] && a[3] >= b[0] && a[1] <= b[4] && a[4] >= b[1] && a[2] <= b[5] && a[5] >= b[2];
+  }
+
+  function rebuildMeasureGeometry() {
+    const arr = [];
+    const pts = state.measurePts;
+    const tick = 0.28;
+    for (const p of pts) {
+      arr.push(
+        p[0] - tick, p[1], p[2], 0.98, 0.75, 0.14, 1.0, p[0] + tick, p[1], p[2], 0.98, 0.75, 0.14, 1.0,
+        p[0], p[1] - tick, p[2], 0.98, 0.75, 0.14, 1.0, p[0], p[1] + tick, p[2], 0.98, 0.75, 0.14, 1.0,
+        p[0], p[1], p[2] - tick, 0.98, 0.75, 0.14, 1.0, p[0], p[1], p[2] + tick, 0.98, 0.75, 0.14, 1.0
+      );
+    }
+    if (pts.length === 2) {
+      const a = pts[0], b = pts[1];
+      arr.push(a[0], a[1], a[2], 0.98, 0.75, 0.14, 1.0, b[0], b[1], b[2], 0.98, 0.75, 0.14, 1.0);
+    }
+    uploadMesh(measureMesh, arr);
+  }
+
+  function formatFtIn3d(meters) {
+    const neg = meters < 0;
+    const totalIn = Math.round(Math.abs(meters) * 39.3700787);
+    const ft = Math.floor(totalIn / 12);
+    const inch = totalIn % 12;
+    return `${neg ? "-" : ""}${ft}'-${inch}"`;
   }
 
   function getVisibleArtifacts() {
@@ -643,7 +710,7 @@
     const { eye } = getCameraVectors();
     const clip = getClipUniforms();
     const noClip = { mode: 0, plane: clip.plane, half: clip.half };
-    const activeClip = (Math.abs(state.cutOffsetM) > 0.05) ? clip : noClip;
+    const activeClip = (state.cutPlanePreset !== "artifact" || Math.abs(state.cutOffsetM) > 0.05) ? clip : noClip;
 
     gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND);
@@ -706,6 +773,7 @@
     drawColMesh(otherLineMesh, gl.LINES, mvp, clip);
     drawColMesh(activeLineMesh, gl.LINES, mvp, activeClip);
     drawColMesh(hoverLineMesh, gl.LINES, mvp, noClip);
+    drawColMesh(measureMesh, gl.LINES, mvp, noClip);
 
     updateWpLabels(mvp);
   }
@@ -729,7 +797,7 @@
     return { t, pt: vecAdd(ro, [rd[0] * t, rd[1] * t, rd[2] * t]) };
   }
 
-  function pickArtifactAt(clientX, clientY) {
+  function pickHitAt(clientX, clientY) {
     const rect = canvasWrap.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return null;
     const ndcX = ((clientX - rect.left) / rect.width) * 2.0 - 1.0;
@@ -751,19 +819,24 @@
       const c = cRaw.map(pt => applyZSpread(pt, a));
       const hit = rayTriHit(pNear, rd, c[0], c[1], c[2]) || rayTriHit(pNear, rd, c[0], c[2], c[3]);
       if (!hit) continue;
-      if (clip.mode !== 0 && (a.key !== state.activeKey || Math.abs(state.cutOffsetM) > 0.05)) {
+      if (clip.mode !== 0 && (state.cutPlanePreset !== "artifact" || a.key !== state.activeKey || Math.abs(state.cutOffsetM) > 0.05)) {
         const sd = hit.pt[0]*clip.plane[0] + hit.pt[1]*clip.plane[1] + hit.pt[2]*clip.plane[2] + clip.plane[3];
         if (clip.mode === 1 && sd < -0.03) continue;
         if (clip.mode === 2 && Math.abs(sd) > clip.half) continue;
       }
-      hits.push({ artifact: a, t: hit.t, span: a.span_m || 10.0 });
+      hits.push({ artifact: a, pt: hit.pt, t: hit.t, span: a.span_m || 10.0 });
     }
     if (!hits.length) return null;
     hits.sort((x, y) => {
       if (Math.abs(x.t - y.t) < 0.35) return x.span - y.span;
       return x.t - y.t;
     });
-    return hits[0].artifact;
+    return hits[0];
+  }
+
+  function pickArtifactAt(clientX, clientY) {
+    const h = pickHitAt(clientX, clientY);
+    return h ? h.artifact : null;
   }
 
   // ---------- Smooth Camera Fly-To & Perpendicular Alignment ----------
@@ -965,6 +1038,7 @@
     const perpBtn = document.getElementById("inspPerpBtn");
     const flipSideBtn = document.getElementById("inspFlipSideBtn");
     const soloBtn = document.getElementById("inspSoloBtn");
+    const neighborsBtn = document.getElementById("inspNeighborsBtn");
     const link2d = document.getElementById("insp2dLink");
     const matBox = document.getElementById("inspMatBreakdown");
     const factBox = document.getElementById("inspFactsList");
@@ -974,6 +1048,11 @@
     soloBtn.disabled = !active;
     soloBtn.classList.toggle("active", Boolean(state.soloSavedKeys));
     soloBtn.textContent = state.soloSavedKeys ? "Restore All" : "Solo Artifact";
+    if (neighborsBtn) {
+      neighborsBtn.disabled = !active;
+      neighborsBtn.classList.toggle("active", Boolean(state.soloSavedKeys));
+      neighborsBtn.textContent = state.soloSavedKeys ? "Restore All" : "Neighbors";
+    }
 
     if (!active) {
       document.getElementById("inspEyebrow").textContent = "Pure Vector Space";
@@ -1042,11 +1121,27 @@
     document.getElementById("hdrFlipCutBtn").classList.toggle("active", state.cutFlip);
     document.getElementById("inspFlipCutBtn").classList.toggle("active", state.cutFlip);
 
+    const hdrMeasureBtn = document.getElementById("hdrMeasureBtn");
+    if (hdrMeasureBtn) hdrMeasureBtn.classList.toggle("active", state.measureMode);
+    const cutPlaneSelect = document.getElementById("cutPlaneSelect");
+    if (cutPlaneSelect) cutPlaneSelect.value = state.cutPlanePreset;
+
     const active = getActiveArtifact();
-    document.getElementById("hudTitle").textContent = active
-      ? `${active.sheet_id} · ${active.detail_id} (${active.scale_label})`
-      : `All Spatial Artifacts (${getVisibleArtifacts().length} / ${artifacts.length})`;
-    document.getElementById("hudSub").textContent = `${cam.ortho ? "Orthographic" : "Perspective"} · Section Cut: ${cutText} · Click artifact in 3D for Perpendicular view · O Ortho · P Perp · X Cut · F Flip`;
+    if (state.measureMode && state.measurePts.length === 2) {
+      const a = state.measurePts[0], b = state.measurePts[1];
+      const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+      const distM = Math.hypot(dx, dy, dz);
+      document.getElementById("hudTitle").textContent = `Measure: ${formatFtIn3d(distM)} (${distM.toFixed(2)} m)`;
+      document.getElementById("hudSub").textContent = `ΔX ${formatFtIn3d(dx)} · ΔY ${formatFtIn3d(dy)} · ΔZ ${formatFtIn3d(dz)} · Click two points to re-measure · M or Esc to exit`;
+    } else if (state.measureMode) {
+      document.getElementById("hudTitle").textContent = state.measurePts.length === 1 ? "3D Tape Measure: Click second point" : "3D Tape Measure: Click first point";
+      document.getElementById("hudSub").textContent = "Click points on any visible artifact quad · Press M or Esc to exit Measure mode";
+    } else {
+      document.getElementById("hudTitle").textContent = active
+        ? `${active.sheet_id} · ${active.detail_id} (${active.scale_label})`
+        : `All Spatial Artifacts (${getVisibleArtifacts().length} / ${artifacts.length})`;
+      document.getElementById("hudSub").textContent = `${cam.ortho ? "Orthographic" : "Perspective"} · Section Cut: ${cutText} · Click artifact in 3D for Perpendicular view · O Ortho · P Perp · X Cut · F Flip · M Measure`;
+    }
   }
 
   // ---------- Pointer & Keyboard Interaction ----------
@@ -1109,6 +1204,17 @@
     dragMode = null;
     dragStart = null;
     if (wasClick) {
+      if (state.measureMode) {
+        const hit = pickHitAt(ev.clientX, ev.clientY);
+        if (hit) {
+          if (state.measurePts.length >= 2) state.measurePts = [];
+          state.measurePts.push(hit.pt);
+          rebuildMeasureGeometry();
+          syncUi();
+          requestRender();
+        }
+        return;
+      }
       const picked = pickArtifactAt(ev.clientX, ev.clientY);
       if (picked) selectArtifact(picked.key, { fly: true });
     }
@@ -1187,6 +1293,52 @@
     requestRender();
   });
 
+  document.getElementById("inspNeighborsBtn").addEventListener("click", () => {
+    const active = getActiveArtifact();
+    if (!active) return;
+    if (state.soloSavedKeys) {
+      visibleKeys.clear();
+      state.soloSavedKeys.forEach(k => visibleKeys.add(k));
+      state.soloSavedKeys = null;
+    } else {
+      const aBox = artifactBoxM(active, 2.5);
+      state.soloSavedKeys = Array.from(visibleKeys);
+      visibleKeys.clear();
+      visibleKeys.add(active.key);
+      if (aBox) {
+        for (const a of artifacts) {
+          if (a.key === active.key) continue;
+          const bBox = artifactBoxM(a, 0.0);
+          if (bBox && boxesOverlap(aBox, bBox)) visibleKeys.add(a.key);
+        }
+      }
+    }
+    rebuildArtifactGeometry();
+    syncUi();
+    requestRender();
+  });
+
+  document.getElementById("cutPlaneSelect").addEventListener("change", ev => {
+    state.cutPlanePreset = ev.target.value;
+    if (state.cutPlanePreset !== "artifact" && state.cutMode === "off") {
+      state.cutMode = "half";
+    }
+    rebuildArtifactGeometry();
+    syncUi();
+    requestRender();
+  });
+
+  function toggleMeasureMode(forceVal) {
+    state.measureMode = forceVal !== undefined ? Boolean(forceVal) : !state.measureMode;
+    if (!state.measureMode) {
+      state.measurePts = [];
+      rebuildMeasureGeometry();
+    }
+    syncUi();
+    requestRender();
+  }
+  document.getElementById("hdrMeasureBtn").addEventListener("click", () => toggleMeasureMode());
+
   document.querySelectorAll("#presetBar .s3d-pill").forEach(btn => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
   });
@@ -1230,6 +1382,8 @@
     else if (k === "p") { const a = getActiveArtifact(); if (a) flyToPerpendicular(a); }
     else if (k === "x") { const order = ["off", "half", "slice"]; setCutMode(order[(order.indexOf(state.cutMode) + 1) % order.length]); }
     else if (k === "f") { toggleFlipCut(); }
+    else if (k === "m") { toggleMeasureMode(); }
+    else if (k === "escape" && state.measureMode) { toggleMeasureMode(false); }
     else if (k === "r") { animateCamTo({ ...DEFAULT_CAM }); }
   });
 

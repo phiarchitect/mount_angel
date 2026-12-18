@@ -129,11 +129,46 @@
     }
   }
 
+  let reviewSyncTimer = null;
+
   function saveReviews() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reviews));
     } catch {
       /* ignore quota errors */
+    }
+    if (reviewSyncTimer) clearTimeout(reviewSyncTimer);
+    reviewSyncTimer = setTimeout(() => { persistReviewsToRepo(); }, 300);
+  }
+
+  async function persistReviewsToRepo() {
+    try {
+      await fetch("/api/review-status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          version: 1,
+          updated_at: new Date().toISOString(),
+          reviews: state.reviews,
+        }),
+      });
+    } catch {
+      /* silent fallback on static hosting */
+    }
+  }
+
+  async function syncReviewsFromRepo() {
+    try {
+      const resp = await fetch("/api/review-status", { cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && data.reviews && typeof data.reviews === "object") {
+        state.reviews = { ...data.reviews, ...state.reviews };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.reviews));
+        renderAllPanels();
+      }
+    } catch {
+      /* static hosting without API */
     }
   }
 
@@ -1333,11 +1368,17 @@
           card.className = `sv-card sv-trace-card ${tr.id === state.selectedTraceId ? "is-highlighted" : ""}`;
 
           let metricSummary = `${(tr.points_px || []).length} pts px`;
+          const pxs = tr.points_px || [];
+          const dpxStr = pxs.length >= 2
+            ? ` · Δpx (${(pxs[pxs.length - 1][0] - pxs[0][0]).toFixed(1)}, ${(pxs[pxs.length - 1][1] - pxs[0][1]).toFixed(1)})`
+            : "";
           if (tr.kind === "circle" && m.diameter_in !== undefined) {
             metricSummary = `Center (${m.center_ft[0].toFixed(2)}', ${m.center_ft[1].toFixed(2)}') · Dia ${m.diameter_in}" (${(m.radius_ft * 2).toFixed(2)}')`;
           } else if (m.length_ft !== undefined && (m.points_ft || []).length > 0) {
             const angStr = (m.segment_angles_deg || []).slice(0, 3).map((a) => `${a}°`).join(", ");
-            metricSummary = `Len ${m.length_ft.toFixed(2)}' (${formatFtTick(m.length_ft)})` + (angStr ? ` · ∠ ${angStr}` : "");
+            metricSummary = `Len ${m.length_ft.toFixed(2)}' (${formatFtTick(m.length_ft)})` + (angStr ? ` · ∠ ${angStr}` : "") + dpxStr;
+          } else {
+            metricSummary += dpxStr;
           }
           const cmtVal = tr.comment !== undefined ? tr.comment : (tr.note || "");
 
@@ -1871,6 +1912,7 @@
     renderAllPanels();
     renderStage();
     syncTracesFromRepo();
+    syncReviewsFromRepo();
   }
 
   boot().catch((err) => {

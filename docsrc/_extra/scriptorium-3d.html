@@ -6,8 +6,8 @@
   <title>3D Artifact Space — Mount Angel Abbey Library &bull; phi ARCHITECT</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="suite.css?v=20261218b" />
-  <link rel="stylesheet" href="scriptorium-3d.css?v=20261218b" />
+  <link rel="stylesheet" href="suite.css?v=20261218c" />
+  <link rel="stylesheet" href="scriptorium-3d.css?v=20261218c" />
 </head>
 <body class="s3d-body">
   <header class="suite-header">
@@ -26,6 +26,7 @@
       <button type="button" id="hdrPerpBtn" class="s3d-btn s3d-btn-accent" title="Fly Perpendicular to Active Artifact (Hotkey: P)">Perpendicular</button>
       <button type="button" id="hdrCutBtn" class="s3d-btn" title="Cycle Section Cut: Off -> Half-Space -> Slice (Hotkey: X)">Cut: Off</button>
       <button type="button" id="hdrFlipCutBtn" class="s3d-btn" title="Flip Section Cut Normal Side (Hotkey: F)">Flip Cut</button>
+      <button type="button" id="hdrMeasureBtn" class="s3d-btn" title="Measure 3D distance between two points (Hotkey: M)">Measure</button>
       <button type="button" id="hdrResetCamBtn" class="s3d-btn" title="Reset 3D Orbit Framing (Hotkey: R)">Reset</button>
     </div>
 
@@ -119,7 +120,8 @@
         </div>
         <div class="s3d-btn-row" style="margin-top:6px;">
           <button type="button" id="inspSoloBtn" class="s3d-btn" disabled>Solo Artifact</button>
-          <a id="insp2dLink" href="scriptorium-viewer.html" class="s3d-btn">2D Scriptorium &#8599;</a>
+          <button type="button" id="inspNeighborsBtn" class="s3d-btn" disabled title="Isolate artifacts overlapping active artifact bounding box">Neighbors</button>
+          <a id="insp2dLink" href="scriptorium-viewer.html" class="s3d-btn">2D &#8599;</a>
         </div>
       </div>
 
@@ -132,6 +134,15 @@
           <button type="button" class="s3d-pill active" data-cut="off">Off</button>
           <button type="button" class="s3d-pill" data-cut="half">Half-Space</button>
           <button type="button" class="s3d-pill" data-cut="slice">Slice &plusmn;2m</button>
+        </div>
+        <div class="s3d-btn-row" style="margin-top:6px;">
+          <select id="cutPlaneSelect" class="s3d-btn" style="flex:1;" aria-label="Section cut plane orientation">
+            <option value="artifact">Active Artifact Plane</option>
+            <option value="bay1">Bay 1 Cantilever (150.8&deg;)</option>
+            <option value="bay2">Bay 2 Cantilever (118.0&deg;)</option>
+            <option value="bay3">Bay 3 Cantilever (81.3&deg;)</option>
+            <option value="bay4">Bay 4 Cantilever (61.5&deg;)</option>
+          </select>
         </div>
         <div class="s3d-btn-row" style="margin-top:6px;">
           <button type="button" id="inspFlipCutBtn" class="s3d-btn">Flip Cut Normal (F)</button>
@@ -167,6 +178,6 @@
     </aside>
   </main>
 
-  <script src="scriptorium-3d.js?v=20261218a"></script>
+  <script src="scriptorium-3d.js?v=20261218c"></script>
 </body>
 </html>
