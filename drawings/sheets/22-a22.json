@@ -13,28 +13,64 @@
       "callout_number": "A/D",
       "title": "Stair No. 1 Sections A & D (West Reading Well Switchback: L1->L2->Mezz->L3)",
       "view_type": "section",
-      "bbox_px": [162, 0, 446, 354],
+      "bbox_px": [
+        162,
+        0,
+        446,
+        354
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 6.75,
-      "px_per_ft_y": 6.75,
+      "px_per_ft_x": 6.77,
+      "px_per_ft_y": 6.77,
       "scale_source": "calibrated",
-      "origin_px": [350.0, 24.0],
+      "origin_px": [
+        350.0,
+        24.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
         "datum_el_ft": 128.5,
         "subject": "West Stair #1 Full Vertical Stack L1 to L3"
       },
-      "parent_refs": ["03-a3:PLAN/A3", "04-a4:PLAN/A4", "05-a5:PLAN/A5"],
-      "status": "traced"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -38.0,
+          15.0,
+          0.0
+        ],
+        "u_axis": [
+          -0.936672,
+          0.350207,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Stair No. 1 West Reading Well Switchback Section L1-L3"
+      }
     },
     {
       "detail_id": "STAIR1_PLANS/A22",
       "callout_number": "S1",
       "title": "Stair No. 1 Plans (Level 1, Level 2 & Level 3/Mezzanine) + Plan Det. 1",
       "view_type": "detail_plan",
-      "bbox_px": [448, 0, 1066, 342],
+      "bbox_px": [
+        448,
+        0,
+        1066,
+        342
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -46,7 +82,10 @@
         "plane": "XY",
         "subject": "Stair #1 Radial Switchback Plans & Curved Birch Cheek Extension"
       },
-      "parent_refs": ["04-a4:PLAN/A4", "05-a5:PLAN/A5"],
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5"
+      ],
       "status": "segmented"
     },
     {
@@ -54,7 +93,12 @@
       "callout_number": "7/8",
       "title": "Bronze Handrail Bracket Details (7 & 8)",
       "view_type": "detail_section",
-      "bbox_px": [45, 0, 160, 348],
+      "bbox_px": [
+        45,
+        0,
+        160,
+        348
+      ],
       "scale_label": "3\" = 1'-0\"",
       "scale_ratio": 4.0,
       "px_per_ft_x": 81.0,
@@ -66,7 +110,10 @@
         "plane": "vertical_detail",
         "subject": "1-1/2\" O.D. Bronze Rail, Cast Bracket & Sleeved Anchorage"
       },
-      "parent_refs": ["STAIR1_SECT/A22", "STAIR2_SECT/A22"],
+      "parent_refs": [
+        "STAIR1_SECT/A22",
+        "STAIR2_SECT/A22"
+      ],
       "status": "segmented"
     },
     {
@@ -74,7 +121,12 @@
       "callout_number": "5/6",
       "title": "Stair End Details at Mezzanine/L2 (6), Carpet Det. (5) & Base Det.",
       "view_type": "detail_section",
-      "bbox_px": [255, 224, 515, 354],
+      "bbox_px": [
+        255,
+        224,
+        515,
+        354
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -86,7 +138,10 @@
         "plane": "vertical_detail",
         "subject": "Birch Cap, Carpet Pad & Tackless Strip Cheek Construction"
       },
-      "parent_refs": ["STAIR1_SECT/A22", "STAIR2_SECT/A22"],
+      "parent_refs": [
+        "STAIR1_SECT/A22",
+        "STAIR2_SECT/A22"
+      ],
       "status": "segmented"
     },
     {
@@ -94,47 +149,112 @@
       "callout_number": "3",
       "title": "Typical Counter Detail @ Stair Cheeks",
       "view_type": "detail_section",
-      "bbox_px": [862, 232, 1068, 368],
+      "bbox_px": [
+        862,
+        232,
+        1068,
+        368
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        965.0,
+        295.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
         "subject": "Integrated Mezzanine Study Workbench & Concrete Wall"
       },
-      "parent_refs": ["STAIR1_PLANS/A22", "STAIR2_PLANS/A22"],
-      "status": "segmented"
+      "parent_refs": [
+        "STAIR1_PLANS/A22",
+        "STAIR2_PLANS/A22"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -35.0,
+          14.0,
+          1.5
+        ],
+        "u_axis": [
+          -0.936672,
+          0.350207,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Stair Cheek Typical Counter Trim Detail 3/A22"
+      }
     },
     {
       "detail_id": "STAIR2_SECT/A22",
       "callout_number": "B/C",
       "title": "Stair No. 2 Sections B & C (East Reading Well Switchback: L1->L2->Mezz->L3)",
       "view_type": "section",
-      "bbox_px": [52, 356, 446, 698],
+      "bbox_px": [
+        52,
+        356,
+        446,
+        698
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 6.75,
-      "px_per_ft_y": 6.75,
+      "px_per_ft_x": 6.77,
+      "px_per_ft_y": 6.77,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        195.0,
+        408.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
         "subject": "East Stair #2 Concrete Flights & Well Parapet Returns"
       },
-      "parent_refs": ["04-a4:PLAN/A4", "05-a5:PLAN/A5"],
-      "status": "segmented"
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          35.0,
+          35.0,
+          0.0
+        ],
+        "u_axis": [
+          0.731354,
+          0.681998,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Stair No. 2 East Reading Well Switchback Section L1-L3"
+      }
     },
     {
       "detail_id": "STAIR2_PLANS/A22",
       "callout_number": "S2",
       "title": "Stair No. 2 Plans (Level 1, Level 2 & Level 3/Mezzanine)",
       "view_type": "detail_plan",
-      "bbox_px": [448, 356, 895, 698],
+      "bbox_px": [
+        448,
+        356,
+        895,
+        698
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -146,58 +266,446 @@
         "plane": "XY",
         "subject": "East Reading Well Switchback Plans"
       },
-      "parent_refs": ["03-a3:PLAN/A3", "04-a4:PLAN/A4", "05-a5:PLAN/A5"],
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5"
+      ],
       "status": "segmented"
     }
   ],
   "primitives": [
     {
-      "id": "V-A22-S1-L3",
+      "id": "a22s1-001-dat-l1",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
-      "points_ft": [[-28.0, 0.0], [12.0, 0.0]],
+      "points_ft": [
+        [
+          -14.0,
+          -28.5
+        ],
+        [
+          12.0,
+          -28.5
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Stair 1 Section A Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR1_SECT/A22 L1",
+      "label": null
     },
     {
-      "id": "V-A22-S1-MEZZ",
+      "id": "a22s1-002-dat-l2",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
-      "points_ft": [[-28.0, -5.3333], [12.0, -5.3333]],
+      "points_ft": [
+        [
+          -14.0,
+          -14.0
+        ],
+        [
+          12.0,
+          -14.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Stair 1 Reading Mezzanine Landing (EL. +123'-2\", 10R down from L3)"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR1_SECT/A22 L2",
+      "label": null
     },
     {
-      "id": "V-A22-S1-L2",
+      "id": "a22s1-003-dat-l3",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
-      "points_ft": [[-28.0, -14.0], [12.0, -14.0]],
+      "points_ft": [
+        [
+          -14.0,
+          0.0
+        ],
+        [
+          12.0,
+          0.0
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Stair 1 Level 2 Datum (EL. +114'-6\", 16R down from Mezz)"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR1_SECT/A22 L3",
+      "label": null
     },
     {
-      "id": "V-A22-S1-L1",
+      "id": "a22s1-004-wall-w",
       "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -11.5,
+          -29.5
+        ],
+        [
+          -10.5,
+          -29.5
+        ],
+        [
+          -10.5,
+          3.0
+        ],
+        [
+          -11.5,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "STAIR1_SECT/A22 West Cheek Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a22s1-005-wall-e",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          9.0,
+          -29.5
+        ],
+        [
+          10.0,
+          -29.5
+        ],
+        [
+          10.0,
+          3.0
+        ],
+        [
+          9.0,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "STAIR1_SECT/A22 East Cheek Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a22s1-006-flight-l3-l2",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          8.5,
+          0.0
+        ],
+        [
+          -9.5,
+          -7.2
+        ],
+        [
+          -9.5,
+          -8.2
+        ],
+        [
+          8.5,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "STAIR1_SECT/A22 Upper Switchback Flights L3->L2",
+      "label": null
+    },
+    {
+      "id": "a22s1-007-flight-l2-l1",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          8.5,
+          -14.0
+        ],
+        [
+          -9.5,
+          -21.2
+        ],
+        [
+          -9.5,
+          -22.2
+        ],
+        [
+          8.5,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "STAIR1_SECT/A22 Lower Switchback Flights L2->L1",
+      "label": null
+    },
+    {
+      "id": "a22s2-001-dat-l1",
+      "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
-      "points_ft": [[-28.0, -28.5], [12.0, -28.5]],
+      "points_ft": [
+        [
+          -14.0,
+          -28.5
+        ],
+        [
+          12.0,
+          -28.5
+        ]
+      ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": null,
-      "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Stair 1 Level 1 Datum (EL. +100'-0\", 26R below Level 2)"
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 L1",
+      "label": null
+    },
+    {
+      "id": "a22s2-002-dat-l2",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -14.0,
+          -14.0
+        ],
+        [
+          12.0,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 L2",
+      "label": null
+    },
+    {
+      "id": "a22s2-003-dat-l3",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -14.0,
+          0.0
+        ],
+        [
+          12.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 L3",
+      "label": null
+    },
+    {
+      "id": "a22s2-004-wall-w",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -11.5,
+          -29.5
+        ],
+        [
+          -10.5,
+          -29.5
+        ],
+        [
+          -10.5,
+          3.0
+        ],
+        [
+          -11.5,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "STAIR2_SECT/A22 West Cheek Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a22s2-005-wall-e",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          9.0,
+          -29.5
+        ],
+        [
+          10.0,
+          -29.5
+        ],
+        [
+          10.0,
+          3.0
+        ],
+        [
+          9.0,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "STAIR2_SECT/A22 East Cheek Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a22s2-006-flight-l3-l2",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          8.5,
+          0.0
+        ],
+        [
+          -9.5,
+          -7.2
+        ],
+        [
+          -9.5,
+          -8.2
+        ],
+        [
+          8.5,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "STAIR2_SECT/A22 Upper Switchback Flights L3->L2",
+      "label": null
+    },
+    {
+      "id": "a22s2-007-flight-l2-l1",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          8.5,
+          -14.0
+        ],
+        [
+          -9.5,
+          -21.2
+        ],
+        [
+          -9.5,
+          -22.2
+        ],
+        [
+          8.5,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "STAIR2_SECT/A22 Lower Switchback Flights L2->L1",
+      "label": null
+    },
+    {
+      "id": "a22d3-001-cheek-wall",
+      "detail_id": "3/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.5,
+          -1.6
+        ],
+        [
+          0.5,
+          -1.6
+        ],
+        [
+          0.5,
+          1.5
+        ],
+        [
+          -0.5,
+          1.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Concrete Stair Cheek Wall & Wood Rail Cap",
+      "label": null
+    },
+    {
+      "id": "a22d3-002-counter-shelf",
+      "detail_id": "3/A22",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -1.8,
+          0.4
+        ],
+        [
+          1.4,
+          0.4
+        ],
+        [
+          1.4,
+          0.9
+        ],
+        [
+          -1.8,
+          0.9
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Stair Cheek Counter Trim",
+      "label": null
     }
   ],
   "facts": [
@@ -217,7 +725,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L1_FT",
-      "cross_refs": ["44-s13", "13-a13:SEC_AA/A13"]
+      "cross_refs": [
+        "44-s13",
+        "13-a13:SEC_AA/A13"
+      ]
     },
     {
       "fact_id": "F-A22-S1-002",
@@ -234,7 +745,9 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["44-s13"]
+      "cross_refs": [
+        "44-s13"
+      ]
     },
     {
       "fact_id": "F-A22-DET7-001",
@@ -251,7 +764,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "timber_douglas_fir",
       "model_binding": "lower_levels",
-      "cross_refs": ["13-a13:9/A13"]
+      "cross_refs": [
+        "13-a13:9/A13"
+      ]
     },
     {
       "fact_id": "F-A22-S2-001",
@@ -268,7 +783,9 @@
       "verification": "cross_checked",
       "fabrica_material_id": null,
       "model_binding": "lower_levels",
-      "cross_refs": ["23-a23:STAIR3/A23"]
+      "cross_refs": [
+        "23-a23:STAIR3/A23"
+      ]
     },
     {
       "fact_id": "F-A22-DET5-001",
@@ -285,7 +802,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["44-s13"]
+      "cross_refs": [
+        "44-s13"
+      ]
     }
   ],
   "notes": "Stairs No. 1 & 2 (22-a22) documenting the twin Reading Well switchbacks (West #1, East #2), calibrated Section A datums, stepped birch cheek caps, and bronze handrails."

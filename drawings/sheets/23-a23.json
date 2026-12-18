@@ -11,9 +11,14 @@
     {
       "detail_id": "STAIR3/A23",
       "callout_number": "S3",
-      "title": "Stair No. 3 — SE Diagonal Stair Plans (L2/L3) & Section A",
+      "title": "Stair No. 3 \u2014 SE Diagonal Stair Plans (L2/L3) & Section A",
       "view_type": "section",
-      "bbox_px": [58, 0, 260, 650],
+      "bbox_px": [
+        58,
+        0,
+        260,
+        650
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -25,35 +30,75 @@
         "plane": "XZ",
         "subject": "Single-Flight SE Diagonal Run Parallel to Ray E (22-24R L2->L3)"
       },
-      "parent_refs": ["04-a4:PLAN/A4", "05-a5:PLAN/A5", "22-a22:STAIR2_PLANS/A22"],
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5",
+        "22-a22:STAIR2_PLANS/A22"
+      ],
       "status": "segmented"
     },
     {
       "detail_id": "STAIR4/A23",
       "callout_number": "S4",
-      "title": "Stair No. 4 — Service Core Stair Plans (L1/L2/L3) & Section B",
+      "title": "Stair No. 4 \u2014 Service Core Stair Plans (L1/L2/L3) & Section B",
       "view_type": "section",
-      "bbox_px": [262, 0, 535, 515],
+      "bbox_px": [
+        262,
+        0,
+        535,
+        515
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
       "px_per_ft_y": 6.75,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        415.0,
+        255.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "YZ",
         "subject": "South-West Concrete Core Fire Stair & Elevator Machine Room"
       },
-      "parent_refs": ["03-a3:PLAN/A3", "04-a4:PLAN/A4", "05-a5:PLAN/A5"],
-      "status": "segmented"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -70.8,
+          -12.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Stair No. 4 Service Core Concrete Stair Section L1-Roof"
+      }
     },
     {
       "detail_id": "STAIR5/A23",
       "callout_number": "S5",
-      "title": "Stair No. 5 — Rare Book Vault / Roof Access Plans & Sections C/D",
+      "title": "Stair No. 5 \u2014 Rare Book Vault / Roof Access Plans & Sections C/D",
       "view_type": "section",
-      "bbox_px": [538, 0, 912, 265],
+      "bbox_px": [
+        538,
+        0,
+        912,
+        265
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -65,7 +110,10 @@
         "plane": "XZ",
         "subject": "Interior Rare Book Stairway & Roof Penthouse Hatches"
       },
-      "parent_refs": ["05-a5:PLAN/A5", "07-a7:PLAN/A7"],
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "07-a7:PLAN/A7"
+      ],
       "status": "segmented"
     },
     {
@@ -73,27 +121,62 @@
       "callout_number": "ELEV",
       "title": "Elevator Hoistway Plans (L1/L2/L3), Pit Section & Door Details (3-6)",
       "view_type": "detail_section",
-      "bbox_px": [665, 268, 915, 698],
+      "bbox_px": [
+        665,
+        268,
+        915,
+        698
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
       "px_per_ft_y": 6.75,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        775.0,
+        480.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "YZ",
         "subject": "Hydraulic Elevator Shaft Serving Levels 1, 2 & 3 + Waterproof Pit"
       },
-      "parent_refs": ["03-a3:PLAN/A3", "33-s2:PLAN/S2"],
-      "status": "segmented"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -84.0,
+          -3.8,
+          -14.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Elevator Hoistway Pit & Multi-Level Shaft Section"
+      }
     },
     {
       "detail_id": "STAIR_DETS/A23",
       "callout_number": "7-16",
       "title": "Isometric Stair, Pipe Handrails (7-11), Stair #3 Nosing (3) & Elevator Vent (16)",
       "view_type": "detail_section",
-      "bbox_px": [345, 518, 662, 698],
+      "bbox_px": [
+        345,
+        518,
+        662,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -105,7 +188,10 @@
         "plane": "vertical_detail",
         "subject": "Standard Steel Pipe Rails, Bracket Anchors & Abrasive Nosing Strips"
       },
-      "parent_refs": ["STAIR3/A23", "STAIR4/A23"],
+      "parent_refs": [
+        "STAIR3/A23",
+        "STAIR4/A23"
+      ],
       "status": "segmented"
     },
     {
@@ -113,7 +199,12 @@
       "callout_number": "1-5",
       "title": "Roof Drain (1), Waterproof Membrane (2) & Elevator Door Head/Jamb Details (3-5)",
       "view_type": "detail_section",
-      "bbox_px": [916, 268, 1068, 698],
+      "bbox_px": [
+        916,
+        268,
+        1068,
+        698
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -125,11 +216,287 @@
         "plane": "vertical_detail",
         "subject": "Penthouse Roof Drain, Masonry Jambs & Freight Door Return"
       },
-      "parent_refs": ["ELEVATOR/A23", "STAIR5/A23"],
+      "parent_refs": [
+        "ELEVATOR/A23",
+        "STAIR5/A23"
+      ],
       "status": "segmented"
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "a23s4-001-dat-l1",
+      "detail_id": "STAIR4/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -10.0,
+          -28.5
+        ],
+        [
+          10.0,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Stair 4 L1",
+      "label": null
+    },
+    {
+      "id": "a23s4-002-dat-l2",
+      "detail_id": "STAIR4/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -10.0,
+          -14.0
+        ],
+        [
+          10.0,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Stair 4 L2",
+      "label": null
+    },
+    {
+      "id": "a23s4-003-dat-l3",
+      "detail_id": "STAIR4/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -10.0,
+          0.0
+        ],
+        [
+          10.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Stair 4 L3",
+      "label": null
+    },
+    {
+      "id": "a23s4-004-dat-roof",
+      "detail_id": "STAIR4/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -10.0,
+          14.0
+        ],
+        [
+          10.0,
+          14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Stair 4 Roof",
+      "label": null
+    },
+    {
+      "id": "a23s4-005-core-w",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -8.5,
+          -29.5
+        ],
+        [
+          -7.6,
+          -29.5
+        ],
+        [
+          -7.6,
+          15.0
+        ],
+        [
+          -8.5,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Service Core Concrete Wall West",
+      "label": null
+    },
+    {
+      "id": "a23s4-006-core-e",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          7.6,
+          -29.5
+        ],
+        [
+          8.5,
+          -29.5
+        ],
+        [
+          8.5,
+          15.0
+        ],
+        [
+          7.6,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Service Core Concrete Wall East",
+      "label": null
+    },
+    {
+      "id": "a23s4-007-s4-flights",
+      "detail_id": "STAIR4/A23",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -7.0,
+          0.0
+        ],
+        [
+          7.0,
+          -7.0
+        ],
+        [
+          -7.0,
+          -14.0
+        ],
+        [
+          7.0,
+          -21.0
+        ],
+        [
+          -7.0,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair #4 Multi-Level Switchback Flights",
+      "label": null
+    },
+    {
+      "id": "a23el-001-shaft-w",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.0,
+          -19.0
+        ],
+        [
+          -3.1,
+          -19.0
+        ],
+        [
+          -3.1,
+          28.0
+        ],
+        [
+          -4.0,
+          28.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Concrete Hoistway Wall West",
+      "label": null
+    },
+    {
+      "id": "a23el-002-shaft-e",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          3.1,
+          -19.0
+        ],
+        [
+          4.0,
+          -19.0
+        ],
+        [
+          4.0,
+          28.0
+        ],
+        [
+          3.1,
+          28.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Concrete Hoistway Wall East",
+      "label": null
+    },
+    {
+      "id": "a23el-003-pit-slab",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -4.5,
+          -20.5
+        ],
+        [
+          4.5,
+          -20.5
+        ],
+        [
+          4.5,
+          -19.0
+        ],
+        [
+          -4.5,
+          -19.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Deep Sump Pit Slab",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-A23-S3-001",
@@ -146,7 +513,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["22-a22:STAIR2_PLANS/A22", "04-a4:PLAN/A4"]
+      "cross_refs": [
+        "22-a22:STAIR2_PLANS/A22",
+        "04-a4:PLAN/A4"
+      ]
     },
     {
       "fact_id": "F-A23-S4-001",
@@ -163,7 +533,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["44-s13"]
+      "cross_refs": [
+        "44-s13"
+      ]
     },
     {
       "fact_id": "F-A23-S5-001",
@@ -180,7 +552,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["13-a13:SEC_BB/A13", "36-s5:VAULT_CEIL/S5"]
+      "cross_refs": [
+        "13-a13:SEC_BB/A13",
+        "36-s5:VAULT_CEIL/S5"
+      ]
     },
     {
       "fact_id": "F-A23-ELEV-001",
@@ -197,7 +572,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["37-s6", "03-a3:PLAN/A3"]
+      "cross_refs": [
+        "37-s6",
+        "03-a3:PLAN/A3"
+      ]
     },
     {
       "fact_id": "F-A23-DET9-001",
@@ -214,7 +592,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": null,
-      "cross_refs": ["44-s13"]
+      "cross_refs": [
+        "44-s13"
+      ]
     }
   ],
   "notes": "Stairs No. 3, 4, 5 & Elevator (23-a23), disambiguating SE Diagonal Stair #3 from East Reading Well Stair #2 and detailing the 3-level hydraulic elevator shaft."

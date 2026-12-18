@@ -7,12 +7,18 @@
     <rect id="bbox-STAIR4/A23" x="262" y="0" width="273" height="515" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="2" />
     <rect x="262" y="0" width="185" height="18" fill="#dc2626" fill-opacity="0.9" rx="3" />
     <text x="268" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR4/A23 · 1/4" = 1'-0"</text>
+    <circle cx="415.0" cy="255.0" r="4" fill="#f59e0b" />
+    <line x1="405.0" y1="255.0" x2="425.0" y2="255.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="415.0" y1="245.0" x2="415.0" y2="265.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-STAIR5/A23" x="538" y="0" width="374" height="265" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="2" />
     <rect x="538" y="0" width="185" height="18" fill="#dc2626" fill-opacity="0.9" rx="3" />
     <text x="544" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR5/A23 · 1/4" = 1'-0"</text>
     <rect id="bbox-ELEVATOR/A23" x="665" y="268" width="250" height="430" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="665" y="250" width="199" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="671" y="263" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">ELEVATOR/A23 · 1/4" = 1'-0"</text>
+    <circle cx="775.0" cy="480.0" r="4" fill="#f59e0b" />
+    <line x1="765.0" y1="480.0" x2="785.0" y2="480.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="775.0" y1="470.0" x2="775.0" y2="490.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-STAIR_DETS/A23" x="345" y="518" width="317" height="180" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="345" y="500" width="227" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="351" y="513" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR_DETS/A23 · 1-1/2" = 1'-0"</text>
@@ -20,5 +26,16 @@
     <rect x="916" y="250" width="199" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="922" y="263" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">1_TO_5/A23 · 1-1/2" = 1'-0"</text>
   </g>
-  <g id="semantic-primitives" />
+  <g id="semantic-primitives">
+    <polyline id="a23s4-001-dat-l1" points="347.5,447.4 482.5,447.4" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23s4-002-dat-l2" points="347.5,349.5 482.5,349.5" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23s4-003-dat-l3" points="347.5,255.0 482.5,255.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23s4-004-dat-roof" points="347.5,160.5 482.5,160.5" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polygon id="a23s4-005-core-w" points="357.6,454.1 363.7,454.1 363.7,153.8 357.6,153.8" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23s4-006-core-e" points="466.3,454.1 472.4,454.1 472.4,153.8 466.3,153.8" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a23s4-007-s4-flights" points="367.8,255.0 462.2,302.2 367.8,349.5 462.2,396.8 367.8,447.4" fill="none" fill-opacity="0" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23el-001-shaft-w" points="748.0,608.2 754.1,608.2 754.1,291.0 748.0,291.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-002-shaft-e" points="795.9,608.2 802.0,608.2 802.0,291.0 795.9,291.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-003-pit-slab" points="744.6,618.4 805.4,618.4 805.4,608.2 744.6,608.2" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+  </g>
 </svg>

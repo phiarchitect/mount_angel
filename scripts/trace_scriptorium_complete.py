@@ -960,6 +960,200 @@ def build_47_s16(record: dict[str, Any]) -> None:
     record["primitives"] = items
 
 
+# ---------------------------------------------------------------------------
+# Wave 4 — Control Counter (27-a26), Stairs (22-a22, 23-a23), Canopy (28-a27), Foundation (37-s6)
+# ---------------------------------------------------------------------------
+
+
+def build_27_a26(record: dict[str, Any]) -> None:
+    """Trace Control Counter Keyhole Plan & Section (27-a26: PLAN/A26, 8_9_10/A26)."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "PLAN/A26":
+            det["origin_px"] = [438.0, 292.0]
+            det["px_per_ft_x"] = 14.1
+            det["px_per_ft_y"] = 14.1
+            det["status"] = "traced"
+        elif did == "8_9_10/A26":
+            det["origin_px"] = [732.0, 315.0]
+            det["px_per_ft_x"] = 13.5
+            det["px_per_ft_y"] = 13.5
+            det["status"] = "traced"
+
+    # Keyhole desk outer/inner oak-batten counter loop centered at (0,0) = South WP X
+    outer_pts = [
+        *arc_pts((0.0, 0.0), 5.4, 180.0, 360.0, steps=16),
+        (5.4, 8.2),
+        *arc_pts((0.0, 12.8), 7.2, -33.0, 213.0, steps=22),
+        (-5.4, 8.2),
+    ]
+    inner_pts = [
+        *arc_pts((0.0, 0.0), 3.6, 180.0, 360.0, steps=14),
+        (3.6, 8.4),
+        *arc_pts((0.0, 12.8), 5.4, -30.0, 210.0, steps=20),
+        (-3.6, 8.4),
+    ]
+    tbp = TraceBuilder("a26p", "PLAN/A26")
+    tbp.add("counter-outer", "millwork_outline", _pts_r(outer_pts), closed=True, thickness_in=24.0, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Control Counter Keyhole Outer Counter Perimeter")
+    tbp.add("counter-inner", "millwork_outline", _pts_r(inner_pts), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Control Counter Inner Edge & Staff Workspace")
+    tbp.add("wp-x", "working_point", [[0.0, 0.0]], ingetrazo_layer="L-ANNO-WP", notes="Control Counter WP X", label="WPX")
+
+    tbs = TraceBuilder("a26s", "8_9_10/A26")
+    tbs.add("counter-elev-body", "millwork_outline", rect_poly(-7.5, 0.0, 7.5, 3.0), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Control Counter Oak-Batten Body Elevation (3'-0\" high)")
+    tbs.add("counter-rail", "millwork_outline", rect_poly(-7.5, 3.0, 7.5, 4.0), closed=True, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-CASEWORK", notes="Bronze Pipe Railings above Control Counter")
+    tbs.wall_poly("counter-slab", rect_poly(-8.5, -0.8, 8.5, 0.0), "Lobby Concrete Floor Slab below Counter", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
+
+    record["primitives"] = tbp.items + tbs.items
+
+
+def build_22_a22(record: dict[str, Any]) -> None:
+    """Trace Stairs No. 1 & 2 Sections and Counter Cheek Detail (22-a22)."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "STAIR1_SECT/A22":
+            det["origin_px"] = [350.0, 24.0]
+            det["px_per_ft_x"] = 6.77
+            det["px_per_ft_y"] = 6.77
+            det["status"] = "traced"
+        elif did == "STAIR2_SECT/A22":
+            det["origin_px"] = [195.0, 408.0]
+            det["px_per_ft_x"] = 6.77
+            det["px_per_ft_y"] = 6.77
+            det["status"] = "traced"
+        elif did == "3/A22":
+            det["origin_px"] = [965.0, 295.0]
+            det["px_per_ft_x"] = 40.5
+            det["px_per_ft_y"] = 40.5
+            det["status"] = "traced"
+
+    items: list[dict[str, Any]] = []
+    for did, pre in (("STAIR1_SECT/A22", "a22s1"), ("STAIR2_SECT/A22", "a22s2")):
+        tb = TraceBuilder(pre, did)
+        for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3")):
+            tb.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-14.0, z), (12.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"{did} {lbl}")
+        tb.wall_poly("wall-w", rect_poly(-11.5, -29.5, -10.5, 3.0), f"{did} West Cheek Concrete Wall", mat=MAT_CONC, thick_in=12.0)
+        tb.wall_poly("wall-e", rect_poly(9.0, -29.5, 10.0, 3.0), f"{did} East Cheek Concrete Wall", mat=MAT_CONC, thick_in=12.0)
+        tb.add("flight-l3-l2", "stair_flight", _pts_r([(8.5, 0.0), (-9.5, -7.2), (-9.5, -8.2), (8.5, -14.0)]), closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes=f"{did} Upper Switchback Flights L3->L2")
+        tb.add("flight-l2-l1", "stair_flight", _pts_r([(8.5, -14.0), (-9.5, -21.2), (-9.5, -22.2), (8.5, -28.5)]), closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes=f"{did} Lower Switchback Flights L2->L1")
+        items.extend(tb.items)
+
+    tb3 = TraceBuilder("a22d3", "3/A22")
+    tb3.wall_poly("cheek-wall", rect_poly(-0.5, -1.6, 0.5, 1.5), "Concrete Stair Cheek Wall & Wood Rail Cap", mat=MAT_CONC, thick_in=12.0)
+    tb3.add("counter-shelf", "millwork_outline", rect_poly(-1.8, 0.4, 1.4, 0.9), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Stair Cheek Counter Trim")
+    items.extend(tb3.items)
+    record["primitives"] = items
+
+
+def build_23_a23(record: dict[str, Any]) -> None:
+    """Trace Service Core Stair #4 Elevation & Elevator Hoistway Pit Section (23-a23)."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "STAIR4/A23":
+            det["origin_px"] = [415.0, 255.0]
+            det["px_per_ft_x"] = 6.75
+            det["px_per_ft_y"] = 6.75
+            det["status"] = "traced"
+        elif did == "ELEVATOR/A23":
+            det["origin_px"] = [775.0, 480.0]
+            det["px_per_ft_x"] = 6.75
+            det["px_per_ft_y"] = 6.75
+            det["status"] = "traced"
+
+    tb4 = TraceBuilder("a23s4", "STAIR4/A23")
+    for z, lbl in ((-28.5, "L1"), (-14.0, "L2"), (0.0, "L3"), (14.0, "Roof")):
+        tb4.add(f"dat-{lbl.lower()}", "datum_line", _pts_r([(-10.0, z), (10.0, z)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Stair 4 {lbl}")
+    tb4.wall_poly("core-w", rect_poly(-8.5, -29.5, -7.6, 15.0), "Service Core Concrete Wall West", mat=MAT_CONC, thick_in=11.0)
+    tb4.wall_poly("core-e", rect_poly(7.6, -29.5, 8.5, 15.0), "Service Core Concrete Wall East", mat=MAT_CONC, thick_in=11.0)
+    tb4.add("s4-flights", "stair_flight", _pts_r([(-7.0, 0.0), (7.0, -7.0), (-7.0, -14.0), (7.0, -21.0), (-7.0, -28.5)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Stair #4 Multi-Level Switchback Flights")
+
+    tbe = TraceBuilder("a23el", "ELEVATOR/A23")
+    tbe.wall_poly("shaft-w", rect_poly(-4.0, -19.0, -3.1, 28.0), "Elevator Concrete Hoistway Wall West", mat=MAT_CONC, thick_in=11.0)
+    tbe.wall_poly("shaft-e", rect_poly(3.1, -19.0, 4.0, 28.0), "Elevator Concrete Hoistway Wall East", mat=MAT_CONC, thick_in=11.0)
+    tbe.wall_poly("pit-slab", rect_poly(-4.5, -20.5, 4.5, -19.0), "Elevator Deep Sump Pit Slab", mat=MAT_CONC, kind="structural_slab", thick_in=18.0)
+
+    record["primitives"] = tb4.items + tbe.items
+
+
+def build_28_a27(record: dict[str, Any]) -> None:
+    """Trace South Entry Canopy Sinuous Wood-Slat RCP, Column Post, and Wall Junction (28-a27)."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "CANOPY_RCP/A27":
+            det["origin_px"] = [122.0, 665.0]
+            det["px_per_ft_x"] = 8.1
+            det["px_per_ft_y"] = 8.06
+            det["status"] = "traced"
+        elif did == "CANOPY_SILL_COL/A27":
+            det["origin_px"] = [200.0, 365.0]
+            det["px_per_ft_x"] = 40.5
+            det["px_per_ft_y"] = 40.5
+            det["status"] = "traced"
+        elif did == "PERGOLA_POST/A27":
+            det["origin_px"] = [442.0, 610.0]
+            det["px_per_ft_x"] = 81.0
+            det["px_per_ft_y"] = 81.0
+            det["status"] = "traced"
+
+    # CANOPY_RCP/A27: 17'-0" wide x 16'-6" deep anchored on SW corner (0,0) matching B1/S18
+    tbr = TraceBuilder("a27rcp", "CANOPY_RCP/A27")
+    tbr.wall_poly("canopy-frame", rect_poly(0.0, 0.0, 17.0, 16.5), "17'-0\" x 16'-6\" Canopy Perimeter Steel Fascia Frame", mat=MAT_STEEL, kind="structural_member", thick_in=10.0)
+    # Iconic Aalto sinuous wave curve separating cement plaster ceiling from wood slats
+    wave_pts = [[_r(6.4 + 2.5 * math.sin(i / 14.0 * 1.45 * math.pi)), _r(16.5 * i / 14.0)] for i in range(15)]
+    tbr.add("sinuous-wave-edge", "millwork_outline", wave_pts, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CLNG-CANOPY", notes="Sinuous Aalto Wave Profile of Wood Slats / Cement Plaster")
+    for k, sy in enumerate((2.0, 5.5, 9.5, 13.5), start=1):
+        tbr.add(f"slat-joist-{k}", "structural_member", _pts_r([(0.5, sy), (16.5, sy)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-CANOPY", notes=f"Canopy 1-1/2\"x5\" Wood Slat Run #{k}")
+
+    # CANOPY_SILL_COL/A27: Canopy Wall Junction @ South Brick Wall (5)
+    tbs = TraceBuilder("a27junc", "CANOPY_SILL_COL/A27")
+    tbs.wall_poly("brick-wall-junc", rect_poly(-0.5, -2.5, 0.5, 1.5), "South Lobby Brick Wall Junction @ Canopy", mat=MAT_BRICK, thick_in=12.0)
+    tbs.wall_poly("canopy-roof-tie", rect_poly(-3.5, -0.4, -0.5, 0.4), "Canopy Steel Channel & Copper Flashing Tie-in", mat=MAT_STEEL, thick_in=9.0)
+
+    # PERGOLA_POST/A27: Cruciform Timber-Clad 5" Pipe Column Plan Section (origin=column center)
+    tbp = TraceBuilder("a27post", "PERGOLA_POST/A27")
+    tbp.add("steel-pipe-core", "column_round", circle_poly(0.0, 0.0, 0.21, n=14), closed=True, thickness_in=5.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-COL", notes="5\" Ø Steel Pipe Column Core")
+    tbp.add("cruciform-ns", "millwork_outline", rect_poly(-0.18, -0.58, 0.18, 0.58), closed=True, fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CASEWORK", notes="Cruciform Sculpted Cedar Cladding N-S Fin")
+    tbp.add("cruciform-ew", "millwork_outline", rect_poly(-0.58, -0.18, 0.58, 0.18), closed=True, fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CASEWORK", notes="Cruciform Sculpted Cedar Cladding E-W Fin")
+
+    record["primitives"] = tbr.items + tbs.items + tbp.items
+
+
+def build_37_s6(record: dict[str, Any]) -> None:
+    """Trace Belled Caisson (C/S6), Elevator Pit (E/S6) & Retaining Wall (RET_WALL/S6)."""
+    for det in record["details"]:
+        did = det["detail_id"]
+        if did == "C/S6":
+            det["origin_px"] = [855.0, 80.0]
+            det["px_per_ft_x"] = 20.25
+            det["px_per_ft_y"] = 20.25
+            det["status"] = "traced"
+        elif did == "E/S6":
+            det["origin_px"] = [383.0, 286.0]
+            det["px_per_ft_x"] = 6.75
+            det["px_per_ft_y"] = 6.75
+            det["status"] = "traced"
+        elif did == "RET_WALL/S6":
+            det["origin_px"] = [342.0, 582.0]
+            det["px_per_ft_x"] = 13.5
+            det["px_per_ft_y"] = 11.8
+            det["status"] = "traced"
+
+    tbc = TraceBuilder("s6c", "C/S6")
+    tbc.wall_poly("caisson-shaft", rect_poly(-0.9, -4.0, 0.9, 1.5), "Drilled Concrete Caisson Shaft & Reinforcing Cage", mat=MAT_CONC, thick_in=22.0)
+    tbc.wall_poly("caisson-bell", _pts_r([(-0.9, -4.0), (0.9, -4.0), (2.2, -5.5), (-2.2, -5.5)]), "30° Belled Caisson Base", mat=MAT_CONC, thick_in=24.0)
+
+    tbe = TraceBuilder("s6e", "E/S6")
+    tbe.wall_poly("pit-w", rect_poly(-4.2, -5.0, -3.2, 5.0), "Elevator Pit Concrete Wall", mat=MAT_CONC, thick_in=12.0)
+    tbe.wall_poly("pit-e", rect_poly(3.2, -5.0, 4.2, 5.0), "Elevator Pit Concrete Wall", mat=MAT_CONC, thick_in=12.0)
+    tbe.wall_poly("pit-s", rect_poly(-4.2, -5.0, 4.2, -4.0), "Elevator Pit South Wall", mat=MAT_CONC, thick_in=12.0)
+    tbe.wall_poly("pit-n", rect_poly(-4.2, 4.0, 4.2, 5.0), "Elevator Pit North Wall", mat=MAT_CONC, thick_in=12.0)
+
+    tbr = TraceBuilder("s6ret", "RET_WALL/S6")
+    tbr.wall_poly("ret-stem", rect_poly(-0.6, -7.5, 0.6, 8.0), "Cantilever Concrete Retaining Wall Stem (12\"-16\")", mat=MAT_CONC, thick_in=14.0)
+    tbr.wall_poly("ret-foot", rect_poly(-3.5, -9.2, 2.8, -7.5), "Cantilever Retaining Wall Toe & Heel Footing", mat=MAT_CONC, thick_in=20.0)
+
+    record["primitives"] = tbc.items + tbe.items + tbr.items
+
+
 SHEET_BUILDERS: dict[str, Any] = {
     "07-a7": build_07_a7_details,
     "11-a11": build_11_a11,
@@ -967,9 +1161,14 @@ SHEET_BUILDERS: dict[str, Any] = {
     "13-a13": build_13_a13,
     "17-a17": build_17_a17,
     "18-a18": build_18_a18,
+    "22-a22": build_22_a22,
+    "23-a23": build_23_a23,
+    "27-a26": build_27_a26,
+    "28-a27": build_28_a27,
     "29-f1": build_29_f1,
     "30-f2": build_30_f2,
     "31-f3": build_31_f3,
+    "37-s6": build_37_s6,
     "47-s16": build_47_s16,
 }
 

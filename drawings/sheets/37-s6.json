@@ -13,7 +13,12 @@
       "callout_number": "A/S6",
       "title": "Typical Spread Footing Details & Schedule (F1-F22)",
       "view_type": "schedule",
-      "bbox_px": [52, 0, 560, 195],
+      "bbox_px": [
+        52,
+        0,
+        560,
+        195
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -25,7 +30,10 @@
         "plane": "vertical_detail",
         "subject": "Type I & II Uphill Spread Footing Pads & Reinforcement Table F1-F22"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "35-s4:PLAN/S4"],
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     },
     {
@@ -33,7 +41,12 @@
       "callout_number": "B/S6",
       "title": "Typical Continuous Wall Footing Details & Schedule",
       "view_type": "schedule",
-      "bbox_px": [562, 0, 742, 195],
+      "bbox_px": [
+        562,
+        0,
+        742,
+        195
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -45,7 +58,9 @@
         "plane": "vertical_detail",
         "subject": "Strip Footings Under Bearing & Grade Walls"
       },
-      "parent_refs": ["33-s2:PLAN/S2"],
+      "parent_refs": [
+        "33-s2:PLAN/S2"
+      ],
       "status": "segmented"
     },
     {
@@ -53,27 +68,61 @@
       "callout_number": "C/S6",
       "title": "Typical Belled Drilled Caisson Details (Caisson @ Grade Beam, Slab & Wall Above)",
       "view_type": "detail_section",
-      "bbox_px": [744, 0, 1066, 195],
+      "bbox_px": [
+        744,
+        0,
+        1066,
+        195
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
       "px_per_ft_y": 20.25,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        855.0,
+        80.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
         "subject": "30-60 Degree Belled Shaft Bases Seated on Oregon Basalt Strata"
       },
-      "parent_refs": ["33-s2:PLAN/S2"],
-      "status": "segmented"
+      "parent_refs": [
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          84.0,
+          -28.8
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Typical Belled Drilled Caisson Detail C/S6 @ North Perimeter Line"
+      }
     },
     {
       "detail_id": "D/S6",
       "callout_number": "D/S6",
       "title": "Typical Grade Beam & Deep Step Elevation Details",
       "view_type": "detail_section",
-      "bbox_px": [52, 204, 268, 355],
+      "bbox_px": [
+        52,
+        204,
+        268,
+        355
+      ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 13.5,
@@ -85,7 +134,10 @@
         "plane": "vertical_detail",
         "subject": "Haunched Reinforced Concrete Grade Beams Spanning Between Caissons"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "35-s4:PLAN/S4"],
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     },
     {
@@ -93,27 +145,62 @@
       "callout_number": "E/S6",
       "title": "Elevator Pit Plan & Waterproof Sump Section",
       "view_type": "detail_section",
-      "bbox_px": [270, 204, 465, 355],
+      "bbox_px": [
+        270,
+        204,
+        465,
+        355
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
       "px_per_ft_y": 6.75,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        383.0,
+        286.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
         "subject": "Monolithic Hydraulic Elevator Pit Base Slab & Keyed Walls"
       },
-      "parent_refs": ["23-a23:ELEVATOR/A23", "33-s2:PLAN/S2"],
-      "status": "segmented"
+      "parent_refs": [
+        "23-a23:ELEVATOR/A23",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -84.0,
+          -3.8,
+          -28.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Elevator Pit Plan & Waterproof Sump E/S6 @ Hoistway Base"
+      }
     },
     {
       "detail_id": "F/S6",
       "callout_number": "F/S6",
       "title": "Typical Ground Level Slab-on-Grade, Structural Slab & Drain Details",
       "view_type": "detail_section",
-      "bbox_px": [468, 204, 1066, 385],
+      "bbox_px": [
+        468,
+        204,
+        1066,
+        385
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -125,7 +212,9 @@
         "plane": "vertical_detail",
         "subject": "5\"/6\" Slab-on-Grade over Crushed Rock & Vapor Barrier vs Suspended Slab"
       },
-      "parent_refs": ["33-s2:PLAN/S2"],
+      "parent_refs": [
+        "33-s2:PLAN/S2"
+      ],
       "status": "segmented"
     },
     {
@@ -133,27 +222,62 @@
       "callout_number": "G/H",
       "title": "Cantilever Retaining Wall Sections, Stepped Footings & Weep Drains",
       "view_type": "detail_section",
-      "bbox_px": [52, 364, 542, 698],
+      "bbox_px": [
+        52,
+        364,
+        542,
+        698
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 20.25,
-      "px_per_ft_y": 20.25,
+      "px_per_ft_x": 13.5,
+      "px_per_ft_y": 11.8,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        342.0,
+        582.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
         "subject": "5-Sided Level 1 Core Cantilever Retaining Wall & Stepped Footings"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "49-s18"],
-      "status": "segmented"
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "49-s18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          12.0,
+          83.0,
+          -21.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Cantilever Retaining Wall Section @ North L1 Foundation"
+      }
     },
     {
       "detail_id": "SLAB_SCHED/S6",
       "callout_number": "J/K",
       "title": "One-Way Slab & Column Strip Reinforcing Schedules & Diagrams",
       "view_type": "schedule",
-      "bbox_px": [546, 392, 1066, 698],
+      "bbox_px": [
+        546,
+        392,
+        1066,
+        698
+      ],
       "scale_label": "N.T.S.",
       "scale_ratio": null,
       "px_per_ft_x": null,
@@ -165,11 +289,255 @@
         "plane": "sheet",
         "subject": "150 PSF Structural Concrete Floor Slab Rebar Bar Marks by Clear Span"
       },
-      "parent_refs": ["34-s3:PLAN/S3", "35-s4:PLAN/S4"],
+      "parent_refs": [
+        "34-s3:PLAN/S3",
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "s6c-001-caisson-shaft",
+      "detail_id": "C/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.9,
+          -4.0
+        ],
+        [
+          0.9,
+          -4.0
+        ],
+        [
+          0.9,
+          1.5
+        ],
+        [
+          -0.9,
+          1.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Drilled Concrete Caisson Shaft & Reinforcing Cage",
+      "label": null
+    },
+    {
+      "id": "s6c-002-caisson-bell",
+      "detail_id": "C/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.9,
+          -4.0
+        ],
+        [
+          0.9,
+          -4.0
+        ],
+        [
+          2.2,
+          -5.5
+        ],
+        [
+          -2.2,
+          -5.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 24.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "30\u00b0 Belled Caisson Base",
+      "label": null
+    },
+    {
+      "id": "s6e-001-pit-w",
+      "detail_id": "E/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.2,
+          -5.0
+        ],
+        [
+          -3.2,
+          -5.0
+        ],
+        [
+          -3.2,
+          5.0
+        ],
+        [
+          -4.2,
+          5.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Pit Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s6e-002-pit-e",
+      "detail_id": "E/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          3.2,
+          -5.0
+        ],
+        [
+          4.2,
+          -5.0
+        ],
+        [
+          4.2,
+          5.0
+        ],
+        [
+          3.2,
+          5.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Pit Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s6e-003-pit-s",
+      "detail_id": "E/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.2,
+          -5.0
+        ],
+        [
+          4.2,
+          -5.0
+        ],
+        [
+          4.2,
+          -4.0
+        ],
+        [
+          -4.2,
+          -4.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Pit South Wall",
+      "label": null
+    },
+    {
+      "id": "s6e-004-pit-n",
+      "detail_id": "E/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.2,
+          4.0
+        ],
+        [
+          4.2,
+          4.0
+        ],
+        [
+          4.2,
+          5.0
+        ],
+        [
+          -4.2,
+          5.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Pit North Wall",
+      "label": null
+    },
+    {
+      "id": "s6ret-001-ret-stem",
+      "detail_id": "RET_WALL/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.6,
+          -7.5
+        ],
+        [
+          0.6,
+          -7.5
+        ],
+        [
+          0.6,
+          8.0
+        ],
+        [
+          -0.6,
+          8.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Cantilever Concrete Retaining Wall Stem (12\"-16\")",
+      "label": null
+    },
+    {
+      "id": "s6ret-002-ret-foot",
+      "detail_id": "RET_WALL/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -3.5,
+          -9.2
+        ],
+        [
+          2.8,
+          -9.2
+        ],
+        [
+          2.8,
+          -7.5
+        ],
+        [
+          -3.5,
+          -7.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 20.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Cantilever Retaining Wall Toe & Heel Footing",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-S6-CAISSON-001",
@@ -186,7 +554,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["33-s2:PLAN/S2", "32-s1:GENERAL_NOTES/S1"]
+      "cross_refs": [
+        "33-s2:PLAN/S2",
+        "32-s1:GENERAL_NOTES/S1"
+      ]
     },
     {
       "fact_id": "F-S6-FTG-001",
@@ -203,7 +574,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["35-s4:PLAN/S4"]
+      "cross_refs": [
+        "35-s4:PLAN/S4"
+      ]
     },
     {
       "fact_id": "F-S6-RET-001",
@@ -220,7 +593,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["33-s2:PLAN/S2", "13-a13:WATERPROOF_DET/A13"]
+      "cross_refs": [
+        "33-s2:PLAN/S2",
+        "13-a13:WATERPROOF_DET/A13"
+      ]
     },
     {
       "fact_id": "F-S6-SLAB-001",
@@ -237,7 +613,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "stone_oregon_basalt",
       "model_binding": null,
-      "cross_refs": ["33-s2:PLAN/S2"]
+      "cross_refs": [
+        "33-s2:PLAN/S2"
+      ]
     },
     {
       "fact_id": "F-S6-SCHED-001",
@@ -254,7 +632,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["34-s3:PLAN/S3", "35-s4:PLAN/S4"]
+      "cross_refs": [
+        "34-s3:PLAN/S3",
+        "35-s4:PLAN/S4"
+      ]
     }
   ],
   "notes": "Foundation Details (37-s6) covering F1-F22 Spread Footings, C/S6 Belled Caissons, Grade Beams, Elevator Pit, Retaining Walls, and One-Way Slab Schedules."
