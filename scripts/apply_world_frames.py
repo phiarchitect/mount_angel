@@ -52,6 +52,27 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
     x_can_sw = -17.5
 
     specs: dict[tuple[str, str], dict[str, Any]] = {
+        ("31-f3", "PLAN/F3"): {
+            "origin_ft": [0.0, 0.0, -28.1],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -8.2, "flip": False},
+            "placement_note": "Level 1 Add-Alternate Stack Layout Plan F3 anchored on WP #3 @ Z = -28'-1\"",
+        },
+        ("29-f1", "PLAN/F1"): {
+            "origin_ft": [0.0, 0.0, -13.6],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": -3.8, "flip": False},
+            "placement_note": "Level 2 Three-Ring Radial Stack Layout Plan F1 anchored on WP #3 @ Z = -13'-7\"",
+        },
+        ("30-f2", "PLAN/F2"): {
+            "origin_ft": [0.0, 0.0, 0.55],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 1.1, "flip": False},
+            "placement_note": "Level 3 20-Range Reading Room Stack Layout Plan F2 anchored on WP #3 @ Z = +0'-7\"",
+        },
         ("02-a2", "PLAN/A2"): {
             "origin_ft": [0.0, 0.0, -29.0],
             "u_axis": [1.0, 0.0, 0.0],

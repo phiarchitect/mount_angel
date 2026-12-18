@@ -1599,41 +1599,85 @@ def build_45_s14(record: dict[str, Any]) -> None:
 
 
 def build_02_a2(record: dict[str, Any]) -> None:
-    """Calibrate Site Plan 02-a2 at 1/16\"=1'-0\" (1.689x1.676 px/ft) aligned to Level 3 & Level 1 plans."""
+    """Calibrate Site Plan 02-a2 at 1/16\"=1'-0\" (1.680x1.668 px/ft, rot=-0.2°) honoring user redline."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A2":
             det["scale_label"] = '1/16" = 1\'-0"'
             det["scale_ratio"] = 192.0
-            det["px_per_ft_x"] = 1.689
-            det["px_per_ft_y"] = 1.676
+            det["px_per_ft_x"] = 1.680
+            det["px_per_ft_y"] = 1.668
             det["scale_source"] = "calibrated"
-            det["origin_px"] = [555.1, 400.7]
-            det["rot_deg"] = 0.0
+            det["origin_px"] = [553.2, 398.6]
+            det["rot_deg"] = -0.2
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A2", 1.689, 1.676)
+    _reconcile_measured_facts(record, "PLAN/A2", 1.680, 1.668)
     record["notes"] = (
-        "Site Plan calibrated at 1/16\" = 1'-0\" (1.689 x 1.676 px/ft, origin WP #3 @ [555.1, 400.7]) "
-        "matching accurate Level 3 & Level 1 building footprints."
+        "Site Plan calibrated at 1/16\" = 1'-0\" (1.680 x 1.668 px/ft, rot=-0.2°, origin WP #3 @ [553.2, 398.6]) "
+        "matching the basement wall redline and canonical Level 1 & Level 3 footprints."
     )
 
     tb = TraceBuilder("a2", "PLAN/A2")
+    V = VERTICAL_STACK
+    # Canonical Level 1 stepped-back north basement perimeter (aligned directly to site plan dark ink & redline)
+    l1_north = get_north_perimeter_with_pockets_ft(level=1)
+    # Build smooth Level 1 basement footprint matching the inked basement outline on 02-a2
+    l1_basement_pts = [
+        *l1_north,
+        G.PT_LOUNGE_JUNC,
+        (V["x_lounge_e"], V["y_grid5_wall"]),
+        (V["x_aud_e"], V["y_grid5_wall"]),
+        (V["x_aud_e"], V["y_grid1_wall"]),
+        (19.17, V["y_grid1_wall"]),
+        (17.5, V["y_grid2_wall"]),
+        (V["x_south_step"], V["y_grid2_wall"]),
+        (V["x_south_step"], V["y_grid3_wall"]),
+        (V["x_west_wing"], V["y_grid3_wall"]),
+        (V["x_west_wing"], 0.0),
+        G.PT_A_INNER_JUNC,
+    ]
     tb.wall_poly(
-        "l3-envelope",
-        _pts_r(get_level3_envelope_ft()),
-        "Canonical Level 3 overhang footprint aligned at 1/16\" = 1'-0\"",
-        mat=MAT_BRICK,
+        "l1-basement-footprint",
+        _pts_r(l1_basement_pts),
+        "Level 1 basement & concrete retaining perimeter matching 02-a2 dark ink & user redline",
+        mat=MAT_CONC,
         kind="structural_wall",
-        thick_in=12.0,
+        thick_in=14.0,
+    )
+    # Outer Level 3 overhang envelope for vertical stacking reference
+    tb.add(
+        "l3-overhang-outline",
+        "overhead_line",
+        _pts_r([*get_level3_envelope_ft(), get_level3_envelope_ft()[0]]),
+        fabrica_material_id=MAT_BRICK,
+        ingetrazo_layer="L-SITE-OVHD",
+        notes="Level 3 brick overhang perimeter above stepped-back basement wall",
+    )
+    # South Entry Canopy pad & pergola plaza (17'-0" x 16'-6")
+    y_can_n = V["y_grid2_wall"]
+    y_can_s = y_can_n - 16.5
+    tb.add(
+        "entry-canopy-pad",
+        "structural_wall",
+        rect_poly(-17.5, y_can_s, -0.5, y_can_n),
+        closed=True,
+        fabrica_material_id=MAT_CONC,
+        ingetrazo_layer="L-SITE-HARDSCAPE",
+        notes="South Entry Canopy 17'-0\" x 16'-6\" plaza footprint",
+    )
+    # Existing campus approach road / property context lines visible in PLAN/A2
+    tb.add(
+        "site-road-north",
+        "datum_line",
+        _pts_r([(-190.0, 48.0), (-95.0, 92.0), (-20.0, 122.0), (55.0, 118.0), (140.0, 95.0), (225.0, 60.0)]),
+        ingetrazo_layer="L-SITE-ROAD",
+        notes="Existing hilltop service drive & north perimeter road",
     )
     tb.add(
-        "l1-basement-north",
-        "structural_wall",
-        _pts_r(get_north_perimeter_with_pockets_ft(level=1)),
-        closed=False,
-        thickness_in=14.0,
-        fabrica_material_id=MAT_CONC,
-        ingetrazo_layer="L-WALL-CONC",
-        notes="Stepped-back Level 1 / basement concrete retaining perimeter (aligned to redline)",
+        "site-walk-south",
+        "datum_line",
+        _pts_r([(-145.0, -72.0), (140.0, -72.0)]),
+        ingetrazo_layer="L-SITE-HARDSCAPE",
+        notes="South entry concrete approach sidewalk along Grid 1/South Plaza",
     )
     tb.add(
         "wp3",
@@ -1643,7 +1687,7 @@ def build_02_a2(record: dict[str, Any]) -> None:
         notes="WP #3 Origin on Grid 6",
         label="WP3",
     )
-    for letter, wp_pt in (("B", G.WP5), ("C", G.WP6), ("D", G.WP8)):
+    for letter, wp_pt in (("A", G.WP4), ("B", G.WP5), ("C", G.WP6), ("D", G.WP8), ("E", G.WP10)):
         tb.add(
             f"ray-{letter.lower()}",
             "regulating_ray",

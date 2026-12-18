@@ -4,9 +4,9 @@
     <rect id="bbox-PLAN/A2" x="222" y="175" width="844" height="365" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="2" />
     <rect x="222" y="157" width="171" height="18" fill="#16a34a" fill-opacity="0.9" rx="3" />
     <text x="228" y="170" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">PLAN/A2 · 1/16" = 1'-0"</text>
-    <circle cx="555.1" cy="400.7" r="4" fill="#f59e0b" />
-    <line x1="545.1" y1="400.7" x2="565.1" y2="400.7" stroke="#f59e0b" stroke-width="1.5" />
-    <line x1="555.1" y1="390.7" x2="555.1" y2="410.7" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="553.2" cy="398.6" r="4" fill="#f59e0b" />
+    <line x1="543.2" y1="398.6" x2="563.2" y2="398.6" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="553.2" y1="388.6" x2="553.2" y2="408.6" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-5/A2" x="52" y="0" width="243" height="182" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="52" y="0" width="143" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="58" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">5/A2 · 1/4" = 1'-0"</text>
@@ -36,22 +36,31 @@
     <text x="758" y="535" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">NOTES/A2 · N.T.S.</text>
   </g>
   <g id="semantic-primitives">
-    <polygon id="a2-001-l3-envelope" points="404.7,377.6 443.7,308.4 444.3,307.4 448.9,311.2 457.9,301.5 454.0,297.4 455.0,296.8 522.7,255.4 523.8,254.7 525.1,260.3 538.2,258.2 537.7,253.0 538.9,252.9 618.3,251.0 619.6,251.0 617.3,256.3 630.7,259.7 633.3,254.8 634.5,255.1 717.8,276.7 643.2,339.4 643.2,415.5 660.5,415.5 660.5,502.9 587.5,502.9 584.7,487.3 401.1,487.3 401.1,449.3 336.5,449.3 336.5,400.7 418.6,400.7 418.6,380.4" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.00" stroke-opacity="0.92" />
-    <polyline id="a2-002-l1-basement-north" points="417.2,375.3 451.4,314.8 461.7,303.8 524.7,264.1 539.8,261.7 614.6,259.7 629.9,263.6 702.6,282.4" fill="none" fill-opacity="0" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <g id="a2-003-wp3">
-      <circle cx="555.1" cy="400.7" r="5.0" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="1.60" />
-      <line x1="546.1" y1="400.7" x2="564.1" y2="400.7" stroke="#b45309" stroke-width="1.40" />
-      <line x1="555.1" y1="391.7" x2="555.1" y2="409.7" stroke="#b45309" stroke-width="1.40" />
-      <text x="567.1" y="397.7" fill="#78350f" font-family="monospace" font-size="9.5" font-weight="700">WP3</text>
+    <polygon id="a2-001-l1-basement-footprint" points="416.2,372.9 450.3,312.7 460.7,301.8 523.4,262.6 538.5,260.2 612.9,258.5 628.1,262.5 700.3,281.4 641.1,337.9 640.8,411.9 658.0,412.0 657.7,500.7 585.0,500.5 582.3,484.9 399.7,484.2 399.9,449.3 335.6,449.1 335.8,397.8 417.5,377.9" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a2-002-l3-overhang-outline" points="403.7,375.0 442.7,306.4 443.3,305.3 447.9,309.1 456.9,299.6 453.0,295.5 454.0,294.8 521.5,253.9 522.6,253.2 523.8,258.8 536.9,256.7 536.4,251.5 537.6,251.5 616.6,249.9 617.9,249.9 615.6,255.1 628.9,258.6 631.5,253.7 632.7,254.0 715.5,275.7 641.1,337.9 640.8,413.6 658.0,413.7 657.7,500.7 585.0,500.5 582.3,484.9 399.7,484.2 399.9,446.4 335.6,446.2 335.8,397.8 417.4,398.1 417.5,377.9 403.7,375.0" fill="none" fill-opacity="0" stroke="#6366f1" stroke-width="1.15" stroke-opacity="0.92" stroke-dasharray="4,3" />
+    <polygon id="a2-003-entry-canopy-pad" points="523.4,512.2 552.0,512.3 552.1,484.8 523.5,484.7" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a2-004-site-road-north" points="234.3,317.4 394.1,244.6 520.3,195.0 646.3,202.1 789.0,241.0 931.5,299.8" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a2-005-site-walk-south" points="309.2,517.9 788.0,519.5" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <g id="a2-006-wp3">
+      <circle cx="553.2" cy="398.6" r="5.0" fill="#f59e0b" fill-opacity="0.25" stroke="#b45309" stroke-width="1.60" />
+      <line x1="544.2" y1="398.6" x2="562.2" y2="398.6" stroke="#b45309" stroke-width="1.40" />
+      <line x1="553.2" y1="389.6" x2="553.2" y2="407.6" stroke="#b45309" stroke-width="1.40" />
+      <text x="565.2" y="395.6" fill="#78350f" font-family="monospace" font-size="9.5" font-weight="700">WP3</text>
     </g>
-    <polyline id="a2-004-ray-b" points="555.1,400.7 447.7,301.3" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
-    <circle cx="555.1" cy="400.7" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
-    <text x="555.1" y="403.9" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">B</text>
-    <polyline id="a2-005-ray-c" points="555.1,400.7 530.2,250.8" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
-    <circle cx="555.1" cy="400.7" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
-    <text x="555.1" y="403.9" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">C</text>
-    <polyline id="a2-006-ray-d" points="555.1,400.7 627.0,250.8" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
-    <circle cx="555.1" cy="400.7" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
-    <text x="555.1" y="403.9" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">D</text>
+    <polyline id="a2-007-ray-a" points="553.2,398.6 403.7,375.0" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <circle cx="553.2" cy="398.6" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
+    <text x="553.2" y="401.8" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">A</text>
+    <polyline id="a2-008-ray-b" points="553.2,398.6 446.7,299.3" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <circle cx="553.2" cy="398.6" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
+    <text x="553.2" y="401.8" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">B</text>
+    <polyline id="a2-009-ray-c" points="553.2,398.6 528.9,249.4" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <circle cx="553.2" cy="398.6" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
+    <text x="553.2" y="401.8" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">C</text>
+    <polyline id="a2-010-ray-d" points="553.2,398.6 625.3,249.7" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <circle cx="553.2" cy="398.6" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
+    <text x="553.2" y="401.8" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">D</text>
+    <polyline id="a2-011-ray-e" points="553.2,398.6 715.5,275.7" fill="none" fill-opacity="0" stroke="#16a34a" stroke-width="1.30" stroke-opacity="0.92" stroke-dasharray="8,4" />
+    <circle cx="553.2" cy="398.6" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#16a34a" stroke-width="1.60" />
+    <text x="553.2" y="401.8" fill="#16a34a" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">E</text>
   </g>
 </svg>

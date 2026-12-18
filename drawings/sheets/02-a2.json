@@ -21,14 +21,14 @@
       ],
       "scale_label": "1/16\" = 1'-0\"",
       "scale_ratio": 192.0,
-      "px_per_ft_x": 1.689,
-      "px_per_ft_y": 1.676,
+      "px_per_ft_x": 1.68,
+      "px_per_ft_y": 1.668,
       "scale_source": "calibrated",
       "origin_px": [
-        555.1,
-        400.7
+        553.2,
+        398.6
       ],
-      "rot_deg": 0.0,
+      "rot_deg": -0.2,
       "anchor": {
         "plane": "XY",
         "origin_wp": "WP #3",
@@ -302,9 +302,99 @@
   ],
   "primitives": [
     {
-      "id": "a2-001-l3-envelope",
+      "id": "a2-001-l1-basement-footprint",
       "detail_id": "PLAN/A2",
       "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.629,
+          15.134
+        ],
+        [
+          -61.418,
+          51.271
+        ],
+        [
+          -55.284,
+          57.845
+        ],
+        [
+          -18.004,
+          81.479
+        ],
+        [
+          -9.041,
+          82.958
+        ],
+        [
+          35.236,
+          84.132
+        ],
+        [
+          44.279,
+          81.775
+        ],
+        [
+          87.321,
+          70.556
+        ],
+        [
+          52.167,
+          36.565
+        ],
+        [
+          52.167,
+          -7.8
+        ],
+        [
+          62.417,
+          -7.8
+        ],
+        [
+          62.417,
+          -61.0
+        ],
+        [
+          19.17,
+          -61.0
+        ],
+        [
+          17.5,
+          -51.667
+        ],
+        [
+          -91.167,
+          -51.667
+        ],
+        [
+          -91.167,
+          -30.7
+        ],
+        [
+          -129.417,
+          -30.7
+        ],
+        [
+          -129.417,
+          0.0
+        ],
+        [
+          -80.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 basement & concrete retaining perimeter matching 02-a2 dark ink & user redline",
+      "label": null
+    },
+    {
+      "id": "a2-002-l3-overhang-outline",
+      "detail_id": "PLAN/A2",
+      "kind": "overhead_line",
       "points_ft": [
         [
           -89.042,
@@ -433,64 +523,112 @@
         [
           -80.833,
           12.109
+        ],
+        [
+          -89.042,
+          13.812
         ]
       ],
-      "closed": true,
-      "thickness_in": 12.0,
+      "closed": false,
+      "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Canonical Level 3 overhang footprint aligned at 1/16\" = 1'-0\"",
+      "ingetrazo_layer": "L-SITE-OVHD",
+      "notes": "Level 3 brick overhang perimeter above stepped-back basement wall",
       "label": null
     },
     {
-      "id": "a2-002-l1-basement-north",
+      "id": "a2-003-entry-canopy-pad",
       "detail_id": "PLAN/A2",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -81.629,
-          15.134
+          -17.5,
+          -68.167
         ],
         [
-          -61.418,
-          51.271
+          -0.5,
+          -68.167
         ],
         [
-          -55.284,
-          57.845
+          -0.5,
+          -51.667
         ],
         [
-          -18.004,
-          81.479
-        ],
-        [
-          -9.041,
-          82.958
-        ],
-        [
-          35.236,
-          84.132
-        ],
-        [
-          44.279,
-          81.775
-        ],
-        [
-          87.321,
-          70.556
+          -17.5,
+          -51.667
         ]
       ],
-      "closed": false,
-      "thickness_in": 14.0,
+      "closed": true,
+      "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Stepped-back Level 1 / basement concrete retaining perimeter (aligned to redline)",
+      "ingetrazo_layer": "L-SITE-HARDSCAPE",
+      "notes": "South Entry Canopy 17'-0\" x 16'-6\" plaza footprint",
       "label": null
     },
     {
-      "id": "a2-003-wp3",
+      "id": "a2-004-site-road-north",
+      "detail_id": "PLAN/A2",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -190.0,
+          48.0
+        ],
+        [
+          -95.0,
+          92.0
+        ],
+        [
+          -20.0,
+          122.0
+        ],
+        [
+          55.0,
+          118.0
+        ],
+        [
+          140.0,
+          95.0
+        ],
+        [
+          225.0,
+          60.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-ROAD",
+      "notes": "Existing hilltop service drive & north perimeter road",
+      "label": null
+    },
+    {
+      "id": "a2-005-site-walk-south",
+      "detail_id": "PLAN/A2",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -145.0,
+          -72.0
+        ],
+        [
+          140.0,
+          -72.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-HARDSCAPE",
+      "notes": "South entry concrete approach sidewalk along Grid 1/South Plaza",
+      "label": null
+    },
+    {
+      "id": "a2-006-wp3",
       "detail_id": "PLAN/A2",
       "kind": "working_point",
       "points_ft": [
@@ -508,7 +646,29 @@
       "label": "WP3"
     },
     {
-      "id": "a2-004-ray-b",
+      "id": "a2-007-ray-a",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A from WP #3",
+      "label": "A"
+    },
+    {
+      "id": "a2-008-ray-b",
       "detail_id": "PLAN/A2",
       "kind": "regulating_ray",
       "points_ft": [
@@ -530,7 +690,7 @@
       "label": "B"
     },
     {
-      "id": "a2-005-ray-c",
+      "id": "a2-009-ray-c",
       "detail_id": "PLAN/A2",
       "kind": "regulating_ray",
       "points_ft": [
@@ -552,7 +712,7 @@
       "label": "C"
     },
     {
-      "id": "a2-006-ray-d",
+      "id": "a2-010-ray-d",
       "detail_id": "PLAN/A2",
       "kind": "regulating_ray",
       "points_ft": [
@@ -572,6 +732,28 @@
       "ingetrazo_layer": "L-ANNO-REGL",
       "notes": "Ray D from WP #3",
       "label": "D"
+    },
+    {
+      "id": "a2-011-ray-e",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray E from WP #3",
+      "label": "E"
     }
   ],
   "facts": [
@@ -585,9 +767,9 @@
       "nominal_value": 191.8333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 324.01,
-      "measured_ft": 191.8354,
-      "residual_in": 0.025,
+      "measured_px": 322.28,
+      "measured_ft": 191.8333,
+      "residual_in": 0.0,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
@@ -673,5 +855,5 @@
       ]
     }
   ],
-  "notes": "Site Plan calibrated at 1/16\" = 1'-0\" (1.689 x 1.676 px/ft, origin WP #3 @ [555.1, 400.7]) matching accurate Level 3 & Level 1 building footprints."
+  "notes": "Site Plan calibrated at 1/16\" = 1'-0\" (1.680 x 1.668 px/ft, rot=-0.2\u00b0, origin WP #3 @ [553.2, 398.6]) matching the basement wall redline and canonical Level 1 & Level 3 footprints."
 }
