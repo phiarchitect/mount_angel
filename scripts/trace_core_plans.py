@@ -40,6 +40,33 @@ MAT_GYPSUM = "clt_plywood_laminated"
 MAT_CASEWORK = "timber_douglas_fir"
 MAT_WOOD_STRUCT = "timber_douglas_fir"
 
+SCAN_CONICAL_SKYLIGHTS_FT: list[tuple[float, float]] = [
+    (-110.5, -26.5),
+    (-93.5, -26.5),
+    (-76.5, -12.5),
+    (-59.5, -12.5),
+    (-43.0, -12.5),
+    (-28.0, -12.5),
+    (-13.0, -14.2),
+    (3.5, -14.2),
+    (-76.5, -27.5),
+    (-59.5, -27.5),
+    (-13.0, -27.5),
+    (3.5, -27.5),
+    (-9.5, 6.0),
+    (4.5, 6.0),
+]
+
+SCAN_ROOF_OPENINGS_FT: list[tuple[float, float, float]] = [
+    (-53.0, 36.5, 4.0),
+    (-19.5, 62.5, 4.2),
+    (23.0, 68.5, 4.2),
+    (55.0, 48.0, 4.2),
+    (1.5, -3.5, 4.2),
+    (-64.5, -34.5, 4.0),
+    (44.0, -35.5, 4.2),
+]
+
 
 # Single canonical plumb geometry table anchored to double-scale 06-a6 + AaltoGeometry
 VERTICAL_STACK: dict[str, Any] = {
@@ -440,8 +467,8 @@ def _add_l3_overhead(tb: TraceBuilder, *, include_drum: bool = False) -> None:
         tb.add("ovhd-wood-drum-in", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_DESK_INNER, 10.0, 170.0, steps=32)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-OVHD", notes="Slatted Wood Drum Inner Ring R=11'-0\"")
         tb.add("ovhd-wood-drum-out", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_GALLERY_RAIL, 10.0, 170.0, steps=36)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-OVHD", notes="Slatted Wood Drum Outer Ring R=22'-0\"")
 
-    for idx, (cx, cy, r_ft) in enumerate(G.CONICAL_SKYLIGHTS, start=1):
-        tb.add(f"ovhd-oculus-{idx:02d}", "overhead_line", circle_poly(cx, cy, r_ft, n=16), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-CLNG-OVHD", notes=f"Overhead Conical Skylight Oculus #{idx} (R={r_ft:.2f}')")
+    for idx, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
+        tb.add(f"ovhd-oculus-{idx:02d}", "overhead_line", circle_poly(cx, cy, 2.0, n=16), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-CLNG-OVHD", notes=f"Overhead Conical Skylight Oculus #{idx} (R=2.00')")
 
 
 def _add_l2_overhead(tb: TraceBuilder) -> None:
@@ -1066,7 +1093,7 @@ def build_03_a3(record: dict[str, Any]) -> None:
     for det in record["details"]:
         did = det["detail_id"]
         if did == "PLAN/A3":
-            det["origin_px"] = [621.0, 420.0]
+            det["origin_px"] = [619.8, 420.8]
             det["px_per_ft_x"] = 3.362
             det["px_per_ft_y"] = 3.345
             det["rot_deg"] = 0.35
@@ -1210,12 +1237,12 @@ def _add_rcp_fan_columns(tb: TraceBuilder, *, col_r: float = 0.67) -> None:
 def build_10_a10(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A10":
-            det["origin_px"] = [595.0, 386.0]
+            det["origin_px"] = [596.2, 385.0]
             det["px_per_ft_x"] = 3.045
-            det["px_per_ft_y"] = 3.030
+            det["px_per_ft_y"] = 3.045
             det["rot_deg"] = 0.25
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A10", 3.045, 3.030)
+    _reconcile_measured_facts(record, "PLAN/A10", 3.045, 3.045)
 
     tb = TraceBuilder("a10", "PLAN/A10")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=108.0, include_all_wps=True, emit_wps=False)
@@ -1250,12 +1277,12 @@ def build_10_a10(record: dict[str, Any]) -> None:
 def build_09_a9(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A9":
-            det["origin_px"] = [619.0, 423.0]
+            det["origin_px"] = [620.2, 422.0]
             det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.350
+            det["px_per_ft_y"] = 3.365
             det["rot_deg"] = 0.25
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A9", 3.368, 3.350)
+    _reconcile_measured_facts(record, "PLAN/A9", 3.368, 3.365)
 
     tb = TraceBuilder("a9", "PLAN/A9")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-52.0, xmax=105.0, ymax=105.0, include_all_wps=True)
@@ -2075,10 +2102,10 @@ def build_07_a7(record: dict[str, Any]) -> None:
             det["bbox_px"] = [182, 116, 862, 635]
             det["origin_px"] = [622.6, 419.4]
             det["px_per_ft_x"] = 3.374
-            det["px_per_ft_y"] = 3.354
+            det["px_per_ft_y"] = 3.370
             det["rot_deg"] = 0.0
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A7", 3.374, 3.354)
+    _reconcile_measured_facts(record, "PLAN/A7", 3.374, 3.370)
 
     tb = TraceBuilder("a7", "PLAN/A7")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=100.0, include_all_wps=True)
@@ -2122,11 +2149,11 @@ def build_07_a7(record: dict[str, Any]) -> None:
         q1 = polar_pt(G.WP3A, G.R_SCOOP_CURB_TOE, ang)
         tb.add(f"scoop-mullion-{m_i+1:02d}", "curtain_glazing", _pts_r([q0, q1]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="Daylight Scoop Skylight Glazing Mullion")
 
-    # 14 Conical Dome Skylights & 3 Fan Roof Exhaust Fans
-    for s_i, (cx, cy, rad) in enumerate(G.CONICAL_SKYLIGHTS, start=1):
-        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, rad, n=16), closed=True, thickness_in=4.0, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes=f"Conical Dome Skylight #{s_i}")
-    for f_i, (fx, fy, rad) in enumerate(G.FAN_ROOF_EXHAUST_FANS, start=1):
-        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Fan Roof Exhaust Curb #{f_i}")
+    # 14 Conical Dome Skylights & 7 Roof Mechanical Openings (scan-verified)
+    for s_i, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
+        tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=16), closed=True, thickness_in=4.0, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes=f"Conical Dome Skylight #{s_i}")
+    for f_i, (fx, fy, rad) in enumerate(SCAN_ROOF_OPENINGS_FT, start=1):
+        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Mechanical Opening Curb #{f_i}")
 
     # Roof drainage valleys to scuppers & South Mechanical Vault penthouse parapet
     for ray_k, wp_out in (("b", G.WP5), ("c", G.WP6), ("d", G.WP8)):
@@ -2299,17 +2326,32 @@ def build_35_s4(record: dict[str, Any]) -> None:
     for slug, g0, g1 in grade_segs:
         tb.wall_poly(slug, thick_wall_poly(g0, g1, 1.0), f"Level 3 Grade / Perimeter Beam {slug}", mat=MAT_CONC, kind="structural_member", thick_in=12.0)
 
-    for jx in range(-124, -84, 8):
-        tb.wall_poly(f"joist-w-{abs(jx)}", thick_wall_poly((float(jx), 0.0), (float(jx), V["y_grid3_wall"]), 0.5), "Level 3 West Wing Concrete Slab Joist", mat=MAT_CONC, kind="structural_member", thick_in=6.0)
-    for jx in range(-84, 16, 8):
-        tb.wall_poly(f"joist-s-{abs(jx)}", thick_wall_poly((float(jx), 0.0), (float(jx), V["y_grid2_wall"]), 0.5), "Level 3 South Lobby Concrete Slab Joist", mat=MAT_CONC, kind="structural_member", thick_in=6.0)
+    # West Wing & South Wing concrete beams north of Grid 4 + South/Auditorium crawl-space caissons (scan-verified)
+    for jx in (-121.0, -113.0, -105.0, -97.0, -89.0):
+        tb.wall_poly(f"joist-w-{abs(int(jx))}", thick_wall_poly((jx, 0.0), (jx, V["y_grid3_wall"]), 0.65), "Level 3 West Wing Concrete Beam (8'-0\" O.C.)", mat=MAT_CONC, kind="structural_member", thick_in=8.0)
+
+    for jx in (-73.0, -64.5, -56.0, -47.5, -39.5, -32.0, -25.5):
+        top_pt = _line_intersect_2d((jx, -21.8), (jx, 30.0), G.PT_A, G.WELL_COLS_FT["Well_W_South"])
+        tb.wall_poly(f"joist-s-w-{abs(int(jx * 10))}", thick_wall_poly((jx, V["y_grid4_wall"]), top_pt, 0.65), "Level 3 South Lobby Concrete Beam (North of Grid 4)", mat=MAT_CONC, kind="structural_member", thick_in=8.0)
+
+    for jx, yt in ((-19.0, 8.0), (-12.0, 12.0), (-5.0, 14.0), (2.0, 14.0), (9.0, 12.0)):
+        tb.wall_poly(f"joist-s-c-{abs(int(jx))}", thick_wall_poly((jx, V["y_grid4_wall"]), (jx, yt), 0.65), "Level 3 Center/Entry Concrete Beam (North of Grid 4)", mat=MAT_CONC, kind="structural_member", thick_in=8.0)
+
+    for jx in (16.5, 24.5, 33.0, 41.5, 50.0, 58.0):
+        tb.wall_poly(f"joist-s-e-{int(jx * 10)}", thick_wall_poly((jx, V["y_grid4_wall"]), (jx, V["y_grid5_wall"]), 0.75), "Level 3 East Vault/Lounge Concrete Beam (Grid 4 to Grid 5)", mat=MAT_CONC, kind="structural_member", thick_in=9.0)
 
     for cname, pt in G.WELL_COLS_FT.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 Well Column {cname}")
     for cname, pt in G.PAIRED_COLS_FT.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.75, n=16), closed=True, thickness_in=18.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 Paired Column {cname}")
-    for idx, pt in enumerate(G.SOUTH_WING_COLS_FT, start=1):
-        tb.add(f"col-south-{idx}", "column_round", circle_poly(pt[0], pt[1], 0.68, n=14), closed=True, thickness_in=16.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 South Wing Column #{idx}")
+
+    s4_caissons: list[tuple[float, float]] = [
+        *[(float(cx), -36.5) for cx in (-78.0, -68.0, -58.0, -48.0, -38.0, -28.0, -18.0, -8.0, 2.0, 12.0)],
+        *[(float(cx), -51.7) for cx in (-78.0, -62.0, -48.0, -38.0, -28.0, -14.0, 0.0, 12.0)],
+        *[(float(cx), cy) for cx in (33.0, 44.0, 55.0) for cy in (-36.5, -51.0)],
+    ]
+    for idx, (cx, cy) in enumerate(s4_caissons, start=1):
+        tb.add(f"col-south-{idx:02d}", "column_round", circle_poly(cx, cy, 0.72, n=12), closed=True, thickness_in=17.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Level 3 South/Auditorium Caisson Pier #{idx}")
 
     record["primitives"] = tb.items
 
@@ -2445,17 +2487,10 @@ def build_36_s5(record: dict[str, Any]) -> None:
         top_pt = _line_intersect_2d((x_l, -10.5), (x_l, 50.0), well_nodes["E"], G.PT_E)
         tb.add(f"joist-lounge-{l_i:02d}", "structural_member", thick_wall_poly((x_l, -10.5), top_pt, 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="East Periodical Lounge N-S Roof Joist")
 
-    # Scan-verified circular hatched roof openings / mechanical curbs (7) & conical skylight steel curbs (14)
-    for f_i, (fx, fy, rad) in enumerate(
-        [(-53.0, 36.5, 4.0), (-19.5, 62.5, 4.2), (23.0, 68.5, 4.2), (55.0, 48.0, 4.2), (1.5, -3.5, 4.2), (-64.5, -34.5, 4.0), (44.0, -35.5, 4.2)],
-        start=1,
-    ):
+    for f_i, (fx, fy, rad) in enumerate(SCAN_ROOF_OPENINGS_FT, start=1):
         tb.add(f"roof-opening-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Mechanical / Hatched Circular Opening Curb #{f_i}")
 
-    for s_i, (cx, cy) in enumerate(
-        [(-110.5, -26.5), (-93.5, -26.5), (-76.5, -12.5), (-59.5, -12.5), (-43.0, -12.5), (-28.0, -12.5), (-13.0, -14.2), (3.5, -14.2), (-76.5, -27.5), (-59.5, -27.5), (-13.0, -27.5), (3.5, -27.5), (-9.5, 6.0), (4.5, 6.0)],
-        start=1,
-    ):
+    for s_i, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
         tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Conical Skylight Steel Curb #{s_i}")
 
     for cname, pt in {**G.WELL_COLS_FT, **G.PAIRED_COLS_FT}.items():
