@@ -392,19 +392,45 @@ def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
     assert len(bundle["sheets"]) == 47
 
     placements = json.loads(placements_path.read_text(encoding="utf-8"))
-    assert placements["placement_count"] >= 56
+    assert placements["placement_count"] >= 120
     assert "scaffold" in placements
     for skey in ("working_points", "rays", "grids", "datums"):
         assert len(placements["scaffold"][skey]) >= 5
     keys = {p["key"] for p in placements["placements"]}
-    assert "48-s17:D/S17" in keys
-    assert "49-s18:B1/S18" in keys
-    assert "21-a21:27/A21" in keys
+    for expected_key in (
+        "02-a2:PLAN/A2",
+        "11-a11:EAST/A11",
+        "12-a12:NORTH/A12",
+        "13-a13:SEC_AA/A13",
+        "17-a17:1/A17",
+        "21-a21:27/A21",
+        "27-a26:PLAN/A26",
+        "28-a27:CANOPY_RCP/A27",
+        "29-f1:PLAN/F1",
+        "30-f2:PLAN/F2",
+        "31-f3:PLAN/F3",
+        "37-s6:C/S6",
+        "47-s16:D_S16/S16",
+        "48-s17:D/S17",
+        "49-s18:B1/S18",
+    ):
+        assert expected_key in keys, f"Missing 3D placement {expected_key}"
+    valid_cats = {"plans", "rcps", "structural_plans", "stacks", "elevations", "sections", "h_columns", "details"}
+    seen_cats = {p.get("category") for p in placements["placements"]}
+    assert seen_cats == valid_cats
     for p in placements["placements"]:
-        assert p.get("category") in {"plans", "rcps", "structural_plans", "sections", "h_columns", "details"}
+        assert p.get("category") in valid_cats
         assert "view_type" in p
         assert len(p["quad_corners_m"]) == 4
-        assert p["crop_url"] is None or (REPO_ROOT / "docsrc" / p["crop_url"]).exists()
+        assert p["crop_url"] is not None
+        assert (REPO_ROOT / "docsrc" / p["crop_url"]).exists(), f"Missing crop for {p['key']}: {p['crop_url']}"
+
+    assert "user_redlines" in placements
+    red_keys = {r["key"] for r in placements["user_redlines"]}
+    assert "02-a2:PLAN/A2" in red_keys
+    for r in placements["user_redlines"]:
+        assert len(r["points_m"]) >= 2
+        assert all(len(pt) == 3 for pt in r["points_m"])
 
 
 def test_semantic_primitive_label_and_working_point_svg() -> None:

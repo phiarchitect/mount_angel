@@ -10,9 +10,11 @@
     { id: "plans", label: "Floor & Site Plans" },
     { id: "rcps", label: "Reflected Ceiling Plans" },
     { id: "structural_plans", label: "Structural Framing Plans" },
-    { id: "sections", label: "Building Sections" },
+    { id: "stacks", label: "Stack & Furniture Plans" },
+    { id: "elevations", label: "Exterior Elevations" },
+    { id: "sections", label: "Building & Wall Sections" },
     { id: "h_columns", label: "H-Columns & Jambs" },
-    { id: "details", label: "Skylight, Canopy & Details" },
+    { id: "details", label: "Roof, Window & Interior Details" },
   ];
 
   const MATERIAL_FILTERS = [
@@ -20,9 +22,9 @@
     { id: "brick_fired_clay", label: "Brick", color: "#b45309" },
     { id: "steel_a36", label: "Steel", color: "#dc2626" },
     { id: "glass_architectural", label: "Glass", color: "#0891b2" },
-    { id: "oak_casework", label: "Casework", color: "#ca8a04" },
-    { id: "wood_douglas_fir", label: "Timber", color: "#d97706" },
-    { id: "gypsum_plaster", label: "Plaster", color: "#9333ea" },
+    { id: "timber_douglas_fir", label: "Casework/Timber", color: "#d97706" },
+    { id: "clt_plywood_laminated", label: "Plaster/Plywood", color: "#ca8a04" },
+    { id: "stone_oregon_basalt", label: "Basalt", color: "#475569" },
     { id: "_datum", label: "Rays & Datums", color: "#16a34a" },
   ];
 
@@ -40,6 +42,7 @@
   // ---------- State ----------
   let artifacts = [];
   let scaffold = null;
+  let userRedlines = [];
   const visibleKeys = new Set();
   const hiddenMaterials = new Set();
   const collapsedCats = new Set();
@@ -62,6 +65,7 @@
     showRays: true,
     showGrids: true,
     showLabels: true,
+    showRedlines: true,
   };
 
   const DEFAULT_CAM = {
@@ -554,6 +558,19 @@
         }
       }
     }
+    if (state.showRedlines && userRedlines.length) {
+      for (const rl of userRedlines) {
+        const parentArt = artifacts.find(a => a.key === rl.key);
+        const pts = (rl.points_m || []).map(pt => parentArt ? applyZSpread(pt, parentArt) : pt);
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const a = pts[i], b = pts[i + 1];
+          arr.push(
+            a[0], a[1], a[2] + 0.06, 0.96, 0.25, 0.37, 0.98,
+            b[0], b[1], b[2] + 0.06, 0.96, 0.25, 0.37, 0.98
+          );
+        }
+      }
+    }
     uploadMesh(scaffoldMesh, arr);
   }
 
@@ -831,9 +848,10 @@
     visibleKeys.clear();
     for (const a of artifacts) {
       if (presetId === "all") visibleKeys.add(a.key);
-      else if (presetId === "plans_rcp" && ["plans", "rcps", "structural_plans"].includes(a.category)) visibleKeys.add(a.key);
+      else if (presetId === "plans_rcp" && ["plans", "rcps", "structural_plans", "stacks"].includes(a.category)) visibleKeys.add(a.key);
+      else if (presetId === "elev_sect" && ["elevations", "sections"].includes(a.category)) visibleKeys.add(a.key);
       else if (presetId === "h_columns" && a.category === "h_columns") visibleKeys.add(a.key);
-      else if (presetId === "details" && ["details", "sections", "h_columns"].includes(a.category)) visibleKeys.add(a.key);
+      else if (presetId === "details" && ["details", "h_columns"].includes(a.category)) visibleKeys.add(a.key);
     }
     if (resetCam) {
       if (presetId === "h_columns") {
@@ -1203,6 +1221,7 @@
   document.getElementById("chkScaffoldRays").addEventListener("change", ev => { state.showRays = ev.target.checked; rebuildScaffoldGeometry(); requestRender(); });
   document.getElementById("chkScaffoldGrids").addEventListener("change", ev => { state.showGrids = ev.target.checked; rebuildScaffoldGeometry(); requestRender(); });
   document.getElementById("chkScaffoldLabels").addEventListener("change", ev => { state.showLabels = ev.target.checked; requestRender(); });
+  document.getElementById("chkScaffoldRedlines").addEventListener("change", ev => { state.showRedlines = ev.target.checked; rebuildScaffoldGeometry(); requestRender(); });
 
   window.addEventListener("keydown", ev => {
     if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
@@ -1225,6 +1244,7 @@
     .then(doc => {
       artifacts = Array.isArray(doc.placements) ? doc.placements : [];
       scaffold = doc.scaffold || null;
+      userRedlines = Array.isArray(doc.user_redlines) ? doc.user_redlines : [];
       document.getElementById("totalArtifactCount").textContent = String(artifacts.length);
       document.getElementById("s3dHeaderSub").textContent = `3D Artifact Space · ${artifacts.length} Spatial Drawing Artifacts`;
 

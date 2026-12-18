@@ -61,14 +61,14 @@
 
 .s3d-preset-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
 }
 
 .s3d-preset-row .s3d-pill {
   white-space: nowrap;
-  padding: 5px 4px;
-  font-size: 0.66rem;
+  padding: 5px 2px;
+  font-size: 0.60rem;
 }
 
 .s3d-search {
@@ -97,6 +97,7 @@
 }
 
 .s3d-cat {
+  flex: 0 0 auto;
   border: 1px solid rgba(148, 163, 184, 0.14);
   border-radius: 7px;
   background: rgba(15, 23, 42, 0.65);

@@ -107,7 +107,7 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
             "status": "ok" if max_d <= 0.01 else "drift",
         })
 
-    all_8 = ("06-a6", "05-a5", "04-a4", "03-a3", "33-s2", "34-s3", "35-s4", "36-s5")
+    all_11 = ("06-a6", "05-a5", "04-a4", "03-a3", "29-f1", "30-f2", "31-f3", "33-s2", "34-s3", "35-s4", "36-s5")
     for col_suf in (
         "-col-well_w_south",
         "-col-well_1_wnw",
@@ -122,7 +122,11 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "-col-pair_d_l",
         "-col-pair_d_r",
     ):
-        sheets_for_col = {sid: (col_suf,) for sid in all_8 if not (sid == "36-s5" and col_suf == "-col-south_w1")}
+        sheets_for_col = {
+            sid: (col_suf,)
+            for sid in all_11
+            if not (sid in {"36-s5", "29-f1", "30-f2", "31-f3"} and col_suf == "-col-south_w1")
+        }
         check_xy_group("structural_columns", col_suf.lstrip("-"), sheets_for_col)
 
     for col_suf in ("-well-bot-w", "-well-bot-e"):
@@ -316,17 +320,17 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
         check_xy_group(
             "north_h_columns",
             h_label,
-            {"06-a6": (f"-h-col-{h_idx}",), "05-a5": (f"-h-col-{h_idx}",), "10-a10": (f"-h-col-{h_idx}",), "35-s4": (f"-h-col-{h_idx}",)},
+            {"06-a6": (f"-h-col-{h_idx}",), "05-a5": (f"-h-col-{h_idx}",), "10-a10": (f"-h-col-{h_idx}",), "30-f2": (f"-h-col-{h_idx}",), "35-s4": (f"-h-col-{h_idx}",)},
         )
         check_xy_group(
             "north_h_columns_l2",
             f"{h_label}-l2",
-            {"04-a4": (f"-h-col-{h_idx}",), "34-s3": (f"-h-col-l2-{h_idx}",)},
+            {"04-a4": (f"-h-col-{h_idx}",), "29-f1": (f"-h-col-{h_idx}",), "34-s3": (f"-h-col-l2-{h_idx}",)},
         )
         check_xy_group(
             "north_h_columns_l1",
             f"{h_label}-l1",
-            {"03-a3": (f"-h-col-l1-{h_idx}",), "33-s2": (f"-h-col-l1-{h_idx}",)},
+            {"03-a3": (f"-h-col-l1-{h_idx}",), "31-f3": (f"-h-col-l1-{h_idx}",), "33-s2": (f"-h-col-l1-{h_idx}",)},
         )
         check_xy_group(
             "north_h_columns_roof",
@@ -464,7 +468,10 @@ def render_composite_png(records: dict[str, dict[str, Any]], report: dict[str, A
 def main() -> int:
     records = {
         sid: json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
-        for sid in ("03-a3", "04-a4", "05-a5", "06-a6", "07-a7", "08-a8", "09-a9", "10-a10", "33-s2", "34-s3", "35-s4", "36-s5")
+        for sid in (
+            "03-a3", "04-a4", "05-a5", "06-a6", "07-a7", "08-a8", "09-a9", "10-a10",
+            "29-f1", "30-f2", "31-f3", "33-s2", "34-s3", "35-s4", "36-s5",
+        )
     }
     report = compute_stack_checks(records)
     REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

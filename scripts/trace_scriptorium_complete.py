@@ -19,8 +19,9 @@ for p in (SRC_DIR, SCRIPTS_DIR):
 from phiarchitect.mountangel.scriptorium import validate_sheet_record
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry as G,
+)
+from phiarchitect.mountangel.vectors import (
     arc_pts,
-    ft,
     get_faceted_curtain_bays_ft,
     get_h_pier_brick_veneer_polygons_ft,
     get_h_pier_polygons_ft,
@@ -43,12 +44,10 @@ from trace_core_plans import (
     _add_l2_inner_cols,
     _add_shared_rays_and_wps,
     _add_switchback_stairs,
-    _add_wps,
     _l1_north_bay_segments,
     _pts_r,
     _r,
     _reconcile_measured_facts,
-    _stair_treads,
     circle_poly,
     rect_poly,
     thick_wall_poly,

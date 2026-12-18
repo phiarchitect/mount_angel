@@ -34,18 +34,77 @@ PLACEMENTS_PATH = STATIC_SCRIPTORIUM_DIR / "placements_3d.json"
 
 
 def _classify_artifact_category(sheet_id: str, detail_id: str, view_type: str) -> str:
-    """Group each 3D drawing artifact into a clean architectural discovery category."""
+    """Group each 3D drawing artifact into one of 8 architectural discovery categories."""
     if sheet_id in {"08-a8", "09-a9", "10-a10"}:
         return "rcps"
     if sheet_id in {"33-s2", "34-s3", "35-s4", "36-s5"}:
         return "structural_plans"
+    if sheet_id in {"29-f1", "30-f2", "31-f3"}:
+        return "stacks"
     if sheet_id == "45-s14" or (sheet_id == "06-a6" and detail_id in {"1/A6", "2/A6", "3/A6"}):
         return "h_columns"
-    if sheet_id in {"13-a13", "11-a11", "12-a12", "14-a14"} or view_type == "section":
+    if sheet_id in {"11-a11", "12-a12"} and view_type in {"elevation", "detail_elevation"}:
+        return "elevations"
+    if sheet_id == "13-a13" or (sheet_id == "17-a17" and detail_id != "PILASTER/A17") or (sheet_id == "18-a18" and detail_id in {"1/A18", "2/A18", "3/A18", "4/A18", "5/A18"}):
         return "sections"
-    if sheet_id in {"02-a2", "03-a3", "04-a4", "05-a5", "06-a6", "07-a7"}:
+    if sheet_id in {"02-a2", "03-a3", "04-a4", "05-a5", "06-a6", "07-a7"} and detail_id.startswith("PLAN/"):
         return "plans"
     return "details"
+
+
+def _project_user_redlines(
+    sheets_by_id: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Project saved 2D user_traces.json polylines into 3D world metres when target artifact has a world_frame."""
+    traces_path = REPO_ROOT / "drawings" / "user_traces.json"
+    if not traces_path.exists():
+        return []
+    raw_doc = json.loads(traces_path.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    ft_to_m = 0.3048
+
+    for tr in raw_doc.get("traces", []):
+        sid = str(tr.get("sheet_id", ""))
+        did = str(tr.get("detail_id", ""))
+        pts_px = tr.get("points_px") or []
+        rec = sheets_by_id.get(sid)
+        if not rec or len(pts_px) < 2:
+            continue
+        det = next((d for d in rec.get("details", []) if str(d.get("detail_id")) == did), None)
+        if not det or not det.get("world_frame") or not det.get("origin_px"):
+            continue
+        px_x = det.get("px_per_ft_x")
+        px_y = det.get("px_per_ft_y")
+        if not px_x or not px_y:
+            continue
+
+        ox_px, oy_px = float(det["origin_px"][0]), float(det["origin_px"][1])
+        inv_rot = math.radians(-float(det.get("rot_deg", 0.0)))
+        c_r, s_r = math.cos(inv_rot), math.sin(inv_rot)
+        wf = det["world_frame"]
+        org_ft = wf["origin_ft"]
+        u_ax = wf["u_axis"]
+        v_ax = wf["v_axis"]
+
+        pts_m: list[list[float]] = []
+        for px, py in pts_px:
+            rx = (float(px) - ox_px) / float(px_x)
+            ry = (oy_px - float(py)) / float(px_y)
+            u_ft = rx * c_r - ry * s_r
+            v_ft = rx * s_r + ry * c_r
+            wx = (float(org_ft[0]) + u_ft * float(u_ax[0]) + v_ft * float(v_ax[0])) * ft_to_m
+            wy = (float(org_ft[1]) + u_ft * float(u_ax[1]) + v_ft * float(v_ax[1])) * ft_to_m
+            wz = (float(org_ft[2]) + u_ft * float(u_ax[2]) + v_ft * float(v_ax[2])) * ft_to_m
+            pts_m.append([round(wx, 4), round(wy, 4), round(wz, 4)])
+
+        out.append({
+            "id": tr.get("id"),
+            "key": f"{sid}:{did}",
+            "label": tr.get("label", "Redline"),
+            "comment": tr.get("comment", ""),
+            "points_m": pts_m,
+        })
+    return out
 
 
 def _build_3d_scaffold() -> dict[str, Any]:
@@ -223,12 +282,16 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
         "sheets": sheets_payload,
     }
 
+    sheets_by_id = {str(s["sheet_id"]): s for s in sheets_payload}
+    user_redlines = _project_user_redlines(sheets_by_id)
+
     placements_doc = {
         "schema_version": "1.0",
         "placement_count": len(placements),
         "material_styles": FABRICA_MATERIAL_STYLES,
         "scaffold": _build_3d_scaffold(),
         "placements": placements,
+        "user_redlines": user_redlines,
     }
     return bundle, placements_doc
 
