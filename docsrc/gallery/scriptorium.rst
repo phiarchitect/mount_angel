@@ -55,7 +55,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 314 (96 calibrated)
-- **Constructive Vector Primitives:** 2433
+- **Constructive Vector Primitives:** 2430
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -170,24 +170,24 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/33-s2_proof.png
       :alt: Sheet 33-s2 — LEVEL ONE FRAMING & FOUNDATION PLAN (2 viewports, 5 facts)
 
-      ``33-s2`` — LEVEL ONE FRAMING & FOUNDATION PLAN · **2 viewports** (1 calibrated) · **88 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/33-s2>`
+      ``33-s2`` — LEVEL ONE FRAMING & FOUNDATION PLAN · **2 viewports** (1 calibrated) · **152 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/33-s2>`
 
    .. figure:: /_static/scriptorium/proofs/34-s3_proof.png
       :alt: Sheet 34-s3 — LEVEL TWO FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
 
-      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **95 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/34-s3>`
+      ``34-s3`` — LEVEL TWO FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **125 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/34-s3>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/35-s4_proof.png
       :alt: Sheet 35-s4 — LEVEL THREE FRAMING & FOUNDATION PLAN (1 viewports, 5 facts)
 
-      ``35-s4`` — LEVEL THREE FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **124 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/35-s4>`
+      ``35-s4`` — LEVEL THREE FRAMING & FOUNDATION PLAN · **1 viewports** (1 calibrated) · **141 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/35-s4>`
 
    .. figure:: /_static/scriptorium/proofs/36-s5_proof.png
       :alt: Sheet 36-s5 — ROOF LEVEL FRAMING PLAN (5 viewports, 5 facts)
 
-      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **136 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
+      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (1 calibrated) · **141 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
 
 Batch 2: Elevations & Longitudinal Sections (4 Sheets)
 ------------------------------------------------------
