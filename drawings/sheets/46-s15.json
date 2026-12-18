@@ -11,9 +11,14 @@
     {
       "detail_id": "COL_SCHED/S15",
       "callout_number": "SCHED",
-      "title": "Round & Tied Concrete Column Schedule (16\"Ø, 18\"Ø & 24\"Ø Spirals L1-Roof)",
+      "title": "Round & Tied Concrete Column Schedule (16\"\u00d8, 18\"\u00d8 & 24\"\u00d8 Spirals L1-Roof)",
       "view_type": "schedule",
-      "bbox_px": [52, 0, 480, 245],
+      "bbox_px": [
+        52,
+        0,
+        480,
+        245
+      ],
       "scale_label": "N.T.S.",
       "scale_ratio": null,
       "px_per_ft_x": null,
@@ -25,7 +30,10 @@
         "plane": "sheet",
         "subject": "Vertical Bar Counts & Helical Spiral Pitch Across Levels 1, 2 & 3"
       },
-      "parent_refs": ["06-a6:PLAN/A6", "33-s2:PLAN/S2"],
+      "parent_refs": [
+        "06-a6:PLAN/A6",
+        "33-s2:PLAN/S2"
+      ],
       "status": "segmented"
     },
     {
@@ -33,7 +41,12 @@
       "callout_number": "A-F",
       "title": "Tied & Circular Column Splice, Cap, Footing & Concrete Mullion Sections (A-F)",
       "view_type": "detail_section",
-      "bbox_px": [482, 0, 1072, 232],
+      "bbox_px": [
+        482,
+        0,
+        1072,
+        232
+      ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
@@ -45,7 +58,9 @@
         "plane": "vertical_detail",
         "subject": "Helical Spiral Lap Splice, Cap Termination & 8\"x8\" Conc. Mullions"
       },
-      "parent_refs": ["COL_SCHED/S15"],
+      "parent_refs": [
+        "COL_SCHED/S15"
+      ],
       "status": "segmented"
     },
     {
@@ -53,7 +68,12 @@
       "callout_number": "J-M",
       "title": "5-1/2\" Slab Rebar Schedule (J) & Stair/Terrace/Vault Slab Elevations (K, L, M)",
       "view_type": "detail_section",
-      "bbox_px": [52, 248, 444, 568],
+      "bbox_px": [
+        52,
+        248,
+        444,
+        568
+      ],
       "scale_label": "3/8\" = 1'-0\"",
       "scale_ratio": 32.0,
       "px_per_ft_x": 10.125,
@@ -65,7 +85,10 @@
         "plane": "vertical_detail",
         "subject": "Vault Ceiling Slab, Terrace Deck & One-Way Slab Tables"
       },
-      "parent_refs": ["35-s4:PLAN/S4", "36-s5:VAULT_CEIL/S5"],
+      "parent_refs": [
+        "35-s4:PLAN/S4",
+        "36-s5:VAULT_CEIL/S5"
+      ],
       "status": "segmented"
     },
     {
@@ -73,28 +96,67 @@
       "callout_number": "N1/N2",
       "title": "Library Mezzanine Slab Reinforcing Layout Plan (N1) & 1'-0\" Thick Section (N2)",
       "view_type": "detail_plan",
-      "bbox_px": [448, 236, 742, 562],
+      "bbox_px": [
+        448,
+        236,
+        742,
+        562
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.375,
       "px_per_ft_y": 3.375,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_source": "calibrated",
+      "origin_px": [
+        701.0,
+        414.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
         "elevation_ft": -5.3333,
         "subject": "Radial Cantilevered 1'-0\" Mezzanine Reading Gallery Slab (R=22'-0\"..31'-10\")"
       },
-      "parent_refs": ["04-a4:PLAN/A4", "34-s3:PLAN/S3"],
-      "status": "segmented"
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "34-s3:PLAN/S3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          1.6124,
+          3.3857,
+          0.2
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 0.6,
+          "flip": false
+        },
+        "placement_note": "Mezzanine Slab Reinforcing Layout MEZZ_N1_N2/S15 @ WP #3A"
+      }
     },
     {
       "detail_id": "DOUBLE_CAISSON_P/S15",
       "callout_number": "P/S15",
       "title": "Typical Double Caisson Transfer Cap Elevation & Section (P)",
       "view_type": "detail_section",
-      "bbox_px": [746, 236, 1075, 562],
+      "bbox_px": [
+        746,
+        236,
+        1075,
+        562
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -106,7 +168,10 @@
         "plane": "vertical_detail",
         "subject": "Twin-Caisson Load Transfer Cap Supporting Paired Perimeter/Core Columns"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "37-s6:C/S6"],
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "37-s6:C/S6"
+      ],
       "status": "segmented"
     },
     {
@@ -114,7 +179,12 @@
       "callout_number": "MISC",
       "title": "Spandrel Steps, Pilasters & Concrete Roof Ledger Details (Bottom Row)",
       "view_type": "detail_section",
-      "bbox_px": [52, 570, 1075, 698],
+      "bbox_px": [
+        52,
+        570,
+        1075,
+        698
+      ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
@@ -126,18 +196,1021 @@
         "plane": "vertical_detail",
         "subject": "Perimeter Wall Roof Beam Bearing Pockets & Ledger Brackets"
       },
-      "parent_refs": ["36-s5:PLAN/S5"],
+      "parent_refs": [
+        "36-s5:PLAN/S5"
+      ],
       "status": "segmented"
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "s15-mezz-001-ring-drum",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          15.86,
+          7.396
+        ],
+        [
+          15.354,
+          8.397
+        ],
+        [
+          14.784,
+          9.364
+        ],
+        [
+          14.153,
+          10.292
+        ],
+        [
+          13.464,
+          11.178
+        ],
+        [
+          12.72,
+          12.018
+        ],
+        [
+          11.924,
+          12.809
+        ],
+        [
+          11.078,
+          13.547
+        ],
+        [
+          10.187,
+          14.229
+        ],
+        [
+          9.254,
+          14.853
+        ],
+        [
+          8.283,
+          15.416
+        ],
+        [
+          7.278,
+          15.915
+        ],
+        [
+          6.243,
+          16.349
+        ],
+        [
+          5.182,
+          16.715
+        ],
+        [
+          4.1,
+          17.013
+        ],
+        [
+          3.001,
+          17.241
+        ],
+        [
+          1.89,
+          17.398
+        ],
+        [
+          0.771,
+          17.483
+        ],
+        [
+          -0.351,
+          17.496
+        ],
+        [
+          -1.472,
+          17.438
+        ],
+        [
+          -2.587,
+          17.308
+        ],
+        [
+          -3.691,
+          17.106
+        ],
+        [
+          -4.78,
+          16.835
+        ],
+        [
+          -5.849,
+          16.494
+        ],
+        [
+          -6.894,
+          16.085
+        ],
+        [
+          -7.911,
+          15.61
+        ],
+        [
+          -8.895,
+          15.071
+        ],
+        [
+          -9.843,
+          14.47
+        ],
+        [
+          -10.75,
+          13.809
+        ],
+        [
+          -11.613,
+          13.092
+        ],
+        [
+          -12.428,
+          12.32
+        ],
+        [
+          -13.192,
+          11.498
+        ],
+        [
+          -13.902,
+          10.629
+        ],
+        [
+          -14.555,
+          9.716
+        ],
+        [
+          -15.148,
+          8.763
+        ],
+        [
+          -15.678,
+          7.774
+        ],
+        [
+          -16.144,
+          6.753
+        ],
+        [
+          -16.544,
+          5.705
+        ],
+        [
+          -16.876,
+          4.633
+        ],
+        [
+          -17.138,
+          3.541
+        ],
+        [
+          -17.33,
+          2.436
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-REBAR",
+      "notes": "Mezzanine Inner Core Drum Edge R=17.5'",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-002-ring-rail",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          19.939,
+          9.298
+        ],
+        [
+          19.302,
+          10.556
+        ],
+        [
+          18.585,
+          11.772
+        ],
+        [
+          17.793,
+          12.939
+        ],
+        [
+          16.927,
+          14.053
+        ],
+        [
+          15.991,
+          15.109
+        ],
+        [
+          14.99,
+          16.103
+        ],
+        [
+          13.927,
+          17.031
+        ],
+        [
+          12.807,
+          17.888
+        ],
+        [
+          11.634,
+          18.672
+        ],
+        [
+          10.413,
+          19.38
+        ],
+        [
+          9.149,
+          20.007
+        ],
+        [
+          7.848,
+          20.552
+        ],
+        [
+          6.515,
+          21.013
+        ],
+        [
+          5.154,
+          21.388
+        ],
+        [
+          3.773,
+          21.674
+        ],
+        [
+          2.376,
+          21.871
+        ],
+        [
+          0.969,
+          21.979
+        ],
+        [
+          -0.442,
+          21.996
+        ],
+        [
+          -1.85,
+          21.922
+        ],
+        [
+          -3.252,
+          21.758
+        ],
+        [
+          -4.64,
+          21.505
+        ],
+        [
+          -6.009,
+          21.164
+        ],
+        [
+          -7.353,
+          20.735
+        ],
+        [
+          -8.667,
+          20.221
+        ],
+        [
+          -9.945,
+          19.624
+        ],
+        [
+          -11.182,
+          18.946
+        ],
+        [
+          -12.374,
+          18.19
+        ],
+        [
+          -13.514,
+          17.36
+        ],
+        [
+          -14.599,
+          16.458
+        ],
+        [
+          -15.624,
+          15.488
+        ],
+        [
+          -16.585,
+          14.455
+        ],
+        [
+          -17.477,
+          13.362
+        ],
+        [
+          -18.298,
+          12.215
+        ],
+        [
+          -19.043,
+          11.017
+        ],
+        [
+          -19.71,
+          9.773
+        ],
+        [
+          -20.296,
+          8.49
+        ],
+        [
+          -20.798,
+          7.172
+        ],
+        [
+          -21.215,
+          5.824
+        ],
+        [
+          -21.545,
+          4.452
+        ],
+        [
+          -21.786,
+          3.062
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-REBAR",
+      "notes": "Mezzanine Gallery Rail Edge Ring R=22.0'",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-003-ring-well",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          28.848,
+          13.452
+        ],
+        [
+          27.926,
+          15.273
+        ],
+        [
+          26.89,
+          17.032
+        ],
+        [
+          25.743,
+          18.72
+        ],
+        [
+          24.49,
+          20.332
+        ],
+        [
+          23.136,
+          21.86
+        ],
+        [
+          21.688,
+          23.298
+        ],
+        [
+          20.15,
+          24.64
+        ],
+        [
+          18.529,
+          25.881
+        ],
+        [
+          16.832,
+          27.015
+        ],
+        [
+          15.066,
+          28.039
+        ],
+        [
+          13.238,
+          28.947
+        ],
+        [
+          11.355,
+          29.736
+        ],
+        [
+          9.426,
+          30.402
+        ],
+        [
+          7.458,
+          30.944
+        ],
+        [
+          5.459,
+          31.358
+        ],
+        [
+          3.438,
+          31.644
+        ],
+        [
+          1.402,
+          31.799
+        ],
+        [
+          -0.639,
+          31.824
+        ],
+        [
+          -2.677,
+          31.717
+        ],
+        [
+          -4.705,
+          31.48
+        ],
+        [
+          -6.713,
+          31.114
+        ],
+        [
+          -8.693,
+          30.62
+        ],
+        [
+          -10.638,
+          30.0
+        ],
+        [
+          -12.539,
+          29.256
+        ],
+        [
+          -14.389,
+          28.392
+        ],
+        [
+          -16.179,
+          27.412
+        ],
+        [
+          -17.903,
+          26.318
+        ],
+        [
+          -19.553,
+          25.117
+        ],
+        [
+          -21.122,
+          23.812
+        ],
+        [
+          -22.605,
+          22.409
+        ],
+        [
+          -23.995,
+          20.914
+        ],
+        [
+          -25.286,
+          19.333
+        ],
+        [
+          -26.473,
+          17.672
+        ],
+        [
+          -27.552,
+          15.939
+        ],
+        [
+          -28.517,
+          14.14
+        ],
+        [
+          -29.364,
+          12.283
+        ],
+        [
+          -30.091,
+          10.376
+        ],
+        [
+          -30.695,
+          8.426
+        ],
+        [
+          -31.171,
+          6.441
+        ],
+        [
+          -31.52,
+          4.43
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-REBAR",
+      "notes": "Mezzanine Well Girder Ring R=31.8'",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-004-ring-open",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          39.878,
+          18.595
+        ],
+        [
+          38.604,
+          21.113
+        ],
+        [
+          37.171,
+          23.544
+        ],
+        [
+          35.585,
+          25.878
+        ],
+        [
+          33.854,
+          28.106
+        ],
+        [
+          31.982,
+          30.218
+        ],
+        [
+          29.98,
+          32.206
+        ],
+        [
+          27.854,
+          34.061
+        ],
+        [
+          25.613,
+          35.776
+        ],
+        [
+          23.268,
+          37.345
+        ],
+        [
+          20.826,
+          38.759
+        ],
+        [
+          18.299,
+          40.014
+        ],
+        [
+          15.696,
+          41.105
+        ],
+        [
+          13.029,
+          42.027
+        ],
+        [
+          10.309,
+          42.775
+        ],
+        [
+          7.546,
+          43.348
+        ],
+        [
+          4.752,
+          43.743
+        ],
+        [
+          1.938,
+          43.957
+        ],
+        [
+          -0.883,
+          43.991
+        ],
+        [
+          -3.701,
+          43.844
+        ],
+        [
+          -6.504,
+          43.517
+        ],
+        [
+          -9.28,
+          43.01
+        ],
+        [
+          -12.017,
+          42.327
+        ],
+        [
+          -14.706,
+          41.47
+        ],
+        [
+          -17.333,
+          40.442
+        ],
+        [
+          -19.89,
+          39.248
+        ],
+        [
+          -22.365,
+          37.892
+        ],
+        [
+          -24.748,
+          36.381
+        ],
+        [
+          -27.029,
+          34.72
+        ],
+        [
+          -29.198,
+          32.916
+        ],
+        [
+          -31.248,
+          30.977
+        ],
+        [
+          -33.169,
+          28.91
+        ],
+        [
+          -34.954,
+          26.725
+        ],
+        [
+          -36.595,
+          24.429
+        ],
+        [
+          -38.086,
+          22.033
+        ],
+        [
+          -39.42,
+          19.547
+        ],
+        [
+          -40.592,
+          16.98
+        ],
+        [
+          -41.597,
+          14.343
+        ],
+        [
+          -42.43,
+          11.647
+        ],
+        [
+          -43.09,
+          8.904
+        ],
+        [
+          -43.572,
+          6.124
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-REBAR",
+      "notes": "Mezzanine Cantilever Edge Beam R=44.0'",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-005-ring-desk",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          41.989,
+          19.58
+        ],
+        [
+          40.648,
+          22.231
+        ],
+        [
+          39.139,
+          24.791
+        ],
+        [
+          37.47,
+          27.248
+        ],
+        [
+          35.646,
+          29.594
+        ],
+        [
+          33.676,
+          31.818
+        ],
+        [
+          31.567,
+          33.911
+        ],
+        [
+          29.329,
+          35.865
+        ],
+        [
+          26.97,
+          37.671
+        ],
+        [
+          24.5,
+          39.322
+        ],
+        [
+          21.929,
+          40.812
+        ],
+        [
+          19.268,
+          42.133
+        ],
+        [
+          16.528,
+          43.282
+        ],
+        [
+          13.719,
+          44.252
+        ],
+        [
+          10.855,
+          45.04
+        ],
+        [
+          7.946,
+          45.644
+        ],
+        [
+          5.004,
+          46.059
+        ],
+        [
+          2.041,
+          46.285
+        ],
+        [
+          -0.93,
+          46.321
+        ],
+        [
+          -3.897,
+          46.166
+        ],
+        [
+          -6.848,
+          45.821
+        ],
+        [
+          -9.771,
+          45.288
+        ],
+        [
+          -12.654,
+          44.569
+        ],
+        [
+          -15.484,
+          43.666
+        ],
+        [
+          -18.251,
+          42.584
+        ],
+        [
+          -20.943,
+          41.326
+        ],
+        [
+          -23.549,
+          39.899
+        ],
+        [
+          -26.058,
+          38.307
+        ],
+        [
+          -28.46,
+          36.558
+        ],
+        [
+          -30.745,
+          34.659
+        ],
+        [
+          -32.903,
+          32.617
+        ],
+        [
+          -34.926,
+          30.441
+        ],
+        [
+          -36.805,
+          28.14
+        ],
+        [
+          -38.533,
+          25.723
+        ],
+        [
+          -40.103,
+          23.2
+        ],
+        [
+          -41.507,
+          20.582
+        ],
+        [
+          -42.741,
+          17.879
+        ],
+        [
+          -43.799,
+          15.103
+        ],
+        [
+          -44.677,
+          12.264
+        ],
+        [
+          -45.371,
+          9.375
+        ],
+        [
+          -45.879,
+          6.448
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-REBAR",
+      "notes": "Mezzanine Outer Desk Arc R=46.3'",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-006-rad-west",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -16.904,
+          4.529
+        ],
+        [
+          -44.722,
+          11.983
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-RAY",
+      "notes": "Mezzanine Reinforcing Radial Ray @ 165.0\u00b0",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-007-rad-b",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -12.799,
+          11.935
+        ],
+        [
+          -33.862,
+          31.577
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-RAY",
+      "notes": "Mezzanine Reinforcing Radial Ray @ 137.0\u00b0",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-008-rad-c",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.858,
+          17.265
+        ],
+        [
+          -7.562,
+          45.678
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-RAY",
+      "notes": "Mezzanine Reinforcing Radial Ray @ 99.4\u00b0",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-009-rad-d",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          7.534,
+          15.795
+        ],
+        [
+          19.933,
+          41.79
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-RAY",
+      "notes": "Mezzanine Reinforcing Radial Ray @ 64.5\u00b0",
+      "label": null
+    },
+    {
+      "id": "s15-mezz-010-rad-east",
+      "detail_id": "MEZZ_N1_N2/S15",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          13.347,
+          11.319
+        ],
+        [
+          35.312,
+          29.946
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-RAY",
+      "notes": "Mezzanine Reinforcing Radial Ray @ 40.3\u00b0",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-S15-SCHED-001",
       "sheet_id": "46-s15",
       "detail_id": "COL_SCHED/S15",
       "category": "schedule_entry",
-      "subject": "Spiral Round Column Diameter Progression (L1 24\"Ø to L2/L3 18\"Ø & 16\"Ø Well)",
+      "subject": "Spiral Round Column Diameter Progression (L1 24\"\u00d8 to L2/L3 18\"\u00d8 & 16\"\u00d8 Well)",
       "raw_ink_text": "OUTER FAN COLS: 24\" DIA AT LEVEL 1 -> 18\" DIA AT LEVELS 2 & 3; WELL RING COLS: 16\" DIA L2/L3",
       "nominal_value": 18.0,
       "unit": "in",
@@ -147,7 +1220,9 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "structural_columns",
-      "cross_refs": ["06-a6:PLAN/A6"]
+      "cross_refs": [
+        "06-a6:PLAN/A6"
+      ]
     },
     {
       "fact_id": "F-S15-MEZZ-001",
@@ -164,7 +1239,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_REF_GALLERY_FT",
-      "cross_refs": ["34-s3:PLAN/S3", "13-a13:9/A13"]
+      "cross_refs": [
+        "34-s3:PLAN/S3",
+        "13-a13:9/A13"
+      ]
     },
     {
       "fact_id": "F-S15-CAP-001",
@@ -181,7 +1259,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["33-s2:PLAN/S2", "37-s6:C/S6"]
+      "cross_refs": [
+        "33-s2:PLAN/S2",
+        "37-s6:C/S6"
+      ]
     },
     {
       "fact_id": "F-S15-MULL-001",
@@ -198,7 +1279,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["17-a17:1/A17"]
+      "cross_refs": [
+        "17-a17:1/A17"
+      ]
     },
     {
       "fact_id": "F-S15-VAULT-001",
@@ -215,7 +1298,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["36-s5:VAULT_CEIL/S5"]
+      "cross_refs": [
+        "36-s5:VAULT_CEIL/S5"
+      ]
     }
   ],
   "notes": "Column & Miscellaneous Details (46-s15) documenting round column schedules (16\"/18\"/24\"), concrete window mullions, 1'-0\" Mezzanine cantilever slab (N1/N2), and Double Caisson Cap P/S15."

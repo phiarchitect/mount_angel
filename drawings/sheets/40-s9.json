@@ -13,28 +13,62 @@
       "callout_number": "A-F",
       "title": "Level 3 Beams BM 3.1, 3.2, 3.3, 3.4, 3.6 & 3.21 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 0, 1066, 102],
+      "bbox_px": [
+        52,
+        0,
+        1066,
+        102
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
       "px_per_ft_y": 6.75,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_source": "calibrated",
+      "origin_px": [
+        112.0,
+        19.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
         "elevation_ft": 0.0,
         "subject": "South Wing & West Wing Level 3 Concrete Beams"
       },
-      "parent_refs": ["35-s4:PLAN/S4"],
-      "status": "segmented"
+      "parent_refs": [
+        "35-s4:PLAN/S4"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          1.6124,
+          3.3857,
+          0.0
+        ],
+        "u_axis": [
+          -0.162759,
+          0.986666,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 3 Radial Cantilever Beams B3.1-B3.21 Elevation"
+      }
     },
     {
       "detail_id": "BM3_9_TO_3_16/S9",
       "callout_number": "G-L",
       "title": "Level 3 Beams BM 3.9, 3.10, 3.11, 3.13 & 3.16 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 106, 1066, 232],
+      "bbox_px": [
+        52,
+        106,
+        1066,
+        232
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -47,7 +81,9 @@
         "elevation_ft": 0.0,
         "subject": "Haunched & Sloped Level 3 Transition Beams"
       },
-      "parent_refs": ["35-s4:PLAN/S4"],
+      "parent_refs": [
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     },
     {
@@ -55,7 +91,12 @@
       "callout_number": "M-V",
       "title": "Level 3 Beams BM 3.18, 3.16, 3.22, 3.23, 3.24, 3.31, 3.32 & 3.33 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 236, 1066, 355],
+      "bbox_px": [
+        52,
+        236,
+        1066,
+        355
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -68,7 +109,9 @@
         "elevation_ft": 0.0,
         "subject": "Radial Fan Beams Anchored Into Reading Well Ring Girder"
       },
-      "parent_refs": ["35-s4:PLAN/S4"],
+      "parent_refs": [
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     },
     {
@@ -76,7 +119,12 @@
       "callout_number": "W-FF",
       "title": "Level 3 Beams BM 3.34 through BM 3.42 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 358, 1066, 515],
+      "bbox_px": [
+        52,
+        358,
+        1066,
+        515
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -89,11 +137,492 @@
         "elevation_ft": 0.0,
         "subject": "Stepped Radial Cantilever Ribs Supporting Main Stack Deck"
       },
-      "parent_refs": ["35-s4:PLAN/S4"],
+      "parent_refs": [
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "s9-row1-001-b3-1-dat",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          15.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beam B3.1 Concrete Cantilever Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s9-row1-002-b3-1",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.0,
+          -3.8
+        ],
+        [
+          13.5,
+          -3.8
+        ],
+        [
+          13.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.1 Concrete Cantilever Elevation",
+      "label": null
+    },
+    {
+      "id": "s9-row1-003-b3-1-s1",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.6,
+          -5.0
+        ],
+        [
+          0.6,
+          -5.0
+        ],
+        [
+          0.6,
+          0.2
+        ],
+        [
+          -0.6,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.1 Concrete Cantilever Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s9-row1-004-b3-1-s2",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          11.6,
+          -5.0
+        ],
+        [
+          12.8,
+          -5.0
+        ],
+        [
+          12.8,
+          0.2
+        ],
+        [
+          11.6,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.1 Concrete Cantilever Elevation Support #2",
+      "label": null
+    },
+    {
+      "id": "s9-row1-005-b3-2-dat",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          20.8,
+          0.0
+        ],
+        [
+          39.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beam B3.2 Concrete Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s9-row1-006-b3-2",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          22.8,
+          -3.8
+        ],
+        [
+          37.5,
+          -3.8
+        ],
+        [
+          37.5,
+          0.0
+        ],
+        [
+          22.8,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.2 Concrete Elevation",
+      "label": null
+    },
+    {
+      "id": "s9-row1-007-b3-2-s1",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          22.2,
+          -5.0
+        ],
+        [
+          23.4,
+          -5.0
+        ],
+        [
+          23.4,
+          0.2
+        ],
+        [
+          22.2,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.2 Concrete Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s9-row1-008-b3-2-s2",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          35.6,
+          -5.0
+        ],
+        [
+          36.8,
+          -5.0
+        ],
+        [
+          36.8,
+          0.2
+        ],
+        [
+          35.6,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.2 Concrete Elevation Support #2",
+      "label": null
+    },
+    {
+      "id": "s9-row1-009-b3-3-4-dat",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          46.9,
+          0.0
+        ],
+        [
+          81.7,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beams B3.3 / B3.4 Two-Span Concrete Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s9-row1-010-b3-3-4",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          48.9,
+          -2.3
+        ],
+        [
+          79.7,
+          -2.3
+        ],
+        [
+          79.7,
+          0.0
+        ],
+        [
+          48.9,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beams B3.3 / B3.4 Two-Span Concrete Elevation",
+      "label": null
+    },
+    {
+      "id": "s9-row1-011-b3-3-4-s1",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          48.3,
+          -3.5
+        ],
+        [
+          49.5,
+          -3.5
+        ],
+        [
+          49.5,
+          0.2
+        ],
+        [
+          48.3,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beams B3.3 / B3.4 Two-Span Concrete Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s9-row1-012-b3-3-4-s2",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          63.7,
+          -3.5
+        ],
+        [
+          64.9,
+          -3.5
+        ],
+        [
+          64.9,
+          0.2
+        ],
+        [
+          63.7,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beams B3.3 / B3.4 Two-Span Concrete Elevation Support #2",
+      "label": null
+    },
+    {
+      "id": "s9-row1-013-b3-3-4-s3",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          79.1,
+          -3.5
+        ],
+        [
+          80.3,
+          -3.5
+        ],
+        [
+          80.3,
+          0.2
+        ],
+        [
+          79.1,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beams B3.3 / B3.4 Two-Span Concrete Elevation Support #3",
+      "label": null
+    },
+    {
+      "id": "s9-row1-014-b3-6-dat",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          86.0,
+          0.0
+        ],
+        [
+          118.7,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beam B3.6 Long-Span Concrete Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s9-row1-015-b3-6",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          88.0,
+          -2.4
+        ],
+        [
+          116.7,
+          -2.4
+        ],
+        [
+          116.7,
+          0.0
+        ],
+        [
+          88.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.6 Long-Span Concrete Elevation",
+      "label": null
+    },
+    {
+      "id": "s9-row1-016-b3-6-s1",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          87.4,
+          -3.6
+        ],
+        [
+          88.6,
+          -3.6
+        ],
+        [
+          88.6,
+          0.2
+        ],
+        [
+          87.4,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.6 Long-Span Concrete Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s9-row1-017-b3-6-s2",
+      "detail_id": "BM3_1_TO_3_21/S9",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          116.1,
+          -3.6
+        ],
+        [
+          117.3,
+          -3.6
+        ],
+        [
+          117.3,
+          0.2
+        ],
+        [
+          116.1,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.6 Long-Span Concrete Elevation Support #2",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-S9-BEAM-001",
@@ -110,7 +639,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "level3_reading_room",
-      "cross_refs": ["35-s4:PLAN/S4"]
+      "cross_refs": [
+        "35-s4:PLAN/S4"
+      ]
     },
     {
       "fact_id": "F-S9-BEAM-002",
@@ -127,7 +658,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_LOBBY_FT",
-      "cross_refs": ["15-a15:ROW4_CORRIDOR_306/A15"]
+      "cross_refs": [
+        "15-a15:ROW4_CORRIDOR_306/A15"
+      ]
     },
     {
       "fact_id": "F-S9-BEAM-003",
@@ -144,7 +677,10 @@
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.R_MEZZ_OPENING",
-      "cross_refs": ["35-s4:PLAN/S4", "41-s10"]
+      "cross_refs": [
+        "35-s4:PLAN/S4",
+        "41-s10"
+      ]
     },
     {
       "fact_id": "F-S9-BEAM-004",
@@ -161,7 +697,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": null,
-      "cross_refs": ["41-s10", "35-s4:PLAN/S4"]
+      "cross_refs": [
+        "41-s10",
+        "35-s4:PLAN/S4"
+      ]
     },
     {
       "fact_id": "F-S9-DAT-001",
@@ -178,7 +717,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L3_FT",
-      "cross_refs": ["39-s8"]
+      "cross_refs": [
+        "39-s8"
+      ]
     }
   ],
   "notes": "Level Three Framing Details II (40-s9) documenting radial and South Wing concrete beams BM 3.1 through BM 3.42 at 1/4\" = 1'-0\"."

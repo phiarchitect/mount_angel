@@ -43,7 +43,7 @@ def _classify_artifact_category(sheet_id: str, detail_id: str, view_type: str) -
         return "stacks"
     if sheet_id == "45-s14" or (sheet_id == "06-a6" and detail_id in {"1/A6", "2/A6", "3/A6"}):
         return "h_columns"
-    if sheet_id in {"11-a11", "12-a12"} and view_type in {"elevation", "detail_elevation"}:
+    if sheet_id in {"11-a11", "12-a12", "14-a14", "15-a15", "16-a16"} and view_type in {"elevation", "detail_elevation"}:
         return "elevations"
     if sheet_id == "13-a13" or (sheet_id == "17-a17" and detail_id != "PILASTER/A17") or (sheet_id == "18-a18" and detail_id in {"1/A18", "2/A18", "3/A18", "4/A18", "5/A18"}):
         return "sections"

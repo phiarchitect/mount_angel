@@ -2357,7 +2357,7 @@ def build_35_s4(record: dict[str, Any]) -> None:
 
 
 def build_36_s5(record: dict[str, Any]) -> None:
-    """Calibrate and trace Roof Level Structural Steel Framing Plan 36-s5."""
+    """Calibrate and trace Roof Level Structural Steel Framing Plan 36-s5 and Vault Ceiling Plan."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S5":
             det["bbox_px"] = [52, 104, 1066, 695]
@@ -2365,6 +2365,16 @@ def build_36_s5(record: dict[str, Any]) -> None:
             det["px_per_ft_x"] = 3.367
             det["px_per_ft_y"] = 3.388
             det["rot_deg"] = -0.05
+            det["status"] = "traced"
+        elif det["detail_id"] == "VAULT_CEIL/S5":
+            det["bbox_px"] = [848, 438, 1066, 565]
+            det["scale_label"] = '1/8" = 1\'-0"'
+            det["scale_ratio"] = 96.0
+            det["origin_px"] = [791.3, 423.8]
+            det["px_per_ft_x"] = 3.375
+            det["px_per_ft_y"] = 3.375
+            det["scale_source"] = "calibrated"
+            det["rot_deg"] = 0.0
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/S5", 3.367, 3.388)
 
@@ -2496,7 +2506,25 @@ def build_36_s5(record: dict[str, Any]) -> None:
     for cname, pt in {**G.WELL_COLS_FT, **G.PAIRED_COLS_FT}.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.72, n=14), closed=True, thickness_in=17.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Roof Bearing Column {cname}")
 
-    record["primitives"] = tb.items
+    # Vault Ceiling Framing Plan VAULT_CEIL/S5 (1/8" = 1'-0", anchored to Rare Book Vault datum)
+    tbv = TraceBuilder("s5-vault", "VAULT_CEIL/S5")
+    yv_n = G.GRID_Y["5"]
+    yv_s = -20.5
+    xv_w = 27.5
+    xv_stair = 54.0
+    xv_e = G.X_AUD_E
+    for vslug, p0, p1, thick_ft, vnote in [
+        ("wall-n", (xv_w, yv_n), (xv_e, yv_n), 0.9, "Rare Book Vault & Stair North Concrete Bearing Wall"),
+        ("wall-s", (xv_w, yv_s), (xv_e, yv_s), 0.85, "Rare Book Vault & Workroom South Concrete Wall"),
+        ("wall-w", (30.5, yv_n), (30.5, yv_s), 0.8, "Vault West Dividing Concrete Wall"),
+        ("stair-w", (xv_stair, yv_n), (xv_stair, yv_s), 0.8, "East Stair Enclosure West Wall"),
+        ("wall-e", (xv_e, yv_n), (xv_e, -22.5), 0.9, "East Perimeter Concrete Bearing Wall"),
+        ("stair-land-n", (48.0, -17.5), (xv_e, -17.5), 0.6, "Vault Ceiling Stair Return Beam"),
+    ]:
+        tbv.wall_poly(vslug, thick_wall_poly(p0, p1, thick_ft), vnote, mat=MAT_CONC, thick_in=round(thick_ft * 12, 1))
+    tbv.add("slab-zone", "datum_line", _pts_r([(30.5, yv_n), (xv_stair, yv_n), (xv_stair, yv_s), (30.5, yv_s)]), closed=True, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-SLAB", notes="15\" Conc. Ceiling Over Vault / 6.5\" Slab @ EL. 139'-3\"")
+
+    record["primitives"] = tb.items + tbv.items
 
 
 def main() -> None:

@@ -150,17 +150,20 @@
       "title": "Rare Book Vault Ceiling Concrete Framing Plan",
       "view_type": "detail_plan",
       "bbox_px": [
-        855,
-        440,
-        1062,
-        622
+        848,
+        438,
+        1066,
+        565
       ],
-      "scale_label": "1/4\" = 1'-0\"",
-      "scale_ratio": 48.0,
-      "px_per_ft_x": 6.75,
-      "px_per_ft_y": 6.75,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        791.3,
+        423.8
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "XY",
@@ -171,7 +174,30 @@
       "parent_refs": [
         "PLAN/S5"
       ],
-      "status": "segmented"
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 4.0,
+          "flip": false
+        },
+        "placement_note": "Rare Book Vault Ceiling Framing Plan VAULT_CEIL/S5 @ EL. 139'-3\""
+      }
     }
   ],
   "primitives": [
@@ -6887,6 +6913,216 @@
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STR-COL",
       "notes": "Roof Bearing Column Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "s5-vault-001-wall-n",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          27.5,
+          -9.283
+        ],
+        [
+          62.417,
+          -9.283
+        ],
+        [
+          62.417,
+          -8.383
+        ],
+        [
+          27.5,
+          -8.383
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book Vault & Stair North Concrete Bearing Wall",
+      "label": null
+    },
+    {
+      "id": "s5-vault-002-wall-s",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          27.5,
+          -20.925
+        ],
+        [
+          62.417,
+          -20.925
+        ],
+        [
+          62.417,
+          -20.075
+        ],
+        [
+          27.5,
+          -20.075
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book Vault & Workroom South Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s5-vault-003-wall-w",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          30.1,
+          -8.833
+        ],
+        [
+          30.1,
+          -20.5
+        ],
+        [
+          30.9,
+          -20.5
+        ],
+        [
+          30.9,
+          -8.833
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Vault West Dividing Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s5-vault-004-stair-w",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.6,
+          -8.833
+        ],
+        [
+          53.6,
+          -20.5
+        ],
+        [
+          54.4,
+          -20.5
+        ],
+        [
+          54.4,
+          -8.833
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "East Stair Enclosure West Wall",
+      "label": null
+    },
+    {
+      "id": "s5-vault-005-wall-e",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          61.967,
+          -8.833
+        ],
+        [
+          61.967,
+          -22.5
+        ],
+        [
+          62.867,
+          -22.5
+        ],
+        [
+          62.867,
+          -8.833
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "East Perimeter Concrete Bearing Wall",
+      "label": null
+    },
+    {
+      "id": "s5-vault-006-stair-land-n",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          48.0,
+          -17.8
+        ],
+        [
+          62.417,
+          -17.8
+        ],
+        [
+          62.417,
+          -17.2
+        ],
+        [
+          48.0,
+          -17.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Vault Ceiling Stair Return Beam",
+      "label": null
+    },
+    {
+      "id": "s5-vault-007-slab-zone",
+      "detail_id": "VAULT_CEIL/S5",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          30.5,
+          -8.833
+        ],
+        [
+          54.0,
+          -8.833
+        ],
+        [
+          54.0,
+          -20.5
+        ],
+        [
+          30.5,
+          -20.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-SLAB",
+      "notes": "15\" Conc. Ceiling Over Vault / 6.5\" Slab @ EL. 139'-3\"",
       "label": null
     }
   ],

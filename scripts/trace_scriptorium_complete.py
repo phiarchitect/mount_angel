@@ -44,6 +44,7 @@ from trace_core_plans import (
     _add_l2_inner_cols,
     _add_shared_rays_and_wps,
     _add_switchback_stairs,
+    _fan_ring_geometry,
     _l1_north_bay_segments,
     _pts_r,
     _r,
@@ -1153,11 +1154,368 @@ def build_37_s6(record: dict[str, Any]) -> None:
     record["primitives"] = tbc.items + tbe.items + tbr.items
 
 
+def _atomize_and_remap(
+    record: dict[str, Any],
+    replace_ids: set[str],
+    new_details: list[dict[str, Any]],
+    fact_remap: dict[str, str],
+) -> None:
+    """Replace coarse or prior atomic entries with `new_details` idempotently and remap facts."""
+    new_ids = {d["detail_id"] for d in new_details}
+    drop_ids = replace_ids | new_ids
+    kept: list[dict[str, Any]] = []
+    inserted = False
+    for det in record.get("details", []):
+        if det["detail_id"] in drop_ids:
+            if not inserted:
+                kept.extend(new_details)
+                inserted = True
+            continue
+        kept.append(det)
+    if not inserted:
+        kept.extend(new_details)
+    record["details"] = kept
+    for fact in record.get("facts", []):
+        did = fact.get("detail_id")
+        if did in fact_remap:
+            fact["detail_id"] = fact_remap[did]
+
+
+def _make_atomic_detail(
+    detail_id: str,
+    callout: str,
+    title: str,
+    bbox_px: list[int],
+    origin_px: list[float],
+    px_per_ft: float,
+    parent_refs: list[str],
+    *,
+    view_type: str = "detail_elevation",
+    scale_label: str = '1/4" = 1\'-0"',
+    scale_ratio: float = 48.0,
+    subject: str = "",
+) -> dict[str, Any]:
+    """Construct a calibrated atomic detail record."""
+    return {
+        "detail_id": detail_id,
+        "callout_number": callout,
+        "title": title,
+        "view_type": view_type,
+        "bbox_px": bbox_px,
+        "scale_label": scale_label,
+        "scale_ratio": scale_ratio,
+        "px_per_ft_x": px_per_ft,
+        "px_per_ft_y": px_per_ft,
+        "scale_source": "calibrated",
+        "origin_px": origin_px,
+        "rot_deg": 0.0,
+        "anchor": {"plane": "vertical_detail", "subject": subject or title},
+        "parent_refs": parent_refs,
+        "status": "traced",
+    }
+
+
+def _set_det_calib(
+    record: dict[str, Any],
+    detail_id: str,
+    origin_px: list[float],
+    px_per_ft: float,
+    *,
+    bbox_px: list[int] | None = None,
+    status: str = "traced",
+) -> None:
+    """Apply uniform calibration fields to an existing detail record."""
+    for det in record.get("details", []):
+        if det["detail_id"] == detail_id:
+            if bbox_px is not None:
+                det["bbox_px"] = bbox_px
+            det["origin_px"] = origin_px
+            det["px_per_ft_x"] = px_per_ft
+            det["px_per_ft_y"] = px_per_ft
+            det["scale_source"] = "calibrated"
+            det["rot_deg"] = 0.0
+            det["status"] = status
+
+
+def _trace_girder_elev(
+    tb: TraceBuilder,
+    span_ft: float,
+    depth_ft: float,
+    support_xs: list[float],
+    *,
+    cant_left_ft: float = 0.0,
+    cant_right_ft: float = 0.0,
+    slab_thk_ft: float = 0.65,
+    note_prefix: str = "Girder",
+) -> None:
+    """Emit slab band, girder stem, datum line, and column/girder supports in detail elevation space."""
+    x0 = -cant_left_ft
+    x1 = span_ft + cant_right_ft
+    tb.add("datum", "datum_line", [[round(x0 - 2.0, 2), 0.0], [round(x1 + 2.0, 2), 0.0]], ingetrazo_layer="L-ANNO-GRID", notes=f"{note_prefix} Top-of-Slab Datum")
+    tb.wall_poly("slab", rect_poly(x0, -slab_thk_ft, x1, 0.0), f"{note_prefix} Monolithic Slab Band", mat=MAT_CONC, kind="slab_outline", thick_in=round(slab_thk_ft * 12, 1))
+    tb.wall_poly("stem", rect_poly(x0, -depth_ft, x1, -slab_thk_ft), f"{note_prefix} Concrete Girder Stem", mat=MAT_CONC, kind="structural_member", thick_in=14.0)
+    for idx, sx in enumerate(support_xs, start=1):
+        tb.wall_poly(f"sup-{idx}", rect_poly(sx - 0.6, -depth_ft - 2.2, sx + 0.6, 0.0), f"{note_prefix} Supporting Pier / Column #{idx}", mat=MAT_CONC, kind="column_rect", thick_in=14.0)
+
+
+def build_43_s12(record: dict[str, Any]) -> None:
+    """Atomize & trace 43-s12 North Wall elevations across L1 (J-M) and L2/3 (N-R)."""
+    fg = _fan_ring_geometry()
+    l1_bays = fg["l1_bays"]
+    bays = fg["bays"]
+    l1_specs = [
+        ("J/S12", "J", "North Library Wall (WP #4-#5) @ Level 1", [60, 358, 300, 512], [109.0, 376.0], l1_bays[0]),
+        ("K/S12", "K", "North Library Wall (WP #5-#6) @ Level 1", [302, 358, 505, 512], [326.0, 376.0], l1_bays[1]),
+        ("L/S12", "L", "North Library Wall (WP #7-#8) @ Level 1", [508, 358, 718, 512], [537.0, 376.0], l1_bays[2]),
+        ("M/S12", "M", "North Library Wall (WP #9-#10) @ Level 1", [722, 358, 990, 512], [750.0, 376.0], l1_bays[3]),
+    ]
+    l23_specs = [
+        ("N/S12", "N", "North Library Wall (WP #4-#5) @ Levels 2 & 3", [60, 502, 302, 682], [96.0, 567.0], bays[0]),
+        ("P/S12", "P", "North Library Wall (WP #5-#6) @ Levels 2 & 3", [305, 502, 530, 682], [341.0, 567.0], bays[1]),
+        ("Q/S12", "Q", "North Library Wall (WP #7-#8) @ Levels 2 & 3", [532, 502, 745, 682], [554.0, 567.0], bays[2]),
+        ("R/S12", "R", "North Library Wall (WP #9-#10) @ Levels 2 & 3", [748, 502, 990, 682], [770.0, 567.0], bays[3]),
+    ]
+    new_details = [
+        _make_atomic_detail(did, call, title, bbox, org, 3.375, ["03-a3:PLAN/A3", "33-s2:PLAN/S2"], scale_label='1/8" = 1\'-0"', scale_ratio=96.0)
+        for did, call, title, bbox, org, _ in l1_specs
+    ] + [
+        _make_atomic_detail(did, call, title, bbox, org, 3.375, ["04-a4:PLAN/A4", "05-a5:PLAN/A5", "34-s3:PLAN/S3"], scale_label='1/8" = 1\'-0"', scale_ratio=96.0)
+        for did, call, title, bbox, org, _ in l23_specs
+    ]
+    _atomize_and_remap(record, {"WALLS_J_TO_M/S12", "WALLS_N_TO_R/S12"}, new_details, {"WALLS_J_TO_M/S12": "J/S12", "WALLS_N_TO_R/S12": "N/S12"})
+
+    items: list[dict[str, Any]] = []
+    for idx, (did, _, title, _, _, (p0, p1)) in enumerate(l1_specs, start=1):
+        span = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        tb = TraceBuilder(f"s12-{did.split('/')[0].lower()}", did)
+        tb.add("lvl2", "datum_line", [[-2.0, 0.0], [round(span + 2.0, 2), 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="LEVEL 2 (+114'-6\")")
+        tb.add("lvl1", "datum_line", [[-2.0, -14.5], [round(span + 2.0, 2), -14.5]], ingetrazo_layer="L-ANNO-GRID", notes="LEVEL 1 (+100'-0\")")
+        tb.wall_poly("spandrel", rect_poly(0.0, -4.5, span, 0.0), f"{title} L2 Concrete Spandrel Beam", mat=MAT_CONC, thick_in=12.0)
+        tb.wall_poly("base", rect_poly(0.0, -15.5, span, -14.0), f"{title} L1 Grade Beam & Sill Wall", mat=MAT_CONC, thick_in=12.0)
+        for m_i in range(4):
+            cx = round(m_i * span / 3.0, 2)
+            tb.wall_poly(f"col-{m_i+1}", rect_poly(cx - 0.65, -18.5, cx + 0.65, 3.0), f"{title} Vertical Concrete Wall Pier #{m_i+1}", mat=MAT_CONC, kind="column_rect", thick_in=12.0)
+        tb.add("glaze", "window_opening", rect_poly(1.5, -12.0, span - 1.5, -4.5), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ-CURTAIN", notes=f"{title} Level 1 Glazing Band")
+        items.extend(tb.items)
+
+    for idx, (did, _, title, _, _, (p0, p1)) in enumerate(l23_specs, start=1):
+        span = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        tb = TraceBuilder(f"s12-{did.split('/')[0].lower()}", did)
+        tb.add("wf", "datum_line", [[-3.0, 16.3], [round(span + 3.0, 2), 16.3]], ingetrazo_layer="L-ANNO-GRID", notes="TOP OF ROOF WF")
+        tb.add("lvl3", "datum_line", [[-3.0, 0.0], [round(span + 3.0, 2), 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="LEVEL 3 (+128'-6\")")
+        tb.add("lvl2", "datum_line", [[-3.0, -14.0], [round(span + 3.0, 2), -14.0]], ingetrazo_layer="L-ANNO-GRID", notes="LEVEL 2 (+114'-6\")")
+        tb.wall_poly("roof-band", rect_poly(-2.5, 13.8, span + 2.5, 16.5), f"{title} Roof Eave Concrete Band", mat=MAT_CONC, thick_in=12.0)
+        tb.wall_poly("spandrel-l3", rect_poly(-2.0, -2.5, span + 2.0, 0.0), f"{title} Level 3 Edge Girder & Curb", mat=MAT_CONC, thick_in=12.0)
+        tb.wall_poly("spandrel-l2", rect_poly(-2.0, -14.8, span + 2.0, -13.0), f"{title} Level 2 Perimeter Wall Footing / Girder", mat=MAT_CONC, thick_in=12.0)
+        tb.wall_poly("jamb-w", rect_poly(-3.0, -15.5, 0.0, 17.0), f"{title} West H-Column Bearing Jamb", mat=MAT_CONC, kind="h_column", thick_in=12.0)
+        tb.wall_poly("jamb-e", rect_poly(span, -15.5, span + 3.0, 17.0), f"{title} East H-Column Bearing Jamb", mat=MAT_CONC, kind="h_column", thick_in=12.0)
+        tb.add("curtain", "window_opening", rect_poly(0.0, 0.0, span, 13.8), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ-CURTAIN", notes=f"{title} Faceted North Clerestory")
+        items.extend(tb.items)
+
+    record["primitives"] = items
+
+
+def build_38_s7(record: dict[str, Any]) -> None:
+    """Atomize & trace Level Two Tangential Girders & Radial Cantilevers on 38-s7."""
+    fg = _fan_ring_geometry()
+    c13, c14, c15, c16, c17, c18, c19, c20 = (fg[k] for k in ("c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20"))
+    g2_spans = [
+        math.hypot(c14[0] - c13[0], c14[1] - c13[1]),
+        math.hypot(c16[0] - c15[0], c16[1] - c15[1]),
+        math.hypot(c18[0] - c17[0], c18[1] - c17[1]),
+        math.hypot(c20[0] - c19[0], c20[1] - c19[1]),
+    ]
+    specs = [
+        ("A/S7", "A", "Girder G2.1 Elevation (Bay 1 Fulcrum)", [52, 0, 344, 118], [100.0, 26.0], g2_spans[0], 2.6, [0.0, g2_spans[0]], 2.0, 3.0),
+        ("B/S7", "B", "Girder G2.2 Elevation (Bay 2 Fulcrum)", [346, 0, 605, 118], [355.0, 26.0], g2_spans[1], 2.6, [0.0, g2_spans[1]], 0.0, 0.0),
+        ("C/S7", "C", "Girder G2.3 Elevation (Bay 3 Fulcrum)", [607, 0, 960, 118], [612.0, 26.0], g2_spans[2], 2.6, [0.0, g2_spans[2]], 0.0, 5.0),
+        ("D/S7", "D", "Girder G2.4 Elevation (Inner Ring / Bay 4)", [52, 122, 365, 250], [100.0, 152.0], g2_spans[3], 2.8, [0.0, g2_spans[3]], 0.0, 2.0),
+        ("E/S7", "E", "Girder G2.6 Elevation (Fulcrum Transfer Span)", [368, 122, 740, 250], [416.0, 152.0], 34.0, 2.6, [0.0, 34.0], 0.0, 0.0),
+        ("F/S7", "F", "Girder G2.9 Elevation (Inner Drum Chord)", [742, 122, 1066, 250], [805.0, 146.0], 25.3, 2.6, [0.0, 25.3], 2.0, 2.0),
+        ("J/S7", "J", "Beam BM 2.4 Elevation (North Cantilever)", [418, 254, 700, 398], [446.0, 270.0], 23.1, 2.2, [0.0, 23.1], 3.5, 5.67),
+        ("L/S7", "L", "Beam BM 2.7 Elevation (Radial Floor Rib)", [52, 355, 315, 472], [118.0, 380.0], 19.6, 2.2, [0.0, 19.6], 0.0, 2.0),
+    ]
+    new_details = [
+        _make_atomic_detail(did, call, title, bbox, org, 6.75, ["34-s3:PLAN/S3"])
+        for did, call, title, bbox, org, *_ in specs
+    ]
+    _atomize_and_remap(
+        record,
+        {"G2_1_TO_G2_3/S7", "G2_4_TO_G2_9/S7", "BM2_1_TO_2_29/S7", "BM2_7_TO_2_45/S7"},
+        new_details,
+        {"G2_1_TO_G2_3/S7": "A/S7", "G2_4_TO_G2_9/S7": "D/S7", "BM2_1_TO_2_29/S7": "J/S7", "BM2_7_TO_2_45/S7": "L/S7"},
+    )
+    items: list[dict[str, Any]] = []
+    for did, _, title, _, _, span, depth, sups, cl, cr in specs:
+        tb = TraceBuilder(f"s7-{did.split('/')[0].lower()}", did)
+        _trace_girder_elev(tb, span, depth, sups, cant_left_ft=cl, cant_right_ft=cr, note_prefix=title)
+        items.extend(tb.items)
+    record["primitives"] = items
+
+
+def build_39_s8(record: dict[str, Any]) -> None:
+    """Atomize & trace Level Three Tangential Girders G3.1-G3.8 on 39-s8."""
+    fg = _fan_ring_geometry()
+    c13, c14, c15, c16, c17, c18, c19, c20 = (fg[k] for k in ("c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20"))
+    g3_spans = [
+        math.hypot(c14[0] - c13[0], c14[1] - c13[1]),
+        math.hypot(c16[0] - c15[0], c16[1] - c15[1]),
+        math.hypot(c18[0] - c17[0], c18[1] - c17[1]),
+        math.hypot(c20[0] - c19[0], c20[1] - c19[1]),
+    ]
+    specs = [
+        ("A/S8", "A", "Girder G3.1 Elevation (Level 3 Bay 1 Fulcrum)", [52, 0, 345, 148], [100.0, 76.0], g3_spans[0], 2.6, [0.0, g3_spans[0]], 1.5, 2.5),
+        ("B/S8", "B", "Girder G3.2 Elevation (Level 3 Bay 2 Fulcrum)", [348, 0, 615, 148], [358.0, 76.0], g3_spans[1], 2.6, [0.0, g3_spans[1]], 0.0, 0.0),
+        ("C/S8", "C", "Girder G3.3 Elevation (Level 3 Bay 3 Fulcrum)", [618, 0, 1020, 148], [628.0, 76.0], g3_spans[2], 2.6, [0.0, g3_spans[2]], 0.0, 6.0),
+        ("D/S8", "D", "Girder G3.4 Elevation (Level 3 Bay 4 Fulcrum)", [52, 152, 375, 280], [100.0, 194.0], g3_spans[3], 2.6, [0.0, g3_spans[3]], 0.0, 1.5),
+        ("E/S8", "E", "Girder G3.5 Elevation (Level 3 Inner Drum)", [378, 152, 825, 280], [426.0, 194.0], 32.8, 2.6, [0.0, 32.8], 0.0, 1.5),
+        ("F/S8", "F", "Girder G3.8 Elevation (Level 3 Periodical Span)", [52, 284, 465, 420], [110.0, 314.0], 39.0, 2.6, [0.0, 39.0], 0.0, 0.0),
+    ]
+    new_details = [
+        _make_atomic_detail(did, call, title, bbox, org, 6.75, ["35-s4:PLAN/S4"])
+        for did, call, title, bbox, org, *_ in specs
+    ]
+    _atomize_and_remap(
+        record,
+        {"G3_1_TO_3_3/S8", "G3_4_TO_3_5/S8", "G3_8_TO_3_11/S8"},
+        new_details,
+        {"G3_1_TO_3_3/S8": "A/S8", "G3_4_TO_3_5/S8": "D/S8", "G3_8_TO_3_11/S8": "F/S8"},
+    )
+    items: list[dict[str, Any]] = []
+    for did, _, title, _, _, span, depth, sups, cl, cr in specs:
+        tb = TraceBuilder(f"s8-{did.split('/')[0].lower()}", did)
+        _trace_girder_elev(tb, span, depth, sups, cant_left_ft=cl, cant_right_ft=cr, note_prefix=title)
+        items.extend(tb.items)
+    record["primitives"] = items
+
+
+def build_40_s9(record: dict[str, Any]) -> None:
+    """Calibrate & trace Top-Row Cantilever & Radial Beams B3.1-B3.21 on 40-s9."""
+    _set_det_calib(record, "BM3_1_TO_3_21/S9", [112.0, 19.0], 6.75)
+    tb = TraceBuilder("s9-row1", "BM3_1_TO_3_21/S9")
+    for bslug, bx0, bx1, depth, sups, note in [
+        ("b3-1", 0.0, 13.5, 3.8, [0.0, 12.2], "Beam B3.1 Concrete Cantilever Elevation"),
+        ("b3-2", 22.8, 37.5, 3.8, [22.8, 36.2], "Beam B3.2 Concrete Elevation"),
+        ("b3-3-4", 48.9, 79.7, 2.3, [48.9, 64.3, 79.7], "Beams B3.3 / B3.4 Two-Span Concrete Elevation"),
+        ("b3-6", 88.0, 116.7, 2.4, [88.0, 116.7], "Beam B3.6 Long-Span Concrete Elevation"),
+    ]:
+        tb.add(f"{bslug}-dat", "datum_line", [[round(bx0 - 2.0, 2), 0.0], [round(bx1 + 2.0, 2), 0.0]], ingetrazo_layer="L-ANNO-GRID", notes=f"{note} Datum EL. +128'-6\"")
+        tb.wall_poly(bslug, rect_poly(bx0, -depth, bx1, 0.0), note, mat=MAT_CONC, kind="structural_member", thick_in=14.0)
+        for s_i, sx in enumerate(sups, start=1):
+            tb.wall_poly(f"{bslug}-s{s_i}", rect_poly(sx - 0.6, -depth - 1.2, sx + 0.6, 0.2), f"{note} Support #{s_i}", mat=MAT_CONC, kind="column_rect", thick_in=12.0)
+    record["primitives"] = tb.items
+
+
+def build_41_s10(record: dict[str, Any]) -> None:
+    """Calibrate & trace Beams B3.49-B3.76 Row 1 Elevations on 41-s10."""
+    _set_det_calib(record, "BM3_49_TO_3_76/S10", [104.0, 26.0], 6.75)
+    tb = TraceBuilder("s10-row1", "BM3_49_TO_3_76/S10")
+    for bslug, bx0, bx1, depth, sups, note in [
+        ("b3-49", 0.0, 13.5, 4.2, [0.0, 13.5], "Beam B3.49 Elevation"),
+        ("b3-50", 24.3, 55.0, 2.5, [24.3, 29.0, 53.5], "Beam B3.50 Cantilever Elevation"),
+        ("b3-51-76", 64.9, 130.5, 2.5, [64.9, 70.5, 98.1, 128.5], "Continuous Cantilever Beams B3.51 / B3.76"),
+    ]:
+        tb.add(f"{bslug}-dat", "datum_line", [[round(bx0 - 2.0, 2), 0.0], [round(bx1 + 2.0, 2), 0.0]], ingetrazo_layer="L-ANNO-GRID", notes=f"{note} Datum EL. +128'-6\"")
+        tb.wall_poly(bslug, rect_poly(bx0, -depth, bx1, 0.0), note, mat=MAT_CONC, kind="structural_member", thick_in=14.0)
+        for s_i, sx in enumerate(sups, start=1):
+            tb.wall_poly(f"{bslug}-s{s_i}", rect_poly(sx - 0.55, -depth - 1.1, sx + 0.55, 0.2), f"{note} Support #{s_i}", mat=MAT_CONC, kind="column_rect", thick_in=12.0)
+    record["primitives"] = tb.items
+
+
+def build_42_s11(record: dict[str, Any]) -> None:
+    """Calibrate & trace South Wing & Core Structural Wall Elevations A-F on 42-s11."""
+    _set_det_calib(record, "WALLS_A_TO_F/S11", [112.0, 48.0], 3.375)
+    tb = TraceBuilder("s11-af", "WALLS_A_TO_F/S11")
+    tb.add("datum-l3", "datum_line", [[-4.0, 0.0], [272.0, 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="LEVEL 3 (+128'-6\")")
+    tb.add("top-conc", "datum_line", [[-4.0, 13.0], [272.0, 13.0]], ingetrazo_layer="L-ANNO-GRID", notes="TOP OF CONCRETE WALL")
+    for wslug, wx0, wx1, ybot, ytop, note in [
+        ("wall-a-south", 0.0, 67.5, -9.0, 13.0, "Wall A: South Wall & Main Entrance Elevation"),
+        ("wall-b-wlobby", 75.5, 104.0, -9.0, 13.0, "Wall B: West Lobby Wall Elevation"),
+        ("wall-c-elobby", 116.5, 154.0, -9.0, 13.0, "Wall C: East Lobby Wall Elevation"),
+        ("wall-d-rare", 164.0, 208.5, -9.0, 13.0, "Wall D: South Wall @ Rare Book Room Elevation"),
+        ("wall-e-entry", 217.5, 232.0, -9.0, 13.0, "Wall E: East Entry Wall Elevation"),
+        ("wall-f-vault", 246.5, 259.0, -9.0, 13.0, "Wall F: West Vault Wall Elevation"),
+    ]:
+        tb.wall_poly(wslug, rect_poly(wx0, ybot, wx1, ytop), note, mat=MAT_CONC, kind="structural_wall", thick_in=12.0)
+    tb.add("wall-a-ent-open", "window_opening", rect_poly(2.0, 0.0, 32.0, 9.5), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ-CURTAIN", notes="South Main Entrance Canopy Opening")
+    record["primitives"] = tb.items
+
+
+def build_46_s15(record: dict[str, Any]) -> None:
+    """Calibrate & trace Mezzanine Slab Reinforcing Plan MEZZ_N1_N2/S15 anchored @ WP #3A."""
+    _set_det_calib(record, "MEZZ_N1_N2/S15", [701.0, 414.0], 3.375)
+    tb = TraceBuilder("s15-mezz", "MEZZ_N1_N2/S15")
+    for r_ft, rslug, mat_id, note in [
+        (17.5, "ring-drum", MAT_CONC, "Mezzanine Inner Core Drum Edge R=17.5'"),
+        (22.0, "ring-rail", MAT_STEEL, "Mezzanine Gallery Rail Edge Ring R=22.0'"),
+        (31.83, "ring-well", MAT_CONC, "Mezzanine Well Girder Ring R=31.8'"),
+        (44.0, "ring-open", MAT_CONC, "Mezzanine Cantilever Edge Beam R=44.0'"),
+        (46.33, "ring-desk", MAT_CONC, "Mezzanine Outer Desk Arc R=46.3'"),
+    ]:
+        tb.add(rslug, "construction_arc", _pts_r(arc_pts((0.0, 0.0), r_ft, 25.0, 172.0, steps=40)), fabrica_material_id=mat_id, ingetrazo_layer="L-STR-REBAR", notes=note)
+    for ang_deg, r_label in ((165.0, "west"), (137.0, "b"), (99.4, "c"), (64.5, "d"), (40.3, "east")):
+        p0 = polar_pt((0.0, 0.0), 17.5, ang_deg)
+        p1 = polar_pt((0.0, 0.0), 46.3, ang_deg)
+        tb.add(f"rad-{r_label}", "datum_line", [_pts_r([p0, p1])[0], _pts_r([p0, p1])[1]], ingetrazo_layer="L-ANNO-RAY", notes=f"Mezzanine Reinforcing Radial Ray @ {ang_deg:.1f}°")
+    record["primitives"] = tb.items
+
+
+def build_14_a14(record: dict[str, Any]) -> None:
+    """Calibrate & trace Level 2 Stack #209 & Study Carrels Row 7 on 14-a14."""
+    _set_det_calib(record, "ROW7_L2_209_CARRELS/A14", [108.0, 604.0], 6.75)
+    tb = TraceBuilder("a14-row7", "ROW7_L2_209_CARRELS/A14")
+    tb.add("flr", "datum_line", [[-2.0, 0.0], [140.0, 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="L2 #209 / #209A Floor Datum")
+    tb.add("clg", "datum_line", [[-2.0, 9.93], [140.0, 9.93]], ingetrazo_layer="L-ANNO-GRID", notes="L2 #209 Ceiling Line")
+    for wslug, x0, x1, mat_id, note in [
+        ("n-209", 0.0, 42.5, MAT_GLASS, "North #209 Stacks & Reading Glazed Screen Wall"),
+        ("w-209", 44.4, 75.6, MAT_GYPSUM, "West #209 Stack Wall Elevation"),
+        ("e-209a", 79.1, 99.6, MAT_GYPSUM, "East #209A Wall Elevation with Two Doors"),
+        ("w-209a", 102.5, 138.0, MAT_GYPSUM, "West #209A Wall Elevation"),
+    ]:
+        tb.part_seg(f"{wslug}-top", (x0, 9.93), (x1, 9.93), thick_ft=0.35, notes=note, mat=mat_id)
+        tb.part_seg(f"{wslug}-bot", (x0, 0.0), (x1, 0.0), thick_ft=0.35, notes=note, mat=mat_id)
+    for d_i, (dx0, dx1) in enumerate(((2.1, 6.8), (12.7, 17.5), (33.2, 37.9), (82.1, 85.0), (89.5, 92.4), (103.1, 106.1), (111.1, 114.1), (125.0, 128.0)), start=1):
+        tb.add(f"door-{d_i}", "window_opening", rect_poly(dx0, 0.0, dx1, 7.0), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-ARCH-DOOR", notes=f"Room 209/209A Door Opening #{d_i}")
+    record["primitives"] = tb.items
+
+
+def build_15_a15(record: dict[str, Any]) -> None:
+    """Calibrate & trace Main Lobby #317 Interior Elevations (North/East/South) on 15-a15."""
+    _set_det_calib(record, "ROW8_LOBBY_317/A15", [86.0, 682.0], 6.75)
+    tb = TraceBuilder("a15-row8", "ROW8_LOBBY_317/A15")
+    tb.add("flr", "datum_line", [[-2.0, 0.0], [144.0, 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="Lobby #317 Level 3 Floor Datum")
+    tb.add("clg", "datum_line", [[-2.0, 8.3], [144.0, 8.3]], ingetrazo_layer="L-ANNO-GRID", notes="Lobby #317 Soffit Datum")
+    for wslug, x0, x1, kind, mat_id, note in [
+        ("lobby-n", 0.0, 52.7, "window_opening", MAT_GLASS, "North Lobby #317 Vestibule & Glazing Wall"),
+        ("lobby-e", 55.7, 88.0, "structural_wall", MAT_BRICK, "East Lobby #317 Brick-Faced Wall & Double Door"),
+        ("lobby-s", 90.7, 141.0, "window_opening", MAT_GLASS, "South Lobby #317 Main Entry Storefront Window Wall"),
+    ]:
+        tb.add(wslug, kind, rect_poly(x0, 0.0, x1, 8.3), closed=True, fabrica_material_id=mat_id, ingetrazo_layer="L-ARCH-ELEV", notes=note)
+    record["primitives"] = tb.items
+
+
+def build_16_a16(record: dict[str, Any]) -> None:
+    """Calibrate & trace Upper Receiving Room #321 Interior Elevations (Row 2) on 16-a16."""
+    _set_det_calib(record, "ROW2_321_UPPER/A16", [330.0, 183.0], 6.75)
+    tb = TraceBuilder("a16-row2", "ROW2_321_UPPER/A16")
+    tb.add("flr", "datum_line", [[-2.0, 0.0], [80.0, 0.0]], ingetrazo_layer="L-ANNO-GRID", notes="Receiving Room #321 Floor Datum")
+    tb.add("clg", "datum_line", [[-2.0, 12.0], [80.0, 12.0]], ingetrazo_layer="L-ANNO-GRID", notes="Receiving Room #321 Ceiling Line")
+    tb.add("north-321", "window_opening", rect_poly(0.0, 8.74, 45.6, 12.0), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ-CURTAIN", notes="North Wall #321 High Clerestory Window Ribbon")
+    tb.wall_poly("north-321-wall", rect_poly(0.0, 0.0, 45.6, 8.74), "North Wall #321 Cedar Wainscot & Wall", mat=MAT_GYPSUM, kind="partition", thick_in=6.0)
+    tb.wall_poly("west-321-wall", rect_poly(51.1, 0.0, 78.2, 12.0), "West Wall #321 Receiving Elevation", mat=MAT_GYPSUM, kind="partition", thick_in=6.0)
+    for d_i, (dx0, dx1) in enumerate(((56.0, 59.3), (71.7, 75.0)), start=1):
+        tb.add(f"door-{d_i}", "window_opening", rect_poly(dx0, 0.0, dx1, 7.0), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-ARCH-DOOR", notes=f"Room 321 Door Opening #{d_i}")
+    record["primitives"] = tb.items
+
+
 SHEET_BUILDERS: dict[str, Any] = {
     "07-a7": build_07_a7_details,
     "11-a11": build_11_a11,
     "12-a12": build_12_a12,
     "13-a13": build_13_a13,
+    "14-a14": build_14_a14,
+    "15-a15": build_15_a15,
+    "16-a16": build_16_a16,
     "17-a17": build_17_a17,
     "18-a18": build_18_a18,
     "22-a22": build_22_a22,
@@ -1168,6 +1526,13 @@ SHEET_BUILDERS: dict[str, Any] = {
     "30-f2": build_30_f2,
     "31-f3": build_31_f3,
     "37-s6": build_37_s6,
+    "38-s7": build_38_s7,
+    "39-s8": build_39_s8,
+    "40-s9": build_40_s9,
+    "41-s10": build_41_s10,
+    "42-s11": build_42_s11,
+    "43-s12": build_43_s12,
+    "46-s15": build_46_s15,
     "47-s16": build_47_s16,
 }
 

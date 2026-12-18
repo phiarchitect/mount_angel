@@ -13,28 +13,63 @@
       "callout_number": "A-D",
       "title": "Level 3 Beams BM 3.49, 3.50, 3.51 & 3.76 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 0, 1066, 125],
+      "bbox_px": [
+        52,
+        0,
+        1066,
+        125
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
       "px_per_ft_y": 6.75,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_source": "calibrated",
+      "origin_px": [
+        104.0,
+        26.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "radial_section",
         "elevation_ft": 0.0,
         "subject": "Long Outer-Bay Radial Fan Beams Bearing on Exterior Wall & Paired Columns"
       },
-      "parent_refs": ["35-s4:PLAN/S4", "40-s9"],
-      "status": "segmented"
+      "parent_refs": [
+        "35-s4:PLAN/S4",
+        "40-s9"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          1.6124,
+          3.3857,
+          0.0
+        ],
+        "u_axis": [
+          0.429966,
+          0.902845,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 3 Beams B3.49-B3.76 Cantilever Series"
+      }
     },
     {
       "detail_id": "BM3_53_TO_3_91/S10",
       "callout_number": "E-K",
       "title": "Level 3 Beams BM 3.53, 3.77, 3.55, 3.78, 3.73 & 3.91 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 128, 1066, 252],
+      "bbox_px": [
+        52,
+        128,
+        1066,
+        252
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -47,7 +82,9 @@
         "elevation_ft": 0.0,
         "subject": "Cantilevered & Tapered Outer Fan Haunch Ribs"
       },
-      "parent_refs": ["35-s4:PLAN/S4"],
+      "parent_refs": [
+        "35-s4:PLAN/S4"
+      ],
       "status": "segmented"
     },
     {
@@ -55,7 +92,12 @@
       "callout_number": "L-P",
       "title": "Level 3 Beams BM 3.75, 3.93, 3.72 & 3.90 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 256, 1066, 348],
+      "bbox_px": [
+        52,
+        256,
+        1066,
+        348
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -68,7 +110,10 @@
         "elevation_ft": 0.0,
         "subject": "Stair Well Header Beams & Cantilevered Reading Room Brackets"
       },
-      "parent_refs": ["35-s4:PLAN/S4", "22-a22"],
+      "parent_refs": [
+        "35-s4:PLAN/S4",
+        "22-a22"
+      ],
       "status": "segmented"
     },
     {
@@ -76,7 +121,12 @@
       "callout_number": "N-Y",
       "title": "Level 3 Deep Shear/Wall-Beam Framing BM 3.94-3.99, BM 3.69 & BM 3.88 Elevations",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 352, 1066, 515],
+      "bbox_px": [
+        52,
+        352,
+        1066,
+        515
+      ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
       "px_per_ft_x": 6.75,
@@ -89,11 +139,441 @@
         "elevation_ft": 0.0,
         "subject": "Deep 16\" Shear Beams & Exterior Tapered Cantilever Overhangs"
       },
-      "parent_refs": ["35-s4:PLAN/S4", "42-s11"],
+      "parent_refs": [
+        "35-s4:PLAN/S4",
+        "42-s11"
+      ],
       "status": "segmented"
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "s10-row1-001-b3-49-dat",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          15.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beam B3.49 Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s10-row1-002-b3-49",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.0,
+          -4.2
+        ],
+        [
+          13.5,
+          -4.2
+        ],
+        [
+          13.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.49 Elevation",
+      "label": null
+    },
+    {
+      "id": "s10-row1-003-b3-49-s1",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.55,
+          -5.3
+        ],
+        [
+          0.55,
+          -5.3
+        ],
+        [
+          0.55,
+          0.2
+        ],
+        [
+          -0.55,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.49 Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s10-row1-004-b3-49-s2",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          12.95,
+          -5.3
+        ],
+        [
+          14.05,
+          -5.3
+        ],
+        [
+          14.05,
+          0.2
+        ],
+        [
+          12.95,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.49 Elevation Support #2",
+      "label": null
+    },
+    {
+      "id": "s10-row1-005-b3-50-dat",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          22.3,
+          0.0
+        ],
+        [
+          57.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Beam B3.50 Cantilever Elevation Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s10-row1-006-b3-50",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          24.3,
+          -2.5
+        ],
+        [
+          55.0,
+          -2.5
+        ],
+        [
+          55.0,
+          0.0
+        ],
+        [
+          24.3,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.50 Cantilever Elevation",
+      "label": null
+    },
+    {
+      "id": "s10-row1-007-b3-50-s1",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          23.75,
+          -3.6
+        ],
+        [
+          24.85,
+          -3.6
+        ],
+        [
+          24.85,
+          0.2
+        ],
+        [
+          23.75,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.50 Cantilever Elevation Support #1",
+      "label": null
+    },
+    {
+      "id": "s10-row1-008-b3-50-s2",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          28.45,
+          -3.6
+        ],
+        [
+          29.55,
+          -3.6
+        ],
+        [
+          29.55,
+          0.2
+        ],
+        [
+          28.45,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.50 Cantilever Elevation Support #2",
+      "label": null
+    },
+    {
+      "id": "s10-row1-009-b3-50-s3",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          52.95,
+          -3.6
+        ],
+        [
+          54.05,
+          -3.6
+        ],
+        [
+          54.05,
+          0.2
+        ],
+        [
+          52.95,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Beam B3.50 Cantilever Elevation Support #3",
+      "label": null
+    },
+    {
+      "id": "s10-row1-010-b3-51-76-dat",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          62.9,
+          0.0
+        ],
+        [
+          132.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Datum EL. +128'-6\"",
+      "label": null
+    },
+    {
+      "id": "s10-row1-011-b3-51-76",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          64.9,
+          -2.5
+        ],
+        [
+          130.5,
+          -2.5
+        ],
+        [
+          130.5,
+          0.0
+        ],
+        [
+          64.9,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76",
+      "label": null
+    },
+    {
+      "id": "s10-row1-012-b3-51-76-s1",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          64.35,
+          -3.6
+        ],
+        [
+          65.45,
+          -3.6
+        ],
+        [
+          65.45,
+          0.2
+        ],
+        [
+          64.35,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #1",
+      "label": null
+    },
+    {
+      "id": "s10-row1-013-b3-51-76-s2",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          69.95,
+          -3.6
+        ],
+        [
+          71.05,
+          -3.6
+        ],
+        [
+          71.05,
+          0.2
+        ],
+        [
+          69.95,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #2",
+      "label": null
+    },
+    {
+      "id": "s10-row1-014-b3-51-76-s3",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          97.55,
+          -3.6
+        ],
+        [
+          98.65,
+          -3.6
+        ],
+        [
+          98.65,
+          0.2
+        ],
+        [
+          97.55,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #3",
+      "label": null
+    },
+    {
+      "id": "s10-row1-015-b3-51-76-s4",
+      "detail_id": "BM3_49_TO_3_76/S10",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          127.95,
+          -3.6
+        ],
+        [
+          129.05,
+          -3.6
+        ],
+        [
+          129.05,
+          0.2
+        ],
+        [
+          127.95,
+          0.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #4",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-S10-BEAM-001",
@@ -110,7 +590,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "level3_reading_room",
-      "cross_refs": ["35-s4:PLAN/S4", "40-s9"]
+      "cross_refs": [
+        "35-s4:PLAN/S4",
+        "40-s9"
+      ]
     },
     {
       "fact_id": "F-S10-BEAM-002",
@@ -127,7 +610,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["42-s11"]
+      "cross_refs": [
+        "42-s11"
+      ]
     },
     {
       "fact_id": "F-S10-CANT-001",
@@ -144,7 +629,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["17-a17:1/A17"]
+      "cross_refs": [
+        "17-a17:1/A17"
+      ]
     },
     {
       "fact_id": "F-S10-STAIR-001",
@@ -161,7 +648,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["44-s13"]
+      "cross_refs": [
+        "44-s13"
+      ]
     },
     {
       "fact_id": "F-S10-DAT-001",
@@ -178,7 +667,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.Z_L3_FT",
-      "cross_refs": ["35-s4:PLAN/S4"]
+      "cross_refs": [
+        "35-s4:PLAN/S4"
+      ]
     }
   ],
   "notes": "Level Three Framing Details III (41-s10) completing beams BM 3.49-3.99, tapered perimeter cantilevers, and deep wall-coupling beams."

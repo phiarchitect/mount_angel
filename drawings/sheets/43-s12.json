@@ -13,7 +13,12 @@
       "callout_number": "A-D",
       "title": "Vault North, East @ Periodical Lounge, Wall @ WP #4 & East Library Wall Elevations (A-D)",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 0, 1066, 210],
+      "bbox_px": [
+        52,
+        0,
+        1066,
+        210
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.375,
@@ -25,7 +30,11 @@
         "plane": "vertical_detail",
         "subject": "East Diagonal (Ray E to WP #10) & West Corner Retaining/Bearing Walls"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "35-s4:PLAN/S4", "42-s11"],
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "35-s4:PLAN/S4",
+        "42-s11"
+      ],
       "status": "segmented"
     },
     {
@@ -33,7 +42,12 @@
       "callout_number": "E-H",
       "title": "Col C.13 Retaining Walls (E, F) & Electronics Equipment Rm South/North Walls (G, H)",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 212, 1020, 355],
+      "bbox_px": [
+        52,
+        212,
+        1020,
+        355
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.375,
@@ -45,57 +59,2424 @@
         "plane": "vertical_detail",
         "subject": "5-Sided Level 1 Retaining Core Facets & Grade-Beam Openings"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "03-a3:PLAN/A3"],
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "03-a3:PLAN/A3"
+      ],
       "status": "segmented"
     },
     {
-      "detail_id": "WALLS_J_TO_M/S12",
-      "callout_number": "J-M",
-      "title": "North Library Foundation Wall @ Level 1 (Between WP #4-#5, #5-#6, #7-#8 & #9-#10)",
+      "detail_id": "J/S12",
+      "callout_number": "J",
+      "title": "North Library Wall (WP #4-#5) @ Level 1",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 358, 1020, 512],
+      "bbox_px": [
+        60,
+        358,
+        300,
+        512
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.375,
       "px_per_ft_y": 3.375,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_source": "calibrated",
+      "origin_px": [
+        109.0,
+        376.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
-        "elevation_ft": -28.5,
-        "subject": "Level 1 Retaining Foundation Bays Over Belled Caissons & Clerestory Windows"
+        "subject": "North Library Wall (WP #4-#5) @ Level 1"
       },
-      "parent_refs": ["33-s2:PLAN/S2", "12-a12:NORTH/A12"],
-      "status": "segmented"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -84.2018,
+          10.5329,
+          -14.0
+        ],
+        "u_axis": [
+          0.488117,
+          0.872778,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 1 North Wall Bay #1 Elevation J/S12"
+      }
     },
     {
-      "detail_id": "WALLS_N_TO_R/S12",
-      "callout_number": "N-R",
-      "title": "North Library Perimeter Spandrel Wall @ Levels 2 & 3 (Bays WP #4-#10)",
+      "detail_id": "K/S12",
+      "callout_number": "K",
+      "title": "North Library Wall (WP #5-#6) @ Level 1",
       "view_type": "detail_elevation",
-      "bbox_px": [52, 516, 1020, 682],
+      "bbox_px": [
+        302,
+        358,
+        505,
+        512
+      ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.375,
       "px_per_ft_y": 3.375,
-      "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "scale_source": "calibrated",
+      "origin_px": [
+        326.0,
+        376.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
-        "subject": "Upper Level Spandrel Concrete Beams Spanning Between Perimeter H-Columns"
+        "subject": "North Library Wall (WP #5-#6) @ Level 1"
       },
-      "parent_refs": ["34-s3:PLAN/S3", "35-s4:PLAN/S4", "45-s14"],
-      "status": "segmented"
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -55.2843,
+          57.8446,
+          -14.0
+        ],
+        "u_axis": [
+          0.844576,
+          0.535435,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 1 North Wall Bay #2 Elevation K/S12"
+      }
+    },
+    {
+      "detail_id": "L/S12",
+      "callout_number": "L",
+      "title": "North Library Wall (WP #7-#8) @ Level 1",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        508,
+        358,
+        718,
+        512
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        537.0,
+        376.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #7-#8) @ Level 1"
+      },
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -9.0414,
+          82.9576,
+          -14.0
+        ],
+        "u_axis": [
+          0.999648,
+          0.02652,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 1 North Wall Bay #3 Elevation L/S12"
+      }
+    },
+    {
+      "detail_id": "M/S12",
+      "callout_number": "M",
+      "title": "North Library Wall (WP #9-#10) @ Level 1",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        722,
+        358,
+        990,
+        512
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        750.0,
+        376.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #9-#10) @ Level 1"
+      },
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "33-s2:PLAN/S2"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          44.2786,
+          81.7752,
+          -14.0
+        ],
+        "u_axis": [
+          0.967666,
+          -0.252234,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Level 1 North Wall Bay #4 Elevation M/S12"
+      }
+    },
+    {
+      "detail_id": "N/S12",
+      "callout_number": "N",
+      "title": "North Library Wall (WP #4-#5) @ Levels 2 & 3",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        60,
+        502,
+        302,
+        682
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        96.0,
+        567.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #4-#5) @ Levels 2 & 3"
+      },
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5",
+        "34-s3:PLAN/S3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          0.0
+        ],
+        "u_axis": [
+          0.488117,
+          0.872778,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Levels 2 & 3 North Clerestory Wall Bay #1 Elevation N/S12"
+      }
+    },
+    {
+      "detail_id": "P/S12",
+      "callout_number": "P",
+      "title": "North Library Wall (WP #5-#6) @ Levels 2 & 3",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        305,
+        502,
+        530,
+        682
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        341.0,
+        567.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #5-#6) @ Levels 2 & 3"
+      },
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5",
+        "34-s3:PLAN/S3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -59.2553,
+          61.9996,
+          0.0
+        ],
+        "u_axis": [
+          0.851409,
+          0.524503,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Levels 2 & 3 North Clerestory Wall Bay #2 Elevation P/S12"
+      }
+    },
+    {
+      "detail_id": "Q/S12",
+      "callout_number": "Q",
+      "title": "North Library Wall (WP #7-#8) @ Levels 2 & 3",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        532,
+        502,
+        745,
+        682
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        554.0,
+        567.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #7-#8) @ Levels 2 & 3"
+      },
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5",
+        "34-s3:PLAN/S3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -9.6093,
+          88.1674,
+          0.0
+        ],
+        "u_axis": [
+          0.999714,
+          0.023929,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Levels 2 & 3 North Clerestory Wall Bay #3 Elevation Q/S12"
+      }
+    },
+    {
+      "detail_id": "R/S12",
+      "callout_number": "R",
+      "title": "North Library Wall (WP #9-#10) @ Levels 2 & 3",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        748,
+        502,
+        990,
+        682
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        770.0,
+        567.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Library Wall (WP #9-#10) @ Levels 2 & 3"
+      },
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "05-a5:PLAN/A5",
+        "34-s3:PLAN/S3"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          47.0276,
+          86.8521,
+          0.0
+        ],
+        "u_axis": [
+          0.967666,
+          -0.252234,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Levels 2 & 3 North Clerestory Wall Bay #4 Elevation R/S12"
+      }
     }
   ],
-  "primitives": [],
+  "primitives": [
+    {
+      "id": "s12-j-001-lvl2",
+      "detail_id": "J/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          48.68,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-j-002-lvl1",
+      "detail_id": "J/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          -14.5
+        ],
+        [
+          48.68,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 1 (+100'-0\")",
+      "label": null
+    },
+    {
+      "id": "s12-j-003-spandrel",
+      "detail_id": "J/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -4.5
+        ],
+        [
+          46.677,
+          -4.5
+        ],
+        [
+          46.677,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 L2 Concrete Spandrel Beam",
+      "label": null
+    },
+    {
+      "id": "s12-j-004-base",
+      "detail_id": "J/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          46.677,
+          -15.5
+        ],
+        [
+          46.677,
+          -14.0
+        ],
+        [
+          0.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 L1 Grade Beam & Sill Wall",
+      "label": null
+    },
+    {
+      "id": "s12-j-005-col-1",
+      "detail_id": "J/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          3.0
+        ],
+        [
+          -0.65,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #1",
+      "label": null
+    },
+    {
+      "id": "s12-j-006-col-2",
+      "detail_id": "J/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          14.91,
+          -18.5
+        ],
+        [
+          16.21,
+          -18.5
+        ],
+        [
+          16.21,
+          3.0
+        ],
+        [
+          14.91,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #2",
+      "label": null
+    },
+    {
+      "id": "s12-j-007-col-3",
+      "detail_id": "J/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          30.47,
+          -18.5
+        ],
+        [
+          31.77,
+          -18.5
+        ],
+        [
+          31.77,
+          3.0
+        ],
+        [
+          30.47,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #3",
+      "label": null
+    },
+    {
+      "id": "s12-j-008-col-4",
+      "detail_id": "J/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          46.03,
+          -18.5
+        ],
+        [
+          47.33,
+          -18.5
+        ],
+        [
+          47.33,
+          3.0
+        ],
+        [
+          46.03,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #4",
+      "label": null
+    },
+    {
+      "id": "s12-j-009-glaze",
+      "detail_id": "J/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          1.5,
+          -12.0
+        ],
+        [
+          45.177,
+          -12.0
+        ],
+        [
+          45.177,
+          -4.5
+        ],
+        [
+          1.5,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #4-#5) @ Level 1 Level 1 Glazing Band",
+      "label": null
+    },
+    {
+      "id": "s12-k-001-lvl2",
+      "detail_id": "K/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          46.14,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-k-002-lvl1",
+      "detail_id": "K/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          -14.5
+        ],
+        [
+          46.14,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 1 (+100'-0\")",
+      "label": null
+    },
+    {
+      "id": "s12-k-003-spandrel",
+      "detail_id": "K/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -4.5
+        ],
+        [
+          44.141,
+          -4.5
+        ],
+        [
+          44.141,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 L2 Concrete Spandrel Beam",
+      "label": null
+    },
+    {
+      "id": "s12-k-004-base",
+      "detail_id": "K/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          44.141,
+          -15.5
+        ],
+        [
+          44.141,
+          -14.0
+        ],
+        [
+          0.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 L1 Grade Beam & Sill Wall",
+      "label": null
+    },
+    {
+      "id": "s12-k-005-col-1",
+      "detail_id": "K/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          3.0
+        ],
+        [
+          -0.65,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #1",
+      "label": null
+    },
+    {
+      "id": "s12-k-006-col-2",
+      "detail_id": "K/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          14.06,
+          -18.5
+        ],
+        [
+          15.36,
+          -18.5
+        ],
+        [
+          15.36,
+          3.0
+        ],
+        [
+          14.06,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #2",
+      "label": null
+    },
+    {
+      "id": "s12-k-007-col-3",
+      "detail_id": "K/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          28.78,
+          -18.5
+        ],
+        [
+          30.08,
+          -18.5
+        ],
+        [
+          30.08,
+          3.0
+        ],
+        [
+          28.78,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #3",
+      "label": null
+    },
+    {
+      "id": "s12-k-008-col-4",
+      "detail_id": "K/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          43.49,
+          -18.5
+        ],
+        [
+          44.79,
+          -18.5
+        ],
+        [
+          44.79,
+          3.0
+        ],
+        [
+          43.49,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #4",
+      "label": null
+    },
+    {
+      "id": "s12-k-009-glaze",
+      "detail_id": "K/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          1.5,
+          -12.0
+        ],
+        [
+          42.641,
+          -12.0
+        ],
+        [
+          42.641,
+          -4.5
+        ],
+        [
+          1.5,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #5-#6) @ Level 1 Level 1 Glazing Band",
+      "label": null
+    },
+    {
+      "id": "s12-l-001-lvl2",
+      "detail_id": "L/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          46.29,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-l-002-lvl1",
+      "detail_id": "L/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          -14.5
+        ],
+        [
+          46.29,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 1 (+100'-0\")",
+      "label": null
+    },
+    {
+      "id": "s12-l-003-spandrel",
+      "detail_id": "L/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -4.5
+        ],
+        [
+          44.293,
+          -4.5
+        ],
+        [
+          44.293,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 L2 Concrete Spandrel Beam",
+      "label": null
+    },
+    {
+      "id": "s12-l-004-base",
+      "detail_id": "L/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          44.293,
+          -15.5
+        ],
+        [
+          44.293,
+          -14.0
+        ],
+        [
+          0.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 L1 Grade Beam & Sill Wall",
+      "label": null
+    },
+    {
+      "id": "s12-l-005-col-1",
+      "detail_id": "L/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          3.0
+        ],
+        [
+          -0.65,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #1",
+      "label": null
+    },
+    {
+      "id": "s12-l-006-col-2",
+      "detail_id": "L/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          14.11,
+          -18.5
+        ],
+        [
+          15.41,
+          -18.5
+        ],
+        [
+          15.41,
+          3.0
+        ],
+        [
+          14.11,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #2",
+      "label": null
+    },
+    {
+      "id": "s12-l-007-col-3",
+      "detail_id": "L/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          28.88,
+          -18.5
+        ],
+        [
+          30.18,
+          -18.5
+        ],
+        [
+          30.18,
+          3.0
+        ],
+        [
+          28.88,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #3",
+      "label": null
+    },
+    {
+      "id": "s12-l-008-col-4",
+      "detail_id": "L/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          43.64,
+          -18.5
+        ],
+        [
+          44.94,
+          -18.5
+        ],
+        [
+          44.94,
+          3.0
+        ],
+        [
+          43.64,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #4",
+      "label": null
+    },
+    {
+      "id": "s12-l-009-glaze",
+      "detail_id": "L/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          1.5,
+          -12.0
+        ],
+        [
+          42.793,
+          -12.0
+        ],
+        [
+          42.793,
+          -4.5
+        ],
+        [
+          1.5,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #7-#8) @ Level 1 Level 1 Glazing Band",
+      "label": null
+    },
+    {
+      "id": "s12-m-001-lvl2",
+      "detail_id": "M/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          54.33,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-m-002-lvl1",
+      "detail_id": "M/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.0,
+          -14.5
+        ],
+        [
+          54.33,
+          -14.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 1 (+100'-0\")",
+      "label": null
+    },
+    {
+      "id": "s12-m-003-spandrel",
+      "detail_id": "M/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -4.5
+        ],
+        [
+          52.333,
+          -4.5
+        ],
+        [
+          52.333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 L2 Concrete Spandrel Beam",
+      "label": null
+    },
+    {
+      "id": "s12-m-004-base",
+      "detail_id": "M/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          52.333,
+          -15.5
+        ],
+        [
+          52.333,
+          -14.0
+        ],
+        [
+          0.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 L1 Grade Beam & Sill Wall",
+      "label": null
+    },
+    {
+      "id": "s12-m-005-col-1",
+      "detail_id": "M/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          -18.5
+        ],
+        [
+          0.65,
+          3.0
+        ],
+        [
+          -0.65,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #1",
+      "label": null
+    },
+    {
+      "id": "s12-m-006-col-2",
+      "detail_id": "M/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          16.79,
+          -18.5
+        ],
+        [
+          18.09,
+          -18.5
+        ],
+        [
+          18.09,
+          3.0
+        ],
+        [
+          16.79,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #2",
+      "label": null
+    },
+    {
+      "id": "s12-m-007-col-3",
+      "detail_id": "M/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          34.24,
+          -18.5
+        ],
+        [
+          35.54,
+          -18.5
+        ],
+        [
+          35.54,
+          3.0
+        ],
+        [
+          34.24,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #3",
+      "label": null
+    },
+    {
+      "id": "s12-m-008-col-4",
+      "detail_id": "M/S12",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          51.68,
+          -18.5
+        ],
+        [
+          52.98,
+          -18.5
+        ],
+        [
+          52.98,
+          3.0
+        ],
+        [
+          51.68,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #4",
+      "label": null
+    },
+    {
+      "id": "s12-m-009-glaze",
+      "detail_id": "M/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          1.5,
+          -12.0
+        ],
+        [
+          50.833,
+          -12.0
+        ],
+        [
+          50.833,
+          -4.5
+        ],
+        [
+          1.5,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #9-#10) @ Level 1 Level 1 Glazing Band",
+      "label": null
+    },
+    {
+      "id": "s12-n-001-wf",
+      "detail_id": "N/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          16.3
+        ],
+        [
+          50.27,
+          16.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "TOP OF ROOF WF",
+      "label": null
+    },
+    {
+      "id": "s12-n-002-lvl3",
+      "detail_id": "N/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          0.0
+        ],
+        [
+          50.27,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 3 (+128'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-n-003-lvl2",
+      "detail_id": "N/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          -14.0
+        ],
+        [
+          50.27,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-n-004-roof-band",
+      "detail_id": "N/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.5,
+          13.8
+        ],
+        [
+          49.771,
+          13.8
+        ],
+        [
+          49.771,
+          16.5
+        ],
+        [
+          -2.5,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Roof Eave Concrete Band",
+      "label": null
+    },
+    {
+      "id": "s12-n-005-spandrel-l3",
+      "detail_id": "N/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -2.5
+        ],
+        [
+          49.271,
+          -2.5
+        ],
+        [
+          49.271,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 3 Edge Girder & Curb",
+      "label": null
+    },
+    {
+      "id": "s12-n-006-spandrel-l2",
+      "detail_id": "N/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -14.8
+        ],
+        [
+          49.271,
+          -14.8
+        ],
+        [
+          49.271,
+          -13.0
+        ],
+        [
+          -2.0,
+          -13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder",
+      "label": null
+    },
+    {
+      "id": "s12-n-007-jamb-w",
+      "detail_id": "N/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -3.0,
+          -15.5
+        ],
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          -3.0,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 West H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-n-008-jamb-e",
+      "detail_id": "N/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          47.271,
+          -15.5
+        ],
+        [
+          50.271,
+          -15.5
+        ],
+        [
+          50.271,
+          17.0
+        ],
+        [
+          47.271,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 East H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-n-009-curtain",
+      "detail_id": "N/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          47.271,
+          0.0
+        ],
+        [
+          47.271,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Faceted North Clerestory",
+      "label": null
+    },
+    {
+      "id": "s12-p-001-wf",
+      "detail_id": "P/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          16.3
+        ],
+        [
+          50.1,
+          16.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "TOP OF ROOF WF",
+      "label": null
+    },
+    {
+      "id": "s12-p-002-lvl3",
+      "detail_id": "P/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          0.0
+        ],
+        [
+          50.1,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 3 (+128'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-p-003-lvl2",
+      "detail_id": "P/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          -14.0
+        ],
+        [
+          50.1,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-p-004-roof-band",
+      "detail_id": "P/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.5,
+          13.8
+        ],
+        [
+          49.596,
+          13.8
+        ],
+        [
+          49.596,
+          16.5
+        ],
+        [
+          -2.5,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Roof Eave Concrete Band",
+      "label": null
+    },
+    {
+      "id": "s12-p-005-spandrel-l3",
+      "detail_id": "P/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -2.5
+        ],
+        [
+          49.096,
+          -2.5
+        ],
+        [
+          49.096,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 3 Edge Girder & Curb",
+      "label": null
+    },
+    {
+      "id": "s12-p-006-spandrel-l2",
+      "detail_id": "P/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -14.8
+        ],
+        [
+          49.096,
+          -14.8
+        ],
+        [
+          49.096,
+          -13.0
+        ],
+        [
+          -2.0,
+          -13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder",
+      "label": null
+    },
+    {
+      "id": "s12-p-007-jamb-w",
+      "detail_id": "P/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -3.0,
+          -15.5
+        ],
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          -3.0,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 West H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-p-008-jamb-e",
+      "detail_id": "P/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          47.096,
+          -15.5
+        ],
+        [
+          50.096,
+          -15.5
+        ],
+        [
+          50.096,
+          17.0
+        ],
+        [
+          47.096,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 East H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-p-009-curtain",
+      "detail_id": "P/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          47.096,
+          0.0
+        ],
+        [
+          47.096,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Faceted North Clerestory",
+      "label": null
+    },
+    {
+      "id": "s12-q-001-wf",
+      "detail_id": "Q/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          16.3
+        ],
+        [
+          50.02,
+          16.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "TOP OF ROOF WF",
+      "label": null
+    },
+    {
+      "id": "s12-q-002-lvl3",
+      "detail_id": "Q/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          0.0
+        ],
+        [
+          50.02,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 3 (+128'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-q-003-lvl2",
+      "detail_id": "Q/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          -14.0
+        ],
+        [
+          50.02,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-q-004-roof-band",
+      "detail_id": "Q/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.5,
+          13.8
+        ],
+        [
+          49.52,
+          13.8
+        ],
+        [
+          49.52,
+          16.5
+        ],
+        [
+          -2.5,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Roof Eave Concrete Band",
+      "label": null
+    },
+    {
+      "id": "s12-q-005-spandrel-l3",
+      "detail_id": "Q/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -2.5
+        ],
+        [
+          49.02,
+          -2.5
+        ],
+        [
+          49.02,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 3 Edge Girder & Curb",
+      "label": null
+    },
+    {
+      "id": "s12-q-006-spandrel-l2",
+      "detail_id": "Q/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -14.8
+        ],
+        [
+          49.02,
+          -14.8
+        ],
+        [
+          49.02,
+          -13.0
+        ],
+        [
+          -2.0,
+          -13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder",
+      "label": null
+    },
+    {
+      "id": "s12-q-007-jamb-w",
+      "detail_id": "Q/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -3.0,
+          -15.5
+        ],
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          -3.0,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 West H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-q-008-jamb-e",
+      "detail_id": "Q/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          47.02,
+          -15.5
+        ],
+        [
+          50.02,
+          -15.5
+        ],
+        [
+          50.02,
+          17.0
+        ],
+        [
+          47.02,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 East H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-q-009-curtain",
+      "detail_id": "Q/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          47.02,
+          0.0
+        ],
+        [
+          47.02,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Faceted North Clerestory",
+      "label": null
+    },
+    {
+      "id": "s12-r-001-wf",
+      "detail_id": "R/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          16.3
+        ],
+        [
+          53.95,
+          16.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "TOP OF ROOF WF",
+      "label": null
+    },
+    {
+      "id": "s12-r-002-lvl3",
+      "detail_id": "R/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          0.0
+        ],
+        [
+          53.95,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 3 (+128'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-r-003-lvl2",
+      "detail_id": "R/S12",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.0,
+          -14.0
+        ],
+        [
+          53.95,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 2 (+114'-6\")",
+      "label": null
+    },
+    {
+      "id": "s12-r-004-roof-band",
+      "detail_id": "R/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.5,
+          13.8
+        ],
+        [
+          53.453,
+          13.8
+        ],
+        [
+          53.453,
+          16.5
+        ],
+        [
+          -2.5,
+          16.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Roof Eave Concrete Band",
+      "label": null
+    },
+    {
+      "id": "s12-r-005-spandrel-l3",
+      "detail_id": "R/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -2.5
+        ],
+        [
+          52.953,
+          -2.5
+        ],
+        [
+          52.953,
+          0.0
+        ],
+        [
+          -2.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 3 Edge Girder & Curb",
+      "label": null
+    },
+    {
+      "id": "s12-r-006-spandrel-l2",
+      "detail_id": "R/S12",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.0,
+          -14.8
+        ],
+        [
+          52.953,
+          -14.8
+        ],
+        [
+          52.953,
+          -13.0
+        ],
+        [
+          -2.0,
+          -13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder",
+      "label": null
+    },
+    {
+      "id": "s12-r-007-jamb-w",
+      "detail_id": "R/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -3.0,
+          -15.5
+        ],
+        [
+          0.0,
+          -15.5
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          -3.0,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 West H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-r-008-jamb-e",
+      "detail_id": "R/S12",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          50.953,
+          -15.5
+        ],
+        [
+          53.953,
+          -15.5
+        ],
+        [
+          53.953,
+          17.0
+        ],
+        [
+          50.953,
+          17.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 East H-Column Bearing Jamb",
+      "label": null
+    },
+    {
+      "id": "s12-r-009-curtain",
+      "detail_id": "R/S12",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          50.953,
+          0.0
+        ],
+        [
+          50.953,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Faceted North Clerestory",
+      "label": null
+    }
+  ],
   "facts": [
     {
       "fact_id": "F-S12-NORTH1-001",
       "sheet_id": "43-s12",
-      "detail_id": "WALLS_J_TO_M/S12",
+      "detail_id": "J/S12",
       "category": "structural_member",
       "subject": "Four North Perimeter Facet Foundation Walls Over Caissons (Level 1)",
       "raw_ink_text": "J/K/L/M NORTH LIBRARY WALL @ LEVEL 1 (BETW. WP #4-#5, #5-#6, #7-#8, #9-#10) WITH HIGH RIBBON OPENINGS",
@@ -107,12 +2488,15 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["12-a12:NORTH/A12", "33-s2:PLAN/S2"]
+      "cross_refs": [
+        "12-a12:NORTH/A12",
+        "33-s2:PLAN/S2"
+      ]
     },
     {
       "fact_id": "F-S12-NORTH23-001",
       "sheet_id": "43-s12",
-      "detail_id": "WALLS_N_TO_R/S12",
+      "detail_id": "N/S12",
       "category": "structural_member",
       "subject": "North Facade Level 2-3 Cast-in-Place Concrete Spandrels",
       "raw_ink_text": "N/P/Q/R NORTH SPANDREL BEAMS AT LEVELS 2 & 3 FRAMING HORIZONTALLY INTO H-COLUMNS & CORNER WALLS",
@@ -124,7 +2508,10 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["45-s14", "17-a17:1/A17"]
+      "cross_refs": [
+        "45-s14",
+        "17-a17:1/A17"
+      ]
     },
     {
       "fact_id": "F-S12-EAST-001",
@@ -141,7 +2528,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "envelope_and_south_wing",
-      "cross_refs": ["11-a11:EAST/A11"]
+      "cross_refs": [
+        "11-a11:EAST/A11"
+      ]
     },
     {
       "fact_id": "F-S12-CORE-001",
@@ -158,7 +2547,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "lower_levels",
-      "cross_refs": ["33-s2:PLAN/S2"]
+      "cross_refs": [
+        "33-s2:PLAN/S2"
+      ]
     },
     {
       "fact_id": "F-S12-ELEV-001",
@@ -175,7 +2566,9 @@
       "verification": "verified_ink",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_HEADER_BEAM_TOP_FT",
-      "cross_refs": ["48-s17"]
+      "cross_refs": [
+        "48-s17"
+      ]
     }
   ],
   "notes": "Wall Elevations II (43-s12) covering all 4 North facade concrete bays across Levels 1-3, East Diagonal Ray E wall, and Level 1 retaining core elevations."

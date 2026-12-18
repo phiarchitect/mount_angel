@@ -10,8 +10,10 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+SCRIPTS_DIR = REPO_ROOT / "scripts"
+for _p in (SRC_DIR, SCRIPTS_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from phiarchitect.mountangel.scriptorium import validate_sheet_record
 from phiarchitect.mountangel.vectors import (
@@ -21,6 +23,7 @@ from phiarchitect.mountangel.vectors import (
     get_h_pier_polygons_ft,
     polar_pt,
 )
+from trace_core_plans import _fan_ring_geometry
 
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 
@@ -735,6 +738,154 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
         ("21-a21", "32/A21"): {"origin_ft": [4.0, round(y_g2, 4), 6.0], "u_axis": [0.0, 1.0, 0.0], "v_axis": [0.0, 0.0, 1.0], "section_cut": None, "placement_note": "Lobby South East Jamb Detail 32/A21"},
     }
     specs.update(wave3_specs)
+
+    fg = _fan_ring_geometry()
+    l1_bays = fg["l1_bays"]
+    bays = fg["bays"]
+    c13, c14, c15, c16, c17, c18, c19, c20 = (fg[k] for k in ("c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20"))
+
+    def _chord_u(p0: tuple[float, float], p1: tuple[float, float]) -> list[float]:
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        d = math.hypot(dx, dy)
+        return [round(dx / d, 6), round(dy / d, 6), 0.0]
+
+    for b_idx, did in enumerate(("J/S12", "K/S12", "L/S12", "M/S12")):
+        p0, p1 = l1_bays[b_idx]
+        specs[("43-s12", did)] = {
+            "origin_ft": [round(p0[0], 4), round(p0[1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _chord_u(p0, p1),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": f"Level 1 North Wall Bay #{b_idx + 1} Elevation {did}",
+        }
+    for b_idx, did in enumerate(("N/S12", "P/S12", "Q/S12", "R/S12")):
+        p0, p1 = bays[b_idx]
+        specs[("43-s12", did)] = {
+            "origin_ft": [round(p0[0], 4), round(p0[1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _chord_u(p0, p1),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": f"Levels 2 & 3 North Clerestory Wall Bay #{b_idx + 1} Elevation {did}",
+        }
+
+    fulcrum_spans = [(c13, c14), (c15, c16), (c17, c18), (c19, c20)]
+    for b_idx, ((ga, gb), s7_did, s8_did) in enumerate(zip(fulcrum_spans, ("A/S7", "B/S7", "C/S7", "D/S7"), ("A/S8", "B/S8", "C/S8", "D/S8")), start=1):
+        specs[("38-s7", s7_did)] = {
+            "origin_ft": [round(ga[0], 4), round(ga[1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _chord_u(ga, gb),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": f"Level 2 Fulcrum Girder G2.{b_idx} Elevation {s7_did}",
+        }
+        specs[("39-s8", s8_did)] = {
+            "origin_ft": [round(ga[0], 4), round(ga[1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _chord_u(ga, gb),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": f"Level 3 Fulcrum Girder G3.{b_idx} Elevation {s8_did}",
+        }
+
+    w_pts = fg["w_pts"]
+    specs.update({
+        ("36-s5", "VAULT_CEIL/S5"): {
+            "origin_ft": [0.0, 0.0, 12.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 4.0, "flip": False},
+            "placement_note": "Rare Book Vault Ceiling Framing Plan VAULT_CEIL/S5 @ EL. 139'-3\"",
+        },
+        ("38-s7", "E/S7"): {
+            "origin_ft": [round(w_pts[1][0], 4), round(w_pts[1][1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _chord_u(w_pts[1], w_pts[3]),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 2 Inner Ring Fulcrum Transfer Girder G2.6 E/S7",
+        },
+        ("38-s7", "F/S7"): {
+            "origin_ft": [round(w_pts[2][0], 4), round(w_pts[2][1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _chord_u(w_pts[2], w_pts[4]),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 2 Inner Drum Chord Girder G2.9 F/S7",
+        },
+        ("38-s7", "J/S7"): {
+            "origin_ft": [round(w_pts[2][0], 4), round(w_pts[2][1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 2 Radial Cantilever Beam BM 2.4 Elevation J/S7 along Ray C",
+        },
+        ("38-s7", "L/S7"): {
+            "origin_ft": [round(w_pts[1][0], 4), round(w_pts[1][1], 4), round(g.Z_L2_FT, 4)],
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 2 Radial Cantilever Rib BM 2.7 Elevation L/S7 along Ray B",
+        },
+        ("39-s8", "E/S8"): {
+            "origin_ft": [round(w_pts[1][0], 4), round(w_pts[1][1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _chord_u(w_pts[1], w_pts[3]),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 3 Inner Drum Girder G3.5 Elevation E/S8",
+        },
+        ("39-s8", "F/S8"): {
+            "origin_ft": [round(w_pts[3][0], 4), round(w_pts[3][1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _chord_u(w_pts[3], fg["c20"]),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 3 Periodical Lounge Girder G3.8 Elevation F/S8",
+        },
+        ("40-s9", "BM3_1_TO_3_21/S9"): {
+            "origin_ft": [round(g.WP3A[0], 4), round(g.WP3A[1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _radial_u(g.RAY_C_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 3 Radial Cantilever Beams B3.1-B3.21 Elevation",
+        },
+        ("41-s10", "BM3_49_TO_3_76/S10"): {
+            "origin_ft": [round(g.WP3A[0], 4), round(g.WP3A[1], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": _radial_u(g.RAY_D_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 3 Beams B3.49-B3.76 Cantilever Series",
+        },
+        ("42-s11", "WALLS_A_TO_F/S11"): {
+            "origin_ft": [round(g.X_SOUTH_STEP, 4), round(g.GRID_Y["2"], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "South Entry & Core Concrete Wall Elevations WALLS_A_TO_F/S11",
+        },
+        ("46-s15", "MEZZ_N1_N2/S15"): {
+            "origin_ft": [round(g.WP3A[0], 4), round(g.WP3A[1], 4), 0.2],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 1.0, 0.0],
+            "section_cut": {"mode": "z", "pos_m": 0.6, "flip": False},
+            "placement_note": "Mezzanine Slab Reinforcing Layout MEZZ_N1_N2/S15 @ WP #3A",
+        },
+        ("14-a14", "ROW7_L2_209_CARRELS/A14"): {
+            "origin_ft": [-72.0, 18.0, round(g.Z_L2_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Level 2 Stack #209 & Carrels Interior Elevation ROW7_L2_209_CARRELS/A14",
+        },
+        ("15-a15", "ROW8_LOBBY_317/A15"): {
+            "origin_ft": [-21.75, round(g.GRID_Y["3"], 4), round(g.Z_LOBBY_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Main Entrance Lobby #317 Interior Elevations ROW8_LOBBY_317/A15",
+        },
+        ("16-a16", "ROW2_321_UPPER/A16"): {
+            "origin_ft": [22.0, round(g.GRID_Y["5"], 4), round(g.Z_L3_FT, 4)],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Upper Receiving Room #321 Clerestory & Wainscot Elevation ROW2_321_UPPER/A16",
+        },
+    })
     return specs
 
 
