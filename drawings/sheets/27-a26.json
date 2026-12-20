@@ -1,0 +1,759 @@
+{
+  "sheet_id": "27-a26",
+  "drawing_file": "27-a26_gm-1134x700.jpg",
+  "width_px": 1134,
+  "height_px": 700,
+  "series": "A-Series",
+  "batch": 3,
+  "title_block": "CONTROL COUNTER",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "PLAN/A26",
+      "callout_number": "PLAN",
+      "title": "Control Counter Keyhole Plan (5 Working Points WP A, B, C, D, X)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        295,
+        0,
+        625,
+        398
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 14.1,
+      "px_per_ft_y": 14.1,
+      "scale_source": "calibrated",
+      "origin_px": [
+        438.0,
+        292.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 0.0,
+        "origin_wp": "WP X (South Nose Arc Center)",
+        "subject": "5-WP Keyhole Geometry & 9'-2\" Overall South Nose Width"
+      },
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "10-a10:PLAN/A10"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          1.0,
+          0.65
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.25,
+          "flip": false
+        },
+        "placement_note": "Control Counter Keyhole Plan (1/2\" = 1'-0\") placed at WP #3A Desk Zone"
+      }
+    },
+    {
+      "detail_id": "1_2_3/A26",
+      "callout_number": "1-3",
+      "title": "Section @ Steps (1), Divider Plan (2) & Plan @ Railing (3)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        52,
+        0,
+        292,
+        340
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "3-Riser Carpeted Entry Stairs, 1-1/2\" Bronze Railing & Counter Edge"
+      },
+      "parent_refs": [
+        "PLAN/A26",
+        "13-a13:15/A13"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "8_9_10/A26",
+      "callout_number": "6-12",
+      "title": "Control Counter Elevation (9), Longitudinal Section (8), Counter Sect. (10) & Dutch Door (6,7,12)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        628,
+        0,
+        1068,
+        398
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.5,
+      "px_per_ft_y": 13.5,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        732.0,
+        315.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Curved Wood Battens, Lam. Plastic Counter Top & Vertical Apron"
+      },
+      "parent_refs": [
+        "PLAN/A26"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Control Counter Oak Batten Elevation & Section 8_9_10/A26"
+      }
+    },
+    {
+      "detail_id": "CARRELS_13_19/A26",
+      "callout_number": "13-19",
+      "title": "Small, Large & Open Reading Carrel Desk Plans, Elevations & Sections (13-19)",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        52,
+        402,
+        1068,
+        560
+      ],
+      "scale_label": "1\" = 1'-0\"",
+      "scale_ratio": 12.0,
+      "px_per_ft_x": 27.0,
+      "px_per_ft_y": 27.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Built-In Birch Study Desks, Task Fixtures, Shelving & Tubular Steel Legs"
+      },
+      "parent_refs": [
+        "04-a4:PLAN/A4",
+        "15-a15:ROW1_CARRELS/A15"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "DETS_20_29/A26",
+      "callout_number": "20-29",
+      "title": "Carrel Desk Drawer Section (20), Edge Trim & Wireway Sections (27, 29)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        52,
+        564,
+        1068,
+        698
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "3/4\" Birch Plywood Apron, Solid Edge Band & Electrical Raceway"
+      },
+      "parent_refs": [
+        "CARRELS_13_19/A26"
+      ],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "a26p-001-counter-outer",
+      "detail_id": "PLAN/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -5.4,
+          0.0
+        ],
+        [
+          -5.296,
+          -1.053
+        ],
+        [
+          -4.989,
+          -2.066
+        ],
+        [
+          -4.49,
+          -3.0
+        ],
+        [
+          -3.818,
+          -3.818
+        ],
+        [
+          -3.0,
+          -4.49
+        ],
+        [
+          -2.066,
+          -4.989
+        ],
+        [
+          -1.053,
+          -5.296
+        ],
+        [
+          -0.0,
+          -5.4
+        ],
+        [
+          1.053,
+          -5.296
+        ],
+        [
+          2.066,
+          -4.989
+        ],
+        [
+          3.0,
+          -4.49
+        ],
+        [
+          3.818,
+          -3.818
+        ],
+        [
+          4.49,
+          -3.0
+        ],
+        [
+          4.989,
+          -2.066
+        ],
+        [
+          5.296,
+          -1.053
+        ],
+        [
+          5.4,
+          -0.0
+        ],
+        [
+          5.4,
+          8.2
+        ],
+        [
+          6.038,
+          8.879
+        ],
+        [
+          6.684,
+          10.124
+        ],
+        [
+          7.076,
+          11.471
+        ],
+        [
+          7.2,
+          12.869
+        ],
+        [
+          7.05,
+          14.263
+        ],
+        [
+          6.632,
+          15.603
+        ],
+        [
+          5.963,
+          16.836
+        ],
+        [
+          5.067,
+          17.915
+        ],
+        [
+          3.979,
+          18.801
+        ],
+        [
+          2.739,
+          19.458
+        ],
+        [
+          1.396,
+          19.863
+        ],
+        [
+          0.0,
+          20.0
+        ],
+        [
+          -1.396,
+          19.863
+        ],
+        [
+          -2.739,
+          19.458
+        ],
+        [
+          -3.979,
+          18.801
+        ],
+        [
+          -5.067,
+          17.915
+        ],
+        [
+          -5.963,
+          16.836
+        ],
+        [
+          -6.632,
+          15.603
+        ],
+        [
+          -7.05,
+          14.263
+        ],
+        [
+          -7.2,
+          12.869
+        ],
+        [
+          -7.076,
+          11.471
+        ],
+        [
+          -6.684,
+          10.124
+        ],
+        [
+          -6.038,
+          8.879
+        ],
+        [
+          -5.4,
+          8.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 24.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Control Counter Keyhole Outer Counter Perimeter",
+      "label": null
+    },
+    {
+      "id": "a26p-002-counter-inner",
+      "detail_id": "PLAN/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -3.6,
+          0.0
+        ],
+        [
+          -3.51,
+          -0.801
+        ],
+        [
+          -3.243,
+          -1.562
+        ],
+        [
+          -2.815,
+          -2.245
+        ],
+        [
+          -2.245,
+          -2.815
+        ],
+        [
+          -1.562,
+          -3.243
+        ],
+        [
+          -0.801,
+          -3.51
+        ],
+        [
+          -0.0,
+          -3.6
+        ],
+        [
+          0.801,
+          -3.51
+        ],
+        [
+          1.562,
+          -3.243
+        ],
+        [
+          2.245,
+          -2.815
+        ],
+        [
+          2.815,
+          -2.245
+        ],
+        [
+          3.243,
+          -1.562
+        ],
+        [
+          3.51,
+          -0.801
+        ],
+        [
+          3.6,
+          -0.0
+        ],
+        [
+          3.6,
+          8.4
+        ],
+        [
+          4.677,
+          10.1
+        ],
+        [
+          5.136,
+          11.131
+        ],
+        [
+          5.37,
+          12.236
+        ],
+        [
+          5.37,
+          13.364
+        ],
+        [
+          5.136,
+          14.469
+        ],
+        [
+          4.677,
+          15.5
+        ],
+        [
+          4.013,
+          16.413
+        ],
+        [
+          3.174,
+          17.169
+        ],
+        [
+          2.196,
+          17.733
+        ],
+        [
+          1.123,
+          18.082
+        ],
+        [
+          0.0,
+          18.2
+        ],
+        [
+          -1.123,
+          18.082
+        ],
+        [
+          -2.196,
+          17.733
+        ],
+        [
+          -3.174,
+          17.169
+        ],
+        [
+          -4.013,
+          16.413
+        ],
+        [
+          -4.677,
+          15.5
+        ],
+        [
+          -5.136,
+          14.469
+        ],
+        [
+          -5.37,
+          13.364
+        ],
+        [
+          -5.37,
+          12.236
+        ],
+        [
+          -5.136,
+          11.131
+        ],
+        [
+          -4.677,
+          10.1
+        ],
+        [
+          -3.6,
+          8.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Control Counter Inner Edge & Staff Workspace",
+      "label": null
+    },
+    {
+      "id": "a26p-003-wp-x",
+      "detail_id": "PLAN/A26",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Control Counter WP X",
+      "label": "WPX"
+    },
+    {
+      "id": "a26s-001-counter-elev-body",
+      "detail_id": "8_9_10/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -7.5,
+          0.0
+        ],
+        [
+          7.5,
+          0.0
+        ],
+        [
+          7.5,
+          3.0
+        ],
+        [
+          -7.5,
+          3.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Control Counter Oak-Batten Body Elevation (3'-0\" high)",
+      "label": null
+    },
+    {
+      "id": "a26s-002-counter-rail",
+      "detail_id": "8_9_10/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -7.5,
+          3.0
+        ],
+        [
+          7.5,
+          3.0
+        ],
+        [
+          7.5,
+          4.0
+        ],
+        [
+          -7.5,
+          4.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Bronze Pipe Railings above Control Counter",
+      "label": null
+    },
+    {
+      "id": "a26s-003-counter-slab",
+      "detail_id": "8_9_10/A26",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -8.5,
+          -0.8
+        ],
+        [
+          8.5,
+          -0.8
+        ],
+        [
+          8.5,
+          0.0
+        ],
+        [
+          -8.5,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lobby Concrete Floor Slab below Counter",
+      "label": null
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-A26-PLAN-001",
+      "sheet_id": "27-a26",
+      "detail_id": "PLAN/A26",
+      "category": "dimension",
+      "subject": "Control Counter Keyhole South Nose Overall Exterior Width",
+      "raw_ink_text": "9'-2\" OVERALL SOUTH NOSE WIDTH (R_out = 4'-7\" around WP X; model currently over-wide at 15'-7\")",
+      "nominal_value": 9.1667,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 129.25,
+      "measured_ft": 9.1667,
+      "residual_in": 0.0,
+      "verification": "cross_checked",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "10-a10:PLAN/A10"
+      ]
+    },
+    {
+      "fact_id": "F-A26-PLAN-002",
+      "sheet_id": "27-a26",
+      "detail_id": "PLAN/A26",
+      "category": "radius",
+      "subject": "Control Counter South Nose Outer & Inner Radii around WP X",
+      "raw_ink_text": "R_out = 4'-7\" / R_in = 2'-3\" CENTERED ON WP \"X\" WITH 5 POLYCENTRIC POINTS A, B, C, D, X",
+      "nominal_value": 4.5833,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 64.62,
+      "measured_ft": 4.583,
+      "residual_in": 0.004,
+      "verification": "cross_checked",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "27-a26:8_9_10/A26"
+      ]
+    },
+    {
+      "fact_id": "F-A26-DET9-001",
+      "sheet_id": "27-a26",
+      "detail_id": "8_9_10/A26",
+      "category": "material_layer",
+      "subject": "Control Desk Apron & Batten Clad Vertical Face Construction",
+      "raw_ink_text": "1-1/2\" BRONZE RAILING / LAM. PLASTIC OVER 3/4\" PLYWOOD TOP / SOLID BIRCH VERTICAL HALF-ROUND BATTENS",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "27-a26:1_2_3/A26"
+      ]
+    },
+    {
+      "fact_id": "F-A26-CARREL-001",
+      "sheet_id": "27-a26",
+      "detail_id": "CARRELS_13_19/A26",
+      "category": "material_layer",
+      "subject": "Small, Large & Open Reading Carrel Desk Millwork Spec (13-19)",
+      "raw_ink_text": "PLASTIC LAMINATE DESK TOP + BUILT-IN TASK LIGHT FIXTURE + ADJUSTABLE BIRCH BOOKSHELVES + 1\" O.D. STEEL LEGS",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "lower_levels",
+      "cross_refs": [
+        "15-a15:ROW1_CARRELS/A15"
+      ]
+    },
+    {
+      "fact_id": "F-A26-DET1-001",
+      "sheet_id": "27-a26",
+      "detail_id": "1_2_3/A26",
+      "category": "schedule_entry",
+      "subject": "Control Counter Entry Stair Step Risers Adjacent to Desk Nose",
+      "raw_ink_text": "3 CARPETED RISERS STEPPING UP +1'-4\" FROM LEVEL 3 FAN FLOOR (+128'-6\") TO LOBBY (+129'-10\")",
+      "nominal_value": 1.3333,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "cross_checked",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "AaltoGeometry.Z_LOBBY_FT",
+      "cross_refs": [
+        "13-a13:15/A13"
+      ]
+    }
+  ],
+  "notes": "Control Counter & Carrels (27-a26), calibrated at 1/2\" = 1'-0\" (14.1 px/ft) around WP X, documenting the narrow 9'-2\" South Nose keyhole discrepancy vs. the 3D model's 15'-7\" nose."
+}

@@ -1,0 +1,859 @@
+{
+  "sheet_id": "02-a2",
+  "drawing_file": "02-a2_gm-1140x700.jpg",
+  "width_px": 1140,
+  "height_px": 700,
+  "series": "A-Series",
+  "batch": 1,
+  "title_block": "SITE PLAN",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "PLAN/A2",
+      "callout_number": "PLAN",
+      "title": "Site Plan (Hilltop Crest, Existing Seminary Buildings & Access Drives)",
+      "view_type": "plan",
+      "bbox_px": [
+        222,
+        175,
+        1066,
+        540
+      ],
+      "scale_label": "1/16\" = 1'-0\"",
+      "scale_ratio": 192.0,
+      "px_per_ft_x": 1.68,
+      "px_per_ft_y": 1.668,
+      "scale_source": "calibrated",
+      "origin_px": [
+        553.2,
+        398.6
+      ],
+      "rot_deg": -0.2,
+      "anchor": {
+        "plane": "XY",
+        "origin_wp": "WP #3",
+        "subject": "Site Plan Building Footprint & Topographic Contours"
+      },
+      "parent_refs": [],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          -29.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Site Plan (1/16\" = 1'-0\" datum) anchored on WP #3 (0, 0) at Z = -29'-0\""
+      }
+    },
+    {
+      "detail_id": "5/A2",
+      "callout_number": "5",
+      "title": "Stair No. 6 \u2014 Exterior West Campus Stair Plan & Section",
+      "view_type": "detail_section",
+      "bbox_px": [
+        52,
+        0,
+        295,
+        182
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "subject": "West Campus Approach Stair & Retaining Wall"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "4/A2",
+      "callout_number": "4",
+      "title": "Stair No. 5 \u2014 Retaining Wall Stair Plan & Section",
+      "view_type": "detail_section",
+      "bbox_px": [
+        305,
+        0,
+        560,
+        170
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "subject": "Exterior Concrete Cheek Stair & Retaining Wall"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "3/A2",
+      "callout_number": "3",
+      "title": "Plan Section \u2014 Retaining Wall Return",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        565,
+        0,
+        695,
+        145
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "Site Retaining Wall Joint"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "2/A2",
+      "callout_number": "2",
+      "title": "Plan Section \u2014 Curb & Expansion Splice",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        698,
+        0,
+        775,
+        145
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "Exterior Retaining Curb Corner"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "1/A2",
+      "callout_number": "1",
+      "title": "Section \u2014 Typical Terrace Steps & Retaining Wall",
+      "view_type": "detail_section",
+      "bbox_px": [
+        780,
+        0,
+        1066,
+        178
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "subject": "Terrace Planter Retaining Wall & Tile Drain"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "6/A2",
+      "callout_number": "6",
+      "title": "Typical Exterior Stair Tread & Nosing Detail",
+      "view_type": "detail_section",
+      "bbox_px": [
+        45,
+        345,
+        220,
+        485
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Broom-Finished Concrete Tread & Nosing"
+      },
+      "parent_refs": [
+        "5/A2",
+        "4/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "STAIR_SECT/A2",
+      "callout_number": "SECT",
+      "title": "Exterior Entry Approach Stair Section",
+      "view_type": "detail_section",
+      "bbox_px": [
+        45,
+        570,
+        345,
+        698
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "subject": "Sloped Exterior Concrete Flight & Handrail"
+      },
+      "parent_refs": [
+        "PLAN/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "RET_WALL_SECT/A2",
+      "callout_number": "SECT",
+      "title": "Type I & II Site Retaining Wall & Crawl Slab Section",
+      "view_type": "detail_section",
+      "bbox_px": [
+        500,
+        535,
+        748,
+        698
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "YZ",
+        "subject": "Type I Retaining Wall & Level 2 Backfill"
+      },
+      "parent_refs": [
+        "PLAN/A2",
+        "49-s18"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "NOTES/A2",
+      "callout_number": "NOTES",
+      "title": "Site Survey Legend & General Grading Notes",
+      "view_type": "notes",
+      "bbox_px": [
+        752,
+        540,
+        1066,
+        698
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "sheet",
+        "subject": "2 FT Contour Interval Legend & Job Limits"
+      },
+      "parent_refs": [],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "a2-001-l1-basement-footprint",
+      "detail_id": "PLAN/A2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.629,
+          15.134
+        ],
+        [
+          -61.418,
+          51.271
+        ],
+        [
+          -55.284,
+          57.845
+        ],
+        [
+          -18.004,
+          81.479
+        ],
+        [
+          -9.041,
+          82.958
+        ],
+        [
+          35.236,
+          84.132
+        ],
+        [
+          44.279,
+          81.775
+        ],
+        [
+          87.321,
+          70.556
+        ],
+        [
+          52.167,
+          36.565
+        ],
+        [
+          52.167,
+          -7.8
+        ],
+        [
+          62.417,
+          -7.8
+        ],
+        [
+          62.417,
+          -61.0
+        ],
+        [
+          19.17,
+          -61.0
+        ],
+        [
+          17.5,
+          -51.667
+        ],
+        [
+          -91.167,
+          -51.667
+        ],
+        [
+          -91.167,
+          -30.7
+        ],
+        [
+          -129.417,
+          -30.7
+        ],
+        [
+          -129.417,
+          0.0
+        ],
+        [
+          -80.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 basement & concrete retaining perimeter matching 02-a2 dark ink & user redline",
+      "label": null
+    },
+    {
+      "id": "a2-002-l3-overhang-outline",
+      "detail_id": "PLAN/A2",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ],
+        [
+          -65.968,
+          55.069
+        ],
+        [
+          -65.616,
+          55.698
+        ],
+        [
+          -62.888,
+          53.421
+        ],
+        [
+          -57.527,
+          59.166
+        ],
+        [
+          -59.872,
+          61.62
+        ],
+        [
+          -59.255,
+          62.0
+        ],
+        [
+          -19.158,
+          86.701
+        ],
+        [
+          -18.519,
+          87.095
+        ],
+        [
+          -17.781,
+          83.754
+        ],
+        [
+          -9.981,
+          85.041
+        ],
+        [
+          -10.32,
+          88.15
+        ],
+        [
+          -9.609,
+          88.167
+        ],
+        [
+          37.397,
+          89.293
+        ],
+        [
+          38.173,
+          89.311
+        ],
+        [
+          36.855,
+          86.163
+        ],
+        [
+          44.737,
+          84.109
+        ],
+        [
+          46.322,
+          87.036
+        ],
+        [
+          47.028,
+          86.852
+        ],
+        [
+          96.333,
+          74.0
+        ],
+        [
+          52.167,
+          36.565
+        ],
+        [
+          52.167,
+          -8.833
+        ],
+        [
+          62.417,
+          -8.833
+        ],
+        [
+          62.417,
+          -61.0
+        ],
+        [
+          19.167,
+          -61.0
+        ],
+        [
+          17.5,
+          -51.667
+        ],
+        [
+          -91.167,
+          -51.667
+        ],
+        [
+          -91.167,
+          -29.0
+        ],
+        [
+          -129.417,
+          -29.0
+        ],
+        [
+          -129.417,
+          0.0
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -80.833,
+          12.109
+        ],
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-SITE-OVHD",
+      "notes": "Level 3 brick overhang perimeter above stepped-back basement wall",
+      "label": null
+    },
+    {
+      "id": "a2-003-entry-canopy-pad",
+      "detail_id": "PLAN/A2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -17.5,
+          -68.167
+        ],
+        [
+          -0.5,
+          -68.167
+        ],
+        [
+          -0.5,
+          -51.667
+        ],
+        [
+          -17.5,
+          -51.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-SITE-HARDSCAPE",
+      "notes": "South Entry Canopy 17'-0\" x 16'-6\" plaza footprint",
+      "label": null
+    },
+    {
+      "id": "a2-004-site-road-north",
+      "detail_id": "PLAN/A2",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -190.0,
+          48.0
+        ],
+        [
+          -95.0,
+          92.0
+        ],
+        [
+          -20.0,
+          122.0
+        ],
+        [
+          55.0,
+          118.0
+        ],
+        [
+          140.0,
+          95.0
+        ],
+        [
+          225.0,
+          60.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-ROAD",
+      "notes": "Existing hilltop service drive & north perimeter road",
+      "label": null
+    },
+    {
+      "id": "a2-005-site-walk-south",
+      "detail_id": "PLAN/A2",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -145.0,
+          -72.0
+        ],
+        [
+          140.0,
+          -72.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-SITE-HARDSCAPE",
+      "notes": "South entry concrete approach sidewalk along Grid 1/South Plaza",
+      "label": null
+    },
+    {
+      "id": "a2-006-wp3",
+      "detail_id": "PLAN/A2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "WP #3 Origin on Grid 6",
+      "label": "WP3"
+    },
+    {
+      "id": "a2-007-ray-a",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray A from WP #3",
+      "label": "A"
+    },
+    {
+      "id": "a2-008-ray-b",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray B from WP #3",
+      "label": "B"
+    },
+    {
+      "id": "a2-009-ray-c",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray C from WP #3",
+      "label": "C"
+    },
+    {
+      "id": "a2-010-ray-d",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray D from WP #3",
+      "label": "D"
+    },
+    {
+      "id": "a2-011-ray-e",
+      "detail_id": "PLAN/A2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Ray E from WP #3",
+      "label": "E"
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-A2-PLAN-001",
+      "sheet_id": "02-a2",
+      "detail_id": "PLAN/A2",
+      "category": "dimension",
+      "subject": "New Library Building East-West Footprint Width at Site Scale",
+      "raw_ink_text": "NEW LIBRARY BUILDING (191'-10\" overall width)",
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 322.28,
+      "measured_ft": 191.8333,
+      "residual_in": 0.0,
+      "verification": "cross_checked",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "03-a3:PLAN/A3"
+      ]
+    },
+    {
+      "fact_id": "F-A2-PLAN-002",
+      "sheet_id": "02-a2",
+      "detail_id": "PLAN/A2",
+      "category": "cross_reference",
+      "subject": "Adjacent Existing Monastery & Seminary Buildings",
+      "raw_ink_text": "MINOR SEMINARY EXISTING BUILDING / MAJOR SEMINARY EXISTING BUILDING / EXISTING ROAD",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": null,
+      "model_binding": null,
+      "cross_refs": [
+        "01-a1:PLAN/A1"
+      ]
+    },
+    {
+      "fact_id": "F-A2-NOTES-001",
+      "sheet_id": "02-a2",
+      "detail_id": "NOTES/A2",
+      "category": "elevation",
+      "subject": "Topographic Contour Interval Specification",
+      "raw_ink_text": "EXISTING CONTOURS AT 2 FT. INTERVALS / NEW FINISH CONTOURS",
+      "nominal_value": 2.0,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "stone_oregon_basalt",
+      "model_binding": null,
+      "cross_refs": [
+        "01-a1:PLAN/A1"
+      ]
+    },
+    {
+      "fact_id": "F-A2-RET-001",
+      "sheet_id": "02-a2",
+      "detail_id": "RET_WALL_SECT/A2",
+      "category": "material_layer",
+      "subject": "Type I Site Retaining Wall & Perimeter Foundation Drain",
+      "raw_ink_text": "TYPE I RET. WALL / SLAB ON GRADE / FILL / 4\" DRAIN TILE",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": null,
+      "cross_refs": [
+        "49-s18"
+      ]
+    },
+    {
+      "fact_id": "F-A2-DET1-001",
+      "sheet_id": "02-a2",
+      "detail_id": "1/A2",
+      "category": "material_layer",
+      "subject": "Terrace Planter Retaining Wall & Drain Spec",
+      "raw_ink_text": "SECTION - TYP. TERRACE STEPS / CONCRETE RET. WALL",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": null,
+      "cross_refs": [
+        "49-s18"
+      ]
+    }
+  ],
+  "notes": "Site Plan calibrated at 1/16\" = 1'-0\" (1.680 x 1.668 px/ft, rot=-0.2\u00b0, origin WP #3 @ [553.2, 398.6]) matching the basement wall redline and canonical Level 1 & Level 3 footprints."
+}

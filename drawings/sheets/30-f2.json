@@ -1,0 +1,3897 @@
+{
+  "sheet_id": "30-f2",
+  "drawing_file": "30-f2_gm-1135x700.jpg",
+  "width_px": 1135,
+  "height_px": 700,
+  "series": "F-Series",
+  "batch": 1,
+  "title_block": "STACK LAYOUT LEVEL #3",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "PLAN/F2",
+      "callout_number": "PLAN",
+      "title": "Stack Layout Level #3 (20 Radial Ranges, East Diagonal 14 Wall Units, Mezzanine & Vault 342)",
+      "view_type": "plan",
+      "bbox_px": [
+        45,
+        0,
+        1068,
+        692
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.36,
+      "px_per_ft_y": 3.33,
+      "scale_source": "calibrated",
+      "origin_px": [
+        619.34,
+        418.49
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 0.0,
+        "datum_el_ft": 128.5,
+        "origin_wp": "WP #3"
+      },
+      "parent_refs": [
+        "05-a5:PLAN/A5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.1,
+          "flip": false
+        },
+        "placement_note": "Level 3 20-Range Reading Room Stack Layout Plan F2 anchored on WP #3 @ Z = +0'-7\""
+      }
+    },
+    {
+      "detail_id": "CAP_SCHED/F2",
+      "callout_number": "SCHED",
+      "title": "Level 3 Book Capacity Schedule & Lighting Fixture Key",
+      "view_type": "schedule",
+      "bbox_px": [
+        842,
+        456,
+        1064,
+        616
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "sheet",
+        "subject": "Stacks & Reading (67,882) + Reading Level (2,368) + Vault (8,384) = 78,634 Vols"
+      },
+      "parent_refs": [
+        "PLAN/F2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "NOTES/F2",
+      "callout_number": "NOTES",
+      "title": "Level 3 Stack Layout General Notes",
+      "view_type": "notes",
+      "bbox_px": [
+        860,
+        626,
+        1066,
+        696
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "sheet",
+        "subject": "Dimensioning Notes & Reference Cross-Links"
+      },
+      "parent_refs": [],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "f2-001-ray-a",
+      "detail_id": "PLAN/F2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
+    },
+    {
+      "id": "f2-002-ray-b",
+      "detail_id": "PLAN/F2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "f2-003-ray-c",
+      "detail_id": "PLAN/F2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.321,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "f2-004-ray-d",
+      "detail_id": "PLAN/F2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          50.005,
+          105.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "f2-005-ray-e",
+      "detail_id": "PLAN/F2",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          105.0,
+          81.346
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "f2-006-wp3",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "f2-007-wp3a",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "f2-008-wp4",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "f2-009-wp5",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "f2-010-wp6",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "f2-011-wp8",
+      "detail_id": "PLAN/F2",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "f2-012-grid-6",
+      "detail_id": "PLAN/F2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          0.0
+        ],
+        [
+          68.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 6 (y=0.00')",
+      "label": "6"
+    },
+    {
+      "id": "f2-013-grid-2",
+      "detail_id": "PLAN/F2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -51.667
+        ],
+        [
+          68.0,
+          -51.667
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 2 (y=-51.67')",
+      "label": "2"
+    },
+    {
+      "id": "f2-014-grid-1",
+      "detail_id": "PLAN/F2",
+      "kind": "grid_line",
+      "points_ft": [
+        [
+          -135.0,
+          -61.0
+        ],
+        [
+          68.0,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "Structural Grid Line 1 (y=-61.00')",
+      "label": "1"
+    },
+    {
+      "id": "f2-015-h-col-1",
+      "detail_id": "PLAN/F2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -53.785501805256935,
+          56.27640093454162
+        ],
+        [
+          -54.508426569948526,
+          55.58547417677665
+        ],
+        [
+          -57.2652267671966,
+          58.46994653437381
+        ],
+        [
+          -62.176442769015026,
+          53.2069439930993
+        ],
+        [
+          -59.24974846214012,
+          50.76376745314255
+        ],
+        [
+          -59.890592787319214,
+          49.996096592105246
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #1 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "f2-016-h-col-2",
+      "detail_id": "PLAN/F2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -8.796649204195928,
+          80.71152733876552
+        ],
+        [
+          -9.79076232349276,
+          80.60318018355635
+        ],
+        [
+          -10.196886568867487,
+          84.32947497747202
+        ],
+        [
+          -17.348922528079274,
+          83.1496889897922
+        ],
+        [
+          -16.527214992102607,
+          79.43094070097544
+        ],
+        [
+          -17.503661629996195,
+          79.21518166096482
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #2 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "f2-017-h-col-3",
+      "detail_id": "PLAN/F2",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          43.45647335347481,
+          80.25689201274466
+        ],
+        [
+          42.57710793386327,
+          80.73303953063319
+        ],
+        [
+          44.118955772473214,
+          83.58057652418695
+        ],
+        [
+          36.87953768114006,
+          85.46761718180954
+        ],
+        [
+          35.213149467090375,
+          81.48882859365082
+        ],
+        [
+          34.29077858202406,
+          81.87513410795522
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #3 (Level 3)",
+      "label": null
+    },
+    {
+      "id": "f2-018-h-col-brick-1",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -66.29344346552523,
+          55.341135371554316
+        ],
+        [
+          -65.73470934191658,
+          56.34018124723752
+        ],
+        [
+          -62.923945071257265,
+          53.99378199764995
+        ],
+        [
+          -58.1003774113308,
+          59.16285801523973
+        ],
+        [
+          -60.529215618828694,
+          61.70417989906615
+        ],
+        [
+          -59.54973162485762,
+          62.307582154737766
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Brick Veneer on H-Pier #1",
+      "label": null
+    },
+    {
+      "id": "f2-019-h-col-brick-2",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -19.252994321406035,
+          87.13202271198354
+        ],
+        [
+          -18.238898884380664,
+          87.75674703411009
+        ],
+        [
+          -17.459489313689648,
+          84.22942389248944
+        ],
+        [
+          -10.437959440281125,
+          85.38768184923994
+        ],
+        [
+          -10.783277053544676,
+          88.55606009605967
+        ],
+        [
+          -9.654559663319745,
+          88.58307727425196
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Brick Veneer on H-Pier #2",
+      "label": null
+    },
+    {
+      "id": "f2-020-h-col-brick-3",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          37.573643878674545,
+          89.71353986997873
+        ],
+        [
+          38.805677801143474,
+          89.74303005087837
+        ],
+        [
+          37.42445006863085,
+          86.44511117853229
+        ],
+        [
+          44.525603405914126,
+          84.59411087789924
+        ],
+        [
+          46.11079316750895,
+          87.52169320795163
+        ],
+        [
+          47.231892919384286,
+          87.22946518819242
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          37.397318759555205,
+          89.29253330869685
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "5\" Brick Veneer on H-Pier #3",
+      "label": null
+    },
+    {
+      "id": "f2-021-north-bay-1",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.492,
+          13.505
+        ],
+        [
+          -65.418,
+          54.762
+        ],
+        [
+          -66.335,
+          55.274
+        ],
+        [
+          -89.408,
+          14.018
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Bay #1",
+      "label": null
+    },
+    {
+      "id": "f2-022-north-bay-2",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -58.925,
+          61.463
+        ],
+        [
+          -18.827,
+          86.165
+        ],
+        [
+          -19.378,
+          87.059
+        ],
+        [
+          -59.476,
+          62.357
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Bay #2",
+      "label": null
+    },
+    {
+      "id": "f2-023-north-bay-3",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.594,
+          87.538
+        ],
+        [
+          37.412,
+          88.663
+        ],
+        [
+          37.387,
+          89.712
+        ],
+        [
+          -9.619,
+          88.587
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Bay #3",
+      "label": null
+    },
+    {
+      "id": "f2-024-north-bay-4",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          46.869,
+          86.243
+        ],
+        [
+          96.174,
+          73.39
+        ],
+        [
+          96.439,
+          74.406
+        ],
+        [
+          47.134,
+          87.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Curtain Wall Bay #4",
+      "label": null
+    },
+    {
+      "id": "f2-025-west-jamb-ret",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -89.234,
+          12.887
+        ],
+        [
+          -81.025,
+          11.184
+        ],
+        [
+          -80.812,
+          12.212
+        ],
+        [
+          -89.02,
+          13.915
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.6,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall west-jamb-ret",
+      "label": null
+    },
+    {
+      "id": "f2-026-west-elev-north",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          12.109
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -79.833,
+          0.0
+        ],
+        [
+          -79.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "L3 Stack Plan Wall west-elev-north",
+      "label": null
+    },
+    {
+      "id": "f2-027-west-wing-north",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          1.092
+        ],
+        [
+          -130.507,
+          1.092
+        ],
+        [
+          -130.507,
+          -0.057
+        ],
+        [
+          -80.833,
+          -0.057
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall west-wing-north",
+      "label": null
+    },
+    {
+      "id": "f2-028-west-wing-west",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.509,
+          0.0
+        ],
+        [
+          -130.509,
+          -31.79
+        ],
+        [
+          -129.359,
+          -31.79
+        ],
+        [
+          -129.359,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall west-wing-west",
+      "label": null
+    },
+    {
+      "id": "f2-029-west-wing-south",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.507,
+          -31.793
+        ],
+        [
+          -91.167,
+          -31.793
+        ],
+        [
+          -91.167,
+          -30.642
+        ],
+        [
+          -130.507,
+          -30.642
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall west-wing-south",
+      "label": null
+    },
+    {
+      "id": "f2-030-south-step-w",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -92.259,
+          -30.7
+        ],
+        [
+          -92.259,
+          -52.237
+        ],
+        [
+          -91.109,
+          -52.237
+        ],
+        [
+          -91.109,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall south-step-w",
+      "label": null
+    },
+    {
+      "id": "f2-031-south-grid2",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -92.257,
+          -51.724
+        ],
+        [
+          17.5,
+          -51.724
+        ],
+        [
+          17.5,
+          -50.574
+        ],
+        [
+          -92.257,
+          -50.574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall south-grid2",
+      "label": null
+    },
+    {
+      "id": "f2-032-aud-step-sw",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          17.443,
+          -51.677
+        ],
+        [
+          19.113,
+          -61.01
+        ],
+        [
+          20.245,
+          -60.808
+        ],
+        [
+          18.575,
+          -51.474
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall aud-step-sw",
+      "label": null
+    },
+    {
+      "id": "f2-033-aud-south-g1",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          19.17,
+          -61.057
+        ],
+        [
+          62.417,
+          -61.057
+        ],
+        [
+          62.417,
+          -59.907
+        ],
+        [
+          19.17,
+          -59.907
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall aud-south-g1",
+      "label": null
+    },
+    {
+      "id": "f2-034-aud-east",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.474,
+          -61.06
+        ],
+        [
+          62.474,
+          -7.23
+        ],
+        [
+          61.324,
+          -7.23
+        ],
+        [
+          61.324,
+          -61.06
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall aud-east",
+      "label": null
+    },
+    {
+      "id": "f2-035-east-step-g5",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.417,
+          -7.225
+        ],
+        [
+          52.167,
+          -7.225
+        ],
+        [
+          52.167,
+          -8.375
+        ],
+        [
+          62.417,
+          -8.375
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall east-step-g5",
+      "label": null
+    },
+    {
+      "id": "f2-036-lounge-east",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.202,
+          -7.8
+        ],
+        [
+          53.202,
+          36.565
+        ],
+        [
+          52.052,
+          36.565
+        ],
+        [
+          52.052,
+          -7.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall lounge-east",
+      "label": null
+    },
+    {
+      "id": "f2-037-east-diag-wall",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.873,
+          35.731
+        ],
+        [
+          97.04,
+          73.167
+        ],
+        [
+          96.296,
+          74.044
+        ],
+        [
+          52.129,
+          36.608
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L3 Stack Plan Wall east-diag-wall",
+      "label": null
+    },
+    {
+      "id": "f2-038-elev-w",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.625,
+          0.4
+        ],
+        [
+          -87.625,
+          -8.0
+        ],
+        [
+          -86.775,
+          -8.0
+        ],
+        [
+          -86.775,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft west wall",
+      "label": null
+    },
+    {
+      "id": "f2-039-elev-s",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -8.425
+        ],
+        [
+          -80.833,
+          -8.425
+        ],
+        [
+          -80.833,
+          -7.575
+        ],
+        [
+          -87.2,
+          -7.575
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft south wall",
+      "label": null
+    },
+    {
+      "id": "f2-040-elev-e",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -81.258,
+          0.4
+        ],
+        [
+          -81.258,
+          -8.0
+        ],
+        [
+          -80.408,
+          -8.0
+        ],
+        [
+          -80.408,
+          0.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft east wall",
+      "label": null
+    },
+    {
+      "id": "f2-041-elev-n",
+      "detail_id": "PLAN/F2",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -87.2,
+          -0.025
+        ],
+        [
+          -80.833,
+          -0.025
+        ],
+        [
+          -80.833,
+          0.825
+        ],
+        [
+          -87.2,
+          0.825
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator shaft north wall",
+      "label": null
+    },
+    {
+      "id": "f2-042-col-well_w_south",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.481,
+          1.801
+        ],
+        [
+          -30.522,
+          2.03
+        ],
+        [
+          -30.638,
+          2.232
+        ],
+        [
+          -30.816,
+          2.381
+        ],
+        [
+          -31.035,
+          2.461
+        ],
+        [
+          -31.268,
+          2.461
+        ],
+        [
+          -31.486,
+          2.381
+        ],
+        [
+          -31.664,
+          2.232
+        ],
+        [
+          -31.781,
+          2.03
+        ],
+        [
+          -31.821,
+          1.801
+        ],
+        [
+          -31.781,
+          1.572
+        ],
+        [
+          -31.664,
+          1.371
+        ],
+        [
+          -31.486,
+          1.221
+        ],
+        [
+          -31.268,
+          1.141
+        ],
+        [
+          -31.035,
+          1.141
+        ],
+        [
+          -30.816,
+          1.221
+        ],
+        [
+          -30.638,
+          1.371
+        ],
+        [
+          -30.522,
+          1.572
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Well_W_South",
+      "label": null
+    },
+    {
+      "id": "f2-043-col-well_1_wnw",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.406,
+          22.467
+        ],
+        [
+          -23.447,
+          22.696
+        ],
+        [
+          -23.563,
+          22.898
+        ],
+        [
+          -23.741,
+          23.047
+        ],
+        [
+          -23.96,
+          23.127
+        ],
+        [
+          -24.193,
+          23.127
+        ],
+        [
+          -24.411,
+          23.047
+        ],
+        [
+          -24.589,
+          22.898
+        ],
+        [
+          -24.706,
+          22.696
+        ],
+        [
+          -24.746,
+          22.467
+        ],
+        [
+          -24.706,
+          22.238
+        ],
+        [
+          -24.589,
+          22.036
+        ],
+        [
+          -24.411,
+          21.887
+        ],
+        [
+          -24.193,
+          21.807
+        ],
+        [
+          -23.96,
+          21.807
+        ],
+        [
+          -23.741,
+          21.887
+        ],
+        [
+          -23.563,
+          22.036
+        ],
+        [
+          -23.447,
+          22.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "f2-044-col-well_2_nnw",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -5.028,
+          34.54
+        ],
+        [
+          -5.068,
+          34.769
+        ],
+        [
+          -5.184,
+          34.97
+        ],
+        [
+          -5.363,
+          35.12
+        ],
+        [
+          -5.581,
+          35.199
+        ],
+        [
+          -5.814,
+          35.199
+        ],
+        [
+          -6.033,
+          35.12
+        ],
+        [
+          -6.211,
+          34.97
+        ],
+        [
+          -6.327,
+          34.769
+        ],
+        [
+          -6.368,
+          34.54
+        ],
+        [
+          -6.327,
+          34.31
+        ],
+        [
+          -6.211,
+          34.109
+        ],
+        [
+          -6.033,
+          33.959
+        ],
+        [
+          -5.814,
+          33.88
+        ],
+        [
+          -5.581,
+          33.88
+        ],
+        [
+          -5.363,
+          33.959
+        ],
+        [
+          -5.184,
+          34.109
+        ],
+        [
+          -5.068,
+          34.31
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "f2-045-col-well_3_nne",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.041,
+          32.277
+        ],
+        [
+          16.001,
+          32.506
+        ],
+        [
+          15.885,
+          32.707
+        ],
+        [
+          15.706,
+          32.857
+        ],
+        [
+          15.488,
+          32.937
+        ],
+        [
+          15.255,
+          32.937
+        ],
+        [
+          15.036,
+          32.857
+        ],
+        [
+          14.858,
+          32.707
+        ],
+        [
+          14.742,
+          32.506
+        ],
+        [
+          14.701,
+          32.277
+        ],
+        [
+          14.742,
+          32.048
+        ],
+        [
+          14.858,
+          31.846
+        ],
+        [
+          15.036,
+          31.696
+        ],
+        [
+          15.255,
+          31.617
+        ],
+        [
+          15.488,
+          31.617
+        ],
+        [
+          15.706,
+          31.696
+        ],
+        [
+          15.885,
+          31.846
+        ],
+        [
+          16.001,
+          32.048
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "f2-046-col-well_4_ene",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          33.946,
+          19.924
+        ],
+        [
+          33.906,
+          20.153
+        ],
+        [
+          33.789,
+          20.354
+        ],
+        [
+          33.611,
+          20.504
+        ],
+        [
+          33.392,
+          20.584
+        ],
+        [
+          33.16,
+          20.584
+        ],
+        [
+          32.941,
+          20.504
+        ],
+        [
+          32.763,
+          20.354
+        ],
+        [
+          32.646,
+          20.153
+        ],
+        [
+          32.606,
+          19.924
+        ],
+        [
+          32.646,
+          19.695
+        ],
+        [
+          32.763,
+          19.493
+        ],
+        [
+          32.941,
+          19.344
+        ],
+        [
+          33.16,
+          19.264
+        ],
+        [
+          33.392,
+          19.264
+        ],
+        [
+          33.611,
+          19.344
+        ],
+        [
+          33.789,
+          19.493
+        ],
+        [
+          33.906,
+          19.695
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "f2-047-col-south_w1",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.449,
+          6.982
+        ],
+        [
+          -55.49,
+          7.211
+        ],
+        [
+          -55.606,
+          7.412
+        ],
+        [
+          -55.784,
+          7.562
+        ],
+        [
+          -56.003,
+          7.642
+        ],
+        [
+          -56.236,
+          7.642
+        ],
+        [
+          -56.454,
+          7.562
+        ],
+        [
+          -56.633,
+          7.412
+        ],
+        [
+          -56.749,
+          7.211
+        ],
+        [
+          -56.789,
+          6.982
+        ],
+        [
+          -56.749,
+          6.753
+        ],
+        [
+          -56.633,
+          6.551
+        ],
+        [
+          -56.454,
+          6.401
+        ],
+        [
+          -56.236,
+          6.322
+        ],
+        [
+          -56.003,
+          6.322
+        ],
+        [
+          -55.784,
+          6.401
+        ],
+        [
+          -55.606,
+          6.551
+        ],
+        [
+          -55.49,
+          6.753
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col South_W1",
+      "label": null
+    },
+    {
+      "id": "f2-048-col-pair_b_l",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -43.075,
+          37.402
+        ],
+        [
+          -43.115,
+          37.631
+        ],
+        [
+          -43.232,
+          37.832
+        ],
+        [
+          -43.41,
+          37.982
+        ],
+        [
+          -43.629,
+          38.061
+        ],
+        [
+          -43.861,
+          38.061
+        ],
+        [
+          -44.08,
+          37.982
+        ],
+        [
+          -44.258,
+          37.832
+        ],
+        [
+          -44.375,
+          37.631
+        ],
+        [
+          -44.415,
+          37.402
+        ],
+        [
+          -44.375,
+          37.172
+        ],
+        [
+          -44.258,
+          36.971
+        ],
+        [
+          -44.08,
+          36.821
+        ],
+        [
+          -43.861,
+          36.742
+        ],
+        [
+          -43.629,
+          36.742
+        ],
+        [
+          -43.41,
+          36.821
+        ],
+        [
+          -43.232,
+          36.971
+        ],
+        [
+          -43.115,
+          37.172
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "f2-049-col-pair_b_r",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.664,
+          41.057
+        ],
+        [
+          -39.704,
+          41.286
+        ],
+        [
+          -39.82,
+          41.488
+        ],
+        [
+          -39.999,
+          41.637
+        ],
+        [
+          -40.217,
+          41.717
+        ],
+        [
+          -40.45,
+          41.717
+        ],
+        [
+          -40.669,
+          41.637
+        ],
+        [
+          -40.847,
+          41.488
+        ],
+        [
+          -40.963,
+          41.286
+        ],
+        [
+          -41.004,
+          41.057
+        ],
+        [
+          -40.963,
+          40.828
+        ],
+        [
+          -40.847,
+          40.627
+        ],
+        [
+          -40.669,
+          40.477
+        ],
+        [
+          -40.45,
+          40.397
+        ],
+        [
+          -40.217,
+          40.397
+        ],
+        [
+          -39.999,
+          40.477
+        ],
+        [
+          -39.82,
+          40.627
+        ],
+        [
+          -39.704,
+          40.828
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "f2-050-col-pair_c_l",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.454,
+          58.135
+        ],
+        [
+          -11.494,
+          58.364
+        ],
+        [
+          -11.61,
+          58.566
+        ],
+        [
+          -11.789,
+          58.716
+        ],
+        [
+          -12.007,
+          58.795
+        ],
+        [
+          -12.24,
+          58.795
+        ],
+        [
+          -12.459,
+          58.716
+        ],
+        [
+          -12.637,
+          58.566
+        ],
+        [
+          -12.753,
+          58.364
+        ],
+        [
+          -12.794,
+          58.135
+        ],
+        [
+          -12.753,
+          57.906
+        ],
+        [
+          -12.637,
+          57.705
+        ],
+        [
+          -12.459,
+          57.555
+        ],
+        [
+          -12.24,
+          57.475
+        ],
+        [
+          -12.007,
+          57.475
+        ],
+        [
+          -11.789,
+          57.555
+        ],
+        [
+          -11.61,
+          57.705
+        ],
+        [
+          -11.494,
+          57.906
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "f2-051-col-pair_c_r",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.615,
+          59.525
+        ],
+        [
+          -6.656,
+          59.754
+        ],
+        [
+          -6.772,
+          59.955
+        ],
+        [
+          -6.95,
+          60.105
+        ],
+        [
+          -7.169,
+          60.184
+        ],
+        [
+          -7.402,
+          60.184
+        ],
+        [
+          -7.62,
+          60.105
+        ],
+        [
+          -7.799,
+          59.955
+        ],
+        [
+          -7.915,
+          59.754
+        ],
+        [
+          -7.955,
+          59.525
+        ],
+        [
+          -7.915,
+          59.295
+        ],
+        [
+          -7.799,
+          59.094
+        ],
+        [
+          -7.62,
+          58.944
+        ],
+        [
+          -7.402,
+          58.865
+        ],
+        [
+          -7.169,
+          58.865
+        ],
+        [
+          -6.95,
+          58.944
+        ],
+        [
+          -6.772,
+          59.094
+        ],
+        [
+          -6.656,
+          59.295
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "f2-052-col-pair_d_l",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.468,
+          59.986
+        ],
+        [
+          26.428,
+          60.215
+        ],
+        [
+          26.311,
+          60.416
+        ],
+        [
+          26.133,
+          60.566
+        ],
+        [
+          25.915,
+          60.645
+        ],
+        [
+          25.682,
+          60.645
+        ],
+        [
+          25.463,
+          60.566
+        ],
+        [
+          25.285,
+          60.416
+        ],
+        [
+          25.169,
+          60.215
+        ],
+        [
+          25.128,
+          59.986
+        ],
+        [
+          25.169,
+          59.756
+        ],
+        [
+          25.285,
+          59.555
+        ],
+        [
+          25.463,
+          59.405
+        ],
+        [
+          25.682,
+          59.326
+        ],
+        [
+          25.915,
+          59.326
+        ],
+        [
+          26.133,
+          59.405
+        ],
+        [
+          26.311,
+          59.555
+        ],
+        [
+          26.428,
+          59.756
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "f2-053-col-pair_d_r",
+      "detail_id": "PLAN/F2",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.305,
+          58.513
+        ],
+        [
+          31.264,
+          58.742
+        ],
+        [
+          31.148,
+          58.944
+        ],
+        [
+          30.97,
+          59.093
+        ],
+        [
+          30.751,
+          59.173
+        ],
+        [
+          30.519,
+          59.173
+        ],
+        [
+          30.3,
+          59.093
+        ],
+        [
+          30.122,
+          58.944
+        ],
+        [
+          30.005,
+          58.742
+        ],
+        [
+          29.965,
+          58.513
+        ],
+        [
+          30.005,
+          58.284
+        ],
+        [
+          30.122,
+          58.082
+        ],
+        [
+          30.3,
+          57.933
+        ],
+        [
+          30.519,
+          57.853
+        ],
+        [
+          30.751,
+          57.853
+        ],
+        [
+          30.97,
+          57.933
+        ],
+        [
+          31.148,
+          58.082
+        ],
+        [
+          31.264,
+          58.284
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Col Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "f2-054-well-parapet-arc",
+      "detail_id": "PLAN/F2",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          33.136,
+          7.816
+        ],
+        [
+          32.684,
+          10.306
+        ],
+        [
+          32.037,
+          12.752
+        ],
+        [
+          31.197,
+          15.139
+        ],
+        [
+          30.17,
+          17.451
+        ],
+        [
+          28.962,
+          19.675
+        ],
+        [
+          27.582,
+          21.796
+        ],
+        [
+          26.038,
+          23.8
+        ],
+        [
+          24.339,
+          25.676
+        ],
+        [
+          22.497,
+          27.411
+        ],
+        [
+          20.523,
+          28.993
+        ],
+        [
+          18.429,
+          30.415
+        ],
+        [
+          16.229,
+          31.665
+        ],
+        [
+          13.937,
+          32.736
+        ],
+        [
+          11.567,
+          33.623
+        ],
+        [
+          9.134,
+          34.318
+        ],
+        [
+          6.653,
+          34.817
+        ],
+        [
+          4.141,
+          35.118
+        ],
+        [
+          1.612,
+          35.219
+        ],
+        [
+          -0.916,
+          35.118
+        ],
+        [
+          -3.428,
+          34.817
+        ],
+        [
+          -5.909,
+          34.318
+        ],
+        [
+          -8.342,
+          33.623
+        ],
+        [
+          -10.712,
+          32.736
+        ],
+        [
+          -13.004,
+          31.665
+        ],
+        [
+          -15.204,
+          30.415
+        ],
+        [
+          -17.298,
+          28.993
+        ],
+        [
+          -19.272,
+          27.411
+        ],
+        [
+          -21.114,
+          25.676
+        ],
+        [
+          -22.813,
+          23.8
+        ],
+        [
+          -24.357,
+          21.796
+        ],
+        [
+          -25.738,
+          19.675
+        ],
+        [
+          -26.945,
+          17.451
+        ],
+        [
+          -27.972,
+          15.139
+        ],
+        [
+          -28.812,
+          12.752
+        ],
+        [
+          -29.46,
+          10.306
+        ],
+        [
+          -29.911,
+          7.816
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-ARC",
+      "notes": "Reading Well Parapet R=31'-10\"",
+      "label": null
+    },
+    {
+      "id": "f2-055-well-rail-arc",
+      "detail_id": "PLAN/F2",
+      "kind": "construction_arc",
+      "points_ft": [
+        [
+          44.651,
+          12.534
+        ],
+        [
+          43.837,
+          15.76
+        ],
+        [
+          42.781,
+          18.915
+        ],
+        [
+          41.49,
+          21.981
+        ],
+        [
+          39.971,
+          24.941
+        ],
+        [
+          38.233,
+          27.778
+        ],
+        [
+          36.285,
+          30.475
+        ],
+        [
+          34.139,
+          33.017
+        ],
+        [
+          31.807,
+          35.39
+        ],
+        [
+          29.302,
+          37.58
+        ],
+        [
+          26.64,
+          39.575
+        ],
+        [
+          23.834,
+          41.362
+        ],
+        [
+          20.901,
+          42.933
+        ],
+        [
+          17.857,
+          44.277
+        ],
+        [
+          14.721,
+          45.388
+        ],
+        [
+          11.51,
+          46.258
+        ],
+        [
+          8.243,
+          46.883
+        ],
+        [
+          4.937,
+          47.26
+        ],
+        [
+          1.612,
+          47.386
+        ],
+        [
+          -1.712,
+          47.26
+        ],
+        [
+          -5.018,
+          46.883
+        ],
+        [
+          -8.285,
+          46.258
+        ],
+        [
+          -11.497,
+          45.388
+        ],
+        [
+          -14.633,
+          44.277
+        ],
+        [
+          -17.676,
+          42.933
+        ],
+        [
+          -20.609,
+          41.362
+        ],
+        [
+          -23.415,
+          39.575
+        ],
+        [
+          -26.078,
+          37.58
+        ],
+        [
+          -28.582,
+          35.39
+        ],
+        [
+          -30.914,
+          33.017
+        ],
+        [
+          -33.06,
+          30.475
+        ],
+        [
+          -35.008,
+          27.778
+        ],
+        [
+          -36.746,
+          24.941
+        ],
+        [
+          -38.265,
+          21.981
+        ],
+        [
+          -39.556,
+          18.915
+        ],
+        [
+          -40.612,
+          15.76
+        ],
+        [
+          -41.426,
+          12.534
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-ARC",
+      "notes": "Reading Level Balustrade R=44'-0\"",
+      "label": null
+    },
+    {
+      "id": "f2-056-control-desk",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          18.847,
+          6.425
+        ],
+        [
+          18.323,
+          8.582
+        ],
+        [
+          17.531,
+          10.655
+        ],
+        [
+          16.483,
+          12.612
+        ],
+        [
+          15.195,
+          14.42
+        ],
+        [
+          13.689,
+          16.051
+        ],
+        [
+          11.988,
+          17.478
+        ],
+        [
+          10.121,
+          18.678
+        ],
+        [
+          8.116,
+          19.632
+        ],
+        [
+          6.007,
+          20.325
+        ],
+        [
+          3.828,
+          20.745
+        ],
+        [
+          1.612,
+          20.886
+        ],
+        [
+          -0.603,
+          20.745
+        ],
+        [
+          -2.783,
+          20.325
+        ],
+        [
+          -4.892,
+          19.632
+        ],
+        [
+          -6.896,
+          18.678
+        ],
+        [
+          -8.764,
+          17.478
+        ],
+        [
+          -10.464,
+          16.051
+        ],
+        [
+          -11.97,
+          14.42
+        ],
+        [
+          -13.258,
+          12.612
+        ],
+        [
+          -14.306,
+          10.655
+        ],
+        [
+          -15.098,
+          8.582
+        ],
+        [
+          -15.622,
+          6.425
+        ],
+        [
+          -12.667,
+          5.904
+        ],
+        [
+          -12.234,
+          7.691
+        ],
+        [
+          -11.577,
+          9.409
+        ],
+        [
+          -10.709,
+          11.03
+        ],
+        [
+          -9.642,
+          12.529
+        ],
+        [
+          -8.394,
+          13.88
+        ],
+        [
+          -6.985,
+          15.062
+        ],
+        [
+          -5.437,
+          16.056
+        ],
+        [
+          -3.777,
+          16.847
+        ],
+        [
+          -2.029,
+          17.421
+        ],
+        [
+          -0.223,
+          17.769
+        ],
+        [
+          1.612,
+          17.886
+        ],
+        [
+          3.448,
+          17.769
+        ],
+        [
+          5.254,
+          17.421
+        ],
+        [
+          7.001,
+          16.847
+        ],
+        [
+          8.662,
+          16.056
+        ],
+        [
+          10.21,
+          15.062
+        ],
+        [
+          11.619,
+          13.88
+        ],
+        [
+          12.866,
+          12.529
+        ],
+        [
+          13.933,
+          11.03
+        ],
+        [
+          14.802,
+          9.409
+        ],
+        [
+          15.458,
+          7.691
+        ],
+        [
+          15.892,
+          5.904
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Level 3 Control Counter Crescent",
+      "label": null
+    },
+    {
+      "id": "f2-057-stk-l3-01",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -51.38,
+          13.11
+        ],
+        [
+          -74.42,
+          19.8
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 1)",
+      "label": null
+    },
+    {
+      "id": "f2-058-stk-l3-02",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -49.61,
+          17.69
+        ],
+        [
+          -72.04,
+          26.24
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 1)",
+      "label": null
+    },
+    {
+      "id": "f2-059-stk-l3-03",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -47.4,
+          22.15
+        ],
+        [
+          -68.8,
+          33.03
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 1)",
+      "label": null
+    },
+    {
+      "id": "f2-060-stk-l3-04",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -45.21,
+          26.64
+        ],
+        [
+          -65.53,
+          39.41
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 1)",
+      "label": null
+    },
+    {
+      "id": "f2-061-stk-l3-05",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -42.46,
+          30.84
+        ],
+        [
+          -61.54,
+          45.4
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 1)",
+      "label": null
+    },
+    {
+      "id": "f2-062-stk-l3-06",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -43.66,
+          40.02
+        ],
+        [
+          -54.53,
+          50.35
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-063-stk-l3-07",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -35.03,
+          39.49
+        ],
+        [
+          -48.56,
+          55.55
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (7\u00d73'-0\"=21', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-064-stk-l3-08",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -31.38,
+          42.68
+        ],
+        [
+          -45.06,
+          62.4
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-065-stk-l3-09",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -27.54,
+          45.6
+        ],
+        [
+          -39.63,
+          66.34
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-066-stk-l3-10",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -23.37,
+          48.11
+        ],
+        [
+          -33.5,
+          69.87
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-067-stk-l3-11",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -19.28,
+          50.13
+        ],
+        [
+          -27.41,
+          72.71
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-068-stk-l3-12",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -14.85,
+          52.01
+        ],
+        [
+          -21.1,
+          75.18
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 2)",
+      "label": null
+    },
+    {
+      "id": "f2-069-stk-l3-13",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -10.51,
+          61.33
+        ],
+        [
+          -12.94,
+          76.13
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-070-stk-l3-14",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -3.87,
+          55.09
+        ],
+        [
+          -5.23,
+          79.05
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-071-stk-l3-15",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          0.89,
+          55.59
+        ],
+        [
+          1.31,
+          79.58
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-072-stk-l3-16",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          5.48,
+          55.51
+        ],
+        [
+          7.94,
+          79.38
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-073-stk-l3-17",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          10.17,
+          55.45
+        ],
+        [
+          14.54,
+          79.05
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (8\u00d73'-0\"=24', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-074-stk-l3-18",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          14.85,
+          55.01
+        ],
+        [
+          21.91,
+          81.07
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (9\u00d73'-0\"=27', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-075-stk-l3-19",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          19.59,
+          53.95
+        ],
+        [
+          28.89,
+          79.3
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (9\u00d73'-0\"=27', double-faced, Bay 3)",
+      "label": null
+    },
+    {
+      "id": "f2-076-stk-l3-20",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          30.4,
+          63.64
+        ],
+        [
+          36.73,
+          77.24
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 main bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-077-stk-l3-21",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          29.95,
+          50.28
+        ],
+        [
+          37.68,
+          63.13
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_inner bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-078-stk-l3-22",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          34.21,
+          47.85
+        ],
+        [
+          42.8,
+          60.14
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_inner bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-079-stk-l3-23",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          38.45,
+          45.38
+        ],
+        [
+          48.04,
+          56.91
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_inner bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-080-stk-l3-24",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          42.32,
+          42.46
+        ],
+        [
+          52.72,
+          53.26
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_inner bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-081-stk-l3-25",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          45.89,
+          39.38
+        ],
+        [
+          57.02,
+          49.44
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_inner bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-082-stk-l3-b4out-01",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          39.23,
+          65.82
+        ],
+        [
+          45.26,
+          76.19
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_outer bookcase centerline (4\u00d73'-0\"=12', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-083-stk-l3-b4out-02",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          44.45,
+          63.26
+        ],
+        [
+          52.9,
+          75.66
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_outer bookcase centerline (5\u00d73'-0\"=15', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-084-stk-l3-b4out-03",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          49.26,
+          59.98
+        ],
+        [
+          60.57,
+          73.99
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_outer bookcase centerline (6\u00d73'-0\"=18', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-085-stk-l3-b4out-04",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          54.26,
+          56.98
+        ],
+        [
+          66.6,
+          70.08
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_outer bookcase centerline (6\u00d73'-0\"=18', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-086-stk-l3-b4out-05",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          58.39,
+          53.06
+        ],
+        [
+          71.67,
+          65.21
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 bay4_outer bookcase centerline (6\u00d73'-0\"=18', double-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-087-stk-l3-se-wall",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          43.1,
+          29.47
+        ],
+        [
+          75.14,
+          56.63
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 se_wall bookcase centerline (14\u00d73'-0\"=42', single-faced, Bay 4)",
+      "label": null
+    },
+    {
+      "id": "f2-088-stk-l3-rbv-w",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          34.85,
+          -22.5
+        ],
+        [
+          34.85,
+          -10.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (4\u00d73'-0\"=12', single-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-089-stk-l3-rbv-01",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          38.36,
+          -19.6
+        ],
+        [
+          38.36,
+          -10.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (3\u00d73'-0\"=9', double-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-090-stk-l3-rbv-02",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          42.1,
+          -19.6
+        ],
+        [
+          42.1,
+          -10.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (3\u00d73'-0\"=9', double-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-091-stk-l3-rbv-03",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          45.49,
+          -19.6
+        ],
+        [
+          45.49,
+          -10.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (3\u00d73'-0\"=9', double-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-092-stk-l3-rbv-04",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          49.2,
+          -19.6
+        ],
+        [
+          49.2,
+          -10.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (3\u00d73'-0\"=9', double-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-093-stk-l3-rbv-05",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          52.5,
+          -19.6
+        ],
+        [
+          52.5,
+          -10.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (3\u00d73'-0\"=9', double-faced, Rare Book Vault)",
+      "label": null
+    },
+    {
+      "id": "f2-094-stk-l3-rbv-e",
+      "detail_id": "PLAN/F2",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          54.65,
+          -22.5
+        ],
+        [
+          54.65,
+          -10.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-FURN-STACK",
+      "notes": "L3 rb_vault bookcase centerline (4\u00d73'-0\"=12', single-faced, Rare Book Vault)",
+      "label": null
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-F2-PLAN-001",
+      "sheet_id": "30-f2",
+      "detail_id": "PLAN/F2",
+      "category": "dimension",
+      "subject": "Total East-West Building Span on Level 3 Stack Layout",
+      "raw_ink_text": "191'-10\" (-129'-5\" W to +62'-5\" E)",
+      "nominal_value": 191.8333,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 644.56,
+      "measured_ft": 191.8333,
+      "residual_in": 0.0,
+      "verification": "cross_checked",
+      "fabrica_material_id": "brick_fired_clay",
+      "model_binding": "AaltoGeometry.X_AUD_E_MINUS_X_WEST_WING",
+      "cross_refs": [
+        "05-a5:PLAN/A5"
+      ]
+    },
+    {
+      "fact_id": "F-F2-PLAN-002",
+      "sheet_id": "30-f2",
+      "detail_id": "PLAN/F2",
+      "category": "schedule_entry",
+      "subject": "Level 3 Radial Fan Bookcase Range Count",
+      "raw_ink_text": "20 RADIAL RANGES (4 in A-B, 5 in B-C, 5 in C-D preserving vista, 6 in D-E) + 14 EAST WALL 10\"x3'-0\" UNITS",
+      "nominal_value": 20,
+      "unit": "ranges",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "05-a5:PLAN/A5"
+      ]
+    },
+    {
+      "fact_id": "F-F2-PLAN-003",
+      "sheet_id": "30-f2",
+      "detail_id": "PLAN/F2",
+      "category": "schedule_entry",
+      "subject": "East Diagonal Wall-Mounted Single-Sided Stack Units",
+      "raw_ink_text": "14 LIBRARY STACK UNITS 10\" x 3'-0\" EA. MOUNTED AT WALL (along Ray E)",
+      "nominal_value": 14,
+      "unit": "units",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "05-a5:PLAN/A5"
+      ]
+    },
+    {
+      "fact_id": "F-F2-SCHED-001",
+      "sheet_id": "30-f2",
+      "detail_id": "CAP_SCHED/F2",
+      "category": "schedule_entry",
+      "subject": "Level 3 Total Book Capacity at 8 Vols/Lin Ft",
+      "raw_ink_text": "STACKS & READING 67,882 + READING LEVEL 2,368 + R.B. VAULT 8,384 = 78,634 VOLS",
+      "nominal_value": 78634,
+      "unit": "volumes",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": null,
+      "model_binding": null,
+      "cross_refs": [
+        "29-f1:CAP_SCHED/F1",
+        "31-f3:CAP_SCHED/F3"
+      ]
+    },
+    {
+      "fact_id": "F-F2-PLAN-004",
+      "sheet_id": "30-f2",
+      "detail_id": "PLAN/F2",
+      "category": "material_layer",
+      "subject": "Birch Vertical Slatted End-Screens on Level 3 Stack Ranges",
+      "raw_ink_text": "13-BATTEN OPEN NATURAL BIRCH END-SCREENS RISING ABOVE STEEL CANOPY WITH CALL-NUMBER INDEX STRIP",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "cross_checked",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "level3_reading_room",
+      "cross_refs": [
+        "29-f1:PLAN/F1"
+      ]
+    }
+  ],
+  "notes": "Level 3 Stack Layout (30-f2) calibrated at 1/8\" = 1'-0\" documenting 20 radial stack ranges, 14 East wall units, Mezzanine reference shelves, Rare Book Vault, and 78,634-vol schedule."
+}

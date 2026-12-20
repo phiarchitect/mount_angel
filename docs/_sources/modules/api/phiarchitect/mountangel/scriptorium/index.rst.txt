@@ -1,0 +1,535 @@
+phiarchitect.mountangel.scriptorium
+===================================
+
+.. py:module:: phiarchitect.mountangel.scriptorium
+
+.. autoapi-nested-parse::
+
+   Architectural Scriptorium: Sheet -> Composed Detail -> Scale -> Work Facts schema.
+
+   Formalizes Project 5 (semantic vector capture across all 47 Mount Angel Abbey
+   Library archival drawings) with per-detail scale recognition, canonical
+   ``phiarchitect.fabrica`` material bindings, dimension residual checks, and
+   SVG segmentation overlay rendering using pure Python stdlib.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /modules/api/phiarchitect/mountangel/scriptorium/cad/index
+   /modules/api/phiarchitect/mountangel/scriptorium/datum/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.FABRICA_CORE_MATERIAL_IDS
+   phiarchitect.mountangel.scriptorium.FABRICA_MATERIAL_STYLES
+   phiarchitect.mountangel.scriptorium.DEFAULT_PX_PER_PAPER_IN
+   phiarchitect.mountangel.scriptorium.VALID_VIEW_TYPES
+   phiarchitect.mountangel.scriptorium.VALID_DETAIL_STATUSES
+   phiarchitect.mountangel.scriptorium.VALID_FACT_CATEGORIES
+   phiarchitect.mountangel.scriptorium.VALID_FACT_VERIFICATIONS
+   phiarchitect.mountangel.scriptorium.VIEW_TYPE_COLORS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.DetailViewport
+   phiarchitect.mountangel.scriptorium.SemanticPrimitive
+   phiarchitect.mountangel.scriptorium.WorkFact
+   phiarchitect.mountangel.scriptorium.SheetRecord
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.detail_slug
+   phiarchitect.mountangel.scriptorium.parse_arch_scale
+   phiarchitect.mountangel.scriptorium.predict_px_per_ft
+   phiarchitect.mountangel.scriptorium.load_sheet_record
+   phiarchitect.mountangel.scriptorium.save_sheet_record
+   phiarchitect.mountangel.scriptorium.verify_dimension_fact
+   phiarchitect.mountangel.scriptorium.validate_sheet_record
+   phiarchitect.mountangel.scriptorium.resolve_primitive_style
+   phiarchitect.mountangel.scriptorium.render_sheet_segmentation_svg
+   phiarchitect.mountangel.scriptorium.render_detail_proof_svg
+   phiarchitect.mountangel.scriptorium.export_fabrica_parameters
+   phiarchitect.mountangel.scriptorium.project_detail_to_3d
+
+
+Package Contents
+----------------
+
+.. py:data:: FABRICA_CORE_MATERIAL_IDS
+   :type:  tuple[str, ...]
+   :value: ('concrete_board_formed', 'timber_douglas_fir', 'clt_plywood_laminated', 'steel_a36',...
+
+
+.. py:data:: FABRICA_MATERIAL_STYLES
+   :type:  dict[str, dict[str, str]]
+
+.. py:function:: detail_slug(detail_id: str) -> str
+
+   Convert a detail identifier like ``'27/A21'`` into a safe filename slug.
+
+
+.. py:data:: DEFAULT_PX_PER_PAPER_IN
+   :type:  float
+   :value: 27.0
+
+
+.. py:data:: VALID_VIEW_TYPES
+   :type:  tuple[str, ...]
+   :value: ('plan', 'rcp', 'elevation', 'section', 'detail_section', 'detail_plan', 'detail_elevation',...
+
+
+.. py:data:: VALID_DETAIL_STATUSES
+   :type:  tuple[str, ...]
+   :value: ('indexed', 'segmented', 'calibrated', 'traced', 'verified')
+
+
+.. py:data:: VALID_FACT_CATEGORIES
+   :type:  tuple[str, ...]
+   :value: ('dimension', 'elevation', 'radius', 'angle', 'material_layer', 'structural_member',...
+
+
+.. py:data:: VALID_FACT_VERIFICATIONS
+   :type:  tuple[str, ...]
+   :value: ('inferred', 'scale_constrained', 'verified_ink', 'cross_checked')
+
+
+.. py:data:: VIEW_TYPE_COLORS
+   :type:  dict[str, str]
+
+.. py:function:: parse_arch_scale(label: str) -> tuple[float | None, float | None]
+
+   Parse an architectural scale notation into ``(paper_in_per_ft, ratio)``.
+
+   ``paper_in_per_ft`` is the number of drawing-paper inches per real-world foot
+   (e.g. ``1/8" = 1'-0"`` -> ``(0.125, 96.0)``; ``3/4" = 1'-0"`` -> ``(0.75, 16.0)``;
+   ``1" = 20'-0"`` -> ``(0.05, 240.0)``; ``FULL SIZE`` -> ``(12.0, 1.0)``).
+   Returns ``(None, None)`` for ``N.T.S.`` or unscalable labels.
+
+
+.. py:function:: predict_px_per_ft(scale_label: str, px_per_paper_in: float = DEFAULT_PX_PER_PAPER_IN) -> float | None
+
+   Predict ``px_per_ft`` on a scanned sheet from its architectural scale label.
+
+
+.. py:class:: DetailViewport
+
+   A single composed drawing or detail cropped from a physical archival sheet.
+
+
+   .. py:attribute:: detail_id
+      :type:  str
+
+
+   .. py:attribute:: callout_number
+      :type:  str
+
+
+   .. py:attribute:: title
+      :type:  str
+
+
+   .. py:attribute:: view_type
+      :type:  str
+
+
+   .. py:attribute:: bbox_px
+      :type:  list[int]
+
+
+   .. py:attribute:: scale_label
+      :type:  str
+      :value: 'N.T.S.'
+
+
+
+   .. py:attribute:: scale_ratio
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: px_per_ft_x
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: px_per_ft_y
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: scale_source
+      :type:  str
+      :value: 'nts'
+
+
+
+   .. py:attribute:: origin_px
+      :type:  list[float] | None
+      :value: None
+
+
+
+   .. py:attribute:: rot_deg
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: anchor
+      :type:  dict[str, Any]
+
+
+   .. py:attribute:: parent_refs
+      :type:  list[str]
+      :value: []
+
+
+
+   .. py:attribute:: status
+      :type:  str
+      :value: 'indexed'
+
+
+
+   .. py:attribute:: world_frame
+      :type:  dict[str, Any] | None
+      :value: None
+
+
+
+   .. py:method:: to_dict() -> dict[str, Any]
+
+      Serialize viewport metadata to a JSON-safe dictionary.
+
+
+
+   .. py:method:: from_dict(data: dict[str, Any]) -> DetailViewport
+      :classmethod:
+
+
+      Construct a ``DetailViewport`` from a dictionary.
+
+
+
+.. py:class:: SemanticPrimitive
+
+   Typed architectural vector trace tied to a specific composed detail.
+
+
+   .. py:attribute:: id
+      :type:  str
+
+
+   .. py:attribute:: detail_id
+      :type:  str
+
+
+   .. py:attribute:: kind
+      :type:  str
+
+
+   .. py:attribute:: points_ft
+      :type:  list[list[float]]
+
+
+   .. py:attribute:: closed
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: thickness_in
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: material_id
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: fabrica_material_id
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: ingetrazo_layer
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: notes
+      :type:  str
+      :value: ''
+
+
+
+   .. py:attribute:: label
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:method:: to_dict() -> dict[str, Any]
+
+      Serialize semantic vector primitive to a JSON-safe dictionary.
+
+
+
+   .. py:method:: from_dict(data: dict[str, Any]) -> SemanticPrimitive
+      :classmethod:
+
+
+      Construct a ``SemanticPrimitive`` from a dictionary.
+
+
+
+.. py:class:: WorkFact
+
+   An atomic architectural or structural fact extracted from a drawing detail.
+
+
+   .. py:attribute:: fact_id
+      :type:  str
+
+
+   .. py:attribute:: sheet_id
+      :type:  str
+
+
+   .. py:attribute:: detail_id
+      :type:  str
+
+
+   .. py:attribute:: category
+      :type:  str
+
+
+   .. py:attribute:: subject
+      :type:  str
+
+
+   .. py:attribute:: raw_ink_text
+      :type:  str
+
+
+   .. py:attribute:: nominal_value
+      :type:  float | str | None
+      :value: None
+
+
+
+   .. py:attribute:: unit
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: measure_axis
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: measured_px
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: measured_ft
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: residual_in
+      :type:  float | None
+      :value: None
+
+
+
+   .. py:attribute:: verification
+      :type:  str
+      :value: 'inferred'
+
+
+
+   .. py:attribute:: fabrica_material_id
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: model_binding
+      :type:  str | None
+      :value: None
+
+
+
+   .. py:attribute:: cross_refs
+      :type:  list[str]
+      :value: []
+
+
+
+   .. py:method:: to_dict() -> dict[str, Any]
+
+      Serialize work fact to a JSON-safe dictionary.
+
+
+
+   .. py:method:: from_dict(data: dict[str, Any]) -> WorkFact
+      :classmethod:
+
+
+      Construct a ``WorkFact`` from a dictionary.
+
+
+
+.. py:class:: SheetRecord
+
+   Canonical record capturing one archival sheet, its composed details, vectors, and facts.
+
+
+   .. py:attribute:: sheet_id
+      :type:  str
+
+
+   .. py:attribute:: drawing_file
+      :type:  str
+
+
+   .. py:attribute:: width_px
+      :type:  int
+
+
+   .. py:attribute:: height_px
+      :type:  int
+
+
+   .. py:attribute:: series
+      :type:  str
+
+
+   .. py:attribute:: batch
+      :type:  int
+
+
+   .. py:attribute:: title_block
+      :type:  str
+
+
+   .. py:attribute:: px_per_paper_in
+      :type:  float
+      :value: 27.0
+
+
+
+   .. py:attribute:: details
+      :type:  list[DetailViewport]
+      :value: []
+
+
+
+   .. py:attribute:: primitives
+      :type:  list[SemanticPrimitive]
+      :value: []
+
+
+
+   .. py:attribute:: facts
+      :type:  list[WorkFact]
+      :value: []
+
+
+
+   .. py:attribute:: notes
+      :type:  str
+      :value: ''
+
+
+
+   .. py:method:: to_dict() -> dict[str, Any]
+
+      Serialize sheet record to a JSON-safe dictionary.
+
+
+
+   .. py:method:: from_dict(data: dict[str, Any]) -> SheetRecord
+      :classmethod:
+
+
+      Construct a ``SheetRecord`` from a dictionary.
+
+
+
+.. py:function:: load_sheet_record(path: pathlib.Path) -> SheetRecord
+
+   Load and parse a sheet JSON record from disk.
+
+
+.. py:function:: save_sheet_record(record: SheetRecord, path: pathlib.Path) -> None
+
+   Write a ``SheetRecord`` cleanly formatted to JSON.
+
+
+.. py:function:: verify_dimension_fact(fact: dict[str, Any], px_per_ft: float, tolerance_in: float = 2.0) -> tuple[bool, float | None]
+
+   Compare measured pixel span against calibrated nominal dimension within inch tolerance.
+
+
+.. py:function:: validate_sheet_record(record: dict[str, Any], repo_root: pathlib.Path | None = None, tolerance_in: float = 2.0) -> list[str]
+
+   Validate sheet schema, image path, detail scales, fabrica tags, and dimension residuals.
+
+
+.. py:function:: resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]
+
+   Return consistent CAD stroke, fill, dash, width, and bubble style for a primitive.
+
+
+.. py:function:: render_sheet_segmentation_svg(record: dict[str, Any], image_href: str | None = None) -> str
+
+   Render an exact-size SVG visualizing detail viewports, scales, origins, and vectors.
+
+
+.. py:function:: render_detail_proof_svg(record: dict[str, Any], detail: dict[str, Any], crop_href: str | None = None, zoom: float = 4.0) -> str
+
+   Render a zoomed 4x SVG detail proof with imperial grid, ruler, origin, and material layers.
+
+
+.. py:function:: export_fabrica_parameters(records: list[dict[str, Any]]) -> list[dict[str, Any]]
+
+   Export numeric model-bound WorkFacts into SI-metre ``fabrica`` ParameterSet entries.
+
+
+.. py:function:: project_detail_to_3d(record: dict[str, Any], detail: dict[str, Any]) -> dict[str, Any] | None
+
+   Project a registered 2D ``DetailViewport`` and its vectors into 3D world-space metres.
+
+

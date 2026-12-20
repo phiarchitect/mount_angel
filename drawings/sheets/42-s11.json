@@ -1,0 +1,501 @@
+{
+  "sheet_id": "42-s11",
+  "drawing_file": "42-s11_gm-1143x700.jpg",
+  "width_px": 1143,
+  "height_px": 700,
+  "series": "S-Series",
+  "batch": 4,
+  "title_block": "WALL ELEVATIONS - I",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "WALLS_A_TO_F/S11",
+      "callout_number": "A-F",
+      "title": "South Entrance, West/East Lobby & Auditorium Bearing Wall Elevations (A-F)",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        52,
+        0,
+        1066,
+        138
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "calibrated",
+      "origin_px": [
+        112.0,
+        48.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Lobby & Auditorium Shear Walls Carrying 21WF68 Clear-Span Steel"
+      },
+      "parent_refs": [
+        "35-s4:PLAN/S4",
+        "36-s5:PLAN/S5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -91.1667,
+          -51.6667,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry & Core Concrete Wall Elevations WALLS_A_TO_F/S11"
+      }
+    },
+    {
+      "detail_id": "WALLS_G_TO_M/S11",
+      "callout_number": "G-M",
+      "title": "Rare Book, Librarian, Reproduction, Dark Rm, Bindery & Receiving Wall Elevations (G-M)",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        52,
+        142,
+        1020,
+        326
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "South & West Wing Cast-in-Place Concrete Wall Reinforcing"
+      },
+      "parent_refs": [
+        "34-s3:PLAN/S3",
+        "35-s4:PLAN/S4"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "WALLS_N_TO_R/S11",
+      "callout_number": "N-R",
+      "title": "Reproduction North, Elevator East & Mechanical Rm South Wall Elevations (N-R)",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        52,
+        330,
+        1066,
+        542
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Full-Height Spine Shear Wall Spanning L1 Caissons to L3 Roof"
+      },
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "35-s4:PLAN/S4"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "WALLS_CORE_LOWER/S11",
+      "callout_number": "S-U",
+      "title": "Lower Level Core & Grade-Wall Structural Elevations",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        125,
+        546,
+        865,
+        698
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.375,
+      "px_per_ft_y": 3.375,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Retaining Core Pockets, Duct Penetrations & Spread Footing Seats"
+      },
+      "parent_refs": [
+        "33-s2:PLAN/S2"
+      ],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "s11-af-001-datum-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.0,
+          0.0
+        ],
+        [
+          272.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "LEVEL 3 (+128'-6\")",
+      "label": null
+    },
+    {
+      "id": "s11-af-002-top-conc",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.0,
+          13.0
+        ],
+        [
+          272.0,
+          13.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "TOP OF CONCRETE WALL",
+      "label": null
+    },
+    {
+      "id": "s11-af-003-wall-a-south",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          -9.0
+        ],
+        [
+          67.5,
+          -9.0
+        ],
+        [
+          67.5,
+          13.0
+        ],
+        [
+          0.0,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall A: South Wall & Main Entrance Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-004-wall-b-wlobby",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          75.5,
+          -9.0
+        ],
+        [
+          104.0,
+          -9.0
+        ],
+        [
+          104.0,
+          13.0
+        ],
+        [
+          75.5,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall B: West Lobby Wall Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-005-wall-c-elobby",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          116.5,
+          -9.0
+        ],
+        [
+          154.0,
+          -9.0
+        ],
+        [
+          154.0,
+          13.0
+        ],
+        [
+          116.5,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall C: East Lobby Wall Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-006-wall-d-rare",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          164.0,
+          -9.0
+        ],
+        [
+          208.5,
+          -9.0
+        ],
+        [
+          208.5,
+          13.0
+        ],
+        [
+          164.0,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall D: South Wall @ Rare Book Room Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-007-wall-e-entry",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          217.5,
+          -9.0
+        ],
+        [
+          232.0,
+          -9.0
+        ],
+        [
+          232.0,
+          13.0
+        ],
+        [
+          217.5,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall E: East Entry Wall Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-008-wall-f-vault",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          246.5,
+          -9.0
+        ],
+        [
+          259.0,
+          -9.0
+        ],
+        [
+          259.0,
+          13.0
+        ],
+        [
+          246.5,
+          13.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F: West Vault Wall Elevation",
+      "label": null
+    },
+    {
+      "id": "s11-af-009-wall-a-ent-open",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          32.0,
+          0.0
+        ],
+        [
+          32.0,
+          9.5
+        ],
+        [
+          2.0,
+          9.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-GLAZ-CURTAIN",
+      "notes": "South Main Entrance Canopy Opening",
+      "label": null
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-S11-AUD-001",
+      "sheet_id": "42-s11",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "category": "structural_member",
+      "subject": "Auditorium North, East & West Concrete Bearing Walls Supporting 21WF68",
+      "raw_ink_text": "WALLS D/E/F: CONCRETE BEARING & SHEAR WALLS CARRYING 21WF68 AUDITORIUM ROOF GIRDERS AT EL. +146'-1\"",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "cross_checked",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "36-s5:PLAN/S5",
+        "13-a13:SEC_BB/A13"
+      ]
+    },
+    {
+      "fact_id": "F-S11-MECH-001",
+      "sheet_id": "42-s11",
+      "detail_id": "WALLS_N_TO_R/S11",
+      "category": "structural_member",
+      "subject": "Mechanical Room South Spine Shear Wall Over Caissons (Wall R)",
+      "raw_ink_text": "R/S11 MECHANICAL RM. SOUTH WALL ELEVATION: SUPPORTED ON CAISSONS & CONTINUOUS GRADE BEAMS AT EL. +96'",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "lower_levels",
+      "cross_refs": [
+        "33-s2:PLAN/S2",
+        "37-s6:C/S6"
+      ]
+    },
+    {
+      "fact_id": "F-S11-OPEN-001",
+      "sheet_id": "42-s11",
+      "detail_id": "WALLS_G_TO_M/S11",
+      "category": "cross_reference",
+      "subject": "Structural Duct & Door Opening Trim Reinforcement per F/S1",
+      "raw_ink_text": "DIAGONAL CORNER BARS & DOUBLE OPENING JAMB TRIM AT MECHANICAL DUCT PENETRATIONS (REF. S-1)",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": null,
+      "cross_refs": [
+        "32-s1:F/S1"
+      ]
+    },
+    {
+      "fact_id": "F-S11-ELEV-001",
+      "sheet_id": "42-s11",
+      "detail_id": "WALLS_N_TO_R/S11",
+      "category": "structural_member",
+      "subject": "Elevator Shaft East Concrete Shear Wall Elevation (Wall P)",
+      "raw_ink_text": "P/S11 ELEVATOR EAST WALL ELEVATION: FULL 3-STORY REINFORCED CONCRETE SHAFT CORE",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "lower_levels",
+      "cross_refs": [
+        "23-a23:ELEVATOR/A23"
+      ]
+    },
+    {
+      "fact_id": "F-S11-STEP-001",
+      "sheet_id": "42-s11",
+      "detail_id": "WALLS_CORE_LOWER/S11",
+      "category": "dimension",
+      "subject": "Stepped Downhill Caisson-Supported Retaining Wall Tiers",
+      "raw_ink_text": "CAISSON-TO-GRADE-BEAM FOUNDATION STEPPING DOWNHILL FROM SOUTH SPREAD FOOTINGS TO LEVEL 1 SLAB",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "lower_levels",
+      "cross_refs": [
+        "43-s12"
+      ]
+    }
+  ],
+  "notes": "Wall Elevations I (42-s11) capturing cast-in-place interior shear walls, Auditorium bearing walls, spine walls over caissons, and Elevator East shaft."
+}

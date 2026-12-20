@@ -138,6 +138,7 @@ _RAY_E_DEG = math.degrees(math.atan2(_WP10[1] - _WP2[1], _WP10[0] - _WP2[0])) # 
 # Double Working Points stepping 1'-4 5/8" inward along Rays C & D (Sheet 06-a6)
 _WP7: tuple[float, float] = polar_pt(_WP6, -ft(1, 4.625), _RAY_C_DEG)
 _WP9: tuple[float, float] = polar_pt(_WP8, -ft(1, 4.625), _RAY_D_DEG)
+_BAY4_DEG = math.degrees(math.atan2(_WP10[1] - _WP9[1], _WP10[0] - _WP9[0]))  # -14.610°
 
 # WP #3A lies directly on Ray D, 3'-9" NE of WP #3 (verified by Well_1/2/3 circumcircle)
 _WP3A: tuple[float, float] = polar_pt(_WP3, ft(3, 9), _RAY_D_DEG)             # (+1.612, +3.386) ft
@@ -268,14 +269,14 @@ class AaltoGeometry:
         "South_W1":     polar_pt(_WP2, ft(60, 2.5), _RAY_A_DEG),
     }
 
-    # 6 Paired Twin 18"Ø Columns symmetrically straddling WP #3 Rays B, C, D at ±2'-8" (5'-4" c/c; Sheet 06-a6)
+    # 6 Paired Twin 18"Ø Columns symmetrically straddling WP #3 Rays B, C, D at ±2'-6" (5'-0" c/c; Sheet 06-a6)
     PAIRED_COLS_FT = {
-        "Pair_B_L": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 7), -ft(2, 8)),
-        "Pair_B_R": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 5), +ft(2, 8)),
-        "Pair_C_L": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 2), -ft(2, 8)),
-        "Pair_C_R": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 9), +ft(2, 8)),
-        "Pair_D_L": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(65, 3), -ft(2, 8)),
-        "Pair_D_R": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(66, 0), +ft(2, 8)),
+        "Pair_B_L": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 6), -ft(2, 6)),
+        "Pair_B_R": _ray_offset_pt(_WP3, _RAY_B_DEG, ft(57, 6), +ft(2, 6)),
+        "Pair_C_L": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 4), -ft(2, 6)),
+        "Pair_C_R": _ray_offset_pt(_WP3, _RAY_C_DEG, ft(59, 11), +ft(2, 6)),
+        "Pair_D_L": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(65, 3), -ft(2, 6)),
+        "Pair_D_R": _ray_offset_pt(_WP3, _RAY_D_DEG, ft(66, 0), +ft(2, 6)),
     }
 
     SOUTH_WING_COLS_FT = [
@@ -290,15 +291,20 @@ class AaltoGeometry:
     # - Outer fin corners sit at exact jamb offsets from WP #5, WP #6/#7, WP #8/#9 along the 4 bays
     #   so glass openings equal exact printed 47'-0", 47'-0", 47'-0", and 50'-11".
     # - Both splayed legs point radially directly to WP #3 ("TO W.P. #3" on Sheet 45-s14).
-    # - Recessed web sits 90° perpendicular to central Ray B/C/D at printed web_depth from WP_R.
+    # - Recessed web of H-Cols B & C sits 90° perpendicular to Rays B & C; H-Col D's recessed web runs
+    #   parallel to Bay 4 (WP #9 -> WP #10, -14.610°) per Sheets 06-a6 and 45-s14 (D2–D4).
     H_PIERS = [
         {
             "name": "HPier_B",
             "label": "H-COL B (WP #5)",
             "ray_deg": _RAY_B_DEG,
-            "wp_L": _WP5, "bay_L_other": _WP4, "jamb_L": ft(4, 7.0),
-            "wp_R": _WP5, "bay_R_other": _WP6, "jamb_R": ft(5, 2.13),
-            "web_depth": ft(4, 0),
+            "wp_L": _WP5, "bay_L_other": _WP4, "jamb_L": ft(4, 10.625),
+            "wp_R": _WP5, "bay_R_other": _WP6, "jamb_R": ft(5, 1.0),
+            "web_deg": _RAY_B_DEG - 90.0,
+            "web_depth": ft(4, 6.5),
+            "t_web": ft(0, 8),
+            "web_depth_l1": ft(7, 1),
+            "t_web_l1": ft(1, 0),
             "len_L": ft(7, 11),
             "len_R": ft(7, 11),
         },
@@ -306,20 +312,28 @@ class AaltoGeometry:
             "name": "HPier_C",
             "label": "H-COL C (WP #6/#7)",
             "ray_deg": _RAY_C_DEG,
-            "wp_L": _WP6, "bay_L_other": _WP5, "jamb_L": ft(5, 2.13),
+            "wp_L": _WP6, "bay_L_other": _WP5, "jamb_L": ft(5, 2.125),
             "wp_R": _WP7, "bay_R_other": _WP8, "jamb_R": ft(4, 11.0),
-            "web_depth": ft(3, 8),
-            "len_L": ft(7, 10),
-            "len_R": ft(7, 10),
+            "web_deg": _RAY_C_DEG - 90.0,
+            "web_depth": ft(3, 8.5),
+            "t_web": ft(0, 8),
+            "web_depth_l1": ft(5, 11),
+            "t_web_l1": ft(1, 0),
+            "len_L": ft(7, 8),
+            "len_R": ft(7, 6),
         },
         {
             "name": "HPier_D",
             "label": "H-COL D (WP #8/#9)",
             "ray_deg": _RAY_D_DEG,
             "wp_L": _WP8, "bay_L_other": _WP7, "jamb_L": ft(5, 2.25),
-            "wp_R": _WP9, "bay_R_other": _WP10, "jamb_R": ft(5, 2.75),
-            "web_depth": ft(3, 8),
-            "len_L": ft(8, 10),
+            "wp_R": _WP9, "bay_R_other": _WP10, "jamb_R": ft(5, 2.5),
+            "web_deg": _BAY4_DEG,
+            "web_depth": ft(3, 3.5),
+            "t_web": ft(0, 8),
+            "web_depth_l1": ft(5, 8.5),
+            "t_web_l1": ft(1, 0),
+            "len_L": ft(8, 0.5),
             "len_R": ft(7, 6),
         },
     ]
@@ -423,9 +437,10 @@ CALIBRATED_SHEETS: dict[int, SheetCalibration] = {
         title="BASIC PLAN LAYOUT",
         width_px=1149,
         height_px=700,
-        scale_px_per_ft=6.7271,
-        rot_deg=-0.321,
-        origin_px=(692.86, 693.37),
+        scale_px_per_ft=6.7480,
+        scale_y_px_per_ft=6.7060,
+        rot_deg=-0.240,
+        origin_px=(693.70, 693.60),
     ),
     7: SheetCalibration(
         sheet_id=7,
@@ -471,16 +486,18 @@ CALIBRATED_SHEETS: dict[int, SheetCalibration] = {
 def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
     """
     Construct the 3 distinct irregular Perimeter H-Columns (`B` @ WP #5, `C` @ WP #6/#7, `D` @ WP #8/#9):
-      - `level >= 2` (Levels 2, 3 & Roof): 12-vertex irregular H-polygon with radial splayed legs
+      - `level >= 4` (Roof parapet `SECTION @ ROOF`, Sheet 45-s14 B1/C1/D1): 8-vertex outer U-channel
+        comprising the 8" outer fins and 8" recessed web (no inner legs protruding past the web).
+      - `level in (2, 3)` (Levels 2 & 3): 12-vertex irregular H-polygon with radial splayed legs
         pointing directly to WP #3 ("TO W.P. #3" on Sheet 45-s14), stepped leg thickness (8" outer fin
         -> 1'-0" inner column leg), mitered outer tips flush with adjacent 47'-0" / 50'-11" faceted bays,
-        and recessed 10" web strictly 90° perpendicular to the central structural Ray (B, C, D).
-      - `level == 1` (Level 1 Foundation Base, Sheet 45-s14 bottom row): 8-vertex U-channel polygon
-        flush with the recessed Level 1 concrete wall and +1'-6" inner leg extensions.
+        and 8" recessed concrete web (perpendicular to Ray B/C for B & C; parallel to Bay 4 for D).
+        Level 2 extends inner legs by +1'-6" per Sheet 45-s14 Row 3 (B3/C3/D3).
+      - `level == 1` (Level 1 Foundation Base, Sheet 45-s14 bottom row B4/C4/D4): 8-vertex U-channel
+        polygon with 1'-0" web flush with the recessed Level 1 concrete wall and +1'-6" inner legs.
     """
     G = AaltoGeometry
-    t_web = ft(0, 10)   # 10" recessed structural web
-    t_out = ft(0, 9.5)  # 8" concrete fin + exterior veneer (~9.5" overall fin thickness)
+    t_out = ft(0, 8.5)  # 8" concrete fin + exterior veneer
     t_in = ft(1, 0)     # 1'-0" inner structural column leg
     polys: list[list[tuple[float, float]]] = []
 
@@ -509,15 +526,22 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
             wp_R, bay_R_other,
         )
 
-        # Recessed web: strictly 90° perpendicular to central Ray B/C/D at `web_depth` inward from wp_R
+        # Recessed web: along `web_deg` (perpendicular to Ray B/C for B/C; parallel to Bay 4 for D)
         ray_deg = hp["ray_deg"]
-        w_out_ctr = polar_pt(wp_R, -hp["web_depth"], ray_deg)
-        w_out_a = _local_leg_pt(w_out_ctr, ray_deg, 0.0, -15.0)
-        w_out_b = _local_leg_pt(w_out_ctr, ray_deg, 0.0, +15.0)
+        w_deg = hp.get("web_deg", ray_deg - 90.0)
+        wx, wy = math.cos(math.radians(w_deg)), math.sin(math.radians(w_deg))
+        nx, ny = math.sin(math.radians(w_deg)), -math.cos(math.radians(w_deg))
 
-        w_in_ctr = polar_pt(wp_R, -(hp["web_depth"] + t_web), ray_deg)
-        w_in_a = _local_leg_pt(w_in_ctr, ray_deg, 0.0, -15.0)
-        w_in_b = _local_leg_pt(w_in_ctr, ray_deg, 0.0, +15.0)
+        w_depth = hp.get("web_depth_l1", hp["web_depth"]) if level == 1 else hp["web_depth"]
+        t_web = hp.get("t_web_l1", ft(1, 0)) if level == 1 else hp.get("t_web", ft(0, 8))
+
+        w_out_ctr = polar_pt(wp_R, -w_depth, ray_deg)
+        w_out_a = (w_out_ctr[0] - 15.0 * wx, w_out_ctr[1] - 15.0 * wy)
+        w_out_b = (w_out_ctr[0] + 15.0 * wx, w_out_ctr[1] + 15.0 * wy)
+
+        w_in_ctr = (w_out_ctr[0] + t_web * nx, w_out_ctr[1] + t_web * ny)
+        w_in_a = (w_in_ctr[0] - 15.0 * wx, w_in_ctr[1] - 15.0 * wy)
+        w_in_b = (w_in_ctr[0] + 15.0 * wx, w_in_ctr[1] + 15.0 * wy)
 
         p_wL_out = _line_intersect_2d(
             _local_leg_pt(p_L_tip_out, deg_L, -25.0, +t_out),
@@ -540,7 +564,7 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
             w_in_a, w_in_b,
         )
 
-        extra_in = ft(1, 6) if level == 1 else 0.0
+        extra_in = ft(1, 6) if level in (1, 2) else 0.0
         len_L = hp["len_L"] + extra_in
         len_R = hp["len_R"] + extra_in
         p_L_bot_out = _local_leg_pt(p_L_tip_out, deg_L, -len_L, 0.0)
@@ -548,7 +572,23 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
         p_R_bot_out = _local_leg_pt(p_R_tip_out, deg_R, -len_R, 0.0)
         p_R_bot_in = _local_leg_pt(p_R_tip_out, deg_R, -len_R, -t_in)
 
-        if level == 1:
+        if level >= 4:
+            p_rL_in = _line_intersect_2d(
+                _local_leg_pt(p_L_tip_out, deg_L, -25.0, 0.0),
+                _local_leg_pt(p_L_tip_out, deg_L, +10.0, 0.0),
+                w_in_a, w_in_b,
+            )
+            p_rR_in = _line_intersect_2d(
+                _local_leg_pt(p_R_tip_out, deg_R, -25.0, 0.0),
+                _local_leg_pt(p_R_tip_out, deg_R, +10.0, 0.0),
+                w_in_a, w_in_b,
+            )
+            polys.append([
+                p_L_tip_out, p_L_tip_in, p_wL_out,
+                p_wR_out, p_R_tip_in, p_R_tip_out,
+                p_rR_in, p_rL_in,
+            ])
+        elif level == 1:
             p_uL_out = _line_intersect_2d(
                 _local_leg_pt(p_L_tip_out, deg_L, -25.0, 0.0),
                 _local_leg_pt(p_L_tip_out, deg_L, +10.0, 0.0),
@@ -564,14 +604,6 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
                 p_R_bot_out, p_R_bot_in, p_wR_in,
                 p_wL_in, p_L_bot_in, p_L_bot_out,
             ])
-        elif level == 2:
-            # Sheet 45-s14 Row 3 (`SECT BETW. LEVEL-3 & LEVEL-2`): inner pocket closed flush
-            # with white plaster aligned to enclosed Level 2 cubicle corridor (`04-a4`, `ST-12`).
-            polys.append([
-                p_L_tip_out, p_L_tip_in, p_wL_out,
-                p_wR_out, p_R_tip_in, p_R_tip_out,
-                p_R_bot_out, p_L_bot_out,
-            ])
         else:
             polys.append([
                 p_L_tip_out, p_L_tip_in, p_wL_out,
@@ -580,6 +612,57 @@ def get_h_pier_polygons_ft(level: int = 3) -> list[list[tuple[float, float]]]:
                 p_wL_in, p_L_bot_in, p_L_bot_out,
             ])
     return polys
+
+
+def get_h_pier_brick_veneer_polygons_ft(
+    thickness_ft: float = ft(0, 5),
+) -> list[list[tuple[float, float]]]:
+    """
+    Construct the 5" buff-brick veneer U-wrap (4" brick + 1" mortar/air cavity, per Sheet 06-a6
+    Details 1/2/3 and "Face of brick at Levels 2 & 3") sheathing the exterior U-pocket and
+    mitered bay jambs of the 3 concrete H-Columns (`HPier_B`, `HPier_C`, `HPier_D`).
+    """
+    G = AaltoGeometry
+    piers = get_h_pier_polygons_ft(level=3)
+
+    def _offset_line(
+        a: tuple[float, float],
+        b: tuple[float, float],
+        dist: float,
+        ref: tuple[float, float],
+        *,
+        toward: bool = False,
+    ) -> tuple[tuple[float, float], tuple[float, float]]:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        nx, ny = -dy / L, dx / L
+        mx, my = 0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1])
+        vx, vy = (ref[0] - mx, ref[1] - my) if toward else (mx - ref[0], my - ref[1])
+        if vx * nx + vy * ny < 0.0:
+            nx, ny = -nx, -ny
+        return (a[0] + nx * dist, a[1] + ny * dist), (b[0] + nx * dist, b[1] + ny * dist)
+
+    veneers: list[list[tuple[float, float]]] = []
+    for hp, p in zip(G.H_PIERS, piers):
+        pocket_mid = (
+            0.25 * (p[0][0] + p[5][0] + p[2][0] + p[3][0]),
+            0.25 * (p[0][1] + p[5][1] + p[2][1] + p[3][1]),
+        )
+        bay_L_a, bay_L_b = _offset_line(hp["wp_L"], hp["bay_L_other"], thickness_ft, G.WP3, toward=False)
+        bay_R_a, bay_R_b = _offset_line(hp["wp_R"], hp["bay_R_other"], thickness_ft, G.WP3, toward=False)
+        leg_L_a, leg_L_b = _offset_line(p[1], p[2], thickness_ft, pocket_mid, toward=True)
+        leg_R_a, leg_R_b = _offset_line(p[4], p[3], thickness_ft, pocket_mid, toward=True)
+        web_a, web_b = _offset_line(p[2], p[3], thickness_ft, G.WP3, toward=False)
+
+        b0 = _line_intersect_2d(p[0], p[11], bay_L_a, bay_L_b)
+        b1 = _line_intersect_2d(leg_L_a, leg_L_b, bay_L_a, bay_L_b)
+        b2 = _line_intersect_2d(leg_L_a, leg_L_b, web_a, web_b)
+        b3 = _line_intersect_2d(leg_R_a, leg_R_b, web_a, web_b)
+        b4 = _line_intersect_2d(leg_R_a, leg_R_b, bay_R_a, bay_R_b)
+        b5 = _line_intersect_2d(p[5], p[6], bay_R_a, bay_R_b)
+
+        veneers.append([b0, b1, b2, b3, b4, b5, p[5], p[4], p[3], p[2], p[1], p[0]])
+    return veneers
 
 
 def get_faceted_curtain_bays_ft() -> list[tuple[tuple[float, float], tuple[float, float]]]:
@@ -951,7 +1034,7 @@ def build_sheet_svg(sheet_id: int) -> str:
             svg.add_circle_world("regulating", wp_pt, 0.55, sc, "#fde047", width=1.8, fill="#fde047", fill_opacity=0.4)
             svg.add_label("regulating", wp_pt, wp_lbl, "#fde047", size=9, dx=6, dy=-4)
         # Callouts for Paired Twin Columns & the 3 distinct irregular H-Columns
-        svg.add_label("structure", G.PAIRED_COLS_FT["Pair_B_R"], "PAIRED 18\"Ø COLS (5'-4\" c/c)", "#fda4af", size=10, dx=8, dy=-6)
+        svg.add_label("structure", G.PAIRED_COLS_FT["Pair_B_R"], "PAIRED 18\"Ø COLS (5'-0\" c/c)", "#fda4af", size=10, dx=8, dy=-6)
         for hp, hp_poly in zip(G.H_PIERS, get_h_pier_polygons_ft(level=3)):
             svg.add_label("structure", hp_poly[5], hp["label"], "#fecdd3", size=10, dx=6, dy=-6)
 

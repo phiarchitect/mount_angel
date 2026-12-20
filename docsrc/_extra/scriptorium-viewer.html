@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectural Scriptorium Viewer — Mount Angel Abbey Library &bull; phi ARCHITECT</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="suite.css?v=20261218e" />
+  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261218e" />
+</head>
+<body class="sv-body">
+  <header class="suite-header">
+    <a href="index.html" class="suite-brand" title="Mount Angel Abbey Library — Project Overview">
+      <span class="suite-crest">
+        <img src="angel-logo.svg" alt="" width="24" height="19" />
+      </span>
+      <span class="suite-brand-text">
+        <span class="suite-brand-title">Mount Angel Abbey Library</span>
+        <span class="suite-brand-sub">Scriptorium Workbench &middot; 47 Sheets</span>
+      </span>
+    </a>
+
+    <div class="sv-header-controls">
+      <div class="sv-nav-stepper" title="Navigate Sheets (Prev: [ or Left Arrow, Next: ] or Right Arrow)">
+        <button type="button" id="prevSheetBtn" class="sv-btn" title="Previous Sheet">&#9664;</button>
+        <input type="text" id="jumpSheetInput" class="sv-jump-input" value="21-a21" aria-label="Jump to sheet ID" title="Type sheet ID (e.g. 21-a21, 48-s17) and press Enter" />
+        <button type="button" id="nextSheetBtn" class="sv-btn" title="Next Sheet">&#9654;</button>
+      </div>
+
+      <select id="headerStatusSelect" class="sv-status-select" aria-label="Sheet review status">
+        <option value="unreviewed">&#9675; Unreviewed</option>
+        <option value="verified">&#10003; Verified</option>
+        <option value="needs_fix">&#9888; Needs Fix</option>
+        <option value="flagged">&#9873; Flagged</option>
+      </select>
+
+      <a id="openIn3dBtn" href="scriptorium-3d.html" class="sv-btn sv-btn-accent" title="Open placed artifact(s) in the pure 3D Artifact Space">
+        &#9670; Open in 3D Artifacts &#8599;
+      </a>
+    </div>
+
+    <nav class="suite-nav" aria-label="Project Suite">
+      <a href="index.html" class="suite-link">Home</a>
+      <a href="gallery/scriptorium.html" class="suite-link">Gallery</a>
+      <a href="scriptorium-3d.html" class="suite-link">3D Artifacts</a>
+      <a href="library-3d.html" class="suite-link">Legacy 3D</a>
+      <a href="scriptorium-viewer.html" class="suite-link suite-link-3d is-active">Scriptorium</a>
+    </nav>
+  </header>
+
+  <main class="sv-workspace">
+    <!-- Left Sidebar: Sheet & Atomic Detail Tree -->
+    <aside class="sv-sidebar">
+      <div class="sv-sidebar-top">
+        <input type="search" id="sheetSearchInput" class="sv-search-input" placeholder="Search sheet, callout, or ink..." />
+        <div class="sv-filter-pills" id="filterPills">
+          <button type="button" class="sv-pill active" data-filter="all">All (47)</button>
+          <button type="button" class="sv-pill" data-filter="atomic">Atomic</button>
+          <button type="button" class="sv-pill" data-filter="grouped">Grouped</button>
+          <button type="button" class="sv-pill" data-filter="vectorized">Vectors</button>
+          <button type="button" class="sv-pill" data-filter="placed3d">3D</button>
+          <button type="button" class="sv-pill" data-filter="redlines">Redlines</button>
+        </div>
+        <div class="sv-summary-bar" id="sidebarSummary">Loading 47 sheets...</div>
+      </div>
+
+      <div class="sv-tree" id="sheetTree"></div>
+
+      <div class="sv-sidebar-details">
+        <div class="sv-section-hdr">
+          <span id="detailListHeader">Composed Details</span>
+          <span class="sv-badge" id="detailListCount">0</span>
+        </div>
+        <div class="sv-detail-list" id="detailList"></div>
+      </div>
+    </aside>
+
+    <!-- Center Stage: Interactive SVG-over-Scan Viewport -->
+    <section class="sv-stage-wrap">
+      <div class="sv-stage-toolbar">
+        <div class="sv-toolbar-group">
+          <button type="button" id="modeFullSheetBtn" class="sv-pill active" title="Show full archival sheet (Hotkey: Esc)">Full Sheet</button>
+          <button type="button" id="modeDetailZoomBtn" class="sv-pill" title="Focus on active DetailViewport">Detail Zoom</button>
+          <button type="button" id="fitViewBtn" class="sv-btn-sm" title="Reset Zoom &amp; Pan (Hotkey: F)">Fit</button>
+          <button type="button" id="pureVectorBtn" class="sv-pill" title="Toggle 0% Pure Vector vs 85% Scan Overlay (Hotkey: V)">Pure Vector</button>
+          <span class="sv-scale-readout" id="activeScopeBadge">21-a21 &middot; Full Sheet</span>
+        </div>
+
+        <div class="sv-toolbar-group sv-sliders">
+          <label class="sv-slider-lbl">
+            <span>Scan</span>
+            <input type="range" id="scanOpacitySlider" min="0" max="100" value="85" />
+            <span id="scanOpacityVal">85%</span>
+          </label>
+          <label class="sv-slider-lbl">
+            <span>Vectors</span>
+            <input type="range" id="vecOpacitySlider" min="0" max="100" value="95" />
+            <span id="vecOpacityVal">95%</span>
+          </label>
+        </div>
+
+        <div class="sv-toolbar-group sv-menus">
+          <div class="sv-dropdown" id="displayDropdown">
+            <button type="button" id="displayMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="displayMenuPop">Display &#9662;</button>
+            <div class="sv-popover" id="displayMenuPop" hidden>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr"><span>Overlays &amp; Guides</span></div>
+                <div class="sv-popover-list">
+                  <label class="sv-chk"><input type="checkbox" id="toggleBoxes" checked /> Detail Boxes</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleFills" checked /> Material Fills</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleGrid" checked /> Imperial Grid</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleOrigin" checked /> Origin Crosshairs</label>
+                  <label class="sv-chk"><input type="checkbox" id="toggleRedlinesMenu" checked /> Redline Overlays</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sv-dropdown" id="filtersDropdown">
+            <button type="button" id="filtersMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="filtersMenuPop">Filters &#9662;</button>
+            <div class="sv-popover sv-popover-wide" id="filtersMenuPop" hidden>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr">
+                  <span>Materials</span>
+                  <span class="sv-popover-links">
+                    <button type="button" class="sv-mini-link" id="matsAllBtn">All</button>
+                    <button type="button" class="sv-mini-link" id="matsNoneBtn">None</button>
+                  </span>
+                </div>
+                <div class="sv-popover-grid" id="materialFilterBar"></div>
+              </div>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr">
+                  <span>CAD Layers</span>
+                  <span class="sv-popover-links">
+                    <button type="button" class="sv-mini-link" id="kindsAllBtn">All</button>
+                    <button type="button" class="sv-mini-link" id="kindsNoneBtn">None</button>
+                  </span>
+                </div>
+                <div class="sv-popover-grid" id="kindFilterBar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-material-bar sv-trace-bar" id="traceToolBar"></div>
+
+      <div class="sv-canvas-viewport" id="canvasViewport">
+        <svg id="stageSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <g id="stageTransformGroup">
+            <image id="scanImageLayer" x="0" y="0" opacity="0.85" />
+            <g id="imperialGridLayer"></g>
+            <g id="detailBoxesLayer"></g>
+            <g id="semanticVectorsLayer"></g>
+            <g id="userTracesLayer"></g>
+            <g id="userDraftLayer"></g>
+            <g id="originMarkerLayer"></g>
+          </g>
+        </svg>
+        <div class="sv-stage-hud" id="stageHud">Drag to pan &middot; Scroll to zoom &middot; Click any detail box or vector to focus</div>
+        <div class="sv-vec-popup" id="vectorDetailPopup" hidden></div>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Vectors / Facts / 3D Space / Sketch / Review -->
+    <aside class="sv-inspector">
+      <div class="sv-tabs" id="inspectorTabs">
+        <button type="button" class="sv-tab active" data-tab="vectors">Vectors <span class="sv-cnt" id="cntVectors">0</span></button>
+        <button type="button" class="sv-tab" data-tab="facts">Facts <span class="sv-cnt" id="cntFacts">0</span></button>
+        <button type="button" class="sv-tab" data-tab="space3d">3D <span class="sv-cnt" id="cnt3d">0</span></button>
+        <button type="button" class="sv-tab" data-tab="traces">Redline <span class="sv-cnt" id="cntTraces">0</span></button>
+        <button type="button" class="sv-tab" data-tab="review">Review</button>
+      </div>
+
+      <div class="sv-tab-body active" id="tabVectors"></div>
+      <div class="sv-tab-body" id="tabFacts"></div>
+      <div class="sv-tab-body" id="tabSpace3d"></div>
+      <div class="sv-tab-body" id="tabTraces"></div>
+      <div class="sv-tab-body" id="tabReview"></div>
+    </aside>
+  </main>
+
+  <script src="scriptorium-viewer.js?v=20261218e"></script>
+</body>
+</html>

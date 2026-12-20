@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.3.0] - 2026-12-20
+
+### Added
+- **Architectural Scriptorium & 47-Sheet Semantic Vector Capture (`src/phiarchitect/mountangel/scriptorium/`, `drawings/`)**:
+  - Partitioned all `47` archival sheets (`26` A-Series, `3` F-Series, `18` S-Series) into `327` atomic artifacts (`167` traced, `126` calibrated, `293` zoomed `2×` crops), `2,848` typed `SemanticPrimitive` vectors, `294` `WorkFacts` (`211` `verified_ink` + `83` `cross_checked`), and `91` exported `fabrica_parameters.json` entries.
+  - Extracted the reusable `scriptorium` subpackage (`__init__.py`, `cad.py` with `TraceBuilder` and `fit_wp_calibration`, `datum.py` with `VERTICAL_STACK` and `BOOKCASE_CENTERLINES`) backed by `21` regression tests in `tests/test_scriptorium.py`.
+- **Master Datum Anchoring & Plumb Vertical Stacking (`scripts/audit_vertical_stacking.py`)**:
+  - Calibrated double-scale Basic Plan Layout `06-a6` via anisotropic least-squares WP fitting, locked shared walls/stairs/elevator/piers/columns to `VERTICAL_STACK` across 11 plans (`84` checks, `0` failures, `0.00042 ft` max drift), separated concrete cores from `5"` brick veneer U-wraps, and coordinated dashed overhead lines across floor plans and RCPs (`A3↔A8`, `A4↔A9`, `A5↔A10`).
+- **2D Scriptorium Workbench & Closed-Loop Redlining (`docsrc/_extra/scriptorium-viewer.{html,css,js}`, `scripts/serve_scriptorium.py`)**:
+  - Added decluttered `Display ▾` / `Filters ▾` popovers, click-to-inspect vector detail popups with sidebar auto-scroll and hollow-polygon stroke hit-testing, `2:Crop` / `3:Position` redline advice tools synced live to `drawings/user_traces.json`, and an `open` → `addressed` (`[CHECK]`) → `✓ Confirm & Remove` / `↺ Reopen` follow-up lifecycle.
+- **3D Artifact Space (`docsrc/_extra/scriptorium-3d.{html,css,js}`, `scripts/apply_world_frames.py`)**:
+  - Projected `155` calibrated artifacts into 3D space independent of the legacy model, with perpendicular framing (`P`), section cuts (`Off / Half-Space / Slice ±2 m`, `X`), spatial `Neighbors`, Bay 1–4 cut planes, and interactive `Measure (M)`.
+- **Scan-Locked Bookcase Centerlines (`BOOKCASE_CENTERLINES`, `bookcase_centerline_params()`)**:
+  - Replaced guessed filled stack polygons with `128` edge-fitted open 2-point centerlines snapped to Aalto's `3'-0"` module across `31-f3` (L1: `40` ranges / `199` double-faced units), `29-f1` (L2: `50` ranges / `228` double-faced + `4` single-faced units vs. Aalto's `229` schedule), and `30-f2` (L3: `38` ranges / `219` double-faced + `22` single-faced units).
+- **Process Chronicle Log (`docsrc/log/26.354-102000/`)**:
+  - Published the repeatable 7-stage Semantic Vector Capture chronicle linking live workbench tools, proofs, and audits.
+
+### Fixed
+- **Legacy Assumption Purge & User Redline Alignment**:
+  - Removed unverified skylight, exhaust-fan, joist, and steel purlin leaks across `03-a3`–`10-a10`, `29-f1`–`31-f3`, and `33-s2`–`36-s5`, and applied user `Position` redlines on `02-a2`, `09-a9`, `10-a10`, `29-f1`, `30-f2`, `31-f3`, and `34-s3`.
+
+---
+
 ## [2.2.0] - 2026-12-15
 
 ### Added

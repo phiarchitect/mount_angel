@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-18T19:22:10.485Z",
+  "resolved_history": [
+    {
+      "id": "ut-09-a9-mxtcy4z5",
+      "sheet_id": "09-a9",
+      "detail_id": "PLAN/A9",
+      "kind": "position",
+      "comment": "",
+      "resolution_note": "Applied \u0394px (-5.25, -3.0) -> origin_px [614.95, 419.0] on PLAN/A9 in bb644ce.",
+      "addressed_commit": "bb644ce",
+      "confirmed_at": "2026-12-18T19:17:21.045Z"
+    }
+  ],
+  "traces": [
+    {
+      "id": "ut-02-a2-mxrz9sso",
+      "sheet_id": "02-a2",
+      "detail_id": "PLAN/A2",
+      "status": "addressed",
+      "addressed_commit": "d2550ff",
+      "resolution_note": "Calibrated PLAN/A2 site footprint from east basement wall redline in d2550ff.",
+      "kind": "polyline",
+      "label": "Redline polyline #1",
+      "comment": "this line marks the east edge of the basement wall - this should be scalled to fit the site tour our accurate plans",
+      "note": "",
+      "points_px": [
+        [
+          623.82,
+          258.53
+        ],
+        [
+          706.49,
+          282.52
+        ],
+        [
+          706.06,
+          282.95
+        ]
+      ],
+      "created_at": "2026-12-17T19:54:17.736Z",
+      "metrics": {
+        "detail_id": "PLAN/A2",
+        "points_ft": [
+          [
+            90.7727,
+            82.1742
+          ],
+          [
+            153.4015,
+            64
+          ],
+          [
+            153.0758,
+            63.6742
+          ]
+        ],
+        "length_ft": 65.6732,
+        "segment_angles_deg": [
+          -16.18,
+          -134.99
+        ]
+      }
+    },
+    {
+      "id": "ut-34-s3-mxt14hsd",
+      "sheet_id": "34-s3",
+      "detail_id": "PLAN/S3",
+      "status": "addressed",
+      "addressed_commit": "bb28131",
+      "resolution_note": "Applied shift nudge across S2-S5 origins in bb28131.",
+      "kind": "polyline",
+      "label": "Redline polyline #1",
+      "comment": "shift",
+      "note": "still need to nudge a bit more\n",
+      "points_px": [
+        [
+          581.93,
+          121.48
+        ],
+        [
+          580.38,
+          118.83
+        ]
+      ],
+      "created_at": "2026-12-18T13:33:55.597Z",
+      "metrics": {
+        "detail_id": "PLAN/S3",
+        "points_ft": [
+          [
+            -10.4594,
+            88.1727
+          ],
+          [
+            -10.9152,
+            88.9619
+          ]
+        ],
+        "length_ft": 0.9114,
+        "segment_angles_deg": [
+          120.01
+        ]
+      }
+    },
+    {
+      "id": "ut-34-s3-mxt17pi7",
+      "sheet_id": "34-s3",
+      "detail_id": "PLAN/S3",
+      "status": "addressed",
+      "addressed_commit": "bb28131",
+      "resolution_note": "Aligned north cantilever bay beams to parallel bay orientation (-98.67\u00b0 / 81.33\u00b0) in bb28131.",
+      "kind": "polyline",
+      "label": "Redline polyline #2",
+      "comment": "beam orientation",
+      "note": "notice how they are closer to parallel - not radiating\n",
+      "points_px": [
+        [
+          614.25,
+          122.19
+        ],
+        [
+          601.16,
+          212.28
+        ]
+      ],
+      "created_at": "2026-12-18T13:36:25.567Z",
+      "metrics": {
+        "detail_id": "PLAN/S3",
+        "points_ft": [
+          [
+            -0.8463,
+            87.8974
+          ],
+          [
+            -4.9199,
+            61.1968
+          ]
+        ],
+        "length_ft": 27.0096,
+        "segment_angles_deg": [
+          -98.67
+        ]
+      }
+    },
+    {
+      "id": "ut-10-a10-mxtdhqqt",
+      "sheet_id": "10-a10",
+      "detail_id": "PLAN/A10",
+      "status": "addressed",
+      "resolution_note": "Corrected PLAN/A10 scale (3.045 -> 3.367/3.349 px/ft) and origin_px -> [623.4, 422.2] (0.70 px RMS across 7 landmarks).",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          568.03,
+          138.81
+        ],
+        [
+          592.06,
+          151.1
+        ]
+      ],
+      "created_at": "2026-12-18T19:20:09.125Z",
+      "metrics": {
+        "detail_id": "PLAN/A10",
+        "delta_px": [
+          24.03,
+          12.29
+        ],
+        "dist_px": 26.99,
+        "points_ft": [
+          [
+            -8.8984,
+            80.8902
+          ],
+          [
+            -1.0244,
+            76.8197
+          ]
+        ],
+        "delta_ft": [
+          7.874,
+          -4.0705
+        ],
+        "dist_ft": 8.8639,
+        "angle_deg": -27.34,
+        "suggested_origin_px": [
+          620.23,
+          397.29
+        ]
+      }
+    },
+    {
+      "id": "ut-29-f1-mxtdj3tx",
+      "sheet_id": "29-f1",
+      "detail_id": "PLAN/F1",
+      "status": "addressed",
+      "resolution_note": "Applied Position shift Δpx (-1.24, +2.95) -> origin_px [615.26, 418.15] on PLAN/F1.",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          558.74,
+          156.11
+        ],
+        [
+          557.5,
+          159.06
+        ]
+      ],
+      "created_at": "2026-12-18T19:21:12.741Z",
+      "metrics": {
+        "detail_id": "PLAN/F1",
+        "delta_px": [
+          -1.24,
+          2.95
+        ],
+        "dist_px": 3.2,
+        "points_ft": [
+          [
+            -17.1905,
+            77.8048
+          ],
+          [
+            -17.5595,
+            76.9189
+          ]
+        ],
+        "delta_ft": [
+          -0.369,
+          -0.8859
+        ],
+        "dist_ft": 0.9597,
+        "angle_deg": -112.61,
+        "suggested_origin_px": [
+          615.26,
+          418.15
+        ]
+      }
+    },
+    {
+      "id": "ut-30-f2-mxtdjqef",
+      "sheet_id": "30-f2",
+      "detail_id": "PLAN/F2",
+      "status": "addressed",
+      "resolution_note": "Applied Position shift Δpx (+2.84, +3.29) -> origin_px [619.34, 418.49] on PLAN/F2.",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          586.83,
+          146.47
+        ],
+        [
+          589.67,
+          149.76
+        ]
+      ],
+      "created_at": "2026-12-18T19:21:41.991Z",
+      "metrics": {
+        "detail_id": "PLAN/F2",
+        "delta_px": [
+          2.84,
+          3.29
+        ],
+        "dist_px": 4.35,
+        "points_ft": [
+          [
+            -8.8304,
+            80.6997
+          ],
+          [
+            -7.9851,
+            79.7117
+          ]
+        ],
+        "delta_ft": [
+          0.8453,
+          -0.988
+        ],
+        "dist_ft": 1.3003,
+        "angle_deg": -49.45,
+        "suggested_origin_px": [
+          619.34,
+          418.49
+        ]
+      }
+    },
+    {
+      "id": "ut-31-f3-mxtdkb6y",
+      "sheet_id": "31-f3",
+      "detail_id": "PLAN/F3",
+      "status": "addressed",
+      "resolution_note": "Applied Position shift Δpx (+1.02, +10.22) -> origin_px [616.02, 424.22] on PLAN/F3.",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          583.32,
+          151.66
+        ],
+        [
+          584.34,
+          161.88
+        ]
+      ],
+      "created_at": "2026-12-18T19:22:08.938Z",
+      "metrics": {
+        "detail_id": "PLAN/F3",
+        "delta_px": [
+          1.02,
+          10.22
+        ],
+        "dist_px": 10.27,
+        "points_ft": [
+          [
+            -9.6233,
+            79.2401
+          ],
+          [
+            -9.3126,
+            76.153
+          ]
+        ],
+        "delta_ft": [
+          0.3107,
+          -3.0871
+        ],
+        "dist_ft": 3.1027,
+        "angle_deg": -84.25,
+        "suggested_origin_px": [
+          616.02,
+          424.22
+        ]
+      }
+    }
+  ]
+}

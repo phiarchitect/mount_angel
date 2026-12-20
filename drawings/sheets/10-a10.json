@@ -1,0 +1,4377 @@
+{
+  "sheet_id": "10-a10",
+  "drawing_file": "10-a10_gm-1145x700.jpg",
+  "width_px": 1145,
+  "height_px": 700,
+  "series": "A-Series",
+  "batch": 1,
+  "title_block": "REFLECTED CEILING PLAN LEVEL #3 & DETAILS",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "PLAN/A10",
+      "callout_number": "RCP",
+      "title": "Reflected Ceiling Plan Level #3 (Skylight Scoop Opening, Slatted Wood Drum & Oculi)",
+      "view_type": "rcp",
+      "bbox_px": [
+        182,
+        130,
+        818,
+        682
+      ],
+      "scale_label": "1/8\" = 1'-0\"",
+      "scale_ratio": 96.0,
+      "px_per_ft_x": 3.367,
+      "px_per_ft_y": 3.349,
+      "scale_source": "calibrated",
+      "origin_px": [
+        623.4,
+        422.2
+      ],
+      "rot_deg": 0.02,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 11.3333,
+        "datum_el_ft": 139.8333,
+        "z_min_m": 2.7,
+        "z_max_m": 4.65,
+        "origin_wp": "WP #3"
+      },
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "07-a7:PLAN/A7"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          0.0,
+          0.0,
+          11.3333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 3.45,
+          "flip": false
+        },
+        "placement_note": "Level 3 Reflected Ceiling Plan (EL. +139'-10\") anchored on WP #3 (0, 0)"
+      }
+    },
+    {
+      "detail_id": "12_19/A10",
+      "callout_number": "12/19",
+      "title": "Enlarged West Entry & Slatted Wood Drum RCP (R = 22'-0\" to WP #3)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        18,
+        0,
+        174,
+        422
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "West Entry Lobby Parallel Slats & Radial Transition (Det. 12 & 19)"
+      },
+      "parent_refs": [
+        "PLAN/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "10_18/A10",
+      "callout_number": "10/18",
+      "title": "Enlarged East Control Drum Sweep Across Glass Wall (Det. 10 & 18)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        176,
+        0,
+        366,
+        422
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "R = 22'-0\" Wood Drum Crossing East Glass Mullion into Circ. Librarian 322"
+      },
+      "parent_refs": [
+        "PLAN/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "20/A10",
+      "callout_number": "20",
+      "title": "Reflected Ceiling Plan \u2014 Circular Oculus at Conical Skylight",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        52,
+        535,
+        250,
+        696
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "4'-4\" Dia. Plaster Throat Oculus & Plaster Mould"
+      },
+      "parent_refs": [
+        "PLAN/A10",
+        "47-s16"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "2_3/A10",
+      "callout_number": "2/3",
+      "title": "Skylight Edge Conditions (Acoustic Tile & Plaster Ceiling)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        0,
+        1068,
+        178
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Daylight Opening Plaster Drop Fascia & Acoustic Tile Reveal"
+      },
+      "parent_refs": [
+        "PLAN/A10",
+        "18-a18:4/A18"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "4/A10",
+      "callout_number": "4",
+      "title": "Overhang Detail at Entry & Stair Corners (4'-1\" Wood Screen Overhang)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        196,
+        1068,
+        342
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "4'-1\" Radial Slatted Overhang & Recessed Cove Fixture"
+      },
+      "parent_refs": [
+        "PLAN/A10",
+        "12_19/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "14_5/A10",
+      "callout_number": "14/5",
+      "title": "Wood Slat Transition Details (Oblique Angle & Parallel)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        344,
+        1068,
+        426
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "1x2 Hemlock/Douglas Fir Slat Framing @ 1-1/2\" Spacing"
+      },
+      "parent_refs": [
+        "4/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "15_6/A10",
+      "callout_number": "15/6",
+      "title": "Ceiling Screen Joints (Parallel & Normal to Slats)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        428,
+        1068,
+        514
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Plenum Batten Splice & Runner Backing"
+      },
+      "parent_refs": [
+        "4/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "16_7/A10",
+      "callout_number": "16/7",
+      "title": "Oculus Edge & Card Catalog Ceiling Screen Edge",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        516,
+        1068,
+        598
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Skylight Oculus Lip & Wood Screen End Fascia"
+      },
+      "parent_refs": [
+        "20/A10",
+        "4/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "17_8/A10",
+      "callout_number": "17/8",
+      "title": "Curtain Track at Lobby & Edge at Circ. Librarian",
+      "view_type": "detail_section",
+      "bbox_px": [
+        785,
+        600,
+        1068,
+        650
+      ],
+      "scale_label": "3\" = 1'-0\"",
+      "scale_ratio": 4.0,
+      "px_per_ft_x": 81.0,
+      "px_per_ft_y": 81.0,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Recessed Curtain Track & Acoustic Tile Edge"
+      },
+      "parent_refs": [
+        "PLAN/A10"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "NOTES/A10",
+      "callout_number": "NOTES",
+      "title": "Ceiling Screen Details General Notes",
+      "view_type": "notes",
+      "bbox_px": [
+        785,
+        652,
+        1068,
+        698
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "sheet",
+        "subject": "Pine Framing & Douglas Fir / Hemlock Pre-Finished Wood Slats"
+      },
+      "parent_refs": [],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "a10-001-ray-a",
+      "detail_id": "PLAN/A10",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -124.456,
+          21.16
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray A (WP #2 -> Well_W_South -> WP #4)",
+      "label": "A"
+    },
+    {
+      "id": "a10-002-ray-b",
+      "detail_id": "PLAN/A10",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -95.045,
+          88.692
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray B (WP #3 -> Well_1 -> Pair_B -> WP #5)",
+      "label": "B"
+    },
+    {
+      "id": "a10-003-ray-c",
+      "detail_id": "PLAN/A10",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          -17.815,
+          108.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray C (WP #3 -> Well_2 -> Pair_C -> WP #7/#6)",
+      "label": "C"
+    },
+    {
+      "id": "a10-004-ray-d",
+      "detail_id": "PLAN/A10",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          51.433,
+          108.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray D (WP #3 -> WP #3A -> Well_3 -> Pair_D -> WP #9/#8)",
+      "label": "D"
+    },
+    {
+      "id": "a10-005-ray-e",
+      "detail_id": "PLAN/A10",
+      "kind": "regulating_ray",
+      "points_ft": [
+        [
+          108.0,
+          83.889
+        ],
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-REGL",
+      "notes": "Regulating Ray E (WP #2 -> Well_4_ENE -> PT_LOUNGE_JUNC -> WP #10)",
+      "label": "E"
+    },
+    {
+      "id": "a10-006-h-col-1",
+      "detail_id": "PLAN/A10",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -65.96798710386452,
+          55.06944749977308
+        ],
+        [
+          -65.61619154455538,
+          55.6984763844625
+        ],
+        [
+          -62.88829866255426,
+          53.42125738104131
+        ],
+        [
+          -57.52728347604515,
+          59.16627786883128
+        ],
+        [
+          -59.872050781915114,
+          61.61963538292714
+        ],
+        [
+          -59.25533863756294,
+          61.99955532168335
+        ],
+        [
+          -53.785501805256935,
+          56.27640093454162
+        ],
+        [
+          -54.508426569948526,
+          55.58547417677665
+        ],
+        [
+          -57.2652267671966,
+          58.46994653437381
+        ],
+        [
+          -62.176442769015026,
+          53.2069439930993
+        ],
+        [
+          -59.24974846214012,
+          50.76376745314255
+        ],
+        [
+          -59.890592787319214,
+          49.996096592105246
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #1 (RCP Level 3)",
+      "label": null
+    },
+    {
+      "id": "a10-007-h-col-2",
+      "detail_id": "PLAN/A10",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          -19.157814270077633,
+          86.70127255148233
+        ],
+        [
+          -18.519309735654232,
+          87.09461749504348
+        ],
+        [
+          -17.781169126296525,
+          83.75406260443694
+        ],
+        [
+          -9.981014900398268,
+          85.04076092501846
+        ],
+        [
+          -10.319926780628622,
+          88.15036491759294
+        ],
+        [
+          -9.609252868264779,
+          88.16737573349177
+        ],
+        [
+          -8.796649204195928,
+          80.71152733876552
+        ],
+        [
+          -9.79076232349276,
+          80.60318018355635
+        ],
+        [
+          -10.196886568867487,
+          84.32947497747202
+        ],
+        [
+          -17.348922528079274,
+          83.1496889897922
+        ],
+        [
+          -16.527214992102607,
+          79.43094070097544
+        ],
+        [
+          -17.503661629996195,
+          79.21518166096482
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #2 (RCP Level 3)",
+      "label": null
+    },
+    {
+      "id": "a10-008-h-col-3",
+      "detail_id": "PLAN/A10",
+      "kind": "h_column",
+      "points_ft": [
+        [
+          37.397318759555205,
+          89.29253330869685
+        ],
+        [
+          38.173043821850435,
+          89.31110120037438
+        ],
+        [
+          36.854588853830364,
+          86.16306310425102
+        ],
+        [
+          44.736512354492895,
+          84.10854574962727
+        ],
+        [
+          46.32170211608773,
+          87.03612807967966
+        ],
+        [
+          47.0275797376388,
+          86.85213265983126
+        ],
+        [
+          43.45647335347481,
+          80.25689201274466
+        ],
+        [
+          42.57710793386327,
+          80.73303953063319
+        ],
+        [
+          44.118955772473214,
+          83.58057652418695
+        ],
+        [
+          36.87953768114006,
+          85.46761718180954
+        ],
+        [
+          35.213149467090375,
+          81.48882859365082
+        ],
+        [
+          34.29077858202406,
+          81.87513410795522
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "H-Column Pier #3 (RCP Level 3)",
+      "label": null
+    },
+    {
+      "id": "a10-009-north-bay-1",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -88.171,
+          13.326
+        ],
+        [
+          -65.097,
+          54.583
+        ],
+        [
+          -66.014,
+          55.095
+        ],
+        [
+          -89.087,
+          13.838
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Perimeter Wall Bay #1",
+      "label": null
+    },
+    {
+      "id": "a10-010-north-bay-2",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -58.732,
+          61.15
+        ],
+        [
+          -18.635,
+          85.852
+        ],
+        [
+          -19.185,
+          86.746
+        ],
+        [
+          -59.283,
+          62.044
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Perimeter Wall Bay #2",
+      "label": null
+    },
+    {
+      "id": "a10-011-north-bay-3",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.585,
+          87.17
+        ],
+        [
+          37.421,
+          88.295
+        ],
+        [
+          37.396,
+          89.345
+        ],
+        [
+          -9.611,
+          88.22
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Perimeter Wall Bay #3",
+      "label": null
+    },
+    {
+      "id": "a10-012-north-bay-4",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          46.776,
+          85.887
+        ],
+        [
+          96.082,
+          73.035
+        ],
+        [
+          96.347,
+          74.051
+        ],
+        [
+          47.041,
+          86.903
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.5,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Perimeter Wall Bay #4",
+      "label": null
+    },
+    {
+      "id": "a10-013-west-jamb-ret",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -89.234,
+          12.887
+        ],
+        [
+          -81.025,
+          11.184
+        ],
+        [
+          -80.812,
+          12.212
+        ],
+        [
+          -89.02,
+          13.915
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.6,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter west-jamb-ret",
+      "label": null
+    },
+    {
+      "id": "a10-014-west-elev-north",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          12.109
+        ],
+        [
+          -80.833,
+          0.0
+        ],
+        [
+          -79.833,
+          0.0
+        ],
+        [
+          -79.833,
+          12.109
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 3 RCP Perimeter west-elev-north",
+      "label": null
+    },
+    {
+      "id": "a10-015-west-wing-north",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -80.833,
+          1.092
+        ],
+        [
+          -130.507,
+          1.092
+        ],
+        [
+          -130.507,
+          -0.057
+        ],
+        [
+          -80.833,
+          -0.057
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter west-wing-north",
+      "label": null
+    },
+    {
+      "id": "a10-016-west-wing-west",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.509,
+          0.0
+        ],
+        [
+          -130.509,
+          -31.79
+        ],
+        [
+          -129.359,
+          -31.79
+        ],
+        [
+          -129.359,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter west-wing-west",
+      "label": null
+    },
+    {
+      "id": "a10-017-west-wing-south",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -130.507,
+          -31.793
+        ],
+        [
+          -91.167,
+          -31.793
+        ],
+        [
+          -91.167,
+          -30.642
+        ],
+        [
+          -130.507,
+          -30.642
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter west-wing-south",
+      "label": null
+    },
+    {
+      "id": "a10-018-south-step-w",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -92.259,
+          -30.7
+        ],
+        [
+          -92.259,
+          -52.237
+        ],
+        [
+          -91.109,
+          -52.237
+        ],
+        [
+          -91.109,
+          -30.7
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter south-step-w",
+      "label": null
+    },
+    {
+      "id": "a10-019-south-grid2",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -92.257,
+          -51.724
+        ],
+        [
+          17.5,
+          -51.724
+        ],
+        [
+          17.5,
+          -50.574
+        ],
+        [
+          -92.257,
+          -50.574
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter south-grid2",
+      "label": null
+    },
+    {
+      "id": "a10-020-aud-step-sw",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          17.443,
+          -51.677
+        ],
+        [
+          19.113,
+          -61.01
+        ],
+        [
+          20.245,
+          -60.808
+        ],
+        [
+          18.575,
+          -51.474
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter aud-step-sw",
+      "label": null
+    },
+    {
+      "id": "a10-021-aud-south-g1",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          19.17,
+          -61.057
+        ],
+        [
+          62.417,
+          -61.057
+        ],
+        [
+          62.417,
+          -59.907
+        ],
+        [
+          19.17,
+          -59.907
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter aud-south-g1",
+      "label": null
+    },
+    {
+      "id": "a10-022-aud-east",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.474,
+          -61.06
+        ],
+        [
+          62.474,
+          -7.23
+        ],
+        [
+          61.324,
+          -7.23
+        ],
+        [
+          61.324,
+          -61.06
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter aud-east",
+      "label": null
+    },
+    {
+      "id": "a10-023-east-step-g5",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          62.417,
+          -7.225
+        ],
+        [
+          52.167,
+          -7.225
+        ],
+        [
+          52.167,
+          -8.375
+        ],
+        [
+          62.417,
+          -8.375
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter east-step-g5",
+      "label": null
+    },
+    {
+      "id": "a10-024-lounge-east",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          53.202,
+          -7.8
+        ],
+        [
+          53.202,
+          36.565
+        ],
+        [
+          52.052,
+          36.565
+        ],
+        [
+          52.052,
+          -7.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter lounge-east",
+      "label": null
+    },
+    {
+      "id": "a10-025-east-diag-wall",
+      "detail_id": "PLAN/A10",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          52.873,
+          35.731
+        ],
+        [
+          97.04,
+          73.167
+        ],
+        [
+          96.296,
+          74.044
+        ],
+        [
+          52.129,
+          36.608
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.8,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 RCP Perimeter east-diag-wall",
+      "label": null
+    },
+    {
+      "id": "a10-026-col-well_w_south",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -30.481,
+          1.801
+        ],
+        [
+          -30.522,
+          2.03
+        ],
+        [
+          -30.638,
+          2.232
+        ],
+        [
+          -30.816,
+          2.381
+        ],
+        [
+          -31.035,
+          2.461
+        ],
+        [
+          -31.268,
+          2.461
+        ],
+        [
+          -31.486,
+          2.381
+        ],
+        [
+          -31.664,
+          2.232
+        ],
+        [
+          -31.781,
+          2.03
+        ],
+        [
+          -31.821,
+          1.801
+        ],
+        [
+          -31.781,
+          1.572
+        ],
+        [
+          -31.664,
+          1.371
+        ],
+        [
+          -31.486,
+          1.221
+        ],
+        [
+          -31.268,
+          1.141
+        ],
+        [
+          -31.035,
+          1.141
+        ],
+        [
+          -30.816,
+          1.221
+        ],
+        [
+          -30.638,
+          1.371
+        ],
+        [
+          -30.522,
+          1.572
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_W_South",
+      "label": null
+    },
+    {
+      "id": "a10-027-col-well_1_wnw",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -23.406,
+          22.467
+        ],
+        [
+          -23.447,
+          22.696
+        ],
+        [
+          -23.563,
+          22.898
+        ],
+        [
+          -23.741,
+          23.047
+        ],
+        [
+          -23.96,
+          23.127
+        ],
+        [
+          -24.193,
+          23.127
+        ],
+        [
+          -24.411,
+          23.047
+        ],
+        [
+          -24.589,
+          22.898
+        ],
+        [
+          -24.706,
+          22.696
+        ],
+        [
+          -24.746,
+          22.467
+        ],
+        [
+          -24.706,
+          22.238
+        ],
+        [
+          -24.589,
+          22.036
+        ],
+        [
+          -24.411,
+          21.887
+        ],
+        [
+          -24.193,
+          21.807
+        ],
+        [
+          -23.96,
+          21.807
+        ],
+        [
+          -23.741,
+          21.887
+        ],
+        [
+          -23.563,
+          22.036
+        ],
+        [
+          -23.447,
+          22.238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_1_WNW",
+      "label": null
+    },
+    {
+      "id": "a10-028-col-well_2_nnw",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -5.028,
+          34.54
+        ],
+        [
+          -5.068,
+          34.769
+        ],
+        [
+          -5.184,
+          34.97
+        ],
+        [
+          -5.363,
+          35.12
+        ],
+        [
+          -5.581,
+          35.199
+        ],
+        [
+          -5.814,
+          35.199
+        ],
+        [
+          -6.033,
+          35.12
+        ],
+        [
+          -6.211,
+          34.97
+        ],
+        [
+          -6.327,
+          34.769
+        ],
+        [
+          -6.368,
+          34.54
+        ],
+        [
+          -6.327,
+          34.31
+        ],
+        [
+          -6.211,
+          34.109
+        ],
+        [
+          -6.033,
+          33.959
+        ],
+        [
+          -5.814,
+          33.88
+        ],
+        [
+          -5.581,
+          33.88
+        ],
+        [
+          -5.363,
+          33.959
+        ],
+        [
+          -5.184,
+          34.109
+        ],
+        [
+          -5.068,
+          34.31
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_2_NNW",
+      "label": null
+    },
+    {
+      "id": "a10-029-col-well_3_nne",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          16.041,
+          32.277
+        ],
+        [
+          16.001,
+          32.506
+        ],
+        [
+          15.885,
+          32.707
+        ],
+        [
+          15.706,
+          32.857
+        ],
+        [
+          15.488,
+          32.937
+        ],
+        [
+          15.255,
+          32.937
+        ],
+        [
+          15.036,
+          32.857
+        ],
+        [
+          14.858,
+          32.707
+        ],
+        [
+          14.742,
+          32.506
+        ],
+        [
+          14.701,
+          32.277
+        ],
+        [
+          14.742,
+          32.048
+        ],
+        [
+          14.858,
+          31.846
+        ],
+        [
+          15.036,
+          31.696
+        ],
+        [
+          15.255,
+          31.617
+        ],
+        [
+          15.488,
+          31.617
+        ],
+        [
+          15.706,
+          31.696
+        ],
+        [
+          15.885,
+          31.846
+        ],
+        [
+          16.001,
+          32.048
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_3_NNE",
+      "label": null
+    },
+    {
+      "id": "a10-030-col-well_4_ene",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          33.946,
+          19.924
+        ],
+        [
+          33.906,
+          20.153
+        ],
+        [
+          33.789,
+          20.354
+        ],
+        [
+          33.611,
+          20.504
+        ],
+        [
+          33.392,
+          20.584
+        ],
+        [
+          33.16,
+          20.584
+        ],
+        [
+          32.941,
+          20.504
+        ],
+        [
+          32.763,
+          20.354
+        ],
+        [
+          32.646,
+          20.153
+        ],
+        [
+          32.606,
+          19.924
+        ],
+        [
+          32.646,
+          19.695
+        ],
+        [
+          32.763,
+          19.493
+        ],
+        [
+          32.941,
+          19.344
+        ],
+        [
+          33.16,
+          19.264
+        ],
+        [
+          33.392,
+          19.264
+        ],
+        [
+          33.611,
+          19.344
+        ],
+        [
+          33.789,
+          19.493
+        ],
+        [
+          33.906,
+          19.695
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col Well_4_ENE",
+      "label": null
+    },
+    {
+      "id": "a10-031-col-south_w1",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -55.449,
+          6.982
+        ],
+        [
+          -55.49,
+          7.211
+        ],
+        [
+          -55.606,
+          7.412
+        ],
+        [
+          -55.784,
+          7.562
+        ],
+        [
+          -56.003,
+          7.642
+        ],
+        [
+          -56.236,
+          7.642
+        ],
+        [
+          -56.454,
+          7.562
+        ],
+        [
+          -56.633,
+          7.412
+        ],
+        [
+          -56.749,
+          7.211
+        ],
+        [
+          -56.789,
+          6.982
+        ],
+        [
+          -56.749,
+          6.753
+        ],
+        [
+          -56.633,
+          6.551
+        ],
+        [
+          -56.454,
+          6.401
+        ],
+        [
+          -56.236,
+          6.322
+        ],
+        [
+          -56.003,
+          6.322
+        ],
+        [
+          -55.784,
+          6.401
+        ],
+        [
+          -55.606,
+          6.551
+        ],
+        [
+          -55.49,
+          6.753
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Well Col South_W1",
+      "label": null
+    },
+    {
+      "id": "a10-032-col-pair_b_l",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -43.075,
+          37.402
+        ],
+        [
+          -43.115,
+          37.631
+        ],
+        [
+          -43.232,
+          37.832
+        ],
+        [
+          -43.41,
+          37.982
+        ],
+        [
+          -43.629,
+          38.061
+        ],
+        [
+          -43.861,
+          38.061
+        ],
+        [
+          -44.08,
+          37.982
+        ],
+        [
+          -44.258,
+          37.832
+        ],
+        [
+          -44.375,
+          37.631
+        ],
+        [
+          -44.415,
+          37.402
+        ],
+        [
+          -44.375,
+          37.172
+        ],
+        [
+          -44.258,
+          36.971
+        ],
+        [
+          -44.08,
+          36.821
+        ],
+        [
+          -43.861,
+          36.742
+        ],
+        [
+          -43.629,
+          36.742
+        ],
+        [
+          -43.41,
+          36.821
+        ],
+        [
+          -43.232,
+          36.971
+        ],
+        [
+          -43.115,
+          37.172
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_L",
+      "label": null
+    },
+    {
+      "id": "a10-033-col-pair_b_r",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -39.664,
+          41.057
+        ],
+        [
+          -39.704,
+          41.286
+        ],
+        [
+          -39.82,
+          41.488
+        ],
+        [
+          -39.999,
+          41.637
+        ],
+        [
+          -40.217,
+          41.717
+        ],
+        [
+          -40.45,
+          41.717
+        ],
+        [
+          -40.669,
+          41.637
+        ],
+        [
+          -40.847,
+          41.488
+        ],
+        [
+          -40.963,
+          41.286
+        ],
+        [
+          -41.004,
+          41.057
+        ],
+        [
+          -40.963,
+          40.828
+        ],
+        [
+          -40.847,
+          40.627
+        ],
+        [
+          -40.669,
+          40.477
+        ],
+        [
+          -40.45,
+          40.397
+        ],
+        [
+          -40.217,
+          40.397
+        ],
+        [
+          -39.999,
+          40.477
+        ],
+        [
+          -39.82,
+          40.627
+        ],
+        [
+          -39.704,
+          40.828
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_B_R",
+      "label": null
+    },
+    {
+      "id": "a10-034-col-pair_c_l",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -11.454,
+          58.135
+        ],
+        [
+          -11.494,
+          58.364
+        ],
+        [
+          -11.61,
+          58.566
+        ],
+        [
+          -11.789,
+          58.716
+        ],
+        [
+          -12.007,
+          58.795
+        ],
+        [
+          -12.24,
+          58.795
+        ],
+        [
+          -12.459,
+          58.716
+        ],
+        [
+          -12.637,
+          58.566
+        ],
+        [
+          -12.753,
+          58.364
+        ],
+        [
+          -12.794,
+          58.135
+        ],
+        [
+          -12.753,
+          57.906
+        ],
+        [
+          -12.637,
+          57.705
+        ],
+        [
+          -12.459,
+          57.555
+        ],
+        [
+          -12.24,
+          57.475
+        ],
+        [
+          -12.007,
+          57.475
+        ],
+        [
+          -11.789,
+          57.555
+        ],
+        [
+          -11.61,
+          57.705
+        ],
+        [
+          -11.494,
+          57.906
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_L",
+      "label": null
+    },
+    {
+      "id": "a10-035-col-pair_c_r",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          -6.615,
+          59.525
+        ],
+        [
+          -6.656,
+          59.754
+        ],
+        [
+          -6.772,
+          59.955
+        ],
+        [
+          -6.95,
+          60.105
+        ],
+        [
+          -7.169,
+          60.184
+        ],
+        [
+          -7.402,
+          60.184
+        ],
+        [
+          -7.62,
+          60.105
+        ],
+        [
+          -7.799,
+          59.955
+        ],
+        [
+          -7.915,
+          59.754
+        ],
+        [
+          -7.955,
+          59.525
+        ],
+        [
+          -7.915,
+          59.295
+        ],
+        [
+          -7.799,
+          59.094
+        ],
+        [
+          -7.62,
+          58.944
+        ],
+        [
+          -7.402,
+          58.865
+        ],
+        [
+          -7.169,
+          58.865
+        ],
+        [
+          -6.95,
+          58.944
+        ],
+        [
+          -6.772,
+          59.094
+        ],
+        [
+          -6.656,
+          59.295
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_C_R",
+      "label": null
+    },
+    {
+      "id": "a10-036-col-pair_d_l",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          26.468,
+          59.986
+        ],
+        [
+          26.428,
+          60.215
+        ],
+        [
+          26.311,
+          60.416
+        ],
+        [
+          26.133,
+          60.566
+        ],
+        [
+          25.915,
+          60.645
+        ],
+        [
+          25.682,
+          60.645
+        ],
+        [
+          25.463,
+          60.566
+        ],
+        [
+          25.285,
+          60.416
+        ],
+        [
+          25.169,
+          60.215
+        ],
+        [
+          25.128,
+          59.986
+        ],
+        [
+          25.169,
+          59.756
+        ],
+        [
+          25.285,
+          59.555
+        ],
+        [
+          25.463,
+          59.405
+        ],
+        [
+          25.682,
+          59.326
+        ],
+        [
+          25.915,
+          59.326
+        ],
+        [
+          26.133,
+          59.405
+        ],
+        [
+          26.311,
+          59.555
+        ],
+        [
+          26.428,
+          59.756
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_L",
+      "label": null
+    },
+    {
+      "id": "a10-037-col-pair_d_r",
+      "detail_id": "PLAN/A10",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          31.305,
+          58.513
+        ],
+        [
+          31.264,
+          58.742
+        ],
+        [
+          31.148,
+          58.944
+        ],
+        [
+          30.97,
+          59.093
+        ],
+        [
+          30.751,
+          59.173
+        ],
+        [
+          30.519,
+          59.173
+        ],
+        [
+          30.3,
+          59.093
+        ],
+        [
+          30.122,
+          58.944
+        ],
+        [
+          30.005,
+          58.742
+        ],
+        [
+          29.965,
+          58.513
+        ],
+        [
+          30.005,
+          58.284
+        ],
+        [
+          30.122,
+          58.082
+        ],
+        [
+          30.3,
+          57.933
+        ],
+        [
+          30.519,
+          57.853
+        ],
+        [
+          30.751,
+          57.853
+        ],
+        [
+          30.97,
+          57.933
+        ],
+        [
+          31.148,
+          58.082
+        ],
+        [
+          31.264,
+          58.284
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.1,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Paired Col Pair_D_R",
+      "label": null
+    },
+    {
+      "id": "a10-038-ovhd-scoop-inner",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          29.329,
+          11.333
+        ],
+        [
+          28.754,
+          13.117
+        ],
+        [
+          28.064,
+          14.86
+        ],
+        [
+          27.263,
+          16.554
+        ],
+        [
+          26.353,
+          18.193
+        ],
+        [
+          25.339,
+          19.769
+        ],
+        [
+          24.224,
+          21.276
+        ],
+        [
+          23.014,
+          22.707
+        ],
+        [
+          21.714,
+          24.057
+        ],
+        [
+          20.329,
+          25.319
+        ],
+        [
+          18.864,
+          26.488
+        ],
+        [
+          17.327,
+          27.56
+        ],
+        [
+          15.723,
+          28.53
+        ],
+        [
+          14.059,
+          29.394
+        ],
+        [
+          12.344,
+          30.148
+        ],
+        [
+          10.582,
+          30.788
+        ],
+        [
+          8.783,
+          31.313
+        ],
+        [
+          6.953,
+          31.72
+        ],
+        [
+          5.101,
+          32.007
+        ],
+        [
+          3.234,
+          32.173
+        ],
+        [
+          1.361,
+          32.218
+        ],
+        [
+          -0.512,
+          32.141
+        ],
+        [
+          -2.376,
+          31.942
+        ],
+        [
+          -4.222,
+          31.622
+        ],
+        [
+          -6.044,
+          31.184
+        ],
+        [
+          -7.834,
+          30.628
+        ],
+        [
+          -9.584,
+          29.956
+        ],
+        [
+          -11.287,
+          29.173
+        ],
+        [
+          -12.935,
+          28.28
+        ],
+        [
+          -14.521,
+          27.283
+        ],
+        [
+          -16.04,
+          26.184
+        ],
+        [
+          -17.484,
+          24.989
+        ],
+        [
+          -18.847,
+          23.703
+        ],
+        [
+          -20.124,
+          22.331
+        ],
+        [
+          -21.309,
+          20.878
+        ],
+        [
+          -22.397,
+          19.352
+        ],
+        [
+          -23.383,
+          17.759
+        ],
+        [
+          -24.264,
+          16.104
+        ],
+        [
+          -25.036,
+          14.396
+        ],
+        [
+          -25.695,
+          12.642
+        ],
+        [
+          -26.238,
+          10.848
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead R=28'-10\" Daylight Scoop Inner Opening (A5 <-> A10)",
+      "label": null
+    },
+    {
+      "id": "a10-039-ovhd-scoop-outer",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          41.184,
+          14.733
+        ],
+        [
+          40.364,
+          17.28
+        ],
+        [
+          39.379,
+          19.768
+        ],
+        [
+          38.235,
+          22.187
+        ],
+        [
+          36.936,
+          24.526
+        ],
+        [
+          35.488,
+          26.777
+        ],
+        [
+          33.897,
+          28.928
+        ],
+        [
+          32.169,
+          30.972
+        ],
+        [
+          30.312,
+          32.898
+        ],
+        [
+          28.334,
+          34.701
+        ],
+        [
+          26.243,
+          36.371
+        ],
+        [
+          24.048,
+          37.901
+        ],
+        [
+          21.759,
+          39.286
+        ],
+        [
+          19.384,
+          40.519
+        ],
+        [
+          16.934,
+          41.595
+        ],
+        [
+          14.419,
+          42.51
+        ],
+        [
+          11.85,
+          43.259
+        ],
+        [
+          9.238,
+          43.84
+        ],
+        [
+          6.594,
+          44.25
+        ],
+        [
+          3.928,
+          44.487
+        ],
+        [
+          1.253,
+          44.551
+        ],
+        [
+          -1.421,
+          44.44
+        ],
+        [
+          -4.081,
+          44.157
+        ],
+        [
+          -6.718,
+          43.701
+        ],
+        [
+          -9.32,
+          43.074
+        ],
+        [
+          -11.875,
+          42.28
+        ],
+        [
+          -14.373,
+          41.322
+        ],
+        [
+          -16.804,
+          40.203
+        ],
+        [
+          -19.157,
+          38.929
+        ],
+        [
+          -21.423,
+          37.504
+        ],
+        [
+          -23.591,
+          35.936
+        ],
+        [
+          -25.652,
+          34.23
+        ],
+        [
+          -27.598,
+          32.393
+        ],
+        [
+          -29.421,
+          30.434
+        ],
+        [
+          -31.113,
+          28.361
+        ],
+        [
+          -32.666,
+          26.182
+        ],
+        [
+          -34.075,
+          23.907
+        ],
+        [
+          -35.333,
+          21.545
+        ],
+        [
+          -36.434,
+          19.106
+        ],
+        [
+          -37.375,
+          16.601
+        ],
+        [
+          -38.152,
+          14.04
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead R=41'-2\" Daylight Scoop Outer Opening (A5 <-> A10)",
+      "label": null
+    },
+    {
+      "id": "a10-040-ovhd-scoop-end-w",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -26.238,
+          10.848
+        ],
+        [
+          -38.152,
+          14.04
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Daylight Scoop West End Cheek Overhead",
+      "label": null
+    },
+    {
+      "id": "a10-041-ovhd-scoop-end-e",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          29.329,
+          11.333
+        ],
+        [
+          41.184,
+          14.733
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Daylight Scoop East End Cheek Overhead",
+      "label": null
+    },
+    {
+      "id": "a10-042-ovhd-hdr-b",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -21.175,
+          20.902
+        ],
+        [
+          -30.241,
+          29.362
+        ],
+        [
+          -31.381,
+          28.141
+        ],
+        [
+          -22.314,
+          19.681
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead 24WF68 Header Beam Casing along Ray B",
+      "label": null
+    },
+    {
+      "id": "a10-043-ovhd-hdr-c",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -4.357,
+          31.543
+        ],
+        [
+          -6.368,
+          43.736
+        ],
+        [
+          -8.016,
+          43.464
+        ],
+        [
+          -6.005,
+          31.271
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead 24WF68 Header Beam Casing along Ray C",
+      "label": null
+    },
+    {
+      "id": "a10-044-ovhd-hdr-d",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          14.764,
+          29.059
+        ],
+        [
+          20.067,
+          40.194
+        ],
+        [
+          18.559,
+          40.912
+        ],
+        [
+          13.256,
+          29.777
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead 24WF68 Header Beam Casing along Ray D",
+      "label": null
+    },
+    {
+      "id": "a10-045-ovhd-wood-drum-in",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          12.445,
+          5.296
+        ],
+        [
+          12.238,
+          6.233
+        ],
+        [
+          11.949,
+          7.148
+        ],
+        [
+          11.582,
+          8.034
+        ],
+        [
+          11.139,
+          8.886
+        ],
+        [
+          10.623,
+          9.695
+        ],
+        [
+          10.039,
+          10.456
+        ],
+        [
+          9.391,
+          11.164
+        ],
+        [
+          8.683,
+          11.812
+        ],
+        [
+          7.922,
+          12.396
+        ],
+        [
+          7.112,
+          12.912
+        ],
+        [
+          6.261,
+          13.355
+        ],
+        [
+          5.375,
+          13.722
+        ],
+        [
+          4.459,
+          14.011
+        ],
+        [
+          3.523,
+          14.219
+        ],
+        [
+          2.571,
+          14.344
+        ],
+        [
+          1.612,
+          14.386
+        ],
+        [
+          0.654,
+          14.344
+        ],
+        [
+          -0.298,
+          14.219
+        ],
+        [
+          -1.235,
+          14.011
+        ],
+        [
+          -2.15,
+          13.722
+        ],
+        [
+          -3.036,
+          13.355
+        ],
+        [
+          -3.888,
+          12.912
+        ],
+        [
+          -4.697,
+          12.396
+        ],
+        [
+          -5.458,
+          11.812
+        ],
+        [
+          -6.166,
+          11.164
+        ],
+        [
+          -6.814,
+          10.456
+        ],
+        [
+          -7.398,
+          9.695
+        ],
+        [
+          -7.914,
+          8.886
+        ],
+        [
+          -8.357,
+          8.034
+        ],
+        [
+          -8.724,
+          7.148
+        ],
+        [
+          -9.013,
+          6.233
+        ],
+        [
+          -9.221,
+          5.296
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Slatted Wood Drum Inner Ring R=11'-0\"",
+      "label": null
+    },
+    {
+      "id": "a10-046-ovhd-wood-drum-out",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          23.278,
+          7.206
+        ],
+        [
+          22.917,
+          8.873
+        ],
+        [
+          22.428,
+          10.508
+        ],
+        [
+          21.813,
+          12.099
+        ],
+        [
+          21.077,
+          13.639
+        ],
+        [
+          20.224,
+          15.116
+        ],
+        [
+          19.259,
+          16.523
+        ],
+        [
+          18.188,
+          17.851
+        ],
+        [
+          17.017,
+          19.092
+        ],
+        [
+          15.754,
+          20.239
+        ],
+        [
+          14.405,
+          21.284
+        ],
+        [
+          12.98,
+          22.221
+        ],
+        [
+          11.486,
+          23.046
+        ],
+        [
+          9.933,
+          23.752
+        ],
+        [
+          8.33,
+          24.335
+        ],
+        [
+          6.686,
+          24.793
+        ],
+        [
+          5.012,
+          25.121
+        ],
+        [
+          3.317,
+          25.32
+        ],
+        [
+          1.612,
+          25.386
+        ],
+        [
+          -0.092,
+          25.32
+        ],
+        [
+          -1.787,
+          25.121
+        ],
+        [
+          -3.461,
+          24.793
+        ],
+        [
+          -5.105,
+          24.335
+        ],
+        [
+          -6.708,
+          23.752
+        ],
+        [
+          -8.261,
+          23.046
+        ],
+        [
+          -9.755,
+          22.221
+        ],
+        [
+          -11.18,
+          21.284
+        ],
+        [
+          -12.529,
+          20.239
+        ],
+        [
+          -13.792,
+          19.092
+        ],
+        [
+          -14.963,
+          17.851
+        ],
+        [
+          -16.034,
+          16.523
+        ],
+        [
+          -16.999,
+          15.116
+        ],
+        [
+          -17.852,
+          13.639
+        ],
+        [
+          -18.588,
+          12.099
+        ],
+        [
+          -19.203,
+          10.508
+        ],
+        [
+          -19.692,
+          8.873
+        ],
+        [
+          -20.053,
+          7.206
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Slatted Wood Drum Outer Ring R=22'-0\"",
+      "label": null
+    },
+    {
+      "id": "a10-047-ovhd-oculus-01",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -108.5,
+          -26.5
+        ],
+        [
+          -108.652,
+          -25.735
+        ],
+        [
+          -109.086,
+          -25.086
+        ],
+        [
+          -109.735,
+          -24.652
+        ],
+        [
+          -110.5,
+          -24.5
+        ],
+        [
+          -111.265,
+          -24.652
+        ],
+        [
+          -111.914,
+          -25.086
+        ],
+        [
+          -112.348,
+          -25.735
+        ],
+        [
+          -112.5,
+          -26.5
+        ],
+        [
+          -112.348,
+          -27.265
+        ],
+        [
+          -111.914,
+          -27.914
+        ],
+        [
+          -111.265,
+          -28.348
+        ],
+        [
+          -110.5,
+          -28.5
+        ],
+        [
+          -109.735,
+          -28.348
+        ],
+        [
+          -109.086,
+          -27.914
+        ],
+        [
+          -108.652,
+          -27.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #1 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-048-ovhd-oculus-02",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -91.5,
+          -26.5
+        ],
+        [
+          -91.652,
+          -25.735
+        ],
+        [
+          -92.086,
+          -25.086
+        ],
+        [
+          -92.735,
+          -24.652
+        ],
+        [
+          -93.5,
+          -24.5
+        ],
+        [
+          -94.265,
+          -24.652
+        ],
+        [
+          -94.914,
+          -25.086
+        ],
+        [
+          -95.348,
+          -25.735
+        ],
+        [
+          -95.5,
+          -26.5
+        ],
+        [
+          -95.348,
+          -27.265
+        ],
+        [
+          -94.914,
+          -27.914
+        ],
+        [
+          -94.265,
+          -28.348
+        ],
+        [
+          -93.5,
+          -28.5
+        ],
+        [
+          -92.735,
+          -28.348
+        ],
+        [
+          -92.086,
+          -27.914
+        ],
+        [
+          -91.652,
+          -27.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #2 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-049-ovhd-oculus-03",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -74.5,
+          -12.5
+        ],
+        [
+          -74.652,
+          -11.735
+        ],
+        [
+          -75.086,
+          -11.086
+        ],
+        [
+          -75.735,
+          -10.652
+        ],
+        [
+          -76.5,
+          -10.5
+        ],
+        [
+          -77.265,
+          -10.652
+        ],
+        [
+          -77.914,
+          -11.086
+        ],
+        [
+          -78.348,
+          -11.735
+        ],
+        [
+          -78.5,
+          -12.5
+        ],
+        [
+          -78.348,
+          -13.265
+        ],
+        [
+          -77.914,
+          -13.914
+        ],
+        [
+          -77.265,
+          -14.348
+        ],
+        [
+          -76.5,
+          -14.5
+        ],
+        [
+          -75.735,
+          -14.348
+        ],
+        [
+          -75.086,
+          -13.914
+        ],
+        [
+          -74.652,
+          -13.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #3 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-050-ovhd-oculus-04",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -57.5,
+          -12.5
+        ],
+        [
+          -57.652,
+          -11.735
+        ],
+        [
+          -58.086,
+          -11.086
+        ],
+        [
+          -58.735,
+          -10.652
+        ],
+        [
+          -59.5,
+          -10.5
+        ],
+        [
+          -60.265,
+          -10.652
+        ],
+        [
+          -60.914,
+          -11.086
+        ],
+        [
+          -61.348,
+          -11.735
+        ],
+        [
+          -61.5,
+          -12.5
+        ],
+        [
+          -61.348,
+          -13.265
+        ],
+        [
+          -60.914,
+          -13.914
+        ],
+        [
+          -60.265,
+          -14.348
+        ],
+        [
+          -59.5,
+          -14.5
+        ],
+        [
+          -58.735,
+          -14.348
+        ],
+        [
+          -58.086,
+          -13.914
+        ],
+        [
+          -57.652,
+          -13.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #4 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-051-ovhd-oculus-05",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -41.0,
+          -12.5
+        ],
+        [
+          -41.152,
+          -11.735
+        ],
+        [
+          -41.586,
+          -11.086
+        ],
+        [
+          -42.235,
+          -10.652
+        ],
+        [
+          -43.0,
+          -10.5
+        ],
+        [
+          -43.765,
+          -10.652
+        ],
+        [
+          -44.414,
+          -11.086
+        ],
+        [
+          -44.848,
+          -11.735
+        ],
+        [
+          -45.0,
+          -12.5
+        ],
+        [
+          -44.848,
+          -13.265
+        ],
+        [
+          -44.414,
+          -13.914
+        ],
+        [
+          -43.765,
+          -14.348
+        ],
+        [
+          -43.0,
+          -14.5
+        ],
+        [
+          -42.235,
+          -14.348
+        ],
+        [
+          -41.586,
+          -13.914
+        ],
+        [
+          -41.152,
+          -13.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #5 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-052-ovhd-oculus-06",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -26.0,
+          -12.5
+        ],
+        [
+          -26.152,
+          -11.735
+        ],
+        [
+          -26.586,
+          -11.086
+        ],
+        [
+          -27.235,
+          -10.652
+        ],
+        [
+          -28.0,
+          -10.5
+        ],
+        [
+          -28.765,
+          -10.652
+        ],
+        [
+          -29.414,
+          -11.086
+        ],
+        [
+          -29.848,
+          -11.735
+        ],
+        [
+          -30.0,
+          -12.5
+        ],
+        [
+          -29.848,
+          -13.265
+        ],
+        [
+          -29.414,
+          -13.914
+        ],
+        [
+          -28.765,
+          -14.348
+        ],
+        [
+          -28.0,
+          -14.5
+        ],
+        [
+          -27.235,
+          -14.348
+        ],
+        [
+          -26.586,
+          -13.914
+        ],
+        [
+          -26.152,
+          -13.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #6 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-053-ovhd-oculus-07",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -11.0,
+          -14.2
+        ],
+        [
+          -11.152,
+          -13.435
+        ],
+        [
+          -11.586,
+          -12.786
+        ],
+        [
+          -12.235,
+          -12.352
+        ],
+        [
+          -13.0,
+          -12.2
+        ],
+        [
+          -13.765,
+          -12.352
+        ],
+        [
+          -14.414,
+          -12.786
+        ],
+        [
+          -14.848,
+          -13.435
+        ],
+        [
+          -15.0,
+          -14.2
+        ],
+        [
+          -14.848,
+          -14.965
+        ],
+        [
+          -14.414,
+          -15.614
+        ],
+        [
+          -13.765,
+          -16.048
+        ],
+        [
+          -13.0,
+          -16.2
+        ],
+        [
+          -12.235,
+          -16.048
+        ],
+        [
+          -11.586,
+          -15.614
+        ],
+        [
+          -11.152,
+          -14.965
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #7 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-054-ovhd-oculus-08",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          5.5,
+          -14.2
+        ],
+        [
+          5.348,
+          -13.435
+        ],
+        [
+          4.914,
+          -12.786
+        ],
+        [
+          4.265,
+          -12.352
+        ],
+        [
+          3.5,
+          -12.2
+        ],
+        [
+          2.735,
+          -12.352
+        ],
+        [
+          2.086,
+          -12.786
+        ],
+        [
+          1.652,
+          -13.435
+        ],
+        [
+          1.5,
+          -14.2
+        ],
+        [
+          1.652,
+          -14.965
+        ],
+        [
+          2.086,
+          -15.614
+        ],
+        [
+          2.735,
+          -16.048
+        ],
+        [
+          3.5,
+          -16.2
+        ],
+        [
+          4.265,
+          -16.048
+        ],
+        [
+          4.914,
+          -15.614
+        ],
+        [
+          5.348,
+          -14.965
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #8 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-055-ovhd-oculus-09",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -74.5,
+          -27.5
+        ],
+        [
+          -74.652,
+          -26.735
+        ],
+        [
+          -75.086,
+          -26.086
+        ],
+        [
+          -75.735,
+          -25.652
+        ],
+        [
+          -76.5,
+          -25.5
+        ],
+        [
+          -77.265,
+          -25.652
+        ],
+        [
+          -77.914,
+          -26.086
+        ],
+        [
+          -78.348,
+          -26.735
+        ],
+        [
+          -78.5,
+          -27.5
+        ],
+        [
+          -78.348,
+          -28.265
+        ],
+        [
+          -77.914,
+          -28.914
+        ],
+        [
+          -77.265,
+          -29.348
+        ],
+        [
+          -76.5,
+          -29.5
+        ],
+        [
+          -75.735,
+          -29.348
+        ],
+        [
+          -75.086,
+          -28.914
+        ],
+        [
+          -74.652,
+          -28.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #9 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-056-ovhd-oculus-10",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -57.5,
+          -27.5
+        ],
+        [
+          -57.652,
+          -26.735
+        ],
+        [
+          -58.086,
+          -26.086
+        ],
+        [
+          -58.735,
+          -25.652
+        ],
+        [
+          -59.5,
+          -25.5
+        ],
+        [
+          -60.265,
+          -25.652
+        ],
+        [
+          -60.914,
+          -26.086
+        ],
+        [
+          -61.348,
+          -26.735
+        ],
+        [
+          -61.5,
+          -27.5
+        ],
+        [
+          -61.348,
+          -28.265
+        ],
+        [
+          -60.914,
+          -28.914
+        ],
+        [
+          -60.265,
+          -29.348
+        ],
+        [
+          -59.5,
+          -29.5
+        ],
+        [
+          -58.735,
+          -29.348
+        ],
+        [
+          -58.086,
+          -28.914
+        ],
+        [
+          -57.652,
+          -28.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #10 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-057-ovhd-oculus-11",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -11.0,
+          -27.5
+        ],
+        [
+          -11.152,
+          -26.735
+        ],
+        [
+          -11.586,
+          -26.086
+        ],
+        [
+          -12.235,
+          -25.652
+        ],
+        [
+          -13.0,
+          -25.5
+        ],
+        [
+          -13.765,
+          -25.652
+        ],
+        [
+          -14.414,
+          -26.086
+        ],
+        [
+          -14.848,
+          -26.735
+        ],
+        [
+          -15.0,
+          -27.5
+        ],
+        [
+          -14.848,
+          -28.265
+        ],
+        [
+          -14.414,
+          -28.914
+        ],
+        [
+          -13.765,
+          -29.348
+        ],
+        [
+          -13.0,
+          -29.5
+        ],
+        [
+          -12.235,
+          -29.348
+        ],
+        [
+          -11.586,
+          -28.914
+        ],
+        [
+          -11.152,
+          -28.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #11 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-058-ovhd-oculus-12",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          5.5,
+          -27.5
+        ],
+        [
+          5.348,
+          -26.735
+        ],
+        [
+          4.914,
+          -26.086
+        ],
+        [
+          4.265,
+          -25.652
+        ],
+        [
+          3.5,
+          -25.5
+        ],
+        [
+          2.735,
+          -25.652
+        ],
+        [
+          2.086,
+          -26.086
+        ],
+        [
+          1.652,
+          -26.735
+        ],
+        [
+          1.5,
+          -27.5
+        ],
+        [
+          1.652,
+          -28.265
+        ],
+        [
+          2.086,
+          -28.914
+        ],
+        [
+          2.735,
+          -29.348
+        ],
+        [
+          3.5,
+          -29.5
+        ],
+        [
+          4.265,
+          -29.348
+        ],
+        [
+          4.914,
+          -28.914
+        ],
+        [
+          5.348,
+          -28.265
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #12 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-059-ovhd-oculus-13",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -7.5,
+          6.0
+        ],
+        [
+          -7.652,
+          6.765
+        ],
+        [
+          -8.086,
+          7.414
+        ],
+        [
+          -8.735,
+          7.848
+        ],
+        [
+          -9.5,
+          8.0
+        ],
+        [
+          -10.265,
+          7.848
+        ],
+        [
+          -10.914,
+          7.414
+        ],
+        [
+          -11.348,
+          6.765
+        ],
+        [
+          -11.5,
+          6.0
+        ],
+        [
+          -11.348,
+          5.235
+        ],
+        [
+          -10.914,
+          4.586
+        ],
+        [
+          -10.265,
+          4.152
+        ],
+        [
+          -9.5,
+          4.0
+        ],
+        [
+          -8.735,
+          4.152
+        ],
+        [
+          -8.086,
+          4.586
+        ],
+        [
+          -7.652,
+          5.235
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #13 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-060-ovhd-oculus-14",
+      "detail_id": "PLAN/A10",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          6.5,
+          6.0
+        ],
+        [
+          6.348,
+          6.765
+        ],
+        [
+          5.914,
+          7.414
+        ],
+        [
+          5.265,
+          7.848
+        ],
+        [
+          4.5,
+          8.0
+        ],
+        [
+          3.735,
+          7.848
+        ],
+        [
+          3.086,
+          7.414
+        ],
+        [
+          2.652,
+          6.765
+        ],
+        [
+          2.5,
+          6.0
+        ],
+        [
+          2.652,
+          5.235
+        ],
+        [
+          3.086,
+          4.586
+        ],
+        [
+          3.735,
+          4.152
+        ],
+        [
+          4.5,
+          4.0
+        ],
+        [
+          5.265,
+          4.152
+        ],
+        [
+          5.914,
+          4.586
+        ],
+        [
+          6.348,
+          5.235
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Overhead Conical Skylight Oculus #14 (R=2.00')",
+      "label": null
+    },
+    {
+      "id": "a10-061-wp3",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3",
+      "label": "WP3"
+    },
+    {
+      "id": "a10-062-wp3a",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          1.612,
+          3.386
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP3A",
+      "label": "WP3A"
+    },
+    {
+      "id": "a10-063-wp4",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -89.042,
+          13.812
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP4",
+      "label": "WP4"
+    },
+    {
+      "id": "a10-064-wp5",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -63.583,
+          59.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP5",
+      "label": "WP5"
+    },
+    {
+      "id": "a10-065-wp6",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          -14.75,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP6",
+      "label": "WP6"
+    },
+    {
+      "id": "a10-066-wp8",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          42.583,
+          89.417
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP8",
+      "label": "WP8"
+    },
+    {
+      "id": "a10-067-wp1",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          62.417,
+          -61.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP1",
+      "label": "WP1"
+    },
+    {
+      "id": "a10-068-wp2",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          2.833,
+          -5.25
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP2",
+      "label": "WP2"
+    },
+    {
+      "id": "a10-069-wp10",
+      "detail_id": "PLAN/A10",
+      "kind": "working_point",
+      "points_ft": [
+        [
+          96.333,
+          74.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-WP",
+      "notes": "Working Point WP10",
+      "label": "WP10"
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-A10-RCP-001",
+      "sheet_id": "10-a10",
+      "detail_id": "PLAN/A10",
+      "category": "elevation",
+      "subject": "Level 3 Fan Room Flat Plaster Ceiling Datum",
+      "raw_ink_text": "CEILING ELEV. +139'-10\" (+11'-4\" above Level 3 Floor)",
+      "nominal_value": 139.8333,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": null,
+      "model_binding": "AaltoGeometry.Z_FAN_CEIL_FT",
+      "cross_refs": [
+        "17-a17",
+        "18-a18:4/A18"
+      ]
+    },
+    {
+      "fact_id": "F-A10-DET12-001",
+      "sheet_id": "10-a10",
+      "detail_id": "PLAN/A10",
+      "category": "radius",
+      "subject": "Control Desk Slatted Wood Drum Outer Radius Centered on WP #3",
+      "raw_ink_text": "RADIUS TO WP #3 = 22'-0\" (per Det. 12 callout)",
+      "nominal_value": 22.0,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 74.07,
+      "measured_ft": 21.9988,
+      "residual_in": -0.014,
+      "verification": "cross_checked",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "AaltoGeometry.R_GALLERY_RAIL",
+      "cross_refs": [
+        "10-a10:12_19/A10",
+        "10-a10:10_18/A10"
+      ]
+    },
+    {
+      "fact_id": "F-A10-DET12-002",
+      "sheet_id": "10-a10",
+      "detail_id": "12_19/A10",
+      "category": "dimension",
+      "subject": "Enlarged Transition Callout Radius Verification",
+      "raw_ink_text": "RADIUS TO WP #3 = 22'-0\" / RADIAL TRANSITION TO PARALLEL SLATS",
+      "nominal_value": 22.0,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": null,
+      "cross_refs": [
+        "10-a10:PLAN/A10"
+      ]
+    },
+    {
+      "fact_id": "F-A10-DET4-001",
+      "sheet_id": "10-a10",
+      "detail_id": "4/A10",
+      "category": "dimension",
+      "subject": "Slatted Wood Drum Radial Overhang Width",
+      "raw_ink_text": "4'-1\" OVERHANG AT ENTRY AND STAIR CORNERS",
+      "nominal_value": 4.0833,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "roof_and_skylights",
+      "cross_refs": [
+        "10-a10:12_19/A10"
+      ]
+    },
+    {
+      "fact_id": "F-A10-RCP-002",
+      "sheet_id": "10-a10",
+      "detail_id": "PLAN/A10",
+      "category": "dimension",
+      "subject": "Daylight Scoop Ceiling Opening Radial Width (R=28'-10\" to R=41'-2\")",
+      "raw_ink_text": "12'-4\" SKYLIGHT OPENING AT CEILING PLANE",
+      "nominal_value": 12.3333,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 41.53,
+      "measured_ft": 12.3344,
+      "residual_in": 0.013,
+      "verification": "cross_checked",
+      "fabrica_material_id": null,
+      "model_binding": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
+      "cross_refs": [
+        "18-a18:4/A18",
+        "07-a7:PLAN/A7"
+      ]
+    },
+    {
+      "fact_id": "F-A10-DET18-001",
+      "sheet_id": "10-a10",
+      "detail_id": "10_18/A10",
+      "category": "cross_reference",
+      "subject": "Slatted Drum Sweep Through East Glazed Wall Into Circ. Librarian #322",
+      "raw_ink_text": "CURVED WOOD SLAT CEILING SCREEN EXTENDS PAST BAY 0 & DOOR #322 INTO CIRC. LIBRARIAN (DET. 18)",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "roof_and_skylights",
+      "cross_refs": [
+        "05-a5:PLAN/A5",
+        "21-a21"
+      ]
+    },
+    {
+      "fact_id": "F-A10-NOTES-001",
+      "sheet_id": "10-a10",
+      "detail_id": "NOTES/A10",
+      "category": "material_layer",
+      "subject": "Ceiling Screen Framing & Pre-Finished Slats Material Spec",
+      "raw_ink_text": "PINE FRAMES AND DOUGLAS FIR / HEMLOCK WOOD SLATS TO BE NATURAL PRE-FINISHED",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "timber_douglas_fir",
+      "model_binding": "roof_and_skylights",
+      "cross_refs": [
+        "10-a10:14_5/A10",
+        "10-a10:15_6/A10"
+      ]
+    }
+  ],
+  "notes": "Level 3 Reflected Ceiling Plan & Details (10-a10) anchoring R=22'-0\" WP #3 wood drum center, 4'-1\" overhang, East glass pass-through, and all Ceiling Screen details 2-20."
+}

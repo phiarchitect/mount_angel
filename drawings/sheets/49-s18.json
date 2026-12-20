@@ -1,0 +1,1351 @@
+{
+  "sheet_id": "49-s18",
+  "drawing_file": "49-s18_gm-1140x700.jpg",
+  "width_px": 1140,
+  "height_px": 700,
+  "series": "S-Series",
+  "batch": 4,
+  "title_block": "SITE STRUCTURES",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "A1/S18",
+      "callout_number": "A1/S18",
+      "title": "South Entry Canopy Foundation Plan (Grade Beams 1, 2 & 3)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        52,
+        0,
+        284,
+        238
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "calibrated",
+      "origin_px": [
+        116.0,
+        159.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 0.0,
+        "subject": "U-Shaped Canopy Concrete Grade Beams 1-3 Tieing 5\"\u00d8 Pipe Columns to Building"
+      },
+      "parent_refs": [
+        "33-s2:PLAN/S2",
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          0.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": {
+          "mode": "z",
+          "pos_m": 1.6,
+          "flip": false
+        },
+        "placement_note": "South Entry Canopy Grade Beams 1-3 Foundation Plan below Marquee"
+      }
+    },
+    {
+      "detail_id": "B1/S18",
+      "callout_number": "B1/S18",
+      "title": "South Entry Canopy Steel Framing Plan (17'-0\" x 16'-6\" 2x2 Pipe Col Grid)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        286,
+        0,
+        496,
+        238
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "calibrated",
+      "origin_px": [
+        309.0,
+        159.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "elevation_ft": 10.8333,
+        "subject": "Exact 2x2 Grid of 5\"\u00d8 Pipe Columns @ 17'-0\" E-W x 16'-6\" N-S, Twin 8C18.75 & 8C8.5 Joists"
+      },
+      "parent_refs": [
+        "28-a27:CANOPY_RCP/A27",
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          10.9833
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\""
+      }
+    },
+    {
+      "detail_id": "A2/S18",
+      "callout_number": "A2/S18",
+      "title": "Entry Canopy Grade Beam 1 Elevation",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        52,
+        240,
+        284,
+        358
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "calibrated",
+      "origin_px": [
+        116.0,
+        282.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Grade Beam 1 Elevation Carrying Pair of 5\"\u00d8 Front Pipe Columns"
+      },
+      "parent_refs": [
+        "A1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          1.3333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry Canopy Grade Beam 1 Elevation along South Column Line"
+      }
+    },
+    {
+      "detail_id": "B2/S18",
+      "callout_number": "B2/S18",
+      "title": "Entry Canopy Grade Beam 2 Elevation (Sim. Grade Beam 3 Opp. Hand)",
+      "view_type": "detail_elevation",
+      "bbox_px": [
+        286,
+        240,
+        496,
+        358
+      ],
+      "scale_label": "1/4\" = 1'-0\"",
+      "scale_ratio": 48.0,
+      "px_per_ft_x": 6.75,
+      "px_per_ft_y": 6.75,
+      "scale_source": "calibrated",
+      "origin_px": [
+        310.0,
+        282.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Grade Beams 2 & 3 Cantilevered From Main Building Foundation Wall"
+      },
+      "parent_refs": [
+        "A1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -51.66666666666666,
+          1.3333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "South Entry Canopy Grade Beam 2 Elevation B2/S18"
+      }
+    },
+    {
+      "detail_id": "A5/S18",
+      "callout_number": "A5/S18",
+      "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Top (Twin 8C18.75 Girder Seat)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        52,
+        360,
+        212,
+        474
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        115.0,
+        412.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Twin 8C18.75 Channels Welded to 1\"x8\"x9\" Cap Plate atop 5\"\u00d8 X-Stg Pipe Col"
+      },
+      "parent_refs": [
+        "B1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          10.8333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Top Cap & Twin 8C18.75 Girder Seat"
+      }
+    },
+    {
+      "detail_id": "A6/S18",
+      "callout_number": "A6/S18",
+      "title": "8C8.5 Joist to Twin 8C18.75 Girder Web Connection",
+      "view_type": "detail_section",
+      "bbox_px": [
+        214,
+        360,
+        366,
+        474
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        278.0,
+        412.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Twin 8C18.75 Channels Bolted & Welded to Transverse 8C8.5 Roof Joists"
+      },
+      "parent_refs": [
+        "B1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -16.7,
+          -59.3667,
+          10.8333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "8C8.5 Joist to Twin 8C18.75 Girder Connection A6/S18"
+      }
+    },
+    {
+      "detail_id": "A7/S18",
+      "callout_number": "A7/S18",
+      "title": "8C8.5 Joist to 10C15.3 Perimeter Fascia Channel Detail",
+      "view_type": "detail_section",
+      "bbox_px": [
+        368,
+        360,
+        496,
+        474
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        454.0,
+        412.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "10C15.3 Canopy Perimeter Fascia Channel Welded to 8C8.5 Joists"
+      },
+      "parent_refs": [
+        "B1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          10.8333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "8C8.5 Joist to 10C15.3 Perimeter Fascia Channel A7/S18"
+      }
+    },
+    {
+      "detail_id": "A8/S18",
+      "callout_number": "A8/S18",
+      "title": "Canopy 5\"\u00d8 Pipe Column Detail @ Concrete Base",
+      "view_type": "detail_section",
+      "bbox_px": [
+        52,
+        476,
+        212,
+        608
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        116.0,
+        524.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "5\"\u00d8 X-Stg Pipe Col on 1\"x12\"x12\" Base Plate & 3/4\"\u00d8 Anchor Bolts"
+      },
+      "parent_refs": [
+        "A1/S18",
+        "A2/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -17.5,
+          -68.16666666666666,
+          1.3333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Base Plate on Concrete Grade Beam"
+      }
+    },
+    {
+      "detail_id": "A9/S18",
+      "callout_number": "A9/S18",
+      "title": "Canopy Fascia Corner Detail - Plan (10C15.3 Miter Weld)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        214,
+        476,
+        366,
+        608
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        306.0,
+        540.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "Mitered Full-Penetration Flange Weld at Canopy 10C15.3 Fascia Corner"
+      },
+      "parent_refs": [
+        "B1/S18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -0.5,
+          -68.16666666666666,
+          10.9333
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Canopy SE Fascia Corner Miter Plan A9/S18 (10C15.3)"
+      }
+    },
+    {
+      "detail_id": "B_TYPE1/S18",
+      "callout_number": "TYPE I",
+      "title": "Site Cantilever Retaining Wall - Type I Section (H = 4'-0\" to 16'-0\")",
+      "view_type": "detail_section",
+      "bbox_px": [
+        498,
+        0,
+        676,
+        286
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Tapered Cantilever Stem, Heel Keyway, Gravel Filter & Impermeable Cap"
+      },
+      "parent_refs": [
+        "02-a2:RET_WALL_SECT/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "B_TYPE2/S18",
+      "callout_number": "TYPE II",
+      "title": "Site Cantilever Retaining Wall - Type II Section",
+      "view_type": "detail_section",
+      "bbox_px": [
+        678,
+        0,
+        822,
+        286
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Centered 8\" Stem Retaining Wall with Drained Crushed Filter Pocket"
+      },
+      "parent_refs": [
+        "02-a2:RET_WALL_SECT/A2"
+      ],
+      "status": "segmented"
+    },
+    {
+      "detail_id": "B_SCHED/S18",
+      "callout_number": "B/S18",
+      "title": "Site Retaining Wall Schedule & Weephole / Drain Tile Spec",
+      "view_type": "schedule",
+      "bbox_px": [
+        498,
+        288,
+        822,
+        488
+      ],
+      "scale_label": "N.T.S.",
+      "scale_ratio": null,
+      "px_per_ft_x": null,
+      "px_per_ft_y": null,
+      "scale_source": "nts",
+      "origin_px": null,
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "sheet",
+        "subject": "Schedule Footing Widths B=3'-6\"..8'-0\", Keys & Rebar #4-#8 Bars"
+      },
+      "parent_refs": [
+        "B_TYPE1/S18",
+        "B_TYPE2/S18"
+      ],
+      "status": "segmented"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "V-S18-A1-GB1",
+      "detail_id": "A1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.5926,
+          -0.7407
+        ],
+        [
+          17.7778,
+          -0.7407
+        ],
+        [
+          17.7778,
+          0.4444
+        ],
+        [
+          -0.5926,
+          0.4444
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_GB1",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Canopy South Grade Beam 1 linking outer pipe columns"
+    },
+    {
+      "id": "V-S18-A1-GB2",
+      "detail_id": "A1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.5926,
+          -0.7407
+        ],
+        [
+          0.5926,
+          -0.7407
+        ],
+        [
+          0.5926,
+          20.2963
+        ],
+        [
+          -0.5926,
+          20.2963
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_GB2",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "West Canopy Grade Beam 2 to main foundation wall"
+    },
+    {
+      "id": "V-S18-A1-GB3",
+      "detail_id": "A1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          16.5926,
+          -0.7407
+        ],
+        [
+          17.7778,
+          -0.7407
+        ],
+        [
+          17.7778,
+          20.2963
+        ],
+        [
+          16.5926,
+          20.2963
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_GB3",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "East Canopy Grade Beam 3 to main foundation wall"
+    },
+    {
+      "id": "V-S18-CANOPY-GRID",
+      "detail_id": "B1/S18",
+      "kind": "structural_girder_polyline",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          17.0,
+          0.0
+        ],
+        [
+          17.0,
+          16.5
+        ],
+        [
+          0.0,
+          16.5
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "material_id": "CANOPY_COL_GRID",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 pipe column center-to-center framing grid"
+    },
+    {
+      "id": "V-S18-B1-FASCIA",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.7407,
+          -2.2222
+        ],
+        [
+          23.5556,
+          -2.2222
+        ],
+        [
+          23.5556,
+          20.2963
+        ],
+        [
+          0.7407,
+          20.2963
+        ]
+      ],
+      "closed": true,
+      "material_id": "CANOPY_10C15_3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "10C15.3 outer canopy perimeter fascia channel outline"
+    },
+    {
+      "id": "V-S18-A2-GB1",
+      "detail_id": "A2/S18",
+      "kind": "assembly_zone",
+      "points_ft": [
+        [
+          -0.2963,
+          -2.6667
+        ],
+        [
+          17.7778,
+          -2.6667
+        ],
+        [
+          17.7778,
+          0.0
+        ],
+        [
+          -0.2963,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_GB1_ELEV",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Grade Beam 1 concrete section elevation"
+    },
+    {
+      "id": "V-S18-A2-COL1",
+      "detail_id": "A2/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.1481,
+          0.0
+        ],
+        [
+          0.4444,
+          0.0
+        ],
+        [
+          0.4444,
+          3.5556
+        ],
+        [
+          -0.1481,
+          3.5556
+        ]
+      ],
+      "closed": true,
+      "material_id": "PIPE_COL_W",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "West 5\"\u00d8 pipe column anchor stub"
+    },
+    {
+      "id": "V-S18-A2-COL2",
+      "detail_id": "A2/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          16.8889,
+          0.0
+        ],
+        [
+          17.4815,
+          0.0
+        ],
+        [
+          17.4815,
+          3.5556
+        ],
+        [
+          16.8889,
+          3.5556
+        ]
+      ],
+      "closed": true,
+      "material_id": "PIPE_COL_E",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "East 5\"\u00d8 pipe column anchor stub"
+    },
+    {
+      "id": "V-S18-B2-GB2",
+      "detail_id": "B2/S18",
+      "kind": "assembly_zone",
+      "points_ft": [
+        [
+          -0.8889,
+          -2.6667
+        ],
+        [
+          22.8148,
+          -2.6667
+        ],
+        [
+          22.8148,
+          0.0
+        ],
+        [
+          -0.8889,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_GB2_ELEV",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Grade Beam 2 concrete elevation tying to main wall"
+    },
+    {
+      "id": "V-S18-B2-COL",
+      "detail_id": "B2/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.2963,
+          0.0
+        ],
+        [
+          0.2963,
+          0.0
+        ],
+        [
+          0.2963,
+          3.5556
+        ],
+        [
+          -0.2963,
+          3.5556
+        ]
+      ],
+      "closed": true,
+      "material_id": "PIPE_COL_S",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Outer 5\"\u00d8 pipe column elevation"
+    },
+    {
+      "id": "V-S18-A5-CHAN1",
+      "detail_id": "A5/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.2963,
+          -0.2963
+        ],
+        [
+          -0.0988,
+          -0.2963
+        ],
+        [
+          -0.0988,
+          0.4938
+        ],
+        [
+          -0.2963,
+          0.4938
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C18_L",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C18.75 twin girder channel (north web)"
+    },
+    {
+      "id": "V-S18-A5-CHAN2",
+      "detail_id": "A5/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.1235,
+          -0.2963
+        ],
+        [
+          0.321,
+          -0.2963
+        ],
+        [
+          0.321,
+          0.4938
+        ],
+        [
+          0.1235,
+          0.4938
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C18_R",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C18.75 twin girder channel (south web)"
+    },
+    {
+      "id": "V-S18-A5-PIPE",
+      "detail_id": "A5/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.1481,
+          -0.7901
+        ],
+        [
+          0.1481,
+          -0.7901
+        ],
+        [
+          0.1481,
+          -0.2963
+        ],
+        [
+          -0.1481,
+          -0.2963
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_5PIPE",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\"\u00d8 extra-strong steel pipe column shaft"
+    },
+    {
+      "id": "V-S18-A6-JOIST",
+      "detail_id": "A6/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.0864,
+          -0.3457
+        ],
+        [
+          1.0864,
+          -0.3457
+        ],
+        [
+          1.0864,
+          0.4938
+        ],
+        [
+          -1.0864,
+          0.4938
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C85",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Continuous 8C8.5 canopy roof joist crossing twin 8C18.75"
+    },
+    {
+      "id": "V-S18-A6-G1",
+      "detail_id": "A6/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.5926,
+          -0.3457
+        ],
+        [
+          -0.0494,
+          -0.3457
+        ],
+        [
+          -0.0494,
+          0.4938
+        ],
+        [
+          -0.5926,
+          0.4938
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C18_1",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C18.75 left web pocket"
+    },
+    {
+      "id": "V-S18-A6-G2",
+      "detail_id": "A6/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.1975,
+          -0.3457
+        ],
+        [
+          0.7407,
+          -0.3457
+        ],
+        [
+          0.7407,
+          0.4938
+        ],
+        [
+          0.1975,
+          0.4938
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C18_2",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C18.75 right web pocket"
+    },
+    {
+      "id": "V-S18-A7-JOIST",
+      "detail_id": "A7/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.8272,
+          -0.2963
+        ],
+        [
+          0.0494,
+          -0.2963
+        ],
+        [
+          0.0494,
+          0.4444
+        ],
+        [
+          -1.8272,
+          0.4444
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_8C_JOIST",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 joist framing into 10C15.3 fascia"
+    },
+    {
+      "id": "V-S18-A7-FASCIA",
+      "detail_id": "A7/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.0494,
+          -0.3951
+        ],
+        [
+          0.3457,
+          -0.3951
+        ],
+        [
+          0.3457,
+          0.5926
+        ],
+        [
+          0.0494,
+          0.5926
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_10C153",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "10C15.3 perimeter canopy fascia channel section"
+    },
+    {
+      "id": "V-S18-A8-PIPE",
+      "detail_id": "A8/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.2469,
+          -0.0494
+        ],
+        [
+          0.1481,
+          -0.0494
+        ],
+        [
+          0.1481,
+          0.6914
+        ],
+        [
+          -0.2469,
+          0.6914
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_5PIPE_BASE",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\"\u00d8 pipe column welded to 1\" base plate"
+    },
+    {
+      "id": "V-S18-A8-PLATE",
+      "detail_id": "A8/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.4938,
+          -0.1975
+        ],
+        [
+          0.4444,
+          -0.1975
+        ],
+        [
+          0.4444,
+          -0.0494
+        ],
+        [
+          -0.4938,
+          -0.0494
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_BASEPLATE",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "1\"x12\"x12\" steel baseplate on concrete curb"
+    },
+    {
+      "id": "V-S18-A8-CONC",
+      "detail_id": "A8/S18",
+      "kind": "assembly_zone",
+      "points_ft": [
+        [
+          -0.7901,
+          -0.8395
+        ],
+        [
+          0.7407,
+          -0.8395
+        ],
+        [
+          0.7407,
+          -0.1975
+        ],
+        [
+          -0.7901,
+          -0.1975
+        ]
+      ],
+      "closed": true,
+      "material_id": "CONC_PIER",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Concrete grade beam pier & anchor bolt zone"
+    },
+    {
+      "id": "V-S18-A9-CORNER",
+      "detail_id": "A9/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.9877,
+          0.1481
+        ],
+        [
+          -0.1975,
+          0.1481
+        ],
+        [
+          -0.1975,
+          0.9383
+        ],
+        [
+          0.0,
+          0.9383
+        ],
+        [
+          0.0,
+          -0.0494
+        ],
+        [
+          -0.9877,
+          -0.0494
+        ]
+      ],
+      "closed": true,
+      "material_id": "STEEL_10C153_MITER",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Mitered L-corner of 10C15.3 fascia channels"
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-S18-CANOPY-001",
+      "sheet_id": "49-s18",
+      "detail_id": "B1/S18",
+      "category": "dimension",
+      "subject": "South Entry Canopy Structural Steel Column Grid Width E-W",
+      "raw_ink_text": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 PIPE COLUMN GRID (vs. 3 front cols in envelope_and_south_wing.py)",
+      "nominal_value": 17.0,
+      "unit": "ft",
+      "measure_axis": "x",
+      "measured_px": 114.75,
+      "measured_ft": 17.0,
+      "residual_in": 0.0,
+      "verification": "cross_checked",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "28-a27:CANOPY_RCP/A27"
+      ]
+    },
+    {
+      "fact_id": "F-S18-CANOPY-002",
+      "sheet_id": "49-s18",
+      "detail_id": "B1/S18",
+      "category": "dimension",
+      "subject": "South Entry Canopy Structural Steel Grid Depth N-S",
+      "raw_ink_text": "16'-6\" N-S SPAN BETWEEN LOBBY WALL LINE & FRONT 5\" PIPE COLUMNS",
+      "nominal_value": 16.5,
+      "unit": "ft",
+      "measure_axis": "y",
+      "measured_px": 111.4,
+      "measured_ft": 16.5037,
+      "residual_in": 0.044,
+      "verification": "cross_checked",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "28-a27:CANOPY_RCP/A27"
+      ]
+    },
+    {
+      "fact_id": "F-S18-A1-001",
+      "sheet_id": "49-s18",
+      "detail_id": "A1/S18",
+      "category": "structural_member",
+      "subject": "Entry Canopy Concrete Grade Beams 1, 2 & 3 Layout",
+      "raw_ink_text": "A1/S18: U-SHAPED GRADE BEAMS 1-3 CONNECTING 4 x 5\"\u00d8 PIPE COLS TO FOUNDATION WALL",
+      "nominal_value": 4,
+      "unit": "columns",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "A2/S18",
+        "B2/S18"
+      ]
+    },
+    {
+      "fact_id": "F-S18-A5-001",
+      "sheet_id": "49-s18",
+      "detail_id": "A5/S18",
+      "category": "structural_member",
+      "subject": "Canopy Column Top Twin 8C18.75 Girder Connection (A5/S18)",
+      "raw_ink_text": "A5/S18: TWIN 8C18.75 GIRDERS ON 1\"x8\"x9\" CAP PLATE ATOP 5\"\u00d8 X-STG PIPE COL",
+      "nominal_value": 5.0,
+      "unit": "in",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "28-a27:CANOPY_SILL_COL/A27"
+      ]
+    },
+    {
+      "fact_id": "F-S18-A6-001",
+      "sheet_id": "49-s18",
+      "detail_id": "A6/S18",
+      "category": "structural_member",
+      "subject": "Canopy 8C8.5 Roof Joists @ 2'-9\" O.C. Framed Across Twin 8C18.75",
+      "raw_ink_text": "A6/S18: 8C8.5 @ 2'-9\" O.C. CONTINUOUS OVER/BETWEEN TWIN 8C18.75 GIRDERS",
+      "nominal_value": 2.75,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "B1/S18"
+      ]
+    },
+    {
+      "fact_id": "F-S18-A7-001",
+      "sheet_id": "49-s18",
+      "detail_id": "A7/S18",
+      "category": "structural_member",
+      "subject": "Canopy 10C15.3 Perimeter Fascia Channel Welded to 8C8.5",
+      "raw_ink_text": "A7/S18 & A9/S18: 10C15.3 PERIMETER FASCIA CHANNEL WITH MITERED FLANGE CORNERS",
+      "nominal_value": 10.0,
+      "unit": "in",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "A9/S18"
+      ]
+    },
+    {
+      "fact_id": "F-S18-A8-001",
+      "sheet_id": "49-s18",
+      "detail_id": "A8/S18",
+      "category": "structural_member",
+      "subject": "Canopy 5\"\u00d8 Pipe Column Base Plate & Anchor Bolts",
+      "raw_ink_text": "A8/S18: 5\"\u00d8 X-STG PIPE COL ON 1\"x12\"x12\" BASE PLATE & 4-3/4\"\u00d8 ANCHOR BOLTS",
+      "nominal_value": 1.0,
+      "unit": "in",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "steel_a36",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "A2/S18"
+      ]
+    },
+    {
+      "fact_id": "F-S18-RET-001",
+      "sheet_id": "49-s18",
+      "detail_id": "B_SCHED/S18",
+      "category": "schedule_entry",
+      "subject": "Site Retaining Wall Type I & II Reinforcing Schedule (4'-0\" to 16'-0\")",
+      "raw_ink_text": "RETAINING WALL SCHEDULE: MAX HEIGHTS 4'-0\" TO 16'-0\", FOOTING WIDTHS B=3'-6\" TO 8'-0\", KEYWAYS & #4-#8 BARS",
+      "nominal_value": 16.0,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": null,
+      "cross_refs": [
+        "02-a2:RET_WALL_SECT/A2"
+      ]
+    },
+    {
+      "fact_id": "F-S18-DRAIN-001",
+      "sheet_id": "49-s18",
+      "detail_id": "B_TYPE1/S18",
+      "category": "material_layer",
+      "subject": "Site Retaining Wall Backfill Drainage & Weephole Spec",
+      "raw_ink_text": "FILTERED BACKFILL GRAVEL + IMPERMEABLE CAP + 4\" DIA. WEEP HOLES & CONTINUOUS PERFORATED DRAIN TILE",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "stone_oregon_basalt",
+      "model_binding": null,
+      "cross_refs": [
+        "02-a2:1/A2"
+      ]
+    }
+  ],
+  "notes": "Site Structures (49-s18) atomized into 12 callouts (A1, B1, A2, B2, A5-A9, B_TYPE1, B_TYPE2, B_SCHED) with canopy concrete & steel vectors across all 9 scaled structural details."
+}

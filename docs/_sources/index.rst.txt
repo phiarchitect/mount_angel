@@ -25,6 +25,8 @@ Mount Angel Abbey Library
 
    <div class="ma-cta-bar">
      <a class="ma-btn-primary" href="library-3d.html">&#9670; Launch Interactive 3D Model</a>
+     <a class="ma-btn-secondary" href="scriptorium-viewer.html">2D Scriptorium Workbench &rarr;</a>
+     <a class="ma-btn-secondary" href="scriptorium-3d.html">3D Artifact Space &rarr;</a>
      <a class="ma-btn-secondary" href="gallery/drawing-compare.html">Drawings &amp; Cycles Sections &rarr;</a>
      <a class="ma-btn-secondary" href="gallery/photo-compare.html">Photo vs. Model (Cycles) &rarr;</a>
      <a class="ma-btn-secondary" href="https://www.youtube.com/playlist?list=PLayuoVMxHBKg" target="_blank" rel="noopener">&#9654; Watch 6-Film Series (YouTube)</a>

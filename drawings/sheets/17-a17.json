@@ -1,0 +1,1839 @@
+{
+  "sheet_id": "17-a17",
+  "drawing_file": "17-a17_gm-1148x700.jpg",
+  "width_px": 1148,
+  "height_px": 700,
+  "series": "A-Series",
+  "batch": 3,
+  "title_block": "TYPICAL WALL SECTIONS",
+  "px_per_paper_in": 27.0,
+  "details": [
+    {
+      "detail_id": "1/A17",
+      "callout_number": "1",
+      "title": "Section \u2014 North Wall @ Reading Rooms (Full Height Footing to Parapet)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        780,
+        0,
+        1068,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.78,
+      "px_per_ft_y": 13.78,
+      "scale_source": "calibrated",
+      "origin_px": [
+        955.0,
+        285.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "radial_section",
+        "origin_wp": "North Exterior Wall @ L3 Floor Line",
+        "datum_el_ft": 128.5
+      },
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "12-a12:NORTH/A12",
+        "48-s17"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -39.2066,
+          74.3504,
+          0.0
+        ],
+        "u_axis": [
+          -0.472146,
+          0.881521,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 118.17,
+          "flip": false
+        },
+        "placement_note": "3-Story North Wall Section 1/A17 on Bay B-C centerline"
+      }
+    },
+    {
+      "detail_id": "PILASTER/A17",
+      "callout_number": "DET",
+      "title": "Exterior Pilaster Plan Detail (Flared Concrete & Brick Envelope)",
+      "view_type": "detail_plan",
+      "bbox_px": [
+        876,
+        574,
+        1030,
+        672
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        920.0,
+        622.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XY",
+        "subject": "Stepped Brick Veneer, Air Space & Board-Formed Concrete Wall"
+      },
+      "parent_refs": [
+        "1/A17"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -89.0417,
+          13.8125,
+          4.5
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "section_cut": null,
+        "placement_note": "Flared Brick & Concrete Exterior Pilaster Plan Detail @ West Prow"
+      }
+    },
+    {
+      "detail_id": "2/A17",
+      "callout_number": "2",
+      "title": "Section \u2014 East Wall (Periodical Lounge, Seminar & Stairs)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        562,
+        0,
+        778,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.78,
+      "px_per_ft_y": 13.78,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        698.0,
+        285.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "subject": "East Facade Three-Level Exterior Wall & Roof Parapet"
+      },
+      "parent_refs": [
+        "11-a11:EAST/A11"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          52.1667,
+          12.0,
+          0.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "y",
+          "pos_m": 3.658,
+          "flip": false
+        },
+        "placement_note": "East Wall Section 2/A17 @ Periodical Lounge & Seminar"
+      }
+    },
+    {
+      "detail_id": "3/A17",
+      "callout_number": "3",
+      "title": "Section \u2014 North & West Walls (Receiving, Bindery & Carrels)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        328,
+        0,
+        560,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.78,
+      "px_per_ft_y": 13.78,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        492.0,
+        285.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "YZ",
+        "subject": "West Wing Grade Wall, Clerestory Windows & Parapet"
+      },
+      "parent_refs": [
+        "11-a11:WEST/A11",
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -108.0,
+          0.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -32.918,
+          "flip": false
+        },
+        "placement_note": "West Wing North Wall Section 3/A17 (Receiving/Bindery/Reproduction)"
+      }
+    },
+    {
+      "detail_id": "4/A17",
+      "callout_number": "4",
+      "title": "Section \u2014 South & West Walls (Librarian & Executive Offices)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        60,
+        0,
+        324,
+        344
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.78,
+      "px_per_ft_y": 13.78,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        232.0,
+        265.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "YZ",
+        "elevation_ft": 1.3333,
+        "subject": "South Entrance Wing Parapet Coping (EL. +143'-6\") & Crawl Foundation"
+      },
+      "parent_refs": [
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -72.0,
+          -51.6667,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -21.946,
+          "flip": false
+        },
+        "placement_note": "South Office Wall Section 4/A17 along Grid 2"
+      }
+    },
+    {
+      "detail_id": "5/A17",
+      "callout_number": "5",
+      "title": "Section \u2014 Rare Book & Meeting Room (Auditorium East/South Wall)",
+      "view_type": "detail_section",
+      "bbox_px": [
+        60,
+        348,
+        324,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 13.78,
+      "px_per_ft_y": 13.78,
+      "scale_source": "predicted_from_sheet_dpi",
+      "origin_px": [
+        180.0,
+        683.4
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "XZ",
+        "elevation_ft": 1.3333,
+        "subject": "Auditorium 21WF68 Clerestory Roof Step & Parapet (EL. +147'-9 3/8\")"
+      },
+      "parent_refs": [
+        "13-a13:SEC_BB/A13",
+        "36-s5:PLAN/S5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.0,
+          -61.0,
+          0.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": 12.802,
+          "flip": false
+        },
+        "placement_note": "Rare Book / Meeting Room Wall Section 5/A17 along Grid 1"
+      }
+    }
+  ],
+  "primitives": [
+    {
+      "id": "a17d1-001-dat-l1",
+      "detail_id": "1/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.5,
+          -28.5
+        ],
+        [
+          3.5,
+          -28.5
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A17 L1",
+      "label": null
+    },
+    {
+      "id": "a17d1-002-dat-l2",
+      "detail_id": "1/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.5,
+          -14.0
+        ],
+        [
+          3.5,
+          -14.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A17 L2",
+      "label": null
+    },
+    {
+      "id": "a17d1-003-dat-l3",
+      "detail_id": "1/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.5,
+          0.0
+        ],
+        [
+          3.5,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A17 L3",
+      "label": null
+    },
+    {
+      "id": "a17d1-004-dat-ceil",
+      "detail_id": "1/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.5,
+          11.333
+        ],
+        [
+          3.5,
+          11.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A17 Ceil",
+      "label": null
+    },
+    {
+      "id": "a17d1-005-dat-npara",
+      "detail_id": "1/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.5,
+          17.95
+        ],
+        [
+          3.5,
+          17.95
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A17 NPara",
+      "label": null
+    },
+    {
+      "id": "a17d1-006-footing",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.5,
+          -31.0
+        ],
+        [
+          -0.8,
+          -31.0
+        ],
+        [
+          -0.8,
+          -29.2
+        ],
+        [
+          -4.5,
+          -29.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 22.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "North Wall Concrete Spread Footing",
+      "label": null
+    },
+    {
+      "id": "a17d1-007-l1-wall",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -3.8,
+          -29.2
+        ],
+        [
+          -2.5,
+          -29.2
+        ],
+        [
+          -2.5,
+          -14.0
+        ],
+        [
+          -3.8,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 15.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Level 1 Exposed Concrete Retaining Wall (stepped back 2'-6\")",
+      "label": null
+    },
+    {
+      "id": "a17d1-008-l2-spandrel",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          -14.8
+        ],
+        [
+          0.0,
+          -14.8
+        ],
+        [
+          0.0,
+          -10.5
+        ],
+        [
+          -1.1,
+          -10.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 2 Exterior Brick Spandrel & Concrete Curb",
+      "label": null
+    },
+    {
+      "id": "a17d1-009-l3-spandrel",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          -0.8
+        ],
+        [
+          0.0,
+          -0.8
+        ],
+        [
+          0.0,
+          3.2
+        ],
+        [
+          -1.1,
+          3.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 3 Brick Sill Wall & Concrete Edge Beam",
+      "label": null
+    },
+    {
+      "id": "a17d1-010-roof-parapet",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          14.5
+        ],
+        [
+          0.0,
+          14.5
+        ],
+        [
+          0.0,
+          17.95
+        ],
+        [
+          -1.1,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "North Roof Coping Parapet & Steel Eave Cantilever",
+      "label": null
+    },
+    {
+      "id": "a17d1-011-slab-l1",
+      "detail_id": "1/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.0,
+          -29.2
+        ],
+        [
+          -3.5,
+          -29.2
+        ],
+        [
+          -3.5,
+          -28.5
+        ],
+        [
+          -11.0,
+          -28.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "L1 Slab on Grade",
+      "label": null
+    },
+    {
+      "id": "a17d1-012-slab-l2",
+      "detail_id": "1/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.0,
+          -14.8
+        ],
+        [
+          -0.8,
+          -14.8
+        ],
+        [
+          -0.8,
+          -14.0
+        ],
+        [
+          -11.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "L2 Structural Concrete Slab & Beam",
+      "label": null
+    },
+    {
+      "id": "a17d1-013-slab-l3",
+      "detail_id": "1/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.0,
+          -0.8
+        ],
+        [
+          -0.8,
+          -0.8
+        ],
+        [
+          -0.8,
+          0.0
+        ],
+        [
+          -11.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "L3 Reading Room Slab & Edge Girder",
+      "label": null
+    },
+    {
+      "id": "a17d1-014-roof-deck",
+      "detail_id": "1/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -11.0,
+          11.33
+        ],
+        [
+          0.0,
+          11.33
+        ],
+        [
+          0.0,
+          15.6
+        ],
+        [
+          -11.0,
+          15.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Cantilevered North Eave Steel & Wood Ceiling Deck",
+      "label": null
+    },
+    {
+      "id": "a17d1-015-win-l2",
+      "detail_id": "1/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          -10.5
+        ],
+        [
+          -0.2,
+          -10.5
+        ],
+        [
+          -0.2,
+          -3.8
+        ],
+        [
+          -0.7,
+          -3.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Level 2 Carrel Glazing Unit",
+      "label": null
+    },
+    {
+      "id": "a17d1-016-win-l3",
+      "detail_id": "1/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          9.2
+        ],
+        [
+          -0.2,
+          9.2
+        ],
+        [
+          -0.2,
+          14.5
+        ],
+        [
+          -0.7,
+          14.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Level 3 North Clerestory Glazing",
+      "label": null
+    },
+    {
+      "id": "a17d1-017-carrel-desk",
+      "detail_id": "1/A17",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -5.5,
+          0.0
+        ],
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          -1.2,
+          2.5
+        ],
+        [
+          -5.5,
+          2.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "North Perimeter Reading Desk",
+      "label": null
+    },
+    {
+      "id": "a17d2-001-footing",
+      "detail_id": "2/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -3.0,
+          -22.0
+        ],
+        [
+          0.5,
+          -22.0
+        ],
+        [
+          0.5,
+          -20.0
+        ],
+        [
+          -3.0,
+          -20.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 24.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "East Wall Concrete Footing",
+      "label": null
+    },
+    {
+      "id": "a17d2-002-l12-wall",
+      "detail_id": "2/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.2,
+          -20.0
+        ],
+        [
+          0.0,
+          -20.0
+        ],
+        [
+          0.0,
+          -10.5
+        ],
+        [
+          -1.2,
+          -10.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "East Foundation & Seminar Lower Wall",
+      "label": null
+    },
+    {
+      "id": "a17d2-003-l23-spandrel",
+      "detail_id": "2/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          -3.5
+        ],
+        [
+          0.0,
+          -3.5
+        ],
+        [
+          0.0,
+          4.0
+        ],
+        [
+          -1.1,
+          4.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Level 2/3 East Brick Spandrel",
+      "label": null
+    },
+    {
+      "id": "a17d2-004-parapet",
+      "detail_id": "2/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ],
+        [
+          0.0,
+          17.95
+        ],
+        [
+          -1.1,
+          17.95
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "East Wall Parapet & Coping",
+      "label": null
+    },
+    {
+      "id": "a17d2-005-slab-l2",
+      "detail_id": "2/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -8.5,
+          -14.8
+        ],
+        [
+          -1.0,
+          -14.8
+        ],
+        [
+          -1.0,
+          -14.0
+        ],
+        [
+          -8.5,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Seminar L2 Concrete Slab",
+      "label": null
+    },
+    {
+      "id": "a17d2-006-slab-l3",
+      "detail_id": "2/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -8.5,
+          -0.8
+        ],
+        [
+          -1.0,
+          -0.8
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -8.5,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Periodical Lounge L3 Slab",
+      "label": null
+    },
+    {
+      "id": "a17d2-007-roof-deck",
+      "detail_id": "2/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -8.5,
+          13.2
+        ],
+        [
+          0.0,
+          13.2
+        ],
+        [
+          0.0,
+          14.3
+        ],
+        [
+          -8.5,
+          14.3
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Roof Framing & Metal Deck",
+      "label": null
+    },
+    {
+      "id": "a17d2-008-win-l2",
+      "detail_id": "2/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          -10.5
+        ],
+        [
+          -0.2,
+          -10.5
+        ],
+        [
+          -0.2,
+          -3.5
+        ],
+        [
+          -0.7,
+          -3.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Seminar East Glazing",
+      "label": null
+    },
+    {
+      "id": "a17d2-009-win-l3",
+      "detail_id": "2/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          4.0
+        ],
+        [
+          -0.2,
+          4.0
+        ],
+        [
+          -0.2,
+          13.2
+        ],
+        [
+          -0.7,
+          13.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Periodical Lounge Curtain Glazing",
+      "label": null
+    },
+    {
+      "id": "a17d3-001-footing",
+      "detail_id": "3/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.5,
+          -26.0
+        ],
+        [
+          1.0,
+          -26.0
+        ],
+        [
+          1.0,
+          -24.0
+        ],
+        [
+          -2.5,
+          -24.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 24.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "West Wing Foundation Footing",
+      "label": null
+    },
+    {
+      "id": "a17d3-002-wall-l12",
+      "detail_id": "3/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          -24.0
+        ],
+        [
+          0.0,
+          -24.0
+        ],
+        [
+          0.0,
+          -10.0
+        ],
+        [
+          -1.1,
+          -10.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Bindery Concrete Retaining Wall",
+      "label": null
+    },
+    {
+      "id": "a17d3-003-wall-l23",
+      "detail_id": "3/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          -4.5
+        ],
+        [
+          0.0,
+          -4.5
+        ],
+        [
+          0.0,
+          4.5
+        ],
+        [
+          -1.1,
+          4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing Brick Wall",
+      "label": null
+    },
+    {
+      "id": "a17d3-004-parapet",
+      "detail_id": "3/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.1,
+          13.8
+        ],
+        [
+          0.0,
+          13.8
+        ],
+        [
+          0.0,
+          15.0
+        ],
+        [
+          -1.1,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing South/North Parapet",
+      "label": null
+    },
+    {
+      "id": "a17d3-005-slab-l2",
+      "detail_id": "3/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -10.0,
+          -14.8
+        ],
+        [
+          -1.0,
+          -14.8
+        ],
+        [
+          -1.0,
+          -14.0
+        ],
+        [
+          -10.0,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Receiving / Bindery L2 Concrete Slab",
+      "label": null
+    },
+    {
+      "id": "a17d3-006-slab-l3",
+      "detail_id": "3/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -10.0,
+          -0.8
+        ],
+        [
+          -1.0,
+          -0.8
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -10.0,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Reproduction / Cataloging L3 Slab",
+      "label": null
+    },
+    {
+      "id": "a17d3-007-roof",
+      "detail_id": "3/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -10.0,
+          13.2
+        ],
+        [
+          0.0,
+          13.2
+        ],
+        [
+          0.0,
+          14.1
+        ],
+        [
+          -10.0,
+          14.1
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "West Wing Roof Slab",
+      "label": null
+    },
+    {
+      "id": "a17d3-008-win-l2",
+      "detail_id": "3/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          -10.0
+        ],
+        [
+          -0.2,
+          -10.0
+        ],
+        [
+          -0.2,
+          -4.5
+        ],
+        [
+          -0.7,
+          -4.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Bindery L2 Window",
+      "label": null
+    },
+    {
+      "id": "a17d3-009-win-l3",
+      "detail_id": "3/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.7,
+          4.5
+        ],
+        [
+          -0.2,
+          4.5
+        ],
+        [
+          -0.2,
+          13.2
+        ],
+        [
+          -0.7,
+          13.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Reproduction L3 Clerestory Window",
+      "label": null
+    },
+    {
+      "id": "a17d4-001-footing",
+      "detail_id": "4/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.2,
+          -5.0
+        ],
+        [
+          1.5,
+          -5.0
+        ],
+        [
+          1.5,
+          -1.0
+        ],
+        [
+          -1.2,
+          -1.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 18.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Grade Beam & Pier @ South Office Wall",
+      "label": null
+    },
+    {
+      "id": "a17d4-002-sill-wall",
+      "detail_id": "4/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          1.33
+        ],
+        [
+          1.1,
+          1.33
+        ],
+        [
+          1.1,
+          5.2
+        ],
+        [
+          0.0,
+          5.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Wall Brick Sill Below Office Window",
+      "label": null
+    },
+    {
+      "id": "a17d4-003-parapet",
+      "detail_id": "4/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          11.4
+        ],
+        [
+          1.1,
+          11.4
+        ],
+        [
+          1.1,
+          15.0
+        ],
+        [
+          0.0,
+          15.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Wing Wall & Copper Parapet",
+      "label": null
+    },
+    {
+      "id": "a17d4-004-slab-lobby",
+      "detail_id": "4/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          7.5,
+          0.5
+        ],
+        [
+          7.5,
+          1.33
+        ],
+        [
+          0.5,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Librarian / Staff Slab (+1'-4\")",
+      "label": null
+    },
+    {
+      "id": "a17d4-005-roof-deck",
+      "detail_id": "4/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          13.2
+        ],
+        [
+          7.5,
+          13.2
+        ],
+        [
+          7.5,
+          14.0
+        ],
+        [
+          0.0,
+          14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "South Wing Roof Framing",
+      "label": null
+    },
+    {
+      "id": "a17d4-006-win-office",
+      "detail_id": "4/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.2,
+          5.2
+        ],
+        [
+          0.7,
+          5.2
+        ],
+        [
+          0.7,
+          11.4
+        ],
+        [
+          0.2,
+          11.4
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "South Office Window & Slat Unit",
+      "label": null
+    },
+    {
+      "id": "a17d5-001-aud-base",
+      "detail_id": "5/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.8,
+          -1.5
+        ],
+        [
+          1.2,
+          -1.5
+        ],
+        [
+          1.2,
+          6.2
+        ],
+        [
+          -0.8,
+          6.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book Concrete & Brick Lower Wall",
+      "label": null
+    },
+    {
+      "id": "a17d5-002-aud-parapet",
+      "detail_id": "5/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.0,
+          16.2
+        ],
+        [
+          1.1,
+          16.2
+        ],
+        [
+          1.1,
+          19.28
+        ],
+        [
+          0.0,
+          19.28
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Rare Book High Terrace Brick Parapet (+19'-3\")",
+      "label": null
+    },
+    {
+      "id": "a17d5-003-aud-slab",
+      "detail_id": "5/A17",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          0.8,
+          0.5
+        ],
+        [
+          9.0,
+          0.5
+        ],
+        [
+          9.0,
+          1.33
+        ],
+        [
+          0.8,
+          1.33
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book / Meeting Room Floor Slab",
+      "label": null
+    },
+    {
+      "id": "a17d5-004-aud-roof",
+      "detail_id": "5/A17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.5,
+          16.5
+        ],
+        [
+          9.0,
+          16.5
+        ],
+        [
+          9.0,
+          17.6
+        ],
+        [
+          0.5,
+          17.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Auditorium Sloped Roof Beam & Acoustic Soffit",
+      "label": null
+    },
+    {
+      "id": "a17d5-005-aud-win",
+      "detail_id": "5/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.2,
+          6.2
+        ],
+        [
+          0.7,
+          6.2
+        ],
+        [
+          0.7,
+          16.2
+        ],
+        [
+          0.2,
+          16.2
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Rare Book Room Clerestory & Slat Window",
+      "label": null
+    },
+    {
+      "id": "a17pil-001-pil-conc",
+      "detail_id": "PILASTER/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.8,
+          -0.5
+        ],
+        [
+          0.8,
+          -0.5
+        ],
+        [
+          0.8,
+          0.6
+        ],
+        [
+          -0.8,
+          0.6
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Reinforced Concrete Pilaster Core",
+      "label": null
+    },
+    {
+      "id": "a17pil-002-pil-brick",
+      "detail_id": "PILASTER/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.2,
+          -0.9
+        ],
+        [
+          1.4,
+          -0.9
+        ],
+        [
+          1.4,
+          -0.5
+        ],
+        [
+          -1.2,
+          -0.5
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Flared Brick Facing Jamb Return",
+      "label": null
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F-A17-1-001",
+      "sheet_id": "17-a17",
+      "detail_id": "1/A17",
+      "category": "dimension",
+      "subject": "North Exterior Wall Total Height Level 1 to Level 3",
+      "raw_ink_text": "28'-6\" (EL. +100'-0\" TO EL. +128'-6\")",
+      "nominal_value": 28.5,
+      "unit": "ft",
+      "measure_axis": "y",
+      "measured_px": 392.73,
+      "measured_ft": 28.5,
+      "residual_in": 0.0,
+      "verification": "cross_checked",
+      "fabrica_material_id": "concrete_board_formed",
+      "model_binding": "AaltoGeometry.Z_L1_FT",
+      "cross_refs": [
+        "13-a13:SEC_AA/A13",
+        "11-a11:WEST/A11"
+      ]
+    },
+    {
+      "fact_id": "F-A17-1-002",
+      "sheet_id": "17-a17",
+      "detail_id": "1/A17",
+      "category": "elevation",
+      "subject": "North Clerestory Raised Eave & Brick Parapet Datum",
+      "raw_ink_text": "TOP OF COPING EL. +146'-5 3/8\" / 21WF96 EAVE BEAM / +10\" UPWARD SLOPING EAVE PLENUM",
+      "nominal_value": 17.9479,
+      "unit": "ft",
+      "measure_axis": "y",
+      "measured_px": 247.32,
+      "measured_ft": 17.9478,
+      "residual_in": -0.001,
+      "verification": "cross_checked",
+      "fabrica_material_id": "brick_fired_clay",
+      "model_binding": "AaltoGeometry.Z_FAN_PARAPET_N_FT",
+      "cross_refs": [
+        "48-s17",
+        "12-a12:NORTH/A12"
+      ]
+    },
+    {
+      "fact_id": "F-A17-1-003",
+      "sheet_id": "17-a17",
+      "detail_id": "1/A17",
+      "category": "material_layer",
+      "subject": "North Exterior Cavity Wall Section Composition",
+      "raw_ink_text": "FACE BRICK + 1-1/2\" AIR SPACE / RIGID INSULATION + POURED REINFORCED CONCRETE BACKUP WALL",
+      "nominal_value": null,
+      "unit": null,
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "verified_ink",
+      "fabrica_material_id": "insulation_xps_rigid",
+      "model_binding": "envelope_and_south_wing",
+      "cross_refs": [
+        "17-a17:PILASTER/A17",
+        "18-a18:1/A18"
+      ]
+    },
+    {
+      "fact_id": "F-A17-4-001",
+      "sheet_id": "17-a17",
+      "detail_id": "4/A17",
+      "category": "elevation",
+      "subject": "South Entrance Wing Parapet Coping Datum",
+      "raw_ink_text": "PARAPET COPING EL. +143'-6\" (13'-8\" ABOVE LOBBY FLOOR EL. +129'-10\")",
+      "nominal_value": 15.0,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "cross_checked",
+      "fabrica_material_id": "brick_fired_clay",
+      "model_binding": "AaltoGeometry.Z_SOUTH_PARAPET_FT",
+      "cross_refs": [
+        "12-a12:SOUTH/A12"
+      ]
+    },
+    {
+      "fact_id": "F-A17-5-001",
+      "sheet_id": "17-a17",
+      "detail_id": "5/A17",
+      "category": "elevation",
+      "subject": "Auditorium #327 Roof Parapet Coping Datum",
+      "raw_ink_text": "TOP OF BRICK & COPPER PARAPET EL. +147'-9 3/8\" (+17'-11 3/8\" ABOVE LOBBY FLOOR)",
+      "nominal_value": 19.2813,
+      "unit": "ft",
+      "measured_px": null,
+      "measured_ft": null,
+      "residual_in": null,
+      "verification": "cross_checked",
+      "fabrica_material_id": "brick_fired_clay",
+      "model_binding": "AaltoGeometry.Z_AUDITORIUM_PARAPET_FT",
+      "cross_refs": [
+        "12-a12:SOUTH/A12",
+        "36-s5:PLAN/S5"
+      ]
+    }
+  ],
+  "notes": "Typical Wall Sections (17-a17) segmented into Sections 1-5 and Pilaster Plan Detail, with 1/A17 North Wall calibrated at 1/2\" = 1'-0\" (14.0 px/ft) across all three stories."
+}
