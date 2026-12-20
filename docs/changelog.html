@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://phiarchitect.github.io/mount_angel/changelog.html" />
-  <meta name="description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.2.0 Bones of Light QHD reconstruction and Sphinx publication." />
+  <meta name="description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.3.0 Architectural Scriptorium &amp; Semantic Vector Capture." />
   <meta property="og:site_name" content="phi ARCHITECT" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Changelog — Mount Angel Abbey Library • phi ARCHITECT" />
-  <meta property="og:description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.2.0 Bones of Light QHD reconstruction and Sphinx publication." />
+  <meta property="og:description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.3.0 Architectural Scriptorium &amp; Semantic Vector Capture." />
   <meta property="og:url" content="https://phiarchitect.github.io/mount_angel/changelog.html" />
   <meta property="og:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Changelog — Mount Angel Abbey Library • phi ARCHITECT" />
-  <meta name="twitter:description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.2.0 Bones of Light QHD reconstruction and Sphinx publication." />
+  <meta name="twitter:description" content="Semantic release history for phiarchitect/mount_angel from v0.1.0 vector extraction through v2.3.0 Architectural Scriptorium &amp; Semantic Vector Capture." />
   <meta name="twitter:image" content="https://phiarchitect.github.io/mount_angel/_static/logo.png" />
   <meta name="twitter:image:alt" content="Mount Angel Abbey Library — phi ARCHITECT" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,9 +98,59 @@
         and this project adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
         <hr class="docutils" />
         <section id="id1">
-        <h2>[2.2.0] - 2026-12-15<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <h2>[2.3.0] - 2026-12-20<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
         <section id="added">
         <h3>Added<a class="headerlink" href="#added" title="Link to this heading">¶</a></h3>
+        <ul class="simple">
+        <li><p><strong>Architectural Scriptorium &amp; 47-Sheet Semantic Vector Capture (<code class="docutils literal notranslate"><span class="pre">src/phiarchitect/mountangel/scriptorium/</span></code>, <code class="docutils literal notranslate"><span class="pre">drawings/</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Partitioned all <code class="docutils literal notranslate"><span class="pre">47</span></code> archival sheets (<code class="docutils literal notranslate"><span class="pre">26</span></code> A-Series, <code class="docutils literal notranslate"><span class="pre">3</span></code> F-Series, <code class="docutils literal notranslate"><span class="pre">18</span></code> S-Series) into <code class="docutils literal notranslate"><span class="pre">327</span></code> atomic artifacts (<code class="docutils literal notranslate"><span class="pre">167</span></code> traced, <code class="docutils literal notranslate"><span class="pre">126</span></code> calibrated, <code class="docutils literal notranslate"><span class="pre">293</span></code> zoomed <code class="docutils literal notranslate"><span class="pre">2×</span></code> crops), <code class="docutils literal notranslate"><span class="pre">2,848</span></code> typed <code class="docutils literal notranslate"><span class="pre">SemanticPrimitive</span></code> vectors, <code class="docutils literal notranslate"><span class="pre">294</span></code> <code class="docutils literal notranslate"><span class="pre">WorkFacts</span></code> (<code class="docutils literal notranslate"><span class="pre">211</span></code> <code class="docutils literal notranslate"><span class="pre">verified_ink</span></code> + <code class="docutils literal notranslate"><span class="pre">83</span></code> <code class="docutils literal notranslate"><span class="pre">cross_checked</span></code>), and <code class="docutils literal notranslate"><span class="pre">91</span></code> exported <code class="docutils literal notranslate"><span class="pre">fabrica_parameters.json</span></code> entries.</p></li>
+        <li><p>Extracted the reusable <code class="docutils literal notranslate"><span class="pre">scriptorium</span></code> subpackage (<code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>, <code class="docutils literal notranslate"><span class="pre">cad.py</span></code> with <code class="docutils literal notranslate"><span class="pre">TraceBuilder</span></code> and <code class="docutils literal notranslate"><span class="pre">fit_wp_calibration</span></code>, <code class="docutils literal notranslate"><span class="pre">datum.py</span></code> with <code class="docutils literal notranslate"><span class="pre">VERTICAL_STACK</span></code> and <code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code>) backed by <code class="docutils literal notranslate"><span class="pre">21</span></code> regression tests in <code class="docutils literal notranslate"><span class="pre">tests/test_scriptorium.py</span></code>.</p></li>
+        </ul>
+        </li>
+        <li><p><strong>Master Datum Anchoring &amp; Plumb Vertical Stacking (<code class="docutils literal notranslate"><span class="pre">scripts/audit_vertical_stacking.py</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Calibrated double-scale Basic Plan Layout <code class="docutils literal notranslate"><span class="pre">06-a6</span></code> via anisotropic least-squares WP fitting, locked shared walls/stairs/elevator/piers/columns to <code class="docutils literal notranslate"><span class="pre">VERTICAL_STACK</span></code> across 11 plans (<code class="docutils literal notranslate"><span class="pre">84</span></code> checks, <code class="docutils literal notranslate"><span class="pre">0</span></code> failures, <code class="docutils literal notranslate"><span class="pre">0.00042</span> <span class="pre">ft</span></code> max drift), separated concrete cores from <code class="docutils literal notranslate"><span class="pre">5&quot;</span></code> brick veneer U-wraps, and coordinated dashed overhead lines across floor plans and RCPs (<code class="docutils literal notranslate"><span class="pre">A3↔A8</span></code>, <code class="docutils literal notranslate"><span class="pre">A4↔A9</span></code>, <code class="docutils literal notranslate"><span class="pre">A5↔A10</span></code>).</p></li>
+        </ul>
+        </li>
+        <li><p><strong>2D Scriptorium Workbench &amp; Closed-Loop Redlining (<code class="docutils literal notranslate"><span class="pre">docsrc/_extra/scriptorium-viewer.{html,css,js}</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/serve_scriptorium.py</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Added decluttered <code class="docutils literal notranslate"><span class="pre">Display</span> <span class="pre">▾</span></code> / <code class="docutils literal notranslate"><span class="pre">Filters</span> <span class="pre">▾</span></code> popovers, click-to-inspect vector detail popups with sidebar auto-scroll and hollow-polygon stroke hit-testing, <code class="docutils literal notranslate"><span class="pre">2:Crop</span></code> / <code class="docutils literal notranslate"><span class="pre">3:Position</span></code> redline advice tools synced live to <code class="docutils literal notranslate"><span class="pre">drawings/user_traces.json</span></code>, and an <code class="docutils literal notranslate"><span class="pre">open</span></code> → <code class="docutils literal notranslate"><span class="pre">addressed</span></code> (<code class="docutils literal notranslate"><span class="pre">[CHECK]</span></code>) → <code class="docutils literal notranslate"><span class="pre">✓</span> <span class="pre">Confirm</span> <span class="pre">&amp;</span> <span class="pre">Remove</span></code> / <code class="docutils literal notranslate"><span class="pre">↺</span> <span class="pre">Reopen</span></code> follow-up lifecycle.</p></li>
+        </ul>
+        </li>
+        <li><p><strong>3D Artifact Space (<code class="docutils literal notranslate"><span class="pre">docsrc/_extra/scriptorium-3d.{html,css,js}</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/apply_world_frames.py</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Projected <code class="docutils literal notranslate"><span class="pre">155</span></code> calibrated artifacts into 3D space independent of the legacy model, with perpendicular framing (<code class="docutils literal notranslate"><span class="pre">P</span></code>), section cuts (<code class="docutils literal notranslate"><span class="pre">Off</span> <span class="pre">/</span> <span class="pre">Half-Space</span> <span class="pre">/</span> <span class="pre">Slice</span> <span class="pre">±2</span> <span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">X</span></code>), spatial <code class="docutils literal notranslate"><span class="pre">Neighbors</span></code>, Bay 1–4 cut planes, and interactive <code class="docutils literal notranslate"><span class="pre">Measure</span> <span class="pre">(M)</span></code>.</p></li>
+        </ul>
+        </li>
+        <li><p><strong>Scan-Locked Bookcase Centerlines (<code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code>, <code class="docutils literal notranslate"><span class="pre">bookcase_centerline_params()</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Replaced guessed filled stack polygons with <code class="docutils literal notranslate"><span class="pre">128</span></code> edge-fitted open 2-point centerlines snapped to Aalto’s <code class="docutils literal notranslate"><span class="pre">3'-0&quot;</span></code> module across <code class="docutils literal notranslate"><span class="pre">31-f3</span></code> (L1: <code class="docutils literal notranslate"><span class="pre">40</span></code> ranges / <code class="docutils literal notranslate"><span class="pre">199</span></code> double-faced units), <code class="docutils literal notranslate"><span class="pre">29-f1</span></code> (L2: <code class="docutils literal notranslate"><span class="pre">50</span></code> ranges / <code class="docutils literal notranslate"><span class="pre">228</span></code> double-faced + <code class="docutils literal notranslate"><span class="pre">4</span></code> single-faced units vs. Aalto’s <code class="docutils literal notranslate"><span class="pre">229</span></code> schedule), and <code class="docutils literal notranslate"><span class="pre">30-f2</span></code> (L3: <code class="docutils literal notranslate"><span class="pre">38</span></code> ranges / <code class="docutils literal notranslate"><span class="pre">219</span></code> double-faced + <code class="docutils literal notranslate"><span class="pre">22</span></code> single-faced units).</p></li>
+        </ul>
+        </li>
+        <li><p><strong>Process Chronicle Log (<code class="docutils literal notranslate"><span class="pre">docsrc/log/26.354-102000/</span></code>)</strong>:</p>
+        <ul>
+        <li><p>Published the repeatable 7-stage Semantic Vector Capture chronicle linking live workbench tools, proofs, and audits.</p></li>
+        </ul>
+        </li>
+        </ul>
+        </section>
+        <section id="fixed">
+        <h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+        <ul class="simple">
+        <li><p><strong>Legacy Assumption Purge &amp; User Redline Alignment</strong>:</p>
+        <ul>
+        <li><p>Removed unverified skylight, exhaust-fan, joist, and steel purlin leaks across <code class="docutils literal notranslate"><span class="pre">03-a3</span></code>–<code class="docutils literal notranslate"><span class="pre">10-a10</span></code>, <code class="docutils literal notranslate"><span class="pre">29-f1</span></code>–<code class="docutils literal notranslate"><span class="pre">31-f3</span></code>, and <code class="docutils literal notranslate"><span class="pre">33-s2</span></code>–<code class="docutils literal notranslate"><span class="pre">36-s5</span></code>, and applied user <code class="docutils literal notranslate"><span class="pre">Position</span></code> redlines on <code class="docutils literal notranslate"><span class="pre">02-a2</span></code>, <code class="docutils literal notranslate"><span class="pre">09-a9</span></code>, <code class="docutils literal notranslate"><span class="pre">10-a10</span></code>, <code class="docutils literal notranslate"><span class="pre">29-f1</span></code>, <code class="docutils literal notranslate"><span class="pre">30-f2</span></code>, <code class="docutils literal notranslate"><span class="pre">31-f3</span></code>, and <code class="docutils literal notranslate"><span class="pre">34-s3</span></code>.</p></li>
+        </ul>
+        </li>
+        </ul>
+        </section>
+        </section>
+        <hr class="docutils" />
+        <section id="id2">
+        <h2>[2.2.0] - 2026-12-15<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+        <section id="id3">
+        <h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Episode 6 QHD Film — <em>Bones of Light</em> (<a class="reference external" href="https://youtu.be/ebMfOTUhJOk"><code class="docutils literal notranslate"><span class="pre">youtu.be/ebMfOTUhJOk</span></code></a>)</strong>:</p>
         <ul>
@@ -127,10 +177,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id2">
-        <h2>[2.1.0] - 2026-12-12<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-        <section id="id3">
-        <h3>Added<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+        <section id="id4">
+        <h2>[2.1.0] - 2026-12-12<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+        <section id="id5">
+        <h3>Added<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Dr. Medwadowski Concealed ASTM A36 Roof Steel Layer (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/structural_steel.py</span></code>, <code class="docutils literal notranslate"><span class="pre">5b_Structural_Steel_Frame</span></code>)</strong>:</p>
         <ul>
@@ -166,10 +216,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id4">
-        <h2>[2.0.0] - 2026-12-11<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-        <section id="id5">
-        <h3>Added<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+        <section id="id6">
+        <h2>[2.0.0] - 2026-12-11<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+        <section id="id7">
+        <h3>Added<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Phase 2 Broad-Site 1 m LiDAR Terrain &amp; 29-Building Abbey Campus (<code class="docutils literal notranslate"><span class="pre">broad_site/</span></code>)</strong>:</p>
         <ul>
@@ -202,8 +252,8 @@
         </li>
         </ul>
         </section>
-        <section id="fixed">
-        <h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">¶</a></h3>
+        <section id="id8">
+        <h3>Fixed<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Cycles Alpha-Cutout Ray-Bounce &amp; Lighting Continuity (<code class="docutils literal notranslate"><span class="pre">scripts/blender_unfolding_fx.py</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/blender_section_fx.py</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/unfolding_blender/scene02_unfolding_genesis/</span></code>)</strong>:</p>
         <ul>
@@ -219,10 +269,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id6">
-        <h2>[1.0.0] - 2026-12-08<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-        <section id="id7">
-        <h3>Added<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+        <section id="id9">
+        <h2>[1.0.0] - 2026-12-08<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+        <section id="id10">
+        <h3>Added<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Flagship 4m 16s QHD Blender 5.2 Cycles Film &amp; Public YouTube Release</strong> (<code class="docutils literal notranslate"><span class="pre">videos/unfolding_blender/</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/playlists.json</span></code>):</p>
         <ul>
@@ -250,10 +300,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id8">
-        <h2>[0.11.0] - 2026-12-05<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
-        <section id="id9">
-        <h3>Added<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+        <section id="id11">
+        <h2>[0.11.0] - 2026-12-05<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+        <section id="id12">
+        <h3>Added<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Hybrid <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">D</span></code> Isotropic Architectural Tree Pipeline</strong> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/tree_prototypes.py</span></code>, <code class="docutils literal notranslate"><span class="pre">campus_trees.py</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/generate_foliage_atlas.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/overlays/scene/textures/foliage_atlas.webp</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/overlays/scene/campus_trees_meta.json</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/library-3d.js</span></code>):</p>
         <ul>
@@ -276,8 +326,8 @@
         </li>
         </ul>
         </section>
-        <section id="id10">
-        <h3>Fixed<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+        <section id="id13">
+        <h3>Fixed<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Vestibule 316 Relocated Inside Lobby 317</strong> (<code class="docutils literal notranslate"><span class="pre">envelope_and_south_wing.py</span></code>, <code class="docutils literal notranslate"><span class="pre">south_wing_interiors.py</span></code>, <code class="docutils literal notranslate"><span class="pre">level3_reading_room.py</span></code>): removed the projecting exterior vestibule box beneath the South canopy; outer 3 single entrance doors now sit flush on Grid 2 (<code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">-51'-8&quot;</span></code>), interior glass Vestibule 316 projects inward <code class="docutils literal notranslate"><span class="pre">7'-6&quot;</span></code> inside Lobby 317 with 2 ceiling downlights, flanking South Lobby walls opened into full-height bronze picture windows over birch-capped sills, and Lobby tiered ring luminaires aligned cleanly clear of skylights and vestibule.</p></li>
         <li><p><strong>Flush &amp; Seamless Circular Skylight Wells</strong> (<code class="docutils literal notranslate"><span class="pre">roof_and_skylights.py</span></code>): removed downward-protruding plaster collars (<code class="docutils literal notranslate"><span class="pre">z_s_ceil</span> <span class="pre">-</span> <span class="pre">0.14</span></code>); all 12 South Wing skylights and 2 drum skylights now rise seamlessly (<code class="docutils literal notranslate"><span class="pre">smooth:</span> <span class="pre">True</span></code>) upward from the flush ceiling plane.</p></li>
@@ -287,10 +337,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id11">
-        <h2>[0.10.1] - 2026-12-05<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
-        <section id="id12">
-        <h3>Fixed<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+        <section id="id14">
+        <h2>[0.10.1] - 2026-12-05<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+        <section id="id15">
+        <h3>Fixed<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>North Facade Top vs. Bottom Louvers &amp; Anodized Fascia</strong> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/envelope_and_south_wing.py</span></code>, reconciled against Sheets <code class="docutils literal notranslate"><span class="pre">11-a11</span></code>, <code class="docutils literal notranslate"><span class="pre">12-a12</span></code>, <code class="docutils literal notranslate"><span class="pre">17-a17</span></code>, <code class="docutils literal notranslate"><span class="pre">21-a21</span></code> &amp; photos <code class="docutils literal notranslate"><span class="pre">EX-14/15</span></code>, <code class="docutils literal notranslate"><span class="pre">ST-06/10–12</span></code>):</p>
         <ul>
@@ -304,10 +354,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id13">
-        <h2>[0.10.0] - 2026-12-04<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
-        <section id="id14">
-        <h3>Added<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+        <section id="id16">
+        <h2>[0.10.0] - 2026-12-04<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
+        <section id="id17">
+        <h3>Added<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Field Survey &amp; Interior Rebuild Site Monograph</strong> (<code class="docutils literal notranslate"><span class="pre">docs/field-survey.html</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/field-survey/</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/capture_field_survey_assets.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/library-3d.js</span></code>):</p>
         <ul>
@@ -358,36 +408,36 @@
         <li><p><strong>Rebuilt Watertight 3D Scene</strong> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/mount_angel_library.{igz,obj,mtl}</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/overlays/library_3d_scene.json</span></code>): <strong>265,550 total faces</strong> across 10 layers (<strong>strict <code class="docutils literal notranslate"><span class="pre">unpaired</span> <span class="pre">=</span> <span class="pre">0</span></code></strong> across all 265,312 architectural faces), <strong>21,943 WebGL2 hardware instances</strong> (<code class="docutils literal notranslate"><span class="pre">19.94</span> <span class="pre">MB</span></code> componentized bundle).</p></li>
         </ul>
         </section>
-        <section id="id15">
-        <h3>Fixed<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+        <section id="id18">
+        <h3>Fixed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Archival F-Series Sheet Labels</strong> in <code class="docutils literal notranslate"><span class="pre">references/drawings_index.md</span></code> (<code class="docutils literal notranslate"><span class="pre">29-f1</span></code> → Level 2 Stack Layout, <code class="docutils literal notranslate"><span class="pre">30-f2</span></code> → Level 3 Stack Layout, <code class="docutils literal notranslate"><span class="pre">31-f3</span></code> → Level 1 Stack Layout).</p></li>
         </ul>
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id16">
-        <h2>[0.9.0] - 2026-11-24<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
-        <section id="id17">
-        <h3>Added<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+        <section id="id19">
+        <h2>[0.9.0] - 2026-11-24<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+        <section id="id20">
+        <h3>Added<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Reusable Furniture, Lighting &amp; Stack Component Library (<code class="docutils literal notranslate"><span class="pre">docs/overlays/scene/components/*.json</span></code>)</strong>: extracted 7 canonical pure-JSON prototypes (<code class="docutils literal notranslate"><span class="pre">artek_stool_60</span></code>, <code class="docutils literal notranslate"><span class="pre">artek_chair_69</span></code>, <code class="docutils literal notranslate"><span class="pre">aalto_parapet_lamp</span></code>, <code class="docutils literal notranslate"><span class="pre">aalto_linear_parapet_lamp</span></code>, <code class="docutils literal notranslate"><span class="pre">counter_wall_bracket</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_box</span></code>, <code class="docutils literal notranslate"><span class="pre">unit_box_slate_top</span></code>, <code class="docutils literal notranslate"><span class="pre">308</span> <span class="pre">KB</span></code> total) via <code class="docutils literal notranslate"><span class="pre">mark_web_instance()</span></code> and <code class="docutils literal notranslate"><span class="pre">build_component_prototypes()</span></code> in <code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/primitives.py</span></code> and <code class="docutils literal notranslate"><span class="pre">aalto_bookcases.py</span></code>, driving <strong>13,822 hardware-instanced placements</strong> while keeping native <code class="docutils literal notranslate"><span class="pre">.igz</span></code>/<code class="docutils literal notranslate"><span class="pre">.obj</span></code> CAD geometry 100% intact.</p></li>
         <li><p><strong>Native WebGL2 Hardware Instancing (<code class="docutils literal notranslate"><span class="pre">gl.drawArraysInstanced</span></code>)</strong> across all 4 rendering passes (<code class="docutils literal notranslate"><span class="pre">VS_SHADOW</span></code> 4096px solar shadows, <code class="docutils literal notranslate"><span class="pre">VS_SOLID</span></code> lit shading, <code class="docutils literal notranslate"><span class="pre">VS_STENCIL</span></code> section poché caps, and <code class="docutils literal notranslate"><span class="pre">VS_EDGE</span></code> architectural ink lines).</p></li>
         <li><p><strong>Standalone Viewer Assets</strong>: extracted inline CSS and WebGL2 engine out of <code class="docutils literal notranslate"><span class="pre">docs/library-3d.html</span></code> (now <code class="docutils literal notranslate"><span class="pre">170</span></code> lines of clean HTML) into <strong><code class="docutils literal notranslate"><span class="pre">docs/library-3d.css</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">docs/library-3d.js</span></code></strong>.</p></li>
         </ul>
         </section>
-        <section id="id18">
-        <h3>Changed<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+        <section id="id21">
+        <h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Pure-JSON Componentized Scene Architecture (<code class="docutils literal notranslate"><span class="pre">51.59</span> <span class="pre">MB</span></code> → <code class="docutils literal notranslate"><span class="pre">15.01</span> <span class="pre">MB</span></code>, 71% smaller)</strong>: replaced the monolithic <code class="docutils literal notranslate"><span class="pre">docs/overlays/library_3d_scene.json</span></code> with a <code class="docutils literal notranslate"><span class="pre">3.4</span> <span class="pre">KB</span></code> index manifest (<code class="docutils literal notranslate"><span class="pre">format:</span> <span class="pre">&quot;mount-angel-scene-v2&quot;</span></code>) referencing the 7 furniture component JSONs and 10 modular per-layer JSON files under <code class="docutils literal notranslate"><span class="pre">docs/overlays/scene/layers/</span></code> (largest file <code class="docutils literal notranslate"><span class="pre">3.53</span> <span class="pre">MB</span></code>; <code class="docutils literal notranslate"><span class="pre">2_Level_1_Base</span></code> reduced 40× from <code class="docutils literal notranslate"><span class="pre">12.8</span> <span class="pre">MB</span></code> → <code class="docutils literal notranslate"><span class="pre">323</span> <span class="pre">KB</span></code>), eliminating GitHub’s 50 MB large-file warning and enabling two-wave progressive parallel loading.</p></li>
         <li><p><strong>Headless Capture &amp; Docs Sync</strong>: updated <code class="docutils literal notranslate"><span class="pre">scripts/capture_studio_renders.py</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/capture_furniture_renders.py</span></code> (<code class="docutils literal notranslate"><span class="pre">expected_scene_urls()</span></code>) to verify all manifest/component/layer URLs load before accepting screenshots, and synced <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/STUDIO.md</span></code>, and <code class="docutils literal notranslate"><span class="pre">videos/library_choreography.js</span></code>.</p></li>
         </ul>
         </section>
         </section>
-        <section id="id19">
-        <h2>[0.8.0] - 2026-11-23<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
-        <section id="id20">
-        <h3>Added<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+        <section id="id22">
+        <h2>[0.8.0] - 2026-11-23<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+        <section id="id23">
+        <h3>Added<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Tier 1 Cast-in-Place Concrete Structure Isolation</strong> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/library-3d.html</span></code>): tagged primary cast-in-place concrete structure (<code class="docutils literal notranslate"><span class="pre">concrete_struct</span></code>) across all building layers and added the <strong><code class="docutils literal notranslate"><span class="pre">▦</span> <span class="pre">Structure</span> <span class="pre">[S]</span></code></strong> toolbar button (<code class="docutils literal notranslate"><span class="pre">S</span></code> hotkey, <code class="docutils literal notranslate"><span class="pre">?structure=1</span></code>) with a procedural board-formed concrete shader, isolated concrete edge buffers, and structural stencil poché cuts.</p></li>
         <li><p><strong>Monumental Campus Trees (<code class="docutils literal notranslate"><span class="pre">9_Campus_Trees</span></code>, <code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/campus_trees.py</span></code>)</strong>: 52 surveyed hilltop specimens calibrated directly to zoom-19 Google ortho-aerial imagery, Sheet <code class="docutils literal notranslate"><span class="pre">02-A2</span></code> (<em>“Preserve Existing Trees”</em>), and <code class="docutils literal notranslate"><span class="pre">docs/photos/campus_quad_aerial.jpg</span></code> — featuring cantilevered flat-topped <strong>Cedars of Lebanon</strong> (<em>Cedrus libani</em>), continuous single-envelope fluted <strong>100-ft Giant Sequoias</strong> (<em>Sequoiadendron giganteum</em>), and 80-facet geodesic <strong>Copper Beeches &amp; Quad Oaks</strong> (<code class="docutils literal notranslate"><span class="pre">19,162</span></code> tris, <code class="docutils literal notranslate"><span class="pre">0</span></code> boundary/non-manifold/winding errors, <code class="docutils literal notranslate"><span class="pre">0</span></code> building collisions).</p></li>
@@ -395,18 +445,18 @@
         <li><p><strong>Pre-Construction Bare Hill &amp; “Unfolding” Film Workspace</strong> (<code class="docutils literal notranslate"><span class="pre">8_PreConstruction_Hill</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/unfolding/</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/library_choreography.js</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/STUDIO.md</span></code>): added toggleable bare-hill excavation patch (<code class="docutils literal notranslate"><span class="pre">?barehill=1</span></code>), procedural draped Aalto radial regulating sweep (<code class="docutils literal notranslate"><span class="pre">?reg=1</span></code>), progressive vertical build-clip &amp; cladding wipe shaders, and complete 8-segment production scripts for the <em>Unfolding</em> architectural film.</p></li>
         </ul>
         </section>
-        <section id="id21">
-        <h3>Changed<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+        <section id="id24">
+        <h3>Changed<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Surveyed Abbey Hilltop Campus &amp; Formal Quad Walkways</strong> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/site_terrain.py</span></code>, <code class="docutils literal notranslate"><span class="pre">videos/check_clearance.py</span></code>): GPS-calibrated hilltop terrain (<code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">[-560,</span> <span class="pre">+580]</span> <span class="pre">ft</span></code>, <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">[-480,</span> <span class="pre">+240]</span> <span class="pre">ft</span></code>, Reference North <code class="docutils literal notranslate"><span class="pre">26.81°</span></code> CW from True North), seamless mitered ribbons (<code class="docutils literal notranslate"><span class="pre">_add_mitered_ribbon_ft</span></code>) for North/South Abbey Drive and all formal Quad walkways (Central Promenade at <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">-198</span> <span class="pre">ft</span></code>, semicircular Church Forecourt, square crossing node, curved crescent walk), and all 8 surveyed campus buildings (<strong>Damian Center</strong>, <strong>Anselm Hall</strong>, <strong>Post-Knox</strong>, <strong>Aquinas Hall</strong>, <strong>Abbey Church / 118-ft Campanile / 318-ft Monastery</strong>, <strong>Annunciation Hall</strong>, <strong>Saint Benedict Guesthouse &amp; Retreat Center</strong>, and <strong>Abbey Press</strong>; <code class="docutils literal notranslate"><span class="pre">0</span></code> boundary/winding errors).</p></li>
         <li><p><strong>Rebuilt 10-layer 3D scene bundle</strong> (<code class="docutils literal notranslate"><span class="pre">docs/overlays/library_3d_scene.json</span></code>, <code class="docutils literal notranslate"><span class="pre">181,196</span></code> faces), widened hilltop shadow frustum (<code class="docutils literal notranslate"><span class="pre">shadowRadius</span></code> up to <code class="docutils literal notranslate"><span class="pre">188</span> <span class="pre">m</span></code>) and zoom-out range (<code class="docutils literal notranslate"><span class="pre">340</span> <span class="pre">m</span></code>), updated <code class="docutils literal notranslate"><span class="pre">campus_aerial</span></code> and <code class="docutils literal notranslate"><span class="pre">south_entry</span></code> presets in <code class="docutils literal notranslate"><span class="pre">docs/library-3d.html</span></code>, and regenerated QHD studio renders <code class="docutils literal notranslate"><span class="pre">studio_01_hillside_hero.png</span></code>, <code class="docutils literal notranslate"><span class="pre">studio_02_south_entry_canopy.png</span></code>, and <code class="docutils literal notranslate"><span class="pre">studio_18_campus_aerial.png</span></code>.</p></li>
         </ul>
         </section>
         </section>
-        <section id="id22">
-        <h2>[0.7.0] - 2026-11-19<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
-        <section id="id23">
-        <h3>Added<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+        <section id="id25">
+        <h2>[0.7.0] - 2026-11-19<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+        <section id="id26">
+        <h3>Added<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>3 outer-fan rooftop exhaust fan hoods</strong> (<code class="docutils literal notranslate"><span class="pre">FAN_ROOF_EXHAUST_FANS</span></code>) alongside Rays B, C, and D: cross-checked across Roof Plan <code class="docutils literal notranslate"><span class="pre">07-a7</span></code>, Roof Framing <code class="docutils literal notranslate"><span class="pre">36-s5</span></code> (<code class="docutils literal notranslate"><span class="pre">EXH.</span> <span class="pre">FAN</span></code> framed openings), Reflected Ceiling Plan <code class="docutils literal notranslate"><span class="pre">10-a10</span></code>, and <code class="docutils literal notranslate"><span class="pre">roof_tiers_aerial.jpg</span></code>, overlaid in cyan on <code class="docutils literal notranslate"><span class="pre">proof_sheet_07.png</span></code>, and modeled in <code class="docutils literal notranslate"><span class="pre">roof_and_skylights.py</span></code>.</p></li>
         <li><p><strong>2 newly verified West staff/elevator corridor conical skylights</strong> (<code class="docutils literal notranslate"><span class="pre">(-76.5,</span> <span class="pre">+2.0)</span></code> and <code class="docutils literal notranslate"><span class="pre">(-76.5,</span> <span class="pre">-12.0)</span></code>), bringing the South Wing roof to all <strong>14 conical dome skylights</strong> shown on <code class="docutils literal notranslate"><span class="pre">07-a7</span></code> and <code class="docutils literal notranslate"><span class="pre">10-a10</span></code>.</p></li>
@@ -414,16 +464,16 @@
         <li><p>Recorded close-up cameras for shots <code class="docutils literal notranslate"><span class="pre">02</span></code>, <code class="docutils literal notranslate"><span class="pre">04</span></code>, <code class="docutils literal notranslate"><span class="pre">05</span></code>, and <code class="docutils literal notranslate"><span class="pre">06</span></code> in <code class="docutils literal notranslate"><span class="pre">scripts/capture_furniture_renders.py</span></code> alongside <code class="docutils literal notranslate"><span class="pre">03</span></code>.</p></li>
         </ul>
         </section>
-        <section id="id24">
-        <h3>Changed<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+        <section id="id27">
+        <h3>Changed<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>True archival polycentric radial geometry &amp; plan scale</strong> (<code class="docutils literal notranslate"><span class="pre">src/phiarchitect/mountangel/vectors.py</span></code>): re-anchored to archival <code class="docutils literal notranslate"><span class="pre">WP</span> <span class="pre">#3</span> <span class="pre">=</span> <span class="pre">(0,</span> <span class="pre">0)</span></code>, <code class="docutils literal notranslate"><span class="pre">WP</span> <span class="pre">#2</span> <span class="pre">=</span> <span class="pre">(+2'-10&quot;,</span> <span class="pre">-5'-3&quot;)</span></code>, and <code class="docutils literal notranslate"><span class="pre">WP</span> <span class="pre">#3A</span></code> (<code class="docutils literal notranslate"><span class="pre">3'-9&quot;</span></code> along Ray D), analytically deriving Rays A–E (<code class="docutils literal notranslate"><span class="pre">168.3°</span></code>, <code class="docutils literal notranslate"><span class="pre">137.0°</span></code>, <code class="docutils literal notranslate"><span class="pre">99.4°</span></code>, <code class="docutils literal notranslate"><span class="pre">64.5°</span></code>, <code class="docutils literal notranslate"><span class="pre">40.3°</span></code>), <code class="docutils literal notranslate"><span class="pre">Well_1/2/3</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0000&quot;</span></code> ray error), symmetric <code class="docutils literal notranslate"><span class="pre">Pair_B/C/D</span></code>, and <code class="docutils literal notranslate"><span class="pre">H-Col</span> <span class="pre">B/C/D</span></code>, removing the ~2% global plan scale shrinkage across all 7 calibrated blueprint overlays (<code class="docutils literal notranslate"><span class="pre">sheet_03..35.svg</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">proof_sheet_03..35.png</span></code>).</p></li>
         <li><p><strong>Exact archival vertical floor, stair &amp; roof datums</strong>: corrected Level 1 (<code class="docutils literal notranslate"><span class="pre">-28'-6&quot;</span></code>), Level 2 (<code class="docutils literal notranslate"><span class="pre">-14'-0&quot;</span></code>), Mezzanine (<code class="docutils literal notranslate"><span class="pre">-5'-4&quot;</span></code> with <code class="docutils literal notranslate"><span class="pre">1'-0&quot;</span></code> concrete slab and <code class="docutils literal notranslate"><span class="pre">4&quot;</span></code> Level 3 drop lip), Level 3 (<code class="docutils literal notranslate"><span class="pre">0'-0&quot;</span></code>), Lobby (<code class="docutils literal notranslate"><span class="pre">+1'-4&quot;</span></code>, 3 risers), South Roof (<code class="docutils literal notranslate"><span class="pre">+13'-8&quot;</span></code>), Main Fan Roof (<code class="docutils literal notranslate"><span class="pre">+15'-3&quot;..+16'-2&quot;</span></code>), Auditorium Roof (<code class="docutils literal notranslate"><span class="pre">+17'-10&quot;</span></code>), North Parapet (<code class="docutils literal notranslate"><span class="pre">+17'-11</span> <span class="pre">3/8&quot;</span></code>), and North Daylight Scoop (<code class="docutils literal notranslate"><span class="pre">+21'-4&quot;</span></code>), plus exact <code class="docutils literal notranslate"><span class="pre">10R</span> <span class="pre">+</span> <span class="pre">16R</span></code> U-turn well stairs and <code class="docutils literal notranslate"><span class="pre">22R</span></code> SE flank stair (<code class="docutils literal notranslate"><span class="pre">22-a22</span></code>).</p></li>
         <li><p><strong>Rebuilt watertight 3D model</strong> (<code class="docutils literal notranslate"><span class="pre">166,645</span></code> faces / <code class="docutils literal notranslate"><span class="pre">254,008</span></code> WebGL2 triangles, <code class="docutils literal notranslate"><span class="pre">0</span></code> unpaired edges), updated <code class="docutils literal notranslate"><span class="pre">docs/library-3d.html</span></code> (<code class="docutils literal notranslate"><span class="pre">WP3_M</span> <span class="pre">=</span> <span class="pre">[0,</span> <span class="pre">0]</span></code>, <code class="docutils literal notranslate"><span class="pre">99.4°</span></code> radial cut, <code class="docutils literal notranslate"><span class="pre">Section</span> <span class="pre">B-B</span></code> shifted to <code class="docutils literal notranslate"><span class="pre">Y</span> <span class="pre">=</span> <span class="pre">-26'-5&quot;</span></code> through all 6 skylight throats), regenerated <code class="docutils literal notranslate"><span class="pre">docs/visitor-guide.html</span></code>, and re-captured all 20 QHD studio renders, all 7 recalibrated Photo vs. Model comparisons, and all 5 updated Furniture close-ups.</p></li>
         </ul>
         </section>
-        <section id="id25">
-        <h3>Fixed<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+        <section id="id28">
+        <h3>Fixed<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Off-by-one bookcase shelf-spacing bug</strong> in <code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/aalto_bookcases.py</span></code> (<code class="docutils literal notranslate"><span class="pre">dz_tier</span> <span class="pre">=</span> <span class="pre">z_span</span> <span class="pre">/</span> <span class="pre">n_tiers</span></code>): Mezzanine curved and straight end bookcases now show all <strong>3 full open shelves</strong> seen in archival photographs, stairwell counters show <strong>3 shelves</strong>, and full-height radial stacks show <strong>6 shelves</strong>.</p></li>
         <li><p><strong>Radial stack clearances around <code class="docutils literal notranslate"><span class="pre">Pair_B/C/D</span></code></strong> recomputed for <code class="docutils literal notranslate"><span class="pre">WP</span> <span class="pre">#3A</span></code>’s offset (<code class="docutils literal notranslate"><span class="pre">+2.37..+3.96</span> <span class="pre">ft</span></code> clearance on all 6 paired columns).</p></li>
@@ -431,57 +481,57 @@
         </ul>
         </section>
         </section>
-        <section id="id26">
-        <h2>[0.6.2] - 2026-11-19<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
-        <section id="id27">
-        <h3>Added<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
+        <section id="id29">
+        <h2>[0.6.2] - 2026-11-19<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
+        <section id="id30">
+        <h3>Added<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><code class="docutils literal notranslate"><span class="pre">scripts/capture_furniture_renders.py</span></code>: re-renders furniture-page close-ups from recorded cameras. It starts with the Stool 60 shot; the other close-ups don’t have cameras yet.</p></li>
         </ul>
         </section>
-        <section id="id28">
-        <h3>Fixed<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+        <section id="id31">
+        <h3>Fixed<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Furniture page Stool 60 close-up (<code class="docutils literal notranslate"><span class="pre">docs/furniture/render_03_stool60.jpg</span></code>) re-rendered so it shows the three-legged stools along the Level 3 workbench.</p></li>
         </ul>
         </section>
         </section>
-        <section id="id29">
-        <h2>[0.6.1] - 2026-11-19<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
-        <section id="id30">
-        <h3>Fixed<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
+        <section id="id32">
+        <h2>[0.6.1] - 2026-11-19<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
+        <section id="id33">
+        <h3>Fixed<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Level 3 reading stools are now three-legged Artek <strong>Stool 60</strong>s (L-legs at 120°), as seen in the photos. The model previously built the four-legged E60. The furniture and making-of pages are corrected to match, and all static renders have been regenerated (model is now 133,921 faces).</p></li>
         </ul>
         </section>
         </section>
-        <section id="id31">
-        <h2>[0.6.0] - 2026-11-19<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
-        <section id="id32">
-        <h3>Added<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h3>
+        <section id="id34">
+        <h2>[0.6.0] - 2026-11-19<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h2>
+        <section id="id35">
+        <h3>Added<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Scoop skylight header beams</strong>: three plaster beams run through the main skylight along radial guide rays B, C and D from WP3, spanning radius 25.8–40.0 ft from WP3A at z 3.85–4.55 m (Sheet 48-s17, Main Skylight Frame Details / Detail B). Beam size is estimated from the photos.</p></li>
         <li><p><code class="docutils literal notranslate"><span class="pre">scripts/capture_studio_renders.py</span></code>: standalone studio-render capture. It shoots one camera at a time, checks that the scene JSON finished loading, and retries with a longer wait if it didn’t.</p></li>
         </ul>
         </section>
-        <section id="id33">
-        <h3>Changed<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h3>
+        <section id="id36">
+        <h3>Changed<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Scoop columns Well_1, Well_2 and Well_3 snapped onto rays B, C and D, and cut to stop at the underside of the beams (z 3.85 m).</p></li>
         <li><p>All 20 studio renders and 7 Photo vs. Model renders regenerated with the beams, all at 2560×1440.</p></li>
         </ul>
         </section>
-        <section id="id34">
-        <h3>Fixed<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h3>
+        <section id="id37">
+        <h3>Fixed<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Studio renders that had captured a “Scene Load Error: Failed to fetch” frame (sky and ground only) have been re-shot.</p></li>
         </ul>
         </section>
         </section>
-        <section id="id35">
-        <h2>[0.5.0] - 2026-11-19<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h2>
-        <section id="id36">
-        <h3>Added<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h3>
+        <section id="id38">
+        <h2>[0.5.0] - 2026-11-19<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
+        <section id="id39">
+        <h3>Added<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Panoramic sky &amp; mountain horizon</strong> in <code class="docutils literal notranslate"><span class="pre">docs/library-3d.html</span></code>: camera-aware 3D sky shader with Mt. Hood, Jefferson, Adams and St. Helens placed at their true bearings (rotated to the Abbey’s 28.5° reference-north grid), the western Cascade crest, and the Silverton Hills / Coast Range foothills, all lit by the sun-path model.</p></li>
         <li><p><strong>Tilt-shift lens</strong> (<code class="docutils literal notranslate"><span class="pre">shiftx</span></code> / <code class="docutils literal notranslate"><span class="pre">shifty</span></code> URL parameters) and fixed-size rendering for exact-aspect captures. The far clip plane now scales with camera distance, and fog thins for telephoto views.</p></li>
@@ -491,8 +541,8 @@
         <li><p>Mezzanine-level reference photo (<code class="docutils literal notranslate"><span class="pre">docs/photos/MA-121713-578-web-1400x700.jpg</span></code>).</p></li>
         </ul>
         </section>
-        <section id="id37">
-        <h3>Changed<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
+        <section id="id40">
+        <h3>Changed<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Photo vs. Model</strong> (<code class="docutils literal notranslate"><span class="pre">docs/photo-compare.html</span></code>): shots 01–03 recalibrated. Shot 06 now uses a new photo taken from the mezzanine looking up at the control peninsula rail (the old one repeated Shot 05’s spot). Shot 07 camera moved to head height at the foot of the west stair. Shot 08 camera moved to the east side of the scoop, looking up and west. Shots 06–08 are first-pass alignments.</p></li>
         </ul>
@@ -504,10 +554,10 @@
         </ul>
         </section>
         </section>
-        <section id="id38">
-        <h2>[0.4.6] - 2026-11-18<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
-        <section id="id39">
-        <h3>Added<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h3>
+        <section id="id41">
+        <h2>[0.4.6] - 2026-11-18<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
+        <section id="id42">
+        <h3>Added<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Building with Code</strong> (<code class="docutils literal notranslate"><span class="pre">docs/code.html</span></code>): parametric Python modeling strategy, three-tier module organization (<code class="docutils literal notranslate"><span class="pre">vectors.py</span></code> → <code class="docutils literal notranslate"><span class="pre">primitives.py</span></code> → 8 domain builders), live IngeTrazo + manifold-verification feedback loop, 5-stage Git camera stepper, a 7-pass H-column calibration case study (<code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">D</span></code>), and four before/after viewport bug catches.</p></li>
         <li><p><strong>Furniture &amp; Lamps in Code</strong> (<code class="docutils literal notranslate"><span class="pre">docs/furniture.html</span></code>): piece-by-piece study pairing archival photograph observations, macro 3D studio renders, and Python builder code for the parapet-mounted mushroom reading lamp (<code class="docutils literal notranslate"><span class="pre">add_aalto_parapet_lamp</span></code>), cantilevered linoleum workbench &amp; two-lug steel wall T-brackets, Artek Stool E60 &amp; Chair 69, radial birch bookcases with 5-batten directory screens, counter-height stairwell bookcases, and the curved slatted Control Desk.</p></li>
@@ -516,58 +566,58 @@
         </ul>
         </section>
         </section>
-        <section id="id40">
-        <h2>[0.4.5] - 2026-11-16<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
-        <section id="id41">
-        <h3>Added<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h3>
+        <section id="id43">
+        <h2>[0.4.5] - 2026-11-16<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h2>
+        <section id="id44">
+        <h3>Added<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>The Journey</strong> (<code class="docutils literal notranslate"><span class="pre">docs/journey.html</span></code>): Fr. Barnabas Reasoner’s March 1966 trip to meet Aalto — route map, stop-by-stop story, Wikimedia Commons photos of the buildings he saw (credited), his hopes for the library, and a request to help find his lost photographs.</p></li>
         <li><p>Journey link in every page’s navigation and a Journey card on the home page.</p></li>
         </ul>
         </section>
-        <section id="id42">
-        <h3>Fixed<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h3>
+        <section id="id45">
+        <h3>Fixed<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>README dates the Barnabas report to 1966.</p></li>
         </ul>
         </section>
         </section>
-        <section id="id43">
-        <h2>[0.4.4] - 2026-11-16<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h2>
-        <section id="id44">
-        <h3>Changed<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h3>
+        <section id="id46">
+        <h2>[0.4.4] - 2026-11-16<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h2>
+        <section id="id47">
+        <h3>Changed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>README rewritten for the Abbey community.</strong> It now opens with the building, the live site and what each page is for. A new section covers uses for the library and the Abbey (visitors, tours, stewardship, archive), and sources and credits are listed. Technical notes moved to the end, with corrected build flags and no hard-coded local paths.</p></li>
         </ul>
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id45">
-        <h2>[0.4.3] - 2026-11-15<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
-        <section id="id46">
-        <h3>Added<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h3>
+        <section id="id48">
+        <h2>[0.4.3] - 2026-11-15<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
+        <section id="id49">
+        <h3>Added<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Measuring-grid gallery</strong> in Making the Model, Chapter II (“Scaling the Sheets”): Sheets 3, 4, 5, 6 and 7 with the registered foot grid centred on WP #4, the Sheet 5 ray registration, and the Sheet 13 Section A-A pixel ruler (<code class="docutils literal notranslate"><span class="pre">docs/overlays/grids/</span></code>). Opens in the lightbox; the 3D deep-link is hidden for drawings.</p></li>
         </ul>
         </section>
-        <section id="id47">
-        <h3>Fixed<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h3>
+        <section id="id50">
+        <h3>Fixed<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Photo vs. Model page</strong> (<code class="docutils literal notranslate"><span class="pre">docs/photo-compare.html</span></code>): shots 03–07 all showed shot 08’s photo and render because their <code class="docutils literal notranslate"><span class="pre">&lt;img&gt;</span></code> tags were copy-pasted. Each card now shows its own photo and render. Also corrected the Shot 03 photo size badge.</p></li>
         </ul>
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id48">
-        <h2>[0.4.2] - 2026-11-15<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h2>
-        <section id="id49">
-        <h3>Fixed<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h3>
+        <section id="id51">
+        <h2>[0.4.2] - 2026-11-15<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h2>
+        <section id="id52">
+        <h3>Fixed<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Reading-room parapet continuity</strong>: the west and east clerestory step walls in <code class="docutils literal notranslate"><span class="pre">roof_and_skylights.py</span></code> are now one continuous brick parapet with copper coping. It runs from the west junction along a 48-step arc behind the sloped daylight-scoop skylight to the lounge junction, matching Sheet 13 (A13) and the aerial photographs.</p></li>
         </ul>
         </section>
-        <section id="id50">
-        <h3>Changed<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h3>
+        <section id="id53">
+        <h3>Changed<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Simplified home page</strong> (<code class="docutils literal notranslate"><span class="pre">docs/index.html</span></code>): now a short project intro and a directory of the five suite pages (3D Model, Making the Model, Photo vs. Model, Blueprints, Visitor Guide). The detailed content stays in <code class="docutils literal notranslate"><span class="pre">making-of.html</span></code>.</p></li>
         <li><p>Rebuilt the 3D model (<code class="docutils literal notranslate"><span class="pre">134,737</span></code> faces) and re-captured the 20 QHD studio renders plus exterior photo-match renders 01–02.</p></li>
@@ -575,27 +625,27 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id51">
-        <h2>[0.4.1] - 2026-11-15<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h2>
-        <section id="id52">
-        <h3>Fixed<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h3>
+        <section id="id54">
+        <h2>[0.4.1] - 2026-11-15<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h2>
+        <section id="id55">
+        <h3>Fixed<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Auditorium roof z-fighting</strong>: closed-loop walls in <code class="docutils literal notranslate"><span class="pre">add_wall_strip_ft</span></code> (<code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/primitives.py</span></code>) were emitted as a single unmitred keyhole polygon whose top/bottom caps filled the entire enclosed area. The auditorium parapet &amp; coping caps therefore spanned the whole roof at +6.15 m and z-fought with the envelope wall tops, hiding the slate membrane. Closed loops are now true ring solids (outer ring + inner hole) with wrap-around miters.</p></li>
         <li><p>Removed the duplicate roof-layer brick parapet (coplanar with the Layer 6 auditorium envelope wall), inset the auditorium roof slab to the wall’s inner face, and aligned the copper coping with the envelope wall (0.08 ft overhang each side).</p></li>
         </ul>
         </section>
-        <section id="id53">
-        <h3>Changed<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h3>
+        <section id="id56">
+        <h3>Changed<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Rebuilt the 3D model (<code class="docutils literal notranslate"><span class="pre">134,405</span></code> faces, 0 unmatched edges in Layers 6–7) and re-captured the 20 QHD studio renders plus exterior photo-match renders 01–02.</p></li>
         </ul>
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id54">
-        <h2>[0.4.0] - 2026-11-15<a class="headerlink" href="#id54" title="Link to this heading">¶</a></h2>
-        <section id="id55">
-        <h3>Added<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h3>
+        <section id="id57">
+        <h2>[0.4.0] - 2026-11-15<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h2>
+        <section id="id58">
+        <h3>Added<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Visitor Rack Card &amp; Lobby Orientation Poster Studio (<code class="docutils literal notranslate"><span class="pre">src/phiarchitect/mountangel/wayfinding.py</span></code>, <code class="docutils literal notranslate"><span class="pre">visitor_guide.py</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/visitor-guide.html</span></code>)</strong>:</p>
         <ul>
@@ -621,10 +671,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id56">
-        <h2>[0.3.0] - 2026-11-14<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h2>
-        <section id="id57">
-        <h3>Added<a class="headerlink" href="#id57" title="Link to this heading">¶</a></h3>
+        <section id="id59">
+        <h2>[0.3.0] - 2026-11-14<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h2>
+        <section id="id60">
+        <h3>Added<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>134,459-Face 2-Manifold IngeTrazo 3D Model</strong>:</p>
         <ul>
@@ -682,8 +732,8 @@
         </li>
         </ul>
         </section>
-        <section id="id58">
-        <h3>Changed<a class="headerlink" href="#id58" title="Link to this heading">¶</a></h3>
+        <section id="id61">
+        <h3>Changed<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p>Refactored <code class="docutils literal notranslate"><span class="pre">ingetrazo_3d/components/</span></code> into 9 focused modular builders (<code class="docutils literal notranslate"><span class="pre">regulating_lines</span></code>, <code class="docutils literal notranslate"><span class="pre">site_terrain</span></code>, <code class="docutils literal notranslate"><span class="pre">lower_levels</span></code>, <code class="docutils literal notranslate"><span class="pre">level3_reading_room</span></code>, <code class="docutils literal notranslate"><span class="pre">envelope_and_south_wing</span></code>, <code class="docutils literal notranslate"><span class="pre">roof_and_skylights</span></code>, <code class="docutils literal notranslate"><span class="pre">aalto_bookcases</span></code>, <code class="docutils literal notranslate"><span class="pre">south_wing_interiors</span></code>, <code class="docutils literal notranslate"><span class="pre">primitives</span></code>).</p></li>
         <li><p>Updated WebGL2 scene bundle (<code class="docutils literal notranslate"><span class="pre">docs/overlays/library_3d_scene.json</span></code>) with full campus context and updated material shading.</p></li>
@@ -692,10 +742,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id59">
-        <h2>[0.2.0] - 2026-11-13<a class="headerlink" href="#id59" title="Link to this heading">¶</a></h2>
-        <section id="id60">
-        <h3>Added<a class="headerlink" href="#id60" title="Link to this heading">¶</a></h3>
+        <section id="id62">
+        <h2>[0.2.0] - 2026-11-13<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h2>
+        <section id="id63">
+        <h3>Added<a class="headerlink" href="#id63" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>IngeTrazo 0.6.0 Parametric 3D Pipeline</strong>:</p>
         <ul>
@@ -722,10 +772,10 @@
         </section>
         </section>
         <hr class="docutils" />
-        <section id="id61">
-        <h2>[0.1.0] - 2026-11-10<a class="headerlink" href="#id61" title="Link to this heading">¶</a></h2>
-        <section id="id62">
-        <h3>Added<a class="headerlink" href="#id62" title="Link to this heading">¶</a></h3>
+        <section id="id64">
+        <h2>[0.1.0] - 2026-11-10<a class="headerlink" href="#id64" title="Link to this heading">¶</a></h2>
+        <section id="id65">
+        <h3>Added<a class="headerlink" href="#id65" title="Link to this heading">¶</a></h3>
         <ul class="simple">
         <li><p><strong>Sub-Pixel Constructive Vector Engine (<code class="docutils literal notranslate"><span class="pre">src/phiarchitect/mountangel/vectors.py</span></code>)</strong>:</p>
         <ul>
@@ -927,7 +977,7 @@
 
   <script src="_static/jquery.js?v=5d32c60e"></script>
   <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="_static/documentation_options.js?v=b21de401"></script>
+  <script src="_static/documentation_options.js?v=c3c8ae58"></script>
   <script src="_static/doctools.js?v=fd6eb6e6"></script>
   <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="_static/js/collection_controls.js?v=aec22690"></script>
