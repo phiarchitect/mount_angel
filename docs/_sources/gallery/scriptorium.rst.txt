@@ -65,7 +65,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2823
+- **Constructive Vector Primitives:** 2639
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -113,7 +113,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/04-a4_proof.png
       :alt: Sheet 04-a4 — FLOOR PLAN LEVEL TWO (2 viewports, 6 facts)
 
-      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **197 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/04-a4>`
+      ``04-a4`` — FLOOR PLAN LEVEL TWO · **2 viewports** (1 calibrated) · **199 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/04-a4>`
 
 .. container:: ma-pair-grid
 
@@ -137,38 +137,38 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
       :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)
 
-      ``08-a8`` — REFLECTED CEILING PLAN LEVEL #1 · **2 viewports** (1 calibrated) · **53 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/08-a8>`
+      ``08-a8`` — REFLECTED CEILING PLAN LEVEL #1 · **2 viewports** (1 calibrated) · **16 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/08-a8>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/09-a9_proof.png
       :alt: Sheet 09-a9 — REFLECTED CEILING PLAN LEVEL #2 (4 viewports, 5 facts)
 
-      ``09-a9`` — REFLECTED CEILING PLAN LEVEL #2 · **4 viewports** (1 calibrated) · **47 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/09-a9>`
+      ``09-a9`` — REFLECTED CEILING PLAN LEVEL #2 · **4 viewports** (1 calibrated) · **19 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/09-a9>`
 
    .. figure:: /_static/scriptorium/proofs/10-a10_proof.png
       :alt: Sheet 10-a10 — REFLECTED CEILING PLAN LEVEL #3 & DETAILS (11 viewports, 7 facts)
 
-      ``10-a10`` — REFLECTED CEILING PLAN LEVEL #3 & DETAILS · **11 viewports** (1 calibrated) · **69 vectors** · **7 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/10-a10>`
+      ``10-a10`` — REFLECTED CEILING PLAN LEVEL #3 & DETAILS · **11 viewports** (1 calibrated) · **54 vectors** · **7 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/10-a10>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/29-f1_proof.png
       :alt: Sheet 29-f1 — STACK LAYOUT LEVEL #2 (2 viewports, 5 facts)
 
-      ``29-f1`` — STACK LAYOUT LEVEL #2 · **2 viewports** (1 calibrated) · **116 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/29-f1>`
+      ``29-f1`` — STACK LAYOUT LEVEL #2 · **2 viewports** (1 calibrated) · **67 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/29-f1>`
 
    .. figure:: /_static/scriptorium/proofs/30-f2_proof.png
       :alt: Sheet 30-f2 — STACK LAYOUT LEVEL #3 (3 viewports, 5 facts)
 
-      ``30-f2`` — STACK LAYOUT LEVEL #3 · **3 viewports** (1 calibrated) · **94 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/30-f2>`
+      ``30-f2`` — STACK LAYOUT LEVEL #3 · **3 viewports** (1 calibrated) · **54 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/30-f2>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/31-f3_proof.png
       :alt: Sheet 31-f3 — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) (3 viewports, 5 facts)
 
-      ``31-f3`` — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) · **3 viewports** (1 calibrated) · **104 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/31-f3>`
+      ``31-f3`` — LEVEL 1 FLOOR PLAN STACK LAYOUT (ADD ALTERNATE) · **3 viewports** (1 calibrated) · **52 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/31-f3>`
 
    .. figure:: /_static/scriptorium/proofs/32-s1_proof.png
       :alt: Sheet 32-s1 — GENERAL NOTES & TYPICAL DETAILS (9 viewports, 5 facts)
@@ -294,7 +294,7 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/27-a26_proof.png
       :alt: Sheet 27-a26 — CONTROL COUNTER (5 viewports, 5 facts)
 
-      ``27-a26`` — CONTROL COUNTER · **5 viewports** (1 calibrated) · **6 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/27-a26>`
+      ``27-a26`` — CONTROL COUNTER · **5 viewports** (1 calibrated) · **16 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/27-a26>`
 
    .. figure:: /_static/scriptorium/proofs/28-a27_proof.png
       :alt: Sheet 28-a27 — TOILET PLANS & ELEVATIONS / ENTRY CANOPY (6 viewports, 5 facts)

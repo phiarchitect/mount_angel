@@ -1023,3 +1023,46 @@ body.sv-body {
   background: rgba(245, 158, 11, 0.28);
   border-color: #fbbf24;
 }
+
+/* Cross-Sheet Level Layer Overlays */
+.sv-ov-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-ov-row.is-active-sheet .sv-chk {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.sv-ov-role {
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 0.62rem;
+  color: var(--suite-muted);
+}
+
+.sv-ov-hint {
+  font-size: 0.68rem;
+  color: var(--suite-muted);
+  line-height: 1.38;
+}
+
+.sv-vec-shape.is-overlay {
+  cursor: pointer;
+}
+
+.sv-vec-popup-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-size: 0.64rem;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-bottom: 5px;
+}

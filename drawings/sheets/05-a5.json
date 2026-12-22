@@ -74,12 +74,12 @@
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 6.75,
-      "px_per_ft_y": 6.75,
+      "px_per_ft_x": 4.6,
+      "px_per_ft_y": 4.6,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
         1018.0,
-        92.0
+        96.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -4243,19 +4243,19 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -119.75,
+          -118.75,
           0.0
         ],
         [
-          -119.75,
+          -118.75,
           -30.7
         ],
         [
-          -119.25,
+          -118.25,
           -30.7
         ],
         [
-          -119.25,
+          -118.25,
           0.0
         ]
       ],
@@ -4274,19 +4274,19 @@
       "points_ft": [
         [
           -129.0,
-          -10.225
+          -11.225
         ],
         [
-          -119.5,
-          -10.225
+          -118.5,
+          -11.225
         ],
         [
-          -119.5,
-          -9.775
+          -118.5,
+          -10.775
         ],
         [
           -129.0,
-          -9.775
+          -10.775
         ]
       ],
       "closed": true,
@@ -4304,19 +4304,19 @@
       "points_ft": [
         [
           -129.0,
-          -19.725
+          -20.725
         ],
         [
-          -119.5,
-          -19.725
+          -118.5,
+          -20.725
         ],
         [
-          -119.5,
-          -19.275
+          -118.5,
+          -20.275
         ],
         [
           -129.0,
-          -19.275
+          -20.275
         ]
       ],
       "closed": true,
@@ -4333,19 +4333,19 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -102.25,
+          -104.45,
           0.0
         ],
         [
-          -102.25,
-          -21.0
+          -104.45,
+          -21.8
         ],
         [
-          -101.75,
-          -21.0
+          -103.95,
+          -21.8
         ],
         [
-          -101.75,
+          -103.95,
           0.0
         ]
       ],
@@ -4363,20 +4363,20 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -119.5,
-          -21.075
+          -104.2,
+          -22.075
         ],
         [
           -80.833,
-          -21.075
+          -22.075
         ],
         [
           -80.833,
-          -20.525
+          -21.525
         ],
         [
-          -119.5,
-          -20.525
+          -104.2,
+          -21.525
         ]
       ],
       "closed": true,
@@ -4720,25 +4720,25 @@
       "label": null
     },
     {
-      "id": "a5-120-cat-w",
+      "id": "a5-120-cat-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -62.275,
-          0.0
+          -70.8,
+          -22.275
         ],
         [
-          -62.275,
-          -21.0
+          -21.7,
+          -22.275
         ],
         [
-          -61.725,
-          -21.0
+          -21.7,
+          -21.725
         ],
         [
-          -61.725,
-          0.0
+          -70.8,
+          -21.725
         ]
       ],
       "closed": true,
@@ -4746,119 +4746,29 @@
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Museum / Gallery west partition",
+      "notes": "Microfilm / Public Catalog south corridor wall",
       "label": null
     },
     {
-      "id": "a5-121-cat-mid",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -41.25,
-          0.0
-        ],
-        [
-          -41.25,
-          -21.0
-        ],
-        [
-          -40.75,
-          -21.0
-        ],
-        [
-          -40.75,
-          0.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 6.0,
-      "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Pub. Catalog 305 / Museum divider",
-      "label": null
-    },
-    {
-      "id": "a5-122-cat-e",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -22.075,
-          0.0
-        ],
-        [
-          -22.075,
-          -21.0
-        ],
-        [
-          -21.425,
-          -21.0
-        ],
-        [
-          -21.425,
-          0.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 7.8,
-      "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Lobby West / Coatroom partition",
-      "label": null
-    },
-    {
-      "id": "a5-123-cat-s",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -62.0,
-          -21.275
-        ],
-        [
-          -21.75,
-          -21.275
-        ],
-        [
-          -21.75,
-          -20.725
-        ],
-        [
-          -62.0,
-          -20.725
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 6.6,
-      "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Museum / Catalog south corridor wall",
-      "label": null
-    },
-    {
-      "id": "a5-124-corr-south-n",
+      "id": "a5-121-corr-south-n",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
           -91.17,
-          -28.775
+          -30.975
         ],
         [
-          -30.0,
-          -28.775
+          -37.2,
+          -30.975
         ],
         [
-          -30.0,
-          -28.225
+          -37.2,
+          -30.425
         ],
         [
           -91.17,
-          -28.225
+          -30.425
         ]
       ],
       "closed": true,
@@ -4870,25 +4780,25 @@
       "label": null
     },
     {
-      "id": "a5-125-off-309-e",
+      "id": "a5-122-off-309-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -72.75,
-          -28.5
-        ],
-        [
-          -72.75,
-          -51.67
+          -72.25,
+          -30.7
         ],
         [
           -72.25,
           -51.67
         ],
         [
-          -72.25,
-          -28.5
+          -71.75,
+          -51.67
+        ],
+        [
+          -71.75,
+          -30.7
         ]
       ],
       "closed": true,
@@ -4900,55 +4810,25 @@
       "label": null
     },
     {
-      "id": "a5-126-lounge-311-e",
+      "id": "a5-123-rr-w",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -56.75,
-          -28.5
+          -55.075,
+          -30.7
         ],
         [
-          -56.75,
+          -55.075,
           -51.67
         ],
         [
-          -56.25,
+          -54.525,
           -51.67
         ],
         [
-          -56.25,
-          -28.5
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 6.0,
-      "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Lounge 311 / Restrooms partition",
-      "label": null
-    },
-    {
-      "id": "a5-127-rr-mid",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          -46.275,
-          -28.5
-        ],
-        [
-          -46.275,
-          -51.67
-        ],
-        [
-          -45.725,
-          -51.67
-        ],
-        [
-          -45.725,
-          -28.5
+          -54.525,
+          -30.7
         ]
       ],
       "closed": true,
@@ -4956,59 +4836,59 @@
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Women's / Men's restroom plumbing chase wall",
+      "notes": "Women's / Men's restroom west partition",
       "label": null
     },
     {
-      "id": "a5-128-off-309-n",
+      "id": "a5-124-rr-mid",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -91.17,
-          -34.725
+          -54.8,
+          -41.075
         ],
         [
-          -56.5,
-          -34.725
+          -37.2,
+          -41.075
         ],
         [
-          -56.5,
-          -34.275
+          -37.2,
+          -40.525
         ],
         [
-          -91.17,
-          -34.275
+          -54.8,
+          -40.525
         ]
       ],
       "closed": true,
-      "thickness_in": 5.4,
+      "thickness_in": 6.6,
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Restroom / Office vestibule partition",
+      "notes": "Women's (North) / Men's (South) horizontal plumbing chase",
       "label": null
     },
     {
-      "id": "a5-129-rr-e",
+      "id": "a5-125-rr-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -35.85,
-          -21.0
-        ],
-        [
-          -35.85,
+          -36.85,
           -51.67
         ],
         [
-          -35.15,
-          -51.67
+          -36.85,
+          -30.7
         ],
         [
-          -35.15,
-          -21.0
+          -37.55,
+          -30.7
+        ],
+        [
+          -37.55,
+          -51.67
         ]
       ],
       "closed": true,
@@ -5016,67 +4896,183 @@
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Lobby / Restroom masonry wall (X_RESTROOM_E)",
+      "notes": "Lobby / Restroom masonry wall (lower)",
       "label": null
     },
     {
-      "id": "a5-130-lobby-e-glaz",
+      "id": "a5-126-rr-e-top",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          16.7,
-          -20.514
+          -36.853,
+          -30.748
         ],
         [
-          18.2,
-          -51.684
+          -35.653,
+          -22.048
         ],
         [
-          18.8,
-          -51.656
+          -36.347,
+          -21.952
         ],
         [
-          17.3,
-          -20.486
+          -37.547,
+          -30.652
         ]
       ],
       "closed": true,
-      "thickness_in": 7.2,
+      "thickness_in": 8.4,
       "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
+      "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Lobby / Rare Book Room dividing wall",
+      "notes": "Lobby / Restroom masonry wall (upper return)",
       "label": null
     },
     {
-      "id": "a5-131-vest-n",
+      "id": "a5-127-cat-mid-curve",
       "detail_id": "PLAN/A5",
-      "kind": "curtain_glazing",
+      "kind": "interior_partition",
       "points_ft": [
         [
-          -18.5,
-          -44.225
+          -47.5,
+          -22.0
         ],
         [
-          4.5,
-          -44.225
+          -47.5,
+          -2.5
         ],
         [
-          4.5,
-          -43.775
+          -50.5,
+          4.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Microfilm 314 / Public Catalog 315 curved divider",
+      "label": null
+    },
+    {
+      "id": "a5-128-funnel-west",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -21.351,
+          -22.026
         ],
         [
-          -18.5,
-          -43.775
+          -19.851,
+          -1.526
+        ],
+        [
+          -20.549,
+          -1.474
+        ],
+        [
+          -22.049,
+          -21.974
         ]
       ],
       "closed": true,
-      "thickness_in": 5.4,
+      "thickness_in": 8.4,
       "material_id": null,
-      "fabrica_material_id": "glass_architectural",
+      "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Main Entrance Vestibule inner glazing line",
+      "notes": "West Angled Funnel Wall (Public Catalog 315 / Entry Area 318)",
+      "label": null
+    },
+    {
+      "id": "a5-129-funnel-east-lo",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          19.823,
+          -60.964
+        ],
+        [
+          19.023,
+          -51.634
+        ],
+        [
+          18.177,
+          -51.706
+        ],
+        [
+          18.977,
+          -61.036
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "East Angled Funnel Wall (Rare Book Entry Step)",
+      "label": null
+    },
+    {
+      "id": "a5-130-funnel-east-mid",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          19.022,
+          -51.619
+        ],
+        [
+          15.422,
+          -21.749
+        ],
+        [
+          14.578,
+          -21.851
+        ],
+        [
+          18.178,
+          -51.721
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "East Angled Funnel Wall (Lobby 317 / Rare Book Room 325)",
+      "label": null
+    },
+    {
+      "id": "a5-131-funnel-east-hi",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          13.599,
+          -21.769
+        ],
+        [
+          12.599,
+          -8.769
+        ],
+        [
+          11.801,
+          -8.831
+        ],
+        [
+          12.801,
+          -21.831
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 9.6,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Upper Entry East Wall (AV Booth 320 West Wall)",
       "label": null
     },
     {
@@ -5085,20 +5081,20 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -18.725,
-          -44.0
-        ],
-        [
-          -18.725,
+          -14.275,
           -51.67
         ],
         [
-          -18.275,
-          -51.67
+          -14.275,
+          -44.8
         ],
         [
-          -18.275,
-          -44.0
+          -14.725,
+          -44.8
+        ],
+        [
+          -14.725,
+          -51.67
         ]
       ],
       "closed": true,
@@ -5106,29 +5102,29 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Main Entrance Vestibule west glass wall",
+      "notes": "Main Entrance Vestibule 316 west glass wall",
       "label": null
     },
     {
-      "id": "a5-133-vest-e",
+      "id": "a5-133-vest-n",
       "detail_id": "PLAN/A5",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          4.275,
-          -44.0
+          -14.5,
+          -45.025
         ],
         [
-          4.275,
-          -51.67
+          4.0,
+          -45.025
         ],
         [
-          4.725,
-          -51.67
+          4.0,
+          -44.575
         ],
         [
-          4.725,
-          -44.0
+          -14.5,
+          -44.575
         ]
       ],
       "closed": true,
@@ -5136,29 +5132,59 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Main Entrance Vestibule east glass wall",
+      "notes": "Main Entrance Vestibule 316 inner glazing line",
       "label": null
     },
     {
-      "id": "a5-134-vault-n",
+      "id": "a5-134-vest-e",
+      "detail_id": "PLAN/A5",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          3.775,
+          -44.8
+        ],
+        [
+          3.775,
+          -51.67
+        ],
+        [
+          4.225,
+          -51.67
+        ],
+        [
+          4.225,
+          -44.8
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.4,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Main Entrance Vestibule 316 east glass wall",
+      "label": null
+    },
+    {
+      "id": "a5-135-vault-n",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          12.8,
-          -8.225
+          12.2,
+          -9.225
         ],
         [
           62.4,
-          -8.225
+          -9.225
         ],
         [
           62.4,
-          -7.375
+          -8.375
         ],
         [
-          12.8,
-          -7.375
+          12.2,
+          -8.375
         ]
       ],
       "closed": true,
@@ -5170,25 +5196,25 @@
       "label": null
     },
     {
-      "id": "a5-135-vault-s",
+      "id": "a5-136-vault-s",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          12.8,
-          -20.875
+          13.2,
+          -22.175
         ],
         [
           62.4,
-          -20.875
+          -22.175
         ],
         [
           62.4,
-          -20.125
+          -21.425
         ],
         [
-          12.8,
-          -20.125
+          13.2,
+          -21.425
         ]
       ],
       "closed": true,
@@ -5196,59 +5222,29 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Vault / Workroom South partition",
+      "notes": "Vault / Workroom South concrete wall",
       "label": null
     },
     {
-      "id": "a5-136-vault-w",
+      "id": "a5-137-av-booth-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          12.375,
-          -7.8
+          20.125,
+          -8.8
         ],
         [
-          12.375,
-          -20.5
+          20.125,
+          -21.8
         ],
         [
-          13.225,
-          -20.5
+          20.875,
+          -21.8
         ],
         [
-          13.225,
-          -7.8
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 10.2,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Vault / Lobby concrete wall",
-      "label": null
-    },
-    {
-      "id": "a5-137-vault-e",
-      "detail_id": "PLAN/A5",
-      "kind": "interior_partition",
-      "points_ft": [
-        [
-          21.125,
-          -7.8
-        ],
-        [
-          21.125,
-          -20.5
-        ],
-        [
-          21.875,
-          -20.5
-        ],
-        [
-          21.875,
-          -7.8
+          20.875,
+          -8.8
         ]
       ],
       "closed": true,
@@ -5256,37 +5252,37 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Vault / AV Storage concrete divider",
+      "notes": "AV Booth 320 / Storage concrete divider",
       "label": null
     },
     {
-      "id": "a5-138-av-e",
+      "id": "a5-138-av-store-e",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          34.225,
-          -7.8
+          34.175,
+          -8.8
         ],
         [
-          34.225,
-          -20.5
+          34.175,
+          -21.8
         ],
         [
-          34.775,
-          -20.5
+          34.825,
+          -21.8
         ],
         [
-          34.775,
-          -7.8
+          34.825,
+          -8.8
         ]
       ],
       "closed": true,
-      "thickness_in": 6.6,
+      "thickness_in": 7.8,
       "material_id": null,
-      "fabrica_material_id": "clt_plywood_laminated",
+      "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "AV Storage / Workroom partition",
+      "notes": "AV Storage / Rare Book Vault divider",
       "label": null
     },
     {
@@ -5295,20 +5291,20 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          53.625,
-          -7.8
+          55.425,
+          -8.8
         ],
         [
-          53.625,
-          -20.5
+          55.425,
+          -21.8
         ],
         [
-          54.375,
-          -20.5
+          56.175,
+          -21.8
         ],
         [
-          54.375,
-          -7.8
+          56.175,
+          -8.8
         ]
       ],
       "closed": true,
@@ -5316,239 +5312,161 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Rare Book East Stair enclosure",
+      "notes": "Rare Book Vault / East Stair #4 concrete wall",
       "label": null
     },
     {
-      "id": "a5-140-aud-fold-part",
+      "id": "a5-140-head-lib-diag",
       "detail_id": "PLAN/A5",
       "kind": "interior_partition",
       "points_ft": [
         [
-          17.569,
-          -26.214
+          22.253,
+          12.03
         ],
         [
-          34.569,
-          -20.714
+          34.253,
+          -5.37
         ],
         [
-          34.431,
-          -20.286
+          34.747,
+          -5.03
         ],
         [
-          17.431,
-          -25.786
+          22.747,
+          12.37
         ]
       ],
       "closed": true,
-      "thickness_in": 5.4,
+      "thickness_in": 7.2,
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Rare Book angled audiovisual screen partition",
+      "notes": "Head Librarian 322 / Periodical Lounge 324 diagonal partition",
       "label": null
     },
     {
-      "id": "a5-141-lobby-grid-x-1",
+      "id": "a5-141-head-lib-ret",
       "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
+      "kind": "interior_partition",
       "points_ft": [
         [
-          -26.0,
-          -22.0
+          34.5,
+          -5.5
         ],
         [
-          -26.0,
-          -42.5
+          52.17,
+          -5.5
+        ],
+        [
+          52.17,
+          -4.9
+        ],
+        [
+          34.5,
+          -4.9
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.2,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Head Librarian east closet/hall return",
+      "label": null
+    },
+    {
+      "id": "a5-142-funnel-east-scurve",
+      "detail_id": "PLAN/A5",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          12.2,
+          -8.8
+        ],
+        [
+          12.1,
+          -3.5
+        ],
+        [
+          13.6,
+          2.5
+        ],
+        [
+          17.5,
+          7.5
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "1/A5 S-Curved Corner into Head Librarian alcove",
       "label": null
     },
     {
-      "id": "a5-142-lobby-grid-x-2",
+      "id": "a5-143-aud-fold-part",
       "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
+      "kind": "interior_partition",
       "points_ft": [
         [
-          -18.5,
-          -22.0
+          16.0,
+          -34.0
         ],
         [
-          -18.5,
-          -42.5
+          19.0,
+          -29.5
+        ],
+        [
+          23.0,
+          -25.8
+        ],
+        [
+          34.5,
+          -21.8
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Rare Book Room curving acoustic folding partition",
       "label": null
     },
     {
-      "id": "a5-143-lobby-grid-x-3",
+      "id": "a5-144-entry-steps-ext",
       "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
+      "kind": "stair_flight",
       "points_ft": [
         [
-          -11.0,
-          -22.0
+          -15.5,
+          -51.67
         ],
         [
-          -11.0,
-          -42.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-144-lobby-grid-x-4",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
-        [
-          -3.5,
-          -22.0
+          -15.5,
+          -65.5
         ],
-        [
-          -3.5,
-          -42.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-145-lobby-grid-x-5",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
         [
           4.0,
-          -22.0
+          -65.5
         ],
         [
           4.0,
-          -42.5
+          -51.67
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Exterior exposed-aggregate entry steps outline",
       "label": null
     },
     {
-      "id": "a5-146-lobby-grid-x-6",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
-        [
-          11.5,
-          -22.0
-        ],
-        [
-          11.5,
-          -42.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-147-lobby-grid-y-1",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
-        [
-          -28.0,
-          -28.0
-        ],
-        [
-          18.0,
-          -28.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-148-lobby-grid-y-2",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
-        [
-          -28.0,
-          -35.0
-        ],
-        [
-          18.0,
-          -35.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-149-lobby-grid-y-3",
-      "detail_id": "PLAN/A5",
-      "kind": "millwork_outline",
-      "points_ft": [
-        [
-          -28.0,
-          -42.5
-        ],
-        [
-          18.0,
-          -42.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-PAVE",
-      "notes": "Lobby floor paving grid",
-      "label": null
-    },
-    {
-      "id": "a5-150-aud-podium-arc",
+      "id": "a5-145-aud-podium-arc",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -5638,7 +5556,7 @@
       "label": null
     },
     {
-      "id": "a5-151-well-open-inner",
+      "id": "a5-146-well-open-inner",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -5832,7 +5750,7 @@
       "label": null
     },
     {
-      "id": "a5-152-well-parapet",
+      "id": "a5-147-well-parapet",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6026,7 +5944,7 @@
       "label": null
     },
     {
-      "id": "a5-153-well-mezz-rail",
+      "id": "a5-148-well-mezz-rail",
       "detail_id": "PLAN/A5",
       "kind": "construction_arc",
       "points_ft": [
@@ -6220,7 +6138,7 @@
       "label": null
     },
     {
-      "id": "a5-154-ovhd-scoop-inner",
+      "id": "a5-149-ovhd-scoop-inner",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6398,7 +6316,7 @@
       "label": null
     },
     {
-      "id": "a5-155-ovhd-scoop-outer",
+      "id": "a5-150-ovhd-scoop-outer",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6576,7 +6494,7 @@
       "label": null
     },
     {
-      "id": "a5-156-ovhd-scoop-end-w",
+      "id": "a5-151-ovhd-scoop-end-w",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6598,7 +6516,7 @@
       "label": null
     },
     {
-      "id": "a5-157-ovhd-scoop-end-e",
+      "id": "a5-152-ovhd-scoop-end-e",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6620,7 +6538,7 @@
       "label": null
     },
     {
-      "id": "a5-158-ovhd-hdr-b",
+      "id": "a5-153-ovhd-hdr-b",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6650,7 +6568,7 @@
       "label": null
     },
     {
-      "id": "a5-159-ovhd-hdr-c",
+      "id": "a5-154-ovhd-hdr-c",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6680,7 +6598,7 @@
       "label": null
     },
     {
-      "id": "a5-160-ovhd-hdr-d",
+      "id": "a5-155-ovhd-hdr-d",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6710,7 +6628,7 @@
       "label": null
     },
     {
-      "id": "a5-161-ovhd-oculus-01",
+      "id": "a5-156-ovhd-oculus-01",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6788,7 +6706,7 @@
       "label": null
     },
     {
-      "id": "a5-162-ovhd-oculus-02",
+      "id": "a5-157-ovhd-oculus-02",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6866,7 +6784,7 @@
       "label": null
     },
     {
-      "id": "a5-163-ovhd-oculus-03",
+      "id": "a5-158-ovhd-oculus-03",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -6944,7 +6862,7 @@
       "label": null
     },
     {
-      "id": "a5-164-ovhd-oculus-04",
+      "id": "a5-159-ovhd-oculus-04",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7022,7 +6940,7 @@
       "label": null
     },
     {
-      "id": "a5-165-ovhd-oculus-05",
+      "id": "a5-160-ovhd-oculus-05",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7100,7 +7018,7 @@
       "label": null
     },
     {
-      "id": "a5-166-ovhd-oculus-06",
+      "id": "a5-161-ovhd-oculus-06",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7178,7 +7096,7 @@
       "label": null
     },
     {
-      "id": "a5-167-ovhd-oculus-07",
+      "id": "a5-162-ovhd-oculus-07",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7256,7 +7174,7 @@
       "label": null
     },
     {
-      "id": "a5-168-ovhd-oculus-08",
+      "id": "a5-163-ovhd-oculus-08",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7334,7 +7252,7 @@
       "label": null
     },
     {
-      "id": "a5-169-ovhd-oculus-09",
+      "id": "a5-164-ovhd-oculus-09",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7412,7 +7330,7 @@
       "label": null
     },
     {
-      "id": "a5-170-ovhd-oculus-10",
+      "id": "a5-165-ovhd-oculus-10",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7490,7 +7408,7 @@
       "label": null
     },
     {
-      "id": "a5-171-ovhd-oculus-11",
+      "id": "a5-166-ovhd-oculus-11",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7568,7 +7486,7 @@
       "label": null
     },
     {
-      "id": "a5-172-ovhd-oculus-12",
+      "id": "a5-167-ovhd-oculus-12",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7646,7 +7564,7 @@
       "label": null
     },
     {
-      "id": "a5-173-ovhd-oculus-13",
+      "id": "a5-168-ovhd-oculus-13",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7724,7 +7642,7 @@
       "label": null
     },
     {
-      "id": "a5-174-ovhd-oculus-14",
+      "id": "a5-169-ovhd-oculus-14",
       "detail_id": "PLAN/A5",
       "kind": "overhead_line",
       "points_ft": [
@@ -7802,193 +7720,401 @@
       "label": null
     },
     {
-      "id": "a5-175-control-desk",
+      "id": "a5-170-control-desk-south",
       "detail_id": "PLAN/A5",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          18.847,
-          6.425
+          -10.44,
+          10.01
         ],
         [
-          18.323,
-          8.582
+          -10.424,
+          9.556
         ],
         [
-          17.531,
-          10.655
+          -10.379,
+          9.105
         ],
         [
-          16.483,
-          12.612
+          -10.304,
+          8.657
         ],
         [
-          15.195,
-          14.42
+          -10.199,
+          8.216
         ],
         [
-          13.689,
-          16.051
+          -10.065,
+          7.782
         ],
         [
-          11.988,
-          17.478
+          -9.902,
+          7.359
         ],
         [
-          10.121,
-          18.678
+          -9.712,
+          6.947
         ],
         [
-          8.116,
-          19.632
+          -9.494,
+          6.548
         ],
         [
-          6.007,
-          20.325
+          -9.25,
+          6.166
         ],
         [
-          3.828,
-          20.745
+          -8.982,
+          5.8
         ],
         [
-          1.612,
-          20.886
+          -8.982,
+          5.8
         ],
         [
-          -0.603,
-          20.745
+          -8.379,
+          -2.829
         ],
         [
-          -2.783,
-          20.325
+          -8.379,
+          -2.829
         ],
         [
-          -4.892,
-          19.632
+          -8.299,
+          -3.424
         ],
         [
-          -6.896,
-          18.678
+          -8.144,
+          -4.005
         ],
         [
-          -8.764,
-          17.478
+          -7.916,
+          -4.561
         ],
         [
-          -10.464,
-          16.051
+          -7.62,
+          -5.083
         ],
         [
-          -11.97,
-          14.42
+          -7.26,
+          -5.564
         ],
         [
-          -13.258,
-          12.612
+          -6.842,
+          -5.995
         ],
         [
-          -14.306,
-          10.655
+          -6.373,
+          -6.37
         ],
         [
-          -15.098,
-          8.582
+          -5.859,
+          -6.681
         ],
         [
-          -15.622,
-          6.425
+          -5.311,
+          -6.926
         ],
         [
-          -12.667,
-          5.904
+          -4.735,
+          -7.098
         ],
         [
-          -12.234,
-          7.691
+          -4.143,
+          -7.196
         ],
         [
-          -11.577,
-          9.409
+          -3.543,
+          -7.218
         ],
         [
-          -10.709,
-          11.03
+          -2.945,
+          -7.164
         ],
         [
-          -9.642,
-          12.529
+          -2.358,
+          -7.034
         ],
         [
-          -8.394,
-          13.88
+          -1.793,
+          -6.831
         ],
         [
-          -6.985,
-          15.062
+          -1.258,
+          -6.557
         ],
         [
-          -5.437,
-          16.056
+          -0.763,
+          -6.218
         ],
         [
-          -3.777,
-          16.847
+          -0.314,
+          -5.819
         ],
         [
-          -2.029,
-          17.421
+          0.08,
+          -5.366
         ],
         [
-          -0.223,
-          17.769
+          0.414,
+          -4.866
         ],
         [
-          1.612,
-          17.886
+          0.681,
+          -4.329
         ],
         [
-          3.448,
-          17.769
+          0.878,
+          -3.761
         ],
         [
-          5.254,
-          17.421
+          0.878,
+          -3.761
         ],
         [
-          7.001,
-          16.847
+          3.537,
+          5.827
         ],
         [
-          8.662,
-          16.056
+          3.537,
+          5.827
         ],
         [
-          10.21,
-          15.062
+          3.924,
+          6.103
         ],
         [
-          11.619,
-          13.88
+          4.295,
+          6.401
         ],
         [
-          12.866,
-          12.529
+          4.65,
+          6.718
         ],
         [
-          13.933,
-          11.03
+          4.987,
+          7.053
         ],
         [
-          14.802,
-          9.409
+          5.305,
+          7.406
         ],
         [
-          15.458,
-          7.691
+          5.604,
+          7.776
         ],
         [
-          15.892,
-          5.904
+          5.882,
+          8.162
+        ],
+        [
+          6.139,
+          8.562
+        ],
+        [
+          6.375,
+          8.975
+        ],
+        [
+          6.587,
+          9.4
+        ],
+        [
+          5.131,
+          10.079
+        ],
+        [
+          4.885,
+          9.598
+        ],
+        [
+          4.603,
+          9.137
+        ],
+        [
+          4.287,
+          8.699
+        ],
+        [
+          3.939,
+          8.285
+        ],
+        [
+          3.562,
+          7.899
+        ],
+        [
+          3.156,
+          7.542
+        ],
+        [
+          2.725,
+          7.217
+        ],
+        [
+          2.27,
+          6.925
+        ],
+        [
+          1.795,
+          6.668
+        ],
+        [
+          1.302,
+          6.447
+        ],
+        [
+          1.302,
+          6.447
+        ],
+        [
+          -1.357,
+          -3.141
+        ],
+        [
+          -1.357,
+          -3.141
+        ],
+        [
+          -1.457,
+          -3.43
+        ],
+        [
+          -1.593,
+          -3.703
+        ],
+        [
+          -1.763,
+          -3.957
+        ],
+        [
+          -1.964,
+          -4.188
+        ],
+        [
+          -2.192,
+          -4.391
+        ],
+        [
+          -2.444,
+          -4.563
+        ],
+        [
+          -2.716,
+          -4.702
+        ],
+        [
+          -3.003,
+          -4.805
+        ],
+        [
+          -3.301,
+          -4.871
+        ],
+        [
+          -3.605,
+          -4.899
+        ],
+        [
+          -3.91,
+          -4.888
+        ],
+        [
+          -4.212,
+          -4.838
+        ],
+        [
+          -4.504,
+          -4.75
+        ],
+        [
+          -4.783,
+          -4.626
+        ],
+        [
+          -5.044,
+          -4.468
+        ],
+        [
+          -5.283,
+          -4.277
+        ],
+        [
+          -5.496,
+          -4.058
+        ],
+        [
+          -5.679,
+          -3.814
+        ],
+        [
+          -5.829,
+          -3.548
+        ],
+        [
+          -5.945,
+          -3.265
+        ],
+        [
+          -6.024,
+          -2.97
+        ],
+        [
+          -6.064,
+          -2.667
+        ],
+        [
+          -6.064,
+          -2.667
+        ],
+        [
+          -6.668,
+          5.962
+        ],
+        [
+          -6.668,
+          5.962
+        ],
+        [
+          -7.029,
+          6.26
+        ],
+        [
+          -7.362,
+          6.591
+        ],
+        [
+          -7.662,
+          6.951
+        ],
+        [
+          -7.928,
+          7.338
+        ],
+        [
+          -8.157,
+          7.747
+        ],
+        [
+          -8.347,
+          8.176
+        ],
+        [
+          -8.497,
+          8.62
+        ],
+        [
+          -8.605,
+          9.077
+        ],
+        [
+          -8.67,
+          9.541
+        ],
+        [
+          -8.691,
+          10.01
         ]
       ],
       "closed": true,
@@ -7996,7 +8122,465 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "Hollow C-shaped Circulation / Control Desk Counter",
+      "notes": "5-WP Control Counter South Horseshoe & Arms (from 27-a26)",
+      "label": null
+    },
+    {
+      "id": "a5-171-control-desk-north",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -9.572,
+          12.879
+        ],
+        [
+          -9.292,
+          13.437
+        ],
+        [
+          -8.977,
+          13.976
+        ],
+        [
+          -8.63,
+          14.495
+        ],
+        [
+          -8.252,
+          14.992
+        ],
+        [
+          -7.845,
+          15.465
+        ],
+        [
+          -7.409,
+          15.912
+        ],
+        [
+          -6.947,
+          16.331
+        ],
+        [
+          -6.461,
+          16.722
+        ],
+        [
+          -5.951,
+          17.082
+        ],
+        [
+          -5.42,
+          17.411
+        ],
+        [
+          -4.87,
+          17.706
+        ],
+        [
+          -4.303,
+          17.968
+        ],
+        [
+          -3.722,
+          18.194
+        ],
+        [
+          -3.127,
+          18.384
+        ],
+        [
+          0.015,
+          18.524
+        ],
+        [
+          0.576,
+          18.615
+        ],
+        [
+          1.143,
+          18.65
+        ],
+        [
+          1.711,
+          18.628
+        ],
+        [
+          2.274,
+          18.551
+        ],
+        [
+          2.827,
+          18.418
+        ],
+        [
+          3.364,
+          18.231
+        ],
+        [
+          3.88,
+          17.993
+        ],
+        [
+          4.37,
+          17.704
+        ],
+        [
+          4.829,
+          17.369
+        ],
+        [
+          5.252,
+          16.989
+        ],
+        [
+          5.636,
+          16.57
+        ],
+        [
+          5.977,
+          16.115
+        ],
+        [
+          6.271,
+          15.629
+        ],
+        [
+          6.516,
+          15.116
+        ],
+        [
+          6.709,
+          14.581
+        ],
+        [
+          6.848,
+          14.03
+        ],
+        [
+          6.932,
+          13.468
+        ],
+        [
+          6.96,
+          12.9
+        ],
+        [
+          5.04,
+          12.9
+        ],
+        [
+          5.021,
+          13.278
+        ],
+        [
+          4.965,
+          13.653
+        ],
+        [
+          4.873,
+          14.02
+        ],
+        [
+          4.744,
+          14.376
+        ],
+        [
+          4.581,
+          14.718
+        ],
+        [
+          4.385,
+          15.042
+        ],
+        [
+          4.158,
+          15.345
+        ],
+        [
+          3.902,
+          15.624
+        ],
+        [
+          3.62,
+          15.876
+        ],
+        [
+          3.315,
+          16.1
+        ],
+        [
+          2.988,
+          16.292
+        ],
+        [
+          2.645,
+          16.451
+        ],
+        [
+          2.287,
+          16.575
+        ],
+        [
+          1.919,
+          16.664
+        ],
+        [
+          1.544,
+          16.715
+        ],
+        [
+          1.165,
+          16.73
+        ],
+        [
+          0.788,
+          16.707
+        ],
+        [
+          0.414,
+          16.646
+        ],
+        [
+          -2.598,
+          16.538
+        ],
+        [
+          -3.081,
+          16.384
+        ],
+        [
+          -3.553,
+          16.2
+        ],
+        [
+          -4.013,
+          15.988
+        ],
+        [
+          -4.46,
+          15.748
+        ],
+        [
+          -4.891,
+          15.481
+        ],
+        [
+          -5.305,
+          15.189
+        ],
+        [
+          -5.7,
+          14.871
+        ],
+        [
+          -6.076,
+          14.531
+        ],
+        [
+          -6.429,
+          14.167
+        ],
+        [
+          -6.76,
+          13.783
+        ],
+        [
+          -7.067,
+          13.38
+        ],
+        [
+          -7.349,
+          12.958
+        ],
+        [
+          -7.604,
+          12.52
+        ],
+        [
+          -7.832,
+          12.068
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "5-WP Control Counter North Sweeping Crown (from 27-a26)",
+      "label": null
+    },
+    {
+      "id": "a5-172-control-desk-rail",
+      "detail_id": "PLAN/A5",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -8.708,
+          -2.852
+        ],
+        [
+          -8.622,
+          -3.489
+        ],
+        [
+          -8.456,
+          -4.11
+        ],
+        [
+          -8.213,
+          -4.705
+        ],
+        [
+          -7.897,
+          -5.264
+        ],
+        [
+          -7.511,
+          -5.778
+        ],
+        [
+          -7.064,
+          -6.239
+        ],
+        [
+          -6.562,
+          -6.64
+        ],
+        [
+          -6.012,
+          -6.974
+        ],
+        [
+          -5.425,
+          -7.235
+        ],
+        [
+          -4.81,
+          -7.42
+        ],
+        [
+          -4.176,
+          -7.525
+        ],
+        [
+          -3.534,
+          -7.548
+        ],
+        [
+          -2.894,
+          -7.49
+        ],
+        [
+          -2.266,
+          -7.351
+        ],
+        [
+          -1.662,
+          -7.134
+        ],
+        [
+          -1.09,
+          -6.841
+        ],
+        [
+          -0.559,
+          -6.478
+        ],
+        [
+          -0.079,
+          -6.051
+        ],
+        [
+          0.343,
+          -5.566
+        ],
+        [
+          0.699,
+          -5.032
+        ],
+        [
+          0.986,
+          -4.457
+        ],
+        [
+          1.196,
+          -3.85
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Control Counter Bronze 2-Tier Nose Railing",
+      "label": null
+    },
+    {
+      "id": "a5-173-entry-step-1",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -20.2,
+          -2.2
+        ],
+        [
+          12.5,
+          -2.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Entry Area 2-tread floor transition line #1",
+      "label": null
+    },
+    {
+      "id": "a5-174-entry-step-2",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -20.2,
+          -3.2
+        ],
+        [
+          12.5,
+          -3.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Entry Area 2-tread floor transition line #2",
+      "label": null
+    },
+    {
+      "id": "a5-175-entry-step-3",
+      "detail_id": "PLAN/A5",
+      "kind": "stair_flight",
+      "points_ft": [
+        [
+          -20.2,
+          -4.2
+        ],
+        [
+          12.5,
+          -4.2
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Entry Area 2-tread floor transition line #3",
       "label": null
     },
     {

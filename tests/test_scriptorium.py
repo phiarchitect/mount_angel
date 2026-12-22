@@ -30,7 +30,9 @@ from phiarchitect.mountangel.scriptorium.cad import (
 from phiarchitect.mountangel.scriptorium.datum import (
     BOOKCASE_CENTERLINES,
     BOOKCASE_MODULE_FT,
+    CONTROL_COUNTER_WORLD_ORIGIN_FT,
     bookcase_centerline_params,
+    get_control_counter_geometry_ft,
 )
 from phiarchitect.mountangel.vectors import AaltoGeometry
 
@@ -642,3 +644,53 @@ def test_bookcase_centerlines_integrity() -> None:
         for prim in stacks:
             assert prim["closed"] is False
             assert len(prim["points_ft"]) == 2
+
+
+def test_control_counter_5wp_geometry() -> None:
+    """Verify canonical 5-WP Control Desk keyhole geometry and emission on 27-a26 and 05-a5."""
+    cc = get_control_counter_geometry_ft((0.0, 0.0))
+    assert set(cc["wps"].keys()) == {"WPX", "WPE", "WPD", "WPB", "WPC"}
+    assert len(cc["south_poly"]) >= 8
+    assert len(cc["north_poly"]) >= 8
+    assert len(cc["rail_arc"]) >= 6
+    assert len(cc["west_door_arc"]) >= 4
+    assert len(cc["east_door_arc"]) >= 4
+
+    cc_world = get_control_counter_geometry_ft(CONTROL_COUNTER_WORLD_ORIGIN_FT)
+    ox, oy = CONTROL_COUNTER_WORLD_ORIGIN_FT
+    assert abs(cc_world["wps"]["WPX"][0] - (cc["wps"]["WPX"][0] + ox)) < 1e-6
+    assert abs(cc_world["wps"]["WPX"][1] - (cc["wps"]["WPX"][1] + oy)) < 1e-6
+
+    for sid, expected_wp_labels, suffixes in (
+        ("27-a26", {"WPX", "WPE", "WPD", "WPB", "WPC"}, ("-counter-south", "-counter-north", "-counter-rail")),
+        ("05-a5", {"WP3", "WP3A", "WP4", "WP5", "WP6", "WP8"}, ("-control-desk-south", "-control-desk-north", "-control-desk-rail")),
+    ):
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        prims = rec["primitives"]
+        labels = {p.get("label") for p in prims if p.get("kind") == "working_point"}
+        assert expected_wp_labels <= labels, f"{sid} missing WPs: {expected_wp_labels - labels}"
+        ids = {p["id"] for p in prims}
+        for suf in suffixes:
+            assert any(pid.endswith(suf) for pid in ids), f"{sid} missing {suf}"
+
+
+def test_augmented_plans_deduplicated() -> None:
+    """Augmented sheets (F1-F3, A8-A10) carry discipline-only layers plus WPs and regulating rays."""
+    for sid, required_layer in (
+        ("29-f1", "L-FURN-STACK"),
+        ("30-f2", "L-FURN-STACK"),
+        ("31-f3", "L-FURN-STACK"),
+        ("08-a8", "L-CLNG-OVHD"),
+        ("09-a9", "L-CLNG-OVHD"),
+        ("10-a10", "L-CLNG-OVHD"),
+    ):
+        rec = json.loads((SHEETS_DIR / f"{sid}.json").read_text(encoding="utf-8"))
+        prims = rec["primitives"]
+        kinds = {p["kind"] for p in prims}
+        layers = {p.get("ingetrazo_layer") for p in prims}
+        assert "h_column" not in kinds, f"{sid} still contains duplicated h_column"
+        assert "structural_wall" not in kinds, f"{sid} still contains duplicated structural_wall"
+        assert "stair_flight" not in kinds, f"{sid} still contains duplicated stair_flight"
+        assert "working_point" in kinds, f"{sid} missing working_point datums"
+        assert "regulating_ray" in kinds, f"{sid} missing regulating_ray datums"
+        assert required_layer in layers, f"{sid} missing required layer {required_layer}"
