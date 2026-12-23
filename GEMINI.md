@@ -6,7 +6,7 @@ Digital 3D architectural reconstruction of Alvar Aalto's **Mount Angel Abbey Lib
 
 - **`docsrc/` → `docs/`**: Canonical `photon-platform/publish` Sphinx site (`publish build --repo /home/phi/PROJECTS/phiarchitect/mountangel`) serving `https://phiarchitect.github.io/mount_angel/`. Home, Galleries, Log, Modules (AutoAPI), and About live as conventional RST in `docsrc/`, while the interactive WebGL2 3D model (`library-3d.html`, `library-3d.{js,css}`, `overlays/`) and printable `visitor-guide.html` live as static HTML/assets in `docsrc/_extra/` (`html_extra_path`).
 - **`ingetrazo_3d/` & `src/`**: Parametric Python geometry builders generating the library's structural fan, sunken reading well, curved skylight, custom birch shelving, mushroom lamps, Artek furniture, and 52 surveyed campus trees.
-- **`src/phiarchitect/mountangel/scriptorium/` & `drawings/`**: 47-sheet Architectural Scriptorium (`327` artifacts, `2,848` typed vectors, `294` WorkFacts, `128` bookcase centerlines), 2D redlining workbench (`scriptorium-viewer.html` + `scripts/serve_scriptorium.py`), and 3D Artifact Space (`scriptorium-3d.html`).
+- **`src/phiarchitect/mountangel/scriptorium/` & `drawings/`**: 47-sheet Architectural Scriptorium (`327` artifacts, `2,639` typed vectors, `294` WorkFacts, `128` bookcase centerlines), 2D redlining workbench with live `Level Layers ▾` overlays (`scriptorium-viewer.html` + `scripts/serve_scriptorium.py`), and 3D Artifact Space (`scriptorium-3d.html`).
 - **`build.py` & `scripts/`**: Blender 5.2 Cycles path-tracing, progressive sun-study rendering, and blueprint overlay extractors.
 - **`references/` & `videos/`**: Drawing references and `photon-platform/studio` video packages (`videos/STUDIO.md`).
 

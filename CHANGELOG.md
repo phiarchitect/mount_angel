@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.4.0] - 2026-12-23
+
+### Added
+- **Multi-Discipline Plan Architecture & Live 2D `Level Layers ▾` Overlays (`docsrc/_extra/scriptorium-viewer.{html,css,js}`)**:
+  - Deduplicated augmented plans (`08-a8`, `09-a9`, `10-a10`, `29-f1`, `30-f2`, `31-f3`) to discipline-only layers plus shared working points, regulating rays, and grids (`2,848` → `2,639` total primitives, `-209` duplicate vectors).
+  - Added the live **Level Layers ▾** overlay switcher projecting sibling sheet vectors through the active `PLAN/` transform (`Level 1`, `Level 2`, `Level 3`, `Roof`), auto-loading the corresponding primary construction plan (`03-a3`/`04-a4`/`05-a5`) when viewing an augmented sheet, and surfacing `Overlay · Source:` popups with one-click jump links.
+- **Canonical 5-WP Control Counter & Level 3 Entrance Funnel (`src/phiarchitect/mountangel/scriptorium/datum.py`)**:
+  - Added `CONTROL_COUNTER_WORLD_ORIGIN_FT` and `get_control_counter_geometry_ft()` implementing the exact 5-WP keyhole counter (`WPX`, `WPE`, `WPD`, `WPB`, `WPC`, bronze rail, Dutch door swings, 2-tread floor transition), wired identically into both `27-a26` (`px_per_ft=13.83`) and `05-a5` (`243` primitives including angled entrance funnel walls, Vestibule `316`, S-curve, Head Librarian diagonal, and Restroom plumbing chase).
+- **Enriched `10-a10` RCP & Extended Stacking Verification (`scripts/audit_vertical_stacking.py`, `tests/test_scriptorium.py`)**:
+  - Added the Main Lobby `7 × 5'-6"` coffer/lighting grid and Reading Room radial ceiling coves (`R=46.5'`, `R=78.5'`) to `10-a10` (`54` primitives).
+  - Expanded plumb stacking audits to `90` checks (`0` failures, `0.00042 ft` max drift), verifying `WP3`/`WP3A`/`WP4`/`WP5`/`WP6`/`WP8` across all 14 horizontal plans while scoping column/wall checks to primary arch & structural sheets.
+  - Added `test_control_counter_5wp_geometry()` and `test_augmented_plans_deduplicated()` (`23` total passing tests).
+
+### Fixed
+- **Partitions, Clipped Detail Crops & `27-a26` Fact Reconciliation**:
+  - Refined `04-a4` (`199` primitives) and `03-a3` (`112` primitives) interior partitions, widened clipped bounding boxes across `05-a5`, `07-a7`, `08-a8`, `09-a9`, `10-a10`, `13-a13`, `31-f3`, `36-s5`, `38-s7`, `39-s8`, and `46-s15`, reconciled `27-a26:PLAN/A26` measured facts to `13.83 px/ft`, and removed `11` unused imports in `scripts/trace_scriptorium_complete.py`.
+
+---
+
 ## [2.3.0] - 2026-12-20
 
 ### Added
