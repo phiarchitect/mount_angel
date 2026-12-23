@@ -25,6 +25,7 @@ from phiarchitect.mountangel.vectors import AaltoGeometry, ft, polar_pt
 SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 MANIFEST_PATH = REPO_ROOT / "drawings" / "manifest.json"
 AUDIT_REPORT_PATH = REPO_ROOT / "drawings" / "audit_report.json"
+PLAN_CALIB_AUDIT_PATH = REPO_ROOT / "drawings" / "plan_calibration_audit.json"
 ATOMIC_COVERAGE_PATH = REPO_ROOT / "drawings" / "atomic_coverage.json"
 DETAILS_SRC_DIR = REPO_ROOT / "drawings" / "details"
 STATIC_SCRIPTORIUM_DIR = REPO_ROOT / "docsrc" / "_static" / "scriptorium"
@@ -196,6 +197,11 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
         if ATOMIC_COVERAGE_PATH.exists()
         else {"atomic_sheets": [], "grouped_strip_sheets": []}
     )
+    plan_calib_rms: dict[tuple[str, str], float] = {}
+    if PLAN_CALIB_AUDIT_PATH.exists():
+        calib_doc = json.loads(PLAN_CALIB_AUDIT_PATH.read_text(encoding="utf-8"))
+        for row in calib_doc.get("sheets", []):
+            plan_calib_rms[(str(row["sheet_id"]), str(row["detail_id"]))] = float(row["actual_rms_px"])
 
     sheet_ids = [str(entry["sheet_id"]) for entry in manifest["sheets"]]
     crops_copied = _sync_detail_crops(sheet_ids)
@@ -214,6 +220,9 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
             det_copy = dict(det)
             slug = detail_slug(str(det["detail_id"]))
             det_copy["slug"] = slug
+            rms_val = plan_calib_rms.get((sid, str(det["detail_id"])))
+            if rms_val is not None:
+                det_copy["calibration_rms_px"] = round(rms_val, 3)
             crop_exists = (STATIC_DETAILS_DIR / sid / f"{slug}_crop.png").exists()
             det_copy["crop_url"] = (
                 f"_static/scriptorium/details/{sid}/{slug}_crop.png"

@@ -22,13 +22,13 @@
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.368,
-      "px_per_ft_y": 3.355,
+      "px_per_ft_y": 3.3537,
       "scale_source": "calibrated",
       "origin_px": [
-        622.0,
-        420.0
+        621.95,
+        420.03
       ],
-      "rot_deg": 0.35,
+      "rot_deg": 0.3365,
       "anchor": {
         "plane": "XY",
         "elevation_ft": 4.43,
@@ -74,12 +74,12 @@
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
-      "px_per_ft_x": 4.6,
-      "px_per_ft_y": 4.6,
+      "px_per_ft_x": 6.74,
+      "px_per_ft_y": 6.74,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        1018.0,
-        96.0
+        1024.0,
+        85.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -10440,187 +10440,83 @@
       "points_ft": [
         [
           0.0,
-          0.0
+          -0.742
         ],
         [
-          -0.03,
-          0.513
+          0.0,
+          2.522
         ],
         [
-          -0.121,
-          1.018
+          -0.742,
+          4.006
         ],
         [
-          -0.272,
-          1.509
+          -2.077,
+          5.49
         ],
         [
-          -0.479,
-          1.979
+          -3.561,
+          6.973
         ],
         [
-          -0.74,
-          2.421
+          -4.154,
+          8.457
         ],
         [
-          -1.052,
-          2.829
+          -4.303,
+          10.237
         ],
         [
-          -1.41,
-          3.198
+          -5.045,
+          11.721
         ],
         [
-          -1.809,
-          3.521
+          -6.231,
+          12.611
         ],
         [
-          -2.244,
-          3.794
+          -5.341,
+          12.611
         ],
         [
-          -2.708,
-          4.015
+          -4.154,
+          11.721
         ],
         [
-          -8.408,
-          9.528
+          -3.412,
+          10.237
         ],
         [
-          -8.653,
-          10.474
+          -3.264,
+          8.457
         ],
         [
-          -8.781,
-          11.442
+          -2.671,
+          6.973
         ],
         [
-          -8.789,
-          12.419
+          -1.187,
+          5.49
         ],
         [
-          -8.678,
-          13.389
+          0.148,
+          4.006
         ],
         [
-          -8.45,
-          14.339
+          0.742,
+          2.522
         ],
         [
-          -8.108,
-          15.254
-        ],
-        [
-          -7.657,
-          16.12
-        ],
-        [
-          -7.104,
-          16.925
-        ],
-        [
-          -6.457,
-          17.657
-        ],
-        [
-          -5.725,
-          18.304
-        ],
-        [
-          -5.313,
-          17.776
-        ],
-        [
-          -5.983,
-          17.183
-        ],
-        [
-          -6.576,
-          16.513
-        ],
-        [
-          -7.083,
-          15.775
-        ],
-        [
-          -7.496,
-          14.981
-        ],
-        [
-          -7.81,
-          14.143
-        ],
-        [
-          -8.019,
-          13.273
-        ],
-        [
-          -8.12,
-          12.384
-        ],
-        [
-          -8.112,
-          11.489
-        ],
-        [
-          -7.995,
-          10.601
-        ],
-        [
-          -7.771,
-          9.735
-        ],
-        [
-          -2.959,
-          3.393
-        ],
-        [
-          -2.567,
-          3.207
-        ],
-        [
-          -2.199,
-          2.976
-        ],
-        [
-          -1.862,
-          2.703
-        ],
-        [
-          -1.559,
-          2.392
-        ],
-        [
-          -1.296,
-          2.047
-        ],
-        [
-          -1.075,
-          1.673
-        ],
-        [
-          -0.9,
-          1.276
-        ],
-        [
-          -0.773,
-          0.861
-        ],
-        [
-          -0.696,
-          0.433
-        ],
-        [
-          -0.67,
-          0.0
+          0.742,
+          -0.742
         ]
       ],
       "closed": true,
-      "thickness_in": 8.0,
+      "thickness_in": 9.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "1/A5 S-curved concrete ramp wall (R=4'-4\" & R=8'-0\")",
+      "notes": "1/A5 S-curved concrete entry corner wall (1/4\"=1'-0\")",
       "label": null
     },
     {
@@ -10629,12 +10525,12 @@
       "kind": "construction_arc",
       "points_ft": [
         [
-          -4.33,
+          -6.528,
           0.0
         ],
         [
-          -0.74,
-          2.421
+          0.0,
+          3.116
         ]
       ],
       "closed": false,
@@ -10642,7 +10538,7 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-ARC",
-      "notes": "1/A5 lower R=4'-4\" radius",
+      "notes": "1/A5 lower S-curve radius line",
       "label": null
     },
     {
@@ -10651,12 +10547,12 @@
       "kind": "construction_arc",
       "points_ft": [
         [
-          -0.8,
-          12.0
+          5.935,
+          9.941
         ],
         [
-          -8.45,
-          14.339
+          -2.819,
+          7.418
         ]
       ],
       "closed": false,
@@ -10664,7 +10560,29 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-ARC",
-      "notes": "1/A5 upper R=8'-0\" radius",
+      "notes": "1/A5 upper reverse-curve radius line",
+      "label": null
+    },
+    {
+      "id": "a5d1-004-ramp-ref-west",
+      "detail_id": "1/A5",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -8.605,
+          -1.484
+        ],
+        [
+          -8.605,
+          12.611
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-GRID",
+      "notes": "1/A5 reference wall line",
       "label": null
     }
   ],
@@ -10719,9 +10637,9 @@
       "nominal_value": 61.0,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 204.66,
-      "measured_ft": 61.0015,
-      "residual_in": 0.018,
+      "measured_px": 204.58,
+      "measured_ft": 61.0013,
+      "residual_in": 0.016,
       "verification": "cross_checked",
       "fabrica_material_id": "concrete_board_formed",
       "model_binding": "AaltoGeometry.GRID_Y_1_ABS",

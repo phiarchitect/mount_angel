@@ -230,11 +230,11 @@
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 18.8,
-      "px_per_ft_y": 18.8,
+      "px_per_ft_x": 20.8,
+      "px_per_ft_y": 20.8,
       "scale_source": "calibrated",
       "origin_px": [
-        308.0,
+        300.0,
         356.0
       ],
       "rot_deg": 0.0,
@@ -778,12 +778,12 @@
       "kind": "steel_truss_chord",
       "points_ft": [
         [
-          -4.6667,
-          4.6667
+          -4.1827,
+          4.8558
         ],
         [
-          5.9167,
-          8.3333
+          6.0577,
+          8.5096
         ]
       ],
       "closed": false,
@@ -799,28 +799,28 @@
       "kind": "steel_truss_chord",
       "points_ft": [
         [
-          0.0,
-          0.0
+          -0.0481,
+          0.3365
         ],
         [
-          0.242,
-          1.919
+          0.0962,
+          1.9712
         ],
         [
-          0.953,
-          3.719
+          0.625,
+          3.6058
         ],
         [
-          2.089,
-          5.286
+          1.6346,
+          5.1923
         ],
         [
-          3.578,
-          6.525
+          3.1731,
+          6.6827
         ],
         [
-          5.9167,
-          8.3333
+          6.0577,
+          8.4135
         ]
       ],
       "closed": false,
@@ -836,20 +836,16 @@
       "kind": "steel_truss_chord",
       "points_ft": [
         [
-          5.9167,
-          8.3333
+          9.0385,
+          4.6154
         ],
         [
-          12.3333,
-          0.0
+          12.2596,
+          0.3365
         ],
         [
-          15.0,
-          3.95
-        ],
-        [
-          8.5,
-          3.95
+          13.9423,
+          2.2115
         ]
       ],
       "closed": false,
@@ -865,20 +861,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -6.7021,
-          2.0213
+          -5.7692,
+          1.8269
         ],
         [
-          -5.8511,
-          2.0213
+          -5.0481,
+          1.8269
         ],
         [
-          -5.8511,
-          4.0426
+          -5.0481,
+          3.9423
         ],
         [
-          -6.7021,
-          4.0426
+          -5.7692,
+          3.9423
         ]
       ],
       "closed": true,
@@ -893,20 +889,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -4.4681,
-          2.8723
+          -3.8462,
+          2.5
         ],
         [
-          -3.7234,
-          2.8723
+          -3.2692,
+          2.5
         ],
         [
-          -3.7234,
-          4.4681
+          -3.2692,
+          3.9423
         ],
         [
-          -4.4681,
-          4.4681
+          -3.8462,
+          3.9423
         ]
       ],
       "closed": true,
@@ -921,20 +917,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -1.9149,
-          2.8723
+          -1.3942,
+          2.5
         ],
         [
-          -1.1702,
-          2.8723
+          -0.8173,
+          2.5
         ],
         [
-          -1.1702,
-          4.4681
+          -0.8173,
+          3.9423
         ],
         [
-          -1.9149,
-          4.4681
+          -1.3942,
+          3.9423
         ]
       ],
       "closed": true,
@@ -949,20 +945,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          13.5106,
-          2.766
+          12.5481,
+          2.5
         ],
         [
-          14.3617,
-          2.766
+          13.1731,
+          2.5
         ],
         [
-          14.3617,
-          4.3617
+          13.1731,
+          3.9423
         ],
         [
-          13.5106,
-          4.3617
+          12.5481,
+          3.9423
         ]
       ],
       "closed": true,
@@ -977,11 +973,11 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          -5.0,
+          -5.2885,
           0.0
         ],
         [
-          18.5,
+          15.3846,
           0.0
         ]
       ],
@@ -1172,9 +1168,9 @@
       "nominal_value": 12.3333,
       "unit": "ft",
       "measure_axis": "x",
-      "measured_px": 231.9,
-      "measured_ft": 12.3351,
-      "residual_in": 0.022,
+      "measured_px": 256.53,
+      "measured_ft": 12.3332,
+      "residual_in": -0.001,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
@@ -1193,9 +1189,9 @@
       "nominal_value": 8.3333,
       "unit": "ft",
       "measure_axis": "y",
-      "measured_px": 156.7,
-      "measured_ft": 8.3351,
-      "residual_in": 0.022,
+      "measured_px": 173.33,
+      "measured_ft": 8.3332,
+      "residual_in": -0.001,
       "verification": "cross_checked",
       "fabrica_material_id": "steel_a36",
       "model_binding": "AaltoGeometry.Z_SCOOP_RIDGE_INT_FT",

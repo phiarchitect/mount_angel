@@ -21,14 +21,14 @@
       ],
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
-      "px_per_ft_x": 3.374,
-      "px_per_ft_y": 3.37,
+      "px_per_ft_x": 3.3755,
+      "px_per_ft_y": 3.3712,
       "scale_source": "calibrated",
       "origin_px": [
-        622.6,
-        419.4
+        622.58,
+        419.22
       ],
-      "rot_deg": 0.0,
+      "rot_deg": 0.0072,
       "anchor": {
         "plane": "XY",
         "elevation_ft": 15.75,
@@ -76,8 +76,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        195.0,
-        80.0
+        176.0,
+        52.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -126,8 +126,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        275.0,
-        60.0
+        246.0,
+        74.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -176,8 +176,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        415.0,
-        80.0
+        408.0,
+        82.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -226,8 +226,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        760.0,
-        60.0
+        766.0,
+        50.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -275,7 +275,7 @@
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        980.0,
+        964.0,
         90.0
       ],
       "rot_deg": 0.0,
@@ -325,8 +325,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        200.0,
-        270.0
+        196.0,
+        260.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -376,7 +376,7 @@
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
         180.0,
-        430.0
+        396.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -451,8 +451,8 @@
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        975.0,
-        460.0
+        970.0,
+        440.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -500,8 +500,8 @@
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        160.0,
-        590.0
+        108.0,
+        580.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -4138,20 +4138,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.5,
-          -0.8
+          -0.444,
+          -0.42
         ],
         [
-          0.4,
-          -0.8
+          0.272,
+          -0.42
         ],
         [
-          0.4,
-          0.1
+          0.272,
+          0.247
         ],
         [
-          -0.5,
-          0.1
+          -0.444,
+          0.247
         ]
       ],
       "closed": true,
@@ -4168,12 +4168,12 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.05,
-          0.05
+          -1.259,
+          1.062
         ],
         [
-          -1.4,
-          1.9
+          -0.222,
+          0.123
         ]
       ],
       "closed": false,
@@ -4190,20 +4190,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.3,
-          -0.2
+          -0.272,
+          -0.049
         ],
         [
-          0.4,
-          -0.2
+          0.272,
+          -0.049
         ],
         [
-          0.4,
-          0.5
+          0.272,
+          0.444
         ],
         [
-          -0.3,
-          0.5
+          -0.272,
+          0.444
         ]
       ],
       "closed": true,
@@ -4220,12 +4220,12 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.1,
-          -0.05
+          -0.099,
+          0.123
         ],
         [
-          -1.2,
-          -1.6
+          -1.383,
+          -0.691
         ]
       ],
       "closed": false,
@@ -4242,20 +4242,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.15,
-          -0.25
+          -0.123,
+          -0.222
         ],
         [
-          0.15,
-          -0.25
+          0.148,
+          -0.222
         ],
         [
-          0.15,
-          0.25
+          0.148,
+          0.222
         ],
         [
-          -0.15,
-          0.25
+          -0.123,
+          0.222
         ]
       ],
       "closed": true,
@@ -4272,11 +4272,11 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.5,
+          -0.321,
           0.0
         ],
         [
-          -0.15,
+          -0.123,
           0.0
         ]
       ],
@@ -4294,11 +4294,11 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.15,
+          0.148,
           0.0
         ],
         [
-          0.5,
+          0.444,
           0.0
         ]
       ],
@@ -4316,20 +4316,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.6,
-          -1.0
+          -0.148,
+          -0.173
         ],
         [
-          0.0,
-          -1.0
+          0.173,
+          -0.173
         ],
         [
-          0.0,
-          0.7
+          0.173,
+          0.938
         ],
         [
-          -0.6,
-          0.7
+          -0.148,
+          0.938
         ]
       ],
       "closed": true,
@@ -4346,20 +4346,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          -0.5
+          0.173,
+          -0.173
         ],
         [
-          1.1,
-          -0.5
+          0.914,
+          -0.173
         ],
         [
-          1.1,
-          -0.1
+          0.914,
+          0.173
         ],
         [
-          0.0,
-          -0.1
+          0.173,
+          0.173
         ]
       ],
       "closed": true,
@@ -4376,16 +4376,16 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.0,
-          0.7
+          -0.148,
+          0.815
         ],
         [
-          -0.4,
-          0.9
+          -0.519,
+          0.914
         ],
         [
-          -0.8,
-          0.8
+          -0.84,
+          0.864
         ]
       ],
       "closed": false,
@@ -4402,20 +4402,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.6,
-          -0.6
+          -0.469,
+          -0.543
         ],
         [
-          0.4,
-          -0.6
+          0.469,
+          -0.543
         ],
         [
-          0.4,
-          0.7
+          0.469,
+          0.543
         ],
         [
-          -0.6,
-          0.7
+          -0.469,
+          0.543
         ]
       ],
       "closed": true,
@@ -4432,20 +4432,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.8,
-          -2.5
+          -0.543,
+          -2.963
         ],
         [
-          0.2,
-          -2.5
+          0.593,
+          -2.963
         ],
         [
-          0.2,
-          2.5
+          0.593,
+          2.123
         ],
         [
-          -0.8,
-          2.5
+          -0.543,
+          2.123
         ]
       ],
       "closed": true,
@@ -4462,20 +4462,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -2.0,
-          -1.0
+          -2.321,
+          0.049
         ],
         [
-          -0.8,
-          -1.0
+          -0.543,
+          0.049
         ],
         [
-          -0.8,
-          -0.3
+          -0.543,
+          0.691
         ],
         [
-          -2.0,
-          -0.3
+          -2.321,
+          0.691
         ]
       ],
       "closed": true,
@@ -4492,20 +4492,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.8,
-          -2.5
+          -0.642,
+          -1.136
         ],
         [
-          0.2,
-          -2.5
+          0.642,
+          -1.136
         ],
         [
-          0.2,
-          2.5
+          0.642,
+          2.37
         ],
         [
-          -0.8,
-          2.5
+          -0.642,
+          2.37
         ]
       ],
       "closed": true,
@@ -4522,20 +4522,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -2.0,
-          -1.0
+          -0.148,
+          -6.074
         ],
         [
-          -0.8,
-          -1.0
+          1.481,
+          -6.074
         ],
         [
-          -0.8,
-          -0.3
+          1.481,
+          -1.185
         ],
         [
-          -2.0,
-          -0.3
+          -0.148,
+          -1.185
         ]
       ],
       "closed": true,
@@ -4543,7 +4543,7 @@
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "2/A7 Cantilevered Roof Deck & Cant Strip",
+      "notes": "2/A7 Typical Fascia & Wall Assembly",
       "label": null
     },
     {
@@ -4552,20 +4552,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.5,
-          -1.6
+          -0.444,
+          -0.543
         ],
         [
-          0.5,
-          -1.6
+          0.444,
+          -0.543
         ],
         [
-          0.5,
-          1.5
+          0.444,
+          1.037
         ],
         [
-          -0.5,
-          1.5
+          -0.444,
+          1.037
         ]
       ],
       "closed": true,
@@ -4577,25 +4577,55 @@
       "label": null
     },
     {
+      "id": "a7d13-002-washer-deck",
+      "detail_id": "13/A7",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.617,
+          -0.198
+        ],
+        [
+          -0.444,
+          -0.198
+        ],
+        [
+          -0.444,
+          0.296
+        ],
+        [
+          -2.617,
+          0.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Parapet Coping & Flashing Deck",
+      "label": null
+    },
+    {
       "id": "a7deave-001-eave-fascia",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.4,
-          -1.6
+          -0.988,
+          -1.926
         ],
         [
-          0.2,
-          -1.6
+          0.0,
+          -1.926
         ],
         [
-          0.2,
-          0.2
+          0.0,
+          0.049
         ],
         [
-          -0.4,
-          0.2
+          -0.988,
+          0.049
         ]
       ],
       "closed": true,
@@ -4612,12 +4642,12 @@
       "kind": "roof_profile",
       "points_ft": [
         [
-          0.2,
-          0.2
+          -0.148,
+          0.049
         ],
         [
-          1.8,
-          1.2
+          2.37,
+          1.333
         ]
       ],
       "closed": false,

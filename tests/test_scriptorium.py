@@ -694,3 +694,44 @@ def test_augmented_plans_deduplicated() -> None:
         assert "working_point" in kinds, f"{sid} missing working_point datums"
         assert "regulating_ray" in kinds, f"{sid} missing regulating_ray datums"
         assert required_layer in layers, f"{sid} missing required layer {required_layer}"
+
+
+def test_zero_bbox_overhangs_across_all_47_sheets() -> None:
+    """No traced detail across all 47 sheets has any primitive extending >6.0 px outside bbox_px."""
+    overhangs: list[tuple[str, str, float]] = []
+    for sheet_path in sorted(SHEETS_DIR.glob("*.json")):
+        rec = json.loads(sheet_path.read_text(encoding="utf-8"))
+        sid = rec["sheet_id"]
+        prims = rec.get("primitives", [])
+        for det in rec.get("details", []):
+            did = det["detail_id"]
+            dprims = [p for p in prims if p.get("detail_id") == did]
+            if not (det.get("origin_px") and det.get("px_per_ft_x") and dprims):
+                continue
+            ox, oy = det["origin_px"]
+            sx, sy = det["px_per_ft_x"], det["px_per_ft_y"]
+            rad = math.radians(det.get("rot_deg") or 0.0)
+            c_r, s_r = math.cos(rad), math.sin(rad)
+            x0, y0, x1, y1 = det["bbox_px"]
+            max_out = 0.0
+            for prim in dprims:
+                for u, v in prim.get("points_ft", []):
+                    px = ox + (u * c_r - v * s_r) * sx
+                    py = oy - (u * s_r + v * c_r) * sy
+                    max_out = max(max_out, x0 - px, px - x1, y0 - py, py - y1)
+            if max_out > 6.0:
+                overhangs.append((sid, did, round(max_out, 2)))
+    assert overhangs == [], f"Details extending >6px outside bbox_px: {overhangs}"
+
+
+def test_horizontal_plan_calibration_rms() -> None:
+    """All 16 horizontal plans achieve multi-landmark affine calibration RMS <= 1.2 px."""
+    audit_path = REPO_ROOT / "drawings" / "plan_calibration_audit.json"
+    assert audit_path.exists()
+    report = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert report["sheet_count"] == 16
+    assert report["failure_count"] == 0
+    assert report["max_rms_px"] <= 1.2
+    for row in report["sheets"]:
+        assert row["status"] == "ok"
+        assert row["actual_rms_px"] <= 1.2

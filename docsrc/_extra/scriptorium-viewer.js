@@ -1281,7 +1281,15 @@
       });
     }
 
-    const scopeTxt = focusDet ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})` : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)`;
+    const rmsDet = focusDet && focusDet.calibration_rms_px != null
+      ? focusDet
+      : getPrimaryPlanDetail(sheet);
+    const rmsSuffix = rmsDet && rmsDet.calibration_rms_px != null
+      ? ` · RMS ${Number(rmsDet.calibration_rms_px).toFixed(2)} px`
+      : "";
+    const scopeTxt = focusDet
+      ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})${rmsSuffix}`
+      : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)${rmsSuffix}`;
     document.getElementById("activeScopeBadge").textContent = scopeTxt;
 
     renderUserTracesLayer();

@@ -378,7 +378,7 @@ def build_06_a6(record: dict[str, Any]) -> None:
 
     tb = TraceBuilder("a6", "PLAN/A6")
     # Clip rays/grids cleanly inside visible region of PLAN/A6 scan
-    _add_shared_rays_and_wps(tb, xmin=-94.0, ymin=-2.0, xmax=56.0, ymax=96.0)
+    _add_shared_rays_and_wps(tb, xmin=-94.0, ymin=0.0, xmax=56.0, ymax=96.0)
     _add_grid_lines(tb, -93.0, 56.0, [("6", 0.0)])
 
     # 3 North Faceted H-Columns + 5" Brick Veneer U-Wraps + L1/L2 inner concrete line
@@ -413,7 +413,7 @@ def build_06_a6(record: dict[str, Any]) -> None:
 
     # West Lobby Jamb, Elevator North Return, SW Grid 6 Stub & East Periodical Lounge Exterior Wall
     tb.wall_poly("west-wp4-jamb", thick_wall_poly(G.PT_A, G.PT_A_INNER_JUNC, 1.0, offset_ratio=-0.4), "West Lobby North Return Jamb @ WP #4", mat=MAT_CONC, thick_in=12.0)
-    tb.wall_poly("west-elev-wall", thick_wall_poly(G.PT_A_INNER_JUNC, (VERTICAL_STACK["x_elev_e"], -1.5), 1.0, offset_ratio=0.5), "Elevator / West Wing Concrete Wall (west face plumb on X_ELEV_E)", mat=MAT_CONC, thick_in=12.0)
+    tb.wall_poly("west-elev-wall", thick_wall_poly(G.PT_A_INNER_JUNC, (VERTICAL_STACK["x_elev_e"], 0.0), 1.0, offset_ratio=0.5), "Elevator / West Wing Concrete Wall (west face plumb on X_ELEV_E)", mat=MAT_CONC, thick_in=12.0)
     tb.wall_poly("west-g6-stub", thick_wall_poly((VERTICAL_STACK["x_elev_e"], 0.0), (-93.0, 0.0), 1.15, offset_ratio=-0.45), "West Wing North Brick Wall Stub along Grid 6", mat=MAT_BRICK, thick_in=14.0)
     tb.wall_poly("lounge-east-wall", thick_wall_poly((VERTICAL_STACK["x_lounge_e"], 0.0), G.PT_LOUNGE_JUNC, 1.15, offset_ratio=-0.4), "East Periodical Lounge Exterior Wall (x=52.17' inner face plumb)", mat=MAT_BRICK, thick_in=14.0)
     tb.wall_poly("east-diag-stub", thick_wall_poly(G.PT_LOUNGE_JUNC, (56.5, 40.2), 1.15, offset_ratio=-0.45), "East Diagonal Exterior Wall stub", mat=MAT_BRICK, thick_in=14.0)
@@ -582,19 +582,19 @@ def build_05_a5(record: dict[str, Any]) -> None:
     for det in record["details"]:
         did = det["detail_id"]
         if did == "PLAN/A5":
-            det["origin_px"] = [622.0, 420.0]
+            det["origin_px"] = [621.95, 420.03]
             det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.355
-            det["rot_deg"] = 0.35
+            det["px_per_ft_y"] = 3.3537
+            det["rot_deg"] = 0.3365
             det["status"] = "traced"
         elif did == "1/A5":
             det["bbox_px"] = [952, 0, 1072, 122]
-            det["px_per_ft_x"] = 4.6
-            det["px_per_ft_y"] = 4.6
-            det["origin_px"] = [1018.0, 96.0]
+            det["px_per_ft_x"] = 6.74
+            det["px_per_ft_y"] = 6.74
+            det["origin_px"] = [1024.0, 85.0]
             det["rot_deg"] = 0.0
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A5", 3.368, 3.355)
+    _reconcile_measured_facts(record, "PLAN/A5", 3.368, 3.3537)
 
     tb = TraceBuilder("a5", "PLAN/A5")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=112.0, include_all_wps=True, emit_wps=False)
@@ -791,15 +791,19 @@ def build_05_a5(record: dict[str, Any]) -> None:
 
     _add_wps(tb, -135.0, -65.0, 110.0, 112.0, include_all_wps=True)
 
-    # Calibrated Detail 1/A5 (Dimension Plan 1/4"=1'-0": S-curved concrete ramp/cheek wall)
+    # Calibrated Detail 1/A5 (Dimension Plan 1/4"=1'-0": S-curved concrete entry cheek wall)
+    # Pixel-locked directly to scan double-line wall (origin=[1024.0, 85.0], scale=6.74 px/ft)
     tb1 = TraceBuilder("a5d1", "1/A5")
-    ramp_bot_out = arc_pts((-4.33, 0.0), 4.33, 0.0, 68.0, steps=10)
-    ramp_top_out = arc_pts((-0.8, 12.0), 8.0, 198.0, 128.0, steps=10)
-    ramp_top_in = arc_pts((-0.8, 12.0), 7.33, 128.0, 198.0, steps=10)
-    ramp_bot_in = arc_pts((-4.33, 0.0), 3.66, 68.0, 0.0, steps=10)
-    tb1.wall_poly("ramp-s-wall", _pts_r(ramp_bot_out + ramp_top_out + ramp_top_in + ramp_bot_in), "1/A5 S-curved concrete ramp wall (R=4'-4\" & R=8'-0\")", mat=MAT_CONC, thick_in=8.0)
-    tb1.add("ramp-rad-low", "construction_arc", _pts_r([(-4.33, 0.0), ramp_bot_out[5]]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 lower R=4'-4\" radius")
-    tb1.add("ramp-rad-high", "construction_arc", _pts_r([(-0.8, 12.0), ramp_top_out[5]]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 upper R=8'-0\" radius")
+    def _a5d1_ft(px: float, py: float) -> tuple[float, float]:
+        return ((px - 1024.0) / 6.74, (85.0 - py) / 6.74)
+
+    sc_in_px = [(1024, 90), (1024, 68), (1019, 58), (1010, 48), (1000, 38), (996, 28), (995, 16), (990, 6), (982, 0)]
+    sc_out_px = [(1029, 90), (1029, 68), (1025, 58), (1016, 48), (1006, 38), (1002, 28), (1001, 16), (996, 6), (988, 0)]
+    sc_poly = [_a5d1_ft(x, y) for x, y in sc_in_px] + [_a5d1_ft(x, y) for x, y in reversed(sc_out_px)]
+    tb1.wall_poly("ramp-s-wall", _pts_r(sc_poly), "1/A5 S-curved concrete entry corner wall (1/4\"=1'-0\")", mat=MAT_CONC, thick_in=9.0)
+    tb1.add("ramp-rad-low", "construction_arc", _pts_r([_a5d1_ft(980, 85), _a5d1_ft(1024, 64)]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 lower S-curve radius line")
+    tb1.add("ramp-rad-high", "construction_arc", _pts_r([_a5d1_ft(1064, 18), _a5d1_ft(1005, 35)]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 upper reverse-curve radius line")
+    tb1.add("ramp-ref-west", "datum_line", _pts_r([_a5d1_ft(966, 95), _a5d1_ft(966, 0)]), ingetrazo_layer="L-ANNO-GRID", notes="1/A5 reference wall line")
 
     record["primitives"] = tb.items + tb1.items
 
@@ -807,12 +811,12 @@ def build_05_a5(record: dict[str, Any]) -> None:
 def build_04_a4(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A4":
-            det["origin_px"] = [621.2, 421.0]
-            det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.360
-            det["rot_deg"] = 0.32
+            det["origin_px"] = [620.9, 420.72]
+            det["px_per_ft_x"] = 3.3663
+            det["px_per_ft_y"] = 3.3566
+            det["rot_deg"] = 0.3301
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A4", 3.368, 3.360)
+    _reconcile_measured_facts(record, "PLAN/A4", 3.3663, 3.3566)
 
     tb = TraceBuilder("a4", "PLAN/A4")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-64.0, xmax=110.0, ymax=112.0, include_all_wps=True)
@@ -937,10 +941,10 @@ def build_03_a3(record: dict[str, Any]) -> None:
     for det in record["details"]:
         did = det["detail_id"]
         if did == "PLAN/A3":
-            det["origin_px"] = [619.8, 420.8]
+            det["origin_px"] = [619.38, 420.83]
             det["px_per_ft_x"] = 3.362
-            det["px_per_ft_y"] = 3.345
-            det["rot_deg"] = 0.35
+            det["px_per_ft_y"] = 3.3499
+            det["rot_deg"] = 0.3321
             det["status"] = "traced"
         elif did == "BOND/A3":
             det["px_per_ft_x"] = 13.5
@@ -1083,10 +1087,10 @@ def build_10_a10(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A10":
             det["bbox_px"] = [148, 52, 1005, 682]
-            det["origin_px"] = [623.4, 422.2]
-            det["px_per_ft_x"] = 3.367
-            det["px_per_ft_y"] = 3.349
-            det["rot_deg"] = 0.02
+            det["origin_px"] = [623.39, 422.2]
+            det["px_per_ft_x"] = 3.3672
+            det["px_per_ft_y"] = 3.3487
+            det["rot_deg"] = 0.0174
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A10", 3.367, 3.349)
 
@@ -1111,10 +1115,10 @@ def build_09_a9(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A9":
             det["bbox_px"] = [110, 54, 965, 590]
-            det["origin_px"] = [614.95, 419.0]
-            det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.365
-            det["rot_deg"] = 0.25
+            det["origin_px"] = [615.05, 419.51]
+            det["px_per_ft_x"] = 3.3698
+            det["px_per_ft_y"] = 3.3656
+            det["rot_deg"] = 0.278
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A9", 3.368, 3.365)
 
@@ -1129,10 +1133,10 @@ def build_08_a8(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A8":
             det["bbox_px"] = [110, 56, 985, 560]
-            det["origin_px"] = [618.5, 422.5]
-            det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.355
-            det["rot_deg"] = 0.30
+            det["origin_px"] = [618.1, 422.24]
+            det["px_per_ft_x"] = 3.3673
+            det["px_per_ft_y"] = 3.3586
+            det["rot_deg"] = 0.3261
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A8", 3.368, 3.355)
 
@@ -1521,16 +1525,16 @@ def build_02_a2(record: dict[str, Any]) -> None:
         if det["detail_id"] == "PLAN/A2":
             det["scale_label"] = '1/16" = 1\'-0"'
             det["scale_ratio"] = 192.0
-            det["px_per_ft_x"] = 1.680
-            det["px_per_ft_y"] = 1.668
+            det["px_per_ft_x"] = 1.6503
+            det["px_per_ft_y"] = 1.6714
             det["scale_source"] = "calibrated"
-            det["origin_px"] = [553.2, 398.6]
-            det["rot_deg"] = -0.2
+            det["origin_px"] = [559.39, 399.54]
+            det["rot_deg"] = -0.6085
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A2", 1.680, 1.668)
+    _reconcile_measured_facts(record, "PLAN/A2", 1.6503, 1.6714)
     record["notes"] = (
-        "Site Plan calibrated at 1/16\" = 1'-0\" (1.680 x 1.668 px/ft, rot=-0.2°, origin WP #3 @ [553.2, 398.6]) "
-        "matching the basement wall redline and canonical Level 1 & Level 3 footprints."
+        "Site Plan calibrated at 1/16\" = 1'-0\" (1.650 x 1.671 px/ft, rot=-0.61°, origin WP #3 @ [559.39, 399.54]) "
+        "matching the basement wall redline and canonical Level 1 & Level 3 footprints (RMS 0.25 px)."
     )
 
     tb = TraceBuilder("a2", "PLAN/A2")
@@ -1866,10 +1870,10 @@ def build_07_a7(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A7":
             det["bbox_px"] = [148, 72, 1005, 642]
-            det["origin_px"] = [622.6, 419.4]
-            det["px_per_ft_x"] = 3.374
-            det["px_per_ft_y"] = 3.370
-            det["rot_deg"] = 0.0
+            det["origin_px"] = [622.58, 419.22]
+            det["px_per_ft_x"] = 3.3755
+            det["px_per_ft_y"] = 3.3712
+            det["rot_deg"] = 0.0072
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A7", 3.374, 3.370)
 
@@ -1934,10 +1938,10 @@ def build_33_s2(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 1 Framing & Foundation Plan 33-s2."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S2":
-            det["origin_px"] = [619.7, 417.5]
-            det["px_per_ft_x"] = 3.372
-            det["px_per_ft_y"] = 3.388
-            det["rot_deg"] = 0.14
+            det["origin_px"] = [619.63, 417.52]
+            det["px_per_ft_x"] = 3.3729
+            det["px_per_ft_y"] = 3.3879
+            det["rot_deg"] = 0.1387
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/S2", 3.372, 3.388)
 
@@ -2017,10 +2021,10 @@ def build_34_s3(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 2 Framing & Foundation Plan 34-s3."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S3":
-            det["origin_px"] = [617.7, 417.0]
-            det["px_per_ft_x"] = 3.368
-            det["px_per_ft_y"] = 3.384
-            det["rot_deg"] = 0.36
+            det["origin_px"] = [617.86, 417.6]
+            det["px_per_ft_x"] = 3.3681
+            det["px_per_ft_y"] = 3.3781
+            det["rot_deg"] = 0.3412
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/S3", 3.368, 3.384)
 
@@ -2058,10 +2062,10 @@ def build_35_s4(record: dict[str, Any]) -> None:
     """Calibrate and trace Level 3 Framing & Foundation Plan 35-s4."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S4":
-            det["origin_px"] = [617.8, 417.3]
-            det["px_per_ft_x"] = 3.369
-            det["px_per_ft_y"] = 3.390
-            det["rot_deg"] = 0.31
+            det["origin_px"] = [617.81, 417.29]
+            det["px_per_ft_x"] = 3.3689
+            det["px_per_ft_y"] = 3.3897
+            det["rot_deg"] = 0.3104
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/S4", 3.369, 3.390)
 
@@ -2127,10 +2131,10 @@ def build_36_s5(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S5":
             det["bbox_px"] = [52, 52, 1066, 695]
-            det["origin_px"] = [618.2, 418.2]
-            det["px_per_ft_x"] = 3.367
-            det["px_per_ft_y"] = 3.388
-            det["rot_deg"] = -0.05
+            det["origin_px"] = [618.19, 418.2]
+            det["px_per_ft_x"] = 3.3672
+            det["px_per_ft_y"] = 3.3881
+            det["rot_deg"] = -0.053
             det["status"] = "traced"
         elif det["detail_id"] == "VAULT_CEIL/S5":
             det["bbox_px"] = [848, 438, 1066, 565]

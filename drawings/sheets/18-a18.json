@@ -25,8 +25,8 @@
       "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        204.0,
-        293.7
+        223.0,
+        264.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -78,8 +78,8 @@
       "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        450.0,
-        293.7
+        468.0,
+        264.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -131,8 +131,8 @@
       "px_per_ft_y": 20.8,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        804.0,
-        293.7
+        818.0,
+        264.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -184,7 +184,7 @@
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        186.0,
+        120.0,
         376.0
       ],
       "rot_deg": 0.0,
@@ -233,7 +233,7 @@
       "px_per_ft_y": 40.5,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        186.0,
+        120.0,
         626.0
       ],
       "rot_deg": 0.0,
@@ -282,7 +282,7 @@
       "px_per_ft_y": 20.25,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        396.0,
+        342.0,
         528.0
       ],
       "rot_deg": 0.0,
@@ -331,12 +331,12 @@
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
-      "px_per_ft_x": 22.05,
-      "px_per_ft_y": 22.05,
+      "px_per_ft_x": 20.8,
+      "px_per_ft_y": 20.8,
       "scale_source": "calibrated",
       "origin_px": [
-        681.0,
-        613.0
+        682.0,
+        585.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -382,24 +382,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.3,
-          -1.5
+          -0.529,
+          -2.404
         ],
         [
-          1.5,
-          -1.5
+          0.817,
+          -2.404
         ],
         [
-          1.5,
-          0.7
+          0.817,
+          0.0
         ],
         [
-          -0.3,
-          0.7
+          -0.529,
+          0.0
         ]
       ],
       "closed": true,
-      "thickness_in": 18.0,
+      "thickness_in": 16.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -412,20 +412,20 @@
       "kind": "structural_slab",
       "points_ft": [
         [
-          0.8,
-          0.7
+          0.817,
+          -0.577
         ],
         [
-          5.8,
-          0.7
+          4.952,
+          -0.577
         ],
         [
-          5.8,
-          1.33
+          4.952,
+          0.0
         ],
         [
-          0.8,
-          1.33
+          0.817,
+          0.0
         ]
       ],
       "closed": true,
@@ -442,24 +442,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          1.33
+          -0.337,
+          0.0
         ],
         [
-          1.1,
-          1.33
+          0.625,
+          0.0
         ],
         [
-          1.1,
-          2.2
+          0.625,
+          1.154
         ],
         [
-          0.0,
-          2.2
+          -0.337,
+          1.154
         ]
       ],
       "closed": true,
-      "thickness_in": 13.0,
+      "thickness_in": 12.0,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
@@ -472,28 +472,28 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          11.4
+          -0.337,
+          8.846
         ],
         [
-          1.1,
-          11.4
+          0.625,
+          8.846
         ],
         [
-          1.1,
-          15.0
+          0.625,
+          12.5
         ],
         [
-          0.0,
-          15.0
+          -0.337,
+          12.5
         ]
       ],
       "closed": true,
-      "thickness_in": 13.0,
+      "thickness_in": 12.0,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
+      "notes": "Upper South Wall Brick Fascia",
       "label": null
     },
     {
@@ -502,28 +502,28 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.5,
-          11.6
+          0.625,
+          8.75
         ],
         [
-          5.8,
-          11.6
+          4.952,
+          8.75
         ],
         [
-          5.8,
-          12.6
+          4.952,
+          9.423
         ],
         [
-          0.5,
-          12.6
+          0.625,
+          9.423
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 10.0,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "notes": "Roof Framing & Plaster Soffit",
       "label": null
     },
     {
@@ -532,20 +532,20 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.25,
-          2.2
+          -0.048,
+          1.154
         ],
         [
-          0.65,
-          2.2
+          0.433,
+          1.154
         ],
         [
-          0.65,
-          11.4
+          0.433,
+          8.846
         ],
         [
-          0.25,
-          11.4
+          -0.048,
+          8.846
         ]
       ],
       "closed": true,
@@ -553,7 +553,7 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-SECT-GLAZ",
-      "notes": "3/A18 Aluminum Curtain Wall / Door Elevation",
+      "notes": "3/A18 Lobby Curtain Glazing",
       "label": null
     },
     {
@@ -562,24 +562,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.3,
-          -1.5
+          -0.577,
+          -2.404
         ],
         [
-          1.5,
-          -1.5
+          0.577,
+          -2.404
         ],
         [
-          1.5,
-          0.7
+          0.577,
+          0.0
         ],
         [
-          -0.3,
-          0.7
+          -0.577,
+          0.0
         ]
       ],
       "closed": true,
-      "thickness_in": 18.0,
+      "thickness_in": 16.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -592,20 +592,20 @@
       "kind": "structural_slab",
       "points_ft": [
         [
-          0.8,
-          0.7
+          0.577,
+          -0.577
         ],
         [
-          5.8,
-          0.7
+          11.154,
+          -0.577
         ],
         [
-          5.8,
-          1.33
+          11.154,
+          0.0
         ],
         [
-          0.8,
-          1.33
+          0.577,
+          0.0
         ]
       ],
       "closed": true,
@@ -613,119 +613,89 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Lobby Level Floor Slab (+1'-4\")",
+      "notes": "Vestibule & Lobby Floor Slab (+1'-4\")",
       "label": null
     },
     {
-      "id": "a18d2-003-sill-brick",
+      "id": "a18d2-003-head-brick",
       "detail_id": "2/A18",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          1.33
+          -0.577,
+          8.846
         ],
         [
-          1.1,
-          1.33
+          0.385,
+          8.846
         ],
         [
-          1.1,
-          2.2
+          0.385,
+          12.5
         ],
         [
-          0.0,
-          2.2
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 13.0,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "South Brick Sill Curb",
-      "label": null
-    },
-    {
-      "id": "a18d2-004-head-brick",
-      "detail_id": "2/A18",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.0,
-          11.4
-        ],
-        [
-          1.1,
-          11.4
-        ],
-        [
-          1.1,
-          15.0
-        ],
-        [
-          0.0,
-          15.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 13.0,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
-      "label": null
-    },
-    {
-      "id": "a18d2-005-roof-deck",
-      "detail_id": "2/A18",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.5,
-          11.6
-        ],
-        [
-          5.8,
-          11.6
-        ],
-        [
-          5.8,
-          12.6
-        ],
-        [
-          0.5,
-          12.6
+          -0.577,
+          12.5
         ]
       ],
       "closed": true,
       "thickness_in": 12.0,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
+      "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "notes": "Upper South Wall Brick Fascia",
       "label": null
     },
     {
-      "id": "a18d2-006-curtain-glz",
+      "id": "a18d2-004-roof-deck",
+      "detail_id": "2/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.385,
+          8.75
+        ],
+        [
+          11.154,
+          8.75
+        ],
+        [
+          11.154,
+          9.423
+        ],
+        [
+          0.385,
+          9.423
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Vestibule Roof Framing & Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d2-005-curtain-glz",
       "detail_id": "2/A18",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.25,
-          2.2
+          -0.192,
+          1.154
         ],
         [
-          0.65,
-          2.2
+          0.288,
+          1.154
         ],
         [
-          0.65,
-          11.4
+          0.288,
+          8.846
         ],
         [
-          0.25,
-          11.4
+          -0.192,
+          8.846
         ]
       ],
       "closed": true,
@@ -733,21 +703,21 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-SECT-GLAZ",
-      "notes": "2/A18 Aluminum Curtain Wall / Door Elevation",
+      "notes": "2/A18 Lobby Entrance Wall",
       "label": null
     },
     {
-      "id": "a18d2-007-transom",
+      "id": "a18d2-006-transom",
       "detail_id": "2/A18",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.25,
-          8.33
+          -0.192,
+          6.923
         ],
         [
-          5.5,
-          8.33
+          5.865,
+          6.923
         ]
       ],
       "closed": false,
@@ -755,7 +725,7 @@
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-SECT-GLAZ",
-      "notes": "8'-4\" Lobby Entrance Door Transom Bar",
+      "notes": "Entrance Door Transom Bar",
       "label": null
     },
     {
@@ -764,24 +734,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.3,
-          -1.5
+          -0.865,
+          -2.404
         ],
         [
-          1.5,
-          -1.5
+          0.481,
+          -2.404
         ],
         [
-          1.5,
-          0.7
+          0.481,
+          0.0
         ],
         [
-          -0.3,
-          0.7
+          -0.865,
+          0.0
         ]
       ],
       "closed": true,
-      "thickness_in": 18.0,
+      "thickness_in": 16.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -794,20 +764,20 @@
       "kind": "structural_slab",
       "points_ft": [
         [
-          0.8,
-          0.7
+          0.481,
+          -0.577
         ],
         [
-          5.8,
-          0.7
+          7.885,
+          -0.577
         ],
         [
-          5.8,
-          1.33
+          7.885,
+          0.0
         ],
         [
-          0.8,
-          1.33
+          0.481,
+          0.0
         ]
       ],
       "closed": true,
@@ -815,119 +785,89 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Lobby Level Floor Slab (+1'-4\")",
+      "notes": "Corridor Floor Slab (+1'-4\")",
       "label": null
     },
     {
-      "id": "a18d1-003-sill-brick",
+      "id": "a18d1-003-head-brick",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          1.33
+          -0.673,
+          7.019
         ],
         [
-          1.1,
-          1.33
+          0.288,
+          7.019
         ],
         [
-          1.1,
-          2.2
+          0.288,
+          12.5
         ],
         [
-          0.0,
-          2.2
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 13.0,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "South Brick Sill Curb",
-      "label": null
-    },
-    {
-      "id": "a18d1-004-head-brick",
-      "detail_id": "1/A18",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.0,
-          11.4
-        ],
-        [
-          1.1,
-          11.4
-        ],
-        [
-          1.1,
-          15.0
-        ],
-        [
-          0.0,
-          15.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 13.0,
-      "material_id": null,
-      "fabrica_material_id": "brick_fired_clay",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Upper South Wall Brick Fascia & Parapet (+15'-0\")",
-      "label": null
-    },
-    {
-      "id": "a18d1-005-roof-deck",
-      "detail_id": "1/A18",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          0.5,
-          11.6
-        ],
-        [
-          5.8,
-          11.6
-        ],
-        [
-          5.8,
-          12.6
-        ],
-        [
-          0.5,
-          12.6
+          -0.673,
+          12.5
         ]
       ],
       "closed": true,
       "thickness_in": 12.0,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
+      "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Roof Framing, Metal Deck & Lath/Plaster Soffit",
+      "notes": "Corridor Upper Wall & Brick Header",
       "label": null
     },
     {
-      "id": "a18d1-006-curtain-glz",
+      "id": "a18d1-004-roof-deck",
+      "detail_id": "1/A18",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.288,
+          8.75
+        ],
+        [
+          7.885,
+          8.75
+        ],
+        [
+          7.885,
+          9.423
+        ],
+        [
+          0.288,
+          9.423
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Corridor Roof Framing & Soffit",
+      "label": null
+    },
+    {
+      "id": "a18d1-005-curtain-glz",
       "detail_id": "1/A18",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.25,
-          2.2
+          -0.481,
+          1.154
         ],
         [
-          0.65,
-          2.2
+          0.0,
+          1.154
         ],
         [
-          0.65,
-          11.4
+          0.0,
+          7.019
         ],
         [
-          0.25,
-          11.4
+          -0.481,
+          7.019
         ]
       ],
       "closed": true,
@@ -935,29 +875,29 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-SECT-GLAZ",
-      "notes": "1/A18 Aluminum Curtain Wall / Door Elevation",
+      "notes": "1/A18 Corridor Exterior Glazing",
       "label": null
     },
     {
-      "id": "a18d1-007-conical-well",
+      "id": "a18d1-006-conical-well",
       "detail_id": "1/A18",
       "kind": "window_opening",
       "points_ft": [
         [
-          2.5,
-          11.6
+          1.442,
+          9.231
         ],
         [
-          3.1,
-          15.2
+          1.923,
+          12.404
         ],
         [
-          4.7,
-          15.2
+          4.712,
+          12.404
         ],
         [
-          5.3,
-          11.6
+          5.192,
+          9.231
         ]
       ],
       "closed": true,
@@ -1001,75 +941,75 @@
         ],
         [
           0.023,
-          0.726
+          0.719
         ],
         [
           0.09,
-          1.446
+          1.433
         ],
         [
           0.202,
-          2.156
+          2.135
         ],
         [
           0.357,
-          2.849
+          2.822
         ],
         [
           0.555,
-          3.52
+          3.487
         ],
         [
           0.793,
-          4.165
+          4.125
         ],
         [
           1.071,
-          4.778
+          4.732
         ],
         [
           1.385,
-          5.354
+          5.303
         ],
         [
           1.734,
-          5.89
+          5.834
         ],
         [
           2.115,
-          6.381
+          6.32
         ],
         [
           2.524,
-          6.824
+          6.758
         ],
         [
           2.96,
-          7.214
+          7.145
         ],
         [
           3.418,
-          7.55
+          7.477
         ],
         [
           3.895,
-          7.828
+          7.752
         ],
         [
           4.388,
-          8.046
+          7.969
         ],
         [
           4.892,
-          8.203
+          8.125
         ],
         [
           5.404,
-          8.298
+          8.219
         ],
         [
           5.92,
-          8.33
+          8.25
         ]
       ],
       "closed": false,
@@ -1091,147 +1031,147 @@
         ],
         [
           0.023,
-          0.726
+          0.719
         ],
         [
           0.09,
-          1.446
+          1.433
         ],
         [
           0.202,
-          2.156
+          2.135
         ],
         [
           0.357,
-          2.849
+          2.822
         ],
         [
           0.555,
-          3.52
+          3.487
         ],
         [
           0.793,
-          4.165
+          4.125
         ],
         [
           1.071,
-          4.778
+          4.732
         ],
         [
           1.385,
-          5.354
+          5.303
         ],
         [
           1.734,
-          5.89
+          5.834
         ],
         [
           2.115,
-          6.381
+          6.32
         ],
         [
           2.524,
-          6.824
+          6.758
         ],
         [
           2.96,
-          7.214
+          7.145
         ],
         [
           3.418,
-          7.55
+          7.477
         ],
         [
           3.895,
-          7.828
+          7.752
         ],
         [
           4.388,
-          8.046
+          7.969
         ],
         [
           4.892,
-          8.203
+          8.125
         ],
         [
           5.404,
-          8.298
+          8.219
         ],
         [
           5.92,
-          8.33
+          8.25
         ],
         [
           5.57,
-          8.48
+          8.4
         ],
         [
           5.054,
-          8.448
+          8.369
         ],
         [
           4.542,
-          8.353
+          8.275
         ],
         [
           4.038,
-          8.196
+          8.119
         ],
         [
           3.545,
-          7.978
+          7.902
         ],
         [
           3.068,
-          7.7
+          7.627
         ],
         [
           2.61,
-          7.364
+          7.295
         ],
         [
           2.174,
-          6.974
+          6.908
         ],
         [
           1.765,
-          6.531
+          6.47
         ],
         [
           1.384,
-          6.04
+          5.984
         ],
         [
           1.035,
-          5.504
+          5.453
         ],
         [
           0.721,
-          4.928
+          4.882
         ],
         [
           0.443,
-          4.315
+          4.275
         ],
         [
           0.205,
-          3.67
+          3.637
         ],
         [
           0.007,
-          2.999
+          2.972
         ],
         [
           -0.148,
-          2.306
+          2.285
         ],
         [
           -0.26,
-          1.596
+          1.583
         ],
         [
           -0.327,
-          0.876
+          0.869
         ],
         [
           -0.35,
@@ -1252,12 +1192,12 @@
       "kind": "roof_profile",
       "points_ft": [
         [
-          -5.2,
-          4.9
+          -4.904,
+          4.279
         ],
         [
-          6.1,
-          8.65
+          5.865,
+          8.317
         ]
       ],
       "closed": false,
@@ -1274,20 +1214,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -5.2,
-          3.6
+          -4.904,
+          3.99
         ],
         [
-          6.1,
-          8.35
+          5.865,
+          7.933
         ],
         [
-          6.1,
-          8.0
+          5.865,
+          7.548
         ],
         [
-          -5.2,
-          3.2
+          -4.904,
+          3.606
         ]
       ],
       "closed": true,
@@ -1304,20 +1244,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          5.4,
-          8.0
+          5.481,
+          7.548
         ],
         [
-          6.5,
-          8.0
+          6.442,
+          7.548
         ],
         [
-          6.5,
-          8.95
+          6.442,
+          8.317
         ],
         [
-          5.4,
-          8.95
+          5.481,
+          8.317
         ]
       ],
       "closed": true,
@@ -1334,11 +1274,11 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          6.05,
-          8.45
+          5.865,
+          8.125
         ],
         [
-          12.333,
+          12.404,
           0.0
         ]
       ],
@@ -1356,11 +1296,11 @@
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          5.85,
-          8.15
+          5.577,
+          7.74
         ],
         [
-          12.05,
+          12.019,
           0.0
         ]
       ],
@@ -1378,20 +1318,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.35,
-          3.4
+          -1.538,
+          2.163
         ],
         [
-          0.35,
-          3.4
+          -0.673,
+          2.163
         ],
         [
-          0.35,
-          4.9
+          -0.673,
+          3.798
         ],
         [
-          -0.35,
-          4.9
+          -1.538,
+          3.798
         ]
       ],
       "closed": true,
@@ -1408,20 +1348,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -3.8,
-          3.4
+          -3.846,
+          2.356
         ],
         [
-          -3.2,
-          3.4
+          -2.981,
+          2.356
         ],
         [
-          -3.2,
-          4.5
+          -2.981,
+          3.798
         ],
         [
-          -3.8,
-          4.5
+          -3.846,
+          3.798
         ]
       ],
       "closed": true,
@@ -1438,20 +1378,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          9.0,
-          3.5
+          9.038,
+          3.125
         ],
         [
-          14.5,
-          3.5
+          15.385,
+          3.125
         ],
         [
-          14.5,
-          4.25
+          15.385,
+          3.798
         ],
         [
-          9.0,
-          4.25
+          9.038,
+          3.798
         ]
       ],
       "closed": true,
@@ -1468,20 +1408,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          12.2,
-          2.2
+          12.404,
+          1.779
         ],
         [
-          13.0,
-          2.2
+          13.269,
+          1.779
         ],
         [
-          13.0,
-          3.8
+          13.269,
+          3.221
         ],
         [
-          12.2,
-          3.8
+          12.404,
+          3.221
         ]
       ],
       "closed": true,
@@ -1498,20 +1438,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.0,
-          -2.5
+          -0.865,
+          -1.923
         ],
         [
-          0.0,
-          -2.5
+          0.192,
+          -1.923
         ],
         [
-          0.0,
-          0.2
+          0.192,
+          0.24
         ],
         [
-          -1.0,
-          0.2
+          -0.865,
+          0.24
         ]
       ],
       "closed": true,
@@ -1528,7 +1468,7 @@
       "kind": "roof_profile",
       "points_ft": [
         [
-          -6.5,
+          -8.558,
           0.0
         ],
         [
@@ -1550,24 +1490,24 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.8,
-          -2.0
+          -1.383,
+          -3.259
         ],
         [
-          -0.6,
-          -2.0
+          -0.494,
+          -3.259
         ],
         [
-          -0.6,
-          5.2
+          -0.494,
+          5.728
         ],
         [
-          -1.8,
-          5.2
+          -1.383,
+          5.728
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 10.0,
       "material_id": null,
       "fabrica_material_id": "clt_plywood_laminated",
       "ingetrazo_layer": "L-WALL-BRICK",
@@ -1580,20 +1520,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.7,
-          -2.5
+          3.259,
+          -1.58
         ],
         [
-          0.7,
-          -2.5
+          4.543,
+          -1.58
         ],
         [
-          0.7,
-          -0.5
+          4.543,
+          0.691
         ],
         [
-          -0.7,
-          -0.5
+          3.259,
+          0.691
         ]
       ],
       "closed": true,
@@ -1610,20 +1550,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.9,
-          5.2
+          -1.58,
+          5.333
         ],
         [
-          1.8,
-          5.2
+          4.049,
+          5.333
         ],
         [
-          1.8,
-          5.8
+          4.049,
+          6.123
         ],
         [
-          -1.9,
-          5.8
+          -1.58,
+          6.123
         ]
       ],
       "closed": true,
@@ -1640,20 +1580,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          -3.5
+          0.099,
+          -3.654
         ],
         [
-          0.7,
-          -3.5
+          0.988,
+          -3.654
         ],
         [
-          0.7,
-          0.0
+          0.988,
+          0.049
         ],
         [
-          0.0,
-          0.0
+          0.099,
+          0.049
         ]
       ],
       "closed": true,
@@ -1671,19 +1611,19 @@
       "points_ft": [
         [
           0.0,
-          -0.6
+          -0.148
         ],
         [
-          2.6,
-          -0.6
+          3.457,
+          -0.148
         ],
         [
-          2.6,
-          0.2
+          3.457,
+          0.395
         ],
         [
           0.0,
-          0.2
+          0.395
         ]
       ],
       "closed": true,
@@ -1700,28 +1640,28 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          0.0
+          0.198,
+          1.432
         ],
         [
-          2.2,
-          0.0
+          0.889,
+          1.432
         ],
         [
-          2.2,
-          0.7
+          0.889,
+          -0.79
         ],
         [
-          0.7,
-          0.7
+          -1.383,
+          -0.79
         ],
         [
-          0.7,
-          2.2
+          -1.383,
+          -0.247
         ],
         [
-          0.0,
-          2.2
+          0.198,
+          -0.247
         ]
       ],
       "closed": true,
@@ -1743,9 +1683,9 @@
       "raw_ink_text": "12'-4\" (R=28'-10\" to R=41'-2\" from WP #3A)",
       "nominal_value": 12.3333,
       "unit": "ft",
-      "measured_px": 272.0,
-      "measured_ft": 12.3356,
-      "residual_in": 0.027,
+      "measured_px": 256.53,
+      "measured_ft": 12.3332,
+      "residual_in": -0.001,
       "verification": "cross_checked",
       "fabrica_material_id": null,
       "model_binding": "AaltoGeometry.SCOOP_OPENING_WIDTH_FT",
