@@ -249,3 +249,115 @@ def bookcase_centerline_params(spec: dict[str, Any]) -> dict[str, Any]:
         "units": int(spec["units"]),
         "double_sided": spec["faced"] == "double",
     }
+
+
+# Canonical WP "X" world position on Level 3 (05-a5): 3'-8" west of WP #3 straddling the 2-tread entry step.
+CONTROL_COUNTER_WORLD_ORIGIN_FT: tuple[float, float] = (-3.67, -2.5)
+
+
+def get_control_counter_geometry_ft(
+    origin_ft: tuple[float, float] = (0.0, 0.0),
+) -> dict[str, Any]:
+    """Return canonical 5-WP Control Counter keyhole geometry translated to ``origin_ft``.
+
+    Local coordinates are measured directly from ``27-a26`` (``1/2" = 1'-0"``) with ``WP "X"`` at
+    ``(0.0, 0.0)`` and North = ``+Y``. Passing ``(0.0, 0.0)`` emits ``PLAN/A26`` verbatim; passing
+    ``CONTROL_COUNTER_WORLD_ORIGIN_FT`` anchors the exact same counter onto ``05-a5`` (Level 3).
+    """
+    ox, oy = float(origin_ft[0]), float(origin_ft[1])
+
+    def _arc(c: tuple[float, float], r: float, a0: float, a1: float, n: int = 24) -> list[tuple[float, float]]:
+        return [
+            (
+                c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+                c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)),
+            )
+            for i in range(n + 1)
+        ]
+
+    def _pt_on(c: tuple[float, float], r: float, deg: float) -> tuple[float, float]:
+        rad = math.radians(deg)
+        return (c[0] + r * math.cos(rad), c[1] + r * math.sin(rad))
+
+    def _shift(pts: list[tuple[float, float]]) -> list[list[float]]:
+        return [[round(p[0] + ox, 3), round(p[1] + oy, 3)] for p in pts]
+
+    wp_x = (0.0, 0.0)
+    wp_e = (0.04, 12.51)
+    wp_d = (2.28, 15.62)
+    wp_b = (4.88, 15.40)
+    wp_c = (3.36, 11.06)
+
+    # Part 1: South Horseshoe + West & East Straight Arms + Concave Elbows to Dutch Doors
+    r_in, r_out, r_rail = 2.40, 4.72, 5.05
+
+    w_ux, w_uy = math.cos(math.radians(94.0)), math.sin(math.radians(94.0))
+    w_in0, w_out0 = _pt_on(wp_x, r_in, 184.0), _pt_on(wp_x, r_out, 184.0)
+    w_in1 = (w_in0[0] + 8.65 * w_ux, w_in0[1] + 8.65 * w_uy)
+    w_out1 = (w_out0[0] + 8.65 * w_ux, w_out0[1] + 8.65 * w_uy)
+    ang_we_in0 = (math.degrees(math.atan2(w_in1[1] - wp_e[1], w_in1[0] - wp_e[0])) + 360.0) % 360.0
+    ang_we_out0 = (math.degrees(math.atan2(w_out1[1] - wp_e[1], w_out1[0] - wp_e[0])) + 360.0) % 360.0
+    r_we_in = math.hypot(w_in1[0] - wp_e[0], w_in1[1] - wp_e[1])
+    r_we_out = math.hypot(w_out1[0] - wp_e[0], w_out1[1] - wp_e[1])
+
+    e_ux, e_uy = math.cos(math.radians(74.5)), math.sin(math.radians(74.5))
+    e_in0, e_out0 = _pt_on(wp_x, r_in, -15.5), _pt_on(wp_x, r_out, -15.5)
+    e_in1 = (e_in0[0] + 9.95 * e_ux, e_in0[1] + 9.95 * e_uy)
+    e_out1 = (e_out0[0] + 9.95 * e_ux, e_out0[1] + 9.95 * e_uy)
+    ang_ed_in0 = math.degrees(math.atan2(e_in1[1] - wp_d[1], e_in1[0] - wp_d[0]))
+    ang_ed_out0 = math.degrees(math.atan2(e_out1[1] - wp_d[1], e_out1[0] - wp_d[0]))
+    r_ed_in = math.hypot(e_in1[0] - wp_d[0], e_in1[1] - wp_d[1])
+    r_ed_out = math.hypot(e_out1[0] - wp_d[0], e_out1[1] - wp_d[1])
+
+    south_outer = (
+        _arc(wp_e, r_we_out, 180.0, ang_we_out0, 10)
+        + [w_out1, w_out0]
+        + _arc(wp_x, r_out, 184.0, 344.5, 22)
+        + [e_out0, e_out1]
+        + _arc(wp_d, r_ed_out, ang_ed_out0, -25.0, 10)
+    )
+    south_inner = (
+        _arc(wp_d, r_ed_in, -25.0, ang_ed_in0, 10)
+        + [e_in1, e_in0]
+        + _arc(wp_x, r_in, 344.5, 184.0, 22)
+        + [w_in0, w_in1]
+        + _arc(wp_e, r_we_in, ang_we_in0, 180.0, 10)
+    )
+    south_poly = south_outer + south_inner
+
+    # Part 2: North Sweeping Crown (WP_C arc smoothly into WP_B East Lobe)
+    north_outer = _arc(wp_c, 10.22, 155.0, 106.0, 14) + _arc(wp_b, 5.75, 102.0, 0.0, 18)
+    north_inner = _arc(wp_b, 3.83, 0.0, 102.0, 18) + _arc(wp_c, 8.30, 106.0, 155.0, 14)
+    north_poly = north_outer + north_inner
+
+    rail_arc = _arc(wp_x, r_rail, 184.0, 344.5, 22)
+
+    # Dutch door swing arcs (west swings south from north jamb; east swings south from north jamb)
+    west_hinge = _pt_on(wp_c, 10.22, 155.0)
+    west_door_arc = _arc(west_hinge, 2.40, 155.0, 252.0, 12)
+    east_hinge = _pt_on(wp_b, 5.75, 0.0)
+    east_door_arc = _arc(east_hinge, 2.50, 0.0, -90.0, 12)
+
+    # 2-tread floor transition lines (1'-0" treads at local y = 0.0, -1.0, -2.0)
+    step_lines = [
+        _shift([(-8.0, sy), (9.5, sy)]) for sy in (0.0, -1.0, -2.0)
+    ]
+
+    return {
+        "wps": {
+            label: [round(pt[0] + ox, 3), round(pt[1] + oy, 3)]
+            for label, pt in (
+                ("WPX", wp_x),
+                ("WPE", wp_e),
+                ("WPD", wp_d),
+                ("WPB", wp_b),
+                ("WPC", wp_c),
+            )
+        },
+        "south_poly": _shift(south_poly),
+        "north_poly": _shift(north_poly),
+        "rail_arc": _shift(rail_arc),
+        "west_door_arc": _shift(west_door_arc),
+        "east_door_arc": _shift(east_door_arc),
+        "step_lines": step_lines,
+    }

@@ -33,10 +33,12 @@ from phiarchitect.mountangel.scriptorium.cad import (
     thick_wall_poly,
 )
 from phiarchitect.mountangel.scriptorium.datum import (
+    CONTROL_COUNTER_WORLD_ORIGIN_FT,
     PARALLEL_BAY_SPECS,
     SCAN_CONICAL_SKYLIGHTS_FT,
     SCAN_ROOF_OPENINGS_FT,
     VERTICAL_STACK,
+    get_control_counter_geometry_ft,
 )
 from phiarchitect.mountangel.vectors import (
     AaltoGeometry as G,
@@ -586,9 +588,10 @@ def build_05_a5(record: dict[str, Any]) -> None:
             det["rot_deg"] = 0.35
             det["status"] = "traced"
         elif did == "1/A5":
-            det["px_per_ft_x"] = 6.75
-            det["px_per_ft_y"] = 6.75
-            det["origin_px"] = [1018.0, 92.0]
+            det["bbox_px"] = [952, 0, 1072, 122]
+            det["px_per_ft_x"] = 4.6
+            det["px_per_ft_y"] = 4.6
+            det["origin_px"] = [1018.0, 96.0]
             det["rot_deg"] = 0.0
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A5", 3.368, 3.355)
@@ -659,11 +662,11 @@ def build_05_a5(record: dict[str, Any]) -> None:
     st = V["stair14"]
     _add_elevator_shaft(tb, "elev", mat=MAT_CONC)
     west_parts = [
-        ("ww-div-west", (-119.5, 0.0), (-119.5, V["y_grid3_wall"]), 0.5, "West wing office/carrel west partition"),
-        ("ww-rm-nw", (-129.0, -10.0), (-119.5, -10.0), 0.45, "West wing NW room divider"),
-        ("ww-rm-sw", (-129.0, -19.5), (-119.5, -19.5), 0.45, "West wing SW room divider"),
-        ("ww-catalog-div", (-102.0, 0.0), (-102.0, -21.0), 0.5, "Reproduction 304 / Cataloging 302 partition"),
-        ("ww-corr-s", (-119.5, -20.8), (V["x_elev_e"], -20.8), 0.55, "West wing corridor south partition"),
+        ("ww-div-west", (-118.5, 0.0), (-118.5, V["y_grid3_wall"]), 0.5, "West wing office/carrel west partition"),
+        ("ww-rm-nw", (-129.0, -11.0), (-118.5, -11.0), 0.45, "West wing NW room divider"),
+        ("ww-rm-sw", (-129.0, -20.5), (-118.5, -20.5), 0.45, "West wing SW room divider"),
+        ("ww-catalog-div", (-104.2, 0.0), (-104.2, -21.8), 0.5, "Reproduction 304 / Cataloging 302 partition"),
+        ("ww-corr-s", (-104.2, -21.8), (V["x_elev_e"], -21.8), 0.55, "West wing corridor south partition"),
         ("stair1-w", (st["x_w"], -4.5), (st["x_w"], -20.5), 0.75, "Stair #1 west concrete wall (plumb)"),
         ("stair1-e", (st["x_mid"], -4.5), (st["x_mid"], -20.5), 0.75, "Stair #1 east single-flight divider wall (plumb)"),
         ("stair1-s", (st["x_w"], -20.5), (st["x_mid"], -20.5), 0.75, "Stair #1 south wall"),
@@ -674,44 +677,45 @@ def build_05_a5(record: dict[str, Any]) -> None:
     for t_idx, seg in enumerate(_stair_treads((st["x_w"] + 0.4, -5.0), 0.0, -1.0, 14.0, st["x_mid"] - st["x_w"] - 0.8, 0.0, 12), start=1):
         tb.add(f"stair1-tread-{t_idx}", "stair_flight", seg, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Stair #1 stair treads")
 
-    # 5. Central Catalog/Museum Rooms + South Restrooms/Offices/Lounge
+    # 5. Microfilm/Public Catalog, Angled West Funnel Wall, South Corridor & Restrooms
     core_parts = [
-        ("cat-w", (-62.0, 0.0), (-62.0, -21.0), 0.55, "Museum / Gallery west partition"),
-        ("cat-mid", (-41.0, 0.0), (-41.0, -21.0), 0.5, "Pub. Catalog 305 / Museum divider"),
-        ("cat-e", (G.X_LOBBY_W, 0.0), (G.X_LOBBY_W, -21.0), 0.65, "Lobby West / Coatroom partition"),
-        ("cat-s", (-62.0, -21.0), (G.X_LOBBY_W, -21.0), 0.55, "Museum / Catalog south corridor wall"),
-        ("corr-south-n", (-91.17, -28.5), (-30.0, -28.5), 0.55, "South corridor south wall (Office/Lounge/Restrooms)"),
-        ("off-309-e", (-72.5, -28.5), (-72.5, -51.67), 0.5, "Office 309 / Lounge 311 partition"),
-        ("lounge-311-e", (-56.5, -28.5), (-56.5, -51.67), 0.5, "Lounge 311 / Restrooms partition"),
-        ("rr-mid", (-46.0, -28.5), (-46.0, -51.67), 0.55, "Women's / Men's restroom plumbing chase wall"),
-        ("off-309-n", (-91.17, -34.5), (-56.5, -34.5), 0.45, "Restroom / Office vestibule partition"),
-        ("rr-e", (-35.5, -21.0), (-35.5, -51.67), 0.7, "Lobby / Restroom masonry wall (X_RESTROOM_E)"),
+        ("cat-s", (-70.8, -22.0), (-21.7, -22.0), 0.55, "Microfilm / Public Catalog south corridor wall"),
+        ("corr-south-n", (-91.17, -30.7), (-37.2, -30.7), 0.55, "South corridor south wall (Office/Lounge/Restrooms)"),
+        ("off-309-e", (-72.0, -30.7), (-72.0, -51.67), 0.5, "Office 309 / Lounge 311 partition"),
+        ("rr-w", (-54.8, -30.7), (-54.8, -51.67), 0.55, "Women's / Men's restroom west partition"),
+        ("rr-mid", (-54.8, -40.8), (-37.2, -40.8), 0.55, "Women's (North) / Men's (South) horizontal plumbing chase"),
+        ("rr-e", (-37.2, -51.67), (-37.2, -30.7), 0.7, "Lobby / Restroom masonry wall (lower)"),
+        ("rr-e-top", (-37.2, -30.7), (-36.0, -22.0), 0.7, "Lobby / Restroom masonry wall (upper return)"),
     ]
     for slug, p0, p1, th, note in core_parts:
         tb.part_seg(slug, p0, p1, th, note)
+    tb.add("cat-mid-curve", "interior_partition", _pts_r([(-47.5, -22.0), (-47.5, -2.5), (-50.5, 4.2)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-WALL-INT", notes="Microfilm 314 / Public Catalog 315 curved divider")
+    tb.part_seg("funnel-west", (-21.7, -22.0), (-20.2, -1.5), 0.70, "West Angled Funnel Wall (Public Catalog 315 / Entry Area 318)", mat=MAT_CONC)
 
-    # 6. Main Lobby, Glazed Entrance Vestibule & Rare Book / AV / Vault Core
+    # 6. Main Lobby, Vestibule 316, Entry Steps, Angled East Funnel Wall, Head Librarian 322 & Vault Core
     lobby_east_parts = [
-        ("lobby-e-glaz", (17.0, -20.5), (18.5, -51.67), 0.6, "Lobby / Rare Book Room dividing wall", MAT_CONC),
-        ("vest-n", (-18.5, -44.0), (4.5, -44.0), 0.45, "Main Entrance Vestibule inner glazing line", MAT_GLASS),
-        ("vest-w", (-18.5, -44.0), (-18.5, -51.67), 0.45, "Main Entrance Vestibule west glass wall", MAT_GLASS),
-        ("vest-e", (4.5, -44.0), (4.5, -51.67), 0.45, "Main Entrance Vestibule east glass wall", MAT_GLASS),
-        ("vault-n", (12.8, V["y_grid5_wall"]), (62.4, V["y_grid5_wall"]), 0.85, "Vault / Workroom North concrete wall", MAT_CONC),
-        ("vault-s", (12.8, -20.5), (62.4, -20.5), 0.75, "Vault / Workroom South partition", MAT_CONC),
-        ("vault-w", (12.8, V["y_grid5_wall"]), (12.8, -20.5), 0.85, "Vault / Lobby concrete wall", MAT_CONC),
-        ("vault-e", (21.5, V["y_grid5_wall"]), (21.5, -20.5), 0.75, "Vault / AV Storage concrete divider", MAT_CONC),
-        ("av-e", (34.5, V["y_grid5_wall"]), (34.5, -20.5), 0.55, "AV Storage / Workroom partition", MAT_GYPSUM),
-        ("stair4-w", (54.0, V["y_grid5_wall"]), (54.0, -20.5), 0.75, "Rare Book East Stair enclosure", MAT_CONC),
-        ("aud-fold-part", (17.5, -26.0), (34.5, -20.5), 0.45, "Rare Book angled audiovisual screen partition", MAT_GYPSUM),
+        ("funnel-east-lo", (19.4, -61.0), (18.6, -51.67), 0.85, "East Angled Funnel Wall (Rare Book Entry Step)", MAT_CONC),
+        ("funnel-east-mid", (18.6, -51.67), (15.0, -21.8), 0.85, "East Angled Funnel Wall (Lobby 317 / Rare Book Room 325)", MAT_CONC),
+        ("funnel-east-hi", (13.2, -21.8), (12.2, -8.8), 0.80, "Upper Entry East Wall (AV Booth 320 West Wall)", MAT_CONC),
+        ("vest-w", (-14.5, -51.67), (-14.5, -44.8), 0.45, "Main Entrance Vestibule 316 west glass wall", MAT_GLASS),
+        ("vest-n", (-14.5, -44.8), (4.0, -44.8), 0.45, "Main Entrance Vestibule 316 inner glazing line", MAT_GLASS),
+        ("vest-e", (4.0, -44.8), (4.0, -51.67), 0.45, "Main Entrance Vestibule 316 east glass wall", MAT_GLASS),
+        ("vault-n", (12.2, -8.8), (62.4, -8.8), 0.85, "Vault / Workroom North concrete wall", MAT_CONC),
+        ("vault-s", (13.2, -21.8), (62.4, -21.8), 0.75, "Vault / Workroom South concrete wall", MAT_CONC),
+        ("av-booth-e", (20.5, -8.8), (20.5, -21.8), 0.75, "AV Booth 320 / Storage concrete divider", MAT_CONC),
+        ("av-store-e", (34.5, -8.8), (34.5, -21.8), 0.65, "AV Storage / Rare Book Vault divider", MAT_CONC),
+        ("stair4-w", (55.8, -8.8), (55.8, -21.8), 0.75, "Rare Book Vault / East Stair #4 concrete wall", MAT_CONC),
+        ("head-lib-diag", (22.5, 12.2), (34.5, -5.2), 0.60, "Head Librarian 322 / Periodical Lounge 324 diagonal partition", MAT_GYPSUM),
+        ("head-lib-ret", (34.5, -5.2), (52.17, -5.2), 0.60, "Head Librarian east closet/hall return", MAT_GYPSUM),
     ]
     for slug, p0, p1, th, note, mat in lobby_east_parts:
         kind = "curtain_glazing" if mat == MAT_GLASS else "interior_partition"
         tb.add(slug, kind, thick_wall_poly(p0, p1, th), closed=True, thickness_in=round(th * 12, 1), fabrica_material_id=mat, ingetrazo_layer="L-WALL-INT", notes=note)
 
-    for l_idx, gx in enumerate([-26.0, -18.5, -11.0, -3.5, 4.0, 11.5], start=1):
-        tb.add(f"lobby-grid-x-{l_idx}", "millwork_outline", _pts_r([(gx, -22.0), (gx, -42.5)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-PAVE", notes="Lobby floor paving grid")
-    for l_idx, gy in enumerate([-28.0, -35.0, -42.5], start=1):
-        tb.add(f"lobby-grid-y-{l_idx}", "millwork_outline", _pts_r([(-28.0, gy), (18.0, gy)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-PAVE", notes="Lobby floor paving grid")
+    # S-curved entry corner (1/A5 in plan) + Rare Book Room curving folding partition + exterior entry steps
+    tb.add("funnel-east-scurve", "interior_partition", _pts_r([(12.2, -8.8), (12.1, -3.5), (13.6, 2.5), (17.5, 7.5)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-WALL-INT", notes="1/A5 S-Curved Corner into Head Librarian alcove")
+    tb.add("aud-fold-part", "interior_partition", _pts_r([(16.0, -34.0), (19.0, -29.5), (23.0, -25.8), (34.5, -21.8)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-WALL-INT", notes="Rare Book Room curving acoustic folding partition")
+    tb.add("entry-steps-ext", "stair_flight", _pts_r([(-15.5, -51.67), (-15.5, -65.5), (4.0, -65.5), (4.0, -51.67)]), closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Exterior exposed-aggregate entry steps outline")
 
     tb.add("aud-podium-arc", "construction_arc", _pts_r(arc_pts((61.5, -59.5), 14.5, 95.0, 175.0, steps=18)), ingetrazo_layer="L-ANNO-ARC", notes="Rare Book Room acoustic/seating arc")
 
@@ -723,12 +727,14 @@ def build_05_a5(record: dict[str, Any]) -> None:
     ]:
         tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, a0, a1, steps=44)), ingetrazo_layer="L-WELL-ARC", notes=f"Level 3 Reading Well Curve R={r_ft:.2f}'")
     _add_l3_overhead(tb, include_drum=False)
-    # Hollow C-shaped Control Desk crescent around WP #3A (R = 14.5' .. 17.5', leaves WP #3 & #3A cleanly visible)
-    desk_poly = _pts_r([
-        *arc_pts(G.WP3A, G.R_WOOD_DRUM, 10.0, 170.0, steps=22),
-        *arc_pts(G.WP3A, G.R_DESK_OUTER, 170.0, 10.0, steps=22),
-    ])
-    tb.add("control-desk", "millwork_outline", desk_poly, closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Hollow C-shaped Circulation / Control Desk Counter")
+
+    # Canonical 5-WP Control Counter keyhole from 27-a26 anchored at WP "X" = CONTROL_COUNTER_WORLD_ORIGIN_FT
+    cc = get_control_counter_geometry_ft(CONTROL_COUNTER_WORLD_ORIGIN_FT)
+    tb.add("control-desk-south", "millwork_outline", cc["south_poly"], closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="5-WP Control Counter South Horseshoe & Arms (from 27-a26)")
+    tb.add("control-desk-north", "millwork_outline", cc["north_poly"], closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="5-WP Control Counter North Sweeping Crown (from 27-a26)")
+    tb.add("control-desk-rail", "millwork_outline", cc["rail_arc"], closed=False, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-CASEWORK", notes="Control Counter Bronze 2-Tier Nose Railing")
+    for s_idx, sy in enumerate((-2.2, -3.2, -4.2), start=1):
+        tb.add(f"entry-step-{s_idx}", "stair_flight", _pts_r([(-20.2, sy), (12.5, sy)]), closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes=f"Entry Area 2-tread floor transition line #{s_idx}")
 
     # True Level 3 Radial Well Stairs descending into Mezzanine (R = 32' .. 44' around WP #3A)
     for side, ang0, ang1 in [("w", 151.0, 162.0), ("e", 47.0, 58.0)]:
@@ -893,22 +899,24 @@ def build_04_a4(record: dict[str, Any]) -> None:
     st = V["stair14"]
     _add_elevator_shaft(tb, "l2-elev", mat=MAT_CONC)
     l2_parts = [
-        ("l2-rec-div", (-129.0, -10.2), (-88.5, -10.2), 0.5, "Receiving / Bindery central partition"),
-        ("l2-rec-office", (-119.5, 0.0), (-119.5, -10.2), 0.45, "Receiving office partition"),
+        ("l2-rec-div", (-129.0, -13.0), (-80.83, -13.0), 0.5, "Receiving / Bindery central partition"),
+        ("l2-rec-office", (-113.5, 0.0), (-113.5, -13.0), 0.45, "Receiving office partition"),
         ("l2-stair1-w", (st["x_w"], st["y_n"]), (st["x_w"], st["y_s"]), 0.75, "Stair #1 west concrete wall (plumb)"),
         ("l2-stair1-e", (st["x_e"], st["y_n"]), (st["x_e"], st["y_s"]), 0.75, "Stair #1 east concrete wall (plumb)"),
         ("l2-stair1-mid", (st["x_mid"], -3.5), (st["x_mid"], -18.5), 0.4, "Stair #1 mid stringer wall (plumb)"),
-        ("l2-rr-w", (st["x_e"], -19.5), (st["x_e"], 8.5), 0.55, "Level 2 Restrooms west partition (shared with Stair #1 E)"),
-        ("l2-rr-e", (-50.2, -19.5), (-50.2, 8.5), 0.55, "Level 2 Restrooms east partition"),
-        ("l2-rr-mid", (-58.2, -19.5), (-58.2, 8.5), 0.5, "Level 2 Women/Men divider"),
-        ("l2-rr-south", (st["x_e"], -19.5), (-50.2, -19.5), 0.55, "Level 2 Restrooms south closure partition"),
-        ("l2-mech-n-w", (-50.2, -11.5), (-19.0, -11.5), 0.75, "West corridor north wall"),
+        ("l2-rr-w", (st["x_e"], -21.8), (st["x_e"], 8.5), 0.55, "Level 2 Restrooms west partition (shared with Stair #1 E)"),
+        ("l2-rr-e", (-49.5, -21.8), (-49.5, 8.5), 0.55, "Level 2 Restrooms east partition"),
+        ("l2-rr-mid", (-58.0, -21.8), (-58.0, 8.5), 0.5, "Level 2 Women/Men divider"),
+        ("l2-rr-horiz", (st["x_e"], -10.5), (-49.5, -10.5), 0.5, "Level 2 Restrooms horizontal divider"),
+        ("l2-rr-south", (st["x_e"], -21.8), (-49.5, -21.8), 0.55, "Level 2 Restrooms south closure partition"),
+        ("l2-hall-well-w", (-20.5, -14.0), (-20.5, 15.0), 0.65, "Vestibule / Hall west wall of Mechanical & Reading Well"),
+        ("l2-mech-n-w", (-49.5, -11.5), (-20.5, -11.5), 0.75, "West corridor north wall"),
         ("l2-mech-n-e", (12.0, V["y_grid5_wall"]), (V["x_lounge_e"], V["y_grid5_wall"]), 0.75, "Mechanical Area north wall"),
         ("l2-mech-s-inner", (-10.0, -18.5), (V["x_lounge_e"], -18.5), 0.45, "Mechanical room inner duct partition"),
         ("l2-mech-shaft-w", (14.0, V["y_grid5_wall"]), (14.0, V["y_grid4_wall"]), 0.55, "Mechanical vertical shaft enclosure"),
         ("l2-mech-shaft-e", (22.5, V["y_grid5_wall"]), (22.5, V["y_grid4_wall"]), 0.55, "Mechanical vertical shaft enclosure"),
-        ("l2-ben-diag", (14.5, 22.0), (31.0, 3.0), 0.65, "Benedictina Room diagonal concrete/plaster wall"),
-        ("l2-ben-s", (31.0, 3.0), (V["x_lounge_e"], 3.0), 0.65, "Benedictina Room south partition"),
+        ("l2-ben-diag", (15.5, 17.5), (29.0, 2.0), 0.65, "Benedictina Room 216 diagonal concrete/plaster wall"),
+        ("l2-ben-s", (29.0, 2.0), (V["x_lounge_e"], 2.0), 0.65, "Benedictina Room 216 south partition"),
     ]
     for slug, p0, p1, th, note in l2_parts:
         tb.part_seg(slug, p0, p1, th, note, mat=MAT_CONC if th >= 0.65 else MAT_GYPSUM)
@@ -1006,8 +1014,8 @@ def build_03_a3(record: dict[str, Any]) -> None:
         ("l1-core-s", (V["x_elev_e"] - 0.5, st["y_s"]), (st["x_e"] + 0.55, st["y_s"]), 1.2, 0.0, "Level 1 Stair #4 / Elect South Retaining Wall (plumb)"),
         ("l1-core-e", (st["x_e"], st["y_s"]), (st["x_e"], 9.5), 1.1, 0.0, "Level 1 Stair #4 East Concrete Wall (plumb with Stair #1 E)"),
         ("l1-stair-w", (st["x_w"], st["y_n"]), (st["x_w"], st["y_s"]), 0.75, 0.0, "Stair #4 west / Elect Panel divider (plumb with Stair #1 W)"),
-        ("l1-core-mid-y", (V["x_elev_e"], -8.0), (-51.0, -8.0), 0.95, 0.0, "Workroom / Stair #4 Horizontal Concrete Wall"),
-        ("l1-workrm-e", (-51.0, -8.0), (-51.0, 4.5), 1.0, 0.0, "Level 1 Workroom East Retaining Wall"),
+        ("l1-core-mid-y", (-70.5, -8.0), (-54.0, -8.0), 0.95, 0.0, "Workroom 104 South Concrete Wall"),
+        ("l1-workrm-e", (-54.0, -8.0), (-54.0, 4.5), 1.0, 0.0, "Level 1 Workroom 104 East Retaining Wall"),
         ("l1-west-stair-diag-w", (st["x_e"], 9.5), (-31.15, 1.8), 1.1, 0.0, "West Corridor South Retaining Wall"),
         ("l1-se-diag", (33.28, 19.92), (88.5, 68.5), 1.2, 0.0, "Level 1 SE Stepped Diagonal Retaining Wall"),
         ("l1-east-ret-n", (V["x_lounge_e"], V["y_grid5_wall"]), (V["x_lounge_e"], 34.0), 1.15, -0.4, "Level 1 East Retaining Wall (x=52.17' plumb)"),
@@ -1071,8 +1079,10 @@ def _add_rcp_fan_columns(tb: TraceBuilder, *, col_r: float = 0.67) -> None:
 
 
 def build_10_a10(record: dict[str, Any]) -> None:
+    """Calibrate Level 3 RCP (10-a10) — discipline-only overhead/lighting/coves (no duplicated shell)."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A10":
+            det["bbox_px"] = [148, 52, 1005, 682]
             det["origin_px"] = [623.4, 422.2]
             det["px_per_ft_x"] = 3.367
             det["px_per_ft_y"] = 3.349
@@ -1081,38 +1091,26 @@ def build_10_a10(record: dict[str, Any]) -> None:
     _reconcile_measured_facts(record, "PLAN/A10", 3.367, 3.349)
 
     tb = TraceBuilder("a10", "PLAN/A10")
-    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=108.0, include_all_wps=True, emit_wps=False)
-    for idx, poly in enumerate(get_h_pier_polygons_ft(level=3), start=1):
-        tb.wall_poly(f"h-col-{idx}", poly, f"H-Column Pier #{idx} (RCP Level 3)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
-    bays = get_faceted_curtain_bays_ft()
-    for b_idx, (p0, p1) in enumerate(bays, start=1):
-        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.45), f"North Perimeter Wall Bay #{b_idx}", mat=MAT_BRICK, thick_in=12.5)
-    V = VERTICAL_STACK
-    for slug, p0, p1, th, off, mat in [
-        ("west-jamb-ret", G.PT_A, G.PT_A_INNER_JUNC, 1.05, -0.4, MAT_BRICK),
-        ("west-elev-north", G.PT_A_INNER_JUNC, (V["x_elev_e"], 0.0), 1.0, 0.5, MAT_CONC),
-        ("west-wing-north", (V["x_elev_e"], 0.0), (V["x_west_wing"] - 1.09, 0.0), 1.15, -0.45, MAT_BRICK),
-        ("west-wing-west", (V["x_west_wing"], 0.0), (V["x_west_wing"], V["y_grid3_wall"] - 1.09), 1.15, -0.45, MAT_BRICK),
-        ("west-wing-south", (V["x_west_wing"] - 1.09, V["y_grid3_wall"]), (V["x_south_step"], V["y_grid3_wall"]), 1.15, -0.45, MAT_BRICK),
-        ("south-step-w", (V["x_south_step"], V["y_grid3_wall"]), (V["x_south_step"], V["y_grid2_wall"] - 0.57), 1.15, -0.45, MAT_BRICK),
-        ("south-grid2", (V["x_south_step"] - 1.09, V["y_grid2_wall"]), (17.5, V["y_grid2_wall"]), 1.15, 0.45, MAT_BRICK),
-        ("aud-step-sw", (17.5, V["y_grid2_wall"]), (19.17, V["y_grid1_wall"]), 1.15, 0.45, MAT_BRICK),
-        ("aud-south-g1", (19.17, V["y_grid1_wall"]), (V["x_aud_e"], V["y_grid1_wall"]), 1.15, 0.45, MAT_BRICK),
-        ("aud-east", (V["x_aud_e"], V["y_grid1_wall"] - 0.06), (V["x_aud_e"], V["y_grid5_wall"] + 0.57), 1.15, 0.45, MAT_BRICK),
-        ("east-step-g5", (V["x_aud_e"], V["y_grid5_wall"]), (V["x_lounge_e"], V["y_grid5_wall"]), 1.15, 0.0, MAT_BRICK),
-        ("lounge-east", (V["x_lounge_e"], V["y_grid5_wall"]), G.PT_LOUNGE_JUNC, 1.15, -0.4, MAT_BRICK),
-        ("east-diag-wall", G.PT_LOUNGE_JUNC, G.PT_E, 1.15, -0.45, MAT_BRICK),
-    ]:
-        tb.wall_poly(slug, thick_wall_poly(p0, p1, th, offset_ratio=off), f"Level 3 RCP Perimeter {slug}", mat=mat, thick_in=round(th * 12, 1))
-    _add_rcp_fan_columns(tb, col_r=0.67)
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=108.0, ymax=108.0, include_all_wps=True, emit_wps=True)
     _add_l3_overhead(tb, include_drum=True)
-    _add_wps(tb, -135.0, -65.0, 108.0, 108.0, include_all_wps=True)
+
+    # Main Lobby 7 x 5'-6" = 38'-6" coffer / lighting grid (moved off 05-a5 onto RCP 10-a10)
+    for l_idx, gx in enumerate([-34.0, -28.5, -23.0, -17.5, -12.0, -6.5, -1.0, 4.5, 10.0, 15.0], start=1):
+        tb.add(f"lobby-coffer-x-{l_idx:02d}", "overhead_line", _pts_r([(gx, -22.0), (gx, -44.5)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-CLNG-LIGHT", notes="Main Lobby ceiling coffer/lighting grid (N-S)")
+    for l_idx, gy in enumerate([-22.0, -27.5, -33.0, -38.5, -44.5], start=1):
+        tb.add(f"lobby-coffer-y-{l_idx:02d}", "overhead_line", _pts_r([(-34.0, gy), (15.0, gy)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-CLNG-LIGHT", notes="Main Lobby ceiling coffer/lighting grid (E-W)")
+
+    # Radial Reading Room acoustic / lighting ceiling coves (R = 46'-6" & R = 78'-6")
+    tb.add("clng-cove-inner", "overhead_line", _pts_r(arc_pts(G.WP3A, 46.5, 18.0, 166.0, steps=44)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes="Reading Room inner acoustic/lighting ceiling cove R=46'-6\"")
+    tb.add("clng-cove-outer", "overhead_line", _pts_r(arc_pts(G.WP3A, 78.5, 28.0, 162.0, steps=44)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes="Reading Room outer perimeter lighting cove R=78'-6\"")
     record["primitives"] = tb.items
 
 
 def build_09_a9(record: dict[str, Any]) -> None:
+    """Calibrate Level 2 RCP (09-a9) — discipline-only overhead/ceiling/soffit (no duplicated shell)."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A9":
+            det["bbox_px"] = [110, 54, 965, 590]
             det["origin_px"] = [614.95, 419.0]
             det["px_per_ft_x"] = 3.368
             det["px_per_ft_y"] = 3.365
@@ -1121,33 +1119,16 @@ def build_09_a9(record: dict[str, Any]) -> None:
     _reconcile_measured_facts(record, "PLAN/A9", 3.368, 3.365)
 
     tb = TraceBuilder("a9", "PLAN/A9")
-    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-52.0, xmax=105.0, ymax=105.0, include_all_wps=True)
-    for idx, poly in enumerate(get_h_pier_polygons_ft(level=2), start=1):
-        tb.wall_poly(f"h-col-{idx}", poly, f"H-Column Pier #{idx} (RCP Level 2)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
-    bays = get_faceted_curtain_bays_ft()
-    for b_idx, (p0, p1) in enumerate(bays, start=1):
-        tb.wall_poly(f"north-bay-{b_idx}", thick_wall_poly(p0, p1, 1.05, offset_ratio=-0.45), f"North Wall Bay #{b_idx}", mat=MAT_BRICK, thick_in=12.5)
-    V = VERTICAL_STACK
-    for slug, p0, p1, th, off, mat in [
-        ("west-jamb-ret", G.PT_A, G.PT_A_INNER_JUNC, 1.05, -0.4, MAT_CONC),
-        ("west-elev-north", G.PT_A_INNER_JUNC, (V["x_elev_e"], 0.0), 1.0, 0.5, MAT_CONC),
-        ("west-wing-north", (V["x_elev_e"], 0.0), (V["x_west_wing"] - 1.09, 0.0), 1.15, -0.45, MAT_CONC),
-        ("west-wing-west", (V["x_west_wing"], 0.0), (V["x_west_wing"], V["y_grid3_wall"] - 1.09), 1.15, -0.45, MAT_CONC),
-        ("west-wing-south", (V["x_west_wing"] - 1.09, V["y_grid3_wall"]), (V["x_elev_e"], V["y_grid3_wall"]), 1.15, -0.45, MAT_CONC),
-        ("mech-south-g4", (V["x_elev_e"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"]), 1.2, 0.0, MAT_CONC),
-        ("east-step-g5", (V["x_aud_e"], V["y_grid5_wall"]), (V["x_lounge_e"], V["y_grid5_wall"]), 1.15, 0.0, MAT_CONC),
-        ("benedictina-e", (V["x_lounge_e"], V["y_grid5_wall"]), G.PT_LOUNGE_JUNC, 1.15, -0.4, MAT_BRICK),
-        ("east-diag-wall", G.PT_LOUNGE_JUNC, G.PT_E, 1.15, -0.45, MAT_BRICK),
-    ]:
-        tb.wall_poly(slug, thick_wall_poly(p0, p1, th, offset_ratio=off), f"Level 2 RCP Perimeter {slug}", mat=mat, thick_in=round(th * 12, 1))
-    _add_rcp_fan_columns(tb, col_r=0.67)
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-52.0, xmax=105.0, ymax=105.0, include_all_wps=True, emit_wps=True)
     _add_l2_overhead(tb)
     record["primitives"] = tb.items
 
 
 def build_08_a8(record: dict[str, Any]) -> None:
+    """Calibrate Level 1 RCP (08-a8) — discipline-only overhead/extent-above (no duplicated shell)."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A8":
+            det["bbox_px"] = [110, 56, 985, 560]
             det["origin_px"] = [618.5, 422.5]
             det["px_per_ft_x"] = 3.368
             det["px_per_ft_y"] = 3.355
@@ -1156,45 +1137,7 @@ def build_08_a8(record: dict[str, Any]) -> None:
     _reconcile_measured_facts(record, "PLAN/A8", 3.368, 3.355)
 
     tb = TraceBuilder("a8", "PLAN/A8")
-    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-32.0, xmax=105.0, ymax=105.0)
-    for idx, poly in enumerate(get_h_pier_polygons_ft(level=1), start=1):
-        tb.wall_poly(f"h-col-l1-{idx}", poly, f"Level 1 H-Pier Base #{idx} (RCP)", mat=MAT_CONC, kind="h_column", thick_in=14.0)
-    l1_bays, l1_pockets = _l1_north_bay_segments()
-    se_diag_a, se_diag_b = (33.28, 19.92), (88.5, 68.5)
-    for idx, (q0, q1) in enumerate(l1_bays, start=1):
-        end_pt = q1
-        if idx == 4:
-            x1, y1 = q0
-            x2, y2 = q1
-            x3, y3 = se_diag_a
-            x4, y4 = se_diag_b
-            den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
-            if abs(den) > 1e-6:
-                px_i = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / den
-                py_i = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / den
-                end_pt = (px_i, py_i)
-        tb.wall_poly(f"l1-north-seg-{idx}", thick_wall_poly(q0, end_pt, 1.15, offset_ratio=-0.5), f"Level 1 RCP North Concrete Wall Bay #{idx}", mat=MAT_CONC, thick_in=14.0)
-    for idx, (pk0, pk1) in enumerate(l1_pockets, start=1):
-        tb.wall_poly(f"l1-north-pocket-{idx}", thick_wall_poly(pk0, pk1, 1.0, offset_ratio=-0.5), f"Level 1 H-Col #{idx} Pocket", mat=MAT_CONC, thick_in=12.0)
-
-    pent = get_l1_inner_pentagon_ft()
-    for idx in range(len(pent) - 1):
-        tb.wall_poly(f"l1-pent-{idx+1}", thick_wall_poly(pent[idx], pent[idx + 1], 1.1), f"Level 1 Pentagonal Core Wall #{idx+1}", mat=MAT_CONC, thick_in=13.0)
-    tb.wall_poly("l1-pent-close", thick_wall_poly(pent[-1], (10.8, 0.5), 1.1), "Pentagonal Core SE Wall to Grid 6", mat=MAT_CONC, thick_in=13.0)
-    tb.wall_poly("l1-pent-south", thick_wall_poly((10.8, 0.5), pent[0], 1.1), "Pentagonal Core South Wall", mat=MAT_CONC, thick_in=13.0)
-
-    V = VERTICAL_STACK
-    st = V["stair14"]
-    _add_elevator_shaft(tb, "l1-elev", mat=MAT_CONC)
-    for slug, p0, p1, th, off in [
-        ("l1-west-stair-ret", (V["x_elev_e"], 12.1), (V["x_elev_e"], st["y_s"] - 0.6), 1.0, 0.5),
-        ("l1-core-s", (V["x_elev_e"] - 0.5, st["y_s"]), (st["x_e"] + 0.55, st["y_s"]), 1.2, 0.0),
-        ("l1-core-e", (st["x_e"], st["y_s"]), (st["x_e"], 9.5), 1.1, 0.0),
-        ("l1-se-diag", (33.28, 19.92), (88.5, 68.5), 1.2, 0.0),
-        ("l1-east-ret-n", (V["x_lounge_e"], V["y_grid5_wall"]), (V["x_lounge_e"], 34.0), 1.15, -0.4),
-    ]:
-        tb.wall_poly(slug, thick_wall_poly(p0, p1, th, offset_ratio=off), f"Level 1 RCP Concrete Wall {slug}", mat=MAT_CONC, thick_in=round(th * 12, 1))
-    _add_rcp_fan_columns(tb, col_r=0.75)
+    _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-32.0, xmax=105.0, ymax=105.0, emit_wps=True)
     _add_l1_overhead(tb)
     record["primitives"] = tb.items
 
@@ -1922,7 +1865,7 @@ def build_07_a7(record: dict[str, Any]) -> None:
     """Calibrate and trace Architectural Roof Plan 07-a7."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A7":
-            det["bbox_px"] = [182, 116, 862, 635]
+            det["bbox_px"] = [148, 72, 1005, 642]
             det["origin_px"] = [622.6, 419.4]
             det["px_per_ft_x"] = 3.374
             det["px_per_ft_y"] = 3.370
@@ -2183,7 +2126,7 @@ def build_36_s5(record: dict[str, Any]) -> None:
     """Calibrate and trace Roof Level Structural Steel Framing Plan 36-s5 and Vault Ceiling Plan."""
     for det in record["details"]:
         if det["detail_id"] == "PLAN/S5":
-            det["bbox_px"] = [52, 104, 1066, 695]
+            det["bbox_px"] = [52, 52, 1066, 695]
             det["origin_px"] = [618.2, 418.2]
             det["px_per_ft_x"] = 3.367
             det["px_per_ft_y"] = 3.388

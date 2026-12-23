@@ -70,6 +70,62 @@
     grp.kinds.forEach((k) => { KIND_TO_GROUP[k] = grp.id; });
   });
 
+  const LEVEL_OVERLAY_GROUPS = [
+    {
+      id: "level1",
+      label: "Level 1",
+      primary: "03-a3",
+      sheets: [
+        { id: "03-a3", label: "03-a3 · Construction Plan", role: "Base" },
+        { id: "31-f3", label: "31-f3 · Bookcase Stacks", role: "Stacks" },
+        { id: "08-a8", label: "08-a8 · Reflected Ceiling", role: "RCP" },
+        { id: "33-s2", label: "33-s2 · Structural Framing", role: "Struct" },
+      ],
+    },
+    {
+      id: "level2",
+      label: "Level 2",
+      primary: "04-a4",
+      sheets: [
+        { id: "04-a4", label: "04-a4 · Construction Plan", role: "Base" },
+        { id: "29-f1", label: "29-f1 · Bookcase Stacks", role: "Stacks" },
+        { id: "09-a9", label: "09-a9 · Reflected Ceiling", role: "RCP" },
+        { id: "34-s3", label: "34-s3 · Structural Framing", role: "Struct" },
+      ],
+    },
+    {
+      id: "level3",
+      label: "Level 3",
+      primary: "05-a5",
+      sheets: [
+        { id: "05-a5", label: "05-a5 · Construction Plan", role: "Base" },
+        { id: "30-f2", label: "30-f2 · Bookcase Stacks", role: "Stacks" },
+        { id: "10-a10", label: "10-a10 · Reflected Ceiling", role: "RCP" },
+        { id: "35-s4", label: "35-s4 · Structural Framing", role: "Struct" },
+      ],
+    },
+    {
+      id: "roof",
+      label: "Roof",
+      primary: "07-a7",
+      sheets: [
+        { id: "07-a7", label: "07-a7 · Roof Plan", role: "Base" },
+        { id: "36-s5", label: "36-s5 · Roof Framing", role: "Struct" },
+      ],
+    },
+  ];
+
+  const AUGMENTED_TO_PRIMARY = {
+    "29-f1": "04-a4",
+    "30-f2": "05-a5",
+    "31-f3": "03-a3",
+    "08-a8": "03-a3",
+    "09-a9": "04-a4",
+    "10-a10": "05-a5",
+  };
+
+  const PRIMARY_PLAN_IDS = new Set(["03-a3", "04-a4", "05-a5", "07-a7"]);
+
   const state = {
     bundle: null,
     filteredSheets: [],
@@ -88,6 +144,7 @@
     showOrigin: true,
     visibleMaterials: new Set(),
     visibleKindGroups: new Set(KIND_GROUPS.map((g) => g.id)),
+    levelOverlays: new Set(),
     hoveredPrimId: null,
     selectedPrimId: null,
     panZoom: { scale: 1, tx: 0, ty: 0 },
@@ -596,6 +653,159 @@
     });
   }
 
+  function findLevelOverlayGroup(sheetId) {
+    return LEVEL_OVERLAY_GROUPS.find((g) => g.sheets.some((s) => s.id === sheetId)) || null;
+  }
+
+  function getPrimaryPlanDetail(sheet) {
+    if (!sheet) return null;
+    const dets = sheet.details || [];
+    return (
+      dets.find((d) => String(d.detail_id || "").startsWith("PLAN/") && d.origin_px && d.px_per_ft_x && d.px_per_ft_y) ||
+      null
+    );
+  }
+
+  function resetLevelOverlaysForSheet(sheetId) {
+    state.levelOverlays = new Set();
+    const baseId = AUGMENTED_TO_PRIMARY[sheetId];
+    if (baseId) state.levelOverlays.add(baseId);
+  }
+
+  function updateLevelLayersButtonBadge() {
+    const btn = document.getElementById("levelLayersMenuBtn");
+    if (!btn) return;
+    const n = state.levelOverlays.size;
+    btn.textContent = n > 0 ? `Level Layers (${n}) \u25be` : "Level Layers \u25be";
+    btn.classList.toggle("has-active-filter", n > 0);
+  }
+
+  function renderLevelLayersMenu(sheet) {
+    const list = document.getElementById("levelLayersList");
+    const title = document.getElementById("levelLayersTitle");
+    if (!list || !title) return;
+    list.innerHTML = "";
+    const grp = sheet ? findLevelOverlayGroup(sheet.sheet_id) : null;
+    if (!grp) {
+      title.textContent = "Level Overlays";
+      const hint = document.createElement("div");
+      hint.className = "sv-ov-hint";
+      hint.textContent = "Open a Level 1–3, Roof, RCP, Furniture, or Framing plan sheet to toggle live sibling overlays.";
+      list.appendChild(hint);
+      updateLevelLayersButtonBadge();
+      return;
+    }
+
+    title.textContent = `${grp.label} Overlays`;
+    grp.sheets.forEach((entry) => {
+      const isCurrent = entry.id === sheet.sheet_id;
+      const row = document.createElement("div");
+      row.className = `sv-ov-row ${isCurrent ? "is-active-sheet" : ""}`;
+      const lbl = document.createElement("label");
+      lbl.className = "sv-chk";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = isCurrent || state.levelOverlays.has(entry.id);
+      chk.disabled = isCurrent;
+      chk.addEventListener("change", () => {
+        if (chk.checked) state.levelOverlays.add(entry.id);
+        else state.levelOverlays.delete(entry.id);
+        updateLevelLayersButtonBadge();
+        renderStage();
+      });
+      lbl.append(chk, document.createTextNode(entry.label));
+      const role = document.createElement("span");
+      role.className = "sv-ov-role";
+      role.textContent = isCurrent ? "active" : entry.role;
+      row.append(lbl, role);
+      list.appendChild(row);
+    });
+    updateLevelLayersButtonBadge();
+  }
+
+  function renderLevelOverlaysLayer(sheet, focusDet, symScale) {
+    const ovLayer = document.getElementById("levelOverlaysLayer");
+    if (!ovLayer) return;
+    ovLayer.innerHTML = "";
+    ovLayer.setAttribute("opacity", String(state.vecOpacity));
+    if (!sheet || state.levelOverlays.size === 0) return;
+
+    const hostDet = (
+      focusDet &&
+      String(focusDet.detail_id || "").startsWith("PLAN/") &&
+      focusDet.origin_px &&
+      focusDet.px_per_ft_x &&
+      focusDet.px_per_ft_y
+    ) ? focusDet : getPrimaryPlanDetail(sheet);
+    if (!hostDet) return;
+    if (state.viewMode === "detail" && focusDet && focusDet.detail_id !== hostDet.detail_id) return;
+
+    const matStyles = state.bundle.material_styles || {};
+    const skipKinds = new Set(["working_point", "regulating_ray", "grid_line"]);
+
+    state.levelOverlays.forEach((ovSheetId) => {
+      if (ovSheetId === sheet.sheet_id) return;
+      const ovSheet = (state.bundle.sheets || []).find((s) => s.sheet_id === ovSheetId);
+      if (!ovSheet) return;
+      const isBase = PRIMARY_PLAN_IDS.has(ovSheetId);
+      const sheetGroup = svgEl("g", {
+        class: `sv-overlay-sheet ${isBase ? "is-base-underlay" : "is-discipline-overlay"}`,
+        "data-overlay-sheet": ovSheetId,
+        opacity: isBase ? "0.72" : "0.95",
+      });
+
+      (ovSheet.primitives || []).forEach((prim) => {
+        if (!String(prim.detail_id || "").startsWith("PLAN/")) return;
+        if (skipKinds.has(prim.kind)) return;
+        const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : "datum";
+        if (!state.visibleMaterials.has(matKey)) return;
+        const grpKey = KIND_TO_GROUP[prim.kind] || "walls";
+        if (!state.visibleKindGroups.has(grpKey)) return;
+
+        const pts = (prim.points_ft || []).map((pt) => ftToSheetPx(pt, hostDet)).filter(Boolean);
+        if (pts.length < 2) return;
+
+        const cad = resolvePrimCadStyle(prim, matStyles);
+        const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+        const hasFill = Boolean(prim.closed && state.showFills && cad.fillOp > 0);
+        const shapeAttrs = {
+          points: ptsAttr,
+          fill: hasFill ? cad.fill : "none",
+          "fill-opacity": hasFill ? (isBase ? (cad.fillOp * 0.65).toFixed(2) : String(cad.fillOp)) : "0",
+          stroke: cad.stroke,
+          "stroke-width": ((isBase ? 0.9 : 1.0) * cad.widthMul).toFixed(2),
+        };
+        if (!hasFill) shapeAttrs["pointer-events"] = "stroke";
+        if (cad.dash) shapeAttrs["stroke-dasharray"] = cad.dash;
+
+        const grp = svgEl("g", { class: `sv-vec-shape is-overlay ${prim.id === state.selectedPrimId ? "is-selected" : ""}` });
+        grp.dataset.primId = prim.id;
+        grp.dataset.sourceSheet = ovSheetId;
+        if (!hasFill) {
+          grp.appendChild(svgEl(prim.closed ? "polygon" : "polyline", {
+            points: ptsAttr,
+            fill: "none",
+            stroke: "transparent",
+            "stroke-width": "12",
+            "pointer-events": "stroke",
+            "vector-effect": "non-scaling-stroke",
+          }));
+        }
+        grp.appendChild(svgEl(prim.closed ? "polygon" : "polyline", shapeAttrs));
+        grp.addEventListener("click", (ev) => {
+          if (state.drawTool !== "pan") return;
+          ev.stopPropagation();
+          state.selectedPrimId = prim.id;
+          showVectorDetailPopup(prim, sheet, { clientX: ev.clientX, clientY: ev.clientY }, ovSheet, hostDet);
+          renderLevelOverlaysLayer(sheet, focusDet, symScale);
+        });
+        sheetGroup.appendChild(grp);
+      });
+
+      ovLayer.appendChild(sheetGroup);
+    });
+  }
+
   function updateFilterButtonBadge() {
     const btn = document.getElementById("filtersMenuBtn");
     if (!btn || !state.bundle) return;
@@ -946,6 +1156,9 @@
         boxLayer.appendChild(g);
       });
     }
+
+    // 2.5 Cross-sheet Level Layer Overlays
+    renderLevelOverlaysLayer(sheet, focusDet, symScale);
 
     // 3. Semantic Vector Primitives
     const vecLayer = document.getElementById("semanticVectorsLayer");
@@ -1324,10 +1537,10 @@
     });
   }
 
-  function projectPrimCentroidToViewport(prim, sheet) {
+  function projectPrimCentroidToViewport(prim, sheet, hostDetail = null) {
     const vp = document.getElementById("canvasViewport");
     const grp = document.getElementById("stageTransformGroup");
-    const det = (sheet.details || []).find((d) => d.detail_id === prim.detail_id);
+    const det = hostDetail || (sheet.details || []).find((d) => d.detail_id === prim.detail_id);
     if (!vp || !grp || !det) return { x: 180, y: 120 };
     const pts = (prim.points_ft || []).map((pt) => ftToSheetPx(pt, det)).filter(Boolean);
     if (!pts.length) return { x: 180, y: 120 };
@@ -1340,10 +1553,12 @@
     return { x: sp.x - vpRect.left, y: sp.y - vpRect.top };
   }
 
-  function showVectorDetailPopup(prim, sheet, clientPt = null) {
+  function showVectorDetailPopup(prim, sheet, clientPt = null, sourceSheet = null, hostDetail = null) {
     const pop = document.getElementById("vectorDetailPopup");
     const vp = document.getElementById("canvasViewport");
     if (!pop || !vp || !prim || !sheet) return;
+    const targetSheet = sourceSheet || sheet;
+    const isOverlay = Boolean(sourceSheet && sourceSheet.sheet_id !== sheet.sheet_id);
     const styles = state.bundle.material_styles || {};
     const st = styles[prim.fabrica_material_id];
     const matLabel = st ? st.label : (prim.fabrica_material_id || "Datum / Ref.");
@@ -1357,6 +1572,7 @@
     pop.innerHTML = `
       <div class="sv-vec-popup-hdr">
         <div>
+          ${isOverlay ? `<div class="sv-vec-popup-src">Overlay &middot; Source: ${targetSheet.sheet_id}</div>` : ""}
           <div class="sv-vec-popup-id">${prim.id}</div>
           <div class="sv-card-meta" style="margin-top:2px;display:flex;align-items:center;gap:6px;">
             <span class="sv-swatch" style="background:${swCol};"></span>
@@ -1367,13 +1583,14 @@
         <button type="button" class="sv-btn-sm" id="closeVecPopupBtn" title="Close popup (Esc)">&#10005;</button>
       </div>
       <div class="sv-vec-popup-grid">
-        <span class="sv-vec-popup-k">Detail</span><span class="sv-vec-popup-v">${prim.detail_id}</span>
+        <span class="sv-vec-popup-k">Source</span><span class="sv-vec-popup-v">${targetSheet.sheet_id}:${prim.detail_id}</span>
         <span class="sv-vec-popup-k">Layer</span><span class="sv-vec-popup-v">${prim.ingetrazo_layer || "—"}</span>
         <span class="sv-vec-popup-k">Extent</span><span class="sv-vec-popup-v">${wFt}' &times; ${hFt}' (${thkTxt})</span>
         <span class="sv-vec-popup-k">Geom</span><span class="sv-vec-popup-v">${prim.closed ? "Closed Poly" : "Open Polyline"} &middot; ${prim.points_ft.length} pts</span>
       </div>
       ${prim.notes ? `<div class="sv-vec-popup-notes">${prim.notes}</div>` : ""}
       <div class="sv-vec-popup-actions">
+        ${isOverlay ? `<button type="button" class="sv-btn-sm sv-btn-accent" id="vecPopJumpSrcBtn">Open ${targetSheet.sheet_id} &#8599;</button>` : ""}
         <button type="button" class="sv-btn-sm sv-tool-btn is-advice" id="vecPopPosBtn">Advise Position</button>
         <button type="button" class="sv-btn-sm sv-tool-btn is-advice" id="vecPopCropBtn">Advise Crop</button>
         <button type="button" class="sv-btn-sm" id="vecPopCalloutBtn">Callout</button>
@@ -1389,7 +1606,7 @@
       localX = clientPt.clientX - vpRect.left + 16;
       localY = clientPt.clientY - vpRect.top + 16;
     } else {
-      const cpt = projectPrimCentroidToViewport(prim, sheet);
+      const cpt = projectPrimCentroidToViewport(prim, sheet, hostDetail);
       localX = cpt.x + 16;
       localY = cpt.y + 16;
     }
@@ -1401,12 +1618,18 @@
     pop.style.top = `${Math.round(Math.max(12, Math.min(vpRect.height - popH - 12, localY)))}px`;
 
     document.getElementById("closeVecPopupBtn").addEventListener("click", () => hideVectorDetailPopup());
+    const jumpSrcBtn = document.getElementById("vecPopJumpSrcBtn");
+    if (jumpSrcBtn) {
+      jumpSrcBtn.addEventListener("click", () => {
+        selectSheet(targetSheet.sheet_id, prim.detail_id, "full");
+      });
+    }
     document.getElementById("vecPopPosBtn").addEventListener("click", () => {
       state.pendingAdviceContext = {
         sheetId: sheet.sheet_id,
-        detailId: prim.detail_id,
+        detailId: hostDetail ? hostDetail.detail_id : prim.detail_id,
         targetPrimId: prim.id,
-        defaultComment: `Move ${prim.id}: `,
+        defaultComment: `Move ${prim.id} (${targetSheet.sheet_id}): `,
       };
       hideVectorDetailPopup();
       setDrawTool("position");
@@ -1414,9 +1637,9 @@
     document.getElementById("vecPopCropBtn").addEventListener("click", () => {
       state.pendingAdviceContext = {
         sheetId: sheet.sheet_id,
-        detailId: prim.detail_id,
+        detailId: hostDetail ? hostDetail.detail_id : prim.detail_id,
         targetPrimId: prim.id,
-        defaultComment: `Crop ${prim.detail_id}: `,
+        defaultComment: `Crop ${prim.detail_id} (${targetSheet.sheet_id}): `,
       };
       hideVectorDetailPopup();
       setDrawTool("crop");
@@ -1424,9 +1647,9 @@
     document.getElementById("vecPopCalloutBtn").addEventListener("click", () => {
       state.pendingAdviceContext = {
         sheetId: sheet.sheet_id,
-        detailId: prim.detail_id,
+        detailId: hostDetail ? hostDetail.detail_id : prim.detail_id,
         targetPrimId: prim.id,
-        defaultComment: `${prim.id}: `,
+        defaultComment: `${prim.id} (${targetSheet.sheet_id}): `,
       };
       hideVectorDetailPopup();
       setDrawTool("callout");
@@ -1973,6 +2196,7 @@
   function renderAllPanels() {
     const sheet = getActiveSheet();
     syncHeader(sheet);
+    renderLevelLayersMenu(sheet);
     renderSidebarTree();
     renderDetailList(sheet);
     renderInspector(sheet);
@@ -1986,6 +2210,7 @@
     state.wfDraft = null;
     state.draftPointsPx = [];
     state.draftHoverPx = null;
+    resetLevelOverlaysForSheet(sid);
     hideVectorDetailPopup();
     resetPanZoom();
     renderAllPanels();
@@ -2268,11 +2493,21 @@
         btn.setAttribute("aria-expanded", String(willOpen));
       });
     };
+    wirePopover("levelLayersMenuBtn", "levelLayersMenuPop");
     wirePopover("displayMenuBtn", "displayMenuPop");
     wirePopover("filtersMenuBtn", "filtersMenuPop");
     document.addEventListener("click", (ev) => {
       if (!ev.target.closest(".sv-dropdown")) closeAllPopovers();
     });
+
+    const clearLvBtn = document.getElementById("levelLayersClearBtn");
+    if (clearLvBtn) {
+      clearLvBtn.addEventListener("click", () => {
+        state.levelOverlays.clear();
+        renderLevelLayersMenu(getActiveSheet());
+        renderStage();
+      });
+    }
 
     const redlineMenuChk = document.getElementById("toggleRedlinesMenu");
     if (redlineMenuChk) {
@@ -2488,6 +2723,7 @@
       state.activeSheetId = reqSheet;
     }
     const sheet = getActiveSheet();
+    resetLevelOverlaysForSheet(state.activeSheetId);
     if (reqDetail && sheet && (sheet.details || []).some((d) => d.detail_id === reqDetail)) {
       state.activeDetailId = reqDetail;
       state.viewMode = "detail";

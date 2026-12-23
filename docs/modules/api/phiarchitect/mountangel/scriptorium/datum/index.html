@@ -121,6 +121,9 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES" title="phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code></a></p></td>
         <td><p></p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.CONTROL_COUNTER_WORLD_ORIGIN_FT" title="phiarchitect.mountangel.scriptorium.datum.CONTROL_COUNTER_WORLD_ORIGIN_FT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CONTROL_COUNTER_WORLD_ORIGIN_FT</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -130,6 +133,9 @@
         <tbody>
         <tr class="row-odd"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params" title="phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bookcase_centerline_params</span></code></a>(→ dict[str, Any])</p></td>
         <td><p>Convert a <code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code> record into <code class="docutils literal notranslate"><span class="pre">add_aalto_bookcase_ft</span></code> kwargs.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#phiarchitect.mountangel.scriptorium.datum.get_control_counter_geometry_ft" title="phiarchitect.mountangel.scriptorium.datum.get_control_counter_geometry_ft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_control_counter_geometry_ft</span></code></a>() → dict[str, Any])</p></td>
+        <td><p>Return canonical 5-WP Control Counter keyhole geometry translated to <code class="docutils literal notranslate"><span class="pre">origin_ft</span></code>.</p></td>
         </tr>
         </tbody>
         </table>
@@ -170,6 +176,20 @@
         <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params">
         <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">bookcase_centerline_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params" title="Link to this definition">¶</a></dt>
         <dd><p>Convert a <code class="docutils literal notranslate"><span class="pre">BOOKCASE_CENTERLINES</span></code> record into <code class="docutils literal notranslate"><span class="pre">add_aalto_bookcase_ft</span></code> kwargs.</p>
+        </dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.CONTROL_COUNTER_WORLD_ORIGIN_FT">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">CONTROL_COUNTER_WORLD_ORIGIN_FT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.CONTROL_COUNTER_WORLD_ORIGIN_FT" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="phiarchitect.mountangel.scriptorium.datum.get_control_counter_geometry_ft">
+        <span class="sig-prename descclassname"><span class="pre">phiarchitect.mountangel.scriptorium.datum.</span></span><span class="sig-name descname"><span class="pre">get_control_counter_geometry_ft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">origin_ft</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#phiarchitect.mountangel.scriptorium.datum.get_control_counter_geometry_ft" title="Link to this definition">¶</a></dt>
+        <dd><p>Return canonical 5-WP Control Counter keyhole geometry translated to <code class="docutils literal notranslate"><span class="pre">origin_ft</span></code>.</p>
+        <p>Local coordinates are measured directly from <code class="docutils literal notranslate"><span class="pre">27-a26</span></code> (<code class="docutils literal notranslate"><span class="pre">1/2&quot;</span> <span class="pre">=</span> <span class="pre">1'-0&quot;</span></code>) with <code class="docutils literal notranslate"><span class="pre">WP</span> <span class="pre">&quot;X&quot;</span></code> at
+        <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code> and North = <code class="docutils literal notranslate"><span class="pre">+Y</span></code>. Passing <code class="docutils literal notranslate"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></code> emits <code class="docutils literal notranslate"><span class="pre">PLAN/A26</span></code> verbatim; passing
+        <code class="docutils literal notranslate"><span class="pre">CONTROL_COUNTER_WORLD_ORIGIN_FT</span></code> anchors the exact same counter onto <code class="docutils literal notranslate"><span class="pre">05-a5</span></code> (Level 3).</p>
         </dd></dl>
 
         </section>
@@ -359,7 +379,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=c3c8ae58"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=4d935f96"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

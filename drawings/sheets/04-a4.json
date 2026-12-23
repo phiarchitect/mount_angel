@@ -5217,19 +5217,19 @@
       "points_ft": [
         [
           -129.0,
-          -10.45
+          -13.25
         ],
         [
-          -88.5,
-          -10.45
+          -80.83,
+          -13.25
         ],
         [
-          -88.5,
-          -9.95
+          -80.83,
+          -12.75
         ],
         [
           -129.0,
-          -9.95
+          -12.75
         ]
       ],
       "closed": true,
@@ -5246,19 +5246,19 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -119.725,
+          -113.725,
           0.0
         ],
         [
-          -119.725,
-          -10.2
+          -113.725,
+          -13.0
         ],
         [
-          -119.275,
-          -10.2
+          -113.275,
+          -13.0
         ],
         [
-          -119.275,
+          -113.275,
           0.0
         ]
       ],
@@ -5367,7 +5367,7 @@
       "points_ft": [
         [
           -66.225,
-          -19.5
+          -21.8
         ],
         [
           -66.225,
@@ -5379,7 +5379,7 @@
         ],
         [
           -66.775,
-          -19.5
+          -21.8
         ]
       ],
       "closed": true,
@@ -5396,20 +5396,20 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -49.925,
-          -19.5
+          -49.225,
+          -21.8
         ],
         [
-          -49.925,
+          -49.225,
           8.5
         ],
         [
-          -50.475,
+          -49.775,
           8.5
         ],
         [
-          -50.475,
-          -19.5
+          -49.775,
+          -21.8
         ]
       ],
       "closed": true,
@@ -5426,20 +5426,20 @@
       "kind": "interior_partition",
       "points_ft": [
         [
-          -57.95,
-          -19.5
+          -57.75,
+          -21.8
         ],
         [
-          -57.95,
+          -57.75,
           8.5
         ],
         [
-          -58.45,
+          -58.25,
           8.5
         ],
         [
-          -58.45,
-          -19.5
+          -58.25,
+          -21.8
         ]
       ],
       "closed": true,
@@ -5451,25 +5451,55 @@
       "label": null
     },
     {
-      "id": "a4-147-l2-rr-south",
+      "id": "a4-147-l2-rr-horiz",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
         [
           -66.5,
-          -19.775
+          -10.75
         ],
         [
-          -50.2,
-          -19.775
+          -49.5,
+          -10.75
         ],
         [
-          -50.2,
-          -19.225
+          -49.5,
+          -10.25
         ],
         [
           -66.5,
-          -19.225
+          -10.25
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": null,
+      "fabrica_material_id": "clt_plywood_laminated",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Level 2 Restrooms horizontal divider",
+      "label": null
+    },
+    {
+      "id": "a4-148-l2-rr-south",
+      "detail_id": "PLAN/A4",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -66.5,
+          -22.075
+        ],
+        [
+          -49.5,
+          -22.075
+        ],
+        [
+          -49.5,
+          -21.525
+        ],
+        [
+          -66.5,
+          -21.525
         ]
       ],
       "closed": true,
@@ -5481,24 +5511,54 @@
       "label": null
     },
     {
-      "id": "a4-148-l2-mech-n-w",
+      "id": "a4-149-l2-hall-well-w",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
         [
-          -50.2,
+          -20.175,
+          -14.0
+        ],
+        [
+          -20.175,
+          15.0
+        ],
+        [
+          -20.825,
+          15.0
+        ],
+        [
+          -20.825,
+          -14.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.8,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-INT",
+      "notes": "Vestibule / Hall west wall of Mechanical & Reading Well",
+      "label": null
+    },
+    {
+      "id": "a4-150-l2-mech-n-w",
+      "detail_id": "PLAN/A4",
+      "kind": "interior_partition",
+      "points_ft": [
+        [
+          -49.5,
           -11.875
         ],
         [
-          -19.0,
+          -20.5,
           -11.875
         ],
         [
-          -19.0,
+          -20.5,
           -11.125
         ],
         [
-          -50.2,
+          -49.5,
           -11.125
         ]
       ],
@@ -5511,7 +5571,7 @@
       "label": null
     },
     {
-      "id": "a4-149-l2-mech-n-e",
+      "id": "a4-151-l2-mech-n-e",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
@@ -5541,7 +5601,7 @@
       "label": null
     },
     {
-      "id": "a4-150-l2-mech-s-inner",
+      "id": "a4-152-l2-mech-s-inner",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
@@ -5571,7 +5631,7 @@
       "label": null
     },
     {
-      "id": "a4-151-l2-mech-shaft-w",
+      "id": "a4-153-l2-mech-shaft-w",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
@@ -5601,7 +5661,7 @@
       "label": null
     },
     {
-      "id": "a4-152-l2-mech-shaft-e",
+      "id": "a4-154-l2-mech-shaft-e",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
@@ -5631,25 +5691,25 @@
       "label": null
     },
     {
-      "id": "a4-153-l2-ben-diag",
+      "id": "a4-155-l2-ben-diag",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
         [
-          14.255,
-          21.787
+          15.255,
+          17.287
         ],
         [
-          30.755,
-          2.787
+          28.755,
+          1.787
         ],
         [
-          31.245,
-          3.213
+          29.245,
+          2.213
         ],
         [
-          14.745,
-          22.213
+          15.745,
+          17.713
         ]
       ],
       "closed": true,
@@ -5657,29 +5717,29 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Benedictina Room diagonal concrete/plaster wall",
+      "notes": "Benedictina Room 216 diagonal concrete/plaster wall",
       "label": null
     },
     {
-      "id": "a4-154-l2-ben-s",
+      "id": "a4-156-l2-ben-s",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
         [
-          31.0,
-          2.675
+          29.0,
+          1.675
         ],
         [
           52.167,
-          2.675
+          1.675
         ],
         [
           52.167,
-          3.325
+          2.325
         ],
         [
-          31.0,
-          3.325
+          29.0,
+          2.325
         ]
       ],
       "closed": true,
@@ -5687,11 +5747,11 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-INT",
-      "notes": "Benedictina Room south partition",
+      "notes": "Benedictina Room 216 south partition",
       "label": null
     },
     {
-      "id": "a4-155-well-parapet-arc",
+      "id": "a4-157-well-parapet-arc",
       "detail_id": "PLAN/A4",
       "kind": "construction_arc",
       "points_ft": [
@@ -5853,7 +5913,7 @@
       "label": null
     },
     {
-      "id": "a4-156-well-enclosure-arc",
+      "id": "a4-158-well-enclosure-arc",
       "detail_id": "PLAN/A4",
       "kind": "interior_partition",
       "points_ft": [
@@ -6015,7 +6075,7 @@
       "label": null
     },
     {
-      "id": "a4-157-ovhd-well-31",
+      "id": "a4-159-ovhd-well-31",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6193,7 +6253,7 @@
       "label": null
     },
     {
-      "id": "a4-158-ovhd-well-44",
+      "id": "a4-160-ovhd-well-44",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6371,7 +6431,7 @@
       "label": null
     },
     {
-      "id": "a4-159-ovhd-slope-47",
+      "id": "a4-161-ovhd-slope-47",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6549,7 +6609,7 @@
       "label": null
     },
     {
-      "id": "a4-160-ovhd-girder-b",
+      "id": "a4-162-ovhd-girder-b",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6571,7 +6631,7 @@
       "label": null
     },
     {
-      "id": "a4-161-ovhd-girder-c",
+      "id": "a4-163-ovhd-girder-c",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6593,7 +6653,7 @@
       "label": null
     },
     {
-      "id": "a4-162-ovhd-girder-d",
+      "id": "a4-164-ovhd-girder-d",
       "detail_id": "PLAN/A4",
       "kind": "overhead_line",
       "points_ft": [
@@ -6615,7 +6675,7 @@
       "label": null
     },
     {
-      "id": "a4-163-sw2-w-nw",
+      "id": "a4-165-sw2-w-nw",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6645,7 +6705,7 @@
       "label": null
     },
     {
-      "id": "a4-164-sw2-w-ne",
+      "id": "a4-166-sw2-w-ne",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6675,7 +6735,7 @@
       "label": null
     },
     {
-      "id": "a4-165-sw2-w-end",
+      "id": "a4-167-sw2-w-end",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6705,7 +6765,7 @@
       "label": null
     },
     {
-      "id": "a4-166-sw2-w-mid",
+      "id": "a4-168-sw2-w-mid",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6735,7 +6795,7 @@
       "label": null
     },
     {
-      "id": "a4-167-sw2-w-s",
+      "id": "a4-169-sw2-w-s",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6765,7 +6825,7 @@
       "label": null
     },
     {
-      "id": "a4-168-sw2-e-nw",
+      "id": "a4-170-sw2-e-nw",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6795,7 +6855,7 @@
       "label": null
     },
     {
-      "id": "a4-169-sw2-e-ne",
+      "id": "a4-171-sw2-e-ne",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6825,7 +6885,7 @@
       "label": null
     },
     {
-      "id": "a4-170-sw2-e-end",
+      "id": "a4-172-sw2-e-end",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6855,7 +6915,7 @@
       "label": null
     },
     {
-      "id": "a4-171-sw2-e-mid",
+      "id": "a4-173-sw2-e-mid",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6885,7 +6945,7 @@
       "label": null
     },
     {
-      "id": "a4-172-sw2-e-s",
+      "id": "a4-174-sw2-e-s",
       "detail_id": "PLAN/A4",
       "kind": "structural_wall",
       "points_ft": [
@@ -6915,7 +6975,7 @@
       "label": null
     },
     {
-      "id": "a4-173-stair-well-w1",
+      "id": "a4-175-stair-well-w1",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -6945,7 +7005,7 @@
       "label": null
     },
     {
-      "id": "a4-174-stair-well-w2",
+      "id": "a4-176-stair-well-w2",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -6975,7 +7035,7 @@
       "label": null
     },
     {
-      "id": "a4-175-stair-well-e1",
+      "id": "a4-177-stair-well-e1",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7005,7 +7065,7 @@
       "label": null
     },
     {
-      "id": "a4-176-stair-well-e2",
+      "id": "a4-178-stair-well-e2",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7035,7 +7095,7 @@
       "label": null
     },
     {
-      "id": "a4-177-stair-5",
+      "id": "a4-179-stair-5",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7065,7 +7125,7 @@
       "label": null
     },
     {
-      "id": "a4-178-stair1-tread-1",
+      "id": "a4-180-stair1-tread-1",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7087,7 +7147,7 @@
       "label": null
     },
     {
-      "id": "a4-179-stair1-tread-2",
+      "id": "a4-181-stair1-tread-2",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7109,7 +7169,7 @@
       "label": null
     },
     {
-      "id": "a4-180-stair1-tread-3",
+      "id": "a4-182-stair1-tread-3",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7131,7 +7191,7 @@
       "label": null
     },
     {
-      "id": "a4-181-stair1-tread-4",
+      "id": "a4-183-stair1-tread-4",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7153,7 +7213,7 @@
       "label": null
     },
     {
-      "id": "a4-182-stair1-tread-5",
+      "id": "a4-184-stair1-tread-5",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7175,7 +7235,7 @@
       "label": null
     },
     {
-      "id": "a4-183-stair1-tread-6",
+      "id": "a4-185-stair1-tread-6",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7197,7 +7257,7 @@
       "label": null
     },
     {
-      "id": "a4-184-stair1-tread-7",
+      "id": "a4-186-stair1-tread-7",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7219,7 +7279,7 @@
       "label": null
     },
     {
-      "id": "a4-185-stair1-tread-8",
+      "id": "a4-187-stair1-tread-8",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7241,7 +7301,7 @@
       "label": null
     },
     {
-      "id": "a4-186-stair1-tread-9",
+      "id": "a4-188-stair1-tread-9",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7263,7 +7323,7 @@
       "label": null
     },
     {
-      "id": "a4-187-stair1-tread-10",
+      "id": "a4-189-stair1-tread-10",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7285,7 +7345,7 @@
       "label": null
     },
     {
-      "id": "a4-188-stair1-tread-11",
+      "id": "a4-190-stair1-tread-11",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7307,7 +7367,7 @@
       "label": null
     },
     {
-      "id": "a4-189-stair1-tread-12",
+      "id": "a4-191-stair1-tread-12",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7329,7 +7389,7 @@
       "label": null
     },
     {
-      "id": "a4-190-stair1-tread-13",
+      "id": "a4-192-stair1-tread-13",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7351,7 +7411,7 @@
       "label": null
     },
     {
-      "id": "a4-191-stair1-tread-14",
+      "id": "a4-193-stair1-tread-14",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7373,7 +7433,7 @@
       "label": null
     },
     {
-      "id": "a4-192-stair1-tread-15",
+      "id": "a4-194-stair1-tread-15",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7395,7 +7455,7 @@
       "label": null
     },
     {
-      "id": "a4-193-stair1-tread-16",
+      "id": "a4-195-stair1-tread-16",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7417,7 +7477,7 @@
       "label": null
     },
     {
-      "id": "a4-194-stair1-tread-17",
+      "id": "a4-196-stair1-tread-17",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7439,7 +7499,7 @@
       "label": null
     },
     {
-      "id": "a4-195-stair1-tread-18",
+      "id": "a4-197-stair1-tread-18",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7461,7 +7521,7 @@
       "label": null
     },
     {
-      "id": "a4-196-stair1-tread-19",
+      "id": "a4-198-stair1-tread-19",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [
@@ -7483,7 +7543,7 @@
       "label": null
     },
     {
-      "id": "a4-197-stair1-tread-20",
+      "id": "a4-199-stair1-tread-20",
       "detail_id": "PLAN/A4",
       "kind": "stair_flight",
       "points_ft": [

@@ -20,6 +20,7 @@ Attributes
    phiarchitect.mountangel.scriptorium.datum.VERTICAL_STACK
    phiarchitect.mountangel.scriptorium.datum.BOOKCASE_MODULE_FT
    phiarchitect.mountangel.scriptorium.datum.BOOKCASE_CENTERLINES
+   phiarchitect.mountangel.scriptorium.datum.CONTROL_COUNTER_WORLD_ORIGIN_FT
 
 
 Functions
@@ -28,6 +29,7 @@ Functions
 .. autoapisummary::
 
    phiarchitect.mountangel.scriptorium.datum.bookcase_centerline_params
+   phiarchitect.mountangel.scriptorium.datum.get_control_counter_geometry_ft
 
 
 Module Contents
@@ -58,5 +60,17 @@ Module Contents
 .. py:function:: bookcase_centerline_params(spec: dict[str, Any]) -> dict[str, Any]
 
    Convert a ``BOOKCASE_CENTERLINES`` record into ``add_aalto_bookcase_ft`` kwargs.
+
+
+.. py:data:: CONTROL_COUNTER_WORLD_ORIGIN_FT
+   :type:  tuple[float, float]
+
+.. py:function:: get_control_counter_geometry_ft(origin_ft: tuple[float, float] = (0.0, 0.0)) -> dict[str, Any]
+
+   Return canonical 5-WP Control Counter keyhole geometry translated to ``origin_ft``.
+
+   Local coordinates are measured directly from ``27-a26`` (``1/2" = 1'-0"``) with ``WP "X"`` at
+   ``(0.0, 0.0)`` and North = ``+Y``. Passing ``(0.0, 0.0)`` emits ``PLAN/A26`` verbatim; passing
+   ``CONTROL_COUNTER_WORLD_ORIGIN_FT`` anchors the exact same counter onto ``05-a5`` (Level 3).
 
 

@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="suite.css?v=20261218e" />
-  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261218e" />
+  <link rel="stylesheet" href="scriptorium-viewer.css?v=20261222a" />
 </head>
 <body class="sv-body">
   <header class="suite-header">
@@ -101,6 +101,21 @@
         </div>
 
         <div class="sv-toolbar-group sv-menus">
+          <div class="sv-dropdown" id="levelLayersDropdown">
+            <button type="button" id="levelLayersMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="levelLayersMenuPop">Level Layers &#9662;</button>
+            <div class="sv-popover" id="levelLayersMenuPop" hidden>
+              <div class="sv-popover-section">
+                <div class="sv-popover-hdr">
+                  <span id="levelLayersTitle">Level Overlays</span>
+                  <span class="sv-popover-links">
+                    <button type="button" class="sv-mini-link" id="levelLayersClearBtn">Clear</button>
+                  </span>
+                </div>
+                <div class="sv-popover-list" id="levelLayersList"></div>
+              </div>
+            </div>
+          </div>
+
           <div class="sv-dropdown" id="displayDropdown">
             <button type="button" id="displayMenuBtn" class="sv-btn-sm sv-dropdown-btn" aria-expanded="false" aria-controls="displayMenuPop">Display &#9662;</button>
             <div class="sv-popover" id="displayMenuPop" hidden>
@@ -153,6 +168,7 @@
             <image id="scanImageLayer" x="0" y="0" opacity="0.85" />
             <g id="imperialGridLayer"></g>
             <g id="detailBoxesLayer"></g>
+            <g id="levelOverlaysLayer"></g>
             <g id="semanticVectorsLayer"></g>
             <g id="userTracesLayer"></g>
             <g id="userDraftLayer"></g>
@@ -182,6 +198,6 @@
     </aside>
   </main>
 
-  <script src="scriptorium-viewer.js?v=20261218e"></script>
+  <script src="scriptorium-viewer.js?v=20261222a"></script>
 </body>
 </html>
