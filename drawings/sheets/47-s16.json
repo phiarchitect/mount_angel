@@ -66,7 +66,7 @@
       "bbox_px": [
         52,
         208,
-        520,
+        564,
         385
       ],
       "scale_label": "3/4\" = 1'-0\"",
@@ -114,7 +114,7 @@
       "title": "24WF68 Radial Girder to 16WF36 Transfer Saddle on Paired 18\"\u00d8 Columns (D/D1)",
       "view_type": "detail_section",
       "bbox_px": [
-        522,
+        568,
         208,
         1075,
         385
@@ -175,7 +175,10 @@
       "px_per_ft_x": 20.25,
       "px_per_ft_y": 20.25,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        412.0,
+        464.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
@@ -184,7 +187,7 @@
       "parent_refs": [
         "36-s5:PLAN/S5"
       ],
-      "status": "segmented"
+      "status": "traced"
     },
     {
       "detail_id": "L_TO_P/S16",
@@ -202,7 +205,10 @@
       "px_per_ft_x": 20.25,
       "px_per_ft_y": 20.25,
       "scale_source": "predicted_from_sheet_dpi",
-      "origin_px": null,
+      "origin_px": [
+        474.0,
+        632.0
+      ],
       "rot_deg": 0.0,
       "anchor": {
         "plane": "vertical_detail",
@@ -211,150 +217,1236 @@
       "parent_refs": [
         "36-s5:PLAN/S5"
       ],
-      "status": "segmented"
+      "status": "traced"
     }
   ],
   "primitives": [
     {
-      "id": "s16a-001-deck-sheet",
+      "id": "s16a-001-a1-elev-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
         [
-          -9.8,
-          0.0
+          -9.037,
+          0.148
         ],
         [
-          9.8,
-          0.0
+          -7.259,
+          0.148
         ],
         [
-          9.8,
-          0.28
+          -7.259,
+          0.296
         ],
         [
-          -9.8,
-          0.28
+          -9.037,
+          0.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.8,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A1 Elevation Metal Roof Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-002-a1-wf-ibeam",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.395,
+          -0.642
+        ],
+        [
+          -8.0,
+          -0.642
+        ],
+        [
+          -8.0,
+          -0.58
+        ],
+        [
+          -8.167,
+          -0.58
+        ],
+        [
+          -8.167,
+          0.086
+        ],
+        [
+          -8.0,
+          0.086
+        ],
+        [
+          -8.0,
+          0.148
+        ],
+        [
+          -8.395,
+          0.148
+        ],
+        [
+          -8.395,
+          0.086
+        ],
+        [
+          -8.228,
+          0.086
+        ],
+        [
+          -8.228,
+          -0.58
+        ],
+        [
+          -8.395,
+          -0.58
         ]
       ],
       "closed": true,
       "thickness_in": 4.5,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "1-1/2\" 18 Ga. Ribbed Metal Roof Deck over WF Beams",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A1 Supporting WF Roof Beam I-Beam",
       "label": null
     },
     {
-      "id": "s16a-002-deck-beam",
+      "id": "s16a-003-a1-sect-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.3,
-          -1.2
+          -6.37,
+          0.148
         ],
         [
-          0.3,
-          -1.2
+          -3.407,
+          0.148
         ],
         [
-          0.3,
-          0.0
+          -3.407,
+          0.494
         ],
         [
-          -0.3,
-          0.0
+          -6.37,
+          0.494
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A1 Section Ribbed Metal Roof Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-004-a2-closure-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.778,
+          0.198
+        ],
+        [
+          0.198,
+          0.198
+        ],
+        [
+          0.198,
+          0.494
+        ],
+        [
+          -1.778,
+          0.494
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A2 Closure Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-005-a4-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.975,
+          0.198
+        ],
+        [
+          3.654,
+          0.198
+        ],
+        [
+          3.654,
+          0.296
+        ],
+        [
+          1.975,
+          0.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A4 Interior Wall Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-006-a4-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          2.42,
+          -0.642
+        ],
+        [
+          3.16,
+          -0.642
+        ],
+        [
+          3.16,
+          0.198
+        ],
+        [
+          2.42,
+          0.198
         ]
       ],
       "closed": true,
       "thickness_in": 9.0,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "24WF / 16WF Roof Beam Supporting Deck Plug Welds",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A4 Concrete Interior Wall",
       "label": null
     },
     {
-      "id": "s16bc-001-hcol-pocket",
+      "id": "s16a-007-a5-c1-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          4.296,
+          0.247
+        ],
+        [
+          6.321,
+          0.247
+        ],
+        [
+          6.321,
+          0.543
+        ],
+        [
+          4.296,
+          0.543
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A5 Case I Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-008-a5-c1-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          5.086,
+          -0.642
+        ],
+        [
+          5.531,
+          -0.642
+        ],
+        [
+          5.531,
+          0.247
+        ],
+        [
+          5.086,
+          0.247
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A5 Case I Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s16a-009-a5-c2-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          6.765,
+          0.247
+        ],
+        [
+          8.79,
+          0.247
+        ],
+        [
+          8.79,
+          0.543
+        ],
+        [
+          6.765,
+          0.543
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A5 Case II Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-010-a5-c2-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          7.556,
+          -0.642
+        ],
+        [
+          8.0,
+          -0.642
+        ],
+        [
+          8.0,
+          0.247
+        ],
+        [
+          7.556,
+          0.247
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A5 Case II Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "s16a-011-a8-wf-lower",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          11.506,
+          0.79
+        ],
+        [
+          11.605,
+          0.79
+        ],
+        [
+          11.605,
+          0.0
+        ],
+        [
+          12.0,
+          0.0
+        ],
+        [
+          12.0,
+          -0.099
+        ],
+        [
+          11.111,
+          -0.099
+        ],
+        [
+          11.111,
+          0.0
+        ],
+        [
+          11.506,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A8 Metal Deck @ WF Lower Flange T-Profile",
+      "label": null
+    },
+    {
+      "id": "s16a-012-a3-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -9.185,
+          -2.963
+        ],
+        [
+          -8.494,
+          -2.963
+        ],
+        [
+          -8.494,
+          -1.432
+        ],
+        [
+          -9.185,
+          -1.432
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A3 Concrete Wall Edge",
+      "label": null
+    },
+    {
+      "id": "s16a-013-a3-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.494,
+          -2.42
+        ],
+        [
+          -7.309,
+          -2.42
+        ],
+        [
+          -7.309,
+          -2.074
+        ],
+        [
+          -8.494,
+          -2.074
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A3 Adjacent Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-014-a5w-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.333,
+          -2.963
+        ],
+        [
+          -4.691,
+          -2.963
+        ],
+        [
+          -4.691,
+          -1.432
+        ],
+        [
+          -5.333,
+          -1.432
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A5W Concrete Wall Edge",
+      "label": null
+    },
+    {
+      "id": "s16a-015-a5w-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.691,
+          -2.42
+        ],
+        [
+          -3.111,
+          -2.42
+        ],
+        [
+          -3.111,
+          -2.074
+        ],
+        [
+          -4.691,
+          -2.074
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A5W Adjacent Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-016-a6-wall",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.679,
+          -2.963
+        ],
+        [
+          -0.988,
+          -2.963
+        ],
+        [
+          -0.988,
+          -1.432
+        ],
+        [
+          -1.679,
+          -1.432
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "A6 Concrete Wall Edge",
+      "label": null
+    },
+    {
+      "id": "s16a-017-a6-deck",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.988,
+          -2.42
+        ],
+        [
+          0.543,
+          -2.42
+        ],
+        [
+          0.543,
+          -2.074
+        ],
+        [
+          -0.988,
+          -2.074
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "A6 Adjacent Metal Deck",
+      "label": null
+    },
+    {
+      "id": "s16a-018-a7-plan-open",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          3.062,
+          -2.42
+        ],
+        [
+          3.901,
+          -2.42
+        ],
+        [
+          3.901,
+          -1.679
+        ],
+        [
+          3.062,
+          -1.679
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A7 Typical Roof Opening Plan",
+      "label": null
+    },
+    {
+      "id": "s16a-019-a7-xx-i-l",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          4.963,
+          -2.42
+        ],
+        [
+          5.21,
+          -2.42
+        ],
+        [
+          5.21,
+          -2.37
+        ],
+        [
+          5.111,
+          -2.37
+        ],
+        [
+          5.111,
+          -1.827
+        ],
+        [
+          5.21,
+          -1.827
+        ],
+        [
+          5.21,
+          -1.778
+        ],
+        [
+          4.963,
+          -1.778
+        ],
+        [
+          4.963,
+          -1.827
+        ],
+        [
+          5.062,
+          -1.827
+        ],
+        [
+          5.062,
+          -2.37
+        ],
+        [
+          4.963,
+          -2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A7 Section X-X Left 4I7.7 Trimmer",
+      "label": null
+    },
+    {
+      "id": "s16a-020-a7-xx-i-r",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          5.951,
+          -2.42
+        ],
+        [
+          6.198,
+          -2.42
+        ],
+        [
+          6.198,
+          -2.37
+        ],
+        [
+          6.099,
+          -2.37
+        ],
+        [
+          6.099,
+          -1.827
+        ],
+        [
+          6.198,
+          -1.827
+        ],
+        [
+          6.198,
+          -1.778
+        ],
+        [
+          5.951,
+          -1.778
+        ],
+        [
+          5.951,
+          -1.827
+        ],
+        [
+          6.049,
+          -1.827
+        ],
+        [
+          6.049,
+          -2.37
+        ],
+        [
+          5.951,
+          -2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A7 Section X-X Right 4I7.7 Trimmer",
+      "label": null
+    },
+    {
+      "id": "s16a-021-a7-dety-i",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.432,
+          -2.716
+        ],
+        [
+          7.778,
+          -2.716
+        ],
+        [
+          7.778,
+          -2.654
+        ],
+        [
+          7.636,
+          -2.654
+        ],
+        [
+          7.636,
+          -1.938
+        ],
+        [
+          7.778,
+          -1.938
+        ],
+        [
+          7.778,
+          -1.877
+        ],
+        [
+          7.432,
+          -1.877
+        ],
+        [
+          7.432,
+          -1.938
+        ],
+        [
+          7.574,
+          -1.938
+        ],
+        [
+          7.574,
+          -2.654
+        ],
+        [
+          7.432,
+          -2.654
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "A7 Detail Y 4I7.7 Trimmer I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16bc-001-b-plan-wall",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.4,
-          -2.0
+          -7.16,
+          0.494
         ],
         [
-          0.4,
-          -2.0
+          -5.877,
+          0.198
         ],
         [
-          0.4,
-          0.0
+          -6.074,
+          -0.494
         ],
         [
-          -0.4,
-          0.0
+          -7.358,
+          -0.198
         ]
       ],
       "closed": true,
-      "thickness_in": 14.0,
+      "thickness_in": 8.5,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Concrete H-Column Pocket with Grout Bed",
+      "notes": "B/B1 Plan Angled Concrete Wall",
       "label": null
     },
     {
-      "id": "s16bc-002-girder-24wf68",
+      "id": "s16bc-002-b-plan-stub",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -6.074,
+          -1.975
+        ],
+        [
+          -5.185,
+          -1.975
+        ],
+        [
+          -5.185,
+          -0.988
+        ],
+        [
+          -6.074,
+          -0.988
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "B/B1 Plan Wall Stub",
+      "label": null
+    },
+    {
+      "id": "s16bc-003-b-plan-wf",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.4,
-          0.0
+          -5.877,
+          0.198
         ],
         [
-          2.2,
-          0.0
+          -3.802,
+          -0.198
         ],
         [
-          2.2,
-          2.2
+          -3.901,
+          -0.691
         ],
         [
-          -0.4,
-          2.2
+          -5.975,
+          -0.296
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 6.0,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "24WF68 Radial Girder Anchor-Bolted to H-Column",
+      "notes": "B/B1 Plan WF Beam",
       "label": null
     },
     {
-      "id": "s16d-001-saddle-16wf36",
+      "id": "s16bc-004-b-elev-wall",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.148,
+          -1.975
+        ],
+        [
+          0.543,
+          -1.975
+        ],
+        [
+          0.543,
+          0.0
+        ],
+        [
+          -0.148,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "B/B1 Elevation Concrete Wall Pocket",
+      "label": null
+    },
+    {
+      "id": "s16bc-005-b-elev-wf",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.247,
+          0.099
+        ],
+        [
+          1.63,
+          0.099
+        ],
+        [
+          1.63,
+          1.975
+        ],
+        [
+          -0.247,
+          1.975
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "B/B1 Elevation 24WF68 Girder",
+      "label": null
+    },
+    {
+      "id": "s16bc-006-c-plan-wf",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          5.975,
+          0.691
+        ],
+        [
+          6.469,
+          1.086
+        ],
+        [
+          8.444,
+          -1.383
+        ],
+        [
+          7.951,
+          -1.778
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "C Plan 45\u00b0 Rotated 24WF & H-Column Pocket",
+      "label": null
+    },
+    {
+      "id": "s16bc-007-c-elev-pocket",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          11.21,
+          0.0
+        ],
+        [
+          13.086,
+          0.0
+        ],
+        [
+          13.086,
+          -1.877
+        ],
+        [
+          12.099,
+          -1.877
+        ],
+        [
+          12.099,
+          -0.593
+        ],
+        [
+          11.21,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "C Elevation Concrete H-Column L-Pocket",
+      "label": null
+    },
+    {
+      "id": "s16bc-008-c-elev-wf",
+      "detail_id": "B_B1_C/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          11.21,
+          0.099
+        ],
+        [
+          14.37,
+          0.099
+        ],
+        [
+          14.37,
+          1.975
+        ],
+        [
+          11.21,
+          1.975
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "C Elevation 24WF68 Radial Girder",
+      "label": null
+    },
+    {
+      "id": "s16d-001-d-sect-24wf",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
         [
-          -1.5,
-          -0.5
+          -5.728,
+          1.136
         ],
         [
-          1.5,
-          -0.5
+          -3.457,
+          1.136
         ],
         [
-          1.5,
-          0.9
+          -3.457,
+          3.111
         ],
         [
-          -1.5,
-          0.9
+          -5.728,
+          3.111
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "D Section 24WF68 Girder Elevation",
+      "label": null
+    },
+    {
+      "id": "s16d-002-d-sect-16wf-i",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.84,
+          -0.148
+        ],
+        [
+          -4.247,
+          -0.148
+        ],
+        [
+          -4.247,
+          -0.025
+        ],
+        [
+          -4.481,
+          -0.025
+        ],
+        [
+          -4.481,
+          1.012
+        ],
+        [
+          -4.247,
+          1.012
+        ],
+        [
+          -4.247,
+          1.136
+        ],
+        [
+          -4.84,
+          1.136
+        ],
+        [
+          -4.84,
+          1.012
+        ],
+        [
+          -4.605,
+          1.012
+        ],
+        [
+          -4.605,
+          -0.025
+        ],
+        [
+          -4.84,
+          -0.025
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "D Section 16WF36 Saddle I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16d-003-d-sect-col",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.086,
+          -1.63
+        ],
+        [
+          -4.0,
+          -1.63
+        ],
+        [
+          -4.0,
+          -0.247
+        ],
+        [
+          -5.086,
+          -0.247
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "D Section 18\"\u00d8 Concrete Column",
+      "label": null
+    },
+    {
+      "id": "s16d-004-d-elev-24wf-i",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.086,
+          1.136
+        ],
+        [
+          1.877,
+          1.136
+        ],
+        [
+          1.877,
+          1.284
+        ],
+        [
+          1.556,
+          1.284
+        ],
+        [
+          1.556,
+          3.062
+        ],
+        [
+          1.877,
+          3.062
+        ],
+        [
+          1.877,
+          3.21
+        ],
+        [
+          1.086,
+          3.21
+        ],
+        [
+          1.086,
+          3.062
+        ],
+        [
+          1.407,
+          3.062
+        ],
+        [
+          1.407,
+          1.284
+        ],
+        [
+          1.086,
+          1.284
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "D Elevation 24WF68 Radial Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16d-005-d-elev-16wf",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.185,
+          -0.148
+        ],
+        [
+          4.049,
+          -0.148
+        ],
+        [
+          4.049,
+          1.136
+        ],
+        [
+          -1.185,
+          1.136
         ]
       ],
       "closed": true,
@@ -362,67 +1454,1221 @@
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "16WF36 Twin-Column Transfer Saddle Girder",
+      "notes": "D Elevation 16WF36 Transfer Saddle Girder",
       "label": null
     },
     {
-      "id": "s16d-002-girder-24wf68",
-      "detail_id": "D_S16/S16",
-      "kind": "structural_member",
-      "points_ft": [
-        [
-          -0.5,
-          0.9
-        ],
-        [
-          0.5,
-          0.9
-        ],
-        [
-          0.5,
-          2.9
-        ],
-        [
-          -0.5,
-          2.9
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 9.0,
-      "material_id": null,
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "24WF68 Radial Girder Bearing on Saddle",
-      "label": null
-    },
-    {
-      "id": "s16d-003-col-pair",
+      "id": "s16d-006-d-elev-col-l",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.7,
-          -3.5
+          -1.481,
+          -1.531
         ],
         [
-          0.7,
-          -3.5
+          -0.296,
+          -1.531
         ],
         [
-          0.7,
-          -0.5
+          -0.296,
+          -0.247
         ],
         [
-          -0.7,
-          -0.5
+          -1.481,
+          -0.247
         ]
       ],
       "closed": true,
-      "thickness_in": 16.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "16\" \u00d8 Twin Concrete Column Pair Bearing",
+      "notes": "D Elevation Left Twin 18\"\u00d8 Column",
+      "label": null
+    },
+    {
+      "id": "s16d-007-d-elev-col-r",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          3.259,
+          -1.531
+        ],
+        [
+          4.444,
+          -1.531
+        ],
+        [
+          4.444,
+          -0.247
+        ],
+        [
+          3.259,
+          -0.247
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "D Elevation Right Twin 18\"\u00d8 Column",
+      "label": null
+    },
+    {
+      "id": "s16d-008-d1-sect-24wf-i",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.407,
+          1.136
+        ],
+        [
+          8.198,
+          1.136
+        ],
+        [
+          8.198,
+          1.284
+        ],
+        [
+          7.877,
+          1.284
+        ],
+        [
+          7.877,
+          3.062
+        ],
+        [
+          8.198,
+          3.062
+        ],
+        [
+          8.198,
+          3.21
+        ],
+        [
+          7.407,
+          3.21
+        ],
+        [
+          7.407,
+          3.062
+        ],
+        [
+          7.728,
+          3.062
+        ],
+        [
+          7.728,
+          1.284
+        ],
+        [
+          7.407,
+          1.284
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "D1 Section 24WF68 Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16d-009-d1-sect-col",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          7.21,
+          -1.531
+        ],
+        [
+          8.395,
+          -1.531
+        ],
+        [
+          8.395,
+          1.037
+        ],
+        [
+          7.21,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "D1 Section 18\"\u00d8 Single Column",
+      "label": null
+    },
+    {
+      "id": "s16d-010-d1-elev-24wf",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          10.864,
+          1.136
+        ],
+        [
+          13.728,
+          1.136
+        ],
+        [
+          13.728,
+          3.21
+        ],
+        [
+          10.864,
+          3.21
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "D1 Elevation 24WF68 Girder",
+      "label": null
+    },
+    {
+      "id": "s16d-011-d1-elev-col",
+      "detail_id": "D_S16/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          11.753,
+          -1.531
+        ],
+        [
+          12.938,
+          -1.531
+        ],
+        [
+          12.938,
+          1.037
+        ],
+        [
+          11.753,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "D1 Elevation 18\"\u00d8 Single Column",
+      "label": null
+    },
+    {
+      "id": "s16ek-001-e-plan-wall1",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -15.556,
+          -1.235
+        ],
+        [
+          -13.975,
+          0.346
+        ],
+        [
+          -13.383,
+          -0.247
+        ],
+        [
+          -14.963,
+          -1.827
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "E/E1 Plan Concrete Wall Segment 1",
+      "label": null
+    },
+    {
+      "id": "s16ek-002-e-plan-wall2",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -12.889,
+          1.432
+        ],
+        [
+          -12.296,
+          2.025
+        ],
+        [
+          -11.802,
+          1.531
+        ],
+        [
+          -12.395,
+          0.938
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "E/E1 Plan Concrete Wall Segment 2",
+      "label": null
+    },
+    {
+      "id": "s16ek-003-e-elev-wall",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -7.556,
+          -1.63
+        ],
+        [
+          -6.667,
+          -1.63
+        ],
+        [
+          -6.667,
+          0.247
+        ],
+        [
+          -7.556,
+          0.247
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "E/E1 Elevation Concrete Wall Bearing",
+      "label": null
+    },
+    {
+      "id": "s16ek-004-e-elev-wf",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.543,
+          0.346
+        ],
+        [
+          -6.469,
+          0.346
+        ],
+        [
+          -6.469,
+          1.926
+        ],
+        [
+          -8.543,
+          1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "E/E1 Elevation WF Girder",
+      "label": null
+    },
+    {
+      "id": "s16ek-005-g-wf-i",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.395,
+          -0.049
+        ],
+        [
+          0.691,
+          -0.049
+        ],
+        [
+          0.691,
+          0.099
+        ],
+        [
+          0.222,
+          0.099
+        ],
+        [
+          0.222,
+          1.975
+        ],
+        [
+          0.691,
+          1.975
+        ],
+        [
+          0.691,
+          2.123
+        ],
+        [
+          -0.395,
+          2.123
+        ],
+        [
+          -0.395,
+          1.975
+        ],
+        [
+          0.074,
+          1.975
+        ],
+        [
+          0.074,
+          0.099
+        ],
+        [
+          -0.395,
+          0.099
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "G/G1 Main WF Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16ek-006-g-wf-l",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -2.321,
+          0.346
+        ],
+        [
+          -0.395,
+          0.346
+        ],
+        [
+          -0.395,
+          1.926
+        ],
+        [
+          -2.321,
+          1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "G/G1 Left Side-Supported WF",
+      "label": null
+    },
+    {
+      "id": "s16ek-007-g-wf-r",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.691,
+          0.346
+        ],
+        [
+          3.309,
+          0.346
+        ],
+        [
+          3.309,
+          1.926
+        ],
+        [
+          0.691,
+          1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "G/G1 Right Side-Supported WF",
+      "label": null
+    },
+    {
+      "id": "s16ek-008-h-24wf-i",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          8.247,
+          -0.049
+        ],
+        [
+          9.037,
+          -0.049
+        ],
+        [
+          9.037,
+          0.099
+        ],
+        [
+          8.716,
+          0.099
+        ],
+        [
+          8.716,
+          1.975
+        ],
+        [
+          9.037,
+          1.975
+        ],
+        [
+          9.037,
+          2.123
+        ],
+        [
+          8.247,
+          2.123
+        ],
+        [
+          8.247,
+          1.975
+        ],
+        [
+          8.568,
+          1.975
+        ],
+        [
+          8.568,
+          0.099
+        ],
+        [
+          8.247,
+          0.099
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.9,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "H 24WF Upper Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16ek-009-h-wf-low",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          6.667,
+          -1.235
+        ],
+        [
+          9.235,
+          -1.235
+        ],
+        [
+          9.235,
+          -0.049
+        ],
+        [
+          6.667,
+          -0.049
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "H Lower WF Beam Bearing Under 24WF",
+      "label": null
+    },
+    {
+      "id": "s16ek-010-j-wall",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          13.877,
+          -1.333
+        ],
+        [
+          15.259,
+          -1.333
+        ],
+        [
+          15.259,
+          2.519
+        ],
+        [
+          13.877,
+          2.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 16.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "J Concrete Wall & Bracket Pier",
+      "label": null
+    },
+    {
+      "id": "s16ek-011-j-wf-elev",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          15.062,
+          0.346
+        ],
+        [
+          17.136,
+          0.346
+        ],
+        [
+          17.136,
+          1.926
+        ],
+        [
+          15.062,
+          1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "J WF Beam Elevation on Wall Bracket",
+      "label": null
+    },
+    {
+      "id": "s16ek-012-j-wf-sect-i",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          20.543,
+          0.247
+        ],
+        [
+          21.432,
+          0.247
+        ],
+        [
+          21.432,
+          0.395
+        ],
+        [
+          21.062,
+          0.395
+        ],
+        [
+          21.062,
+          1.778
+        ],
+        [
+          21.432,
+          1.778
+        ],
+        [
+          21.432,
+          1.926
+        ],
+        [
+          20.543,
+          1.926
+        ],
+        [
+          20.543,
+          1.778
+        ],
+        [
+          20.914,
+          1.778
+        ],
+        [
+          20.914,
+          0.395
+        ],
+        [
+          20.543,
+          0.395
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "J Section WF Beam I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16ek-013-k-wall",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          27.901,
+          -1.63
+        ],
+        [
+          28.79,
+          -1.63
+        ],
+        [
+          28.79,
+          0.346
+        ],
+        [
+          27.901,
+          0.346
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "K/K1 Concrete Wall Lower Roof Bearing",
+      "label": null
+    },
+    {
+      "id": "s16ek-014-k-wf",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          26.716,
+          0.346
+        ],
+        [
+          29.877,
+          0.346
+        ],
+        [
+          29.877,
+          1.926
+        ],
+        [
+          26.716,
+          1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "K/K1 WF Girder on Wall",
+      "label": null
+    },
+    {
+      "id": "s16lp-001-l-wall",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -16.691,
+          -1.481
+        ],
+        [
+          -15.802,
+          -1.481
+        ],
+        [
+          -15.802,
+          0.198
+        ],
+        [
+          -16.691,
+          0.198
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "L Concrete Wall Bearing",
+      "label": null
+    },
+    {
+      "id": "s16lp-002-l-16wf36",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -17.679,
+          0.296
+        ],
+        [
+          -15.309,
+          0.296
+        ],
+        [
+          -15.309,
+          1.58
+        ],
+        [
+          -17.679,
+          1.58
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "L 16WF36 Girder",
+      "label": null
+    },
+    {
+      "id": "s16lp-003-m-wf-i",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.741,
+          0.099
+        ],
+        [
+          -8.049,
+          0.099
+        ],
+        [
+          -8.049,
+          0.222
+        ],
+        [
+          -8.333,
+          0.222
+        ],
+        [
+          -8.333,
+          1.457
+        ],
+        [
+          -8.049,
+          1.457
+        ],
+        [
+          -8.049,
+          1.58
+        ],
+        [
+          -8.741,
+          1.58
+        ],
+        [
+          -8.741,
+          1.457
+        ],
+        [
+          -8.457,
+          1.457
+        ],
+        [
+          -8.457,
+          0.222
+        ],
+        [
+          -8.741,
+          0.222
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "M WF Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16lp-004-m-18wf45",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -8.049,
+          0.296
+        ],
+        [
+          -6.815,
+          0.296
+        ],
+        [
+          -6.815,
+          1.58
+        ],
+        [
+          -8.049,
+          1.58
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "M 18WF45 Framing Beam",
+      "label": null
+    },
+    {
+      "id": "s16lp-005-n-18wf45-i",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.0,
+          0.099
+        ],
+        [
+          0.691,
+          0.099
+        ],
+        [
+          0.691,
+          0.222
+        ],
+        [
+          0.407,
+          0.222
+        ],
+        [
+          0.407,
+          1.457
+        ],
+        [
+          0.691,
+          1.457
+        ],
+        [
+          0.691,
+          1.58
+        ],
+        [
+          0.0,
+          1.58
+        ],
+        [
+          0.0,
+          1.457
+        ],
+        [
+          0.284,
+          1.457
+        ],
+        [
+          0.284,
+          0.222
+        ],
+        [
+          0.0,
+          0.222
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "N 18WF45 Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16lp-006-n-pipe-col",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.099,
+          -2.074
+        ],
+        [
+          0.593,
+          -2.074
+        ],
+        [
+          0.593,
+          0.0
+        ],
+        [
+          0.099,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "N 3-1/2\" Extra Strong Pipe Column",
+      "label": null
+    },
+    {
+      "id": "s16lp-007-o-elev-wf",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.21,
+          0.198
+        ],
+        [
+          10.568,
+          0.198
+        ],
+        [
+          10.568,
+          1.58
+        ],
+        [
+          7.21,
+          1.58
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "O Elevation 18WF45/16WF36 Girder",
+      "label": null
+    },
+    {
+      "id": "s16lp-008-o-elev-col",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          9.086,
+          -1.481
+        ],
+        [
+          9.481,
+          -1.481
+        ],
+        [
+          9.481,
+          0.0
+        ],
+        [
+          9.086,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "O Elevation Pipe Column",
+      "label": null
+    },
+    {
+      "id": "s16lp-009-o-xx-wf-i",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          13.383,
+          0.198
+        ],
+        [
+          14.173,
+          0.198
+        ],
+        [
+          14.173,
+          0.321
+        ],
+        [
+          13.84,
+          0.321
+        ],
+        [
+          13.84,
+          1.556
+        ],
+        [
+          14.173,
+          1.556
+        ],
+        [
+          14.173,
+          1.679
+        ],
+        [
+          13.383,
+          1.679
+        ],
+        [
+          13.383,
+          1.556
+        ],
+        [
+          13.716,
+          1.556
+        ],
+        [
+          13.716,
+          0.321
+        ],
+        [
+          13.383,
+          0.321
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "O Section X-X WF Girder I-Beam",
+      "label": null
+    },
+    {
+      "id": "s16lp-010-o-xx-col",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          13.58,
+          -1.481
+        ],
+        [
+          13.975,
+          -1.481
+        ],
+        [
+          13.975,
+          0.099
+        ],
+        [
+          13.58,
+          0.099
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "O Section X-X Pipe Column",
+      "label": null
+    },
+    {
+      "id": "s16lp-011-p-pipe-col",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          20.741,
+          -0.494
+        ],
+        [
+          21.333,
+          -0.494
+        ],
+        [
+          21.333,
+          1.185
+        ],
+        [
+          20.741,
+          1.185
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "P 3-1/2\" Pipe Column",
+      "label": null
+    },
+    {
+      "id": "s16lp-012-p-baseplate",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          20.148,
+          -0.691
+        ],
+        [
+          21.926,
+          -0.691
+        ],
+        [
+          21.926,
+          -0.494
+        ],
+        [
+          20.148,
+          -0.494
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "P Column Steel Baseplate",
+      "label": null
+    },
+    {
+      "id": "s16lp-013-p-slab",
+      "detail_id": "L_TO_P/S16",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          19.358,
+          -1.481
+        ],
+        [
+          23.012,
+          -1.481
+        ],
+        [
+          23.012,
+          -0.79
+        ],
+        [
+          19.358,
+          -0.79
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "P Concrete Slab & Grout Pad",
       "label": null
     }
   ],

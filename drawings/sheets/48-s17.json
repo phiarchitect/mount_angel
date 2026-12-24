@@ -225,7 +225,7 @@
       "bbox_px": [
         58,
         152,
-        650,
+        726,
         466
       ],
       "scale_label": "3/4\" = 1'-0\"",
@@ -279,7 +279,7 @@
       "title": "Typical Connection: 24WF68 Inner Polygonal Ring to Radial 24WF68",
       "view_type": "detail_section",
       "bbox_px": [
-        654,
+        730,
         166,
         1075,
         286
@@ -333,7 +333,7 @@
       "title": "8WF17 Cantilevered Eave Rafter to 21WF96 North Edge Beam (+10\" Up-Step)",
       "view_type": "detail_section",
       "bbox_px": [
-        654,
+        730,
         288,
         1075,
         445
@@ -385,60 +385,115 @@
   ],
   "primitives": [
     {
-      "id": "V-S17-A-21WF",
+      "id": "V-S17-A-21WF-SECT",
       "detail_id": "A/S17",
       "kind": "structural_member",
       "points_ft": [
         [
-          -5.037,
-          -0.1975
+          -0.346,
+          -0.198
         ],
         [
-          -0.0988,
-          -0.1975
+          0.247,
+          -0.198
         ],
         [
-          -0.0988,
-          0.4938
+          0.247,
+          -0.049
         ],
         [
-          -5.037,
-          0.4938
+          0.025,
+          -0.049
+        ],
+        [
+          0.025,
+          1.136
+        ],
+        [
+          0.247,
+          1.136
+        ],
+        [
+          0.247,
+          1.284
+        ],
+        [
+          -0.346,
+          1.284
+        ],
+        [
+          -0.346,
+          1.136
+        ],
+        [
+          -0.123,
+          1.136
+        ],
+        [
+          -0.123,
+          -0.049
+        ],
+        [
+          -0.346,
+          -0.049
         ]
       ],
       "closed": true,
+      "thickness_in": 7.5,
+      "material_id": "STEEL_21WF",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "21WF vertical girder I-beam cross-section"
+    },
+    {
+      "id": "V-S17-A-HEADER",
+      "detail_id": "A/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.543,
+          -1.481
+        ],
+        [
+          -0.296,
+          -1.481
+        ],
+        [
+          -0.296,
+          0.198
+        ],
+        [
+          -4.543,
+          0.198
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
       "material_id": "STEEL_21WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Horizontal 21WF header chord"
     },
     {
-      "id": "V-S17-A-CROSS",
+      "id": "V-S17-A-STIFF",
       "detail_id": "A/S17",
-      "kind": "structural_member",
+      "kind": "steel_truss_chord",
       "points_ft": [
         [
-          -0.1975,
-          -0.1975
+          -2.272,
+          0.0
         ],
         [
-          0.3951,
-          -0.1975
-        ],
-        [
-          0.3951,
-          1.9753
-        ],
-        [
-          -0.1975,
-          1.9753
+          -2.272,
+          -1.481
         ]
       ],
-      "closed": true,
-      "material_id": "STEEL_CROSS",
+      "closed": false,
+      "thickness_in": 0.5,
+      "material_id": "GUSSET_BRACE",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "21WF vertical girder section"
+      "notes": "Vertical stiffener plate at knee brace"
     },
     {
       "id": "V-S17-A-KNEE",
@@ -446,19 +501,24 @@
       "kind": "steel_truss_chord",
       "points_ft": [
         [
-          -2.2716,
-          -1.8765
+          -2.272,
+          -1.481
         ],
         [
-          -2.2716,
-          -0.1975
+          -0.198,
+          -0.099
         ],
         [
-          -0.1975,
-          -0.1975
+          -0.198,
+          0.198
+        ],
+        [
+          -2.37,
+          -1.284
         ]
       ],
       "closed": true,
+      "thickness_in": 3.0,
       "material_id": "GUSSET_BRACE",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -470,27 +530,57 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -4.7407,
-          -0.5926
+          -4.3951,
+          -0.2466
         ],
         [
-          -4.1481,
-          -0.5926
+          -3.9011,
+          -0.2466
         ],
         [
-          -4.1481,
-          2.0741
+          -3.9011,
+          1.8274
         ],
         [
-          -4.7407,
-          2.0741
+          -4.3951,
+          1.8274
         ]
       ],
       "closed": true,
+      "thickness_in": 6.0,
       "material_id": "STEEL_WF_PLAN",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Header beam web/flange in plan"
+    },
+    {
+      "id": "V-S17-B-PLAN-HDR",
+      "detail_id": "B/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -5.7781,
+          0.0494
+        ],
+        [
+          -2.8151,
+          0.3454
+        ],
+        [
+          -2.8151,
+          -0.0496
+        ],
+        [
+          -5.7781,
+          -0.3456
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 6.0,
+      "material_id": "STEEL_WF_PLAN",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Angled header flange in plan"
     },
     {
       "id": "V-S17-B-ELEV-BM",
@@ -498,27 +588,89 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -2.1728,
-          0.0988
+          -0.8391,
+          0.2474
         ],
         [
-          0.2963,
-          0.0988
+          1.0369,
+          0.2474
         ],
         [
-          0.2963,
-          1.679
+          1.0369,
+          1.7284
         ],
         [
-          -2.1728,
-          1.679
+          -0.8391,
+          1.7284
         ]
       ],
       "closed": true,
+      "thickness_in": 7.5,
       "material_id": "STEEL_WF_ELEV",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Header beam elevation bearing on column"
+    },
+    {
+      "id": "V-S17-B-ELEV-WF",
+      "detail_id": "B/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.6419,
+          0.2474
+        ],
+        [
+          1.2349,
+          0.2474
+        ],
+        [
+          1.2349,
+          0.3954
+        ],
+        [
+          1.0119,
+          0.3954
+        ],
+        [
+          1.0119,
+          1.5804
+        ],
+        [
+          1.2349,
+          1.5804
+        ],
+        [
+          1.2349,
+          1.7284
+        ],
+        [
+          0.6419,
+          1.7284
+        ],
+        [
+          0.6419,
+          1.5804
+        ],
+        [
+          0.8639,
+          1.5804
+        ],
+        [
+          0.8639,
+          0.3954
+        ],
+        [
+          0.6419,
+          0.3954
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.5,
+      "material_id": "STEEL_WF_ELEV",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Vertical WF bearing I-beam cross-section"
     },
     {
       "id": "V-S17-B-COL",
@@ -526,23 +678,24 @@
       "kind": "assembly_zone",
       "points_ft": [
         [
-          -0.1975,
-          -2.5679
+          0.5429,
+          -2.2226
         ],
         [
-          0.8889,
-          -2.5679
+          1.6299,
+          -2.2226
         ],
         [
-          0.8889,
-          0.0
+          1.6299,
+          0.1484
         ],
         [
-          -0.1975,
-          0.0
+          0.5429,
+          0.1484
         ]
       ],
       "closed": true,
+      "thickness_in": 13.0,
       "material_id": "CONC_COL",
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -554,23 +707,24 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -6.716,
-          0.0
+          -6.2719,
+          -0.3454
         ],
         [
-          -4.8395,
-          0.0
+          -4.5929,
+          -0.3454
         ],
         [
-          -4.8395,
-          0.5926
+          -4.5929,
+          0.3456
         ],
         [
-          -6.716,
-          0.5926
+          -6.2719,
+          0.3456
         ]
       ],
       "closed": true,
+      "thickness_in": 8.0,
       "material_id": "STEEL_WF_PLAN",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -582,27 +736,28 @@
       "kind": "assembly_zone",
       "points_ft": [
         [
-          -4.8395,
-          -0.2963
+          -4.5929,
+          -0.3454
         ],
         [
-          -3.7531,
-          -0.2963
+          -3.5059,
+          -0.3454
         ],
         [
-          -3.7531,
-          0.6914
+          -3.5059,
+          0.3456
         ],
         [
-          -4.8395,
-          0.6914
+          -4.5929,
+          0.3456
         ]
       ],
       "closed": true,
+      "thickness_in": 13.0,
       "material_id": "CONC_WALL",
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Concrete bearing wall plan section"
+      "notes": "Concrete bearing wall pocket (Plan)"
     },
     {
       "id": "V-S17-C-ELEV-BM",
@@ -610,27 +765,28 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -2.0741,
-          0.0988
+          -1.4319,
+          0.2466
         ],
         [
-          0.0,
-          0.0988
+          0.3461,
+          0.2466
         ],
         [
-          0.0,
-          1.679
+          0.3461,
+          1.6296
         ],
         [
-          -2.0741,
-          1.679
+          -1.4319,
+          1.6296
         ]
       ],
       "closed": true,
+      "thickness_in": 7.0,
       "material_id": "STEEL_WF_ELEV",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Header beam elevation entering wall seat"
+      "notes": "16WF36 header beam elevation entering wall seat"
     },
     {
       "id": "V-S17-C-ELEV-WALL",
@@ -638,23 +794,24 @@
       "kind": "assembly_zone",
       "points_ft": [
         [
-          -0.0988,
-          -1.1852
+          0.3461,
+          -1.6294
         ],
         [
-          0.7901,
-          -1.1852
+          1.2341,
+          -1.6294
         ],
         [
-          0.7901,
-          2.6667
+          1.2341,
+          1.7286
         ],
         [
-          -0.0988,
-          2.6667
+          0.3461,
+          1.7286
         ]
       ],
       "closed": true,
+      "thickness_in": 10.5,
       "material_id": "CONC_WALL_ELEV",
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -666,27 +823,60 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.3951,
+          0.198,
           -1.284
         ],
         [
-          0.3951,
+          0.988,
           -1.284
         ],
         [
-          0.3951,
-          1.3827
+          0.988,
+          -1.136
         ],
         [
-          -0.3951,
-          1.3827
+          0.667,
+          -1.136
+        ],
+        [
+          0.667,
+          0.741
+        ],
+        [
+          0.988,
+          0.741
+        ],
+        [
+          0.988,
+          0.889
+        ],
+        [
+          0.198,
+          0.889
+        ],
+        [
+          0.198,
+          0.741
+        ],
+        [
+          0.519,
+          0.741
+        ],
+        [
+          0.519,
+          -1.136
+        ],
+        [
+          0.198,
+          -1.136
         ]
       ],
       "closed": true,
+      "thickness_in": 8.9,
       "material_id": "STEEL_24WF68",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "24WF68 main carrying girder section"
+      "notes": "24WF68 main carrying girder I-beam cross-section"
     },
     {
       "id": "V-S17-E-SIDE-WF",
@@ -694,23 +884,24 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          0.3951,
-          -0.9877
+          0.889,
+          -0.889
         ],
         [
-          3.2593,
-          -0.9877
+          3.062,
+          -0.889
         ],
         [
-          3.2593,
-          1.1852
+          3.062,
+          0.494
         ],
         [
-          0.3951,
-          1.1852
+          0.889,
+          0.494
         ]
       ],
       "closed": true,
+      "thickness_in": 8.0,
       "material_id": "STEEL_SIDE_WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -722,23 +913,24 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          7.0123,
-          -1.7778
+          7.012,
+          -1.778
         ],
         [
-          7.5062,
-          -1.7778
+          7.506,
+          -1.778
         ],
         [
-          7.5062,
-          1.8765
+          7.506,
+          1.383
         ],
         [
-          7.0123,
-          1.8765
+          7.012,
+          1.383
         ]
       ],
       "closed": true,
+      "thickness_in": 6.0,
       "material_id": "STEEL_SECT_WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -750,110 +942,28 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          7.5062,
-          0.2963
+          7.506,
+          0.0
         ],
         [
-          10.0741,
-          -0.8889
+          9.877,
+          -1.086
         ],
         [
-          9.8765,
-          -1.1852
+          9.679,
+          -1.383
         ],
         [
-          7.5062,
-          -0.0988
+          7.506,
+          -0.395
         ]
       ],
       "closed": true,
+      "thickness_in": 5.0,
       "material_id": "STEEL_SKEW_WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Skewed WF connection (Det. E1)"
-    },
-    {
-      "id": "V-S17-BACK-CHORD",
-      "detail_id": "D/S17",
-      "kind": "steel_truss_chord",
-      "points_ft": [
-        [
-          -4.1827,
-          4.8558
-        ],
-        [
-          6.0577,
-          8.5096
-        ]
-      ],
-      "closed": false,
-      "thickness_in": 4.0,
-      "material_id": "STEEL_L4X3",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "L4x3x5/16 straight upper truss chord sloping 19.5 deg to ridge at +8'-4\" above ceiling"
-    },
-    {
-      "id": "V-S17-CONCAVE-CHORD",
-      "detail_id": "D/S17",
-      "kind": "steel_truss_chord",
-      "points_ft": [
-        [
-          -0.0481,
-          0.3365
-        ],
-        [
-          0.0962,
-          1.9712
-        ],
-        [
-          0.625,
-          3.6058
-        ],
-        [
-          1.6346,
-          5.1923
-        ],
-        [
-          3.1731,
-          6.6827
-        ],
-        [
-          6.0577,
-          8.4135
-        ]
-      ],
-      "closed": false,
-      "thickness_in": 3.0,
-      "material_id": "STEEL_L3X3",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Rolled concave L3x3x5/16 (R = 7'-8 5/8\") carrying R = 7'-4\" plaster ceiling vault"
-    },
-    {
-      "id": "V-S17-GLASS-V",
-      "detail_id": "D/S17",
-      "kind": "steel_truss_chord",
-      "points_ft": [
-        [
-          9.0385,
-          4.6154
-        ],
-        [
-          12.2596,
-          0.3365
-        ],
-        [
-          13.9423,
-          2.2115
-        ]
-      ],
-      "closed": false,
-      "thickness_in": 5.0,
-      "material_id": "STEEL_L5X3",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "North 52.4 deg glazing V-strut L5x3x5/16 meeting R = 41'-2\" ceiling edge (12'-4\" opening)"
     },
     {
       "id": "V-S17-D-WF1",
@@ -861,27 +971,60 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -5.7692,
-          1.8269
+          -5.9617,
+          1.7308
         ],
         [
-          -5.0481,
-          1.8269
+          -5.1927,
+          1.7308
         ],
         [
-          -5.0481,
-          3.9423
+          -5.1927,
+          1.8508
         ],
         [
-          -5.7692,
-          3.9423
+          -5.5167,
+          1.8508
+        ],
+        [
+          -5.5167,
+          3.5338
+        ],
+        [
+          -5.1927,
+          3.5338
+        ],
+        [
+          -5.1927,
+          3.6538
+        ],
+        [
+          -5.9617,
+          3.6538
+        ],
+        [
+          -5.9617,
+          3.5338
+        ],
+        [
+          -5.6367,
+          3.5338
+        ],
+        [
+          -5.6367,
+          1.8508
+        ],
+        [
+          -5.9617,
+          1.8508
         ]
       ],
       "closed": true,
+      "thickness_in": 8.9,
       "material_id": "STEEL_RING_WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Outer ring wide-flange section under skylight truss tail"
+      "notes": "Outer ring 24WF I-beam under skylight truss tail"
     },
     {
       "id": "V-S17-D-WF2",
@@ -889,27 +1032,60 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -3.8462,
-          2.5
+          -3.9427,
+          2.4038
         ],
         [
-          -3.2692,
-          2.5
+          -3.3657,
+          2.4038
         ],
         [
-          -3.2692,
-          3.9423
+          -3.3657,
+          2.5238
         ],
         [
-          -3.8462,
-          3.9423
+          -3.5937,
+          2.5238
+        ],
+        [
+          -3.5937,
+          3.5338
+        ],
+        [
+          -3.3657,
+          3.5338
+        ],
+        [
+          -3.3657,
+          3.6538
+        ],
+        [
+          -3.9427,
+          3.6538
+        ],
+        [
+          -3.9427,
+          3.5338
+        ],
+        [
+          -3.7137,
+          3.5338
+        ],
+        [
+          -3.7137,
+          2.5238
+        ],
+        [
+          -3.9427,
+          2.5238
         ]
       ],
       "closed": true,
+      "thickness_in": 7.0,
       "material_id": "STEEL_RING_WF2",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Inner longitudinal purlin carrying lower chord"
+      "notes": "Inner 16WF purlin carrying lower chord"
     },
     {
       "id": "V-S17-D-WF3",
@@ -917,27 +1093,60 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -1.3942,
-          2.5
+          -1.4427,
+          2.4038
         ],
         [
-          -0.8173,
-          2.5
+          -0.8657,
+          2.4038
         ],
         [
-          -0.8173,
-          3.9423
+          -0.8657,
+          2.5238
         ],
         [
-          -1.3942,
-          3.9423
+          -1.0937,
+          2.5238
+        ],
+        [
+          -1.0937,
+          3.5338
+        ],
+        [
+          -0.8657,
+          3.5338
+        ],
+        [
+          -0.8657,
+          3.6538
+        ],
+        [
+          -1.4427,
+          3.6538
+        ],
+        [
+          -1.4427,
+          3.5338
+        ],
+        [
+          -1.2137,
+          3.5338
+        ],
+        [
+          -1.2137,
+          2.5238
+        ],
+        [
+          -1.4427,
+          2.5238
         ]
       ],
       "closed": true,
+      "thickness_in": 7.0,
       "material_id": "STEEL_RING_WF3",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Daylight reference-line trimmer WF section"
+      "notes": "Daylight reference-line trimmer 16WF I-beam"
     },
     {
       "id": "V-S17-D-WF4",
@@ -945,27 +1154,291 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          12.5481,
-          2.5
+          12.6923,
+          2.4038
         ],
         [
-          13.1731,
-          2.5
+          13.2693,
+          2.4038
         ],
         [
-          13.1731,
-          3.9423
+          13.2693,
+          2.5238
         ],
         [
-          12.5481,
-          3.9423
+          13.0413,
+          2.5238
+        ],
+        [
+          13.0413,
+          3.5338
+        ],
+        [
+          13.2693,
+          3.5338
+        ],
+        [
+          13.2693,
+          3.6538
+        ],
+        [
+          12.6923,
+          3.6538
+        ],
+        [
+          12.6923,
+          3.5338
+        ],
+        [
+          12.9203,
+          3.5338
+        ],
+        [
+          12.9203,
+          2.5238
+        ],
+        [
+          12.6923,
+          2.5238
         ]
       ],
       "closed": true,
+      "thickness_in": 7.0,
       "material_id": "STEEL_NORTH_WF",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "North outer roof purlin framing to skylight V-strut"
+      "notes": "North skylight trimmer 16WF I-beam"
+    },
+    {
+      "id": "V-S17-D-WF5",
+      "detail_id": "D/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          17.6923,
+          2.4038
+        ],
+        [
+          18.2693,
+          2.4038
+        ],
+        [
+          18.2693,
+          2.5238
+        ],
+        [
+          18.0413,
+          2.5238
+        ],
+        [
+          18.0413,
+          3.5338
+        ],
+        [
+          18.2693,
+          3.5338
+        ],
+        [
+          18.2693,
+          3.6538
+        ],
+        [
+          17.6923,
+          3.6538
+        ],
+        [
+          17.6923,
+          3.5338
+        ],
+        [
+          17.9203,
+          3.5338
+        ],
+        [
+          17.9203,
+          2.5238
+        ],
+        [
+          17.6923,
+          2.5238
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": "STEEL_NORTH_WF2",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "North outer roof purlin 16WF I-beam"
+    },
+    {
+      "id": "V-S17-D-TIE1",
+      "detail_id": "D/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -4.0387,
+          3.7498
+        ],
+        [
+          0.7693,
+          3.7498
+        ],
+        [
+          0.7693,
+          4.1348
+        ],
+        [
+          -4.0387,
+          4.1348
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.5,
+      "material_id": "STEEL_L4X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Upper south truss tie angle"
+    },
+    {
+      "id": "V-S17-D-TIE2",
+      "detail_id": "D/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -3.8457,
+          2.0188
+        ],
+        [
+          0.0963,
+          2.0188
+        ],
+        [
+          0.0963,
+          2.4038
+        ],
+        [
+          -3.8457,
+          2.4038
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.5,
+      "material_id": "STEEL_L4X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Lower south truss tie angle"
+    },
+    {
+      "id": "V-S17-D-TIE3",
+      "detail_id": "D/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          10.6733,
+          2.0188
+        ],
+        [
+          18.3653,
+          2.0188
+        ],
+        [
+          18.3653,
+          2.4038
+        ],
+        [
+          10.6733,
+          2.4038
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.5,
+      "material_id": "STEEL_L4X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "North horizontal truss tie angle"
+    },
+    {
+      "id": "V-S17-BACK-CHORD",
+      "detail_id": "D/S17",
+      "kind": "steel_truss_chord",
+      "points_ft": [
+        [
+          -4.1347,
+          4.7118
+        ],
+        [
+          6.2503,
+          8.3658
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 4.0,
+      "material_id": "STEEL_L4X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "L4x3x5/16 straight upper truss chord sloping to ridge at +8'-4\""
+    },
+    {
+      "id": "V-S17-CONCAVE-CHORD",
+      "detail_id": "D/S17",
+      "kind": "steel_truss_chord",
+      "points_ft": [
+        [
+          0.0003,
+          -0.0002
+        ],
+        [
+          0.0963,
+          1.7308
+        ],
+        [
+          0.6733,
+          3.4618
+        ],
+        [
+          1.6343,
+          5.0958
+        ],
+        [
+          3.0773,
+          6.5388
+        ],
+        [
+          6.2503,
+          8.0768
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 3.0,
+      "material_id": "STEEL_L3X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Rolled concave L3x3x5/16 (R=7'-8 5/8\") carrying plaster ceiling vault"
+    },
+    {
+      "id": "V-S17-GLASS-V",
+      "detail_id": "D/S17",
+      "kind": "steel_truss_chord",
+      "points_ft": [
+        [
+          9.2303,
+          4.5188
+        ],
+        [
+          12.4043,
+          0.2888
+        ],
+        [
+          14.3273,
+          2.4038
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 5.0,
+      "material_id": "STEEL_L5X3",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "North glazing V-strut L5x3x5/16 meeting R=41'-2\" ceiling edge"
     },
     {
       "id": "V-S17-CEIL-LINE",
@@ -973,11 +1446,11 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          -5.2885,
+          -0.192,
           0.0
         ],
         [
-          15.3846,
+          18.269,
           0.0
         ]
       ],
@@ -986,35 +1459,7 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ceiling Datum Line EL. +139'-10\" (Z = +11'-4\") across 12'-4\" skylight opening"
-    },
-    {
-      "id": "V-S17-F-HORIZ-WF",
-      "detail_id": "F/S17",
-      "kind": "structural_member",
-      "points_ft": [
-        [
-          -2.963,
-          -1.0864
-        ],
-        [
-          2.963,
-          -1.0864
-        ],
-        [
-          2.963,
-          1.284
-        ],
-        [
-          -2.963,
-          1.284
-        ]
-      ],
-      "closed": true,
-      "material_id": "STEEL_24WF68_RING",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Polygonal 24WF68 ring segments in Elevation"
+      "notes": "Ceiling Datum Line EL. +139'-10\" (Z=+11'-4\") across 12'-4\" skylight opening"
     },
     {
       "id": "V-S17-F-CROSS-WF",
@@ -1022,27 +1467,118 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.3951,
-          -1.8765
+          0.6417,
+          -1.185
         ],
         [
-          0.3951,
-          -1.8765
+          1.4317,
+          -1.185
         ],
         [
-          0.3951,
-          1.9753
+          1.4317,
+          -1.037
         ],
         [
-          -0.3951,
-          1.9753
+          1.1107,
+          -1.037
+        ],
+        [
+          1.1107,
+          1.037
+        ],
+        [
+          1.4317,
+          1.037
+        ],
+        [
+          1.4317,
+          1.185
+        ],
+        [
+          0.6417,
+          1.185
+        ],
+        [
+          0.6417,
+          1.037
+        ],
+        [
+          0.9627,
+          1.037
+        ],
+        [
+          0.9627,
+          -1.037
+        ],
+        [
+          0.6417,
+          -1.037
         ]
       ],
       "closed": true,
+      "thickness_in": 8.9,
       "material_id": "STEEL_24WF68_RADIAL",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Radial 24WF68 girder & 1\"x8\" tie plates"
+      "notes": "Radial 24WF68 girder I-beam cross-section"
+    },
+    {
+      "id": "V-S17-F-TOP-FLG",
+      "detail_id": "F/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.1353,
+          0.988
+        ],
+        [
+          3.3087,
+          0.988
+        ],
+        [
+          3.3087,
+          1.185
+        ],
+        [
+          -1.1353,
+          1.185
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.4,
+      "material_id": "STEEL_24WF68_RING",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Polygonal 24WF68 ring top flange & tie plate"
+    },
+    {
+      "id": "V-S17-F-BOT-FLG",
+      "detail_id": "F/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.1353,
+          -1.185
+        ],
+        [
+          3.3087,
+          -1.185
+        ],
+        [
+          3.3087,
+          -0.988
+        ],
+        [
+          -1.1353,
+          -0.988
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.4,
+      "material_id": "STEEL_24WF68_RING",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Polygonal 24WF68 ring bottom flange & tie plate"
     },
     {
       "id": "V-S17-F-PLAN-RAD",
@@ -1050,27 +1586,86 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          7.1111,
-          -1.8765
+          7.4569,
+          -1.679
         ],
         [
-          7.6049,
-          -1.8765
+          7.9509,
+          -1.679
         ],
         [
-          7.6049,
-          2.0741
+          7.9509,
+          2.074
         ],
         [
-          7.1111,
-          2.0741
+          7.4569,
+          2.074
         ]
       ],
       "closed": true,
+      "thickness_in": 6.0,
       "material_id": "STEEL_SECT_RADIAL",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Radial 24WF68 web in Section A-A"
+    },
+    {
+      "id": "V-S17-F-RING-L",
+      "detail_id": "F/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          6.0739,
+          0.198
+        ],
+        [
+          7.4569,
+          0.79
+        ],
+        [
+          7.4569,
+          0.296
+        ],
+        [
+          6.0739,
+          -0.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": "STEEL_24WF68_RING",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Angled left polygonal ring segment in Section A-A"
+    },
+    {
+      "id": "V-S17-F-RING-R",
+      "detail_id": "F/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.9509,
+          0.79
+        ],
+        [
+          9.5309,
+          0.198
+        ],
+        [
+          9.5309,
+          -0.296
+        ],
+        [
+          7.9509,
+          0.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": "STEEL_24WF68_RING",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Angled right polygonal ring segment in Section A-A"
     },
     {
       "id": "V-S17-G-INNER-WF",
@@ -1078,27 +1673,60 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.7901,
-          -0.1975
+          0.7403,
+          -0.2469
         ],
         [
-          0.0,
-          -0.1975
+          1.4323,
+          -0.2469
         ],
         [
-          0.0,
-          1.7778
+          1.4323,
+          -0.0989
         ],
         [
-          -0.7901,
-          1.7778
+          1.1603,
+          -0.0989
+        ],
+        [
+          1.1603,
+          1.4811
+        ],
+        [
+          1.4323,
+          1.4811
+        ],
+        [
+          1.4323,
+          1.6291
+        ],
+        [
+          0.7403,
+          1.6291
+        ],
+        [
+          0.7403,
+          1.4811
+        ],
+        [
+          1.0123,
+          1.4811
+        ],
+        [
+          1.0123,
+          -0.0989
+        ],
+        [
+          0.7403,
+          -0.0989
         ]
       ],
       "closed": true,
+      "thickness_in": 8.0,
       "material_id": "STEEL_WF_IN",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Inner 21WF/24WF carrying beam at EL. +143'-9 3/8\""
+      "notes": "Inner 21WF/24WF carrying beam I-beam"
     },
     {
       "id": "V-S17-G-RAFTER",
@@ -1106,23 +1734,24 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          0.0,
-          0.8889
+          1.2843,
+          0.5431
         ],
         [
-          6.1235,
-          -0.0988
+          6.4193,
+          -0.1479
         ],
         [
-          6.1235,
-          -0.8889
+          6.4193,
+          -0.9379
         ],
         [
-          0.0,
-          0.0
+          1.2843,
+          -0.2469
         ]
       ],
       "closed": true,
+      "thickness_in": 8.0,
       "material_id": "STEEL_8WF17",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
@@ -1134,27 +1763,139 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          5.6296,
-          -2.0741
+          6.2223,
+          -1.9259
         ],
         [
-          6.6173,
-          -2.0741
+          7.0123,
+          -1.9259
         ],
         [
-          6.6173,
-          -0.0988
+          7.0123,
+          -1.7529
         ],
         [
-          5.6296,
-          -0.0988
+          6.7033,
+          -1.7529
+        ],
+        [
+          6.7033,
+          -0.3209
+        ],
+        [
+          7.0123,
+          -0.3209
+        ],
+        [
+          7.0123,
+          -0.1479
+        ],
+        [
+          6.2223,
+          -0.1479
+        ],
+        [
+          6.2223,
+          -0.3209
+        ],
+        [
+          6.5313,
+          -0.3209
+        ],
+        [
+          6.5313,
+          -1.7529
+        ],
+        [
+          6.2223,
+          -1.7529
         ]
       ],
       "closed": true,
+      "thickness_in": 9.0,
       "material_id": "STEEL_21WF96",
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "21WF96 north perimeter edge beam"
+      "notes": "21WF96 north perimeter edge beam I-beam"
+    },
+    {
+      "id": "V-S17-G-DETA-SEAT",
+      "detail_id": "G/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          10.9633,
+          -0.1479
+        ],
+        [
+          12.4443,
+          -0.1479
+        ],
+        [
+          12.4443,
+          0.0491
+        ],
+        [
+          10.9633,
+          0.0491
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.4,
+      "material_id": "STEEL_21WF96",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Detail A seat plate"
+    },
+    {
+      "id": "V-S17-G-DETA-WEB",
+      "detail_id": "G/S17",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          11.9503,
+          -1.0369
+        ],
+        [
+          12.2473,
+          -1.0369
+        ],
+        [
+          12.2473,
+          -0.1479
+        ],
+        [
+          11.9503,
+          -0.1479
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.5,
+      "material_id": "STEEL_21WF96",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Detail A WF web"
+    },
+    {
+      "id": "V-S17-G-DETA-BRACE",
+      "detail_id": "G/S17",
+      "kind": "steel_truss_chord",
+      "points_ft": [
+        [
+          9.8763,
+          0.5431
+        ],
+        [
+          11.2593,
+          -0.0499
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 3.0,
+      "material_id": "STEEL_8WF17",
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Detail A sloped brace"
     }
   ],
   "facts": [
