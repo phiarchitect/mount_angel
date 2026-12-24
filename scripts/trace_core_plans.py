@@ -1871,12 +1871,12 @@ def build_07_a7(record: dict[str, Any]) -> None:
     for det in record["details"]:
         if det["detail_id"] == "PLAN/A7":
             det["bbox_px"] = [148, 72, 1005, 642]
-            det["origin_px"] = [622.58, 419.22]
-            det["px_per_ft_x"] = 3.3755
-            det["px_per_ft_y"] = 3.3712
-            det["rot_deg"] = 0.0072
+            det["origin_px"] = [619.27, 418.18]
+            det["px_per_ft_x"] = 3.3756
+            det["px_per_ft_y"] = 3.3713
+            det["rot_deg"] = 0.0043
             det["status"] = "traced"
-    _reconcile_measured_facts(record, "PLAN/A7", 3.374, 3.370)
+    _reconcile_measured_facts(record, "PLAN/A7", 3.3756, 3.3713)
 
     tb = TraceBuilder("a7", "PLAN/A7")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-65.0, xmax=110.0, ymax=100.0, include_all_wps=True)
