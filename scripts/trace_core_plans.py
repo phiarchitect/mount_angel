@@ -415,7 +415,7 @@ def build_06_a6(record: dict[str, Any]) -> None:
     tb.wall_poly("west-wp4-jamb", thick_wall_poly(G.PT_A, G.PT_A_INNER_JUNC, 1.0, offset_ratio=-0.4), "West Lobby North Return Jamb @ WP #4", mat=MAT_CONC, thick_in=12.0)
     tb.wall_poly("west-elev-wall", thick_wall_poly(G.PT_A_INNER_JUNC, (VERTICAL_STACK["x_elev_e"], 0.0), 1.0, offset_ratio=0.5), "Elevator / West Wing Concrete Wall (west face plumb on X_ELEV_E)", mat=MAT_CONC, thick_in=12.0)
     tb.wall_poly("west-g6-stub", thick_wall_poly((VERTICAL_STACK["x_elev_e"], 0.0), (-93.0, 0.0), 1.15, offset_ratio=-0.45), "West Wing North Brick Wall Stub along Grid 6", mat=MAT_BRICK, thick_in=14.0)
-    tb.wall_poly("lounge-east-wall", thick_wall_poly((VERTICAL_STACK["x_lounge_e"], 0.0), G.PT_LOUNGE_JUNC, 1.15, offset_ratio=-0.4), "East Periodical Lounge Exterior Wall (x=52.17' inner face plumb)", mat=MAT_BRICK, thick_in=14.0)
+    tb.wall_poly("lounge-east-wall", thick_wall_poly((VERTICAL_STACK["x_lounge_e"], 31.85), G.PT_LOUNGE_JUNC, 1.15, offset_ratio=-0.4), "East Periodical Lounge Exterior Wall (x=52.17' inner face plumb, clipped to 06-a6 scan)", mat=MAT_BRICK, thick_in=14.0)
     tb.wall_poly("east-diag-stub", thick_wall_poly(G.PT_LOUNGE_JUNC, (56.5, 40.2), 1.15, offset_ratio=-0.45), "East Diagonal Exterior Wall stub", mat=MAT_BRICK, thick_in=14.0)
 
     # All round concrete columns visible on PLAN/A6
@@ -1059,17 +1059,18 @@ def build_03_a3(record: dict[str, Any]) -> None:
         ry = row_idx * 1.0
         tbb.add(f"bond-course-{row_idx}", "millwork_outline", _pts_r([(0.0, ry), (6.6, ry)]), fabrica_material_id=MAT_BRICK, ingetrazo_layer="L-ELEV-MASONRY", notes="Brick courser joint line")
 
-    # Calibrated Detail 2/A3 (1"=1'-0" Corner Detail — Split Brick & Exposed Concrete Pier Elevations)
+    # Calibrated Detail 2/A3 (1"=1'-0" Corner Detail — Split Brick & Exposed Concrete Pier Elevations, pixel-locked)
     tb2 = TraceBuilder("a3d2", "2/A3")
-    tb2.wall_poly("corner-brick-left", rect_poly(0.0, 0.0, 3.0, 5.2), "Split-faced brick pier return & concrete cap", mat=MAT_BRICK, thick_in=5.0)
-    tb2.wall_poly("corner-pier-mid", _pts_r([(4.1, 0.0), (7.6, 0.0), (7.0, 4.4), (4.1, 4.4)]), "Stepped split-brick corner wing batter", mat=MAT_BRICK, thick_in=5.0)
-    tb2.wall_poly("corner-pier-right", _pts_r([(8.5, 0.0), (14.4, 0.0), (14.4, 2.2), (12.8, 2.2), (12.2, 4.4), (8.5, 4.4)]), "Main corner concrete cap & brick facade step", mat=MAT_BRICK, thick_in=5.0)
-    tb2.wall_poly("corner-conc-end", rect_poly(14.8, 0.0, 16.9, 3.8), "Exposed concrete corner pier & reveal", mat=MAT_CONC, thick_in=8.0)
+    tb2.wall_poly("corner-brick-left", _pts_r([(-0.56, 0.0), (1.74, 0.0), (1.48, 1.96), (-0.56, 1.96)]), "Split-faced brick pier return & concrete cap", mat=MAT_BRICK, thick_in=5.0)
+    tb2.wall_poly("corner-pier-mid", _pts_r([(4.07, 0.07), (6.56, 0.07), (6.15, 3.41), (4.07, 3.41)]), "Stepped split-brick corner wing batter", mat=MAT_BRICK, thick_in=5.0)
+    tb2.wall_poly("corner-pier-right", _pts_r([(7.96, 0.07), (12.85, 0.07), (12.85, 1.67), (11.59, 1.67), (11.30, 4.07), (7.96, 4.07)]), "Main corner concrete cap & brick facade step", mat=MAT_BRICK, thick_in=5.0)
+    tb2.wall_poly("corner-conc-end", rect_poly(13.70, 0.07, 15.74, 2.44), "Exposed concrete corner pier & reveal", mat=MAT_CONC, thick_in=8.0)
 
-    # Calibrated Detail WALL_DET/A3 (1"=1'-0" Column/Paver Detail)
+    # Calibrated Detail WALL_DET/A3 (1"=1'-0" Column/Paver Detail, pixel-locked)
     tbw = TraceBuilder("a3w", "WALL_DET/A3")
-    tbw.wall_poly("paver-band", rect_poly(0.0, 0.4, 2.3, 3.0), "Split-brick pavers & concrete sidewalk base", mat=MAT_BRICK, thick_in=4.0)
-    tbw.add("l1-col-base", "column_round", circle_poly(0.45, 1.63, 0.36), closed=True, thickness_in=9.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes="8.5\" dia concrete column plan section")
+    tbw.wall_poly("brick-col-pier", rect_poly(-0.59, -0.30, 0.11, 2.04), "Split-brick exterior pier & column pocket", mat=MAT_BRICK, thick_in=8.0)
+    tbw.wall_poly("paver-band", rect_poly(0.11, 0.56, 1.48, 1.22), "Split-brick pavers & concrete sidewalk base", mat=MAT_BRICK, thick_in=4.0)
+    tbw.add("l1-col-base", "column_round", circle_poly(-0.26, 0.89, 0.15), closed=True, thickness_in=4.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes="Circular column cutout inside brick pier")
 
     record["primitives"] = tb.items + tbb.items + tb2.items + tbw.items
 
@@ -1912,18 +1913,16 @@ def build_07_a7(record: dict[str, Any]) -> None:
 
     # Curved North Daylight Scoop Monitor & Radial Glazing Mullions along exact roof curb radii
     for r_ft, name in ((G.R_SCOOP_COPPER_IN, "scoop-copper-in"), (G.R_SCOOP_RIDGE, "scoop-ridge"), (G.R_SCOOP_CURB_TOE, "scoop-curb-toe")):
-        tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, 18.0, 162.0, steps=36)), ingetrazo_layer="L-WELL-ARC", notes=f"Daylight Scoop Roof Curb R={r_ft:.2f}'")
-    for m_i in range(13):
-        ang = 18.0 + (162.0 - 18.0) * (m_i / 12.0)
+        tb.add(name, "construction_arc", _pts_r(arc_pts(G.WP3A, r_ft, 24.0, 160.0, steps=36)), ingetrazo_layer="L-WELL-ARC", notes=f"Daylight Scoop Roof Curb R={r_ft:.2f}'")
+    for m_i in range(12):
+        ang = 26.0 + (160.0 - 26.0) * (m_i / 11.0)
         q0 = polar_pt(G.WP3A, G.R_SCOOP_RIDGE, ang)
         q1 = polar_pt(G.WP3A, G.R_SCOOP_CURB_TOE, ang)
         tb.add(f"scoop-mullion-{m_i+1:02d}", "curtain_glazing", _pts_r([q0, q1]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="Daylight Scoop Skylight Glazing Mullion")
 
-    # 14 Conical Dome Skylights & 7 Roof Mechanical Openings (scan-verified)
+    # 14 Conical Dome Skylights (scan-verified); 7 unprinted placeholder exhaust circles removed pending architect redline
     for s_i, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
         tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=16), closed=True, thickness_in=4.0, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes=f"Conical Dome Skylight #{s_i}")
-    for f_i, (fx, fy, rad) in enumerate(SCAN_ROOF_OPENINGS_FT, start=1):
-        tb.add(f"exhaust-fan-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Mechanical Opening Curb #{f_i}")
 
     # Roof drainage valleys to scuppers & South Mechanical Vault penthouse parapet
     for ray_k, wp_out in (("b", G.WP5), ("c", G.WP6), ("d", G.WP8)):
@@ -2140,9 +2139,9 @@ def build_36_s5(record: dict[str, Any]) -> None:
             det["bbox_px"] = [848, 438, 1066, 565]
             det["scale_label"] = '1/8" = 1\'-0"'
             det["scale_ratio"] = 96.0
-            det["origin_px"] = [791.3, 423.8]
-            det["px_per_ft_x"] = 3.375
-            det["px_per_ft_y"] = 3.375
+            det["origin_px"] = [797.0, 425.7]
+            det["px_per_ft_x"] = 3.22
+            det["px_per_ft_y"] = 3.43
             det["scale_source"] = "calibrated"
             det["rot_deg"] = 0.0
             det["status"] = "traced"
@@ -2267,32 +2266,29 @@ def build_36_s5(record: dict[str, Any]) -> None:
         top_pt = _line_intersect_2d((x_l, -10.5), (x_l, 50.0), well_nodes["E"], G.PT_E)
         tb.add(f"joist-lounge-{l_i:02d}", "structural_member", thick_wall_poly((x_l, -10.5), top_pt, 0.45), closed=True, thickness_in=5.4, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="East Periodical Lounge N-S Roof Joist")
 
-    for f_i, (fx, fy, rad) in enumerate(SCAN_ROOF_OPENINGS_FT, start=1):
-        tb.add(f"roof-opening-{f_i}", "structural_member", circle_poly(fx, fy, rad, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=f"Roof Mechanical / Hatched Circular Opening Curb #{f_i}")
-
     for s_i, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
         tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=14), closed=True, thickness_in=4.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Conical Skylight Steel Curb #{s_i}")
 
     for cname, pt in {**G.WELL_COLS_FT, **G.PAIRED_COLS_FT}.items():
         tb.add(f"col-{cname.lower()}", "column_round", circle_poly(pt[0], pt[1], 0.72, n=14), closed=True, thickness_in=17.0, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-COL", notes=f"Roof Bearing Column {cname}")
 
-    # Vault Ceiling Framing Plan VAULT_CEIL/S5 (1/8" = 1'-0", anchored to Rare Book Vault datum)
+    # Vault Ceiling Framing Plan VAULT_CEIL/S5 (1/8" = 1'-0", pixel-locked to Rare Book Vault datum)
     tbv = TraceBuilder("s5-vault", "VAULT_CEIL/S5")
     yv_n = G.GRID_Y["5"]
     yv_s = -20.5
     xv_w = 27.5
-    xv_stair = 54.0
+    xv_stair = 54.9
     xv_e = G.X_AUD_E
     for vslug, p0, p1, thick_ft, vnote in [
         ("wall-n", (xv_w, yv_n), (xv_e, yv_n), 0.9, "Rare Book Vault & Stair North Concrete Bearing Wall"),
         ("wall-s", (xv_w, yv_s), (xv_e, yv_s), 0.85, "Rare Book Vault & Workroom South Concrete Wall"),
-        ("wall-w", (30.5, yv_n), (30.5, yv_s), 0.8, "Vault West Dividing Concrete Wall"),
+        ("wall-w", (32.3, yv_n), (32.3, yv_s), 0.8, "Vault West Dividing Concrete Wall"),
         ("stair-w", (xv_stair, yv_n), (xv_stair, yv_s), 0.8, "East Stair Enclosure West Wall"),
         ("wall-e", (xv_e, yv_n), (xv_e, -22.5), 0.9, "East Perimeter Concrete Bearing Wall"),
-        ("stair-land-n", (48.0, -17.5), (xv_e, -17.5), 0.6, "Vault Ceiling Stair Return Beam"),
+        ("stair-land-n", (48.0, -17.0), (xv_e, -17.0), 0.6, "Vault Ceiling Stair Return Beam"),
     ]:
         tbv.wall_poly(vslug, thick_wall_poly(p0, p1, thick_ft), vnote, mat=MAT_CONC, thick_in=round(thick_ft * 12, 1))
-    tbv.add("slab-zone", "datum_line", _pts_r([(30.5, yv_n), (xv_stair, yv_n), (xv_stair, yv_s), (30.5, yv_s)]), closed=True, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-SLAB", notes="15\" Conc. Ceiling Over Vault / 6.5\" Slab @ EL. 139'-3\"")
+    tbv.add("slab-zone", "datum_line", _pts_r([(32.3, yv_n), (xv_stair, yv_n), (xv_stair, yv_s), (32.3, yv_s)]), closed=True, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STR-SLAB", notes="15\" Conc. Ceiling Over Vault / 6.5\" Slab @ EL. 139'-3\"")
 
     record["primitives"] = tb.items + tbv.items
 

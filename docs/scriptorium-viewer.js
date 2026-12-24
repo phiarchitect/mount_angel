@@ -160,6 +160,7 @@
     traceSyncMode: "checking",
     traceSyncMsg: "Checking repo link...",
     showAllSheetTraces: false,
+    showFlaggedOnly: false,
     pendingAdviceContext: null,
   };
 
@@ -977,12 +978,14 @@
         const nAddr = sTraces.filter((t) => t.status === "addressed").length;
         const nOpen = sTraces.length - nAddr;
 
+        const nFlag = Number(s.eval_flagged_count || 0);
         btn.innerHTML = `
           <div class="sv-sheet-row1">
             <span class="sv-sheet-id">${statusDot}${s.sheet_id}</span>
             <span class="sv-badges">
               ${nAddr > 0 ? `<span class="sv-tag sv-tag-rl-check" title="Addressed redlines ready to confirm">✓${nAddr}</span>` : ""}
               ${nOpen > 0 ? `<span class="sv-tag sv-tag-rl-open" title="Open redlines">!${nOpen}</span>` : ""}
+              ${nFlag > 0 ? `<span class="sv-tag" style="color:#fbbf24;border-color:#92400e;" title="${nFlag} flagged ink-distance vector(s)">&#9888;${nFlag}</span>` : ""}
               <span class="sv-tag ${s.classification === "atomic" ? "sv-tag-atomic" : ""}">${(s.details || []).length}d</span>
               ${nVec > 0 ? `<span class="sv-tag">${nVec}v</span>` : ""}
               ${has3d ? `<span class="sv-tag sv-tag-3d">3D</span>` : ""}
@@ -1287,9 +1290,18 @@
     const rmsSuffix = rmsDet && rmsDet.calibration_rms_px != null
       ? ` · RMS ${Number(rmsDet.calibration_rms_px).toFixed(2)} px`
       : "";
+    const inkMean = focusDet && focusDet.eval_mean_ink_px != null
+      ? focusDet.eval_mean_ink_px
+      : sheet.eval_mean_ink_px;
+    const inkHit = focusDet && focusDet.eval_hit2_pct != null
+      ? focusDet.eval_hit2_pct
+      : sheet.eval_hit2_pct;
+    const inkSuffix = inkMean != null
+      ? ` · Ink ${Number(inkMean).toFixed(2)} px${inkHit != null ? ` (${Math.round(Number(inkHit))}%)` : ""}`
+      : "";
     const scopeTxt = focusDet
-      ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})${rmsSuffix}`
-      : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)${rmsSuffix}`;
+      ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})${rmsSuffix}${inkSuffix}`
+      : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)${rmsSuffix}${inkSuffix}`;
     document.getElementById("activeScopeBadge").textContent = scopeTxt;
 
     renderUserTracesLayer();
@@ -1752,10 +1764,30 @@
     // 1. Vectors Tab
     const vBox = document.getElementById("tabVectors");
     vBox.innerHTML = "";
-    if (prims.length === 0) {
-      vBox.innerHTML = `<div class="sv-card"><div class="sv-card-meta">No vector primitives traced yet for this selection. Check grouped detail scope or start Stage 2 trace.</div></div>`;
+    const nFlaggedInScope = prims.filter((p) => p.eval_flag === "miss" || p.eval_flag === "warn").length;
+    if (prims.length > 0) {
+      const bar = document.createElement("div");
+      bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:4px 2px 8px;font-size:11px;color:#94a3b8;";
+      bar.innerHTML = `
+        <label class="sv-chk" style="margin:0;cursor:pointer;">
+          <input type="checkbox" id="toggleFlaggedOnly" ${state.showFlaggedOnly ? "checked" : ""} />
+          Flagged only (${nFlaggedInScope})
+        </label>
+        <span>${sheet.eval_mean_ink_px != null ? `Avg ink ${Number(sheet.eval_mean_ink_px).toFixed(2)}px` : ""}</span>
+      `;
+      bar.querySelector("#toggleFlaggedOnly").addEventListener("change", (ev) => {
+        state.showFlaggedOnly = Boolean(ev.target.checked);
+        renderInspector(sheet);
+      });
+      vBox.appendChild(bar);
+    }
+    const visiblePrims = state.showFlaggedOnly
+      ? prims.filter((p) => p.eval_flag === "miss" || p.eval_flag === "warn")
+      : prims;
+    if (visiblePrims.length === 0) {
+      vBox.insertAdjacentHTML("beforeend", `<div class="sv-card"><div class="sv-card-meta">${state.showFlaggedOnly ? "No flagged vectors in this scope." : "No vector primitives traced yet for this selection. Check grouped detail scope or start Stage 2 trace."}</div></div>`);
     } else {
-      prims.forEach((p) => {
+      visiblePrims.forEach((p) => {
         const xs = p.points_ft.map((pt) => pt[0]);
         const ys = p.points_ft.map((pt) => pt[1]);
         const wFt = (Math.max(...xs) - Math.min(...xs)).toFixed(2);
@@ -1763,6 +1795,9 @@
         const st = styles[p.fabrica_material_id];
         const swCol = st ? st.fill : "#e11d48";
         const lbl = st ? st.label : p.kind;
+        const flagBadge = p.eval_flag
+          ? `<span class="sv-tag" style="color:${p.eval_flag === "miss" ? "#fb7185" : "#fbbf24"};border-color:${p.eval_flag === "miss" ? "#9f1239" : "#92400e"};" title="Mean ink distance ${Number(p.eval_ink_px || 0).toFixed(2)} px (${p.eval_hit2_pct || 0}% hit@2px)">&#9888; ${Number(p.eval_ink_px || 0).toFixed(1)}px</span>`
+          : "";
         const card = document.createElement("div");
         card.className = `sv-card ${p.id === state.selectedPrimId ? "is-highlighted" : ""}`;
         card.dataset.primId = p.id;
@@ -1770,6 +1805,7 @@
           <div class="sv-card-hdr">
             <span class="sv-card-id">${p.id}</span>
             <span class="sv-badges">
+              ${flagBadge}
               <span class="sv-swatch" style="background:${swCol};"></span>
               <span class="sv-tag">${lbl}</span>
               <span class="sv-tag">${p.closed ? "Poly" : "Line"}</span>

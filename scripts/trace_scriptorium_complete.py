@@ -211,12 +211,14 @@ def build_13_a13(record: dict[str, Any]) -> None:
             det["rot_deg"] = -0.1
             det["status"] = "traced"
         elif did == "SEC_AA/A13":
-            det["bbox_px"] = [148, 438, 855, 695]
+            det["bbox_px"] = [184, 438, 855, 695]
             det["origin_px"] = [424.5, 520.0]
             det["px_per_ft_x"] = 3.395
             det["px_per_ft_y"] = 3.380
             det["rot_deg"] = -0.1
             det["status"] = "traced"
+        elif did == "WATERPROOF_DET/A13":
+            det["bbox_px"] = [60, 592, 182, 698]
     _reconcile_measured_facts(record, "SEC_BB/A13", 3.394, 3.380)
     _reconcile_measured_facts(record, "SEC_AA/A13", 3.395, 3.380)
 
@@ -256,9 +258,9 @@ def build_13_a13(record: dict[str, Any]) -> None:
 
     # Lobby glazing & interior doors
     _add_elevation_window_band(tbb, "bb-lobby-glz", -14.0, 32.0, 1.33, 11.8, 7, notes="Lobby interior/entry glazing bays")
-    # 5 Conical dome skylights visible along B-B roof
+    # 5 Conical dome skylights visible along B-B roof (seated at printed roof curb)
     for k, su in enumerate((-1.5, 16.5, 62.0, 81.5, 108.0), start=1):
-        tbb.add(f"bb-skylight-{k}", "window_opening", _pts_r([(su - 2.2, 14.0), (su - 1.5, 17.5), (su + 1.5, 17.5), (su + 2.2, 14.0)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Conical Roof Skylight #{k}")
+        tbb.add(f"bb-skylight-{k}", "window_opening", _pts_r([(su - 2.0, 12.2), (su - 1.4, 14.8), (su + 1.4, 14.8), (su + 2.0, 12.2)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Conical Roof Skylight #{k}")
 
     # --- Section A-A (North-South along X = -11.2', u = +Y so South Canopy -68.2 on left, North Wall +84.7 on right) ---
     tba = TraceBuilder("a13aa", "SEC_AA/A13")
@@ -292,15 +294,15 @@ def build_13_a13(record: dict[str, Any]) -> None:
     # North Reading Room Ceiling + Iconic Parabolic Daylight Scoop Vault + Sloped Wire-Glass Skylight + South Roof
     tba.wall_poly("aa-roof-south", rect_poly(-52.5, 13.0, 25.0, 14.0), "South Wing Roof Framing & Slab", mat=MAT_STEEL, kind="structural_member", thick_in=12.0)
     tba.add("aa-ceiling-fan", "roof_profile", _pts_r([(44.0, 11.33), (78.0, 11.33), (84.0, 14.2)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Level 3 Fan Ceiling & Sloped North Eave Soffit")
-    tba.add("aa-roof-north-slope", "roof_profile", _pts_r([(42.5, 16.5), (84.6, 17.95)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-ROOF", notes="North Fan Sloped Copper Roof & Parapet")
+    tba.add("aa-roof-north-slope", "roof_profile", _pts_r([(42.5, 14.8), (84.6, 15.2)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-ROOF", notes="North Fan Sloped Copper Roof & Parapet")
     # Parabolic lath-and-plaster acoustic cove from u=27 (ceiling) curving smoothly up to u=32.5, z=20.25 (scoop ridge)
     cove_pts = [(27.0 + 5.5 * (1.0 - math.cos(t)), 11.33 + 8.92 * math.sin(t)) for t in [i * (math.pi * 0.5) / 14 for i in range(15)]]
     tba.add("aa-scoop-cove", "roof_profile", _pts_r(cove_pts), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-SCOOP", notes="North Daylight Scoop Parabolic Plaster Cove")
-    tba.add("aa-scoop-skylight", "curtain_glazing", _pts_r([(32.5, 20.25), (42.5, 16.5), (42.5, 11.33)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Daylight Scoop North Sloped Skylight & Light Curb")
+    tba.add("aa-scoop-skylight", "curtain_glazing", _pts_r([(32.5, 20.25), (42.5, 14.8), (42.5, 11.33)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Daylight Scoop North Sloped Skylight & Light Curb")
 
     # Conical skylights above Lobby + Control Counter + North Window Bands + Hillside Grade Line
     for k, su in enumerate((-37.0, -25.0, 3.5), start=1):
-        tba.add(f"aa-skylight-{k}", "window_opening", _pts_r([(su - 2.0, 14.0), (su - 1.4, 17.2), (su + 1.4, 17.2), (su + 2.0, 14.0)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Lobby/Core Conical Skylight #{k}")
+        tba.add(f"aa-skylight-{k}", "window_opening", _pts_r([(su - 1.8, 12.6), (su - 1.2, 15.2), (su + 1.2, 15.2), (su + 1.8, 12.6)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Lobby/Core Conical Skylight #{k}")
     tba.add("aa-control-desk", "millwork_outline", rect_poly(-2.5, 1.33, 14.0, 4.4), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Main Level 3 Control Counter Section")
     _add_elevation_window_band(tba, "aa-north-win-l3", 83.6, 84.6, 4.5, 11.2, 1, notes="North L3 Clerestory Window Cut")
     _add_elevation_window_band(tba, "aa-north-win-l2", 83.6, 84.6, -10.5, -4.0, 1, notes="North L2 Window Cut")
@@ -346,8 +348,8 @@ def build_11_a11(record: dict[str, Any]) -> None:
     _add_elevation_window_band(tbe, "e-aud-win", -46.0, -23.0, 6.0, 12.2, 6, slats=True, notes="Rare Book & Meeting Room East Window & Wood Screen")
     _add_elevation_window_band(tbe, "e-lounge-l3-win", -6.0, 34.0, 4.5, 14.5, 12, slats=False, notes="Periodical Lounge Level 3 Window Wall")
     _add_elevation_window_band(tbe, "e-lounge-l2-win", 8.0, 34.0, -10.5, -5.0, 7, slats=True, notes="Benedictina Level 2 Window Band")
-    _add_elevation_window_band(tbe, "e-north-l3-slat", 69.0, 82.0, 8.2, 16.5, 8, slats=True, notes="North-East Clerestory & Wood Slat Screen")
-    _add_elevation_window_band(tbe, "e-north-l2-slat", 68.0, 82.0, -11.0, -4.5, 8, slats=True, notes="North-East Level 2 Window & Wood Slat Screen")
+    _add_elevation_window_band(tbe, "e-north-l3-slat", 73.7, 88.2, 8.2, 16.5, 8, slats=True, notes="North-East Clerestory & Wood Slat Screen")
+    _add_elevation_window_band(tbe, "e-north-l2-slat", 73.7, 88.2, -11.0, -4.5, 8, slats=True, notes="North-East Level 2 Window & Wood Slat Screen")
     _add_elevation_window_band(tbe, "e-north-l1-win", 64.0, 74.0, -20.5, -16.8, 5, notes="Level 1 East Clerestory Windows")
 
     # Daylight scoop & hillside grade
@@ -375,8 +377,8 @@ def build_11_a11(record: dict[str, Any]) -> None:
     _add_elevation_window_band(tbw, "w-l1-clerestory", -72.0, -25.0, -20.5, -17.0, 10, notes="Level 1 Concrete Base Window Ribbon")
 
     # Canopy & Roof Scoop & West Wing Stair Grade
-    tbw.wall_poly("w-canopy-deck", rect_poly(51.7, 10.2, 68.2, 11.1), "South Entry Canopy Profile on West Elevation", mat=MAT_WOOD_STRUCT, thick_in=10.0)
-    tbw.wall_poly("w-canopy-col", rect_poly(66.5, 1.33, 67.2, 10.2), "Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tbw.wall_poly("w-canopy-deck", rect_poly(51.7, 10.2, 76.4, 11.1), "South Entry Canopy Profile on West Elevation", mat=MAT_WOOD_STRUCT, thick_in=10.0)
+    tbw.wall_poly("w-canopy-col", rect_poly(73.7, 1.33, 74.4, 10.2), "Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
     tbw.add("w-scoop-roof", "roof_profile", _pts_r([(-41.0, 17.95), (-35.0, 20.25), (-18.0, 20.25), (-15.0, 17.95)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ELEV-ROOF", notes="North Daylight Scoop Profile from West")
     tbw.add("w-grade", "datum_line", _pts_r([(-92.0, -35.0), (-75.0, -29.0), (-24.0, -29.0), (26.0, -14.0), (54.0, 1.3), (70.0, 1.3)]), ingetrazo_layer="L-SITE-GRADE", notes="West Hillside Finish Grade Line")
 
@@ -389,6 +391,7 @@ def build_12_a12(record: dict[str, Any]) -> None:
     for det in record["details"]:
         did = det["detail_id"]
         if did == "SOUTH/A12":
+            det["bbox_px"] = [148, 76, 912, 168]
             det["origin_px"] = [667.5, 150.5]
             det["px_per_ft_x"] = 3.404
             det["px_per_ft_y"] = 3.36
@@ -414,9 +417,9 @@ def build_12_a12(record: dict[str, Any]) -> None:
     tbs.wall_poly("s-aud-brick", rect_poly(19.2, 1.33, 62.4, 19.28), "Rare Book / Auditorium High Brick Massing", mat=MAT_BRICK, thick_in=12.0)
 
     # Ribbon Windows & Wood Screens on South Facade
-    _add_elevation_window_band(tbs, "s-off-win", -84.0, -40.0, 5.5, 11.2, 10, slats=True, notes="South Office & Lounge Ribbon Window & Wood Screen")
+    _add_elevation_window_band(tbs, "s-off-win", -84.0, -53.6, 5.5, 11.2, 7, slats=True, notes="South Office & Lounge Ribbon Window & Wood Screen")
     _add_elevation_window_band(tbs, "s-lobby-win", -26.0, 12.0, 1.33, 11.0, 8, notes="Main Entrance Glazed Lobby Curtain Wall")
-    _add_elevation_window_band(tbs, "s-aud-win", 23.0, 50.0, 11.0, 16.5, 7, slats=True, notes="Rare Book / Meeting Room South High Window")
+    _add_elevation_window_band(tbs, "s-aud-win", 23.0, 41.3, 11.0, 16.5, 5, slats=True, notes="Rare Book / Meeting Room South High Window")
 
     # Entry Canopy + 5" Pipe Columns + Roof Conical Skylights + Scoop Behind
     tbs.wall_poly("s-canopy-fascia", rect_poly(-18.5, 9.8, 0.5, 10.9), "South Entry Canopy Copper Fascia (-17.5' to -0.5')", mat=MAT_WOOD_STRUCT, thick_in=13.0)
@@ -789,8 +792,8 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
 def build_47_s16(record: dict[str, Any]) -> None:
     """Calibrate and trace key 47-s16 Structural Steel Roof Connections (A, B/B1/C, D)."""
     det_cals = {
-        "ROOF_DECK_A/S16": ([480.0, 100.0], 40.5),
-        "B_B1_C/S16": ([350.0, 295.0], 20.25),
+        "ROOF_DECK_A/S16": ([480.0, 34.0], 40.5),
+        "B_B1_C/S16": ([263.0, 276.0], 20.25),
         "D_S16/S16": ([740.0, 295.0], 20.25),
     }
     for det in record["details"]:
@@ -804,13 +807,13 @@ def build_47_s16(record: dict[str, Any]) -> None:
 
     items: list[dict[str, Any]] = []
     tba = TraceBuilder("s16a", "ROOF_DECK_A/S16")
-    tba.wall_poly("deck-sheet", rect_poly(-10.0, 0.0, 10.0, 0.4), "1-1/2\" 18 Ga. Ribbed Metal Roof Deck over WF Beams", mat=MAT_STEEL, kind="structural_member", thick_in=4.5)
-    tba.wall_poly("deck-beam", rect_poly(-0.4, -1.2, 0.4, 0.0), "24WF / 16WF Roof Beam Supporting Deck Plug Welds", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    tba.wall_poly("deck-sheet", rect_poly(-9.8, 0.0, 9.8, 0.28), "1-1/2\" 18 Ga. Ribbed Metal Roof Deck over WF Beams", mat=MAT_STEEL, kind="structural_member", thick_in=4.5)
+    tba.wall_poly("deck-beam", rect_poly(-0.3, -1.2, 0.3, 0.0), "24WF / 16WF Roof Beam Supporting Deck Plug Welds", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
     items.extend(tba.items)
 
     tbc = TraceBuilder("s16bc", "B_B1_C/S16")
-    tbc.wall_poly("hcol-pocket", rect_poly(-0.6, -2.5, 0.6, 0.5), "Concrete H-Column Pocket with Grout Bed", mat=MAT_CONC, thick_in=14.0)
-    tbc.wall_poly("girder-24wf68", rect_poly(-0.8, 0.5, 4.5, 2.5), "24WF68 Radial Girder Anchor-Bolted to H-Column", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
+    tbc.wall_poly("hcol-pocket", rect_poly(-0.4, -2.0, 0.4, 0.0), "Concrete H-Column Pocket with Grout Bed", mat=MAT_CONC, thick_in=14.0)
+    tbc.wall_poly("girder-24wf68", rect_poly(-0.4, 0.0, 2.2, 2.2), "24WF68 Radial Girder Anchor-Bolted to H-Column", mat=MAT_STEEL, kind="structural_member", thick_in=9.0)
     items.extend(tbc.items)
 
     tbd = TraceBuilder("s16d", "D_S16/S16")
@@ -934,10 +937,15 @@ def build_22_a22(record: dict[str, Any]) -> None:
     for det in record["details"]:
         did = det["detail_id"]
         if did == "STAIR1_SECT/A22":
-            det["origin_px"] = [350.0, 24.0]
+            det["bbox_px"] = [162, 0, 446, 228]
+            det["origin_px"] = [339.0, 15.0]
             det["px_per_ft_x"] = 6.77
             det["px_per_ft_y"] = 6.77
             det["status"] = "traced"
+        elif did == "STAIR1_PLANS/A22":
+            det["bbox_px"] = [448, 0, 1066, 230]
+        elif did == "5_6/A22":
+            det["bbox_px"] = [255, 229, 515, 354]
         elif did == "STAIR2_SECT/A22":
             det["origin_px"] = [195.0, 408.0]
             det["px_per_ft_x"] = 6.77
@@ -1074,7 +1082,7 @@ def build_37_s6(record: dict[str, Any]) -> None:
             det["px_per_ft_y"] = 20.25
             det["status"] = "traced"
         elif did == "E/S6":
-            det["origin_px"] = [383.0, 286.0]
+            det["origin_px"] = [388.0, 274.0]
             det["px_per_ft_x"] = 6.75
             det["px_per_ft_y"] = 6.75
             det["status"] = "traced"
@@ -1212,8 +1220,8 @@ def build_43_s12(record: dict[str, Any]) -> None:
     bays = fg["bays"]
     l1_specs = [
         ("J/S12", "J", "North Library Wall (WP #4-#5) @ Level 1", [60, 358, 300, 512], [109.0, 376.0], l1_bays[0]),
-        ("K/S12", "K", "North Library Wall (WP #5-#6) @ Level 1", [302, 358, 505, 512], [326.0, 376.0], l1_bays[1]),
-        ("L/S12", "L", "North Library Wall (WP #7-#8) @ Level 1", [508, 358, 718, 512], [537.0, 376.0], l1_bays[2]),
+        ("K/S12", "K", "North Library Wall (WP #5-#6) @ Level 1", [302, 358, 505, 512], [335.0, 381.0], l1_bays[1]),
+        ("L/S12", "L", "North Library Wall (WP #7-#8) @ Level 1", [508, 358, 718, 512], [546.0, 379.0], l1_bays[2]),
         ("M/S12", "M", "North Library Wall (WP #9-#10) @ Level 1", [722, 358, 990, 512], [750.0, 376.0], l1_bays[3]),
     ]
     l23_specs = [
@@ -1273,8 +1281,8 @@ def build_38_s7(record: dict[str, Any]) -> None:
         math.hypot(c20[0] - c19[0], c20[1] - c19[1]),
     ]
     specs = [
-        ("A/S7", "A", "Girder G2.1 Elevation (Bay 1 Fulcrum)", [52, 0, 362, 118], [100.0, 26.0], g2_spans[0], 2.6, [0.0, g2_spans[0]], 2.0, 3.0),
-        ("B/S7", "B", "Girder G2.2 Elevation (Bay 2 Fulcrum)", [346, 0, 605, 118], [355.0, 26.0], g2_spans[1], 2.6, [0.0, g2_spans[1]], 0.0, 0.0),
+        ("A/S7", "A", "Girder G2.1 Elevation (Bay 1 Fulcrum)", [52, 0, 362, 118], [111.0, 33.0], g2_spans[0], 2.6, [0.0, g2_spans[0]], 2.0, 3.0),
+        ("B/S7", "B", "Girder G2.2 Elevation (Bay 2 Fulcrum)", [346, 0, 605, 118], [366.0, 32.0], g2_spans[1], 2.6, [0.0, g2_spans[1]], 0.0, 0.0),
         ("C/S7", "C", "Girder G2.3 Elevation (Bay 3 Fulcrum)", [592, 0, 960, 118], [612.0, 26.0], g2_spans[2], 2.6, [0.0, g2_spans[2]], 0.0, 5.0),
         ("D/S7", "D", "Girder G2.4 Elevation (Inner Ring / Bay 4)", [52, 122, 365, 250], [100.0, 152.0], g2_spans[3], 2.8, [0.0, g2_spans[3]], 0.0, 2.0),
         ("E/S7", "E", "Girder G2.6 Elevation (Fulcrum Transfer Span)", [368, 122, 740, 250], [416.0, 152.0], 34.0, 2.6, [0.0, 34.0], 0.0, 0.0),
@@ -1311,12 +1319,12 @@ def build_39_s8(record: dict[str, Any]) -> None:
         math.hypot(c20[0] - c19[0], c20[1] - c19[1]),
     ]
     specs = [
-        ("A/S8", "A", "Girder G3.1 Elevation (Level 3 Bay 1 Fulcrum)", [52, 0, 360, 148], [100.0, 76.0], g3_spans[0], 2.6, [0.0, g3_spans[0]], 1.5, 2.5),
-        ("B/S8", "B", "Girder G3.2 Elevation (Level 3 Bay 2 Fulcrum)", [348, 0, 615, 148], [358.0, 76.0], g3_spans[1], 2.6, [0.0, g3_spans[1]], 0.0, 0.0),
-        ("C/S8", "C", "Girder G3.3 Elevation (Level 3 Bay 3 Fulcrum)", [618, 0, 1020, 148], [628.0, 76.0], g3_spans[2], 2.6, [0.0, g3_spans[2]], 0.0, 6.0),
-        ("D/S8", "D", "Girder G3.4 Elevation (Level 3 Bay 4 Fulcrum)", [52, 152, 375, 280], [100.0, 194.0], g3_spans[3], 2.6, [0.0, g3_spans[3]], 0.0, 1.5),
-        ("E/S8", "E", "Girder G3.5 Elevation (Level 3 Inner Drum)", [378, 152, 825, 280], [426.0, 194.0], 32.8, 2.6, [0.0, 32.8], 0.0, 1.5),
-        ("F/S8", "F", "Girder G3.8 Elevation (Level 3 Periodical Span)", [52, 284, 465, 420], [110.0, 314.0], 39.0, 2.6, [0.0, 39.0], 0.0, 0.0),
+        ("A/S8", "A", "Girder G3.1 Elevation (Level 3 Bay 1 Fulcrum)", [52, 0, 360, 148], [112.0, 83.0], g3_spans[0], 2.6, [0.0, g3_spans[0]], 1.5, 2.5),
+        ("B/S8", "B", "Girder G3.2 Elevation (Level 3 Bay 2 Fulcrum)", [348, 0, 609, 148], [370.0, 82.0], g3_spans[1], 2.6, [0.0, g3_spans[1]], 0.0, 0.0),
+        ("C/S8", "C", "Girder G3.3 Elevation (Level 3 Bay 3 Fulcrum)", [610, 0, 1020, 148], [625.0, 81.0], g3_spans[2], 2.6, [0.0, g3_spans[2]], 0.0, 6.0),
+        ("D/S8", "D", "Girder G3.4 Elevation (Level 3 Bay 4 Fulcrum)", [52, 152, 375, 280], [110.0, 203.0], g3_spans[3], 2.6, [0.0, g3_spans[3]], 0.0, 1.5),
+        ("E/S8", "E", "Girder G3.5 Elevation (Level 3 Inner Drum)", [378, 152, 825, 280], [429.0, 203.0], 32.8, 2.6, [0.0, 32.8], 0.0, 1.5),
+        ("F/S8", "F", "Girder G3.8 Elevation (Level 3 Periodical Span)", [52, 284, 465, 420], [114.0, 324.0], 39.0, 2.6, [0.0, 39.0], 0.0, 0.0),
     ]
     new_details = [
         _make_atomic_detail(did, call, title, bbox, org, 6.75, ["35-s4:PLAN/S4"])

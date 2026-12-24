@@ -735,3 +735,16 @@ def test_horizontal_plan_calibration_rms() -> None:
     for row in report["sheets"]:
         assert row["status"] == "ok"
         assert row["actual_rms_px"] <= 1.2
+
+
+def test_self_evaluation_report_and_quality_gates() -> None:
+    """6-pillar self-evaluation report covers all 47 sheets and passes core quality gates."""
+    eval_path = REPO_ROOT / "drawings" / "self_evaluation_report.json"
+    assert eval_path.exists()
+    report = json.loads(eval_path.read_text(encoding="utf-8"))
+    summary = report["summary"]
+    assert summary["sheet_count"] == 47
+    assert summary["core_mean_ink_px"] <= 1.50
+    assert summary["core_extreme_hallucinations"] == 0
+    assert summary["severe_bbox_collision_count"] == 0
+    assert summary["overhang_detail_count"] == 0

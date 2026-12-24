@@ -38,6 +38,7 @@ All **47 archival blueprints** (``A1–A27``, ``F1–F3``, ``S1–S18``) have be
    scriptorium/21-a21
    scriptorium/22-a22
    scriptorium/23-a23
+   scriptorium/24-a24
    scriptorium/27-a26
    scriptorium/28-a27
    scriptorium/29-f1
@@ -65,7 +66,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2655
+- **Constructive Vector Primitives:** 2636
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -74,7 +75,7 @@ Atomic Detail & 4× Vector Coverage
 ----------------------------------
 
 - **Atomic Sheets:** 27 / 47 (224 zoomed 4× detail proofs rendered)
-- **Completed 4× Atomic Detail Pages:** :doc:`02-a2 <scriptorium/02-a2>`, :doc:`03-a3 <scriptorium/03-a3>`, :doc:`04-a4 <scriptorium/04-a4>`, :doc:`05-a5 <scriptorium/05-a5>`, :doc:`06-a6 <scriptorium/06-a6>`, :doc:`07-a7 <scriptorium/07-a7>`, :doc:`08-a8 <scriptorium/08-a8>`, :doc:`09-a9 <scriptorium/09-a9>`, :doc:`10-a10 <scriptorium/10-a10>`, :doc:`11-a11 <scriptorium/11-a11>`, :doc:`12-a12 <scriptorium/12-a12>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`14-a14 <scriptorium/14-a14>`, :doc:`15-a15 <scriptorium/15-a15>`, :doc:`16-a16 <scriptorium/16-a16>`, :doc:`17-a17 <scriptorium/17-a17>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`22-a22 <scriptorium/22-a22>`, :doc:`23-a23 <scriptorium/23-a23>`, :doc:`27-a26 <scriptorium/27-a26>`, :doc:`28-a27 <scriptorium/28-a27>`, :doc:`29-f1 <scriptorium/29-f1>`, :doc:`30-f2 <scriptorium/30-f2>`, :doc:`31-f3 <scriptorium/31-f3>`, :doc:`33-s2 <scriptorium/33-s2>`, :doc:`34-s3 <scriptorium/34-s3>`, :doc:`35-s4 <scriptorium/35-s4>`, :doc:`36-s5 <scriptorium/36-s5>`, :doc:`37-s6 <scriptorium/37-s6>`, :doc:`38-s7 <scriptorium/38-s7>`, :doc:`39-s8 <scriptorium/39-s8>`, :doc:`40-s9 <scriptorium/40-s9>`, :doc:`41-s10 <scriptorium/41-s10>`, :doc:`42-s11 <scriptorium/42-s11>`, :doc:`43-s12 <scriptorium/43-s12>`, :doc:`45-s14 <scriptorium/45-s14>`, :doc:`46-s15 <scriptorium/46-s15>`, :doc:`47-s16 <scriptorium/47-s16>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
+- **Completed 4× Atomic Detail Pages:** :doc:`02-a2 <scriptorium/02-a2>`, :doc:`03-a3 <scriptorium/03-a3>`, :doc:`04-a4 <scriptorium/04-a4>`, :doc:`05-a5 <scriptorium/05-a5>`, :doc:`06-a6 <scriptorium/06-a6>`, :doc:`07-a7 <scriptorium/07-a7>`, :doc:`08-a8 <scriptorium/08-a8>`, :doc:`09-a9 <scriptorium/09-a9>`, :doc:`10-a10 <scriptorium/10-a10>`, :doc:`11-a11 <scriptorium/11-a11>`, :doc:`12-a12 <scriptorium/12-a12>`, :doc:`13-a13 <scriptorium/13-a13>`, :doc:`14-a14 <scriptorium/14-a14>`, :doc:`15-a15 <scriptorium/15-a15>`, :doc:`16-a16 <scriptorium/16-a16>`, :doc:`17-a17 <scriptorium/17-a17>`, :doc:`18-a18 <scriptorium/18-a18>`, :doc:`21-a21 <scriptorium/21-a21>`, :doc:`22-a22 <scriptorium/22-a22>`, :doc:`23-a23 <scriptorium/23-a23>`, :doc:`24-a24 <scriptorium/24-a24>`, :doc:`27-a26 <scriptorium/27-a26>`, :doc:`28-a27 <scriptorium/28-a27>`, :doc:`29-f1 <scriptorium/29-f1>`, :doc:`30-f2 <scriptorium/30-f2>`, :doc:`31-f3 <scriptorium/31-f3>`, :doc:`33-s2 <scriptorium/33-s2>`, :doc:`34-s3 <scriptorium/34-s3>`, :doc:`35-s4 <scriptorium/35-s4>`, :doc:`36-s5 <scriptorium/36-s5>`, :doc:`37-s6 <scriptorium/37-s6>`, :doc:`38-s7 <scriptorium/38-s7>`, :doc:`39-s8 <scriptorium/39-s8>`, :doc:`40-s9 <scriptorium/40-s9>`, :doc:`41-s10 <scriptorium/41-s10>`, :doc:`42-s11 <scriptorium/42-s11>`, :doc:`43-s12 <scriptorium/43-s12>`, :doc:`45-s14 <scriptorium/45-s14>`, :doc:`46-s15 <scriptorium/46-s15>`, :doc:`47-s16 <scriptorium/47-s16>`, :doc:`48-s17 <scriptorium/48-s17>`, :doc:`49-s18 <scriptorium/49-s18>`
 - **Stage 2 Grouped-Strip Queue (20 sheets):** ``02-a2``, ``07-a7``, ``11-a11``, ``12-a12``, ``13-a13``, ``15-a15``, ``19-a19``, ``20-a20``, ``23-a23``, ``24-a24``, ``27-a26``, ``38-s7``, ``39-s8``, ``40-s9``, ``41-s10``, ``42-s11``, ``43-s12``, ``44-s13``, ``46-s15``, ``47-s16``
 
 Model Reconciliation Queue
@@ -108,7 +109,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/03-a3_proof.png
       :alt: Sheet 03-a3 — FLOOR PLAN LEVEL #1 (5 viewports, 6 facts)
 
-      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **112 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/03-a3>`
+      ``03-a3`` — FLOOR PLAN LEVEL #1 · **5 viewports** (1 calibrated) · **113 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/03-a3>`
 
    .. figure:: /_static/scriptorium/proofs/04-a4_proof.png
       :alt: Sheet 04-a4 — FLOOR PLAN LEVEL TWO (2 viewports, 6 facts)
@@ -132,7 +133,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/07-a7_proof.png
       :alt: Sheet 07-a7 — ROOF PLAN & DETAILS (12 viewports, 6 facts)
 
-      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **98 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
+      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **90 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
 
    .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
       :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)
@@ -197,7 +198,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/36-s5_proof.png
       :alt: Sheet 36-s5 — ROOF LEVEL FRAMING PLAN (5 viewports, 5 facts)
 
-      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (2 calibrated) · **178 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
+      ``36-s5`` — ROOF LEVEL FRAMING PLAN · **5 viewports** (2 calibrated) · **171 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/36-s5>`
 
 Batch 2: Elevations & Longitudinal Sections (4 Sheets)
 ------------------------------------------------------
@@ -212,7 +213,7 @@ Batch 2: Elevations & Longitudinal Sections (4 Sheets)
    .. figure:: /_static/scriptorium/proofs/12-a12_proof.png
       :alt: Sheet 12-a12 — EXTERIOR ELEVATIONS & WINDOW SCHEDULE (10 viewports, 6 facts)
 
-      ``12-a12`` — EXTERIOR ELEVATIONS & WINDOW SCHEDULE · **10 viewports** (2 calibrated) · **161 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/12-a12>`
+      ``12-a12`` — EXTERIOR ELEVATIONS & WINDOW SCHEDULE · **10 viewports** (2 calibrated) · **156 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/12-a12>`
 
 .. container:: ma-pair-grid
 
@@ -287,7 +288,7 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/24-a24_proof.png
       :alt: Sheet 24-a24 — MILLWORK DETAILS (5 viewports, 5 facts)
 
-      ``24-a24`` — MILLWORK DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts**
+      ``24-a24`` — MILLWORK DETAILS · **5 viewports** (0 calibrated) · **0 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/24-a24>`
 
 .. container:: ma-pair-grid
 

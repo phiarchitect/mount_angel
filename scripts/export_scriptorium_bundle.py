@@ -26,6 +26,7 @@ SHEETS_DIR = REPO_ROOT / "drawings" / "sheets"
 MANIFEST_PATH = REPO_ROOT / "drawings" / "manifest.json"
 AUDIT_REPORT_PATH = REPO_ROOT / "drawings" / "audit_report.json"
 PLAN_CALIB_AUDIT_PATH = REPO_ROOT / "drawings" / "plan_calibration_audit.json"
+SELF_EVAL_REPORT_PATH = REPO_ROOT / "drawings" / "self_evaluation_report.json"
 ATOMIC_COVERAGE_PATH = REPO_ROOT / "drawings" / "atomic_coverage.json"
 DETAILS_SRC_DIR = REPO_ROOT / "drawings" / "details"
 STATIC_SCRIPTORIUM_DIR = REPO_ROOT / "docsrc" / "_static" / "scriptorium"
@@ -203,6 +204,22 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
         for row in calib_doc.get("sheets", []):
             plan_calib_rms[(str(row["sheet_id"]), str(row["detail_id"]))] = float(row["actual_rms_px"])
 
+    eval_summary: dict[str, Any] | None = None
+    eval_ask_user: list[dict[str, Any]] = []
+    eval_sheet_map: dict[str, dict[str, Any]] = {}
+    eval_detail_map: dict[tuple[str, str], dict[str, Any]] = {}
+    eval_prim_map: dict[tuple[str, str], dict[str, Any]] = {}
+    if SELF_EVAL_REPORT_PATH.exists():
+        eval_doc = json.loads(SELF_EVAL_REPORT_PATH.read_text(encoding="utf-8"))
+        eval_summary = eval_doc.get("summary")
+        eval_ask_user = list(eval_doc.get("triage", {}).get("ask_user_candidates", []))
+        for srow in eval_doc.get("sheets", []):
+            eval_sheet_map[str(srow["sheet_id"])] = srow
+        for drow in eval_doc.get("details", []):
+            eval_detail_map[(str(drow["sheet_id"]), str(drow["detail_id"]))] = drow
+        for prow in eval_doc.get("flagged_primitives", []):
+            eval_prim_map[(str(prow["sheet_id"]), str(prow["prim_id"]))] = prow
+
     sheet_ids = [str(entry["sheet_id"]) for entry in manifest["sheets"]]
     crops_copied = _sync_detail_crops(sheet_ids)
 
@@ -223,6 +240,12 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
             rms_val = plan_calib_rms.get((sid, str(det["detail_id"])))
             if rms_val is not None:
                 det_copy["calibration_rms_px"] = round(rms_val, 3)
+            ev_det = eval_detail_map.get((sid, str(det["detail_id"])))
+            if ev_det is not None:
+                det_copy["eval_mean_ink_px"] = ev_det.get("mean_ink_px")
+                det_copy["eval_hit2_pct"] = ev_det.get("hit2_pct")
+                det_copy["eval_best_shift_px"] = ev_det.get("best_shift_px")
+                det_copy["eval_status"] = ev_det.get("trace_status")
             crop_exists = (STATIC_DETAILS_DIR / sid / f"{slug}_crop.png").exists()
             det_copy["crop_url"] = (
                 f"_static/scriptorium/details/{sid}/{slug}_crop.png"
@@ -258,6 +281,25 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
             enriched_details.append(det_copy)
 
         rec_out = dict(record)
+        enriched_prims: list[dict[str, Any]] = []
+        for prim in record.get("primitives", []):
+            p_copy = dict(prim)
+            ev_p = eval_prim_map.get((sid, str(prim["id"])))
+            if ev_p is not None:
+                p_copy["eval_ink_px"] = ev_p.get("mean_ink_dist_px")
+                p_copy["eval_hit2_pct"] = ev_p.get("hit_2px_pct")
+                p_copy["eval_flag"] = (
+                    "miss"
+                    if ev_p.get("classification") == "HALLUCINATION_OR_MISS"
+                    else "warn"
+                )
+            enriched_prims.append(p_copy)
+        rec_out["primitives"] = enriched_prims
+        ev_sh = eval_sheet_map.get(sid)
+        if ev_sh is not None:
+            rec_out["eval_mean_ink_px"] = ev_sh.get("mean_ink_px")
+            rec_out["eval_hit2_pct"] = ev_sh.get("hit2_pct")
+            rec_out["eval_flagged_count"] = ev_sh.get("flagged_count", 0)
         rec_out["details"] = enriched_details
         rec_out["classification"] = "atomic" if sid in atomic_set else "grouped_strips"
         rec_out["detail_cards_available"] = has_cards
@@ -288,6 +330,8 @@ def export_bundles() -> tuple[dict[str, Any], dict[str, Any]]:
             "atomic_sheet_count": coverage.get("atomic_sheet_count", len(atomic_set)),
             "grouped_strip_sheet_count": coverage.get("grouped_strip_sheet_count", 0),
         },
+        "self_evaluation_summary": eval_summary,
+        "ask_user_candidates": eval_ask_user,
         "sheets": sheets_payload,
     }
 
