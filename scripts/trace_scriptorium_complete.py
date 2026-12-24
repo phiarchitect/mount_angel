@@ -17,6 +17,12 @@ for p in (SRC_DIR, SCRIPTS_DIR):
         sys.path.insert(0, str(p))
 
 from phiarchitect.mountangel.scriptorium import validate_sheet_record
+from phiarchitect.mountangel.scriptorium.cad import (
+    MAT_INSUL,
+    i_beam_poly,
+    rot_rect_poly,
+    t_beam_poly,
+)
 from phiarchitect.mountangel.scriptorium.datum import (
     BOOKCASE_CENTERLINES,
     get_control_counter_geometry_ft,
@@ -689,7 +695,7 @@ def build_18_a18(record: dict[str, Any]) -> None:
 
 
 def build_07_a7_details(record: dict[str, Any]) -> None:
-    """Calibrate and trace 07-a7 Roof, Skylight & Parapet Details strictly inside detail bboxes."""
+    """Calibrate and trace all 11 07-a7 Roof, Skylight, Parapet & Steel I-Beam Details."""
     def _px(ox: float, oy: float, sc: float, x: float, y: float) -> tuple[float, float]:
         return ((x - ox) / sc, (oy - y) / sc)
 
@@ -697,6 +703,9 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
         u0, v1 = _px(ox, oy, sc, x0, y0)
         u1, v0 = _px(ox, oy, sc, x1, y1)
         return rect_poly(u0, v0, u1, v1)
+
+    def _px_poly(ox: float, oy: float, sc: float, pts: list[tuple[float, float]]) -> list[list[float]]:
+        return _pts_r([_px(ox, oy, sc, x, y) for x, y in pts])
 
     det_cals = {
         "9/A7": ([176.0, 52.0], 81.0),
@@ -706,8 +715,10 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
         "1/A7": ([964.0, 90.0], 40.5),
         "8/A7": ([196.0, 260.0], 81.0),
         "13/A7": ([180.0, 396.0], 40.5),
+        "14/A7": ([840.0, 312.0], 81.0),
         "2/A7": ([970.0, 440.0], 40.5),
         "COPPER_EAVE/A7": ([108.0, 580.0], 40.5),
+        "MISC_ROOF/A7": ([760.0, 674.0], 40.5),
     }
     for det in record["details"]:
         did = det["detail_id"]
@@ -722,69 +733,141 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
     plan_prims = [p for p in record.get("primitives", []) if p.get("detail_id") == "PLAN/A7"]
     det_items: list[dict[str, Any]] = []
 
-    # 8/A7 Skylight Sill Curb (inside [50, 168, 222, 345])
+    # 8/A7 Skylight Sill Curb & Steel Angle L3x3x5/16 (inside [50, 168, 222, 345])
     ox, oy, sc = 196.0, 260.0, 81.0
     tb8 = TraceBuilder("a7d8", "8/A7")
-    tb8.wall_poly("sill-curb", _px_rect(ox, oy, sc, 160, 240, 218, 294), "Skylight Sill Concrete Curb & Copper Flashing", mat=MAT_CONC, thick_in=10.0)
-    tb8.add("sill-glz", "curtain_glazing", _pts_r([_px(ox, oy, sc, 94, 174), _px(ox, oy, sc, 178, 250)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Sloped 1/4\" Wire-Glass Panel from Sill Shoe")
+    tb8.add("steel-angle-l3x3", "structural_member", _px_poly(ox, oy, sc, [(106, 184), (116, 178), (128, 196), (123, 199), (114, 185), (109, 188)]), closed=True, thickness_in=0.31, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Steel Angle L 3x3x5/16 Skylight Sill Tie")
+    tb8.wall_poly("sill-steel-flange", _px_rect(ox, oy, sc, 204, 278, 220, 286), "Lower Steel Flange / Curb Plate", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb8.add("sill-glz", "curtain_glazing", _px_poly(ox, oy, sc, [(104, 190), (180, 244)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Sloped 1/4\" Wire-Glass Panel & Aluminum Sill")
+    tb8.wall_poly("sill-curb-fill", _px_rect(ox, oy, sc, 180, 244, 220, 274), "Horizontal Built-Up Roofing & Lightweight Fill", mat=MAT_CONC, thick_in=4.5)
+    tb8.add("sill-soffit", "millwork_outline", _px_poly(ox, oy, sc, [(98, 200), (188, 306)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Sloped 3/4\" Lath & Plaster Soffit")
     det_items.extend(tb8.items)
 
-    # 9/A7 Skylight Head / Ridge (inside [50, 0, 214, 165])
+    # 9/A7 Skylight Head / Ridge Steel Channel Frame (inside [50, 0, 214, 165])
     ox, oy, sc = 176.0, 52.0, 81.0
     tb9 = TraceBuilder("a7d9", "9/A7")
-    tb9.wall_poly("head-angle", _px_rect(ox, oy, sc, 154, 16, 198, 56), "Structural Steel L3x2 Ridge Frame & Copper Cap", mat=MAT_STEEL, thick_in=6.0)
-    tb9.add("head-glz", "curtain_glazing", _pts_r([_px(ox, oy, sc, 168, 42), _px(ox, oy, sc, 64, 108)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Skylight Head Glass Seat")
+    tb9.add("ridge-steel-frame", "structural_member", _px_poly(ox, oy, sc, [(156, 4), (168, 2), (186, 48), (172, 53), (170, 48), (180, 44), (165, 8), (158, 9)]), closed=True, thickness_in=0.5, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Fabricated Steel Ridge Channel / Angle Frame")
+    tb9.wall_poly("copper-wood-deck", _px_poly(ox, oy, sc, [(70, 32), (168, 2), (172, 14), (74, 44)]), "Sloped Standing-Seam Copper Roof & Wood Deck", mat=MAT_WOOD_STRUCT, thick_in=2.0)
+    tb9.add("head-glz", "curtain_glazing", _px_poly(ox, oy, sc, [(70, 115), (200, 38)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-SKYLIGHT", notes="Sloped 1/4\" Wire-Glass & Tube Mullion")
     det_items.extend(tb9.items)
 
-    # 10/A7 Vertical Skylight Mullion Plan (inside [218, 0, 286, 165])
+    # 10/A7 Vertical Skylight Mullion — 45°-Rotated Steel Tube (inside [216, 0, 310, 145])
     ox, oy, sc = 246.0, 74.0, 81.0
     tb10 = TraceBuilder("a7d10", "10/A7")
-    tb10.wall_poly("mull-cap", _px_rect(ox, oy, sc, 236, 56, 258, 92), "Extruded Aluminum Skylight Mullion Bar", mat=MAT_STEEL, thick_in=3.5)
-    tb10.add("mull-glass-l", "curtain_glazing", _pts_r([_px(ox, oy, sc, 220, 74), _px(ox, oy, sc, 236, 74)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Left")
-    tb10.add("mull-glass-r", "curtain_glazing", _pts_r([_px(ox, oy, sc, 258, 74), _px(ox, oy, sc, 282, 74)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Right")
+    _cx10, _cy10 = _px(ox, oy, sc, 236.0, 98.0)
+    tb10.add("steel-tube-mullion", "structural_member", rot_rect_poly(_cx10, _cy10, 32.0 / sc, 18.0 / sc, 38.0), closed=True, thickness_in=2.5, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Rotated Hollow Steel Tube Skylight Mullion")
+    tb10.add("mull-cap", "structural_member", _px_poly(ox, oy, sc, [(230, 74), (256, 104)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Extruded Aluminum Skylight Cap")
+    tb10.add("mull-glass-l", "curtain_glazing", _px_poly(ox, oy, sc, [(218, 56), (231, 71)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Left")
+    tb10.add("mull-glass-r", "curtain_glazing", _px_poly(ox, oy, sc, [(246, 94), (258, 108)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="1/4\" Wire Glass Right")
     det_items.extend(tb10.items)
 
-    # 11/A7 Conical Dome Skylight Curb (inside [290, 0, 488, 165])
+    # 11/A7 Conical Dome Skylight Curb & Steel T-Beam (inside [312, 0, 520, 175])
     ox, oy, sc = 408.0, 82.0, 81.0
     tb11 = TraceBuilder("a7d11", "11/A7")
-    tb11.wall_poly("curb-wall", _px_rect(ox, oy, sc, 396, 6, 422, 96), "Circular Steel/Plywood Skylight Curb & Plaster Liner", mat=MAT_STEEL, thick_in=7.0)
-    tb11.wall_poly("roof-slab", _px_rect(ox, oy, sc, 422, 68, 482, 96), "1-1/2\" Steel Deck & Built-Up Roofing", mat=MAT_STEEL, thick_in=5.0)
-    tb11.add("dome-arc", "curtain_glazing", _pts_r([_px(ox, oy, sc, 396, 16), _px(ox, oy, sc, 366, 8), _px(ox, oy, sc, 340, 12)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes="Double Acrylic Conical Skylight Dome Rim")
+    _tcx, _ty_top = _px(ox, oy, sc, 451.0, 122.0)
+    _, _ty_bot = _px(ox, oy, sc, 451.0, 153.0)
+    tb11.add("roof-t-beam", "structural_member", t_beam_poly(_tcx, _ty_bot, _ty_top, 22.0 / sc, 4.0 / sc, 4.0 / sc), closed=True, thickness_in=0.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Steel T-Beam / Cropped WF Roof Beam Under Deck")
+    tb11.wall_poly("metal-deck", _px_rect(ox, oy, sc, 420, 114, 516, 122), "1-1/2\" Steel Roof Deck", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb11.wall_poly("lt-wt-fill", _px_rect(ox, oy, sc, 420, 88, 516, 114), "Lightweight Concrete Roof Fill", mat=MAT_CONC, thick_in=3.5)
+    tb11.wall_poly("curb-cant", _px_poly(ox, oy, sc, [(432, 68), (450, 88), (432, 88)]), "45° Cant Strip at Skylight Curb", mat=MAT_WOOD_STRUCT, thick_in=3.0)
+    tb11.wall_poly("curb-wall", _px_rect(ox, oy, sc, 420, 26, 432, 88), "Vertical Insulated Skylight Curb", mat=MAT_WOOD_STRUCT, thick_in=2.0)
+    tb11.wall_poly("well-plaster", _px_poly(ox, oy, sc, [(396, 26), (404, 26), (420, 144), (412, 144)]), "Sloped Conical Lath & Plaster Skylight Well", mat=MAT_GYPSUM, thick_in=1.2)
+    tb11.add("dome-arc", "curtain_glazing", _px_poly(ox, oy, sc, [(386, 2), (424, 26)]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes="Double Acrylic Conical Skylight Dome Rim")
     det_items.extend(tb11.items)
 
-    # 12/A7 Overflow Scupper & Curb (inside [492, 0, 818, 165])
+    # 12/A7 Overflow Scupper & Split Brick/Concrete Parapet (inside [524, 0, 815, 118])
     ox, oy, sc = 766.0, 50.0, 81.0
     tb12 = TraceBuilder("a7d12", "12/A7")
-    tb12.wall_poly("scupper-parapet", _px_rect(ox, oy, sc, 728, 6, 804, 94), "Brick Parapet & Copper Overflow Scupper Liner", mat=MAT_BRICK, thick_in=12.0)
+    tb12.wall_poly("brick-top", _px_rect(ox, oy, sc, 718, 2, 744, 26), "Outer Brick Wythe Above Scupper", mat=MAT_BRICK, thick_in=4.0)
+    tb12.wall_poly("brick-bot", _px_rect(ox, oy, sc, 718, 42, 744, 98), "Outer Brick Wythe Below Scupper", mat=MAT_BRICK, thick_in=4.0)
+    tb12.wall_poly("conc-top", _px_rect(ox, oy, sc, 754, 2, 804, 26), "Inner Concrete Wall Above Scupper", mat=MAT_CONC, thick_in=8.0)
+    tb12.wall_poly("conc-bot", _px_rect(ox, oy, sc, 754, 48, 804, 98), "Inner Concrete Wall Below Scupper", mat=MAT_CONC, thick_in=8.0)
+    tb12.wall_poly("copper-scupper", _px_poly(ox, oy, sc, [(712, 42), (717, 26), (804, 26), (804, 42)]), "24 Ga. Copper Overflow Scupper Liner", mat=MAT_STEEL, kind="structural_member", thick_in=2.0)
     det_items.extend(tb12.items)
 
-    # 1/A7 Parapet Wall Section (inside [820, 0, 1068, 305])
+    # 1/A7 Parapet Wall Section & Detail 1A Steel Wide-Flange I-Beam (inside [820, 0, 1068, 305])
     ox, oy, sc = 964.0, 90.0, 40.5
     tb1 = TraceBuilder("a7d1", "1/A7")
-    tb1.wall_poly("brick-para", _px_rect(ox, oy, sc, 942, 4, 988, 210), "1/A7 Brick Parapet & 24 Ga. Copper Coping", mat=MAT_BRICK, thick_in=12.0)
-    tb1.wall_poly("deck-tie", _px_rect(ox, oy, sc, 870, 62, 942, 88), "1/A7 Cantilevered Roof Deck & Cant Strip", mat=MAT_STEEL, thick_in=8.0)
+    # Detail 1A (lower) — Steel WF I-Beam
+    _i1a_cx, _i1a_top = _px(ox, oy, sc, 1000.0, 222.0)
+    _, _i1a_bot = _px(ox, oy, sc, 1000.0, 262.0)
+    tb1.add("d1a-i-beam-wf", "structural_member", i_beam_poly(_i1a_cx, _i1a_bot, _i1a_top, 16.0 / sc, 3.0 / sc, 3.0 / sc), closed=True, thickness_in=0.9, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Detail 1A Wide-Flange Steel I-Beam (WF) at Parapet")
+    tb1.wall_poly("d1a-brick", _px_rect(ox, oy, sc, 982, 184, 992, 262), "Detail 1A Exterior Brick Veneer", mat=MAT_BRICK, thick_in=4.0)
+    tb1.wall_poly("d1a-roof-deck", _px_rect(ox, oy, sc, 992, 217, 1040, 222), "Detail 1A Steel Roof Deck", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb1.add("d1a-cant", "roof_profile", _px_poly(ox, oy, sc, [(1008, 205), (1018, 217)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-SECT-ROOF", notes="Detail 1A Sloped Cant Strip")
+    tb1.wall_poly("d1a-coping", _px_rect(ox, oy, sc, 980, 180, 1010, 186), "Detail 1A 24 Ga. Copper Coping & Flashing", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb1.wall_poly("d1a-soffit", _px_rect(ox, oy, sc, 1008, 224, 1040, 234), "Detail 1A Lath & Plaster Soffit", mat=MAT_GYPSUM, thick_in=2.0)
+    # Detail 1 (upper) — Full Parapet Assembly & Horizontal Steel Support Plate
+    tb1.wall_poly("d1-ext-fascia", _px_rect(ox, oy, sc, 921, 2, 928, 136), "24 Ga. Aluminum Fascia / Waterproof Plywood", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb1.wall_poly("d1-fiberglass", _px_rect(ox, oy, sc, 940, 12, 968, 118), "Fiberglass Blanket Insulation", mat=MAT_INSUL, thick_in=8.0)
+    tb1.wall_poly("d1-conc-parapet", _px_rect(ox, oy, sc, 968, 2, 978, 118), "Structural Concrete Parapet Wall", mat=MAT_CONC, thick_in=8.0)
+    tb1.wall_poly("d1-rigid-insul", _px_rect(ox, oy, sc, 978, 12, 1000, 74), "Rigid Parapet Insulation", mat=MAT_INSUL, thick_in=6.0)
+    tb1.add("d1-fiber-cant", "roof_profile", _px_poly(ox, oy, sc, [(1000, 48), (1025, 73)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-SECT-ROOF", notes="45° Fiber Cant Strip")
+    tb1.wall_poly("d1-ltwt-conc", _px_rect(ox, oy, sc, 1000, 74, 1064, 85), "3\" Lightweight Concrete Roof Fill", mat=MAT_CONC, thick_in=3.0)
+    tb1.wall_poly("d1-metal-deck", _px_rect(ox, oy, sc, 1000, 85, 1064, 96), "1-1/2\" Metal Roof Deck", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb1.wall_poly("d1-steel-plate", _px_rect(ox, oy, sc, 940, 119, 1001, 126), "Horizontal Steel Support Plate / Angle", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb1.wall_poly("d1-wood-block", _px_rect(ox, oy, sc, 940, 126, 972, 138), "Continuous Wood Blocking", mat=MAT_WOOD_STRUCT, thick_in=3.5)
+    tb1.add("d1-soffit", "millwork_outline", _px_poly(ox, oy, sc, [(932, 140), (1000, 140), (1024, 158)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Sloped Lath & Plaster Soffit")
     det_items.extend(tb1.items)
 
-    # 2/A7 Parapet Wall Section (inside [858, 308, 1068, 698])
+    # 2/A7 Parapet Detail & HERO Wide-Flange Steel I-Beam (inside [864, 310, 1068, 698])
     ox, oy, sc = 970.0, 440.0, 40.5
     tb2 = TraceBuilder("a7d2", "2/A7")
-    tb2.wall_poly("brick-para", _px_rect(ox, oy, sc, 944, 344, 996, 486), "2/A7 Brick Parapet & 24 Ga. Copper Coping", mat=MAT_BRICK, thick_in=12.0)
-    tb2.wall_poly("deck-tie", _px_rect(ox, oy, sc, 964, 488, 1030, 686), "2/A7 Typical Fascia & Wall Assembly", mat=MAT_STEEL, thick_in=8.0)
+    # Detail 3 (lower) — HERO Wide-Flange Steel I-Beam (WF)
+    _i3_cx, _i3_top = _px(ox, oy, sc, 1024.0, 508.0)
+    _, _i3_bot = _px(ox, oy, sc, 1024.0, 614.0)
+    tb2.add("d3-hero-i-beam-wf", "structural_member", i_beam_poly(_i3_cx, _i3_bot, _i3_top, 48.0 / sc, 5.0 / sc, 5.0 / sc), closed=True, thickness_in=1.5, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Detail 3 Hero Wide-Flange Steel I-Beam (WF) Fascia Beam")
+    tb2.wall_poly("d3-coping", _px_rect(ox, oy, sc, 991, 430, 1048, 436), "24 Ga. G.I. Coping Cap", mat=MAT_STEEL, kind="structural_member", thick_in=1.5)
+    tb2.wall_poly("d3-plywood-fascia", _px_rect(ox, oy, sc, 963, 430, 982, 682), "3/4\" Waterproof Plywood Fascia", mat=MAT_WOOD_STRUCT, thick_in=5.5)
+    tb2.wall_poly("d3-alum-flash", _px_rect(ox, oy, sc, 992, 434, 999, 626), "24 Ga. Aluminum Flashing", mat=MAT_STEEL, kind="structural_member", thick_in=1.0)
+    tb2.wall_poly("d3-fiberglass", _px_rect(ox, oy, sc, 1000, 513, 1021, 609), "Fiberglass Blanket Insulation in WF Web", mat=MAT_INSUL, thick_in=6.0)
+    tb2.add("d3-cant", "roof_profile", _px_poly(ox, oy, sc, [(1048, 512), (1065, 532)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-SECT-ROOF", notes="Sloped Roof Cant Strip")
+    tb2.wall_poly("d3-roof-deck", _px_rect(ox, oy, sc, 1026, 566, 1065, 580), "Metal Roof Deck & Slab", mat=MAT_STEEL, kind="structural_member", thick_in=4.0)
+    tb2.wall_poly("d3-window-head", _px_rect(ox, oy, sc, 996, 624, 1065, 674), "Lower Window Head & Plaster Soffit", mat=MAT_GYPSUM, thick_in=6.0)
+    # Detail 2 (upper) — Brick & Concrete Parapet Wall
+    tb2.wall_poly("d2-brick-veneer", _px_rect(ox, oy, sc, 954, 314, 978, 382), "2/A7 Exterior Brick Veneer", mat=MAT_BRICK, thick_in=5.0)
+    tb2.wall_poly("d2-conc-parapet", _px_rect(ox, oy, sc, 988, 314, 1045, 382), "2/A7 Concrete Parapet Wall", mat=MAT_CONC, thick_in=12.0)
+    tb2.wall_poly("d2-counterflash", _px_rect(ox, oy, sc, 1044, 314, 1049, 382), "Copper Counterflashing", mat=MAT_STEEL, kind="structural_member", thick_in=1.0)
     det_items.extend(tb2.items)
 
-    # 13/A7 Window Washer Anchor Parapet (inside [50, 348, 214, 488])
+    # 13/A7 Window Washer Anchor Parapet & Det 'A' Steel Channel (inside [50, 348, 244, 515])
     ox, oy, sc = 180.0, 396.0, 40.5
     tb13 = TraceBuilder("a7d13", "13/A7")
-    tb13.wall_poly("washer-para", _px_rect(ox, oy, sc, 162, 354, 198, 418), "North Parapet with Cast Aluminum Window Washer Eye Bolt", mat=MAT_BRICK, thick_in=12.0)
-    tb13.wall_poly("washer-deck", _px_rect(ox, oy, sc, 74, 384, 162, 404), "Parapet Coping & Flashing Deck", mat=MAT_STEEL, thick_in=6.0)
+    tb13.wall_poly("washer-para", _px_rect(ox, oy, sc, 102, 352, 118, 394), "Concrete Parapet Wall", mat=MAT_CONC, thick_in=5.0)
+    tb13.wall_poly("washer-fill", _px_poly(ox, oy, sc, [(118, 370), (240, 394), (240, 398), (118, 382)]), "Sloped Lightweight Roof Fill", mat=MAT_CONC, thick_in=3.0)
+    tb13.wall_poly("washer-boardwalk", _px_rect(ox, oy, sc, 130, 366, 208, 371), "Horizontal Wood Boardwalk", mat=MAT_WOOD_STRUCT, thick_in=1.5)
+    tb13.wall_poly("washer-anchor-post", _px_rect(ox, oy, sc, 214, 354, 222, 398), "Steel Window-Washer Anchor Post", mat=MAT_STEEL, kind="structural_member", thick_in=2.5)
+    tb13.wall_poly("deta-steel-chan", _px_rect(ox, oy, sc, 96, 434, 118, 444), "Detail 'A' Steel Anchor Channel", mat=MAT_STEEL, kind="structural_member", thick_in=3.0)
     det_items.extend(tb13.items)
 
-    # COPPER_EAVE/A7 Sloped Copper Eave (inside [50, 502, 214, 698])
+    # COPPER_EAVE/A7 Sloped Copper Eave & Steel Flange (inside [50, 518, 244, 698])
     ox, oy, sc = 108.0, 580.0, 40.5
     tbe = TraceBuilder("a7deave", "COPPER_EAVE/A7")
-    tbe.wall_poly("eave-fascia", _px_rect(ox, oy, sc, 68, 578, 108, 658), "Sloped 16 oz Standing-Seam Copper Eave Edge", mat=MAT_STEEL, thick_in=7.0)
-    tbe.add("eave-slope", "roof_profile", _pts_r([_px(ox, oy, sc, 102, 578), _px(ox, oy, sc, 204, 526)]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-SECT-ROOF", notes="Wood Nailers & Zonolite Roof Slope")
+    tbe.wall_poly("eave-wood-frame", _px_rect(ox, oy, sc, 120, 580, 132, 686), "Vertical Wood / Eave Framing", mat=MAT_WOOD_STRUCT, thick_in=3.5)
+    tbe.wall_poly("eave-steel-plate", _px_rect(ox, oy, sc, 130, 612, 134, 682), "Vertical Steel Flange Plate", mat=MAT_STEEL, kind="structural_member", thick_in=1.2)
+    tbe.wall_poly("eave-slope-deck", _px_poly(ox, oy, sc, [(120, 582), (208, 548), (212, 566), (132, 598)]), "Standing-Seam 16 oz Copper, Wood Deck & 2\" Conc.", mat=MAT_CONC, thick_in=5.0)
+    tbe.wall_poly("eave-cant-fill", _px_poly(ox, oy, sc, [(80, 656), (96, 656), (120, 632), (120, 686), (80, 686)]), "45° Cant & Lightweight Roof Fill", mat=MAT_CONC, thick_in=6.0)
+    tbe.wall_poly("eave-ceiling-frame", _px_rect(ox, oy, sc, 132, 656, 210, 662), "Horizontal Ceiling Framing", mat=MAT_WOOD_STRUCT, thick_in=1.8)
+    tbe.wall_poly("eave-beam-flange", _px_rect(ox, oy, sc, 192, 690, 210, 696), "Bottom Steel Beam Top Flange", mat=MAT_STEEL, kind="structural_member", thick_in=1.8)
     det_items.extend(tbe.items)
+
+    # 14/A7 Boardwalk Section (inside [730, 265, 860, 340])
+    ox, oy, sc = 840.0, 312.0, 81.0
+    tb14 = TraceBuilder("a7d14", "14/A7")
+    tb14.wall_poly("boardwalk-plank", _px_rect(ox, oy, sc, 826, 305, 858, 310), "Wood Boardwalk Plank", mat=MAT_WOOD_STRUCT, thick_in=1.5)
+    tb14.wall_poly("built-up-roofing", _px_rect(ox, oy, sc, 814, 312, 858, 314), "Built-Up Roofing Membrane", mat=MAT_STEEL, kind="structural_member", thick_in=0.6)
+    det_items.extend(tb14.items)
+
+    # MISC_ROOF/A7 Access Ladder & Steel Mullion Post (inside [250, 610, 845, 698])
+    ox, oy, sc = 760.0, 674.0, 40.5
+    tbm = TraceBuilder("a7dmisc", "MISC_ROOF/A7")
+    tbm.wall_poly("ladder-parapet", _px_rect(ox, oy, sc, 345, 645, 358, 694), "Access Ladder Concrete Parapet", mat=MAT_CONC, thick_in=4.0)
+    tbm.wall_poly("ladder-slab", _px_rect(ox, oy, sc, 358, 661, 424, 670), "Roof Slab at Access Ladder", mat=MAT_CONC, thick_in=2.5)
+    tbm.add("ladder-return-rail", "structural_member", _px_poly(ox, oy, sc, [(341, 648), (341, 616), (346, 612), (356, 612), (361, 616), (361, 646)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Steel Access Ladder Return Rail")
+    tbm.wall_poly("mullion-steel-post", _px_rect(ox, oy, sc, 755, 632, 765, 674), "Steel Structural Mullion Post", mat=MAT_STEEL, kind="structural_member", thick_in=3.0)
+    tbm.wall_poly("mullion-baseplate", _px_rect(ox, oy, sc, 752, 672, 768, 676), "Steel Mullion Baseplate", mat=MAT_STEEL, kind="structural_member", thick_in=1.2)
+    tbm.wall_poly("mullion-coping", _px_rect(ox, oy, sc, 768, 662, 840, 694), "Concrete Parapet Coping", mat=MAT_CONC, thick_in=9.0)
+    det_items.extend(tbm.items)
 
     record["primitives"] = plan_prims + det_items
 

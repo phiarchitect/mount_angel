@@ -45,16 +45,27 @@
   <circle cx="340.0" cy="220.0" r="5" fill="#f59e0b" />
   <line x1="326.0" y1="220.0" x2="354.0" y2="220.0" stroke="#f59e0b" stroke-width="2" />
   <line x1="340.0" y1="206.0" x2="340.0" y2="234.0" stroke="#f59e0b" stroke-width="2" />
-  <g id="layer-concrete_board_formed">
-    <polygon id="a7d8-001-sill-curb" points="268.1,288.0 384.1,288.0 384.1,180.0 268.1,180.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+  <g id="layer-steel_a36">
+    <polygon id="a7d8-001-steel-angle-l3x3" points="160.0,68.0 179.9,56.1 203.9,92.0 194.0,98.0 176.1,70.0 166.0,76.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d8-002-sill-steel-flange" points="356.0,272.0 388.0,272.0 388.0,256.0 356.0,256.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
   </g>
   <g id="layer-glass_architectural">
-    <polyline id="a7d8-002-sill-glz" points="136.0,48.0 304.0,200.1" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.75" stroke-opacity="0.92" />
+    <polyline id="a7d8-003-sill-glz" points="156.0,80.0 307.9,187.9" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.75" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-concrete_board_formed">
+    <polygon id="a7d8-004-sill-curb-fill" points="307.9,248.0 388.0,248.0 388.0,187.9 307.9,187.9" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-clt_plywood_laminated">
+    <polyline id="a7d8-005-sill-soffit" points="144.0,100.0 324.0,312.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
   </g>
   <g id="material-legend">
-    <rect x="48.0" y="418" width="12" height="12" fill="#3b82f6" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.5" rx="2" />
-    <text x="64.0" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Concrete</text>
-    <rect x="130.0" y="418" width="12" height="12" fill="#38bdf8" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.5" rx="2" />
-    <text x="146.0" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Glass</text>
+    <rect x="48.0" y="418" width="12" height="12" fill="#fb7185" fill-opacity="0.55" stroke="#be123c" stroke-width="1.5" rx="2" />
+    <text x="64.0" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Steel/Metal</text>
+    <rect x="149.5" y="418" width="12" height="12" fill="#38bdf8" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.5" rx="2" />
+    <text x="165.5" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Glass</text>
+    <rect x="212.0" y="418" width="12" height="12" fill="#3b82f6" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.5" rx="2" />
+    <text x="228.0" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Concrete</text>
+    <rect x="294.0" y="418" width="12" height="12" fill="#facc15" fill-opacity="0.55" stroke="#a16207" stroke-width="1.5" rx="2" />
+    <text x="310.0" y="428" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Wood/Plywood</text>
   </g>
 </svg>

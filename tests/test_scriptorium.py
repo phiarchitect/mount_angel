@@ -748,3 +748,31 @@ def test_self_evaluation_report_and_quality_gates() -> None:
     assert summary["core_extreme_hallucinations"] == 0
     assert summary["severe_bbox_collision_count"] == 0
     assert summary["overhang_detail_count"] == 0
+
+
+def test_steel_section_cad_helpers() -> None:
+    """Reusable steel cross-section polygon helpers produce exact vertex counts & bounds."""
+    from phiarchitect.mountangel.scriptorium.cad import (
+        channel_poly,
+        i_beam_poly,
+        rot_rect_poly,
+        t_beam_poly,
+    )
+
+    wf = i_beam_poly(0.0, 0.0, 2.0, 1.0, 0.2, 0.15)
+    assert len(wf) == 12
+    assert min(p[0] for p in wf) == -0.5 and max(p[0] for p in wf) == 0.5
+    assert min(p[1] for p in wf) == 0.0 and max(p[1] for p in wf) == 2.0
+
+    tb = t_beam_poly(1.0, 0.0, 1.0, 0.8, 0.15, 0.1)
+    assert len(tb) == 8
+    assert min(p[0] for p in tb) == 0.6 and max(p[0] for p in tb) == 1.4
+
+    ch_r = channel_poly(0.0, 0.0, 1.0, 0.5, 0.1, 0.08, open_right=True)
+    ch_l = channel_poly(0.0, 0.0, 1.0, 0.5, 0.1, 0.08, open_right=False)
+    assert len(ch_r) == 8 and len(ch_l) == 8
+    assert max(p[0] for p in ch_r) == 0.5 and min(p[0] for p in ch_l) == -0.5
+
+    rr = rot_rect_poly(0.0, 0.0, 2.0, 1.0, 45.0)
+    assert len(rr) == 4
+    assert abs(sum(p[0] for p in rr)) < 1e-3 and abs(sum(p[1] for p in rr)) < 1e-3

@@ -1920,9 +1920,50 @@ def build_07_a7(record: dict[str, Any]) -> None:
         q1 = polar_pt(G.WP3A, G.R_SCOOP_CURB_TOE, ang)
         tb.add(f"scoop-mullion-{m_i+1:02d}", "curtain_glazing", _pts_r([q0, q1]), fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes="Daylight Scoop Skylight Glazing Mullion")
 
-    # 14 Conical Dome Skylights (scan-verified); 7 unprinted placeholder exhaust circles removed pending architect redline
+    # 14 Conical Dome Skylights (scan-verified)
     for s_i, (cx, cy) in enumerate(SCAN_CONICAL_SKYLIGHTS_FT, start=1):
         tb.add(f"skylight-{s_i:02d}", "window_opening", circle_poly(cx, cy, 2.0, n=16), closed=True, thickness_in=4.0, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-GLAZ", notes=f"Conical Dome Skylight #{s_i}")
+
+    # Convert printed scan-pixel positions directly into PLAN/A7 world feet (preserving user-calibrated WP origin)
+    _ox, _oy = 619.27, 418.18
+    _sx, _sy = 3.3756, 3.3713
+    _rad = math.radians(-0.0043)
+    _cr, _sr = math.cos(_rad), math.sin(_rad)
+
+    def _a7_px_to_ft(px: float, py: float) -> tuple[float, float]:
+        rx = (px - _ox) / _sx
+        ry = (_oy - py) / _sy
+        return (rx * _cr - ry * _sr, rx * _sr + ry * _cr)
+
+    # 5 Real printed EXHAUST FAN curbs read directly from 07-a7 scan
+    for ef_i, (epx, epy, enote) in enumerate([
+        (438.0, 260.0, "Exhaust Fan Curb EF-1 (Bay 1)"),
+        (587.0, 166.0, "Exhaust Fan Curb EF-2 (Bay 3 near WP6)"),
+        (754.0, 166.0, "Exhaust Fan Curb EF-3 (Bay 4 near WP8)"),
+        (399.0, 464.0, "Exhaust Fan Curb EF-4 (West Lobby)"),
+        (674.0, 434.0, "Exhaust Fan Curb EF-5 (North of Vault Penthouse)"),
+    ], start=1):
+        fx, fy = _a7_px_to_ft(epx, epy)
+        tb.add(f"exhaust-fan-{ef_i}", "structural_member", circle_poly(fx, fy, 1.35, n=14), closed=True, thickness_in=3.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-MECH", notes=enote)
+
+    # Printed Detail Section-Cut Lollipop Callouts on PLAN/A7
+    for c_slug, c_label, p0_px, p1_px, c_note in [
+        ("cut-1", "1/A7", (460, 165), (498, 212), "Lollipop callout 1/A7 — North Parapet Bay 2"),
+        ("cut-1a-e", "1A/A7", (748, 316), (768, 336), "Lollipop callout 1A/A7 — SE Diagonal Wall"),
+        ("cut-1a-w", "1A/A7", (432, 392), (432, 412), "Lollipop callout 1A/A7 — West Wing Diagonal"),
+        ("cut-2-e", "2/A7", (886, 208), (906, 226), "Lollipop callout 2/A7 — SE Diagonal Parapet"),
+        ("cut-2-s", "2/A7", (736, 616), (736, 636), "Lollipop callout 2/A7 — South Auditorium Parapet"),
+        ("cut-3-s", "3/A7", (664, 580), (664, 600), "Lollipop callout 3/A7 — South Wing Parapet"),
+        ("cut-8", "8/A7", (648, 272), (648, 288), "Lollipop callout 8/A7 — Outer Scoop Sill"),
+        ("cut-9", "9/A7", (646, 298), (646, 312), "Lollipop callout 9/A7 — Scoop Head/Ridge"),
+        ("cut-10", "10/A7", (634, 324), (646, 328), "Lollipop callout 10/A7 — Skylight Mullion"),
+        ("cut-11", "11/A7", (368, 462), (368, 478), "Lollipop callout 11/A7 — Conical Skylight Curb"),
+        ("cut-12", "12/A7", (408, 206), (420, 224), "Lollipop callout 12/A7 — Overflow Scupper @ WP5"),
+        ("cut-13", "13/A7", (518, 174), (532, 190), "Lollipop callout 13/A7 — Boardwalk / Washer Anchor"),
+        ("cut-14", "14/A7", (706, 140), (706, 156), "Lollipop callout 14/A7 — Bay 3 Boardwalk"),
+        ("cut-dd", "D-D", (522, 356), (522, 376), "Lollipop callout D-D — West Copper Scoop Eave"),
+    ]:
+        tb.add(c_slug, "section_cut", _pts_r([_a7_px_to_ft(*p0_px), _a7_px_to_ft(*p1_px)]), ingetrazo_layer="L-ANNO-SEC", notes=c_note, label=c_label)
 
     # Roof drainage valleys to scuppers & South Mechanical Vault penthouse parapet
     for ray_k, wp_out in (("b", G.WP5), ("c", G.WP6), ("d", G.WP8)):

@@ -66,7 +66,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2636
+- **Constructive Vector Primitives:** 2706
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -133,7 +133,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/07-a7_proof.png
       :alt: Sheet 07-a7 — ROOF PLAN & DETAILS (12 viewports, 6 facts)
 
-      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **90 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
+      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **160 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
 
    .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
       :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)

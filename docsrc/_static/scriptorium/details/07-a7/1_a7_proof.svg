@@ -65,16 +65,46 @@
   <circle cx="336.0" cy="216.0" r="5" fill="#f59e0b" />
   <line x1="322.0" y1="216.0" x2="350.0" y2="216.0" stroke="#f59e0b" stroke-width="2" />
   <line x1="336.0" y1="202.0" x2="336.0" y2="230.0" stroke="#f59e0b" stroke-width="2" />
-  <g id="layer-brick_fired_clay">
-    <polygon id="a7d1-001-brick-para" points="292.0,456.0 384.0,456.0 384.0,44.0 292.0,44.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.50" stroke-opacity="0.92" />
-  </g>
   <g id="layer-steel_a36">
-    <polygon id="a7d1-002-deck-tie" points="148.0,212.0 292.0,212.0 292.0,160.0 148.0,160.0" fill="#fb7185" fill-opacity="0.28" stroke="#be123c" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="a7d1-001-d1a-i-beam-wf" points="392.0,560.0 424.0,560.0 424.0,554.0 411.0,554.0 411.0,486.0 424.0,486.0 424.0,480.0 392.0,480.0 392.0,486.0 405.0,486.0 405.0,554.0 392.0,554.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-003-d1a-roof-deck" points="392.0,480.0 488.0,480.0 488.0,470.0 392.0,470.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-005-d1a-coping" points="368.0,408.0 428.0,408.0 428.0,396.0 368.0,396.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-007-d1-ext-fascia" points="250.0,308.0 264.0,308.0 264.0,40.0 250.0,40.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-013-d1-metal-deck" points="408.0,228.0 536.0,228.0 536.0,206.0 408.0,206.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-014-d1-steel-plate" points="288.0,288.0 410.0,288.0 410.0,274.0 288.0,274.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-brick_fired_clay">
+    <polygon id="a7d1-002-d1a-brick" points="372.0,560.0 392.0,560.0 392.0,404.0 372.0,404.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.50" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-timber_douglas_fir">
+    <polyline id="a7d1-004-d1a-cant" points="424.0,446.0 444.0,470.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.75" stroke-opacity="0.92" />
+    <polyline id="a7d1-011-d1-fiber-cant" points="408.0,132.0 458.0,182.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a7d1-015-d1-wood-block" points="288.0,312.0 352.0,312.0 352.0,288.0 288.0,288.0" fill="#d97706" fill-opacity="0.28" stroke="#78350f" stroke-width="2.50" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-clt_plywood_laminated">
+    <polygon id="a7d1-006-d1a-soffit" points="424.0,504.0 488.0,504.0 488.0,484.0 424.0,484.0" fill="#facc15" fill-opacity="0.28" stroke="#a16207" stroke-width="2.50" stroke-opacity="0.92" />
+    <polyline id="a7d1-016-d1-soffit" points="272.0,316.0 408.0,316.0 456.0,352.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-insulation_xps_rigid">
+    <polygon id="a7d1-008-d1-fiberglass" points="288.0,272.0 344.0,272.0 344.0,60.0 288.0,60.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="a7d1-010-d1-rigid-insul" points="364.0,184.0 408.0,184.0 408.0,60.0 364.0,60.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.50" stroke-opacity="0.92" />
+  </g>
+  <g id="layer-concrete_board_formed">
+    <polygon id="a7d1-009-d1-conc-parapet" points="344.0,272.0 364.0,272.0 364.0,40.0 344.0,40.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
+    <polygon id="a7d1-012-d1-ltwt-conc" points="408.0,206.0 536.0,206.0 536.0,184.0 408.0,184.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.50" stroke-opacity="0.92" />
   </g>
   <g id="material-legend">
-    <rect x="48.0" y="674" width="12" height="12" fill="#f59e0b" fill-opacity="0.55" stroke="#b45309" stroke-width="1.5" rx="2" />
-    <text x="64.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Brick</text>
-    <rect x="110.5" y="674" width="12" height="12" fill="#fb7185" fill-opacity="0.55" stroke="#be123c" stroke-width="1.5" rx="2" />
-    <text x="126.5" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Steel/Metal</text>
+    <rect x="48.0" y="674" width="12" height="12" fill="#fb7185" fill-opacity="0.55" stroke="#be123c" stroke-width="1.5" rx="2" />
+    <text x="64.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Steel/Metal</text>
+    <rect x="149.5" y="674" width="12" height="12" fill="#f59e0b" fill-opacity="0.55" stroke="#b45309" stroke-width="1.5" rx="2" />
+    <text x="165.5" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Brick</text>
+    <rect x="212.0" y="674" width="12" height="12" fill="#d97706" fill-opacity="0.55" stroke="#78350f" stroke-width="1.5" rx="2" />
+    <text x="228.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Timber</text>
+    <rect x="281.0" y="674" width="12" height="12" fill="#facc15" fill-opacity="0.55" stroke="#a16207" stroke-width="1.5" rx="2" />
+    <text x="297.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Wood/Plywood</text>
+    <rect x="389.0" y="674" width="12" height="12" fill="#e879f9" fill-opacity="0.55" stroke="#c026d3" stroke-width="1.5" rx="2" />
+    <text x="405.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Insulation</text>
+    <rect x="484.0" y="674" width="12" height="12" fill="#3b82f6" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.5" rx="2" />
+    <text x="500.0" y="684" fill="#0f172a" font-family="sans-serif" font-size="10" font-weight="600">Concrete</text>
   </g>
 </svg>
