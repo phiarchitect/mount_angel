@@ -66,7 +66,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2888
+- **Constructive Vector Primitives:** 2916
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -310,7 +310,7 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    .. figure:: /_static/scriptorium/proofs/37-s6_proof.png
       :alt: Sheet 37-s6 — FOUNDATION DETAILS (8 viewports, 5 facts)
 
-      ``37-s6`` — FOUNDATION DETAILS · **8 viewports** (0 calibrated) · **8 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/37-s6>`
+      ``37-s6`` — FOUNDATION DETAILS · **8 viewports** (0 calibrated) · **10 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/37-s6>`
 
    .. figure:: /_static/scriptorium/proofs/38-s7_proof.png
       :alt: Sheet 38-s7 — LEVEL TWO FRAMING DETAILS (9 viewports, 5 facts)
@@ -339,14 +339,14 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    .. figure:: /_static/scriptorium/proofs/42-s11_proof.png
       :alt: Sheet 42-s11 — WALL ELEVATIONS - I (4 viewports, 5 facts)
 
-      ``42-s11`` — WALL ELEVATIONS - I · **4 viewports** (1 calibrated) · **9 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/42-s11>`
+      ``42-s11`` — WALL ELEVATIONS - I · **4 viewports** (1 calibrated) · **27 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/42-s11>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/43-s12_proof.png
       :alt: Sheet 43-s12 — WALL ELEVATIONS - II (10 viewports, 5 facts)
 
-      ``43-s12`` — WALL ELEVATIONS - II · **10 viewports** (8 calibrated) · **72 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/43-s12>`
+      ``43-s12`` — WALL ELEVATIONS - II · **10 viewports** (8 calibrated) · **64 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/43-s12>`
 
    .. figure:: /_static/scriptorium/proofs/44-s13_proof.png
       :alt: Sheet 44-s13 — STAIR DETAILS (5 viewports, 5 facts)
@@ -381,4 +381,4 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    :alt: Sheet 49-s18 — SITE STRUCTURES (12 viewports, 9 facts)
    :align: center
 
-   ``49-s18`` — SITE STRUCTURES · **12 viewports** (9 calibrated) · **22 vectors** · **9 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/49-s18>`
+   ``49-s18`` — SITE STRUCTURES · **12 viewports** (9 calibrated) · **38 vectors** · **9 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/49-s18>`

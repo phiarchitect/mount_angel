@@ -34338,8 +34338,8 @@
       ],
       "quad_corners_m": [
         [
-          -11.43849,
-          21.70667,
+          -11.59484,
+          21.99858,
           3.62449
         ],
         [
@@ -34353,21 +34353,21 @@
           5.91989
         ],
         [
-          -11.43849,
-          21.70667,
+          -11.59484,
+          21.99858,
           5.91989
         ]
       ],
       "center_m": [
-        -11.8791,
-        22.52931,
+        -11.95728,
+        22.67527,
         4.77219
       ],
-      "span_m": 2.9585,
+      "span_m": 2.7615,
       "camera": {
         "target": [
-          -11.8791,
-          22.52931,
+          -11.95728,
+          22.67527,
           4.77219
         ],
         "eye_offset_m": [
@@ -42599,12 +42599,12 @@
         [
           -40.2336,
           34.34619,
-          -13.87929
+          -10.43214
         ],
         [
           -40.2336,
           -24.90549,
-          -13.87929
+          -10.43214
         ],
         [
           -40.2336,
@@ -42620,17 +42620,17 @@
       "center_m": [
         -40.2336,
         4.72035,
-        -2.72143
+        -0.99786
       ],
-      "span_m": 63.3147,
+      "span_m": 62.1835,
       "camera": {
         "target": [
           -40.2336,
           4.72035,
-          -2.72143
+          -0.99786
         ],
         "eye_offset_m": [
-          -85.4748,
+          -83.9477,
           0.0,
           0.6
         ]
@@ -44317,7 +44317,7 @@
             [
               -40.2336,
               28.0416,
-              -10.668
+              -10.2108
             ],
             [
               -40.2336,
@@ -44410,29 +44410,29 @@
         [
           21.89295,
           -21.1836,
-          6.75821
+          6.21393
         ],
         [
           -46.51692,
           -21.1836,
-          6.75821
+          6.21393
         ]
       ],
       "center_m": [
         -12.31198,
         -21.1836,
-        2.58535
+        2.31322
       ],
-      "span_m": 68.9171,
+      "span_m": 68.8533,
       "camera": {
         "target": [
           -12.31198,
           -21.1836,
-          2.58535
+          2.31322
         ],
         "eye_offset_m": [
           0.0,
-          -93.0381,
+          -92.952,
           0.6
         ]
       },
@@ -44567,7 +44567,7 @@
             [
               -39.4463,
               -21.1836,
-              6.7056
+              5.9436
             ]
           ],
           "fabrica_material_id": null,
@@ -44590,7 +44590,7 @@
             [
               19.0247,
               -21.1836,
-              6.7056
+              5.9436
             ]
           ],
           "fabrica_material_id": null,
@@ -63613,136 +63613,146 @@
       "placement_note": "Periodical Lounge Corner Detail 30/A21",
       "primitives": [
         {
-          "id": "V-A21-30-SOFFIT",
-          "kind": "assembly_zone",
-          "closed": true,
-          "points_m": [
-            [
-              15.70473,
-              11.14489,
-              2.41959
-            ],
-            [
-              15.8703,
-              11.14489,
-              2.41959
-            ],
-            [
-              15.8703,
-              11.14489,
-              2.46473
-            ],
-            [
-              15.70473,
-              11.14489,
-              2.46473
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "4_Envelope_Shell",
-          "notes": "Lounge corner concrete/plaster return"
-        },
-        {
           "id": "V-A21-30-ALUM",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
-              15.8703,
+              15.9757,
               11.14489,
-              2.40454
+              2.41219
             ],
             [
-              15.93805,
+              16.02843,
               11.14489,
-              2.40454
+              2.41219
             ],
             [
-              15.93805,
+              16.02843,
               11.14489,
-              2.47226
+              2.46461
             ],
             [
-              15.8703,
+              15.9757,
               11.14489,
-              2.47226
+              2.46461
             ]
           ],
           "fabrica_material_id": "steel_a36",
           "stroke": "#be123c",
           "fill": "#fb7185",
           "label": "Steel/Metal",
-          "ingetrazo_layer": "4_Envelope_Shell",
-          "notes": "90 deg corner aluminum tube mullion"
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Square corner aluminum/steel tube"
         },
         {
-          "id": "V-A21-30-WOOD",
-          "kind": "assembly_zone",
+          "id": "V-A21-30-SOFFIT",
+          "kind": "curtain_glazing",
           "closed": true,
           "points_m": [
             [
-              15.93052,
+              15.7349,
               11.14489,
-              2.35937
+              2.41219
             ],
             [
-              16.05845,
+              15.9757,
               11.14489,
-              2.35937
+              2.41219
             ],
             [
-              16.05845,
+              15.9757,
               11.14489,
-              2.42712
+              2.46461
             ],
             [
-              15.93052,
+              15.7349,
               11.14489,
-              2.42712
-            ]
-          ],
-          "fabrica_material_id": "timber_douglas_fir",
-          "stroke": "#78350f",
-          "fill": "#d97706",
-          "label": "Timber",
-          "ingetrazo_layer": "4_Envelope_Shell",
-          "notes": "Wood sun-screen corner return"
-        },
-        {
-          "id": "V-A21-30-GLASS",
-          "kind": "assembly_zone",
-          "closed": true,
-          "points_m": [
-            [
-              15.89288,
-              11.14489,
-              2.23897
-            ],
-            [
-              15.90794,
-              11.14489,
-              2.23897
-            ],
-            [
-              15.90794,
-              11.14489,
-              2.40454
-            ],
-            [
-              15.89288,
-              11.14489,
-              2.40454
+              2.46461
             ]
           ],
           "fabrica_material_id": "glass_architectural",
           "stroke": "#0284c7",
           "fill": "#38bdf8",
           "label": "Glass",
-          "ingetrazo_layer": "4_Envelope_Shell",
-          "notes": "Lounge corner glass"
+          "ingetrazo_layer": "L-SECT-GLAZ",
+          "notes": "Horizontal left glass & transom"
+        },
+        {
+          "id": "V-A21-30-GLASS",
+          "kind": "curtain_glazing",
+          "closed": true,
+          "points_m": [
+            [
+              15.97935,
+              11.14489,
+              2.22382
+            ],
+            [
+              16.02843,
+              11.14489,
+              2.22382
+            ],
+            [
+              16.02843,
+              11.14489,
+              2.41219
+            ],
+            [
+              15.97935,
+              11.14489,
+              2.41219
+            ]
+          ],
+          "fabrica_material_id": "glass_architectural",
+          "stroke": "#0284c7",
+          "fill": "#38bdf8",
+          "label": "Glass",
+          "ingetrazo_layer": "L-SECT-GLAZ",
+          "notes": "Vertical bottom jamb & glazing"
+        },
+        {
+          "id": "V-A21-30-WOOD",
+          "kind": "millwork_outline",
+          "closed": true,
+          "points_m": [
+            [
+              15.7349,
+              11.14489,
+              2.53624
+            ],
+            [
+              16.10371,
+              11.14489,
+              2.53624
+            ],
+            [
+              16.10371,
+              11.14489,
+              2.22382
+            ],
+            [
+              16.02843,
+              11.14489,
+              2.22382
+            ],
+            [
+              16.02843,
+              11.14489,
+              2.46461
+            ],
+            [
+              15.7349,
+              11.14489,
+              2.46461
+            ]
+          ],
+          "fabrica_material_id": "timber_douglas_fir",
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "label": "Timber",
+          "ingetrazo_layer": "L-CASEWORK",
+          "notes": "Outer L-return wood/plaster frame"
         }
       ],
       "key": "21-a21:30/A21",
@@ -101971,29 +101981,29 @@
       "placement_note": "Typical Belled Drilled Caisson Detail C/S6 @ North Perimeter Line",
       "primitives": [
         {
-          "id": "s6c-001-caisson-shaft",
+          "id": "s6c-001-caisson-cap",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
-              -0.27432,
+              -0.16551,
               25.6032,
-              -9.99744
+              -8.32683
             ],
             [
-              0.27432,
+              0.2859,
               25.6032,
-              -9.99744
+              -8.32683
             ],
             [
-              0.27432,
+              0.2859,
               25.6032,
-              -8.32104
+              -7.63433
             ],
             [
-              -0.27432,
+              -0.16551,
               25.6032,
-              -8.32104
+              -7.63433
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -102001,32 +102011,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Drilled Concrete Caisson Shaft & Reinforcing Cage"
+          "notes": "Drilled Caisson Grade-Beam Cap"
         },
         {
-          "id": "s6c-002-caisson-bell",
+          "id": "s6c-002-caisson-shaft",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
-              -0.27432,
+              -0.16551,
               25.6032,
-              -9.99744
+              -9.89198
             ],
             [
-              0.27432,
+              0.25603,
               25.6032,
-              -9.99744
+              -9.89198
             ],
             [
-              0.67056,
+              0.25603,
               25.6032,
-              -10.45464
+              -8.32683
             ],
             [
-              -0.67056,
+              -0.16551,
               25.6032,
-              -10.45464
+              -8.32683
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -102034,7 +102044,90 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "30\u00b0 Belled Caisson Base"
+          "notes": "Straight Drilled Concrete Caisson Shaft"
+        },
+        {
+          "id": "s6c-003-caisson-spiral",
+          "kind": "column_round",
+          "closed": true,
+          "points_m": [
+            [
+              0.21336,
+              25.6032,
+              -8.9154
+            ],
+            [
+              0.1969,
+              25.6032,
+              -8.84255
+            ],
+            [
+              0.15027,
+              25.6032,
+              -8.78434
+            ],
+            [
+              0.08291,
+              25.6032,
+              -8.75203
+            ],
+            [
+              0.00853,
+              25.6032,
+              -8.75203
+            ],
+            [
+              -0.05883,
+              25.6032,
+              -8.78434
+            ],
+            [
+              -0.10546,
+              25.6032,
+              -8.84255
+            ],
+            [
+              -0.12192,
+              25.6032,
+              -8.9154
+            ],
+            [
+              -0.10546,
+              25.6032,
+              -8.98825
+            ],
+            [
+              -0.05883,
+              25.6032,
+              -9.04646
+            ],
+            [
+              0.00853,
+              25.6032,
+              -9.07877
+            ],
+            [
+              0.08291,
+              25.6032,
+              -9.07877
+            ],
+            [
+              0.15027,
+              25.6032,
+              -9.04646
+            ],
+            [
+              0.1969,
+              25.6032,
+              -8.98825
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-STR-COL",
+          "notes": "Caisson Spiral Rebar Core Plan Section"
         }
       ],
       "key": "37-s6:C/S6",
@@ -102332,29 +102425,29 @@
       "placement_note": "Cantilever Retaining Wall Section @ North L1 Foundation",
       "primitives": [
         {
-          "id": "s6ret-001-ret-stem",
-          "kind": "structural_wall",
+          "id": "s6ret-001-ret-head",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
               3.6576,
-              25.11552,
-              -8.6868
+              24.71136,
+              -4.90271
             ],
             [
               3.6576,
-              25.48128,
-              -8.6868
+              25.79522,
+              -4.90271
             ],
             [
               3.6576,
-              25.48128,
-              -3.9624
+              25.79522,
+              -4.59273
             ],
             [
               3.6576,
-              25.11552,
-              -3.9624
+              24.71136,
+              -4.59273
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -102362,32 +102455,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Cantilever Concrete Retaining Wall Stem (12\"-16\")"
+          "notes": "Retaining Wall Top Slab T-Head"
         },
         {
-          "id": "s6ret-002-ret-foot",
+          "id": "s6ret-002-ret-stem",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               3.6576,
-              24.2316,
-              -9.20496
+              25.02743,
+              -8.51886
             ],
             [
               3.6576,
-              26.15184,
-              -9.20496
+              25.34351,
+              -8.51886
             ],
             [
               3.6576,
-              26.15184,
-              -8.6868
+              25.34351,
+              -4.90271
             ],
             [
               3.6576,
-              24.2316,
-              -8.6868
+              25.02743,
+              -4.90271
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -102395,7 +102488,40 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Cantilever Retaining Wall Toe & Heel Footing"
+          "notes": "Cantilever Concrete Retaining Wall Stem"
+        },
+        {
+          "id": "s6ret-003-ret-foot",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              3.6576,
+              24.98232,
+              -9.24215
+            ],
+            [
+              3.6576,
+              25.52426,
+              -9.24215
+            ],
+            [
+              3.6576,
+              25.52426,
+              -8.51886
+            ],
+            [
+              3.6576,
+              24.98232,
+              -8.51886
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Retaining Wall Bottom Grade-Beam Footing"
         }
       ],
       "key": "37-s6:RET_WALL/S6",
@@ -106981,14 +107107,14 @@
           "closed": false,
           "points_m": [
             [
-              -29.00681,
+              -29.23267,
               -15.74801,
-              0.0
+              -0.36119
             ],
             [
-              55.11799,
+              53.67293,
               -15.74801,
-              0.0
+              -0.36119
             ]
           ],
           "fabrica_material_id": null,
@@ -107004,14 +107130,14 @@
           "closed": false,
           "points_m": [
             [
-              -29.00681,
+              -29.23267,
               -15.74801,
-              3.9624
+              3.61249
             ],
             [
-              55.11799,
+              53.67293,
               -15.74801,
-              3.9624
+              3.61249
             ]
           ],
           "fabrica_material_id": null,
@@ -107022,29 +107148,29 @@
           "notes": "TOP OF CONCRETE WALL"
         },
         {
-          "id": "s11-af-003-wall-a-south",
-          "kind": "structural_wall",
+          "id": "s11-af-003-wa-top",
+          "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
-              -27.78761,
+              -28.1488,
               -15.74801,
-              -2.7432
+              3.07056
             ],
             [
-              -7.21361,
+              -8.6416,
               -15.74801,
-              -2.7432
+              3.07056
             ],
             [
-              -7.21361,
+              -8.6416,
               -15.74801,
-              3.9624
+              3.79293
             ],
             [
-              -27.78761,
+              -28.1488,
               -15.74801,
-              3.9624
+              3.79293
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107052,32 +107178,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall A: South Wall & Main Entrance Elevation"
+          "notes": "Wall A Top Concrete Beam"
         },
         {
-          "id": "s11-af-004-wall-b-wlobby",
-          "kind": "structural_wall",
+          "id": "s11-af-004-wa-l3",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
-              -4.77521,
+              -28.1488,
               -15.74801,
-              -2.7432
+              -0.54193
             ],
             [
-              3.91159,
+              -8.6416,
               -15.74801,
-              -2.7432
+              -0.54193
             ],
             [
-              3.91159,
+              -8.6416,
               -15.74801,
-              3.9624
+              -0.18075
             ],
             [
-              -4.77521,
+              -28.1488,
               -15.74801,
-              3.9624
+              -0.18075
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107085,164 +107211,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall B: West Lobby Wall Elevation"
+          "notes": "Wall A L3 Slab"
         },
         {
-          "id": "s11-af-005-wall-c-elobby",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              7.72159,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              19.15159,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              19.15159,
-              -15.74801,
-              3.9624
-            ],
-            [
-              7.72159,
-              -15.74801,
-              3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall C: East Lobby Wall Elevation"
-        },
-        {
-          "id": "s11-af-006-wall-d-rare",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              22.19959,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              35.76319,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              35.76319,
-              -15.74801,
-              3.9624
-            ],
-            [
-              22.19959,
-              -15.74801,
-              3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall D: South Wall @ Rare Book Room Elevation"
-        },
-        {
-          "id": "s11-af-007-wall-e-entry",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              38.50639,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              42.92599,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              42.92599,
-              -15.74801,
-              3.9624
-            ],
-            [
-              38.50639,
-              -15.74801,
-              3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall E: East Entry Wall Elevation"
-        },
-        {
-          "id": "s11-af-008-wall-f-vault",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              47.34559,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              51.15559,
-              -15.74801,
-              -2.7432
-            ],
-            [
-              51.15559,
-              -15.74801,
-              3.9624
-            ],
-            [
-              47.34559,
-              -15.74801,
-              3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "Wall F: West Vault Wall Elevation"
-        },
-        {
-          "id": "s11-af-009-wall-a-ent-open",
+          "id": "s11-af-005-wa-glz",
           "kind": "window_opening",
           "closed": true,
           "points_m": [
             [
-              -27.17801,
+              -27.96836,
               -15.74801,
-              0.0
+              0.90312
             ],
             [
-              -18.03401,
+              -17.49208,
               -15.74801,
-              0.0
+              0.90312
             ],
             [
-              -18.03401,
+              -17.49208,
               -15.74801,
-              2.8956
+              2.88981
             ],
             [
-              -27.17801,
+              -27.96836,
               -15.74801,
-              2.8956
+              2.88981
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -107250,7 +107244,733 @@
           "fill": "#38bdf8",
           "label": "Glass",
           "ingetrazo_layer": "L-GLAZ-CURTAIN",
-          "notes": "South Main Entrance Canopy Opening"
+          "notes": "Wall A Entrance Glazing Opening"
+        },
+        {
+          "id": "s11-af-006-wa-grade",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              -28.1488,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -8.6416,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -8.6416,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              -28.1488,
+              -15.74801,
+              -0.54193
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall A Grade Beam"
+        },
+        {
+          "id": "s11-af-007-wa-pier-w",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -28.1488,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -27.60686,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -27.60686,
+              -15.74801,
+              3.79293
+            ],
+            [
+              -28.1488,
+              -15.74801,
+              3.79293
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall A West End Pier"
+        },
+        {
+          "id": "s11-af-008-wa-pier-e",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -9.00279,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -8.46116,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              -8.46116,
+              -15.74801,
+              3.79293
+            ],
+            [
+              -9.00279,
+              -15.74801,
+              3.79293
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall A East End Pier"
+        },
+        {
+          "id": "s11-af-009-wb-l",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              -4.66792,
+              -15.74801,
+              -1.44506
+            ],
+            [
+              -4.12599,
+              -15.74801,
+              -1.44506
+            ],
+            [
+              -4.12599,
+              -15.74801,
+              4.15442
+            ],
+            [
+              -4.66792,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall B Left Wall"
+        },
+        {
+          "id": "s11-af-010-wb-r",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              4.00181,
+              -15.74801,
+              -1.44506
+            ],
+            [
+              4.54375,
+              -15.74801,
+              -1.44506
+            ],
+            [
+              4.54375,
+              -15.74801,
+              4.15442
+            ],
+            [
+              4.00181,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall B Right Wall"
+        },
+        {
+          "id": "s11-af-011-wb-l3",
+          "kind": "structural_slab",
+          "closed": true,
+          "points_m": [
+            [
+              -4.66792,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              4.54375,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              4.54375,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              -4.66792,
+              -15.74801,
+              -0.18075
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall B L3 Slab"
+        },
+        {
+          "id": "s11-af-012-wc-l",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              8.15623,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              8.69817,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              8.69817,
+              -15.74801,
+              3.61249
+            ],
+            [
+              8.15623,
+              -15.74801,
+              3.61249
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall C Left Wall"
+        },
+        {
+          "id": "s11-af-013-wc-r",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              19.35489,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              19.89652,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              19.89652,
+              -15.74801,
+              4.15442
+            ],
+            [
+              19.35489,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall C Right Wall"
+        },
+        {
+          "id": "s11-af-014-wc-l3",
+          "kind": "structural_slab",
+          "closed": true,
+          "points_m": [
+            [
+              8.15623,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              19.71608,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              19.71608,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              8.15623,
+              -15.74801,
+              -0.18075
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall C L3 Slab"
+        },
+        {
+          "id": "s11-af-015-wc-door",
+          "kind": "window_opening",
+          "closed": true,
+          "points_m": [
+            [
+              13.93616,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              15.92284,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              15.92284,
+              -15.74801,
+              2.16743
+            ],
+            [
+              13.93616,
+              -15.74801,
+              2.16743
+            ]
+          ],
+          "fabrica_material_id": "timber_douglas_fir",
+          "stroke": "#78350f",
+          "fill": "#d97706",
+          "label": "Timber",
+          "ingetrazo_layer": "L-ARCH-DOOR",
+          "notes": "Wall C Door Opening"
+        },
+        {
+          "id": "s11-af-016-wd-l",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              23.8702,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              24.41213,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              24.41213,
+              -15.74801,
+              3.61249
+            ],
+            [
+              23.8702,
+              -15.74801,
+              3.61249
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall D Left Wall"
+        },
+        {
+          "id": "s11-af-017-wd-r",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              35.97198,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              36.51391,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              36.51391,
+              -15.74801,
+              4.15442
+            ],
+            [
+              35.97198,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall D Right Wall"
+        },
+        {
+          "id": "s11-af-018-wd-l3",
+          "kind": "structural_slab",
+          "closed": true,
+          "points_m": [
+            [
+              23.8702,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              36.33317,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              36.33317,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              23.8702,
+              -15.74801,
+              -0.18075
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall D L3 Slab"
+        },
+        {
+          "id": "s11-af-019-wd-grade",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              23.8702,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              36.33317,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              36.33317,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              23.8702,
+              -15.74801,
+              -1.26431
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall D Grade Beam"
+        },
+        {
+          "id": "s11-af-020-we-l",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              39.94566,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              40.48759,
+              -15.74801,
+              -1.6255
+            ],
+            [
+              40.48759,
+              -15.74801,
+              4.15442
+            ],
+            [
+              39.94566,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall E Left Wall"
+        },
+        {
+          "id": "s11-af-021-we-r",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              43.55815,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              44.10008,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              44.10008,
+              -15.74801,
+              4.15442
+            ],
+            [
+              43.55815,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall E Right Wall"
+        },
+        {
+          "id": "s11-af-022-we-l3",
+          "kind": "structural_slab",
+          "closed": true,
+          "points_m": [
+            [
+              39.94566,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              44.10008,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              44.10008,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              39.94566,
+              -15.74801,
+              -0.18075
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall E L3 Slab"
+        },
+        {
+          "id": "s11-af-023-wf-l",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              48.43495,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              48.97688,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              48.97688,
+              -15.74801,
+              4.15442
+            ],
+            [
+              48.43495,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall F Left Wall"
+        },
+        {
+          "id": "s11-af-024-wf-r",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              52.04743,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              52.58937,
+              -15.74801,
+              -1.26431
+            ],
+            [
+              52.58937,
+              -15.74801,
+              4.15442
+            ],
+            [
+              52.04743,
+              -15.74801,
+              4.15442
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall F Right Wall"
+        },
+        {
+          "id": "s11-af-025-wf-top",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              48.43495,
+              -15.74801,
+              3.43174
+            ],
+            [
+              52.40862,
+              -15.74801,
+              3.43174
+            ],
+            [
+              52.40862,
+              -15.74801,
+              3.97368
+            ],
+            [
+              48.43495,
+              -15.74801,
+              3.97368
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall F Top Beam"
+        },
+        {
+          "id": "s11-af-026-wf-mid",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              48.43495,
+              -15.74801,
+              1.98699
+            ],
+            [
+              52.40862,
+              -15.74801,
+              1.98699
+            ],
+            [
+              52.40862,
+              -15.74801,
+              2.34818
+            ],
+            [
+              48.43495,
+              -15.74801,
+              2.34818
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall F Mid Beam"
+        },
+        {
+          "id": "s11-af-027-wf-l3",
+          "kind": "structural_slab",
+          "closed": true,
+          "points_m": [
+            [
+              48.43495,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              52.40862,
+              -15.74801,
+              -0.54193
+            ],
+            [
+              52.40862,
+              -15.74801,
+              -0.18075
+            ],
+            [
+              48.43495,
+              -15.74801,
+              -0.18075
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "Wall F L3 Slab"
         }
       ],
       "key": "42-s11:WALLS_A_TO_F/S11",
@@ -107298,37 +108018,37 @@
       ],
       "quad_corners_m": [
         [
-          -27.82475,
-          -0.65183,
-          -16.54951
+          -28.13332,
+          -1.20358,
+          -16.18827
         ],
         [
-          -17.24497,
-          18.26535,
-          -16.54951
+          -17.55355,
+          17.7136,
+          -16.18827
         ],
         [
-          -17.24497,
-          18.26535,
-          -2.6416
+          -17.55355,
+          17.7136,
+          -2.28036
         ],
         [
-          -27.82475,
-          -0.65183,
-          -2.6416
+          -28.13332,
+          -1.20358,
+          -2.28036
         ]
       ],
       "center_m": [
-        -22.53486,
-        8.80676,
-        -9.59556
+        -22.84343,
+        8.25501,
+        -9.23431
       ],
       "span_m": 25.7531,
       "camera": {
         "target": [
-          -22.53486,
-          8.80676,
-          -9.59556
+          -22.84343,
+          8.25501,
+          -9.23431
         ],
         "eye_offset_m": [
           30.3436,
@@ -107345,13 +108065,13 @@
           "closed": false,
           "points_m": [
             [
-              -25.96226,
-              2.67838,
+              -26.19376,
+              2.26445,
               -4.2672
             ],
             [
-              -18.42219,
-              16.16042,
+              -18.17076,
+              16.61,
               -4.2672
             ]
           ],
@@ -107368,14 +108088,14 @@
           "closed": false,
           "points_m": [
             [
-              -25.96226,
-              2.67838,
-              -8.6868
+              -26.19376,
+              2.26445,
+              -8.42162
             ],
             [
-              -18.42219,
-              16.16042,
-              -8.6868
+              -18.17076,
+              16.61,
+              -8.42162
             ]
           ],
           "fabrica_material_id": null,
@@ -107386,62 +108106,95 @@
           "notes": "LEVEL 1 (+100'-0\")"
         },
         {
-          "id": "s12-j-003-spandrel",
+          "id": "s12-j-003-pier-w",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -25.66471,
+              3.21043,
+              -12.75649
+            ],
+            [
+              -25.40018,
+              3.68342,
+              -12.75649
+            ],
+            [
+              -25.40018,
+              3.68342,
+              -3.36408
+            ],
+            [
+              -25.66471,
+              3.21043,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #4-#5) @ Level 1 West Concrete Pier"
+        },
+        {
+          "id": "s12-j-004-pier-e",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -18.96419,
+              15.1913,
+              -12.75649
+            ],
+            [
+              -18.69966,
+              15.66428,
+              -12.75649
+            ],
+            [
+              -18.69966,
+              15.66428,
+              -3.36408
+            ],
+            [
+              -18.96419,
+              15.1913,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #4-#5) @ Level 1 East Concrete Pier"
+        },
+        {
+          "id": "s12-j-005-spandrel",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -25.66471,
               3.21043,
-              -5.6388
+              -4.62839
             ],
             [
-              -18.72019,
-              15.62757,
-              -5.6388
+              -18.69966,
+              15.66428,
+              -4.62839
             ],
             [
-              -18.72019,
-              15.62757,
-              -4.2672
-            ],
-            [
-              -25.66471,
-              3.21043,
-              -4.2672
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 L2 Concrete Spandrel Beam"
-        },
-        {
-          "id": "s12-j-004-base",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -25.66471,
-              3.21043,
-              -8.9916
-            ],
-            [
-              -18.72019,
-              15.62757,
-              -8.9916
-            ],
-            [
-              -18.72019,
-              15.62757,
-              -8.5344
+              -18.69966,
+              15.66428,
+              -4.08645
             ],
             [
               -25.66471,
               3.21043,
-              -8.5344
+              -4.08645
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107449,32 +108202,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 L1 Grade Beam & Sill Wall"
+          "notes": "North Library Wall (WP #4-#5) @ Level 1 L2 Concrete Girder"
         },
         {
-          "id": "s12-j-005-col-1",
-          "kind": "column_rect",
+          "id": "s12-j-006-base",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
-              -25.76141,
-              3.03751,
-              -9.906
+              -25.66471,
+              3.21043,
+              -8.60207
             ],
             [
-              -25.568,
-              3.38334,
-              -9.906
+              -18.69966,
+              15.66428,
+              -8.60207
             ],
             [
-              -25.568,
-              3.38334,
-              -3.3528
+              -18.69966,
+              15.66428,
+              -8.24088
             ],
             [
-              -25.76141,
-              3.03751,
-              -3.3528
+              -25.66471,
+              3.21043,
+              -8.24088
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107482,131 +108235,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #1"
+          "notes": "North Library Wall (WP #4-#5) @ Level 1 L1 Structural Slab"
         },
         {
-          "id": "s12-j-006-col-2",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -23.44643,
-              7.17683,
-              -9.906
-            ],
-            [
-              -23.25302,
-              7.52266,
-              -9.906
-            ],
-            [
-              -23.25302,
-              7.52266,
-              -3.3528
-            ],
-            [
-              -23.44643,
-              7.17683,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #2"
-        },
-        {
-          "id": "s12-j-007-col-3",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -21.13144,
-              11.31614,
-              -9.906
-            ],
-            [
-              -20.93803,
-              11.66197,
-              -9.906
-            ],
-            [
-              -20.93803,
-              11.66197,
-              -3.3528
-            ],
-            [
-              -21.13144,
-              11.31614,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #3"
-        },
-        {
-          "id": "s12-j-008-col-4",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -18.81645,
-              15.45546,
-              -9.906
-            ],
-            [
-              -18.62304,
-              15.80129,
-              -9.906
-            ],
-            [
-              -18.62304,
-              15.80129,
-              -3.3528
-            ],
-            [
-              -18.81645,
-              15.45546,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Level 1 Vertical Concrete Wall Pier #4"
-        },
-        {
-          "id": "s12-j-009-glaze",
+          "id": "s12-j-007-glaze",
           "kind": "window_opening",
           "closed": true,
           "points_m": [
             [
-              -25.44154,
-              3.60946,
-              -7.9248
+              -22.31437,
+              9.20099,
+              -6.61538
             ],
             [
-              -18.94336,
-              15.22854,
-              -7.9248
+              -19.14049,
+              14.87606,
+              -6.61538
             ],
             [
-              -18.94336,
-              15.22854,
-              -5.6388
+              -19.14049,
+              14.87606,
+              -5.71226
             ],
             [
-              -25.44154,
-              3.60946,
-              -5.6388
+              -22.31437,
+              9.20099,
+              -5.71226
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -107615,6 +108269,49 @@
           "label": "Glass",
           "ingetrazo_layer": "L-GLAZ-CURTAIN",
           "notes": "North Library Wall (WP #4-#5) @ Level 1 Level 1 Glazing Band"
+        },
+        {
+          "id": "s12-j-008-footing-step",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -26.10554,
+              2.4222,
+              -11.13099
+            ],
+            [
+              -24.60675,
+              5.10212,
+              -11.13099
+            ],
+            [
+              -24.60675,
+              5.10212,
+              -11.85337
+            ],
+            [
+              -22.2263,
+              9.35848,
+              -11.85337
+            ],
+            [
+              -22.2263,
+              9.35848,
+              -12.75649
+            ],
+            [
+              -18.69966,
+              15.66428,
+              -12.75649
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-STR-FTG",
+          "notes": "North Library Wall (WP #4-#5) @ Level 1 Stepped Retaining Wall Footing"
         }
       ],
       "key": "43-s12:J/S12",
@@ -107662,37 +108359,37 @@
       ],
       "quad_corners_m": [
         [
-          -19.36772,
-          16.03529,
-          -16.09796
+          -18.83379,
+          16.37378,
+          -16.18827
         ],
         [
-          -3.88397,
-          25.85151,
-          -16.09796
+          -3.35005,
+          26.19,
+          -16.18827
         ],
         [
-          -3.88397,
-          25.85151,
-          -2.19004
+          -3.35005,
+          26.19,
+          -2.28036
         ],
         [
-          -19.36772,
-          16.03529,
-          -2.19004
+          -18.83379,
+          16.37378,
+          -2.28036
         ]
       ],
       "center_m": [
-        -11.62584,
-        20.9434,
-        -9.144
+        -11.09192,
+        21.28189,
+        -9.23431
       ],
       "span_m": 23.0116,
       "camera": {
         "target": [
-          -11.62584,
-          20.9434,
-          -9.144
+          -11.09192,
+          21.28189,
+          -9.23431
         ],
         "eye_offset_m": [
           16.6336,
@@ -107709,13 +108406,13 @@
           "closed": false,
           "points_m": [
             [
-              -17.36551,
-              17.30463,
+              -17.76606,
+              17.05069,
               -4.2672
             ],
             [
-              -4.97298,
-              25.16111,
+              -3.88406,
+              25.85145,
               -4.2672
             ]
           ],
@@ -107732,14 +108429,14 @@
           "closed": false,
           "points_m": [
             [
-              -17.36551,
-              17.30463,
-              -8.6868
+              -17.76606,
+              17.05069,
+              -8.42162
             ],
             [
-              -4.97298,
-              25.16111,
-              -8.6868
+              -3.88406,
+              25.85145,
+              -8.42162
             ]
           ],
           "fabrica_material_id": null,
@@ -107750,62 +108447,95 @@
           "notes": "LEVEL 1 (+100'-0\")"
         },
         {
-          "id": "s12-k-003-spandrel",
+          "id": "s12-k-003-pier-w",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -16.85065,
+              17.63103,
+              -12.93693
+            ],
+            [
+              -16.39295,
+              17.9212,
+              -12.93693
+            ],
+            [
+              -16.39295,
+              17.9212,
+              -3.36408
+            ],
+            [
+              -16.85065,
+              17.63103,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #5-#6) @ Level 1 West Concrete Pier"
+        },
+        {
+          "id": "s12-k-004-pier-e",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -5.25692,
+              24.9811,
+              -12.93693
+            ],
+            [
+              -4.79922,
+              25.27127,
+              -12.93693
+            ],
+            [
+              -4.79922,
+              25.27127,
+              -3.36408
+            ],
+            [
+              -5.25692,
+              24.9811,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #5-#6) @ Level 1 East Concrete Pier"
+        },
+        {
+          "id": "s12-k-005-spandrel",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -16.85065,
               17.63103,
-              -5.6388
+              -4.62839
             ],
             [
-              -5.48758,
-              24.83487,
-              -5.6388
+              -4.79922,
+              25.27127,
+              -4.62839
             ],
             [
-              -5.48758,
-              24.83487,
-              -4.2672
-            ],
-            [
-              -16.85065,
-              17.63103,
-              -4.2672
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 L2 Concrete Spandrel Beam"
-        },
-        {
-          "id": "s12-k-004-base",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -16.85065,
-              17.63103,
-              -8.9916
-            ],
-            [
-              -5.48758,
-              24.83487,
-              -8.9916
-            ],
-            [
-              -5.48758,
-              24.83487,
-              -8.5344
+              -4.79922,
+              25.27127,
+              -4.08645
             ],
             [
               -16.85065,
               17.63103,
-              -8.5344
+              -4.08645
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107813,32 +108543,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 L1 Grade Beam & Sill Wall"
+          "notes": "North Library Wall (WP #5-#6) @ Level 1 L2 Concrete Girder"
         },
         {
-          "id": "s12-k-005-col-1",
-          "kind": "column_rect",
+          "id": "s12-k-006-base",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
-              -17.01798,
-              17.52495,
-              -9.906
+              -16.85065,
+              17.63103,
+              -8.60207
             ],
             [
-              -16.68333,
-              17.73711,
-              -9.906
+              -4.79922,
+              25.27127,
+              -8.60207
             ],
             [
-              -16.68333,
-              17.73711,
-              -3.3528
+              -4.79922,
+              25.27127,
+              -8.24088
             ],
             [
-              -17.01798,
-              17.52495,
-              -3.3528
+              -16.85065,
+              17.63103,
+              -8.24088
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -107846,131 +108576,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #1"
+          "notes": "North Library Wall (WP #5-#6) @ Level 1 L1 Structural Slab"
         },
         {
-          "id": "s12-k-006-col-2",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -13.23123,
-              19.92564,
-              -9.906
-            ],
-            [
-              -12.89658,
-              20.1378,
-              -9.906
-            ],
-            [
-              -12.89658,
-              20.1378,
-              -3.3528
-            ],
-            [
-              -13.23123,
-              19.92564,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #2"
-        },
-        {
-          "id": "s12-k-007-col-3",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -9.44191,
-              22.32795,
-              -9.906
-            ],
-            [
-              -9.10725,
-              22.54011,
-              -9.906
-            ],
-            [
-              -9.10725,
-              22.54011,
-              -3.3528
-            ],
-            [
-              -9.44191,
-              22.32795,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #3"
-        },
-        {
-          "id": "s12-k-008-col-4",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              -5.65516,
-              24.72863,
-              -9.906
-            ],
-            [
-              -5.32051,
-              24.94079,
-              -9.906
-            ],
-            [
-              -5.32051,
-              24.94079,
-              -3.3528
-            ],
-            [
-              -5.65516,
-              24.72863,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Level 1 Vertical Concrete Wall Pier #4"
-        },
-        {
-          "id": "s12-k-009-glaze",
+          "id": "s12-k-007-glaze",
           "kind": "window_opening",
           "closed": true,
           "points_m": [
             [
-              -16.46451,
-              17.87584,
-              -7.9248
+              -16.24055,
+              18.01782,
+              -6.61538
             ],
             [
-              -5.87372,
-              24.59007,
-              -7.9248
+              -5.40958,
+              24.88432,
+              -6.61538
             ],
             [
-              -5.87372,
-              24.59007,
-              -5.6388
+              -5.40958,
+              24.88432,
+              -5.71226
             ],
             [
-              -16.46451,
-              17.87584,
-              -5.6388
+              -16.24055,
+              18.01782,
+              -5.71226
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -107979,6 +108610,29 @@
           "label": "Glass",
           "ingetrazo_layer": "L-GLAZ-CURTAIN",
           "notes": "North Library Wall (WP #5-#6) @ Level 1 Level 1 Glazing Band"
+        },
+        {
+          "id": "s12-k-008-footing-step",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -17.46076,
+              17.24425,
+              -12.93693
+            ],
+            [
+              -4.49417,
+              25.46467,
+              -12.93693
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-STR-FTG",
+          "notes": "North Library Wall (WP #5-#6) @ Level 1 Stepped Retaining Wall Footing"
         }
       ],
       "key": "43-s12:K/S12",
@@ -108015,37 +108669,37 @@
       ],
       "quad_corners_m": [
         [
-          -6.18643,
-          25.19446,
-          -16.27858
+          -5.82532,
+          25.20404,
+          -16.18827
         ],
         [
-          12.77223,
-          25.69743,
-          -16.27858
+          13.13335,
+          25.70701,
+          -16.18827
         ],
         [
-          12.77223,
-          25.69743,
-          -2.37067
+          13.13335,
+          25.70701,
+          -2.28036
         ],
         [
-          -6.18643,
-          25.19446,
-          -2.37067
+          -5.82532,
+          25.20404,
+          -2.28036
         ]
       ],
       "center_m": [
-        3.2929,
-        25.44595,
-        -9.32463
+        3.65402,
+        25.45553,
+        -9.23431
       ],
       "span_m": 23.5184,
       "camera": {
         "target": [
-          3.2929,
-          25.44595,
-          -9.32463
+          3.65402,
+          25.45553,
+          -9.23431
         ],
         "eye_offset_m": [
           0.842,
@@ -108062,13 +108716,13 @@
           "closed": false,
           "points_m": [
             [
-              -3.3652,
-              25.26931,
+              -3.83931,
+              25.25673,
               -4.2672
             ],
             [
-              11.34841,
-              25.65965,
+              12.59156,
+              25.69263,
               -4.2672
             ]
           ],
@@ -108085,14 +108739,14 @@
           "closed": false,
           "points_m": [
             [
-              -3.3652,
-              25.26931,
-              -8.6868
+              -3.83931,
+              25.25673,
+              -8.42162
             ],
             [
-              11.34841,
-              25.65965,
-              -8.6868
+              12.59156,
+              25.69263,
+              -8.42162
             ]
           ],
           "fabrica_material_id": null,
@@ -108103,62 +108757,95 @@
           "notes": "LEVEL 1 (+100'-0\")"
         },
         {
-          "id": "s12-l-003-spandrel",
+          "id": "s12-l-003-pier-w",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              -2.75582,
+              25.28548,
+              -12.75649
+            ],
+            [
+              -2.21407,
+              25.29985,
+              -12.75649
+            ],
+            [
+              -2.21407,
+              25.29985,
+              -3.36408
+            ],
+            [
+              -2.75582,
+              25.28548,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #7-#8) @ Level 1 West Concrete Pier"
+        },
+        {
+          "id": "s12-l-004-pier-e",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              10.96663,
+              25.64952,
+              -12.75649
+            ],
+            [
+              11.50837,
+              25.6639,
+              -12.75649
+            ],
+            [
+              11.50837,
+              25.6639,
+              -3.36408
+            ],
+            [
+              10.96663,
+              25.64952,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #7-#8) @ Level 1 East Concrete Pier"
+        },
+        {
+          "id": "s12-l-005-spandrel",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -2.75582,
               25.28548,
-              -5.6388
+              -4.62839
             ],
             [
-              10.73994,
-              25.64351,
-              -5.6388
+              11.50837,
+              25.6639,
+              -4.62839
             ],
             [
-              10.73994,
-              25.64351,
-              -4.2672
-            ],
-            [
-              -2.75582,
-              25.28548,
-              -4.2672
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 L2 Concrete Spandrel Beam"
-        },
-        {
-          "id": "s12-l-004-base",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -2.75582,
-              25.28548,
-              -8.9916
-            ],
-            [
-              10.73994,
-              25.64351,
-              -8.9916
-            ],
-            [
-              10.73994,
-              25.64351,
-              -8.5344
+              11.50837,
+              25.6639,
+              -4.08645
             ],
             [
               -2.75582,
               25.28548,
-              -8.5344
+              -4.08645
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108166,32 +108853,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 L1 Grade Beam & Sill Wall"
+          "notes": "North Library Wall (WP #7-#8) @ Level 1 L2 Concrete Girder"
         },
         {
-          "id": "s12-l-005-col-1",
-          "kind": "column_rect",
+          "id": "s12-l-006-base",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
-              -2.95387,
-              25.28022,
-              -9.906
+              -2.75582,
+              25.28548,
+              -8.60207
             ],
             [
-              -2.55777,
-              25.29073,
-              -9.906
+              11.50837,
+              25.6639,
+              -8.60207
             ],
             [
-              -2.55777,
-              25.29073,
-              -3.3528
+              11.50837,
+              25.6639,
+              -8.24088
             ],
             [
-              -2.95387,
-              25.28022,
-              -3.3528
+              -2.75582,
+              25.28548,
+              -8.24088
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108199,131 +108886,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #1"
+          "notes": "North Library Wall (WP #7-#8) @ Level 1 L1 Structural Slab"
         },
         {
-          "id": "s12-l-006-col-2",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              1.5434,
-              25.39953,
-              -9.906
-            ],
-            [
-              1.9395,
-              25.41004,
-              -9.906
-            ],
-            [
-              1.9395,
-              25.41004,
-              -3.3528
-            ],
-            [
-              1.5434,
-              25.39953,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #2"
-        },
-        {
-          "id": "s12-l-007-col-3",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              6.04371,
-              25.51892,
-              -9.906
-            ],
-            [
-              6.43981,
-              25.52943,
-              -9.906
-            ],
-            [
-              6.43981,
-              25.52943,
-              -3.3528
-            ],
-            [
-              6.04371,
-              25.51892,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #3"
-        },
-        {
-          "id": "s12-l-008-col-4",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              10.54097,
-              25.63823,
-              -9.906
-            ],
-            [
-              10.93708,
-              25.64874,
-              -9.906
-            ],
-            [
-              10.93708,
-              25.64874,
-              -3.3528
-            ],
-            [
-              10.54097,
-              25.63823,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Level 1 Vertical Concrete Wall Pier #4"
-        },
-        {
-          "id": "s12-l-009-glaze",
+          "id": "s12-l-007-glaze",
           "kind": "window_opening",
           "closed": true,
           "points_m": [
             [
-              -2.29878,
-              25.2976,
-              -7.9248
+              -2.0337,
+              25.30463,
+              -6.61538
             ],
             [
-              10.2829,
-              25.63139,
-              -7.9248
+              10.78595,
+              25.64473,
+              -6.61538
             ],
             [
-              10.2829,
-              25.63139,
-              -5.6388
+              10.78595,
+              25.64473,
+              -5.71226
             ],
             [
-              -2.29878,
-              25.2976,
-              -5.6388
+              -2.0337,
+              25.30463,
+              -5.71226
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -108332,6 +108920,39 @@
           "label": "Glass",
           "ingetrazo_layer": "L-GLAZ-CURTAIN",
           "notes": "North Library Wall (WP #7-#8) @ Level 1 Level 1 Glazing Band"
+        },
+        {
+          "id": "s12-l-008-footing-step",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -3.47794,
+              25.26632,
+              -12.93693
+            ],
+            [
+              5.36942,
+              25.50103,
+              -12.93693
+            ],
+            [
+              5.36942,
+              25.50103,
+              -12.21456
+            ],
+            [
+              11.68875,
+              25.66868,
+              -12.21456
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-STR-FTG",
+          "notes": "North Library Wall (WP #7-#8) @ Level 1 Stepped Retaining Wall Footing"
         }
       ],
       "key": "43-s12:L/S12",
@@ -108368,37 +108989,37 @@
       ],
       "quad_corners_m": [
         [
-          11.04917,
-          25.56291,
-          -16.54951
+          10.6996,
+          25.65403,
+          -16.18827
         ],
         [
-          34.46996,
-          19.45799,
-          -16.54951
+          34.1204,
+          19.54911,
+          -16.18827
         ],
         [
-          34.46996,
-          19.45799,
-          -2.6416
+          34.1204,
+          19.54911,
+          -2.28036
         ],
         [
-          11.04917,
-          25.56291,
-          -2.6416
+          10.6996,
+          25.65403,
+          -2.28036
         ]
       ],
       "center_m": [
-        22.75957,
-        22.51045,
-        -9.59556
+        22.41,
+        22.60157,
+        -9.23431
       ],
       "span_m": 27.9148,
       "camera": {
         "target": [
-          22.75957,
-          22.51045,
-          -9.59556
+          22.41,
+          22.60157,
+          -9.23431
         ],
         "eye_offset_m": [
           -9.5054,
@@ -108415,13 +109036,13 @@
           "closed": false,
           "points_m": [
             [
-              12.90623,
-              25.07884,
+              12.44729,
+              25.19847,
               -4.2672
             ],
             [
-              29.52046,
-              20.74814,
+              29.2264,
+              20.82479,
               -4.2672
             ]
           ],
@@ -108438,14 +109059,14 @@
           "closed": false,
           "points_m": [
             [
-              12.90623,
-              25.07884,
-              -8.6868
+              12.44729,
+              25.19847,
+              -8.42162
             ],
             [
-              29.52046,
-              20.74814,
-              -8.6868
+              29.2264,
+              20.82479,
+              -8.42162
             ]
           ],
           "fabrica_material_id": null,
@@ -108456,62 +109077,95 @@
           "notes": "LEVEL 1 (+100'-0\")"
         },
         {
-          "id": "s12-m-003-spandrel",
+          "id": "s12-m-003-pier-w",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              13.49612,
+              24.92508,
+              -12.3953
+            ],
+            [
+              14.02053,
+              24.78839,
+              -12.3953
+            ],
+            [
+              14.02053,
+              24.78839,
+              -3.36408
+            ],
+            [
+              13.49612,
+              24.92508,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #9-#10) @ Level 1 West Concrete Pier"
+        },
+        {
+          "id": "s12-m-004-pier-e",
+          "kind": "column_rect",
+          "closed": true,
+          "points_m": [
+            [
+              27.65346,
+              21.2348,
+              -12.3953
+            ],
+            [
+              28.17787,
+              21.0981,
+              -12.3953
+            ],
+            [
+              28.17787,
+              21.0981,
+              -3.36408
+            ],
+            [
+              27.65346,
+              21.2348,
+              -3.36408
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #9-#10) @ Level 1 East Concrete Pier"
+        },
+        {
+          "id": "s12-m-005-spandrel",
           "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               13.49612,
               24.92508,
-              -5.6388
+              -4.62839
             ],
             [
-              28.93146,
-              20.90167,
-              -5.6388
+              28.17787,
+              21.0981,
+              -4.62839
             ],
             [
-              28.93146,
-              20.90167,
-              -4.2672
-            ],
-            [
-              13.49612,
-              24.92508,
-              -4.2672
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 L2 Concrete Spandrel Beam"
-        },
-        {
-          "id": "s12-m-004-base",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              13.49612,
-              24.92508,
-              -8.9916
-            ],
-            [
-              28.93146,
-              20.90167,
-              -8.9916
-            ],
-            [
-              28.93146,
-              20.90167,
-              -8.5344
+              28.17787,
+              21.0981,
+              -4.08645
             ],
             [
               13.49612,
               24.92508,
-              -8.5344
+              -4.08645
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108519,32 +109173,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 L1 Grade Beam & Sill Wall"
+          "notes": "North Library Wall (WP #9-#10) @ Level 1 L2 Concrete Girder"
         },
         {
-          "id": "s12-m-005-col-1",
-          "kind": "column_rect",
+          "id": "s12-m-006-base",
+          "kind": "structural_slab",
           "closed": true,
           "points_m": [
             [
-              13.3044,
-              24.97505,
-              -9.906
+              13.49612,
+              24.92508,
+              -8.60207
             ],
             [
-              13.68783,
-              24.87511,
-              -9.906
+              28.17787,
+              21.0981,
+              -8.60207
             ],
             [
-              13.68783,
-              24.87511,
-              -3.3528
+              28.17787,
+              21.0981,
+              -8.24088
             ],
             [
-              13.3044,
-              24.97505,
-              -3.3528
+              13.49612,
+              24.92508,
+              -8.24088
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108552,131 +109206,32 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #1"
+          "notes": "North Library Wall (WP #9-#10) @ Level 1 L1 Structural Slab"
         },
         {
-          "id": "s12-m-006-col-2",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              18.44824,
-              23.63425,
-              -9.906
-            ],
-            [
-              18.83167,
-              23.5343,
-              -9.906
-            ],
-            [
-              18.83167,
-              23.5343,
-              -3.3528
-            ],
-            [
-              18.44824,
-              23.63425,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #2"
-        },
-        {
-          "id": "s12-m-007-col-3",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              23.59502,
-              22.29268,
-              -9.906
-            ],
-            [
-              23.97845,
-              22.19273,
-              -9.906
-            ],
-            [
-              23.97845,
-              22.19273,
-              -3.3528
-            ],
-            [
-              23.59502,
-              22.29268,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #3"
-        },
-        {
-          "id": "s12-m-008-col-4",
-          "kind": "column_rect",
-          "closed": true,
-          "points_m": [
-            [
-              28.73886,
-              20.95187,
-              -9.906
-            ],
-            [
-              29.12229,
-              20.85193,
-              -9.906
-            ],
-            [
-              29.12229,
-              20.85193,
-              -3.3528
-            ],
-            [
-              28.73886,
-              20.95187,
-              -3.3528
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Level 1 Vertical Concrete Wall Pier #4"
-        },
-        {
-          "id": "s12-m-009-glaze",
+          "id": "s12-m-007-glaze",
           "kind": "window_opening",
           "closed": true,
           "points_m": [
             [
-              13.93853,
-              24.80976,
-              -7.9248
+              14.19514,
+              24.74287,
+              -6.61538
             ],
             [
-              28.48904,
-              21.01699,
-              -7.9248
+              27.47856,
+              21.28039,
+              -6.61538
             ],
             [
-              28.48904,
-              21.01699,
-              -5.6388
+              27.47856,
+              21.28039,
+              -5.71226
             ],
             [
-              13.93853,
-              24.80976,
-              -5.6388
+              14.19514,
+              24.74287,
+              -5.71226
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -108685,6 +109240,39 @@
           "label": "Glass",
           "ingetrazo_layer": "L-GLAZ-CURTAIN",
           "notes": "North Library Wall (WP #9-#10) @ Level 1 Level 1 Glazing Band"
+        },
+        {
+          "id": "s12-m-008-footing-step",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              12.97171,
+              25.06178,
+              -12.21456
+            ],
+            [
+              16.29249,
+              24.19617,
+              -12.21456
+            ],
+            [
+              16.29249,
+              24.19617,
+              -11.49218
+            ],
+            [
+              28.87689,
+              20.91589,
+              -11.49218
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-STR-FTG",
+          "notes": "North Library Wall (WP #9-#10) @ Level 1 Stepped Retaining Wall Footing"
         }
       ],
       "key": "43-s12:M/S12",
@@ -108721,36 +109309,36 @@
       ],
       "quad_corners_m": [
         [
-          -28.72688,
-          1.37247,
+          -29.60852,
+          -0.20396,
           -10.38578
         ],
         [
-          -18.05894,
-          20.44729,
+          -18.94058,
+          18.87086,
           -10.38578
         ],
         [
-          -18.05894,
-          20.44729,
+          -18.94058,
+          18.87086,
           5.87022
         ],
         [
-          -28.72688,
-          1.37247,
+          -29.60852,
+          -0.20396,
           5.87022
         ]
       ],
       "center_m": [
-        -23.39291,
-        10.90988,
+        -24.27455,
+        9.33345,
         -2.25778
       ],
       "span_m": 27.238,
       "camera": {
         "target": [
-          -23.39291,
-          10.90988,
+          -24.27455,
+          9.33345,
           -2.25778
         ],
         "eye_offset_m": [
@@ -108768,14 +109356,14 @@
           "closed": false,
           "points_m": [
             [
-              -27.58624,
-              3.41198,
-              4.96824
+              -27.66897,
+              3.26407,
+              4.60583
             ],
             [
-              -19.66084,
-              17.58302,
-              4.96824
+              -19.29321,
+              18.24036,
+              4.60583
             ]
           ],
           "fabrica_material_id": null,
@@ -108791,13 +109379,13 @@
           "closed": false,
           "points_m": [
             [
-              -27.58624,
-              3.41198,
+              -27.66897,
+              3.26407,
               0.0
             ],
             [
-              -19.66084,
-              17.58302,
+              -19.29321,
+              18.24036,
               0.0
             ]
           ],
@@ -108814,14 +109402,14 @@
           "closed": false,
           "points_m": [
             [
-              -27.58624,
-              3.41198,
-              -4.2672
+              -27.66897,
+              3.26407,
+              -3.88346
             ],
             [
-              -19.66084,
-              17.58302,
-              -4.2672
+              -19.29321,
+              18.24036,
+              -3.88346
             ]
           ],
           "fabrica_material_id": null,
@@ -108832,128 +109420,29 @@
           "notes": "LEVEL 2 (+114'-6\")"
         },
         {
-          "id": "s12-n-004-roof-band",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -27.51186,
-              3.54499,
-              4.20624
-            ],
-            [
-              -19.73508,
-              17.45027,
-              4.20624
-            ],
-            [
-              -19.73508,
-              17.45027,
-              5.0292
-            ],
-            [
-              -27.51186,
-              3.54499,
-              5.0292
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Roof Eave Concrete Band"
-        },
-        {
-          "id": "s12-n-005-spandrel-l3",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -27.43747,
-              3.678,
-              -0.762
-            ],
-            [
-              -19.80946,
-              17.31726,
-              -0.762
-            ],
-            [
-              -19.80946,
-              17.31726,
-              0.0
-            ],
-            [
-              -27.43747,
-              3.678,
-              0.0
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
-        },
-        {
-          "id": "s12-n-006-spandrel-l2",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -27.43747,
-              3.678,
-              -4.51104
-            ],
-            [
-              -19.80946,
-              17.31726,
-              -4.51104
-            ],
-            [
-              -19.80946,
-              17.31726,
-              -3.9624
-            ],
-            [
-              -27.43747,
-              3.678,
-              -3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder"
-        },
-        {
-          "id": "s12-n-007-jamb-w",
+          "id": "s12-n-004-jamb-w",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              -27.58624,
-              3.41198,
-              -4.7244
+              -27.13991,
+              4.21005,
+              -4.96702
+            ],
+            [
+              -26.87538,
+              4.68304,
+              -4.96702
+            ],
+            [
+              -26.87538,
+              4.68304,
+              5.14777
             ],
             [
               -27.13991,
               4.21005,
-              -4.7244
-            ],
-            [
-              -27.13991,
-              4.21005,
-              5.1816
-            ],
-            [
-              -27.58624,
-              3.41198,
-              5.1816
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108964,29 +109453,29 @@
           "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 West H-Column Bearing Jamb"
         },
         {
-          "id": "s12-n-008-jamb-e",
+          "id": "s12-n-005-jamb-e",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              -20.10702,
-              16.78521,
-              -4.7244
+              -20.08679,
+              16.82139,
+              -4.96702
             ],
             [
-              -19.66069,
-              17.58328,
-              -4.7244
+              -19.82226,
+              17.29438,
+              -4.96702
             ],
             [
-              -19.66069,
-              17.58328,
-              5.1816
+              -19.82226,
+              17.29438,
+              5.14777
             ],
             [
-              -20.10702,
-              16.78521,
-              5.1816
+              -20.08679,
+              16.82139,
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -108997,29 +109486,95 @@
           "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 East H-Column Bearing Jamb"
         },
         {
-          "id": "s12-n-009-curtain",
-          "kind": "window_opening",
+          "id": "s12-n-006-spandrel-l3",
+          "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -27.13991,
               4.21005,
-              0.0
+              -0.45141
             ],
             [
-              -20.10702,
-              16.78521,
-              0.0
+              -19.82226,
+              17.29438,
+              -0.45141
             ],
             [
-              -20.10702,
-              16.78521,
-              4.20624
+              -19.82226,
+              17.29438,
+              0.27097
             ],
             [
               -27.13991,
               4.21005,
-              4.20624
+              0.27097
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
+        },
+        {
+          "id": "s12-n-007-spandrel-l2",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              -27.13991,
+              4.21005,
+              -4.42539
+            ],
+            [
+              -19.82226,
+              17.29438,
+              -4.42539
+            ],
+            [
+              -19.82226,
+              17.29438,
+              -3.52227
+            ],
+            [
+              -27.13991,
+              4.21005,
+              -3.52227
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #4-#5) @ Levels 2 & 3 Level 2 Perimeter Wall Girder"
+        },
+        {
+          "id": "s12-n-008-curtain",
+          "kind": "window_opening",
+          "closed": true,
+          "points_m": [
+            [
+              -26.87538,
+              4.68304,
+              0.27097
+            ],
+            [
+              -20.08679,
+              16.82139,
+              0.27097
+            ],
+            [
+              -20.08679,
+              16.82139,
+              2.79959
+            ],
+            [
+              -26.87538,
+              4.68304,
+              2.79959
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -109075,36 +109630,36 @@
       ],
       "quad_corners_m": [
         [
-          -20.82912,
-          17.19221,
+          -20.29087,
+          17.52379,
           -10.38578
         ],
         [
-          -3.52849,
-          27.85011,
+          -2.99025,
+          28.18169,
           -10.38578
         ],
         [
-          -3.52849,
-          27.85011,
+          -2.99025,
+          28.18169,
           5.87022
         ],
         [
-          -20.82912,
-          17.19221,
+          -20.29087,
+          17.52379,
           5.87022
         ]
       ],
       "center_m": [
-        -12.17881,
-        22.52116,
+        -11.64056,
+        22.85274,
         -2.25778
       ],
       "span_m": 26.0223,
       "camera": {
         "target": [
-          -12.17881,
-          22.52116,
+          -11.64056,
+          22.85274,
           -2.25778
         ],
         "eye_offset_m": [
@@ -109122,14 +109677,14 @@
           "closed": false,
           "points_m": [
             [
-              -18.83954,
-              18.41787,
-              4.96824
+              -18.98383,
+              18.32899,
+              4.60583
             ],
             [
-              -5.0596,
-              26.90689,
-              4.96824
+              -4.2206,
+              27.42374,
+              4.60583
             ]
           ],
           "fabrica_material_id": null,
@@ -109145,13 +109700,13 @@
           "closed": false,
           "points_m": [
             [
-              -18.83954,
-              18.41787,
+              -18.98383,
+              18.32899,
               0.0
             ],
             [
-              -5.0596,
-              26.90689,
+              -4.2206,
+              27.42374,
               0.0
             ]
           ],
@@ -109168,14 +109723,14 @@
           "closed": false,
           "points_m": [
             [
-              -18.83954,
-              18.41787,
-              -4.2672
+              -18.98383,
+              18.32899,
+              -3.88346
             ],
             [
-              -5.0596,
-              26.90689,
-              -4.2672
+              -4.2206,
+              27.42374,
+              -3.88346
             ]
           ],
           "fabrica_material_id": null,
@@ -109186,128 +109741,29 @@
           "notes": "LEVEL 2 (+114'-6\")"
         },
         {
-          "id": "s12-p-004-roof-band",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -18.70979,
-              18.49781,
-              4.20624
-            ],
-            [
-              -5.19039,
-              26.82631,
-              4.20624
-            ],
-            [
-              -5.19039,
-              26.82631,
-              5.0292
-            ],
-            [
-              -18.70979,
-              18.49781,
-              5.0292
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Roof Eave Concrete Band"
-        },
-        {
-          "id": "s12-p-005-spandrel-l3",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -18.58003,
-              18.57774,
-              -0.762
-            ],
-            [
-              -5.32014,
-              26.74638,
-              -0.762
-            ],
-            [
-              -5.32014,
-              26.74638,
-              0.0
-            ],
-            [
-              -18.58003,
-              18.57774,
-              0.0
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
-        },
-        {
-          "id": "s12-p-006-spandrel-l2",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -18.58003,
-              18.57774,
-              -4.51104
-            ],
-            [
-              -5.32014,
-              26.74638,
-              -4.51104
-            ],
-            [
-              -5.32014,
-              26.74638,
-              -3.9624
-            ],
-            [
-              -18.58003,
-              18.57774,
-              -3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder"
-        },
-        {
-          "id": "s12-p-007-jamb-w",
+          "id": "s12-p-004-jamb-w",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              -18.83954,
-              18.41787,
-              -4.7244
+              -18.06102,
+              18.89748,
+              -4.96702
+            ],
+            [
+              -17.59961,
+              19.18172,
+              -4.96702
+            ],
+            [
+              -17.59961,
+              19.18172,
+              5.14777
             ],
             [
               -18.06102,
               18.89748,
-              -4.7244
-            ],
-            [
-              -18.06102,
-              18.89748,
-              5.1816
-            ],
-            [
-              -18.83954,
-              18.41787,
-              5.1816
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -109318,29 +109774,29 @@
           "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 West H-Column Bearing Jamb"
         },
         {
-          "id": "s12-p-008-jamb-e",
+          "id": "s12-p-005-jamb-e",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              -5.83916,
-              26.42664,
-              -4.7244
+              -5.60457,
+              26.57116,
+              -4.96702
             ],
             [
-              -5.06063,
-              26.90625,
-              -4.7244
+              -5.14316,
+              26.85541,
+              -4.96702
             ],
             [
-              -5.06063,
-              26.90625,
-              5.1816
+              -5.14316,
+              26.85541,
+              5.14777
             ],
             [
-              -5.83916,
-              26.42664,
-              5.1816
+              -5.60457,
+              26.57116,
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -109351,29 +109807,95 @@
           "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 East H-Column Bearing Jamb"
         },
         {
-          "id": "s12-p-009-curtain",
-          "kind": "window_opening",
+          "id": "s12-p-006-spandrel-l3",
+          "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -18.06102,
               18.89748,
-              0.0
+              -0.45141
             ],
             [
-              -5.83916,
-              26.42664,
-              0.0
+              -5.14316,
+              26.85541,
+              -0.45141
             ],
             [
-              -5.83916,
-              26.42664,
-              4.20624
+              -5.14316,
+              26.85541,
+              0.27097
             ],
             [
               -18.06102,
               18.89748,
-              4.20624
+              0.27097
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
+        },
+        {
+          "id": "s12-p-007-spandrel-l2",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              -18.06102,
+              18.89748,
+              -4.42539
+            ],
+            [
+              -5.14316,
+              26.85541,
+              -4.42539
+            ],
+            [
+              -5.14316,
+              26.85541,
+              -3.52227
+            ],
+            [
+              -18.06102,
+              18.89748,
+              -3.52227
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #5-#6) @ Levels 2 & 3 Level 2 Perimeter Wall Girder"
+        },
+        {
+          "id": "s12-p-008-curtain",
+          "kind": "window_opening",
+          "closed": true,
+          "points_m": [
+            [
+              -17.59961,
+              19.18172,
+              0.27097
+            ],
+            [
+              -5.60457,
+              26.57116,
+              0.27097
+            ],
+            [
+              -5.60457,
+              26.57116,
+              2.79959
+            ],
+            [
+              -17.59961,
+              19.18172,
+              2.79959
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -109465,14 +109987,14 @@
           "closed": false,
           "points_m": [
             [
-              -3.84305,
-              26.85154,
-              4.96824
+              -4.01247,
+              26.84749,
+              4.60583
             ],
             [
-              12.31282,
-              27.23825,
-              4.96824
+              13.14194,
+              27.25809,
+              4.60583
             ]
           ],
           "fabrica_material_id": null,
@@ -109488,13 +110010,13 @@
           "closed": false,
           "points_m": [
             [
-              -3.84305,
-              26.85154,
+              -4.01247,
+              26.84749,
               0.0
             ],
             [
-              12.31282,
-              27.23825,
+              13.14194,
+              27.25809,
               0.0
             ]
           ],
@@ -109511,14 +110033,14 @@
           "closed": false,
           "points_m": [
             [
-              -3.84305,
-              26.85154,
-              -4.2672
+              -4.01247,
+              26.84749,
+              -3.88346
             ],
             [
-              12.31282,
-              27.23825,
-              -4.2672
+              13.14194,
+              27.25809,
+              -3.88346
             ]
           ],
           "fabrica_material_id": null,
@@ -109529,128 +110051,29 @@
           "notes": "LEVEL 2 (+114'-6\")"
         },
         {
-          "id": "s12-q-004-roof-band",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -3.6907,
-              26.85519,
-              4.20624
-            ],
-            [
-              12.16046,
-              27.2346,
-              4.20624
-            ],
-            [
-              12.16046,
-              27.2346,
-              5.0292
-            ],
-            [
-              -3.6907,
-              26.85519,
-              5.0292
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Roof Eave Concrete Band"
-        },
-        {
-          "id": "s12-q-005-spandrel-l3",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -3.53834,
-              26.85884,
-              -0.762
-            ],
-            [
-              12.0081,
-              27.23095,
-              -0.762
-            ],
-            [
-              12.0081,
-              27.23095,
-              0.0
-            ],
-            [
-              -3.53834,
-              26.85884,
-              0.0
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
-        },
-        {
-          "id": "s12-q-006-spandrel-l2",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              -3.53834,
-              26.85884,
-              -4.51104
-            ],
-            [
-              12.0081,
-              27.23095,
-              -4.51104
-            ],
-            [
-              12.0081,
-              27.23095,
-              -3.9624
-            ],
-            [
-              -3.53834,
-              26.85884,
-              -3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder"
-        },
-        {
-          "id": "s12-q-007-jamb-w",
+          "id": "s12-q-004-jamb-w",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              -3.84305,
-              26.85154,
-              -4.7244
+              -2.92891,
+              26.87342,
+              -4.96702
+            ],
+            [
+              -2.38714,
+              26.88639,
+              -4.96702
+            ],
+            [
+              -2.38714,
+              26.88639,
+              5.14777
             ],
             [
               -2.92891,
               26.87342,
-              -4.7244
-            ],
-            [
-              -2.92891,
-              26.87342,
-              5.1816
-            ],
-            [
-              -3.84305,
-              26.85154,
-              5.1816
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -109661,29 +110084,29 @@
           "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 West H-Column Bearing Jamb"
         },
         {
-          "id": "s12-q-008-jamb-e",
+          "id": "s12-q-005-jamb-e",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              11.39868,
-              27.21637,
-              -4.7244
+              11.5166,
+              27.21919,
+              -4.96702
             ],
             [
-              12.31282,
-              27.23825,
-              -4.7244
+              12.05838,
+              27.23216,
+              -4.96702
             ],
             [
-              12.31282,
-              27.23825,
-              5.1816
+              12.05838,
+              27.23216,
+              5.14777
             ],
             [
-              11.39868,
-              27.21637,
-              5.1816
+              11.5166,
+              27.21919,
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -109694,29 +110117,95 @@
           "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 East H-Column Bearing Jamb"
         },
         {
-          "id": "s12-q-009-curtain",
-          "kind": "window_opening",
+          "id": "s12-q-006-spandrel-l3",
+          "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               -2.92891,
               26.87342,
-              0.0
+              -0.45141
             ],
             [
-              11.39868,
-              27.21637,
-              0.0
+              12.05838,
+              27.23216,
+              -0.45141
             ],
             [
-              11.39868,
-              27.21637,
-              4.20624
+              12.05838,
+              27.23216,
+              0.27097
             ],
             [
               -2.92891,
               26.87342,
-              4.20624
+              0.27097
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
+        },
+        {
+          "id": "s12-q-007-spandrel-l2",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              -2.92891,
+              26.87342,
+              -4.42539
+            ],
+            [
+              12.05838,
+              27.23216,
+              -4.42539
+            ],
+            [
+              12.05838,
+              27.23216,
+              -3.52227
+            ],
+            [
+              -2.92891,
+              26.87342,
+              -3.52227
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #7-#8) @ Levels 2 & 3 Level 2 Perimeter Wall Girder"
+        },
+        {
+          "id": "s12-q-008-curtain",
+          "kind": "window_opening",
+          "closed": true,
+          "points_m": [
+            [
+              -2.38714,
+              26.88639,
+              0.27097
+            ],
+            [
+              11.5166,
+              27.21919,
+              0.27097
+            ],
+            [
+              11.5166,
+              27.21919,
+              2.79959
+            ],
+            [
+              -2.38714,
+              26.88639,
+              2.79959
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -109761,36 +110250,36 @@
       ],
       "quad_corners_m": [
         [
-          12.41141,
-          26.97367,
+          12.06185,
+          27.06479,
           -10.38578
         ],
         [
-          33.56004,
-          21.46102,
+          33.21047,
+          21.55214,
           -10.38578
         ],
         [
-          33.56004,
-          21.46102,
+          33.21047,
+          21.55214,
           5.87022
         ],
         [
-          12.41141,
-          26.97367,
+          12.06185,
+          27.06479,
           5.87022
         ]
       ],
       "center_m": [
-        22.98573,
-        24.21735,
+        22.63616,
+        24.30846,
         -2.25778
       ],
       "span_m": 27.238,
       "camera": {
         "target": [
-          22.98573,
-          24.21735,
+          22.63616,
+          24.30846,
           -2.25778
         ],
         "eye_offset_m": [
@@ -109808,14 +110297,14 @@
           "closed": false,
           "points_m": [
             [
-              13.44918,
-              26.70316,
-              4.96824
+              13.28519,
+              26.74591,
+              4.60583
             ],
             [
-              30.24628,
-              22.32479,
-              4.96824
+              31.11312,
+              22.09884,
+              4.60583
             ]
           ],
           "fabrica_material_id": null,
@@ -109831,13 +110320,13 @@
           "closed": false,
           "points_m": [
             [
-              13.44918,
-              26.70316,
+              13.28519,
+              26.74591,
               0.0
             ],
             [
-              30.24628,
-              22.32479,
+              31.11312,
+              22.09884,
               0.0
             ]
           ],
@@ -109854,14 +110343,14 @@
           "closed": false,
           "points_m": [
             [
-              13.44918,
-              26.70316,
-              -4.2672
+              13.28519,
+              26.74591,
+              -3.88346
             ],
             [
-              30.24628,
-              22.32479,
-              -4.2672
+              31.11312,
+              22.09884,
+              -3.88346
             ]
           ],
           "fabrica_material_id": null,
@@ -109872,128 +110361,29 @@
           "notes": "LEVEL 2 (+114'-6\")"
         },
         {
-          "id": "s12-r-004-roof-band",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              13.59665,
-              26.66472,
-              4.20624
-            ],
-            [
-              30.09969,
-              22.363,
-              4.20624
-            ],
-            [
-              30.09969,
-              22.363,
-              5.0292
-            ],
-            [
-              13.59665,
-              26.66472,
-              5.0292
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Roof Eave Concrete Band"
-        },
-        {
-          "id": "s12-r-005-spandrel-l3",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              13.74412,
-              26.62628,
-              -0.762
-            ],
-            [
-              29.95222,
-              22.40144,
-              -0.762
-            ],
-            [
-              29.95222,
-              22.40144,
-              0.0
-            ],
-            [
-              13.74412,
-              26.62628,
-              0.0
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
-        },
-        {
-          "id": "s12-r-006-spandrel-l2",
-          "kind": "structural_wall",
-          "closed": true,
-          "points_m": [
-            [
-              13.74412,
-              26.62628,
-              -4.51104
-            ],
-            [
-              29.95222,
-              22.40144,
-              -4.51104
-            ],
-            [
-              29.95222,
-              22.40144,
-              -3.9624
-            ],
-            [
-              13.74412,
-              26.62628,
-              -3.9624
-            ]
-          ],
-          "fabrica_material_id": "concrete_board_formed",
-          "stroke": "#1d4ed8",
-          "fill": "#3b82f6",
-          "label": "Concrete",
-          "ingetrazo_layer": "L-WALL-CONC",
-          "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 2 Perimeter Wall Footing / Girder"
-        },
-        {
-          "id": "s12-r-007-jamb-w",
+          "id": "s12-r-004-jamb-w",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              13.44918,
-              26.70316,
-              -4.7244
+              14.33401,
+              26.47252,
+              -4.96702
+            ],
+            [
+              14.85842,
+              26.33583,
+              -4.96702
+            ],
+            [
+              14.85842,
+              26.33583,
+              5.14777
             ],
             [
               14.33401,
               26.47252,
-              -4.7244
-            ],
-            [
-              14.33401,
-              26.47252,
-              5.1816
-            ],
-            [
-              13.44918,
-              26.70316,
-              5.1816
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -110004,29 +110394,29 @@
           "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 West H-Column Bearing Jamb"
         },
         {
-          "id": "s12-r-008-jamb-e",
+          "id": "s12-r-005-jamb-e",
           "kind": "h_column",
           "closed": true,
           "points_m": [
             [
-              29.36233,
-              22.55521,
-              -4.7244
+              29.54018,
+              22.50885,
+              -4.96702
             ],
             [
-              30.24716,
-              22.32456,
-              -4.7244
+              30.0643,
+              22.37223,
+              -4.96702
             ],
             [
-              30.24716,
-              22.32456,
-              5.1816
+              30.0643,
+              22.37223,
+              5.14777
             ],
             [
-              29.36233,
-              22.55521,
-              5.1816
+              29.54018,
+              22.50885,
+              5.14777
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -110037,29 +110427,95 @@
           "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 East H-Column Bearing Jamb"
         },
         {
-          "id": "s12-r-009-curtain",
-          "kind": "window_opening",
+          "id": "s12-r-006-spandrel-l3",
+          "kind": "structural_wall",
           "closed": true,
           "points_m": [
             [
               14.33401,
               26.47252,
-              0.0
+              -0.45141
             ],
             [
-              29.36233,
-              22.55521,
-              0.0
+              30.0643,
+              22.37223,
+              -0.45141
             ],
             [
-              29.36233,
-              22.55521,
-              4.20624
+              30.0643,
+              22.37223,
+              0.27097
             ],
             [
               14.33401,
               26.47252,
-              4.20624
+              0.27097
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 3 Edge Girder & Curb"
+        },
+        {
+          "id": "s12-r-007-spandrel-l2",
+          "kind": "structural_wall",
+          "closed": true,
+          "points_m": [
+            [
+              14.33401,
+              26.47252,
+              -4.42539
+            ],
+            [
+              30.0643,
+              22.37223,
+              -4.42539
+            ],
+            [
+              30.0643,
+              22.37223,
+              -3.52227
+            ],
+            [
+              14.33401,
+              26.47252,
+              -3.52227
+            ]
+          ],
+          "fabrica_material_id": "concrete_board_formed",
+          "stroke": "#1d4ed8",
+          "fill": "#3b82f6",
+          "label": "Concrete",
+          "ingetrazo_layer": "L-WALL-CONC",
+          "notes": "North Library Wall (WP #9-#10) @ Levels 2 & 3 Level 2 Perimeter Wall Girder"
+        },
+        {
+          "id": "s12-r-008-curtain",
+          "kind": "window_opening",
+          "closed": true,
+          "points_m": [
+            [
+              14.85842,
+              26.33583,
+              0.27097
+            ],
+            [
+              29.54018,
+              22.50885,
+              0.27097
+            ],
+            [
+              29.54018,
+              22.50885,
+              2.79959
+            ],
+            [
+              14.85842,
+              26.33583,
+              2.79959
             ]
           ],
           "fabrica_material_id": "glass_architectural",
@@ -119936,66 +120392,28 @@
       "placement_note": "South Entry Canopy 17'-0\" x 16'-6\" 2x2 Pipe Column Steel Framing Plan @ Z=+10'-10\"",
       "primitives": [
         {
-          "id": "V-S18-CANOPY-GRID",
-          "kind": "structural_girder_polyline",
-          "closed": true,
-          "points_m": [
-            [
-              -5.334,
-              -20.7772,
-              3.34771
-            ],
-            [
-              -0.1524,
-              -20.7772,
-              3.34771
-            ],
-            [
-              -0.1524,
-              -15.748,
-              3.34771
-            ],
-            [
-              -5.334,
-              -15.748,
-              3.34771
-            ],
-            [
-              -5.334,
-              -20.7772,
-              3.34771
-            ]
-          ],
-          "fabrica_material_id": "steel_a36",
-          "stroke": "#be123c",
-          "fill": "#fb7185",
-          "label": "Steel/Metal",
-          "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 pipe column center-to-center framing grid"
-        },
-        {
-          "id": "V-S18-B1-FASCIA",
+          "id": "V-S18-B1-PERIM-N",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
-              -5.10823,
-              -21.45453,
+              -4.9277,
+              -14.72631,
               3.34771
             ],
             [
-              1.84575,
-              -21.45453,
+              1.48438,
+              -14.72631,
               3.34771
             ],
             [
-              1.84575,
-              -14.59089,
+              1.48438,
+              -14.59098,
               3.34771
             ],
             [
-              -5.10823,
-              -14.59089,
+              -4.9277,
+              -14.59098,
               3.34771
             ]
           ],
@@ -120004,7 +120422,602 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "10C15.3 outer canopy perimeter fascia channel outline"
+          "notes": "North 10C15.3 perimeter fascia channel"
+        },
+        {
+          "id": "V-S18-B1-PERIM-S",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.9277,
+              -21.72543,
+              3.34771
+            ],
+            [
+              1.48438,
+              -21.72543,
+              3.34771
+            ],
+            [
+              1.48438,
+              -21.5901,
+              3.34771
+            ],
+            [
+              -4.9277,
+              -21.5901,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "South 10C15.3 perimeter fascia channel"
+        },
+        {
+          "id": "V-S18-B1-PERIM-W",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.9277,
+              -21.72543,
+              3.34771
+            ],
+            [
+              -4.79207,
+              -21.72543,
+              3.34771
+            ],
+            [
+              -4.79207,
+              -14.59098,
+              3.34771
+            ],
+            [
+              -4.9277,
+              -14.59098,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "West 10C15.3 perimeter fascia channel"
+        },
+        {
+          "id": "V-S18-B1-PERIM-E",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              1.34904,
+              -21.72543,
+              3.34771
+            ],
+            [
+              1.48438,
+              -21.72543,
+              3.34771
+            ],
+            [
+              1.48438,
+              -14.59098,
+              3.34771
+            ],
+            [
+              1.34904,
+              -14.59098,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "East 10C15.3 perimeter fascia channel"
+        },
+        {
+          "id": "V-S18-B1-GIRD-N",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.9277,
+              -16.48744,
+              3.34771
+            ],
+            [
+              1.48438,
+              -16.48744,
+              3.34771
+            ],
+            [
+              1.48438,
+              -16.21648,
+              3.34771
+            ],
+            [
+              -4.9277,
+              -16.21648,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "North twin 8C18.75 main girder"
+        },
+        {
+          "id": "V-S18-B1-GIRD-S",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -4.9277,
+              -21.09328,
+              3.34771
+            ],
+            [
+              1.48438,
+              -21.09328,
+              3.34771
+            ],
+            [
+              1.48438,
+              -20.82231,
+              3.34771
+            ],
+            [
+              -4.9277,
+              -20.82231,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "South twin 8C18.75 main girder"
+        },
+        {
+          "id": "V-S18-B1-JOIST-1",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -3.93405,
+              -14.59098,
+              3.34771
+            ],
+            [
+              -3.93405,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #1"
+        },
+        {
+          "id": "V-S18-B1-JOIST-2",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -2.94071,
+              -14.59098,
+              3.34771
+            ],
+            [
+              -2.94071,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #2"
+        },
+        {
+          "id": "V-S18-B1-JOIST-3",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -1.85715,
+              -14.59098,
+              3.34771
+            ],
+            [
+              -1.85715,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #3"
+        },
+        {
+          "id": "V-S18-B1-JOIST-4",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              -0.77328,
+              -14.59098,
+              3.34771
+            ],
+            [
+              -0.77328,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #4"
+        },
+        {
+          "id": "V-S18-B1-JOIST-5",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              0.31059,
+              -14.59098,
+              3.34771
+            ],
+            [
+              0.31059,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #5"
+        },
+        {
+          "id": "V-S18-B1-JOIST-6",
+          "kind": "structural_member",
+          "closed": false,
+          "points_m": [
+            [
+              1.39416,
+              -14.59098,
+              3.34771
+            ],
+            [
+              1.39416,
+              -21.72543,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "8C8.5 steel joist #6"
+        },
+        {
+          "id": "V-S18-B1-COL-NW",
+          "kind": "column_round",
+          "closed": true,
+          "points_m": [
+            [
+              -4.13736,
+              -16.35181,
+              3.34771
+            ],
+            [
+              -4.15869,
+              -16.27287,
+              3.34771
+            ],
+            [
+              -4.2163,
+              -16.21495,
+              3.34771
+            ],
+            [
+              -4.29555,
+              -16.19392,
+              3.34771
+            ],
+            [
+              -4.37449,
+              -16.21495,
+              3.34771
+            ],
+            [
+              -4.4324,
+              -16.27287,
+              3.34771
+            ],
+            [
+              -4.45343,
+              -16.35181,
+              3.34771
+            ],
+            [
+              -4.4324,
+              -16.43106,
+              3.34771
+            ],
+            [
+              -4.37449,
+              -16.48897,
+              3.34771
+            ],
+            [
+              -4.29555,
+              -16.51,
+              3.34771
+            ],
+            [
+              -4.2163,
+              -16.48897,
+              3.34771
+            ],
+            [
+              -4.15869,
+              -16.43106,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\" pipe column NW"
+        },
+        {
+          "id": "V-S18-B1-COL-NE",
+          "kind": "column_round",
+          "closed": true,
+          "points_m": [
+            [
+              1.10063,
+              -16.35181,
+              3.34771
+            ],
+            [
+              1.0796,
+              -16.27287,
+              3.34771
+            ],
+            [
+              1.02169,
+              -16.21495,
+              3.34771
+            ],
+            [
+              0.94275,
+              -16.19392,
+              3.34771
+            ],
+            [
+              0.8635,
+              -16.21495,
+              3.34771
+            ],
+            [
+              0.80589,
+              -16.27287,
+              3.34771
+            ],
+            [
+              0.78456,
+              -16.35181,
+              3.34771
+            ],
+            [
+              0.80589,
+              -16.43106,
+              3.34771
+            ],
+            [
+              0.8635,
+              -16.48897,
+              3.34771
+            ],
+            [
+              0.94275,
+              -16.51,
+              3.34771
+            ],
+            [
+              1.02169,
+              -16.48897,
+              3.34771
+            ],
+            [
+              1.0796,
+              -16.43106,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\" pipe column NE"
+        },
+        {
+          "id": "V-S18-B1-COL-SW",
+          "kind": "column_round",
+          "closed": true,
+          "points_m": [
+            [
+              -4.13736,
+              -20.95795,
+              3.34771
+            ],
+            [
+              -4.15869,
+              -20.8787,
+              3.34771
+            ],
+            [
+              -4.2163,
+              -20.82109,
+              3.34771
+            ],
+            [
+              -4.29555,
+              -20.79976,
+              3.34771
+            ],
+            [
+              -4.37449,
+              -20.82109,
+              3.34771
+            ],
+            [
+              -4.4324,
+              -20.8787,
+              3.34771
+            ],
+            [
+              -4.45343,
+              -20.95795,
+              3.34771
+            ],
+            [
+              -4.4324,
+              -21.03689,
+              3.34771
+            ],
+            [
+              -4.37449,
+              -21.0948,
+              3.34771
+            ],
+            [
+              -4.29555,
+              -21.11583,
+              3.34771
+            ],
+            [
+              -4.2163,
+              -21.0948,
+              3.34771
+            ],
+            [
+              -4.15869,
+              -21.03689,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\" pipe column SW"
+        },
+        {
+          "id": "V-S18-B1-COL-SE",
+          "kind": "column_round",
+          "closed": true,
+          "points_m": [
+            [
+              1.10063,
+              -20.95795,
+              3.34771
+            ],
+            [
+              1.0796,
+              -20.8787,
+              3.34771
+            ],
+            [
+              1.02169,
+              -20.82109,
+              3.34771
+            ],
+            [
+              0.94275,
+              -20.79976,
+              3.34771
+            ],
+            [
+              0.8635,
+              -20.82109,
+              3.34771
+            ],
+            [
+              0.80589,
+              -20.8787,
+              3.34771
+            ],
+            [
+              0.78456,
+              -20.95795,
+              3.34771
+            ],
+            [
+              0.80589,
+              -21.03689,
+              3.34771
+            ],
+            [
+              0.8635,
+              -21.0948,
+              3.34771
+            ],
+            [
+              0.94275,
+              -21.11583,
+              3.34771
+            ],
+            [
+              1.02169,
+              -21.0948,
+              3.34771
+            ],
+            [
+              1.0796,
+              -21.03689,
+              3.34771
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "5\" pipe column SE"
         }
       ],
       "key": "49-s18:B1/S18",
@@ -120421,29 +121434,49 @@
       "placement_note": "SW Entry Canopy 5\"\u00d8 Pipe Column Top Cap & Twin 8C18.75 Girder Seat",
       "primitives": [
         {
-          "id": "V-S18-A5-CHAN1",
+          "id": "V-S18-A5-CH-L",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
               -5.334,
-              -20.86751,
-              3.21168
+              -20.88251,
+              3.21905
             ],
             [
               -5.334,
-              -20.80731,
-              3.21168
+              -20.79229,
+              3.21905
             ],
             [
               -5.334,
-              -20.80731,
-              3.4525
+              -20.79229,
+              3.44491
             ],
             [
               -5.334,
-              -20.86751,
-              3.4525
+              -20.88251,
+              3.44491
+            ],
+            [
+              -5.334,
+              -20.88251,
+              3.42236
+            ],
+            [
+              -5.334,
+              -20.81484,
+              3.42236
+            ],
+            [
+              -5.334,
+              -20.81484,
+              3.24191
+            ],
+            [
+              -5.334,
+              -20.88251,
+              3.24191
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120451,32 +121484,52 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "8C18.75 twin girder channel (north web)"
+          "notes": "Left 8C18.75 C-channel cross-section"
         },
         {
-          "id": "V-S18-A5-CHAN2",
+          "id": "V-S18-A5-CH-R",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
               -5.334,
-              -20.73956,
-              3.21168
+              -20.67189,
+              3.21905
             ],
             [
               -5.334,
-              -20.67936,
-              3.21168
+              -20.58137,
+              3.21905
             ],
             [
               -5.334,
-              -20.67936,
-              3.4525
+              -20.58137,
+              3.24191
             ],
             [
               -5.334,
-              -20.73956,
-              3.4525
+              -20.64934,
+              3.24191
+            ],
+            [
+              -5.334,
+              -20.64934,
+              3.42236
+            ],
+            [
+              -5.334,
+              -20.58137,
+              3.42236
+            ],
+            [
+              -5.334,
+              -20.58137,
+              3.44491
+            ],
+            [
+              -5.334,
+              -20.67189,
+              3.44491
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120484,7 +121537,40 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "8C18.75 twin girder channel (south web)"
+          "notes": "Right 8C18.75 C-channel cross-section"
+        },
+        {
+          "id": "V-S18-A5-CAP",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -5.334,
+              -20.88251,
+              3.18156
+            ],
+            [
+              -5.334,
+              -20.58137,
+              3.18156
+            ],
+            [
+              -5.334,
+              -20.58137,
+              3.21905
+            ],
+            [
+              -5.334,
+              -20.88251,
+              3.21905
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "1\"x8\"x9\" steel cap plate"
         },
         {
           "id": "V-S18-A5-PIPE",
@@ -120493,23 +121579,23 @@
           "points_m": [
             [
               -5.334,
-              -20.82234,
-              3.06117
+              -20.79229,
+              3.05355
             ],
             [
               -5.334,
-              -20.73206,
-              3.06117
+              -20.67189,
+              3.05355
             ],
             [
               -5.334,
-              -20.73206,
-              3.21168
+              -20.67189,
+              3.18156
             ],
             [
               -5.334,
-              -20.82234,
-              3.21168
+              -20.79229,
+              3.18156
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120517,7 +121603,7 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "5\"\u00d8 extra-strong steel pipe column shaft"
+          "notes": "5\" extra-strong pipe column"
         }
       ],
       "key": "49-s18:A5/S18",
@@ -120613,23 +121699,23 @@
           "points_m": [
             [
               -5.09016,
-              -18.4261,
-              3.19662
+              -18.35085,
+              3.22658
             ],
             [
               -5.09016,
-              -17.76384,
-              3.19662
+              -17.65834,
+              3.22658
             ],
             [
               -5.09016,
-              -17.76384,
-              3.4525
+              -17.65834,
+              3.42226
             ],
             [
               -5.09016,
-              -18.4261,
-              3.4525
+              -18.35085,
+              3.42226
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120637,32 +121723,32 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "Continuous 8C8.5 canopy roof joist crossing twin 8C18.75"
+          "notes": "Horizontal 8C8.5 framing channels"
         },
         {
-          "id": "V-S18-A6-G1",
+          "id": "V-S18-A6-CH-L",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
               -5.09016,
-              -18.27559,
-              3.19662
+              -18.14023,
+              3.21165
             ],
             [
               -5.09016,
-              -18.11003,
-              3.19662
+              -18.06495,
+              3.21165
             ],
             [
               -5.09016,
-              -18.11003,
-              3.4525
+              -18.06495,
+              3.45244
             ],
             [
               -5.09016,
-              -18.27559,
-              3.4525
+              -18.14023,
+              3.45244
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120670,32 +121756,32 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "8C18.75 left web pocket"
+          "notes": "Left 8C18.75 girder channel"
         },
         {
-          "id": "V-S18-A6-G2",
+          "id": "V-S18-A6-CH-R",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
               -5.09016,
-              -18.03477,
-              3.19662
+              -17.94455,
+              3.21165
             ],
             [
               -5.09016,
-              -17.8692,
-              3.19662
+              -17.86927,
+              3.21165
             ],
             [
               -5.09016,
-              -17.8692,
-              3.4525
+              -17.86927,
+              3.45244
             ],
             [
               -5.09016,
-              -18.03477,
-              3.4525
+              -17.94455,
+              3.45244
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120703,7 +121789,7 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "8C18.75 right web pocket"
+          "notes": "Right 8C18.75 girder channel"
         }
       ],
       "key": "49-s18:A6/S18",
@@ -120798,24 +121884,24 @@
           "closed": true,
           "points_m": [
             [
-              -5.89093,
+              -5.7178,
               -20.7772,
-              3.21168
+              3.23411
             ],
             [
-              -5.31894,
+              -5.35662,
               -20.7772,
-              3.21168
+              3.23411
             ],
             [
-              -5.31894,
+              -5.35662,
               -20.7772,
-              3.43744
+              3.42979
             ],
             [
-              -5.89093,
+              -5.7178,
               -20.7772,
-              3.43744
+              3.42979
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120823,32 +121909,52 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "8C8.5 joist framing into 10C15.3 fascia"
+          "notes": "Horizontal 8C8.5 framing channel"
         },
         {
-          "id": "V-S18-A7-FASCIA",
+          "id": "V-S18-A7-10C",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
-              -5.31894,
+              -5.35662,
               -20.7772,
-              3.18156
+              3.189
             ],
             [
-              -5.22863,
+              -5.2664,
               -20.7772,
-              3.18156
+              3.189
             ],
             [
-              -5.22863,
+              -5.2664,
               -20.7772,
-              3.48261
+              3.47521
             ],
             [
-              -5.31894,
+              -5.35662,
               -20.7772,
-              3.48261
+              3.47521
+            ],
+            [
+              -5.35662,
+              -20.7772,
+              3.44869
+            ],
+            [
+              -5.29261,
+              -20.7772,
+              3.44869
+            ],
+            [
+              -5.29261,
+              -20.7772,
+              3.21552
+            ],
+            [
+              -5.35662,
+              -20.7772,
+              3.21552
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120856,7 +121962,7 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "10C15.3 perimeter canopy fascia channel section"
+          "notes": "10C15.3 perimeter edge C-channel cross-section"
         }
       ],
       "key": "49-s18:A7/S18",
@@ -120952,23 +122058,23 @@
           "points_m": [
             [
               -5.334,
-              -20.85246,
-              0.39133
+              -20.88266,
+              0.39145
             ],
             [
               -5.334,
-              -20.73206,
-              0.39133
+              -20.74702,
+              0.39145
             ],
             [
               -5.334,
-              -20.73206,
-              0.61713
+              -20.74702,
+              0.58714
             ],
             [
               -5.334,
-              -20.85246,
-              0.61713
+              -20.88266,
+              0.58714
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -120976,7 +122082,7 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "5\"\u00d8 pipe column welded to 1\" base plate"
+          "notes": "5\" extra-strong pipe column base"
         },
         {
           "id": "V-S18-A8-PLATE",
@@ -120985,23 +122091,23 @@
           "points_m": [
             [
               -5.334,
-              -20.92771,
-              0.34619
+              -20.95795,
+              0.36128
             ],
             [
               -5.334,
-              -20.64175,
-              0.34619
+              -20.67174,
+              0.36128
             ],
             [
               -5.334,
-              -20.64175,
-              0.39133
+              -20.67174,
+              0.39145
             ],
             [
               -5.334,
-              -20.92771,
-              0.39133
+              -20.95795,
+              0.39145
             ]
           ],
           "fabrica_material_id": "steel_a36",
@@ -121009,32 +122115,32 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "1\"x12\"x12\" steel baseplate on concrete curb"
+          "notes": "1\"x12\"x12\" steel baseplate"
         },
         {
-          "id": "V-S18-A8-CONC",
+          "id": "V-S18-A8-PAD",
           "kind": "assembly_zone",
           "closed": true,
           "points_m": [
             [
               -5.334,
-              -21.01802,
-              0.15051
+              -21.01799,
+              0.24088
             ],
             [
               -5.334,
-              -20.55143,
-              0.15051
+              -20.59645,
+              0.24088
             ],
             [
               -5.334,
-              -20.55143,
-              0.34619
+              -20.59645,
+              0.36128
             ],
             [
               -5.334,
-              -21.01802,
-              0.34619
+              -21.01799,
+              0.36128
             ]
           ],
           "fabrica_material_id": "concrete_board_formed",
@@ -121042,7 +122148,7 @@
           "fill": "#3b82f6",
           "label": "Concrete",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "Concrete grade beam pier & anchor bolt zone"
+          "notes": "Concrete pier & grout pad"
         }
       ],
       "key": "49-s18:A8/S18",
@@ -121132,38 +122238,28 @@
       "placement_note": "Canopy SE Fascia Corner Miter Plan A9/S18 (10C15.3)",
       "primitives": [
         {
-          "id": "V-S18-A9-CORNER",
+          "id": "V-S18-A9-VERT",
           "kind": "structural_member",
           "closed": true,
           "points_m": [
             [
-              -0.45345,
-              -20.73206,
+              -0.26521,
+              -20.79238,
               3.33247
             ],
             [
-              -0.2126,
-              -20.73206,
+              -0.18992,
+              -20.79238,
               3.33247
             ],
             [
-              -0.2126,
-              -20.49121,
+              -0.18992,
+              -20.50617,
               3.33247
             ],
             [
-              -0.1524,
-              -20.49121,
-              3.33247
-            ],
-            [
-              -0.1524,
-              -20.79226,
-              3.33247
-            ],
-            [
-              -0.45345,
-              -20.79226,
+              -0.26521,
+              -20.50617,
               3.33247
             ]
           ],
@@ -121172,7 +122268,40 @@
           "fill": "#fb7185",
           "label": "Steel/Metal",
           "ingetrazo_layer": "5_Structural_Frame",
-          "notes": "Mitered L-corner of 10C15.3 fascia channels"
+          "notes": "Corner channel N-S leg"
+        },
+        {
+          "id": "V-S18-A9-HORIZ",
+          "kind": "structural_member",
+          "closed": true,
+          "points_m": [
+            [
+              -0.58128,
+              -20.79238,
+              3.33247
+            ],
+            [
+              -0.18992,
+              -20.79238,
+              3.33247
+            ],
+            [
+              -0.18992,
+              -20.71709,
+              3.33247
+            ],
+            [
+              -0.58128,
+              -20.71709,
+              3.33247
+            ]
+          ],
+          "fabrica_material_id": "steel_a36",
+          "stroke": "#be123c",
+          "fill": "#fb7185",
+          "label": "Steel/Metal",
+          "ingetrazo_layer": "5_Structural_Frame",
+          "notes": "Corner channel E-W leg"
         }
       ],
       "key": "49-s18:A9/S18",

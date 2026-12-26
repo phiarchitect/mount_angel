@@ -298,63 +298,133 @@
   ],
   "primitives": [
     {
-      "id": "s6c-001-caisson-shaft",
+      "id": "s6c-001-caisson-cap",
       "detail_id": "C/S6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.9,
-          -4.0
+          -0.543,
+          1.481
         ],
         [
-          0.9,
-          -4.0
+          0.938,
+          1.481
         ],
         [
-          0.9,
-          1.5
+          0.938,
+          3.753
         ],
         [
-          -0.9,
-          1.5
+          -0.543,
+          3.753
         ]
       ],
       "closed": true,
-      "thickness_in": 22.0,
+      "thickness_in": 17.8,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Drilled Concrete Caisson Shaft & Reinforcing Cage",
+      "notes": "Drilled Caisson Grade-Beam Cap",
       "label": null
     },
     {
-      "id": "s6c-002-caisson-bell",
+      "id": "s6c-002-caisson-shaft",
       "detail_id": "C/S6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.9,
-          -4.0
+          -0.543,
+          -3.654
         ],
         [
-          0.9,
-          -4.0
+          0.84,
+          -3.654
         ],
         [
-          2.2,
-          -5.5
+          0.84,
+          1.481
         ],
         [
-          -2.2,
-          -5.5
+          -0.543,
+          1.481
         ]
       ],
       "closed": true,
-      "thickness_in": 24.0,
+      "thickness_in": 16.6,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "30\u00b0 Belled Caisson Base",
+      "notes": "Straight Drilled Concrete Caisson Shaft",
+      "label": null
+    },
+    {
+      "id": "s6c-003-caisson-spiral",
+      "detail_id": "C/S6",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          0.7,
+          -0.45
+        ],
+        [
+          0.646,
+          -0.211
+        ],
+        [
+          0.493,
+          -0.02
+        ],
+        [
+          0.272,
+          0.086
+        ],
+        [
+          0.028,
+          0.086
+        ],
+        [
+          -0.193,
+          -0.02
+        ],
+        [
+          -0.346,
+          -0.211
+        ],
+        [
+          -0.4,
+          -0.45
+        ],
+        [
+          -0.346,
+          -0.689
+        ],
+        [
+          -0.193,
+          -0.88
+        ],
+        [
+          0.028,
+          -0.986
+        ],
+        [
+          0.272,
+          -0.986
+        ],
+        [
+          0.493,
+          -0.88
+        ],
+        [
+          0.646,
+          -0.689
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 13.2,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STR-COL",
+      "notes": "Caisson Spiral Rebar Core Plan Section",
       "label": null
     },
     {
@@ -478,63 +548,93 @@
       "label": null
     },
     {
-      "id": "s6ret-001-ret-stem",
+      "id": "s6ret-001-ret-head",
       "detail_id": "RET_WALL/S6",
-      "kind": "structural_wall",
+      "kind": "structural_slab",
       "points_ft": [
         [
-          -0.6,
-          -7.5
+          -1.926,
+          4.915
         ],
         [
-          0.6,
-          -7.5
+          1.63,
+          4.915
         ],
         [
-          0.6,
-          8.0
+          1.63,
+          5.932
         ],
         [
-          -0.6,
-          8.0
+          -1.926,
+          5.932
         ]
       ],
       "closed": true,
-      "thickness_in": 14.0,
+      "thickness_in": 12.2,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Cantilever Concrete Retaining Wall Stem (12\"-16\")",
+      "notes": "Retaining Wall Top Slab T-Head",
       "label": null
     },
     {
-      "id": "s6ret-002-ret-foot",
+      "id": "s6ret-002-ret-stem",
       "detail_id": "RET_WALL/S6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -3.5,
-          -9.2
+          -0.889,
+          -6.949
         ],
         [
-          2.8,
-          -9.2
+          0.148,
+          -6.949
         ],
         [
-          2.8,
-          -7.5
+          0.148,
+          4.915
         ],
         [
-          -3.5,
-          -7.5
+          -0.889,
+          4.915
         ]
       ],
       "closed": true,
-      "thickness_in": 20.0,
+      "thickness_in": 12.4,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Cantilever Retaining Wall Toe & Heel Footing",
+      "notes": "Cantilever Concrete Retaining Wall Stem",
+      "label": null
+    },
+    {
+      "id": "s6ret-003-ret-foot",
+      "detail_id": "RET_WALL/S6",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.037,
+          -9.322
+        ],
+        [
+          0.741,
+          -9.322
+        ],
+        [
+          0.741,
+          -6.949
+        ],
+        [
+          -1.037,
+          -6.949
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 21.3,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Retaining Wall Bottom Grade-Beam Footing",
       "label": null
     }
   ],

@@ -627,66 +627,6 @@
       "notes": "East Canopy Grade Beam 3 to main foundation wall"
     },
     {
-      "id": "V-S18-CANOPY-GRID",
-      "detail_id": "B1/S18",
-      "kind": "structural_girder_polyline",
-      "points_ft": [
-        [
-          0.0,
-          0.0
-        ],
-        [
-          17.0,
-          0.0
-        ],
-        [
-          17.0,
-          16.5
-        ],
-        [
-          0.0,
-          16.5
-        ],
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "closed": true,
-      "material_id": "CANOPY_COL_GRID",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "17'-0\" E-W x 16'-6\" N-S 2x2 5\"\u00d8 pipe column center-to-center framing grid"
-    },
-    {
-      "id": "V-S18-B1-FASCIA",
-      "detail_id": "B1/S18",
-      "kind": "structural_member",
-      "points_ft": [
-        [
-          0.7407,
-          -2.2222
-        ],
-        [
-          23.5556,
-          -2.2222
-        ],
-        [
-          23.5556,
-          20.2963
-        ],
-        [
-          0.7407,
-          20.2963
-        ]
-      ],
-      "closed": true,
-      "material_id": "CANOPY_10C15_3",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "10C15.3 outer canopy perimeter fascia channel outline"
-    },
-    {
       "id": "V-S18-A2-GB1",
       "detail_id": "A2/S18",
       "kind": "assembly_zone",
@@ -827,60 +767,667 @@
       "notes": "Outer 5\"\u00d8 pipe column elevation"
     },
     {
-      "id": "V-S18-A5-CHAN1",
-      "detail_id": "A5/S18",
+      "id": "V-S18-B1-PERIM-N",
+      "detail_id": "B1/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.2963,
-          -0.2963
+          1.333,
+          19.852
         ],
         [
-          -0.0988,
-          -0.2963
+          22.37,
+          19.852
         ],
         [
-          -0.0988,
-          0.4938
+          22.37,
+          20.296
         ],
         [
-          -0.2963,
-          0.4938
+          1.333,
+          20.296
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C18_L",
+      "thickness_in": 5.3,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "8C18.75 twin girder channel (north web)"
+      "notes": "North 10C15.3 perimeter fascia channel"
     },
     {
-      "id": "V-S18-A5-CHAN2",
+      "id": "V-S18-B1-PERIM-S",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.333,
+          -3.111
+        ],
+        [
+          22.37,
+          -3.111
+        ],
+        [
+          22.37,
+          -2.667
+        ],
+        [
+          1.333,
+          -2.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "South 10C15.3 perimeter fascia channel"
+    },
+    {
+      "id": "V-S18-B1-PERIM-W",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.333,
+          -3.111
+        ],
+        [
+          1.778,
+          -3.111
+        ],
+        [
+          1.778,
+          20.296
+        ],
+        [
+          1.333,
+          20.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "West 10C15.3 perimeter fascia channel"
+    },
+    {
+      "id": "V-S18-B1-PERIM-E",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          21.926,
+          -3.111
+        ],
+        [
+          22.37,
+          -3.111
+        ],
+        [
+          22.37,
+          20.296
+        ],
+        [
+          21.926,
+          20.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "East 10C15.3 perimeter fascia channel"
+    },
+    {
+      "id": "V-S18-B1-GIRD-N",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.333,
+          14.074
+        ],
+        [
+          22.37,
+          14.074
+        ],
+        [
+          22.37,
+          14.963
+        ],
+        [
+          1.333,
+          14.963
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "North twin 8C18.75 main girder"
+    },
+    {
+      "id": "V-S18-B1-GIRD-S",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          1.333,
+          -1.037
+        ],
+        [
+          22.37,
+          -1.037
+        ],
+        [
+          22.37,
+          -0.148
+        ],
+        [
+          1.333,
+          -0.148
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.6,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "South twin 8C18.75 main girder"
+    },
+    {
+      "id": "V-S18-B1-JOIST-1",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          4.593,
+          20.296
+        ],
+        [
+          4.593,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #1"
+    },
+    {
+      "id": "V-S18-B1-JOIST-2",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.852,
+          20.296
+        ],
+        [
+          7.852,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #2"
+    },
+    {
+      "id": "V-S18-B1-JOIST-3",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          11.407,
+          20.296
+        ],
+        [
+          11.407,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #3"
+    },
+    {
+      "id": "V-S18-B1-JOIST-4",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          14.963,
+          20.296
+        ],
+        [
+          14.963,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #4"
+    },
+    {
+      "id": "V-S18-B1-JOIST-5",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          18.519,
+          20.296
+        ],
+        [
+          18.519,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #5"
+    },
+    {
+      "id": "V-S18-B1-JOIST-6",
+      "detail_id": "B1/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          22.074,
+          20.296
+        ],
+        [
+          22.074,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": 2.3,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "8C8.5 steel joist #6"
+    },
+    {
+      "id": "V-S18-B1-COL-NW",
+      "detail_id": "B1/S18",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          3.926,
+          14.519
+        ],
+        [
+          3.856,
+          14.778
+        ],
+        [
+          3.667,
+          14.968
+        ],
+        [
+          3.407,
+          15.037
+        ],
+        [
+          3.148,
+          14.968
+        ],
+        [
+          2.958,
+          14.778
+        ],
+        [
+          2.889,
+          14.519
+        ],
+        [
+          2.958,
+          14.259
+        ],
+        [
+          3.148,
+          14.069
+        ],
+        [
+          3.407,
+          14.0
+        ],
+        [
+          3.667,
+          14.069
+        ],
+        [
+          3.856,
+          14.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\" pipe column NW"
+    },
+    {
+      "id": "V-S18-B1-COL-NE",
+      "detail_id": "B1/S18",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          21.111,
+          14.519
+        ],
+        [
+          21.042,
+          14.778
+        ],
+        [
+          20.852,
+          14.968
+        ],
+        [
+          20.593,
+          15.037
+        ],
+        [
+          20.333,
+          14.968
+        ],
+        [
+          20.144,
+          14.778
+        ],
+        [
+          20.074,
+          14.519
+        ],
+        [
+          20.144,
+          14.259
+        ],
+        [
+          20.333,
+          14.069
+        ],
+        [
+          20.593,
+          14.0
+        ],
+        [
+          20.852,
+          14.069
+        ],
+        [
+          21.042,
+          14.259
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\" pipe column NE"
+    },
+    {
+      "id": "V-S18-B1-COL-SW",
+      "detail_id": "B1/S18",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          3.926,
+          -0.593
+        ],
+        [
+          3.856,
+          -0.333
+        ],
+        [
+          3.667,
+          -0.144
+        ],
+        [
+          3.407,
+          -0.074
+        ],
+        [
+          3.148,
+          -0.144
+        ],
+        [
+          2.958,
+          -0.333
+        ],
+        [
+          2.889,
+          -0.593
+        ],
+        [
+          2.958,
+          -0.852
+        ],
+        [
+          3.148,
+          -1.042
+        ],
+        [
+          3.407,
+          -1.111
+        ],
+        [
+          3.667,
+          -1.042
+        ],
+        [
+          3.856,
+          -0.852
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\" pipe column SW"
+    },
+    {
+      "id": "V-S18-B1-COL-SE",
+      "detail_id": "B1/S18",
+      "kind": "column_round",
+      "points_ft": [
+        [
+          21.111,
+          -0.593
+        ],
+        [
+          21.042,
+          -0.333
+        ],
+        [
+          20.852,
+          -0.144
+        ],
+        [
+          20.593,
+          -0.074
+        ],
+        [
+          20.333,
+          -0.144
+        ],
+        [
+          20.144,
+          -0.333
+        ],
+        [
+          20.074,
+          -0.593
+        ],
+        [
+          20.144,
+          -0.852
+        ],
+        [
+          20.333,
+          -1.042
+        ],
+        [
+          20.593,
+          -1.111
+        ],
+        [
+          20.852,
+          -1.042
+        ],
+        [
+          21.042,
+          -0.852
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 5.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "5\" pipe column SE"
+    },
+    {
+      "id": "V-S18-A5-CH-L",
       "detail_id": "A5/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          0.1235,
-          -0.2963
+          -0.3455,
+          -0.2721
         ],
         [
-          0.321,
-          -0.2963
+          -0.0495,
+          -0.2721
         ],
         [
-          0.321,
-          0.4938
+          -0.0495,
+          0.4689
         ],
         [
-          0.1235,
-          0.4938
+          -0.3455,
+          0.4689
+        ],
+        [
+          -0.3455,
+          0.3949
+        ],
+        [
+          -0.1235,
+          0.3949
+        ],
+        [
+          -0.1235,
+          -0.1971
+        ],
+        [
+          -0.3455,
+          -0.1971
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C18_R",
+      "thickness_in": 3.5,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "8C18.75 twin girder channel (south web)"
+      "notes": "Left 8C18.75 C-channel cross-section"
+    },
+    {
+      "id": "V-S18-A5-CH-R",
+      "detail_id": "A5/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.3455,
+          -0.2721
+        ],
+        [
+          0.6425,
+          -0.2721
+        ],
+        [
+          0.6425,
+          -0.1971
+        ],
+        [
+          0.4195,
+          -0.1971
+        ],
+        [
+          0.4195,
+          0.3949
+        ],
+        [
+          0.6425,
+          0.3949
+        ],
+        [
+          0.6425,
+          0.4689
+        ],
+        [
+          0.3455,
+          0.4689
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Right 8C18.75 C-channel cross-section"
+    },
+    {
+      "id": "V-S18-A5-CAP",
+      "detail_id": "A5/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -0.3455,
+          -0.3951
+        ],
+        [
+          0.6425,
+          -0.3951
+        ],
+        [
+          0.6425,
+          -0.2721
+        ],
+        [
+          -0.3455,
+          -0.2721
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "1\"x8\"x9\" steel cap plate"
     },
     {
       "id": "V-S18-A5-PIPE",
@@ -888,27 +1435,28 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.1481,
-          -0.7901
+          -0.0495,
+          -0.8151
         ],
         [
-          0.1481,
-          -0.7901
+          0.3455,
+          -0.8151
         ],
         [
-          0.1481,
-          -0.2963
+          0.3455,
+          -0.3951
         ],
         [
-          -0.1481,
-          -0.2963
+          -0.0495,
+          -0.3951
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_5PIPE",
+      "thickness_in": 5.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "5\"\u00d8 extra-strong steel pipe column shaft"
+      "notes": "5\" extra-strong pipe column"
     },
     {
       "id": "V-S18-A6-JOIST",
@@ -916,83 +1464,86 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -1.0864,
-          -0.3457
+          -0.8395,
+          -0.2474
         ],
         [
-          1.0864,
-          -0.3457
+          1.4325,
+          -0.2474
         ],
         [
-          1.0864,
-          0.4938
+          1.4325,
+          0.3946
         ],
         [
-          -1.0864,
-          0.4938
+          -0.8395,
+          0.3946
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C85",
+      "thickness_in": 3.5,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Continuous 8C8.5 canopy roof joist crossing twin 8C18.75"
+      "notes": "Horizontal 8C8.5 framing channels"
     },
     {
-      "id": "V-S18-A6-G1",
+      "id": "V-S18-A6-CH-L",
       "detail_id": "A6/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.5926,
-          -0.3457
+          -0.1485,
+          -0.2964
         ],
         [
-          -0.0494,
-          -0.3457
+          0.0985,
+          -0.2964
         ],
         [
-          -0.0494,
-          0.4938
+          0.0985,
+          0.4936
         ],
         [
-          -0.5926,
-          0.4938
+          -0.1485,
+          0.4936
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C18_1",
+      "thickness_in": 3.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "8C18.75 left web pocket"
+      "notes": "Left 8C18.75 girder channel"
     },
     {
-      "id": "V-S18-A6-G2",
+      "id": "V-S18-A6-CH-R",
       "detail_id": "A6/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          0.1975,
-          -0.3457
+          0.4935,
+          -0.2964
         ],
         [
-          0.7407,
-          -0.3457
+          0.7405,
+          -0.2964
         ],
         [
-          0.7407,
-          0.4938
+          0.7405,
+          0.4936
         ],
         [
-          0.1975,
-          0.4938
+          0.4935,
+          0.4936
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C18_2",
+      "thickness_in": 3.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "8C18.75 right web pocket"
+      "notes": "Right 8C18.75 girder channel"
     },
     {
       "id": "V-S18-A7-JOIST",
@@ -1000,55 +1551,73 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -1.8272,
-          -0.2963
+          -1.2592,
+          -0.2227
         ],
         [
-          0.0494,
-          -0.2963
+          -0.0742,
+          -0.2227
         ],
         [
-          0.0494,
-          0.4444
+          -0.0742,
+          0.4193
         ],
         [
-          -1.8272,
-          0.4444
+          -1.2592,
+          0.4193
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_8C_JOIST",
+      "thickness_in": 3.5,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "8C8.5 joist framing into 10C15.3 fascia"
+      "notes": "Horizontal 8C8.5 framing channel"
     },
     {
-      "id": "V-S18-A7-FASCIA",
+      "id": "V-S18-A7-10C",
       "detail_id": "A7/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          0.0494,
-          -0.3951
+          -0.0742,
+          -0.3707
         ],
         [
-          0.3457,
-          -0.3951
+          0.2218,
+          -0.3707
         ],
         [
-          0.3457,
-          0.5926
+          0.2218,
+          0.5683
         ],
         [
-          0.0494,
-          0.5926
+          -0.0742,
+          0.5683
+        ],
+        [
+          -0.0742,
+          0.4813
+        ],
+        [
+          0.1358,
+          0.4813
+        ],
+        [
+          0.1358,
+          -0.2837
+        ],
+        [
+          -0.0742,
+          -0.2837
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_10C153",
+      "thickness_in": 3.5,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "10C15.3 perimeter canopy fascia channel section"
+      "notes": "10C15.3 perimeter edge C-channel cross-section"
     },
     {
       "id": "V-S18-A8-PIPE",
@@ -1056,27 +1625,28 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.2469,
-          -0.0494
+          -0.346,
+          -0.049
         ],
         [
-          0.1481,
-          -0.0494
+          0.099,
+          -0.049
         ],
         [
-          0.1481,
-          0.6914
+          0.099,
+          0.593
         ],
         [
-          -0.2469,
-          0.6914
+          -0.346,
+          0.593
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_5PIPE_BASE",
+      "thickness_in": 5.3,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "5\"\u00d8 pipe column welded to 1\" base plate"
+      "notes": "5\" extra-strong pipe column base"
     },
     {
       "id": "V-S18-A8-PLATE",
@@ -1084,91 +1654,115 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.4938,
-          -0.1975
+          -0.593,
+          -0.148
         ],
         [
-          0.4444,
-          -0.1975
+          0.346,
+          -0.148
         ],
         [
-          0.4444,
-          -0.0494
+          0.346,
+          -0.049
         ],
         [
-          -0.4938,
-          -0.0494
+          -0.593,
+          -0.049
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_BASEPLATE",
+      "thickness_in": 1.2,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "1\"x12\"x12\" steel baseplate on concrete curb"
+      "notes": "1\"x12\"x12\" steel baseplate"
     },
     {
-      "id": "V-S18-A8-CONC",
+      "id": "V-S18-A8-PAD",
       "detail_id": "A8/S18",
       "kind": "assembly_zone",
       "points_ft": [
         [
-          -0.7901,
-          -0.8395
+          -0.79,
+          -0.543
         ],
         [
-          0.7407,
-          -0.8395
+          0.593,
+          -0.543
         ],
         [
-          0.7407,
-          -0.1975
+          0.593,
+          -0.148
         ],
         [
-          -0.7901,
-          -0.1975
+          -0.79,
+          -0.148
         ]
       ],
       "closed": true,
-      "material_id": "CONC_PIER",
+      "thickness_in": 4.7,
+      "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Concrete grade beam pier & anchor bolt zone"
+      "notes": "Concrete pier & grout pad"
     },
     {
-      "id": "V-S18-A9-CORNER",
+      "id": "V-S18-A9-VERT",
       "detail_id": "A9/S18",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.9877,
-          0.1481
+          -0.3701,
+          -0.0498
         ],
         [
-          -0.1975,
-          0.1481
+          -0.1231,
+          -0.0498
         ],
         [
-          -0.1975,
-          0.9383
+          -0.1231,
+          0.8892
         ],
         [
-          0.0,
-          0.9383
-        ],
-        [
-          0.0,
-          -0.0494
-        ],
-        [
-          -0.9877,
-          -0.0494
+          -0.3701,
+          0.8892
         ]
       ],
       "closed": true,
-      "material_id": "STEEL_10C153_MITER",
+      "thickness_in": 3.0,
+      "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
-      "notes": "Mitered L-corner of 10C15.3 fascia channels"
+      "notes": "Corner channel N-S leg"
+    },
+    {
+      "id": "V-S18-A9-HORIZ",
+      "detail_id": "A9/S18",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          -1.4071,
+          -0.0498
+        ],
+        [
+          -0.1231,
+          -0.0498
+        ],
+        [
+          -0.1231,
+          0.1972
+        ],
+        [
+          -1.4071,
+          0.1972
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Corner channel E-W leg"
     }
   ],
   "facts": [
