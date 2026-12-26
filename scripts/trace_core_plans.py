@@ -588,10 +588,10 @@ def build_05_a5(record: dict[str, Any]) -> None:
             det["rot_deg"] = 0.3365
             det["status"] = "traced"
         elif did == "1/A5":
-            det["bbox_px"] = [952, 0, 1072, 122]
+            det["bbox_px"] = [952, 0, 1076, 122]
             det["px_per_ft_x"] = 6.74
             det["px_per_ft_y"] = 6.74
-            det["origin_px"] = [1024.0, 85.0]
+            det["origin_px"] = [1035.0, 83.0]
             det["rot_deg"] = 0.0
             det["status"] = "traced"
     _reconcile_measured_facts(record, "PLAN/A5", 3.368, 3.3537)
@@ -792,18 +792,18 @@ def build_05_a5(record: dict[str, Any]) -> None:
     _add_wps(tb, -135.0, -65.0, 110.0, 112.0, include_all_wps=True)
 
     # Calibrated Detail 1/A5 (Dimension Plan 1/4"=1'-0": S-curved concrete entry cheek wall)
-    # Pixel-locked directly to scan double-line wall (origin=[1024.0, 85.0], scale=6.74 px/ft)
+    # Pixel-locked directly to scan double-line wall (origin=[1035.0, 83.0], scale=6.74 px/ft)
     tb1 = TraceBuilder("a5d1", "1/A5")
     def _a5d1_ft(px: float, py: float) -> tuple[float, float]:
         return ((px - 1024.0) / 6.74, (85.0 - py) / 6.74)
 
-    sc_in_px = [(1024, 90), (1024, 68), (1019, 58), (1010, 48), (1000, 38), (996, 28), (995, 16), (990, 6), (982, 0)]
-    sc_out_px = [(1029, 90), (1029, 68), (1025, 58), (1016, 48), (1006, 38), (1002, 28), (1001, 16), (996, 6), (988, 0)]
+    sc_in_px = [(1024, 90), (1024, 68), (1019, 58), (1010, 48), (1000, 38), (996, 28), (995, 16), (990, 6), (982, 2.5)]
+    sc_out_px = [(1029, 90), (1029, 68), (1025, 58), (1016, 48), (1006, 38), (1002, 28), (1001, 16), (996, 6), (988, 2.5)]
     sc_poly = [_a5d1_ft(x, y) for x, y in sc_in_px] + [_a5d1_ft(x, y) for x, y in reversed(sc_out_px)]
     tb1.wall_poly("ramp-s-wall", _pts_r(sc_poly), "1/A5 S-curved concrete entry corner wall (1/4\"=1'-0\")", mat=MAT_CONC, thick_in=9.0)
     tb1.add("ramp-rad-low", "construction_arc", _pts_r([_a5d1_ft(980, 85), _a5d1_ft(1024, 64)]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 lower S-curve radius line")
     tb1.add("ramp-rad-high", "construction_arc", _pts_r([_a5d1_ft(1064, 18), _a5d1_ft(1005, 35)]), ingetrazo_layer="L-ANNO-ARC", notes="1/A5 upper reverse-curve radius line")
-    tb1.add("ramp-ref-west", "datum_line", _pts_r([_a5d1_ft(966, 95), _a5d1_ft(966, 0)]), ingetrazo_layer="L-ANNO-GRID", notes="1/A5 reference wall line")
+    tb1.add("ramp-ref-west", "datum_line", _pts_r([_a5d1_ft(966, 95), _a5d1_ft(966, 2.5)]), ingetrazo_layer="L-ANNO-GRID", notes="1/A5 reference wall line")
 
     record["primitives"] = tb.items + tb1.items
 

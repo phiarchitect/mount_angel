@@ -44,7 +44,7 @@
         748,
         0,
         1068,
-        576
+        536
       ],
       "scale_label": "1/4\" = 1'-0\"",
       "scale_ratio": 48.0,
@@ -182,7 +182,7 @@
       "px_per_ft_y": 81.0,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        416.0,
+        434.0,
         600.0
       ],
       "rot_deg": 0.0,
@@ -440,89 +440,149 @@
       "label": null
     },
     {
-      "id": "a27junc-001-brick-wall-junc",
+      "id": "a27junc-001-det5-brick",
       "detail_id": "CANOPY_SILL_COL/A27",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.296,
-          -2.617
+          0.0,
+          -1.975
         ],
         [
-          0.494,
-          -2.617
+          0.889,
+          -1.975
         ],
         [
-          0.494,
-          1.136
+          0.889,
+          0.691
         ],
         [
-          -0.296,
-          1.136
+          0.0,
+          0.691
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 10.5,
       "material_id": null,
       "fabrica_material_id": "brick_fired_clay",
       "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "South Lobby Brick Wall Junction @ Canopy (Det. 5)",
+      "notes": "Det. 5 Exterior Brick Veneer",
       "label": null
     },
     {
-      "id": "a27junc-002-canopy-roof-tie",
+      "id": "a27junc-002-det5-conc",
       "detail_id": "CANOPY_SILL_COL/A27",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -3.012,
-          -0.395
+          0.988,
+          -1.975
         ],
         [
-          -0.296,
-          -0.395
+          2.074,
+          -1.975
         ],
         [
-          -0.296,
-          0.148
+          2.074,
+          0.691
         ],
         [
-          -3.012,
-          0.148
+          0.988,
+          0.691
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 13.0,
       "material_id": null,
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "L-WALL-BRICK",
-      "notes": "Canopy Steel Channel & Copper Flashing Tie-in",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Det. 5 Structural Concrete Wall",
       "label": null
     },
     {
-      "id": "a27junc-003-col2-pipe",
+      "id": "a27junc-003-det5-deck",
       "detail_id": "CANOPY_SILL_COL/A27",
       "kind": "structural_member",
       "points_ft": [
         [
-          5.728,
-          -3.012
+          -1.778,
+          -0.198
         ],
         [
-          6.272,
-          -3.012
+          -0.099,
+          -0.198
         ],
         [
-          6.272,
+          -0.099,
+          0.0
+        ],
+        [
+          -1.778,
+          0.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.4,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Det. 5 Canopy Steel Roof Deck",
+      "label": null
+    },
+    {
+      "id": "a27junc-004-det5-tube",
+      "detail_id": "CANOPY_SILL_COL/A27",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.938,
+          -2.173
+        ],
+        [
+          1.284,
+          -2.173
+        ],
+        [
+          1.284,
+          -1.877
+        ],
+        [
+          0.938,
+          -1.877
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 4.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Det. 5 Lower Steel Tube Tie",
+      "label": null
+    },
+    {
+      "id": "a27junc-005-col2-pipe",
+      "detail_id": "CANOPY_SILL_COL/A27",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          5.926,
+          -3.16
+        ],
+        [
+          6.42,
+          -3.16
+        ],
+        [
+          6.42,
           0.346
         ],
         [
-          5.728,
+          5.926,
           0.346
         ]
       ],
       "closed": true,
-      "thickness_in": 5.0,
+      "thickness_in": 5.9,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
@@ -530,33 +590,125 @@
       "label": null
     },
     {
-      "id": "a27junc-004-col2-deck",
+      "id": "a27junc-006-col2-deck",
       "detail_id": "CANOPY_SILL_COL/A27",
-      "kind": "structural_wall",
+      "kind": "structural_member",
       "points_ft": [
         [
-          3.457,
-          -0.395
+          3.111,
+          -0.198
         ],
         [
-          7.457,
-          -0.395
+          8.049,
+          -0.198
         ],
         [
-          7.457,
-          0.148
+          8.049,
+          0.0
         ],
         [
-          3.457,
-          0.148
+          3.111,
+          0.0
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 2.4,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-WALL-BRICK",
       "notes": "Canopy Roof Deck & Drain Basin (Det. 2)",
+      "label": null
+    },
+    {
+      "id": "a27junc-007-col2-chan-l",
+      "detail_id": "CANOPY_SILL_COL/A27",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          5.235,
+          -0.395
+        ],
+        [
+          5.728,
+          -0.395
+        ],
+        [
+          5.728,
+          -1.877
+        ],
+        [
+          5.235,
+          -1.877
+        ],
+        [
+          5.235,
+          -1.753
+        ],
+        [
+          5.605,
+          -1.753
+        ],
+        [
+          5.605,
+          -0.519
+        ],
+        [
+          5.235,
+          -0.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Det. 2 Left Steel C-Channel",
+      "label": null
+    },
+    {
+      "id": "a27junc-008-col2-chan-r",
+      "detail_id": "CANOPY_SILL_COL/A27",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          7.111,
+          -0.395
+        ],
+        [
+          6.617,
+          -0.395
+        ],
+        [
+          6.617,
+          -1.877
+        ],
+        [
+          7.111,
+          -1.877
+        ],
+        [
+          7.111,
+          -1.753
+        ],
+        [
+          6.741,
+          -1.753
+        ],
+        [
+          6.741,
+          -0.519
+        ],
+        [
+          7.111,
+          -0.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.5,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-STR-STEEL",
+      "notes": "Det. 2 Right Steel C-Channel",
       "label": null
     },
     {
@@ -565,64 +717,72 @@
       "kind": "column_round",
       "points_ft": [
         [
-          0.21,
+          0.22,
           0.0
         ],
         [
-          0.189,
-          0.091
+          0.203,
+          0.084
         ],
         [
-          0.131,
-          0.164
+          0.156,
+          0.156
         ],
         [
-          0.047,
-          0.205
+          0.084,
+          0.203
         ],
         [
-          -0.047,
-          0.205
+          0.0,
+          0.22
         ],
         [
-          -0.131,
-          0.164
+          -0.084,
+          0.203
         ],
         [
-          -0.189,
-          0.091
+          -0.156,
+          0.156
         ],
         [
-          -0.21,
+          -0.203,
+          0.084
+        ],
+        [
+          -0.22,
           0.0
         ],
         [
-          -0.189,
-          -0.091
+          -0.203,
+          -0.084
         ],
         [
-          -0.131,
-          -0.164
+          -0.156,
+          -0.156
         ],
         [
-          -0.047,
-          -0.205
+          -0.084,
+          -0.203
         ],
         [
-          0.047,
-          -0.205
+          -0.0,
+          -0.22
         ],
         [
-          0.131,
-          -0.164
+          0.084,
+          -0.203
         ],
         [
-          0.189,
-          -0.091
+          0.156,
+          -0.156
+        ],
+        [
+          0.203,
+          -0.084
         ]
       ],
       "closed": true,
-      "thickness_in": 5.0,
+      "thickness_in": 5.3,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-STR-COL",
@@ -635,20 +795,20 @@
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -0.18,
-          -0.58
+          -0.1,
+          -0.54
         ],
         [
-          0.18,
-          -0.58
+          0.1,
+          -0.54
         ],
         [
-          0.18,
-          0.58
+          0.1,
+          0.54
         ],
         [
-          -0.18,
-          0.58
+          -0.1,
+          0.54
         ]
       ],
       "closed": true,
@@ -665,20 +825,20 @@
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -0.58,
-          -0.18
+          -0.54,
+          -0.1
         ],
         [
-          0.58,
-          -0.18
+          0.54,
+          -0.1
         ],
         [
-          0.58,
-          0.18
+          0.54,
+          0.1
         ],
         [
-          -0.58,
-          0.18
+          -0.54,
+          0.1
         ]
       ],
       "closed": true,
@@ -695,20 +855,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.395,
-          0.123
+          -0.309,
+          0.049
         ],
         [
-          0.444,
-          0.123
+          0.531,
+          0.049
         ],
         [
-          0.444,
-          0.914
+          0.531,
+          0.84
         ],
         [
-          -0.395,
-          0.914
+          -0.309,
+          0.84
         ]
       ],
       "closed": true,
@@ -725,20 +885,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.272,
-          -0.84
+          -0.185,
+          -0.914
         ],
         [
-          0.173,
-          -0.84
+          0.259,
+          -0.914
         ],
         [
-          0.173,
-          0.123
+          0.259,
+          0.049
         ],
         [
-          -0.272,
-          0.123
+          -0.185,
+          0.049
         ]
       ],
       "closed": true,
@@ -755,20 +915,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          1.926,
-          0.123
+          2.012,
+          0.049
         ],
         [
-          2.765,
-          0.123
+          2.852,
+          0.049
         ],
         [
-          2.765,
-          0.914
+          2.852,
+          0.84
         ],
         [
-          1.926,
-          0.914
+          2.012,
+          0.84
         ]
       ],
       "closed": true,
@@ -785,20 +945,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          2.395,
-          -0.84
+          2.481,
+          -0.914
         ],
         [
-          2.864,
-          -0.84
+          2.951,
+          -0.914
         ],
         [
-          2.864,
-          0.123
+          2.951,
+          0.049
         ],
         [
-          2.395,
-          0.123
+          2.481,
+          0.049
         ]
       ],
       "closed": true,

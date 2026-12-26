@@ -25,8 +25,8 @@
       "px_per_ft_y": 6.75,
       "scale_source": "calibrated",
       "origin_px": [
-        104.0,
-        26.0
+        111.0,
+        32.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -153,12 +153,12 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          -2.0,
-          0.0
+          -2.222,
+          0.889
         ],
         [
-          15.5,
-          0.0
+          14.667,
+          0.889
         ]
       ],
       "closed": false,
@@ -175,20 +175,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          0.0,
-          -4.2
+          -0.444,
+          -2.074
         ],
         [
-          13.5,
-          -4.2
+          12.889,
+          -2.074
         ],
         [
-          13.5,
-          0.0
+          12.889,
+          0.889
         ],
         [
-          0.0,
-          0.0
+          -0.444,
+          0.889
         ]
       ],
       "closed": true,
@@ -205,20 +205,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          -0.55,
-          -5.3
+          -0.444,
+          -3.259
         ],
         [
-          0.55,
-          -5.3
+          0.741,
+          -3.259
         ],
         [
-          0.55,
-          0.2
+          0.741,
+          2.963
         ],
         [
-          -0.55,
-          0.2
+          -0.444,
+          2.963
         ]
       ],
       "closed": true,
@@ -226,7 +226,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Beam B3.49 Elevation Support #1",
+      "notes": "Beam B3.49 Left Support",
       "label": null
     },
     {
@@ -235,20 +235,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          12.95,
-          -5.3
+          12.0,
+          -3.259
         ],
         [
-          14.05,
-          -5.3
+          12.889,
+          -3.259
         ],
         [
-          14.05,
-          0.2
+          12.889,
+          2.963
         ],
         [
-          12.95,
-          0.2
+          12.0,
+          2.963
         ]
       ],
       "closed": true,
@@ -256,7 +256,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Beam B3.49 Elevation Support #2",
+      "notes": "Beam B3.49 Right Support",
       "label": null
     },
     {
@@ -265,12 +265,12 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          22.3,
-          0.0
+          21.481,
+          -0.296
         ],
         [
-          57.0,
-          0.0
+          58.815,
+          -0.296
         ]
       ],
       "closed": false,
@@ -278,7 +278,7 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-GRID",
-      "notes": "Beam B3.50 Cantilever Elevation Datum EL. +128'-6\"",
+      "notes": "Beam B3.50 Elevation Datum EL. +128'-6\"",
       "label": null
     },
     {
@@ -287,20 +287,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          24.3,
-          -2.5
+          23.556,
+          -2.074
         ],
         [
-          55.0,
-          -2.5
+          57.037,
+          -2.074
         ],
         [
-          55.0,
-          0.0
+          57.037,
+          -0.296
         ],
         [
-          24.3,
-          0.0
+          23.556,
+          -0.296
         ]
       ],
       "closed": true,
@@ -317,20 +317,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          23.75,
-          -3.6
+          23.259,
+          -3.556
         ],
         [
-          24.85,
-          -3.6
+          24.148,
+          -3.556
         ],
         [
-          24.85,
-          0.2
+          24.148,
+          1.778
         ],
         [
-          23.75,
-          0.2
+          23.259,
+          1.778
         ]
       ],
       "closed": true,
@@ -338,7 +338,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Beam B3.50 Cantilever Elevation Support #1",
+      "notes": "Beam B3.50 Support #1",
       "label": null
     },
     {
@@ -347,20 +347,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          28.45,
-          -3.6
+          28.296,
+          -3.556
         ],
         [
-          29.55,
-          -3.6
+          29.185,
+          -3.556
         ],
         [
-          29.55,
-          0.2
+          29.185,
+          -0.296
         ],
         [
-          28.45,
-          0.2
+          28.296,
+          -0.296
         ]
       ],
       "closed": true,
@@ -368,7 +368,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Beam B3.50 Cantilever Elevation Support #2",
+      "notes": "Beam B3.50 Support #2",
       "label": null
     },
     {
@@ -377,20 +377,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          52.95,
-          -3.6
+          52.889,
+          -2.963
         ],
         [
-          54.05,
-          -3.6
+          57.037,
+          -2.963
         ],
         [
-          54.05,
-          0.2
+          57.037,
+          -0.296
         ],
         [
-          52.95,
-          0.2
+          52.889,
+          -0.296
         ]
       ],
       "closed": true,
@@ -398,7 +398,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Beam B3.50 Cantilever Elevation Support #3",
+      "notes": "Beam B3.50 Support #3",
       "label": null
     },
     {
@@ -407,12 +407,12 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          62.9,
-          0.0
+          62.963,
+          -0.296
         ],
         [
-          132.5,
-          0.0
+          132.889,
+          -0.296
         ]
       ],
       "closed": false,
@@ -420,7 +420,7 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-GRID",
-      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Datum EL. +128'-6\"",
+      "notes": "Beams B3.51 / B3.76 Datum EL. +128'-6\"",
       "label": null
     },
     {
@@ -429,20 +429,20 @@
       "kind": "structural_member",
       "points_ft": [
         [
-          64.9,
-          -2.5
+          64.741,
+          -2.074
         ],
         [
-          130.5,
-          -2.5
+          130.815,
+          -2.074
         ],
         [
-          130.5,
-          0.0
+          130.815,
+          -0.296
         ],
         [
-          64.9,
-          0.0
+          64.741,
+          -0.296
         ]
       ],
       "closed": true,
@@ -459,20 +459,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          64.35,
-          -3.6
+          64.741,
+          -3.556
         ],
         [
-          65.45,
-          -3.6
+          65.63,
+          -3.556
         ],
         [
-          65.45,
-          0.2
+          65.63,
+          2.074
         ],
         [
-          64.35,
-          0.2
+          64.741,
+          2.074
         ]
       ],
       "closed": true,
@@ -480,7 +480,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #1",
+      "notes": "Beams B3.51 / B3.76 Support #1",
       "label": null
     },
     {
@@ -489,20 +489,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          69.95,
-          -3.6
+          70.074,
+          -2.963
         ],
         [
-          71.05,
-          -3.6
+          70.963,
+          -2.963
         ],
         [
-          71.05,
-          0.2
+          70.963,
+          -0.296
         ],
         [
-          69.95,
-          0.2
+          70.074,
+          -0.296
         ]
       ],
       "closed": true,
@@ -510,7 +510,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #2",
+      "notes": "Beams B3.51 / B3.76 Support #2",
       "label": null
     },
     {
@@ -519,20 +519,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          97.55,
-          -3.6
+          94.667,
+          -2.963
         ],
         [
-          98.65,
-          -3.6
+          98.519,
+          -2.963
         ],
         [
-          98.65,
-          0.2
+          98.519,
+          -0.296
         ],
         [
-          97.55,
-          0.2
+          94.667,
+          -0.296
         ]
       ],
       "closed": true,
@@ -540,7 +540,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #3",
+      "notes": "Beams B3.51 / B3.76 Support #3",
       "label": null
     },
     {
@@ -549,20 +549,20 @@
       "kind": "column_rect",
       "points_ft": [
         [
-          127.95,
-          -3.6
+          124.889,
+          -2.963
         ],
         [
-          129.05,
-          -3.6
+          129.63,
+          -2.963
         ],
         [
-          129.05,
-          0.2
+          129.63,
+          -0.296
         ],
         [
-          127.95,
-          0.2
+          124.889,
+          -0.296
         ]
       ],
       "closed": true,
@@ -570,7 +570,7 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Continuous Cantilever Beams B3.51 / B3.76 Support #4",
+      "notes": "Beams B3.51 / B3.76 Support #4",
       "label": null
     }
   ],

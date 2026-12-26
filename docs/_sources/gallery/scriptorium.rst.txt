@@ -66,7 +66,7 @@ Audit & Extraction Summary
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
 - **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2825
+- **Constructive Vector Primitives:** 2888
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -220,7 +220,7 @@ Batch 2: Elevations & Longitudinal Sections (4 Sheets)
    .. figure:: /_static/scriptorium/proofs/13-a13_proof.png
       :alt: Sheet 13-a13 — SECTIONS & DETAILS (10 viewports, 8 facts)
 
-      ``13-a13`` — SECTIONS & DETAILS · **10 viewports** (2 calibrated) · **79 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/13-a13>`
+      ``13-a13`` — SECTIONS & DETAILS · **10 viewports** (2 calibrated) · **76 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/13-a13>`
 
    .. figure:: /_static/scriptorium/proofs/14-a14_proof.png
       :alt: Sheet 14-a14 — INTERIOR ELEVATIONS (8 viewports, 5 facts)
@@ -276,14 +276,14 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/22-a22_proof.png
       :alt: Sheet 22-a22 — STAIRS NO. 1 & 2 (7 viewports, 5 facts)
 
-      ``22-a22`` — STAIRS NO. 1 & 2 · **7 viewports** (1 calibrated) · **16 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/22-a22>`
+      ``22-a22`` — STAIRS NO. 1 & 2 · **7 viewports** (1 calibrated) · **36 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/22-a22>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/23-a23_proof.png
       :alt: Sheet 23-a23 — STAIRS NO. 3, 4, 5 & ELEVATOR (6 viewports, 5 facts)
 
-      ``23-a23`` — STAIRS NO. 3, 4, 5 & ELEVATOR · **6 viewports** (0 calibrated) · **10 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/23-a23>`
+      ``23-a23`` — STAIRS NO. 3, 4, 5 & ELEVATOR · **6 viewports** (0 calibrated) · **32 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/23-a23>`
 
    .. figure:: /_static/scriptorium/proofs/24-a24_proof.png
       :alt: Sheet 24-a24 — MILLWORK DETAILS (5 viewports, 5 facts)
@@ -295,12 +295,12 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/27-a26_proof.png
       :alt: Sheet 27-a26 — CONTROL COUNTER (5 viewports, 5 facts)
 
-      ``27-a26`` — CONTROL COUNTER · **5 viewports** (1 calibrated) · **32 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/27-a26>`
+      ``27-a26`` — CONTROL COUNTER · **5 viewports** (1 calibrated) · **52 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/27-a26>`
 
    .. figure:: /_static/scriptorium/proofs/28-a27_proof.png
       :alt: Sheet 28-a27 — TOILET PLANS & ELEVATIONS / ENTRY CANOPY (6 viewports, 5 facts)
 
-      ``28-a27`` — TOILET PLANS & ELEVATIONS / ENTRY CANOPY · **6 viewports** (0 calibrated) · **17 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/28-a27>`
+      ``28-a27`` — TOILET PLANS & ELEVATIONS / ENTRY CANOPY · **6 viewports** (0 calibrated) · **21 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/28-a27>`
 
 Batch 4: Structural Details & Site Structures (13 Sheets)
 ---------------------------------------------------------

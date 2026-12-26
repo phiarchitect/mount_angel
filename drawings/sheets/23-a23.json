@@ -225,61 +225,17 @@
   ],
   "primitives": [
     {
-      "id": "a23s4-001-dat-l1",
+      "id": "a23s4-001-dat-l3",
       "detail_id": "STAIR4/A23",
       "kind": "datum_line",
       "points_ft": [
         [
-          -10.0,
-          -28.5
+          -15.556,
+          -1.037
         ],
         [
-          10.0,
-          -28.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 L1",
-      "label": null
-    },
-    {
-      "id": "a23s4-002-dat-l2",
-      "detail_id": "STAIR4/A23",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -10.0,
-          -14.0
-        ],
-        [
-          10.0,
-          -14.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 L2",
-      "label": null
-    },
-    {
-      "id": "a23s4-003-dat-l3",
-      "detail_id": "STAIR4/A23",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -10.0,
-          0.0
-        ],
-        [
-          10.0,
-          0.0
+          15.556,
+          -1.037
         ]
       ],
       "closed": false,
@@ -291,17 +247,17 @@
       "label": null
     },
     {
-      "id": "a23s4-004-dat-roof",
+      "id": "a23s4-002-dat-l2",
       "detail_id": "STAIR4/A23",
       "kind": "datum_line",
       "points_ft": [
         [
-          -10.0,
-          14.0
+          -15.556,
+          -15.852
         ],
         [
-          10.0,
-          14.0
+          15.556,
+          -15.852
         ]
       ],
       "closed": false,
@@ -309,33 +265,55 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 Roof",
+      "notes": "Stair 4 L2",
       "label": null
     },
     {
-      "id": "a23s4-005-core-w",
+      "id": "a23s4-003-dat-l1",
+      "detail_id": "STAIR4/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -15.556,
+          -30.37
+        ],
+        [
+          15.556,
+          -30.37
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Stair 4 L1",
+      "label": null
+    },
+    {
+      "id": "a23s4-004-core-w",
       "detail_id": "STAIR4/A23",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -8.5,
-          -29.5
+          -10.519,
+          -30.37
         ],
         [
-          -7.6,
-          -29.5
+          -9.333,
+          -30.37
         ],
         [
-          -7.6,
-          15.0
+          -9.333,
+          -1.926
         ],
         [
-          -8.5,
-          15.0
+          -10.519,
+          -1.926
         ]
       ],
       "closed": true,
-      "thickness_in": 11.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -343,29 +321,29 @@
       "label": null
     },
     {
-      "id": "a23s4-006-core-e",
+      "id": "a23s4-005-core-e",
       "detail_id": "STAIR4/A23",
       "kind": "structural_wall",
       "points_ft": [
         [
-          7.6,
-          -29.5
+          12.0,
+          -30.37
         ],
         [
-          8.5,
-          -29.5
+          13.185,
+          -30.37
         ],
         [
-          8.5,
-          15.0
+          13.185,
+          -0.741
         ],
         [
-          7.6,
-          15.0
+          12.0,
+          -0.741
         ]
       ],
       "closed": true,
-      "thickness_in": 11.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -373,29 +351,273 @@
       "label": null
     },
     {
-      "id": "a23s4-007-s4-flights",
+      "id": "a23s4-006-mech-w",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -4.0,
+          -30.37
+        ],
+        [
+          -2.815,
+          -30.37
+        ],
+        [
+          -2.815,
+          -21.481
+        ],
+        [
+          -4.0,
+          -21.481
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Lower-Left Mechanical Core Wall",
+      "label": null
+    },
+    {
+      "id": "a23s4-007-mech-top",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -9.333,
+          -22.074
+        ],
+        [
+          -2.815,
+          -22.074
+        ],
+        [
+          -2.815,
+          -21.481
+        ],
+        [
+          -9.333,
+          -21.481
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Mechanical Core Top Slab",
+      "label": null
+    },
+    {
+      "id": "a23s4-008-upper-curb",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -10.519,
+          -2.519
+        ],
+        [
+          -4.593,
+          -2.519
+        ],
+        [
+          -4.593,
+          -1.926
+        ],
+        [
+          -10.519,
+          -1.926
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 Upper Entry Curb",
+      "label": null
+    },
+    {
+      "id": "a23s4-009-upper-para",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -5.185,
+          -2.519
+        ],
+        [
+          -4.593,
+          -2.519
+        ],
+        [
+          -4.593,
+          1.037
+        ],
+        [
+          -5.185,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 Upper Parapet Wall",
+      "label": null
+    },
+    {
+      "id": "a23s4-010-land-l3-r",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          10.519,
+          -1.333
+        ],
+        [
+          14.37,
+          -1.333
+        ],
+        [
+          14.37,
+          -0.741
+        ],
+        [
+          10.519,
+          -0.741
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 L3 Right Landing",
+      "label": null
+    },
+    {
+      "id": "a23s4-011-land-mid",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -9.333,
+          -10.222
+        ],
+        [
+          -4.296,
+          -10.222
+        ],
+        [
+          -4.296,
+          -9.63
+        ],
+        [
+          -9.333,
+          -9.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 Mid Landing",
+      "label": null
+    },
+    {
+      "id": "a23s4-012-land-l2-r",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          5.185,
+          -16.148
+        ],
+        [
+          14.963,
+          -16.148
+        ],
+        [
+          14.963,
+          -15.556
+        ],
+        [
+          5.185,
+          -15.556
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 L2 Right Landing",
+      "label": null
+    },
+    {
+      "id": "a23s4-013-land-low-r",
+      "detail_id": "STAIR4/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          6.667,
+          -28.593
+        ],
+        [
+          12.593,
+          -28.593
+        ],
+        [
+          12.593,
+          -28.0
+        ],
+        [
+          6.667,
+          -28.0
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 4 Lower Right Landing",
+      "label": null
+    },
+    {
+      "id": "a23s4-014-s4-flights",
       "detail_id": "STAIR4/A23",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -7.0,
-          0.0
+          10.815,
+          -1.037
         ],
         [
-          7.0,
-          -7.0
+          -4.296,
+          -9.926
         ],
         [
-          -7.0,
-          -14.0
+          5.481,
+          -15.852
         ],
         [
-          7.0,
-          -21.0
+          -3.111,
+          -21.778
         ],
         [
-          -7.0,
-          -28.5
+          6.667,
+          -28.296
+        ],
+        [
+          2.815,
+          -30.37
         ]
       ],
       "closed": false,
@@ -407,29 +629,389 @@
       "label": null
     },
     {
-      "id": "a23el-001-shaft-w",
+      "id": "a23el-001-p3-top",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -4.0,
-          -19.0
+          -2.222,
+          14.519
         ],
         [
-          -3.1,
-          -19.0
+          5.481,
+          14.519
         ],
         [
-          -3.1,
-          28.0
+          5.481,
+          15.407
         ],
         [
-          -4.0,
-          28.0
+          -2.222,
+          15.407
         ]
       ],
       "closed": true,
-      "thickness_in": 11.0,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L3 North Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-002-p3-l",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.148,
+          6.815
+        ],
+        [
+          0.741,
+          6.815
+        ],
+        [
+          0.741,
+          14.519
+        ],
+        [
+          -0.148,
+          14.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L3 West Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-003-p3-r",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          4.593,
+          6.815
+        ],
+        [
+          5.481,
+          6.815
+        ],
+        [
+          5.481,
+          14.519
+        ],
+        [
+          4.593,
+          14.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L3 East Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-004-p3-bot",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.148,
+          6.519
+        ],
+        [
+          5.481,
+          6.519
+        ],
+        [
+          5.481,
+          7.407
+        ],
+        [
+          -0.148,
+          7.407
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L3 South Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-005-p2-top",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -2.222,
+          -1.778
+        ],
+        [
+          5.481,
+          -1.778
+        ],
+        [
+          5.481,
+          -0.889
+        ],
+        [
+          -2.222,
+          -0.889
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L2 North Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-006-p2-l",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.148,
+          -9.778
+        ],
+        [
+          0.741,
+          -9.778
+        ],
+        [
+          0.741,
+          -1.778
+        ],
+        [
+          -0.148,
+          -1.778
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L2 West Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-007-p2-r",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          4.593,
+          -9.778
+        ],
+        [
+          5.481,
+          -9.778
+        ],
+        [
+          5.481,
+          -1.778
+        ],
+        [
+          4.593,
+          -1.778
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L2 East Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-008-p2-bot",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.148,
+          -10.074
+        ],
+        [
+          5.481,
+          -10.074
+        ],
+        [
+          5.481,
+          -8.889
+        ],
+        [
+          -0.148,
+          -8.889
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L2 South Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-009-p1-top",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.037,
+          -18.667
+        ],
+        [
+          5.481,
+          -18.667
+        ],
+        [
+          5.481,
+          -17.778
+        ],
+        [
+          -1.037,
+          -17.778
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L1 North Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-010-p1-l",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.037,
+          -27.259
+        ],
+        [
+          0.148,
+          -27.259
+        ],
+        [
+          0.148,
+          -18.667
+        ],
+        [
+          -1.037,
+          -18.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L1 West Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-011-p1-r",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          4.593,
+          -27.259
+        ],
+        [
+          5.481,
+          -27.259
+        ],
+        [
+          5.481,
+          -18.667
+        ],
+        [
+          4.593,
+          -18.667
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L1 East Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-012-p1-bot",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.037,
+          -27.259
+        ],
+        [
+          5.481,
+          -27.259
+        ],
+        [
+          5.481,
+          -26.37
+        ],
+        [
+          -1.037,
+          -26.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Plan L1 South Wall",
+      "label": null
+    },
+    {
+      "id": "a23el-013-shaft-w",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          13.778,
+          -29.037
+        ],
+        [
+          14.963,
+          -29.037
+        ],
+        [
+          14.963,
+          18.37
+        ],
+        [
+          13.778,
+          18.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -437,29 +1019,29 @@
       "label": null
     },
     {
-      "id": "a23el-002-shaft-e",
+      "id": "a23el-014-shaft-e",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_wall",
       "points_ft": [
         [
-          3.1,
-          -19.0
+          19.407,
+          -29.037
         ],
         [
-          4.0,
-          -19.0
+          20.593,
+          -29.037
         ],
         [
-          4.0,
-          28.0
+          20.593,
+          18.37
         ],
         [
-          3.1,
-          28.0
+          19.407,
+          18.37
         ]
       ],
       "closed": true,
-      "thickness_in": 11.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
@@ -467,29 +1049,119 @@
       "label": null
     },
     {
-      "id": "a23el-003-pit-slab",
+      "id": "a23el-015-shaft-roof",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -4.5,
-          -20.5
+          11.407,
+          17.778
         ],
         [
-          4.5,
-          -20.5
+          20.593,
+          17.778
         ],
         [
-          4.5,
-          -19.0
+          20.593,
+          18.667
         ],
         [
-          -4.5,
-          -19.0
+          11.407,
+          18.667
         ]
       ],
       "closed": true,
-      "thickness_in": 18.0,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator Hoistway Roof Slab",
+      "label": null
+    },
+    {
+      "id": "a23el-016-stub-l3",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          11.111,
+          4.741
+        ],
+        [
+          14.074,
+          4.741
+        ],
+        [
+          14.074,
+          5.63
+        ],
+        [
+          11.111,
+          5.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator L3 Floor Stub Slab",
+      "label": null
+    },
+    {
+      "id": "a23el-017-stub-l2",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          11.111,
+          -10.37
+        ],
+        [
+          14.074,
+          -10.37
+        ],
+        [
+          14.074,
+          -9.481
+        ],
+        [
+          11.111,
+          -9.481
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Elevator L2 Floor Stub Slab",
+      "label": null
+    },
+    {
+      "id": "a23el-018-pit-slab",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          13.778,
+          -29.333
+        ],
+        [
+          20.593,
+          -29.333
+        ],
+        [
+          20.593,
+          -28.148
+        ],
+        [
+          13.778,
+          -28.148
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",

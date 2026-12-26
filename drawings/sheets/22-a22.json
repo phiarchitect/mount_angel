@@ -276,61 +276,17 @@
   ],
   "primitives": [
     {
-      "id": "a22s1-001-dat-l1",
+      "id": "a22s1-001-dat-l3",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -14.0,
-          -28.5
+          -20.532,
+          -1.329
         ],
         [
-          12.0,
-          -28.5
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR1_SECT/A22 L1",
-      "label": null
-    },
-    {
-      "id": "a22s1-002-dat-l2",
-      "detail_id": "STAIR1_SECT/A22",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -14.0,
-          -14.0
-        ],
-        [
-          12.0,
-          -14.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR1_SECT/A22 L2",
-      "label": null
-    },
-    {
-      "id": "a22s1-003-dat-l3",
-      "detail_id": "STAIR1_SECT/A22",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -14.0,
-          0.0
-        ],
-        [
-          12.0,
-          0.0
+          11.965,
+          -1.329
         ]
       ],
       "closed": false,
@@ -342,85 +298,301 @@
       "label": null
     },
     {
+      "id": "a22s1-002-dat-l2",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -20.532,
+          -15.214
+        ],
+        [
+          11.965,
+          -15.214
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR1_SECT/A22 L2",
+      "label": null
+    },
+    {
+      "id": "a22s1-003-dat-l1",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -20.532,
+          -29.099
+        ],
+        [
+          11.965,
+          -29.099
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR1_SECT/A22 L1",
+      "label": null
+    },
+    {
       "id": "a22s1-004-wall-w",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -11.5,
-          -29.5
+          -12.26,
+          -29.394
         ],
         [
-          -10.5,
-          -29.5
+          -11.078,
+          -29.394
         ],
         [
-          -10.5,
-          3.0
+          -11.078,
+          -6.352
         ],
         [
-          -11.5,
-          3.0
+          -12.26,
+          -6.352
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "STAIR1_SECT/A22 West Cheek Concrete Wall",
+      "notes": "Stair 1 West Concrete Cheek Wall",
       "label": null
     },
     {
-      "id": "a22s1-005-wall-e",
+      "id": "a22s1-005-parapet-w",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          9.0,
-          -29.5
+          -20.532,
+          -6.352
         ],
         [
-          10.0,
-          -29.5
+          -19.645,
+          -6.352
         ],
         [
-          10.0,
-          3.0
+          -19.645,
+          -1.329
         ],
         [
-          9.0,
-          3.0
+          -20.532,
+          -1.329
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 10.5,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "STAIR1_SECT/A22 East Cheek Concrete Wall",
+      "notes": "Stair 1 Upper Parapet Wall",
       "label": null
     },
     {
-      "id": "a22s1-006-flight-l3-l2",
+      "id": "a22s1-006-slab-top-l",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -20.532,
+          -6.352
+        ],
+        [
+          -6.352,
+          -6.352
+        ],
+        [
+          -6.352,
+          -5.761
+        ],
+        [
+          -20.532,
+          -5.761
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 Upper Left Slab",
+      "label": null
+    },
+    {
+      "id": "a22s1-007-wall-e",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          8.419,
+          -29.394
+        ],
+        [
+          9.601,
+          -29.394
+        ],
+        [
+          9.601,
+          -1.329
+        ],
+        [
+          8.419,
+          -1.329
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 East Concrete Cheek Wall",
+      "label": null
+    },
+    {
+      "id": "a22s1-008-land-l3-top",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          3.102,
+          -1.92
+        ],
+        [
+          11.669,
+          -1.92
+        ],
+        [
+          11.669,
+          -1.329
+        ],
+        [
+          3.102,
+          -1.329
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 L3 Top Landing",
+      "label": null
+    },
+    {
+      "id": "a22s1-009-land-l2-l",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -15.805,
+          -15.51
+        ],
+        [
+          -11.078,
+          -15.51
+        ],
+        [
+          -11.078,
+          -14.919
+        ],
+        [
+          -15.805,
+          -14.919
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 L2 Left Landing",
+      "label": null
+    },
+    {
+      "id": "a22s1-010-land-l2-r",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          5.17,
+          -15.51
+        ],
+        [
+          11.669,
+          -15.51
+        ],
+        [
+          11.669,
+          -14.919
+        ],
+        [
+          5.17,
+          -14.919
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 L2 Right Landing",
+      "label": null
+    },
+    {
+      "id": "a22s1-011-land-mid",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.669,
+          -22.895
+        ],
+        [
+          -6.352,
+          -22.895
+        ],
+        [
+          -6.352,
+          -22.304
+        ],
+        [
+          -11.669,
+          -22.304
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 1 Intermediate Landing",
+      "label": null
+    },
+    {
+      "id": "a22s1-012-flight-upper",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          8.5,
-          0.0
+          3.397,
+          -1.625
         ],
         [
-          -9.5,
-          -7.2
-        ],
-        [
-          -9.5,
-          -8.2
-        ],
-        [
-          8.5,
-          -14.0
+          -6.352,
+          -6.352
         ]
       ],
       "closed": false,
@@ -428,29 +600,21 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "STAIR1_SECT/A22 Upper Switchback Flights L3->L2",
+      "notes": "Stair 1 Upper Flight",
       "label": null
     },
     {
-      "id": "a22s1-007-flight-l2-l1",
+      "id": "a22s1-013-flight-mid",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          8.5,
-          -14.0
+          5.465,
+          -15.214
         ],
         [
-          -9.5,
-          -21.2
-        ],
-        [
-          -9.5,
-          -22.2
-        ],
-        [
-          8.5,
-          -28.5
+          -6.647,
+          -22.6
         ]
       ],
       "closed": false,
@@ -458,65 +622,43 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "STAIR1_SECT/A22 Lower Switchback Flights L2->L1",
+      "notes": "Stair 1 Middle Flight",
       "label": null
     },
     {
-      "id": "a22s2-001-dat-l1",
-      "detail_id": "STAIR2_SECT/A22",
-      "kind": "datum_line",
+      "id": "a22s1-014-flight-lower",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "stair_flight",
       "points_ft": [
         [
-          -14.0,
-          -28.5
+          -6.647,
+          -22.6
         ],
         [
-          12.0,
-          -28.5
+          3.397,
+          -29.099
         ]
       ],
       "closed": false,
       "thickness_in": null,
       "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR2_SECT/A22 L1",
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-STAIR",
+      "notes": "Stair 1 Lower Flight",
       "label": null
     },
     {
-      "id": "a22s2-002-dat-l2",
+      "id": "a22s2-001-dat-l3",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -14.0,
-          -14.0
+          -11.965,
+          -0.886
         ],
         [
-          12.0,
-          -14.0
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR2_SECT/A22 L2",
-      "label": null
-    },
-    {
-      "id": "a22s2-003-dat-l3",
-      "detail_id": "STAIR2_SECT/A22",
-      "kind": "datum_line",
-      "points_ft": [
-        [
-          -14.0,
-          0.0
-        ],
-        [
-          12.0,
-          0.0
+          35.303,
+          -0.886
         ]
       ],
       "closed": false,
@@ -528,85 +670,301 @@
       "label": null
     },
     {
+      "id": "a22s2-002-dat-l2",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.965,
+          -15.362
+        ],
+        [
+          35.303,
+          -15.362
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 L2",
+      "label": null
+    },
+    {
+      "id": "a22s2-003-dat-l1",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.965,
+          -29.247
+        ],
+        [
+          35.303,
+          -29.247
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 L1",
+      "label": null
+    },
+    {
       "id": "a22s2-004-wall-w",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -11.5,
-          -29.5
+          -10.192,
+          -29.247
         ],
         [
-          -10.5,
-          -29.5
+          -9.01,
+          -29.247
         ],
         [
-          -10.5,
-          3.0
+          -9.01,
+          -0.591
         ],
         [
-          -11.5,
-          3.0
+          -10.192,
+          -0.591
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "STAIR2_SECT/A22 West Cheek Concrete Wall",
+      "notes": "Stair 2 Section B Left Wall",
       "label": null
     },
     {
-      "id": "a22s2-005-wall-e",
+      "id": "a22s2-005-wall-mid-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          9.0,
-          -29.5
+          10.487,
+          -22.747
         ],
         [
-          10.0,
-          -29.5
+          11.669,
+          -22.747
         ],
         [
-          10.0,
-          3.0
+          11.669,
+          -5.318
         ],
         [
-          9.0,
-          3.0
+          10.487,
+          -5.318
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "STAIR2_SECT/A22 East Cheek Concrete Wall",
+      "notes": "Stair 2 Section B Mid-Right Stair Wall",
       "label": null
     },
     {
-      "id": "a22s2-006-flight-l3-l2",
+      "id": "a22s2-006-wall-low-r",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          13.146,
+          -29.247
+        ],
+        [
+          14.032,
+          -29.247
+        ],
+        [
+          14.032,
+          -15.657
+        ],
+        [
+          13.146,
+          -15.657
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 10.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 Section B Lower Right Wall",
+      "label": null
+    },
+    {
+      "id": "a22s2-007-land-l3-l",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.965,
+          -1.182
+        ],
+        [
+          -3.397,
+          -1.182
+        ],
+        [
+          -3.397,
+          -0.591
+        ],
+        [
+          -11.965,
+          -0.591
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 L3 Left Landing",
+      "label": null
+    },
+    {
+      "id": "a22s2-008-land-mid",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          6.056,
+          -5.908
+        ],
+        [
+          15.214,
+          -5.908
+        ],
+        [
+          15.214,
+          -5.318
+        ],
+        [
+          6.056,
+          -5.318
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 Mid Landing",
+      "label": null
+    },
+    {
+      "id": "a22s2-009-land-l2-l",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -11.965,
+          -15.657
+        ],
+        [
+          -5.465,
+          -15.657
+        ],
+        [
+          -5.465,
+          -15.066
+        ],
+        [
+          -11.965,
+          -15.066
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 L2 Left Landing",
+      "label": null
+    },
+    {
+      "id": "a22s2-010-land-l2-r",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          11.374,
+          -15.657
+        ],
+        [
+          15.214,
+          -15.657
+        ],
+        [
+          15.214,
+          -15.066
+        ],
+        [
+          11.374,
+          -15.066
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 L2 Right Landing",
+      "label": null
+    },
+    {
+      "id": "a22s2-011-land-low",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          6.056,
+          -23.043
+        ],
+        [
+          13.737,
+          -23.043
+        ],
+        [
+          13.737,
+          -22.452
+        ],
+        [
+          6.056,
+          -22.452
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 Lower Landing",
+      "label": null
+    },
+    {
+      "id": "a22s2-012-flight-top",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          8.5,
-          0.0
+          -3.397,
+          -0.886
         ],
         [
-          -9.5,
-          -7.2
-        ],
-        [
-          -9.5,
-          -8.2
-        ],
-        [
-          8.5,
-          -14.0
+          6.352,
+          -5.613
         ]
       ],
       "closed": false,
@@ -614,29 +972,21 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "STAIR2_SECT/A22 Upper Switchback Flights L3->L2",
+      "notes": "Stair 2 Top Flight",
       "label": null
     },
     {
-      "id": "a22s2-007-flight-l2-l1",
+      "id": "a22s2-013-flight-lower",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          8.5,
-          -14.0
+          -5.465,
+          -15.362
         ],
         [
-          -9.5,
-          -21.2
-        ],
-        [
-          -9.5,
-          -22.2
-        ],
-        [
-          8.5,
-          -28.5
+          6.352,
+          -22.747
         ]
       ],
       "closed": false,
@@ -644,59 +994,119 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STAIR",
-      "notes": "STAIR2_SECT/A22 Lower Switchback Flights L2->L1",
+      "notes": "Stair 2 Lower Flight",
       "label": null
     },
     {
-      "id": "a22d3-001-cheek-wall",
-      "detail_id": "3/A22",
+      "id": "a22s2-014-secc-wall-l",
+      "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.5,
-          -1.6
+          28.508,
+          -29.247
         ],
         [
-          0.5,
-          -1.6
+          29.69,
+          -29.247
         ],
         [
-          0.5,
-          1.5
+          29.69,
+          -5.318
         ],
         [
-          -0.5,
-          1.5
+          28.508,
+          -5.318
         ]
       ],
       "closed": true,
-      "thickness_in": 12.0,
+      "thickness_in": 14.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Concrete Stair Cheek Wall & Wood Rail Cap",
+      "notes": "Stair 2 Section C Left Concrete Wall",
       "label": null
     },
     {
-      "id": "a22d3-002-counter-shelf",
+      "id": "a22s2-015-secc-wall-r",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          33.53,
+          -22.747
+        ],
+        [
+          34.712,
+          -22.747
+        ],
+        [
+          34.712,
+          -0.886
+        ],
+        [
+          33.53,
+          -0.886
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 Section C Right Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a22s2-016-secc-slab-l2",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          18.759,
+          -15.657
+        ],
+        [
+          29.099,
+          -15.657
+        ],
+        [
+          29.099,
+          -15.066
+        ],
+        [
+          18.759,
+          -15.066
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Stair 2 Section C L2 Slab",
+      "label": null
+    },
+    {
+      "id": "a22d3-001-counter-cap",
       "detail_id": "3/A22",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -1.8,
-          0.4
+          -0.123,
+          -0.123
         ],
         [
-          1.4,
-          0.4
+          1.852,
+          -0.123
         ],
         [
-          1.4,
-          0.9
+          1.852,
+          0.074
         ],
         [
-          -1.8,
-          0.9
+          -0.123,
+          0.074
         ]
       ],
       "closed": true,
@@ -704,7 +1114,157 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "Stair Cheek Counter Trim",
+      "notes": "3/A22 Top Wood Counter Cap",
+      "label": null
+    },
+    {
+      "id": "a22d3-002-edge-molding",
+      "detail_id": "3/A22",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -0.173,
+          -0.123
+        ],
+        [
+          -0.025,
+          -0.123
+        ],
+        [
+          -0.025,
+          0.321
+        ],
+        [
+          -0.173,
+          0.321
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "3/A22 Left Edge Molding",
+      "label": null
+    },
+    {
+      "id": "a22d3-003-post-l",
+      "detail_id": "3/A22",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.42,
+          -0.617
+        ],
+        [
+          0.519,
+          -0.617
+        ],
+        [
+          0.519,
+          -0.123
+        ],
+        [
+          0.42,
+          -0.123
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "3/A22 Left Steel/Bronze Support Post",
+      "label": null
+    },
+    {
+      "id": "a22d3-004-post-r",
+      "detail_id": "3/A22",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.963,
+          -1.753
+        ],
+        [
+          1.062,
+          -1.753
+        ],
+        [
+          1.062,
+          -0.123
+        ],
+        [
+          0.963,
+          -0.123
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 1.2,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "3/A22 Right Steel/Bronze Support Post",
+      "label": null
+    },
+    {
+      "id": "a22d3-005-cheek-wall",
+      "detail_id": "3/A22",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.173,
+          -1.901
+        ],
+        [
+          0.765,
+          -1.901
+        ],
+        [
+          0.765,
+          -0.716
+        ],
+        [
+          0.173,
+          -0.716
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 7.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "3/A22 Concrete Stair Cheek Wall",
+      "label": null
+    },
+    {
+      "id": "a22d3-006-cap-plate",
+      "detail_id": "3/A22",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          0.074,
+          -0.716
+        ],
+        [
+          0.864,
+          -0.716
+        ],
+        [
+          0.864,
+          -0.617
+        ],
+        [
+          0.074,
+          -0.617
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "3/A22 Wood Cap Plate",
       "label": null
     }
   ],

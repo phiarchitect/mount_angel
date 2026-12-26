@@ -1536,20 +1536,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.42,
-          -1.062
+          -0.099,
+          -0.617
         ],
         [
-          0.123,
-          -1.062
+          0.37,
+          -0.617
         ],
         [
-          0.123,
-          1.086
+          0.37,
+          0.864
         ],
         [
-          -0.42,
-          1.086
+          -0.099,
+          0.864
         ]
       ],
       "closed": true,
@@ -1561,55 +1561,141 @@
       "label": null
     },
     {
-      "id": "a26d1-002-railing-post",
+      "id": "a26d1-002-step-base",
+      "detail_id": "1_2_3/A26",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.914,
+          -0.617
+        ],
+        [
+          0.37,
+          -0.617
+        ],
+        [
+          0.37,
+          -0.494
+        ],
+        [
+          -0.914,
+          -0.494
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Entry Steps Concrete Base Slab",
+      "label": null
+    },
+    {
+      "id": "a26d1-003-railing-post",
       "detail_id": "1_2_3/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -0.691,
-          -0.568
+          -0.42,
+          -0.494
+        ],
+        [
+          -0.123,
+          -0.494
+        ],
+        [
+          -0.123,
+          2.494
         ],
         [
           -0.42,
-          -0.568
-        ],
-        [
-          -0.42,
-          2.444
-        ],
-        [
-          -0.691,
-          2.444
+          2.494
         ]
       ],
       "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Vertical Railing Support Post & Blocking",
+      "label": null
+    },
+    {
+      "id": "a26d1-004-top-overhang",
+      "detail_id": "1_2_3/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -0.914,
+          2.494
+        ],
+        [
+          0.099,
+          2.494
+        ],
+        [
+          0.099,
+          2.642
+        ],
+        [
+          -0.914,
+          2.642
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Top Counter Worktop Overhang",
+      "label": null
+    },
+    {
+      "id": "a26d1-005-bronze-rail",
+      "detail_id": "1_2_3/A26",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.395,
+          2.988
+        ],
+        [
+          0.395,
+          1.753
+        ],
+        [
+          -0.123,
+          1.753
+        ]
+      ],
+      "closed": false,
       "thickness_in": null,
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "1-1/2\" Bronze Railing Upright & Wood Blocking",
+      "notes": "1-1/2\" Bronze Railing Upright & Return",
       "label": null
     },
     {
-      "id": "a26d1-003-plan2-div",
+      "id": "a26d1-006-plan2-div",
       "detail_id": "1_2_3/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          0.864,
-          2.247
+          1.333,
+          2.173
         ],
         [
-          1.383,
-          2.247
+          1.605,
+          2.173
         ],
         [
-          1.383,
-          2.963
+          1.605,
+          2.988
         ],
         [
-          0.864,
-          2.963
+          1.333,
+          2.988
         ]
       ],
       "closed": true,
@@ -1617,29 +1703,29 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "Plan Section 2 @ Divider",
+      "notes": "Plan Section 2 @ Vertical Divider",
       "label": null
     },
     {
-      "id": "a26d1-004-plan3-rail",
+      "id": "a26d1-007-plan2-shelf",
       "detail_id": "1_2_3/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          0.938,
-          0.148
+          1.136,
+          2.543
         ],
         [
-          1.481,
-          0.148
+          1.778,
+          2.543
         ],
         [
-          1.481,
-          1.432
+          1.778,
+          2.79
         ],
         [
-          0.938,
-          1.432
+          1.136,
+          2.79
         ]
       ],
       "closed": true,
@@ -1647,29 +1733,111 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "Plan 3 @ Curved Railing & Support",
+      "notes": "Plan Section 2 @ Horizontal Shelf",
       "label": null
     },
     {
-      "id": "a26car-001-carrel-13",
+      "id": "a26d1-008-plan3-arc-top",
+      "detail_id": "1_2_3/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          1.111,
+          1.136
+        ],
+        [
+          1.457,
+          1.086
+        ],
+        [
+          1.778,
+          1.136
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Plan 3 Curved Outer Edge",
+      "label": null
+    },
+    {
+      "id": "a26d1-009-plan3-arc-bot",
+      "detail_id": "1_2_3/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          0.963,
+          0.247
+        ],
+        [
+          1.457,
+          0.173
+        ],
+        [
+          1.778,
+          0.222
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Plan 3 Curved Inner Edge",
+      "label": null
+    },
+    {
+      "id": "a26d1-010-plan3-post",
+      "detail_id": "1_2_3/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          1.432,
+          0.173
+        ],
+        [
+          1.531,
+          0.173
+        ],
+        [
+          1.531,
+          1.086
+        ],
+        [
+          1.432,
+          1.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Plan 3 Vertical Divider & Railing Post",
+      "label": null
+    },
+    {
+      "id": "a26car-001-carrel-13-frame",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -1.926,
-          -0.296
+          -0.593,
+          -0.148
         ],
         [
-          0.519,
-          -0.296
+          1.481,
+          -0.148
         ],
         [
-          0.519,
-          4.148
+          1.481,
+          3.037
         ],
         [
-          -1.926,
-          4.148
+          -0.593,
+          3.037
         ]
       ],
       "closed": true,
@@ -1681,25 +1849,115 @@
       "label": null
     },
     {
-      "id": "a26car-002-carrel-14",
+      "id": "a26car-002-carrel-13-desk",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          2.741,
-          -0.296
+          0.074,
+          0.815
         ],
         [
-          5.63,
-          -0.296
+          1.333,
+          0.815
         ],
         [
-          5.63,
-          4.148
+          1.333,
+          1.037
         ],
         [
-          2.741,
-          4.148
+          0.074,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "13 Small Carrel Desktop",
+      "label": null
+    },
+    {
+      "id": "a26car-003-carrel-13-sh1",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          0.074,
+          2.222
+        ],
+        [
+          1.333,
+          2.222
+        ],
+        [
+          1.333,
+          2.37
+        ],
+        [
+          0.074,
+          2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "13 Small Carrel Upper Shelf",
+      "label": null
+    },
+    {
+      "id": "a26car-004-carrel-13-sh2",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          0.074,
+          1.556
+        ],
+        [
+          1.333,
+          1.556
+        ],
+        [
+          1.333,
+          1.704
+        ],
+        [
+          0.074,
+          1.704
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "13 Small Carrel Lower Shelf",
+      "label": null
+    },
+    {
+      "id": "a26car-005-carrel-14-frame",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          3.481,
+          -0.148
+        ],
+        [
+          6.148,
+          -0.148
+        ],
+        [
+          6.148,
+          3.037
+        ],
+        [
+          3.481,
+          3.037
         ]
       ],
       "closed": true,
@@ -1711,25 +1969,55 @@
       "label": null
     },
     {
-      "id": "a26car-003-carrel-15",
+      "id": "a26car-006-carrel-14-desk",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          7.852,
-          -0.296
+          4.963,
+          0.815
         ],
         [
-          10.667,
-          -0.296
+          6.148,
+          0.815
         ],
         [
-          10.667,
-          4.148
+          6.148,
+          1.037
         ],
         [
-          7.852,
-          4.148
+          4.963,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "14 Small Carrel Desktop",
+      "label": null
+    },
+    {
+      "id": "a26car-007-carrel-15-frame",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          8.444,
+          -0.148
+        ],
+        [
+          12.074,
+          -0.148
+        ],
+        [
+          12.074,
+          3.037
+        ],
+        [
+          8.444,
+          3.037
         ]
       ],
       "closed": true,
@@ -1741,25 +2029,115 @@
       "label": null
     },
     {
-      "id": "a26car-004-carrel-16",
+      "id": "a26car-008-carrel-15-desk",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          12.444,
-          -0.296
+          9.63,
+          0.815
         ],
         [
-          16.222,
-          -0.296
+          11.926,
+          0.815
         ],
         [
-          16.222,
-          4.148
+          11.926,
+          1.037
         ],
         [
-          12.444,
-          4.148
+          9.63,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "15 Large Carrel Desktop",
+      "label": null
+    },
+    {
+      "id": "a26car-009-carrel-15-sh1",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          9.63,
+          2.222
+        ],
+        [
+          11.926,
+          2.222
+        ],
+        [
+          11.926,
+          2.37
+        ],
+        [
+          9.63,
+          2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "15 Large Carrel Upper Shelf",
+      "label": null
+    },
+    {
+      "id": "a26car-010-carrel-15-sh2",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          9.63,
+          1.556
+        ],
+        [
+          11.926,
+          1.556
+        ],
+        [
+          11.926,
+          1.704
+        ],
+        [
+          9.63,
+          1.704
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "15 Large Carrel Lower Shelf",
+      "label": null
+    },
+    {
+      "id": "a26car-011-carrel-16-frame",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          13.704,
+          -0.148
+        ],
+        [
+          17.63,
+          -0.148
+        ],
+        [
+          17.63,
+          3.037
+        ],
+        [
+          13.704,
+          3.037
         ]
       ],
       "closed": true,
@@ -1771,25 +2149,55 @@
       "label": null
     },
     {
-      "id": "a26car-005-carrel-17",
+      "id": "a26car-012-carrel-16-desk",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          19.185,
-          0.222
+          16.37,
+          0.815
         ],
         [
-          22.222,
-          0.222
+          17.63,
+          0.815
         ],
         [
-          22.222,
-          4.148
+          17.63,
+          1.037
         ],
         [
-          19.185,
-          4.148
+          16.37,
+          1.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "16 Large Carrel Desktop",
+      "label": null
+    },
+    {
+      "id": "a26car-013-carrel-17-plan",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          20.222,
+          0.444
+        ],
+        [
+          23.481,
+          0.444
+        ],
+        [
+          23.481,
+          4.296
+        ],
+        [
+          20.222,
+          4.296
         ]
       ],
       "closed": true,
@@ -1801,25 +2209,55 @@
       "label": null
     },
     {
-      "id": "a26car-006-carrel-18",
+      "id": "a26car-014-carrel-17-div",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          23.259,
-          0.222
+          20.222,
+          2.296
         ],
         [
-          26.444,
-          0.222
+          23.481,
+          2.296
         ],
         [
-          26.444,
-          4.148
+          23.481,
+          2.519
         ],
         [
-          23.259,
-          4.148
+          20.222,
+          2.519
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "17 Open Carrel Center Divider",
+      "label": null
+    },
+    {
+      "id": "a26car-015-carrel-18-frame",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          24.593,
+          0.074
+        ],
+        [
+          28.0,
+          0.074
+        ],
+        [
+          28.0,
+          4.296
+        ],
+        [
+          24.593,
+          4.296
         ]
       ],
       "closed": true,
@@ -1831,25 +2269,25 @@
       "label": null
     },
     {
-      "id": "a26car-007-carrel-19",
+      "id": "a26car-016-carrel-18-top",
       "detail_id": "CARRELS_13_19/A26",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          28.815,
-          0.148
+          24.815,
+          2.37
         ],
         [
-          32.667,
-          0.148
+          27.852,
+          2.37
         ],
         [
-          32.667,
-          4.148
+          27.852,
+          2.593
         ],
         [
-          28.815,
-          4.148
+          24.815,
+          2.593
         ]
       ],
       "closed": true,
@@ -1857,7 +2295,157 @@
       "material_id": null,
       "fabrica_material_id": "timber_douglas_fir",
       "ingetrazo_layer": "L-CASEWORK",
-      "notes": "19 Open Carrel Desk Section",
+      "notes": "18 Open Carrel Desktop",
+      "label": null
+    },
+    {
+      "id": "a26car-017-carrel-18-leg",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          24.889,
+          0.074
+        ],
+        [
+          25.111,
+          0.074
+        ],
+        [
+          25.111,
+          2.37
+        ],
+        [
+          24.889,
+          2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "18 Open Carrel Left Leg",
+      "label": null
+    },
+    {
+      "id": "a26car-018-carrel-19-div",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          31.556,
+          2.519
+        ],
+        [
+          31.926,
+          2.519
+        ],
+        [
+          31.926,
+          4.296
+        ],
+        [
+          31.556,
+          4.296
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "19 Open Carrel Center Divider",
+      "label": null
+    },
+    {
+      "id": "a26car-019-carrel-19-top",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          29.481,
+          2.37
+        ],
+        [
+          33.556,
+          2.37
+        ],
+        [
+          33.556,
+          2.593
+        ],
+        [
+          29.481,
+          2.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "19 Open Carrel Tabletop",
+      "label": null
+    },
+    {
+      "id": "a26car-020-carrel-19-leg-l",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          30.148,
+          0.074
+        ],
+        [
+          30.37,
+          0.074
+        ],
+        [
+          30.37,
+          2.37
+        ],
+        [
+          30.148,
+          2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "19 Open Carrel Left Leg",
+      "label": null
+    },
+    {
+      "id": "a26car-021-carrel-19-leg-r",
+      "detail_id": "CARRELS_13_19/A26",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          32.741,
+          0.074
+        ],
+        [
+          32.963,
+          0.074
+        ],
+        [
+          32.963,
+          2.37
+        ],
+        [
+          32.741,
+          2.37
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "19 Open Carrel Right Leg",
       "label": null
     }
   ],
