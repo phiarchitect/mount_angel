@@ -243,8 +243,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 L3",
-      "label": null
+      "notes": "Stair 4 L3 +128'-6\"",
+      "label": "L3 +128'-6\""
     },
     {
       "id": "a23s4-002-dat-l2",
@@ -265,8 +265,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 L2",
-      "label": null
+      "notes": "Stair 4 L2 +114'-6\"",
+      "label": "L2 +114'-6\""
     },
     {
       "id": "a23s4-003-dat-l1",
@@ -287,8 +287,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "Stair 4 L1",
-      "label": null
+      "notes": "Stair 4 L1 +100'-0\"",
+      "label": "L1 +100'-0\""
     },
     {
       "id": "a23s4-004-core-w",
@@ -989,7 +989,117 @@
       "label": null
     },
     {
-      "id": "a23el-013-shaft-w",
+      "id": "a23el-013-dat-roof",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          10.37,
+          18.37
+        ],
+        [
+          20.593,
+          18.37
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Elevator Hoistway ROOF +143'",
+      "label": "ROOF +143'"
+    },
+    {
+      "id": "a23el-014-dat-l3",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          10.37,
+          5.333
+        ],
+        [
+          20.593,
+          5.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Elevator Hoistway L3 +128'-6\"",
+      "label": "L3 +128'-6\""
+    },
+    {
+      "id": "a23el-015-dat-l2",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          10.37,
+          -9.778
+        ],
+        [
+          20.593,
+          -9.778
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Elevator Hoistway L2 +114'-6\"",
+      "label": "L2 +114'-6\""
+    },
+    {
+      "id": "a23el-016-dat-l1",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          10.37,
+          -24.593
+        ],
+        [
+          20.593,
+          -24.593
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Elevator Hoistway L1 +100'-0\"",
+      "label": "L1 +100'-0\""
+    },
+    {
+      "id": "a23el-017-dat-pit",
+      "detail_id": "ELEVATOR/A23",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          10.37,
+          -28.741
+        ],
+        [
+          20.593,
+          -28.741
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "Elevator Hoistway PIT",
+      "label": "PIT"
+    },
+    {
+      "id": "a23el-018-shaft-w",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_wall",
       "points_ft": [
@@ -1019,7 +1129,7 @@
       "label": null
     },
     {
-      "id": "a23el-014-shaft-e",
+      "id": "a23el-019-shaft-e",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_wall",
       "points_ft": [
@@ -1049,7 +1159,7 @@
       "label": null
     },
     {
-      "id": "a23el-015-shaft-roof",
+      "id": "a23el-020-shaft-roof",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_slab",
       "points_ft": [
@@ -1079,7 +1189,7 @@
       "label": null
     },
     {
-      "id": "a23el-016-stub-l3",
+      "id": "a23el-021-stub-l3",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_slab",
       "points_ft": [
@@ -1109,7 +1219,7 @@
       "label": null
     },
     {
-      "id": "a23el-017-stub-l2",
+      "id": "a23el-022-stub-l2",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_slab",
       "points_ft": [
@@ -1139,7 +1249,7 @@
       "label": null
     },
     {
-      "id": "a23el-018-pit-slab",
+      "id": "a23el-023-pit-slab",
       "detail_id": "ELEVATOR/A23",
       "kind": "structural_slab",
       "points_ft": [

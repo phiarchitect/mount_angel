@@ -9,15 +9,15 @@
   "px_per_paper_in": 27.0,
   "details": [
     {
-      "detail_id": "1/A17",
-      "callout_number": "1",
-      "title": "Section \u2014 North Wall @ Reading Rooms (Full Height Footing to Parapet)",
+      "detail_id": "1A/A17",
+      "callout_number": "1A",
+      "title": "North Wall Roof Eave, 24WF68 & L3 Clerestory",
       "view_type": "detail_section",
       "bbox_px": [
         780,
         0,
         1068,
-        698
+        174
       ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
@@ -26,18 +26,78 @@
       "scale_source": "calibrated",
       "origin_px": [
         978.0,
-        200.0
+        85.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "radial_section",
-        "origin_wp": "North Exterior Wall @ L3 Floor Line",
-        "datum_el_ft": 128.5
+        "plane": "vertical_detail",
+        "subject": "North Wall Roof Eave, 24WF68 & L3 Clerestory",
+        "break_group": "1/A17",
+        "segment": "roof_l3_clerestory",
+        "datum_el": "EL. +139'-10\""
       },
       "parent_refs": [
         "05-a5:PLAN/A5",
         "12-a12:NORTH/A12",
         "48-s17"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -39.2066,
+          74.3504,
+          11.3333
+        ],
+        "u_axis": [
+          -0.472146,
+          0.881521,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 118.17,
+          "flip": false
+        },
+        "placement_note": "North Wall Roof Eave, 24WF68 & L3 Clerestory 1A/A17 @ EL. +139'-10\" (Z=+11.33')"
+      }
+    },
+    {
+      "detail_id": "1B/A17",
+      "callout_number": "1B",
+      "title": "North Wall Continuous Level 3 & Level 2 Story (14'-0\")",
+      "view_type": "detail_section",
+      "bbox_px": [
+        780,
+        176,
+        1068,
+        574
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        978.0,
+        207.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Wall Continuous Level 3 & Level 2 Story (14'-0\")",
+        "break_group": "1/A17",
+        "segment": "l3_to_l2_continuous",
+        "datum_el": "EL. +128'-6\""
+      },
+      "parent_refs": [
+        "05-a5:PLAN/A5",
+        "04-a4:PLAN/A4",
+        "12-a12:NORTH/A12"
       ],
       "status": "traced",
       "world_frame": {
@@ -61,36 +121,150 @@
           "radialDeg": 118.17,
           "flip": false
         },
-        "placement_note": "3-Story North Wall Section 1/A17 on Bay B-C centerline"
+        "placement_note": "North Wall Continuous Level 3 & Level 2 Story 1B/A17 @ EL. +128'-6\" (Z=0.0')"
+      }
+    },
+    {
+      "detail_id": "1C/A17",
+      "callout_number": "1C",
+      "title": "North Wall Level 1 Clerestory Window Sill",
+      "view_type": "detail_section",
+      "bbox_px": [
+        780,
+        594,
+        910,
+        634
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        880.0,
+        618.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Wall Level 1 Clerestory Window Sill",
+        "break_group": "1/A17",
+        "segment": "l1_clerestory_sill",
+        "datum_el": "EL. +107'-6\""
+      },
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "12-a12:NORTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -39.2066,
+          74.3504,
+          -21.0
+        ],
+        "u_axis": [
+          -0.472146,
+          0.881521,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 118.17,
+          "flip": false
+        },
+        "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0')"
+      }
+    },
+    {
+      "detail_id": "1D/A17",
+      "callout_number": "1D",
+      "title": "North Wall Level 1 Floor Slab & Grade Wall",
+      "view_type": "detail_section",
+      "bbox_px": [
+        780,
+        636,
+        1068,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        880.0,
+        666.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "North Wall Level 1 Floor Slab & Grade Wall",
+        "break_group": "1/A17",
+        "segment": "l1_slab_base",
+        "datum_el": "EL. +100'-0\""
+      },
+      "parent_refs": [
+        "03-a3:PLAN/A3",
+        "12-a12:NORTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -39.2066,
+          74.3504,
+          -28.5
+        ],
+        "u_axis": [
+          -0.472146,
+          0.881521,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 118.17,
+          "flip": false
+        },
+        "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5')"
       }
     },
     {
       "detail_id": "PILASTER/A17",
-      "callout_number": "DET",
-      "title": "Exterior Pilaster Plan Detail (Flared Concrete & Brick Envelope)",
+      "callout_number": "PIL",
+      "title": "Exterior Pilaster Plan Detail",
       "view_type": "detail_plan",
       "bbox_px": [
-        876,
-        574,
-        1030,
-        672
+        912,
+        576,
+        1032,
+        634
       ],
       "scale_label": "1-1/2\" = 1'-0\"",
       "scale_ratio": 8.0,
       "px_per_ft_x": 40.5,
       "px_per_ft_y": 40.5,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
-        920.0,
+        950.0,
         602.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "XY",
+        "plane": "vertical_detail",
         "subject": "Stepped Brick Veneer, Air Space & Board-Formed Concrete Wall"
       },
       "parent_refs": [
-        "1/A17"
+        "17-a17:1B/A17"
       ],
       "status": "traced",
       "world_frame": {
@@ -114,29 +288,32 @@
       }
     },
     {
-      "detail_id": "2/A17",
-      "callout_number": "2",
-      "title": "Section \u2014 East Wall (Periodical Lounge, Seminar & Stairs)",
+      "detail_id": "2A/A17",
+      "callout_number": "2A",
+      "title": "East Wall Roof -> Level 3 -> Level 2 Continuous",
       "view_type": "detail_section",
       "bbox_px": [
         562,
         0,
         778,
-        698
+        601
       ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 19.85,
       "px_per_ft_y": 19.85,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
         702.0,
-        280.0
+        278.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "XZ",
-        "subject": "East Facade Three-Level Exterior Wall & Roof Parapet"
+        "plane": "vertical_detail",
+        "subject": "East Wall Roof -> Level 3 -> Level 2 Continuous",
+        "break_group": "2/A17",
+        "segment": "roof_l3_l2_continuous",
+        "datum_el": "EL. +128'-6\""
       },
       "parent_refs": [
         "11-a11:EAST/A11"
@@ -163,33 +340,92 @@
           "pos_m": 3.658,
           "flip": false
         },
-        "placement_note": "East Wall Section 2/A17 @ Periodical Lounge & Seminar"
+        "placement_note": "East Wall Roof->L3->L2 Continuous 2A/A17 @ EL. +128'-6\" (Z=0.0')"
       }
     },
     {
-      "detail_id": "3/A17",
-      "callout_number": "3",
-      "title": "Section \u2014 North & West Walls (Receiving, Bindery & Carrels)",
+      "detail_id": "2B/A17",
+      "callout_number": "2B",
+      "title": "East Wall Spread Footing",
       "view_type": "detail_section",
       "bbox_px": [
-        328,
-        0,
-        560,
+        562,
+        603,
+        778,
         698
       ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 19.85,
       "px_per_ft_y": 19.85,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
-        486.0,
-        278.0
+        690.0,
+        616.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "YZ",
-        "subject": "West Wing Grade Wall, Clerestory Windows & Parapet"
+        "plane": "vertical_detail",
+        "subject": "East Wall Spread Footing",
+        "break_group": "2/A17",
+        "segment": "footing_base",
+        "datum_el": "T.O. FTG"
+      },
+      "parent_refs": [
+        "11-a11:EAST/A11"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          52.1667,
+          12.0,
+          -19.0
+        ],
+        "u_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "y",
+          "pos_m": 3.658,
+          "flip": false
+        },
+        "placement_note": "East Wall Spread Footing 2B/A17 @ T.O. FTG (Z=-19.0')"
+      }
+    },
+    {
+      "detail_id": "3A/A17",
+      "callout_number": "3A",
+      "title": "West Wing Wall Roof -> Lobby -> Level 2 Continuous",
+      "view_type": "detail_section",
+      "bbox_px": [
+        328,
+        0,
+        560,
+        611
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        486.0,
+        256.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "West Wing Wall Roof -> Lobby -> Level 2 Continuous",
+        "break_group": "3/A17",
+        "segment": "roof_lobby_l2_continuous",
+        "datum_el": "EL. +129'-10\""
       },
       "parent_refs": [
         "11-a11:WEST/A11",
@@ -200,7 +436,7 @@
         "origin_ft": [
           -108.0,
           0.0,
-          0.0
+          1.3333
         ],
         "u_axis": [
           0.0,
@@ -217,34 +453,93 @@
           "pos_m": -32.918,
           "flip": false
         },
-        "placement_note": "West Wing North Wall Section 3/A17 (Receiving/Bindery/Reproduction)"
+        "placement_note": "West Wing Wall Roof->Lobby->L2 Continuous 3A/A17 @ EL. +129'-10\" (Z=+1.33')"
       }
     },
     {
-      "detail_id": "4/A17",
-      "callout_number": "4",
-      "title": "Section \u2014 South & West Walls (Librarian & Executive Offices)",
+      "detail_id": "3B/A17",
+      "callout_number": "3B",
+      "title": "West Wing Wall Spread Footing",
       "view_type": "detail_section",
       "bbox_px": [
-        60,
-        0,
-        324,
-        344
+        328,
+        613,
+        560,
+        698
       ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 19.85,
       "px_per_ft_y": 19.85,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
-        232.0,
-        260.0
+        486.0,
+        624.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "YZ",
-        "elevation_ft": 1.3333,
-        "subject": "South Entrance Wing Parapet Coping (EL. +143'-6\") & Crawl Foundation"
+        "plane": "vertical_detail",
+        "subject": "West Wing Wall Spread Footing",
+        "break_group": "3/A17",
+        "segment": "footing_base",
+        "datum_el": "T.O. FTG"
+      },
+      "parent_refs": [
+        "11-a11:WEST/A11",
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -108.0,
+          0.0,
+          -19.0
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -32.918,
+          "flip": false
+        },
+        "placement_note": "West Wing Wall Spread Footing 3B/A17 @ T.O. FTG (Z=-19.0')"
+      }
+    },
+    {
+      "detail_id": "4A/A17",
+      "callout_number": "4A",
+      "title": "South Office Wall Roof -> Lobby Floor Continuous",
+      "view_type": "detail_section",
+      "bbox_px": [
+        60,
+        0,
+        324,
+        298
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        232.0,
+        258.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "South Office Wall Roof -> Lobby Floor Continuous",
+        "break_group": "4/A17",
+        "segment": "roof_to_lobby",
+        "datum_el": "EL. +129'-10\""
       },
       "parent_refs": [
         "12-a12:SOUTH/A12"
@@ -254,7 +549,7 @@
         "origin_ft": [
           -72.0,
           -51.6667,
-          0.0
+          1.3333
         ],
         "u_axis": [
           0.0,
@@ -271,34 +566,92 @@
           "pos_m": -21.946,
           "flip": false
         },
-        "placement_note": "South Office Wall Section 4/A17 along Grid 2"
+        "placement_note": "South Office Wall Roof->Lobby Continuous 4A/A17 @ EL. +129'-10\" (Z=+1.33')"
       }
     },
     {
-      "detail_id": "5/A17",
-      "callout_number": "5",
-      "title": "Section \u2014 Rare Book & Meeting Room (Auditorium East/South Wall)",
+      "detail_id": "4B/A17",
+      "callout_number": "4B",
+      "title": "South Office Wall Footing",
       "view_type": "detail_section",
       "bbox_px": [
         60,
-        348,
+        300,
         324,
-        698
+        376
       ],
       "scale_label": "1/2\" = 1'-0\"",
       "scale_ratio": 24.0,
       "px_per_ft_x": 19.85,
       "px_per_ft_y": 19.85,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
-        180.0,
-        665.0
+        232.0,
+        321.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "XZ",
-        "elevation_ft": 1.3333,
-        "subject": "Auditorium 21WF68 Clerestory Roof Step & Parapet (EL. +147'-9 3/8\")"
+        "plane": "vertical_detail",
+        "subject": "South Office Wall Footing",
+        "break_group": "4/A17",
+        "segment": "footing_base",
+        "datum_el": "T.O. FTG"
+      },
+      "parent_refs": [
+        "12-a12:SOUTH/A12"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -72.0,
+          -51.6667,
+          -3.5
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": -21.946,
+          "flip": false
+        },
+        "placement_note": "South Office Wall Footing 4B/A17 @ T.O. FTG (Z=-3.5')"
+      }
+    },
+    {
+      "detail_id": "5A/A17",
+      "callout_number": "5A",
+      "title": "Rare Book & Meeting Room High Clerestory & Roof Parapet",
+      "view_type": "detail_section",
+      "bbox_px": [
+        60,
+        400,
+        324,
+        613
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        180.0,
+        452.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Rare Book & Meeting Room High Clerestory & Roof Parapet",
+        "break_group": "5/A17",
+        "segment": "roof_clerestory",
+        "datum_el": "EL. +145'-10\""
       },
       "parent_refs": [
         "13-a13:SEC_BB/A13",
@@ -309,7 +662,7 @@
         "origin_ft": [
           42.0,
           -61.0,
-          0.0
+          17.3333
         ],
         "u_axis": [
           0.0,
@@ -326,23 +679,80 @@
           "pos_m": 12.802,
           "flip": false
         },
-        "placement_note": "Rare Book / Meeting Room Wall Section 5/A17 along Grid 1"
+        "placement_note": "Rare Book / Meeting Room High Clerestory & Roof 5A/A17 @ EL. +145'-10\" (Z=+17.33')"
+      }
+    },
+    {
+      "detail_id": "5B/A17",
+      "callout_number": "5B",
+      "title": "Rare Book & Meeting Room Lobby Floor Slab & Base Wall",
+      "view_type": "detail_section",
+      "bbox_px": [
+        60,
+        615,
+        324,
+        698
+      ],
+      "scale_label": "1/2\" = 1'-0\"",
+      "scale_ratio": 24.0,
+      "px_per_ft_x": 19.85,
+      "px_per_ft_y": 19.85,
+      "scale_source": "calibrated",
+      "origin_px": [
+        180.0,
+        665.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Rare Book & Meeting Room Lobby Floor Slab & Base Wall",
+        "break_group": "5/A17",
+        "segment": "lobby_slab_base",
+        "datum_el": "EL. +129'-10\""
+      },
+      "parent_refs": [
+        "13-a13:SEC_BB/A13",
+        "05-a5:PLAN/A5"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          42.0,
+          -61.0,
+          1.3333
+        ],
+        "u_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "x",
+          "pos_m": 12.802,
+          "flip": false
+        },
+        "placement_note": "Rare Book / Meeting Room Lobby Floor Slab 5B/A17 @ EL. +129'-10\" (Z=+1.33')"
       }
     }
   ],
   "primitives": [
     {
-      "id": "a17d1-001-dat-l3",
-      "detail_id": "1/A17",
+      "id": "a17d1a-001-dat-coping",
+      "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
           -9.32,
-          -0.302
+          4.081
         ],
         [
           2.872,
-          -0.302
+          4.081
         ]
       ],
       "closed": false,
@@ -350,21 +760,21 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "1/A17 L3 Datum",
-      "label": null
+      "notes": "1A/A17 Parapet Coping EL. +146'-5 3/8\"",
+      "label": "EL. +146'-5 3/8\""
     },
     {
-      "id": "a17d1-002-dat-l2",
-      "detail_id": "1/A17",
+      "id": "a17d1a-002-dat-24wf",
+      "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
           -9.32,
-          -14.307
+          3.526
         ],
         [
           2.872,
-          -14.307
+          3.526
         ]
       ],
       "closed": false,
@@ -372,21 +782,21 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "1/A17 L2 Datum",
-      "label": null
+      "notes": "1A/A17 Top of 24WF68 Girder EL. +143'-9 3/8\"",
+      "label": "EL. +143'-9 3/8\""
     },
     {
-      "id": "a17d1-003-dat-l1",
-      "detail_id": "1/A17",
+      "id": "a17d1a-003-dat-ceil",
+      "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
           -9.32,
-          -23.98
+          0.0
         ],
         [
           2.872,
-          -23.98
+          0.0
         ]
       ],
       "closed": false,
@@ -394,61 +804,83 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "1/A17 L1 Datum",
+      "notes": "1A/A17 L3 Ceiling Soffit EL. +139'-10\"",
+      "label": "EL. +139'-10\""
+    },
+    {
+      "id": "a17d1a-004-brk-bot",
+      "detail_id": "1A/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -9.673,
+          -4.383
+        ],
+        [
+          1.864,
+          -4.383
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1A/A17 Lower Break Line above L3 Spandrel",
       "label": null
     },
     {
-      "id": "a17d1-004-l3-24wf68-ibeam",
-      "detail_id": "1/A17",
+      "id": "a17d1a-005-l3-24wf68-ibeam",
+      "detail_id": "1A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
           -5.642,
-          7.506
+          1.713
         ],
         [
           -4.736,
-          7.506
+          1.713
         ],
         [
           -4.736,
-          7.657
+          1.864
         ],
         [
           -5.113,
-          7.657
+          1.864
         ],
         [
           -5.113,
-          9.219
+          3.426
         ],
         [
           -4.736,
-          9.219
+          3.426
         ],
         [
           -4.736,
-          9.37
+          3.577
         ],
         [
           -5.642,
-          9.37
+          3.577
         ],
         [
           -5.642,
-          9.219
+          3.426
         ],
         [
           -5.264,
-          9.219
+          3.426
         ],
         [
           -5.264,
-          7.657
+          1.864
         ],
         [
           -5.642,
-          7.657
+          1.864
         ]
       ],
       "closed": true,
@@ -460,57 +892,57 @@
       "label": null
     },
     {
-      "id": "a17d1-005-l3-eave-ibeam",
-      "detail_id": "1/A17",
+      "id": "a17d1a-006-l3-eave-ibeam",
+      "detail_id": "1A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
           -0.605,
-          9.27
+          3.476
         ],
         [
           0.302,
-          9.27
+          3.476
         ],
         [
           0.302,
-          9.421
+          3.627
         ],
         [
           -0.076,
-          9.421
+          3.627
         ],
         [
           -0.076,
-          9.874
+          4.081
         ],
         [
           0.302,
-          9.874
+          4.081
         ],
         [
           0.302,
-          10.025
+          4.232
         ],
         [
           -0.605,
-          10.025
+          4.232
         ],
         [
           -0.605,
-          9.874
+          4.081
         ],
         [
           -0.227,
-          9.874
+          4.081
         ],
         [
           -0.227,
-          9.421
+          3.627
         ],
         [
           -0.605,
-          9.421
+          3.627
         ]
       ],
       "closed": true,
@@ -522,17 +954,17 @@
       "label": null
     },
     {
-      "id": "a17d1-006-l3-roof-deck",
-      "detail_id": "1/A17",
+      "id": "a17d1a-007-l3-roof-deck",
+      "detail_id": "1A/A17",
       "kind": "roof_profile",
       "points_ft": [
         [
           -9.32,
-          9.471
+          3.678
         ],
         [
           -0.151,
-          9.975
+          4.181
         ]
       ],
       "closed": false,
@@ -544,21 +976,21 @@
       "label": null
     },
     {
-      "id": "a17d1-007-l3-ceil-soffit",
-      "detail_id": "1/A17",
+      "id": "a17d1a-008-l3-ceil-soffit",
+      "detail_id": "1A/A17",
       "kind": "roof_profile",
       "points_ft": [
         [
           -9.32,
-          5.441
+          -0.353
         ],
         [
           -6.902,
-          5.441
+          -0.353
         ],
         [
           -0.453,
-          9.27
+          3.476
         ]
       ],
       "closed": false,
@@ -570,25 +1002,25 @@
       "label": null
     },
     {
-      "id": "a17d1-008-l3-clerestory",
-      "detail_id": "1/A17",
+      "id": "a17d1a-009-l3-clerestory",
+      "detail_id": "1A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           0.05,
-          2.922
+          -2.872
         ],
         [
           0.554,
-          2.922
+          -2.872
         ],
         [
           0.554,
-          9.27
+          3.476
         ],
         [
           0.05,
-          9.27
+          3.476
         ]
       ],
       "closed": true,
@@ -600,25 +1032,25 @@
       "label": null
     },
     {
-      "id": "a17d1-009-l3-sill-conc",
-      "detail_id": "1/A17",
+      "id": "a17d1a-010-l3-sill-conc",
+      "detail_id": "1A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.252,
-          1.713
+          -4.181
         ],
         [
           0.353,
-          1.713
+          -4.181
         ],
         [
           0.353,
-          2.922
+          -2.872
         ],
         [
           -0.252,
-          2.922
+          -2.872
         ]
       ],
       "closed": true,
@@ -630,25 +1062,25 @@
       "label": null
     },
     {
-      "id": "a17d1-010-l3-sill-brick",
-      "detail_id": "1/A17",
+      "id": "a17d1a-011-l3-sill-brick",
+      "detail_id": "1A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.353,
-          1.713
+          -4.181
         ],
         [
           0.756,
-          1.713
+          -4.181
         ],
         [
           0.756,
-          2.922
+          -2.872
         ],
         [
           0.353,
-          2.922
+          -2.872
         ]
       ],
       "closed": true,
@@ -660,25 +1092,113 @@
       "label": null
     },
     {
-      "id": "a17d1-011-l3-spandrel-conc",
-      "detail_id": "1/A17",
+      "id": "a17d1b-001-brk-top",
+      "detail_id": "1B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -9.673,
+          1.461
+        ],
+        [
+          1.864,
+          1.461
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1B/A17 Upper Break Line below L3 Sill",
+      "label": null
+    },
+    {
+      "id": "a17d1b-002-dat-l3",
+      "detail_id": "1B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.32,
+          0.0
+        ],
+        [
+          2.872,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1B/A17 Level #3 Slab EL. +128'-6\"",
+      "label": "L3 +128'-6\""
+    },
+    {
+      "id": "a17d1b-003-dat-l2",
+      "detail_id": "1B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.32,
+          -14.055
+        ],
+        [
+          2.872,
+          -14.055
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1B/A17 Level #2 Slab EL. +114'-6\"",
+      "label": "L2 +114'-6\""
+    },
+    {
+      "id": "a17d1b-004-brk-bot",
+      "detail_id": "1B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -9.673,
+          -18.388
+        ],
+        [
+          -3.426,
+          -18.388
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1B/A17 Lower Break Line above L1 Window Opening",
+      "label": null
+    },
+    {
+      "id": "a17d1b-005-l3-spandrel-conc",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.252,
-          -3.728
+          -3.375
         ],
         [
           0.353,
-          -3.728
+          -3.375
         ],
         [
           0.353,
-          1.008
+          1.36
         ],
         [
           -0.252,
-          1.008
+          1.36
         ]
       ],
       "closed": true,
@@ -690,25 +1210,25 @@
       "label": null
     },
     {
-      "id": "a17d1-012-l3-spandrel-brick",
-      "detail_id": "1/A17",
+      "id": "a17d1b-006-l3-spandrel-brick",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.353,
-          -3.728
+          -3.375
         ],
         [
           0.756,
-          -3.728
+          -3.375
         ],
         [
           0.756,
-          1.008
+          1.36
         ],
         [
           0.353,
-          1.008
+          1.36
         ]
       ],
       "closed": true,
@@ -720,25 +1240,25 @@
       "label": null
     },
     {
-      "id": "a17d1-013-l3-slab",
-      "detail_id": "1/A17",
+      "id": "a17d1b-007-l3-slab",
+      "detail_id": "1B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -9.32,
-          -0.806
+          -0.504
         ],
         [
           0.353,
-          -0.806
+          -0.504
         ],
         [
           0.353,
-          -0.202
+          0.101
         ],
         [
           -9.32,
-          -0.202
+          0.101
         ]
       ],
       "closed": true,
@@ -750,25 +1270,25 @@
       "label": null
     },
     {
-      "id": "a17d1-014-l3-beam-drop",
-      "detail_id": "1/A17",
+      "id": "a17d1b-008-l3-beam-drop",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -5.491,
-          -3.426
+          -3.073
         ],
         [
           -4.484,
-          -3.426
+          -3.073
         ],
         [
           -4.484,
-          -0.806
+          -0.504
         ],
         [
           -5.491,
-          -0.806
+          -0.504
         ]
       ],
       "closed": true,
@@ -780,25 +1300,25 @@
       "label": null
     },
     {
-      "id": "a17d1-015-l2-glazing",
-      "detail_id": "1/A17",
+      "id": "a17d1b-009-l2-glazing",
+      "detail_id": "1B/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           0.05,
-          -11.285
+          -10.932
         ],
         [
           0.554,
-          -11.285
+          -10.932
         ],
         [
           0.554,
-          -3.728
+          -3.375
         ],
         [
           0.05,
-          -3.728
+          -3.375
         ]
       ],
       "closed": true,
@@ -810,25 +1330,25 @@
       "label": null
     },
     {
-      "id": "a17d1-016-l2-sill-conc",
-      "detail_id": "1/A17",
+      "id": "a17d1b-010-l2-sill-conc",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.252,
-          -18.035
+          -17.683
         ],
         [
           0.353,
-          -18.035
+          -17.683
         ],
         [
           0.353,
-          -11.285
+          -10.932
         ],
         [
           -0.252,
-          -11.285
+          -10.932
         ]
       ],
       "closed": true,
@@ -840,25 +1360,25 @@
       "label": null
     },
     {
-      "id": "a17d1-017-l2-sill-brick",
-      "detail_id": "1/A17",
+      "id": "a17d1b-011-l2-sill-brick",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.353,
-          -18.035
+          -17.683
         ],
         [
           0.756,
-          -18.035
+          -17.683
         ],
         [
           0.756,
-          -11.285
+          -10.932
         ],
         [
           0.353,
-          -11.285
+          -10.932
         ]
       ],
       "closed": true,
@@ -870,25 +1390,25 @@
       "label": null
     },
     {
-      "id": "a17d1-018-l2-slab",
-      "detail_id": "1/A17",
+      "id": "a17d1b-012-l2-slab",
+      "detail_id": "1B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -9.32,
-          -14.811
+          -14.559
         ],
         [
           -0.05,
-          -14.811
+          -14.559
         ],
         [
           -0.05,
-          -14.207
+          -13.955
         ],
         [
           -9.32,
-          -14.207
+          -13.955
         ]
       ],
       "closed": true,
@@ -900,25 +1420,25 @@
       "label": null
     },
     {
-      "id": "a17d1-019-l2-beam-drop",
-      "detail_id": "1/A17",
+      "id": "a17d1b-013-l2-beam-drop",
+      "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -5.29,
-          -18.841
+          -18.438
         ],
         [
           -4.282,
-          -18.841
+          -18.438
         ],
         [
           -4.282,
-          -14.811
+          -14.559
         ],
         [
           -5.29,
-          -14.811
+          -14.559
         ]
       ],
       "closed": true,
@@ -930,25 +1450,121 @@
       "label": null
     },
     {
-      "id": "a17d1-020-l1-pier-mid",
-      "detail_id": "1/A17",
+      "id": "a17d1c-001-brk-top",
+      "detail_id": "1C/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -4.736,
+          1.108
+        ],
+        [
+          1.31,
+          1.108
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1C/A17 Upper Break Line across L1 Glazing",
+      "label": null
+    },
+    {
+      "id": "a17d1c-002-dat-sill",
+      "detail_id": "1C/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.736,
+          0.0
+        ],
+        [
+          1.31,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1C/A17 L1 Clerestory Sill EL. +107'-6\"",
+      "label": "L1 SILL +107'-6\""
+    },
+    {
+      "id": "a17d1c-003-brk-bot",
+      "detail_id": "1C/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -4.736,
+          -0.705
+        ],
+        [
+          1.31,
+          -0.705
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1C/A17 Lower Break Line across L1 Concrete Wall",
+      "label": null
+    },
+    {
+      "id": "a17d1c-004-l1-sill-glass",
+      "detail_id": "1C/A17",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.403,
+          0.0
+        ],
+        [
+          0.403,
+          1.008
+        ],
+        [
+          0.0,
+          1.008
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "L1 Clerestory Glazing",
+      "label": null
+    },
+    {
+      "id": "a17d1c-005-l1-pier-mid",
+      "detail_id": "1C/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.29,
-          -22.166
+          -0.504,
+          -0.705
         ],
         [
-          -4.282,
-          -22.166
+          0.605,
+          -0.705
         ],
         [
-          -4.282,
-          -21.259
+          0.605,
+          0.0
         ],
         [
-          -5.29,
-          -21.259
+          -0.504,
+          0.0
         ]
       ],
       "closed": true,
@@ -960,25 +1576,69 @@
       "label": null
     },
     {
-      "id": "a17d1-021-l1-pier-bot",
-      "detail_id": "1/A17",
+      "id": "a17d1d-001-brk-top",
+      "detail_id": "1D/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -4.736,
+          1.411
+        ],
+        [
+          6.297,
+          1.411
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1D/A17 Upper Break Line below L1 Sill",
+      "label": null
+    },
+    {
+      "id": "a17d1d-002-dat-l1",
+      "detail_id": "1D/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.383,
+          0.0
+        ],
+        [
+          7.809,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1D/A17 Level #1 Slab EL. +100'-0\"",
+      "label": "L1 +100'-0\""
+    },
+    {
+      "id": "a17d1d-003-l1-pier-bot",
+      "detail_id": "1D/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.29,
-          -24.987
+          -0.504,
+          -1.511
         ],
         [
-          -4.181,
-          -24.987
+          0.705,
+          -1.511
         ],
         [
-          -4.181,
-          -22.972
+          0.705,
+          1.31
         ],
         [
-          -5.29,
-          -22.972
+          -0.504,
+          1.31
         ]
       ],
       "closed": true,
@@ -990,25 +1650,25 @@
       "label": null
     },
     {
-      "id": "a17d1-022-l1-slab",
-      "detail_id": "1/A17",
+      "id": "a17d1d-004-l1-slab",
+      "detail_id": "1D/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -9.219,
-          -24.484
+          -4.282,
+          -0.605
         ],
         [
-          -5.088,
-          -24.484
+          -0.302,
+          -0.605
         ],
         [
-          -5.088,
-          -23.879
+          -0.302,
+          0.0
         ],
         [
-          -9.219,
-          -23.879
+          -4.282,
+          0.0
         ]
       ],
       "closed": true,
@@ -1020,25 +1680,135 @@
       "label": null
     },
     {
-      "id": "a17d2-001-parapet",
-      "detail_id": "2/A17",
+      "id": "a17d2a-001-dat-roof",
+      "detail_id": "2A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.247,
+          13.098
+        ],
+        [
+          2.317,
+          13.098
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2A/A17 Roof Deck EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "a17d2a-002-dat-ceil",
+      "detail_id": "2A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.247,
+          9.219
+        ],
+        [
+          2.317,
+          9.219
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2A/A17 Ceiling Soffit EL. +137'-8\"",
+      "label": "EL. +137'-8\""
+    },
+    {
+      "id": "a17d2a-003-dat-l3",
+      "detail_id": "2A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.247,
+          0.0
+        ],
+        [
+          2.317,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2A/A17 Level #3 Slab EL. +128'-6\"",
+      "label": "L3 +128'-6\""
+    },
+    {
+      "id": "a17d2a-004-dat-l2",
+      "detail_id": "2A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.247,
+          -14.005
+        ],
+        [
+          2.317,
+          -14.005
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2A/A17 Level #2 Slab EL. +114'-6\"",
+      "label": "L2 +114'-6\""
+    },
+    {
+      "id": "a17d2a-005-brk-bot",
+      "detail_id": "2A/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -6.146,
+          -16.171
+        ],
+        [
+          0.655,
+          -16.171
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2A/A17 Lower Break Line above Footing",
+      "label": null
+    },
+    {
+      "id": "a17d2a-006-parapet",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.209,
-          9.572
+          9.471
         ],
         [
           -0.302,
-          9.572
+          9.471
         ],
         [
           -0.302,
-          14.005
+          13.904
         ],
         [
           -1.209,
-          14.005
+          13.904
         ]
       ],
       "closed": true,
@@ -1050,25 +1820,25 @@
       "label": null
     },
     {
-      "id": "a17d2-002-roof-slab",
-      "detail_id": "2/A17",
+      "id": "a17d2a-007-roof-slab",
+      "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.945,
-          13.199
+          13.098
         ],
         [
           -1.209,
-          13.199
+          13.098
         ],
         [
           -1.209,
-          13.602
+          13.501
         ],
         [
           -5.945,
-          13.602
+          13.501
         ]
       ],
       "closed": true,
@@ -1080,25 +1850,25 @@
       "label": null
     },
     {
-      "id": "a17d2-003-roof-ceil",
-      "detail_id": "2/A17",
+      "id": "a17d2a-008-roof-ceil",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -5.945,
-          9.068
+          8.967
         ],
         [
           -1.209,
-          9.068
+          8.967
         ],
         [
           -1.209,
-          9.37
+          9.27
         ],
         [
           -5.945,
-          9.37
+          9.27
         ]
       ],
       "closed": true,
@@ -1110,25 +1880,25 @@
       "label": null
     },
     {
-      "id": "a17d2-004-win-l3",
-      "detail_id": "2/A17",
+      "id": "a17d2a-009-win-l3",
+      "detail_id": "2A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           -0.806,
-          2.015
+          1.914
         ],
         [
           -0.302,
-          2.015
+          1.914
         ],
         [
           -0.302,
-          9.572
+          9.471
         ],
         [
           -0.806,
-          9.572
+          9.471
         ]
       ],
       "closed": true,
@@ -1140,25 +1910,25 @@
       "label": null
     },
     {
-      "id": "a17d2-005-l3-spandrel",
-      "detail_id": "2/A17",
+      "id": "a17d2a-010-l3-spandrel",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.108,
-          -5.038
+          -5.139
         ],
         [
           -0.302,
-          -5.038
+          -5.139
         ],
         [
           -0.302,
-          2.015
+          1.914
         ],
         [
           -1.108,
-          2.015
+          1.914
         ]
       ],
       "closed": true,
@@ -1170,25 +1940,25 @@
       "label": null
     },
     {
-      "id": "a17d2-006-l3-slab",
-      "detail_id": "2/A17",
+      "id": "a17d2a-011-l3-slab",
+      "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.945,
-          -0.403
+          -0.504
         ],
         [
           -1.008,
-          -0.403
+          -0.504
         ],
         [
           -1.008,
-          0.101
+          0.0
         ],
         [
           -5.945,
-          0.101
+          0.0
         ]
       ],
       "closed": true,
@@ -1200,25 +1970,25 @@
       "label": null
     },
     {
-      "id": "a17d2-007-l3-drop-beam",
-      "detail_id": "2/A17",
+      "id": "a17d2a-012-l3-drop-beam",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -5.239,
-          -2.217
+          -2.317
         ],
         [
           -4.232,
-          -2.217
+          -2.317
         ],
         [
           -4.232,
-          -0.403
+          -0.504
         ],
         [
           -5.239,
-          -0.403
+          -0.504
         ]
       ],
       "closed": true,
@@ -1230,25 +2000,25 @@
       "label": null
     },
     {
-      "id": "a17d2-008-win-l2",
-      "detail_id": "2/A17",
+      "id": "a17d2a-013-win-l2",
+      "detail_id": "2A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           -0.806,
-          -10.277
+          -10.378
         ],
         [
           -0.302,
-          -10.277
+          -10.378
         ],
         [
           -0.302,
-          -5.038
+          -5.139
         ],
         [
           -0.806,
-          -5.038
+          -5.139
         ]
       ],
       "closed": true,
@@ -1260,25 +2030,25 @@
       "label": null
     },
     {
-      "id": "a17d2-009-l2-wall",
-      "detail_id": "2/A17",
+      "id": "a17d2a-014-l2-wall",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.108,
-          -17.229
+          -16.121
         ],
         [
           -0.202,
-          -17.229
+          -16.121
         ],
         [
           -0.202,
-          -10.277
+          -10.378
         ],
         [
           -1.108,
-          -10.277
+          -10.378
         ]
       ],
       "closed": true,
@@ -1290,21 +2060,21 @@
       "label": null
     },
     {
-      "id": "a17d2-010-l2-haunch",
-      "detail_id": "2/A17",
+      "id": "a17d2a-015-l2-haunch",
+      "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -2.317,
-          -14.61
+          -14.71
         ],
         [
           -1.108,
-          -14.61
+          -14.71
         ],
         [
           -1.108,
-          -15.819
+          -15.919
         ]
       ],
       "closed": true,
@@ -1316,25 +2086,25 @@
       "label": null
     },
     {
-      "id": "a17d2-011-l2-slab",
-      "detail_id": "2/A17",
+      "id": "a17d2a-016-l2-slab",
+      "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.945,
-          -14.61
+          -14.71
         ],
         [
           -1.108,
-          -14.61
+          -14.71
         ],
         [
           -1.108,
-          -14.005
+          -14.106
         ],
         [
           -5.945,
-          -14.005
+          -14.106
         ]
       ],
       "closed": true,
@@ -1346,25 +2116,99 @@
       "label": null
     },
     {
-      "id": "a17d2-012-footing",
-      "detail_id": "2/A17",
+      "id": "a17d2b-001-brk-top",
+      "detail_id": "2B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -5.542,
+          0.554
+        ],
+        [
+          1.259,
+          0.554
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2B/A17 Upper Break Line below L2 Haunch",
+      "label": null
+    },
+    {
+      "id": "a17d2b-002-dat-ftg",
+      "detail_id": "2B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.542,
+          0.0
+        ],
+        [
+          2.922,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2B/A17 Top of Footing Datum",
+      "label": "T.O. FTG"
+    },
+    {
+      "id": "a17d2b-003-stem-bot",
+      "detail_id": "2B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -2.116,
-          -18.438
+          -0.302,
+          0.0
         ],
         [
-          1.008,
-          -18.438
+          0.605,
+          0.0
         ],
         [
-          1.008,
-          -17.229
+          0.605,
+          0.504
         ],
         [
-          -2.116,
-          -17.229
+          -0.302,
+          0.504
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 11.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "East Wall Footing Stem",
+      "label": null
+    },
+    {
+      "id": "a17d2b-004-footing",
+      "detail_id": "2B/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.31,
+          -1.209
+        ],
+        [
+          1.814,
+          -1.209
+        ],
+        [
+          1.814,
+          0.0
+        ],
+        [
+          -1.31,
+          0.0
         ]
       ],
       "closed": true,
@@ -1376,25 +2220,113 @@
       "label": null
     },
     {
-      "id": "a17d3-001-parapet",
-      "detail_id": "3/A17",
+      "id": "a17d3a-001-dat-roof",
+      "detail_id": "3A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.348,
+          11.99
+        ],
+        [
+          2.72,
+          11.99
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3A/A17 Roof Deck EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "a17d3a-002-dat-lobby",
+      "detail_id": "3A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.348,
+          0.0
+        ],
+        [
+          2.72,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3A/A17 Lobby Level EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a17d3a-003-dat-l2",
+      "detail_id": "3A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.348,
+          -15.315
+        ],
+        [
+          2.72,
+          -15.315
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3A/A17 Level #2 Slab EL. +114'-6\"",
+      "label": "L2 +114'-6\""
+    },
+    {
+      "id": "a17d3a-004-brk-bot",
+      "detail_id": "3A/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -5.945,
+          -17.783
+        ],
+        [
+          0.453,
+          -17.783
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3A/A17 Lower Break Line above Footing",
+      "label": null
+    },
+    {
+      "id": "a17d3a-005-parapet",
+      "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.504,
-          9.975
+          8.866
         ],
         [
           0.202,
-          9.975
+          8.866
         ],
         [
           0.202,
-          13.804
+          12.695
         ],
         [
           -0.504,
-          13.804
+          12.695
         ]
       ],
       "closed": true,
@@ -1406,25 +2338,25 @@
       "label": null
     },
     {
-      "id": "a17d3-002-roof-slab",
-      "detail_id": "3/A17",
+      "id": "a17d3a-006-roof-slab",
+      "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.239,
-          13.199
+          12.091
         ],
         [
           -0.504,
-          13.199
+          12.091
         ],
         [
           -0.504,
-          13.602
+          12.494
         ],
         [
           -5.239,
-          13.602
+          12.494
         ]
       ],
       "closed": true,
@@ -1436,25 +2368,25 @@
       "label": null
     },
     {
-      "id": "a17d3-003-roof-soffit",
-      "detail_id": "3/A17",
+      "id": "a17d3a-007-roof-soffit",
+      "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -5.239,
-          10.076
+          8.967
         ],
         [
           -0.504,
-          10.076
+          8.967
         ],
         [
           -0.504,
-          10.479
+          9.37
         ],
         [
           -5.239,
-          10.479
+          9.37
         ]
       ],
       "closed": true,
@@ -1466,25 +2398,25 @@
       "label": null
     },
     {
-      "id": "a17d3-004-win-l3",
-      "detail_id": "3/A17",
+      "id": "a17d3a-008-win-l3",
+      "detail_id": "3A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           -0.101,
-          4.131
+          3.023
         ],
         [
           0.302,
-          4.131
+          3.023
         ],
         [
           0.302,
-          9.975
+          8.866
         ],
         [
           -0.101,
-          9.975
+          8.866
         ]
       ],
       "closed": true,
@@ -1496,25 +2428,25 @@
       "label": null
     },
     {
-      "id": "a17d3-005-l3-spandrel",
-      "detail_id": "3/A17",
+      "id": "a17d3a-009-l3-spandrel",
+      "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.504,
-          -4.635
+          -5.743
         ],
         [
           0.202,
-          -4.635
+          -5.743
         ],
         [
           0.202,
-          4.131
+          3.023
         ],
         [
           -0.504,
-          4.131
+          3.023
         ]
       ],
       "closed": true,
@@ -1526,25 +2458,25 @@
       "label": null
     },
     {
-      "id": "a17d3-006-l3-slab",
-      "detail_id": "3/A17",
+      "id": "a17d3a-010-l3-slab",
+      "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.239,
-          0.605
+          -0.504
         ],
         [
           -0.504,
-          0.605
+          -0.504
         ],
         [
           -0.504,
-          1.108
+          0.0
         ],
         [
           -5.239,
-          1.108
+          0.0
         ]
       ],
       "closed": true,
@@ -1556,25 +2488,25 @@
       "label": null
     },
     {
-      "id": "a17d3-007-win-l2",
-      "detail_id": "3/A17",
+      "id": "a17d3a-011-win-l2",
+      "detail_id": "3A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           -0.202,
-          -8.161
+          -9.27
         ],
         [
           0.202,
-          -8.161
+          -9.27
         ],
         [
           0.202,
-          -4.635
+          -5.743
         ],
         [
           -0.202,
-          -4.635
+          -5.743
         ]
       ],
       "closed": true,
@@ -1586,25 +2518,25 @@
       "label": null
     },
     {
-      "id": "a17d3-008-l2-wall",
-      "detail_id": "3/A17",
+      "id": "a17d3a-012-l2-wall",
+      "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.504,
-          -17.33
+          -17.733
         ],
         [
           0.202,
-          -17.33
+          -17.733
         ],
         [
           0.202,
-          -8.161
+          -9.27
         ],
         [
           -0.504,
-          -8.161
+          -9.27
         ]
       ],
       "closed": true,
@@ -1616,21 +2548,21 @@
       "label": null
     },
     {
-      "id": "a17d3-009-l2-haunch",
-      "detail_id": "3/A17",
+      "id": "a17d3a-013-l2-haunch",
+      "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.612,
-          -15.013
+          -16.121
         ],
         [
           -0.504,
-          -15.013
+          -16.121
         ],
         [
           -0.504,
-          -16.222
+          -17.33
         ]
       ],
       "closed": true,
@@ -1642,55 +2574,25 @@
       "label": null
     },
     {
-      "id": "a17d3-010-l2-pier",
-      "detail_id": "3/A17",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          -0.403,
-          -17.935
-        ],
-        [
-          0.705,
-          -17.935
-        ],
-        [
-          0.705,
-          -17.33
-        ],
-        [
-          -0.403,
-          -17.33
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "West Wing Foundation Pier Neck",
-      "label": null
-    },
-    {
-      "id": "a17d3-011-l2-slab",
-      "detail_id": "3/A17",
+      "id": "a17d3a-014-l2-slab",
+      "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -5.239,
-          -15.013
+          -16.121
         ],
         [
           -0.504,
-          -15.013
+          -16.121
         ],
         [
           -0.504,
-          -14.408
+          -15.516
         ],
         [
           -5.239,
-          -14.408
+          -15.516
         ]
       ],
       "closed": true,
@@ -1702,25 +2604,99 @@
       "label": null
     },
     {
-      "id": "a17d3-012-footing",
-      "detail_id": "3/A17",
+      "id": "a17d3b-001-brk-top",
+      "detail_id": "3B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -5.945,
+          0.453
+        ],
+        [
+          0.453,
+          0.453
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3B/A17 Upper Break Line below L2 Haunch",
+      "label": null
+    },
+    {
+      "id": "a17d3b-002-dat-ftg",
+      "detail_id": "3B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.945,
+          0.0
+        ],
+        [
+          2.72,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3B/A17 Top of Footing Datum",
+      "label": "T.O. FTG"
+    },
+    {
+      "id": "a17d3b-003-l2-pier",
+      "detail_id": "3B/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.403,
+          -0.101
+        ],
+        [
+          0.504,
+          -0.101
+        ],
+        [
+          0.504,
+          0.403
+        ],
+        [
+          -0.403,
+          0.403
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "West Wing Foundation Pier Neck",
+      "label": null
+    },
+    {
+      "id": "a17d3b-004-footing",
+      "detail_id": "3B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.411,
-          -19.144
+          -1.31
         ],
         [
           1.713,
-          -19.144
+          -1.31
         ],
         [
           1.713,
-          -17.935
+          -0.101
         ],
         [
           -1.411,
-          -17.935
+          -0.101
         ]
       ],
       "closed": true,
@@ -1732,25 +2708,113 @@
       "label": null
     },
     {
-      "id": "a17d4-001-parapet",
-      "detail_id": "4/A17",
+      "id": "a17d4a-001-dat-roof",
+      "detail_id": "4A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.131,
+          11.889
+        ],
+        [
+          3.929,
+          11.889
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4A/A17 Roof Deck EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "a17d4a-002-dat-ceil",
+      "detail_id": "4A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.131,
+          9.219
+        ],
+        [
+          3.929,
+          9.219
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4A/A17 Ceiling EL. +139'-1\"",
+      "label": "CEIL +139'-1\""
+    },
+    {
+      "id": "a17d4a-003-dat-lobby",
+      "detail_id": "4A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -4.131,
+          0.0
+        ],
+        [
+          3.929,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4A/A17 Lobby Level EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a17d4a-004-brk-bot",
+      "detail_id": "4A/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -2.872,
+          -1.914
+        ],
+        [
+          2.418,
+          -1.914
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4A/A17 Lower Break Line above Footing",
+      "label": null
+    },
+    {
+      "id": "a17d4a-005-parapet",
+      "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.252,
-          8.917
+          8.816
         ],
         [
           1.058,
-          8.917
+          8.816
         ],
         [
           1.058,
-          12.947
+          12.846
         ],
         [
           0.252,
-          12.947
+          12.846
         ]
       ],
       "closed": true,
@@ -1762,25 +2826,25 @@
       "label": null
     },
     {
-      "id": "a17d4-002-roof-slab",
-      "detail_id": "4/A17",
+      "id": "a17d4a-006-roof-slab",
+      "detail_id": "4A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -2.469,
-          12.343
+          12.242
         ],
         [
           0.252,
-          12.343
+          12.242
         ],
         [
           0.252,
-          12.746
+          12.645
         ],
         [
           -2.469,
-          12.746
+          12.645
         ]
       ],
       "closed": true,
@@ -1792,25 +2856,25 @@
       "label": null
     },
     {
-      "id": "a17d4-003-win-office",
-      "detail_id": "4/A17",
+      "id": "a17d4a-007-win-office",
+      "detail_id": "4A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           0.554,
-          3.174
+          3.073
         ],
         [
           1.058,
-          3.174
+          3.073
         ],
         [
           1.058,
-          8.917
+          8.816
         ],
         [
           0.554,
-          8.917
+          8.816
         ]
       ],
       "closed": true,
@@ -1822,25 +2886,25 @@
       "label": null
     },
     {
-      "id": "a17d4-004-sill-wall",
-      "detail_id": "4/A17",
+      "id": "a17d4a-008-sill-wall",
+      "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.252,
-          -0.05
+          -0.151
         ],
         [
           1.058,
-          -0.05
+          -0.151
         ],
         [
           1.058,
-          3.174
+          3.073
         ],
         [
           0.252,
-          3.174
+          3.073
         ]
       ],
       "closed": true,
@@ -1852,25 +2916,25 @@
       "label": null
     },
     {
-      "id": "a17d4-005-slab-lobby",
-      "detail_id": "4/A17",
+      "id": "a17d4a-009-slab-lobby",
+      "detail_id": "4A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           -2.469,
-          -0.655
+          -0.756
         ],
         [
           0.453,
-          -0.655
+          -0.756
         ],
         [
           0.453,
-          -0.05
+          -0.151
         ],
         [
           -2.469,
-          -0.05
+          -0.151
         ]
       ],
       "closed": true,
@@ -1882,17 +2946,17 @@
       "label": null
     },
     {
-      "id": "a17d4-006-slab-haunch",
-      "detail_id": "4/A17",
+      "id": "a17d4a-010-slab-haunch",
+      "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.856,
-          -0.655
+          -0.756
         ],
         [
           0.453,
-          -0.655
+          -0.756
         ],
         [
           0.453,
@@ -1908,25 +2972,99 @@
       "label": null
     },
     {
-      "id": "a17d4-007-footing",
-      "detail_id": "4/A17",
+      "id": "a17d4b-001-brk-top",
+      "detail_id": "4B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -2.872,
+          0.957
+        ],
+        [
+          2.418,
+          0.957
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4B/A17 Upper Break Line below Grade Wall",
+      "label": null
+    },
+    {
+      "id": "a17d4b-002-dat-ftg",
+      "detail_id": "4B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.872,
+          0.0
+        ],
+        [
+          3.929,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4B/A17 Top of Footing Datum",
+      "label": "T.O. FTG"
+    },
+    {
+      "id": "a17d4b-003-stem-bot",
+      "detail_id": "4B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.353,
-          -3.174
+          0.151,
+          0.0
         ],
         [
-          1.36,
-          -3.174
+          1.058,
+          0.0
         ],
         [
-          1.36,
-          -1.864
+          1.058,
+          0.856
         ],
         [
-          0.353,
-          -1.864
+          0.151,
+          0.856
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "South Office Grade Beam Stem",
+      "label": null
+    },
+    {
+      "id": "a17d4b-004-footing",
+      "detail_id": "4B/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.605,
+          -1.31
+        ],
+        [
+          1.713,
+          -1.31
+        ],
+        [
+          1.713,
+          0.0
+        ],
+        [
+          -0.605,
+          0.0
         ]
       ],
       "closed": true,
@@ -1938,25 +3076,91 @@
       "label": null
     },
     {
-      "id": "a17d5-001-aud-parapet",
-      "detail_id": "5/A17",
+      "id": "a17d5a-001-dat-coping",
+      "detail_id": "5A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.275,
+          1.914
+        ],
+        [
+          6.297,
+          1.914
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A17 Parapet Coping EL. +147'-9\"",
+      "label": "COPING +147'-9\""
+    },
+    {
+      "id": "a17d5a-002-dat-deck",
+      "detail_id": "5A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.275,
+          0.0
+        ],
+        [
+          6.297,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A17 Bottom of Decking EL. +145'-10\"",
+      "label": "DECK +145'-10\""
+    },
+    {
+      "id": "a17d5a-003-brk-bot",
+      "detail_id": "5A/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -1.008,
+          -8.01
+        ],
+        [
+          6.045,
+          -8.01
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A17 Lower Break Line across Base Wall",
+      "label": null
+    },
+    {
+      "id": "a17d5a-004-aud-parapet",
+      "detail_id": "5A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           -0.403,
-          11.234
+          0.504
         ],
         [
           0.302,
-          11.234
+          0.504
         ],
         [
           0.302,
-          12.343
+          1.612
         ],
         [
           -0.403,
-          12.343
+          1.612
         ]
       ],
       "closed": true,
@@ -1968,25 +3172,25 @@
       "label": null
     },
     {
-      "id": "a17d5-002-aud-roof",
-      "detail_id": "5/A17",
+      "id": "a17d5a-005-aud-roof",
+      "detail_id": "5A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
           0.0,
-          10.227
+          -0.504
         ],
         [
           5.743,
-          10.227
+          -0.504
         ],
         [
           5.743,
-          10.831
+          0.101
         ],
         [
           0.0,
-          10.831
+          0.101
         ]
       ],
       "closed": true,
@@ -1998,21 +3202,21 @@
       "label": null
     },
     {
-      "id": "a17d5-003-aud-soffit",
-      "detail_id": "5/A17",
+      "id": "a17d5a-006-aud-soffit",
+      "detail_id": "5A/A17",
       "kind": "millwork_outline",
       "points_ft": [
         [
           0.605,
-          10.025
+          -0.705
         ],
         [
           4.736,
-          7.406
+          -3.325
         ],
         [
           5.945,
-          7.406
+          -3.325
         ]
       ],
       "closed": false,
@@ -2024,25 +3228,25 @@
       "label": null
     },
     {
-      "id": "a17d5-004-aud-win",
-      "detail_id": "5/A17",
+      "id": "a17d5a-007-aud-win",
+      "detail_id": "5A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
           -0.403,
-          4.786
+          -5.945
         ],
         [
           0.0,
-          4.786
+          -5.945
         ],
         [
           0.0,
-          10.227
+          -0.504
         ],
         [
           -0.403,
-          10.227
+          -0.504
         ]
       ],
       "closed": true,
@@ -2054,8 +3258,82 @@
       "label": null
     },
     {
-      "id": "a17d5-005-aud-base",
-      "detail_id": "5/A17",
+      "id": "a17d5a-008-aud-sill-wall",
+      "detail_id": "5A/A17",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -0.302,
+          -7.96
+        ],
+        [
+          0.403,
+          -7.96
+        ],
+        [
+          0.403,
+          -5.945
+        ],
+        [
+          -0.302,
+          -5.945
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.5,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Rare Book Concrete & Brick Sill Wall",
+      "label": null
+    },
+    {
+      "id": "a17d5b-001-brk-top",
+      "detail_id": "5B/A17",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -1.008,
+          2.418
+        ],
+        [
+          6.045,
+          2.418
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5B/A17 Upper Break Line above Lobby Slab",
+      "label": null
+    },
+    {
+      "id": "a17d5b-002-dat-lobby",
+      "detail_id": "5B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.275,
+          0.0
+        ],
+        [
+          5.844,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5B/A17 Lobby Level EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a17d5b-003-aud-base-low",
+      "detail_id": "5B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
@@ -2068,11 +3346,11 @@
         ],
         [
           0.403,
-          4.786
+          2.317
         ],
         [
           -0.302,
-          4.786
+          2.317
         ]
       ],
       "closed": true,
@@ -2080,29 +3358,29 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Rare Book Concrete & Brick Lower Wall",
+      "notes": "Rare Book Concrete & Brick Base Wall",
       "label": null
     },
     {
-      "id": "a17d5-006-aud-slab",
-      "detail_id": "5/A17",
+      "id": "a17d5b-004-aud-slab",
+      "detail_id": "5B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
           0.403,
-          -0.756
+          -0.605
         ],
         [
           5.844,
-          -0.756
+          -0.605
         ],
         [
           5.844,
-          -0.151
+          0.0
         ],
         [
           0.403,
-          -0.151
+          0.0
         ]
       ],
       "closed": true,
@@ -2114,21 +3392,21 @@
       "label": null
     },
     {
-      "id": "a17d5-007-aud-haunch",
-      "detail_id": "5/A17",
+      "id": "a17d5b-005-aud-haunch",
+      "detail_id": "5B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.403,
-          -0.756
+          -0.605
         ],
         [
           1.31,
-          -0.756
+          -0.605
         ],
         [
           0.403,
-          -1.562
+          -1.511
         ]
       ],
       "closed": true,
@@ -2145,20 +3423,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.691,
-          -0.346
+          -0.84,
+          -0.494
         ],
         [
-          0.889,
-          -0.346
+          0.642,
+          -0.494
         ],
         [
-          0.889,
-          0.593
+          0.642,
+          0.543
         ],
         [
-          -0.691,
-          0.593
+          -0.84,
+          0.543
         ]
       ],
       "closed": true,
@@ -2175,20 +3453,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.889,
-          -0.296
+          0.642,
+          -0.395
         ],
         [
-          1.926,
-          -0.296
+          1.58,
+          -0.395
         ],
         [
-          1.926,
-          0.543
+          1.58,
+          0.494
         ],
         [
-          0.889,
-          0.543
+          0.642,
+          0.494
         ]
       ],
       "closed": true,
@@ -2204,7 +3482,7 @@
     {
       "fact_id": "F-A17-1-001",
       "sheet_id": "17-a17",
-      "detail_id": "1/A17",
+      "detail_id": "1B/A17",
       "category": "dimension",
       "subject": "North Exterior Wall Total Height Level 1 to Level 3",
       "raw_ink_text": "28'-6\" (EL. +100'-0\" TO EL. +128'-6\")",
@@ -2225,7 +3503,7 @@
     {
       "fact_id": "F-A17-1-002",
       "sheet_id": "17-a17",
-      "detail_id": "1/A17",
+      "detail_id": "1A/A17",
       "category": "elevation",
       "subject": "North Clerestory Raised Eave & Brick Parapet Datum",
       "raw_ink_text": "TOP OF COPING EL. +146'-5 3/8\" / 21WF96 EAVE BEAM / +10\" UPWARD SLOPING EAVE PLENUM",
@@ -2246,7 +3524,7 @@
     {
       "fact_id": "F-A17-1-003",
       "sheet_id": "17-a17",
-      "detail_id": "1/A17",
+      "detail_id": "1B/A17",
       "category": "material_layer",
       "subject": "North Exterior Cavity Wall Section Composition",
       "raw_ink_text": "FACE BRICK + 1-1/2\" AIR SPACE / RIGID INSULATION + POURED REINFORCED CONCRETE BACKUP WALL",
@@ -2266,7 +3544,7 @@
     {
       "fact_id": "F-A17-4-001",
       "sheet_id": "17-a17",
-      "detail_id": "4/A17",
+      "detail_id": "4A/A17",
       "category": "elevation",
       "subject": "South Entrance Wing Parapet Coping Datum",
       "raw_ink_text": "PARAPET COPING EL. +143'-6\" (13'-8\" ABOVE LOBBY FLOOR EL. +129'-10\")",
@@ -2285,7 +3563,7 @@
     {
       "fact_id": "F-A17-5-001",
       "sheet_id": "17-a17",
-      "detail_id": "5/A17",
+      "detail_id": "5A/A17",
       "category": "elevation",
       "subject": "Auditorium #327 Roof Parapet Coping Datum",
       "raw_ink_text": "TOP OF BRICK & COPPER PARAPET EL. +147'-9 3/8\" (+17'-11 3/8\" ABOVE LOBBY FLOOR)",

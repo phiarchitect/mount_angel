@@ -588,6 +588,15 @@ def resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]:
             "fill_opacity": 0.0,
             "bubble": False,
         }
+    if kind == "break_line":
+        return {
+            "stroke": "#c026d3",
+            "fill": "#c026d3",
+            "stroke_width": 1.35,
+            "dasharray": "6,3",
+            "fill_opacity": 0.0,
+            "bubble": False,
+        }
     if kind == "section_cut":
         return {
             "stroke": "#dc2626",
@@ -712,7 +721,27 @@ def _render_primitive_svg_elements(
     if len(valid_pts) < 2:
         return
 
-    pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in valid_pts)
+    render_pts = valid_pts
+    if kind == "break_line" and len(valid_pts) == 2:
+        (x0, y0), (x1, y1) = valid_pts
+        dx, dy = x1 - x0, y1 - y0
+        seg_len = math.hypot(dx, dy)
+        if seg_len >= 18.0 * width_scale:
+            ux, uy = dx / seg_len, dy / seg_len
+            nx, ny = -uy, ux
+            mx, my = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+            jog = 6.0 * width_scale
+            amp = 5.5 * width_scale
+            render_pts = [
+                (x0, y0),
+                (mx - ux * jog, my - uy * jog),
+                (mx - ux * (jog * 0.35) + nx * amp, my - uy * (jog * 0.35) + ny * amp),
+                (mx + ux * (jog * 0.35) - nx * amp, my + uy * (jog * 0.35) - ny * amp),
+                (mx + ux * jog, my + uy * jog),
+                (x1, y1),
+            ]
+
+    pts_attr = " ".join(f"{x:.1f},{y:.1f}" for x, y in render_pts)
     closed = bool(prim.get("closed"))
     tag = "polygon" if closed else "polyline"
     attrs = {
@@ -729,35 +758,69 @@ def _render_primitive_svg_elements(
     ET.SubElement(parent, tag, attrs)
 
     if label_txt and style["bubble"]:
+        lbl_str = str(label_txt)
         bx, by = valid_pts[0]
-        r_b = (10.5 if kind == "section_cut" else 9.0) * width_scale
-        ET.SubElement(
-            parent,
-            "circle",
-            {
-                "cx": f"{bx:.1f}",
-                "cy": f"{by:.1f}",
-                "r": f"{r_b:.1f}",
-                "fill": "#ffffff",
-                "fill-opacity": "0.92",
-                "stroke": stroke_c,
-                "stroke-width": f"{1.6 * width_scale:.2f}",
-            },
-        )
-        t_el = ET.SubElement(
-            parent,
-            "text",
-            {
-                "x": f"{bx:.1f}",
-                "y": f"{by + 3.2 * width_scale:.1f}",
-                "fill": stroke_c,
-                "font-family": "monospace",
-                "font-size": f"{9.0 * width_scale:.1f}",
-                "font-weight": "700",
-                "text-anchor": "middle",
-            },
-        )
-        t_el.text = str(label_txt)
+        if kind == "datum_line" and len(lbl_str) > 3:
+            f_sz = 7.5 * width_scale
+            pill_w = max(24.0 * width_scale, len(lbl_str) * f_sz * 0.62 + 8.0 * width_scale)
+            pill_h = 12.5 * width_scale
+            ET.SubElement(
+                parent,
+                "rect",
+                {
+                    "x": f"{bx:.1f}",
+                    "y": f"{by - pill_h * 0.5:.1f}",
+                    "width": f"{pill_w:.1f}",
+                    "height": f"{pill_h:.1f}",
+                    "rx": f"{3.0 * width_scale:.1f}",
+                    "fill": "#ffffff",
+                    "fill-opacity": "0.92",
+                    "stroke": stroke_c,
+                    "stroke-width": f"{1.2 * width_scale:.2f}",
+                },
+            )
+            t_el = ET.SubElement(
+                parent,
+                "text",
+                {
+                    "x": f"{bx + 4.0 * width_scale:.1f}",
+                    "y": f"{by + f_sz * 0.35:.1f}",
+                    "fill": stroke_c,
+                    "font-family": "monospace",
+                    "font-size": f"{f_sz:.1f}",
+                    "font-weight": "700",
+                },
+            )
+            t_el.text = lbl_str
+        else:
+            r_b = (10.5 if kind == "section_cut" else 9.0) * width_scale
+            ET.SubElement(
+                parent,
+                "circle",
+                {
+                    "cx": f"{bx:.1f}",
+                    "cy": f"{by:.1f}",
+                    "r": f"{r_b:.1f}",
+                    "fill": "#ffffff",
+                    "fill-opacity": "0.92",
+                    "stroke": stroke_c,
+                    "stroke-width": f"{1.6 * width_scale:.2f}",
+                },
+            )
+            t_el = ET.SubElement(
+                parent,
+                "text",
+                {
+                    "x": f"{bx:.1f}",
+                    "y": f"{by + 3.2 * width_scale:.1f}",
+                    "fill": stroke_c,
+                    "font-family": "monospace",
+                    "font-size": f"{9.0 * width_scale:.1f}",
+                    "font-weight": "700",
+                    "text-anchor": "middle",
+                },
+            )
+            t_el.text = lbl_str
 
 
 def render_sheet_segmentation_svg(
@@ -1271,11 +1334,16 @@ def project_detail_to_3d(
             continue
         mat_id = str(prim.get("fabrica_material_id") or "")
         style = FABRICA_MATERIAL_STYLES.get(mat_id)
-        stroke = style["stroke"] if style else (
-            "#16a34a" if prim.get("kind") == "regulating_ray" else "#e11d48"
-        )
-        fill = style["fill"] if style else stroke
-        label = style["label"] if style else "Datum"
+        if style:
+            stroke = style["stroke"]
+            fill = style["fill"]
+            label = style["label"]
+        else:
+            pstyle = resolve_primitive_style(prim)
+            stroke = pstyle["stroke"]
+            fill = pstyle["fill"]
+            kind_str = str(prim.get("kind", ""))
+            label = "Break" if kind_str == "break_line" else "Datum"
         projected_prims.append(
             {
                 "id": str(prim["id"]),
@@ -1286,6 +1354,7 @@ def project_detail_to_3d(
                 "stroke": stroke,
                 "fill": fill,
                 "label": label,
+                "prim_label": prim.get("label"),
                 "ingetrazo_layer": prim.get("ingetrazo_layer"),
                 "notes": prim.get("notes"),
             }
@@ -1301,7 +1370,8 @@ def project_detail_to_3d(
         ],
     }
 
-    return {
+    anchor = detail.get("anchor") or {}
+    placement: dict[str, Any] = {
         "sheet_id": str(record["sheet_id"]),
         "detail_id": did,
         "slug": detail_slug(did),
@@ -1319,3 +1389,8 @@ def project_detail_to_3d(
         "placement_note": wf.get("placement_note"),
         "primitives": projected_prims,
     }
+    if anchor.get("break_group"):
+        placement["break_group"] = str(anchor["break_group"])
+    if anchor.get("datum_el"):
+        placement["datum_el"] = str(anchor["datum_el"])
+    return placement

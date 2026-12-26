@@ -30,6 +30,7 @@ ANNOTATION_KINDS: frozenset[str] = frozenset(
         "section_cut",
         "grid_line",
         "datum_line",
+        "break_line",
         "callout",
         "dimension",
         "annotation",

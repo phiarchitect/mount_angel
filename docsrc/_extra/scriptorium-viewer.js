@@ -43,7 +43,7 @@
       id: "guidelines",
       label: "Guidelines & Grids",
       color: "#0284c7",
-      kinds: ["grid_line", "datum_line", "regulating_ray", "construction_arc"],
+      kinds: ["grid_line", "datum_line", "break_line", "regulating_ray", "construction_arc"],
     },
     {
       id: "wps",
@@ -898,6 +898,9 @@
     if (kind === "overhead_line") {
       return { stroke: "#6366f1", fill: "#6366f1", widthMul: 0.95, dash: "4,3", fillOp: 0, bubble: false };
     }
+    if (kind === "break_line") {
+      return { stroke: "#c026d3", fill: "#c026d3", widthMul: 1.05, dash: "5,3", fillOp: 0, bubble: false };
+    }
     if (kind === "section_cut") {
       return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.45, dash: "8,4,2,4", fillOp: 0, bubble: true };
     }
@@ -1221,7 +1224,32 @@
       }
 
       if (pts.length < 2) return;
-      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      let renderPts = pts;
+      if (prim.kind === "break_line" && pts.length === 2) {
+        const [[x0, y0], [x1, y1]] = pts;
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const segLen = Math.hypot(dx, dy);
+        if (segLen >= 18 * symScale) {
+          const ux = dx / segLen;
+          const uy = dy / segLen;
+          const nx = -uy;
+          const ny = ux;
+          const mx = 0.5 * (x0 + x1);
+          const my = 0.5 * (y0 + y1);
+          const jog = 6.0 * symScale;
+          const amp = 5.5 * symScale;
+          renderPts = [
+            [x0, y0],
+            [mx - ux * jog, my - uy * jog],
+            [mx - ux * (jog * 0.35) + nx * amp, my - uy * (jog * 0.35) + ny * amp],
+            [mx + ux * (jog * 0.35) - nx * amp, my + uy * (jog * 0.35) - ny * amp],
+            [mx + ux * jog, my + uy * jog],
+            [x1, y1],
+          ];
+        }
+      }
+      const ptsAttr = renderPts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
       const hasFill = Boolean(prim.closed && state.showFills && cad.fillOp > 0);
       const shapeAttrs = {
         points: ptsAttr,
@@ -1253,18 +1281,36 @@
 
       if (prim.label && cad.bubble) {
         const [bx, by] = pts[0];
-        const rB = (prim.kind === "section_cut" ? 9.5 : 8.0) * symScale;
-        const fSz = 8.0 * symScale;
-        vecLayer.appendChild(svgEl("circle", {
-          cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
-          stroke: cad.stroke, "stroke-width": "1.15", "vector-effect": "non-scaling-stroke",
-        }));
-        const bTxt = svgEl("text", {
-          x: bx, y: by + fSz * 0.35, fill: cad.stroke,
-          "font-family": "monospace", "font-size": fSz, "font-weight": "700", "text-anchor": "middle",
-        });
-        bTxt.textContent = prim.label;
-        vecLayer.appendChild(bTxt);
+        const lblStr = String(prim.label);
+        if (prim.kind === "datum_line" && lblStr.length > 3) {
+          const fSz = 7.0 * symScale;
+          const pillW = Math.max(22 * symScale, lblStr.length * fSz * 0.62 + 8 * symScale);
+          const pillH = 11.5 * symScale;
+          vecLayer.appendChild(svgEl("rect", {
+            x: bx, y: by - pillH * 0.5, width: pillW, height: pillH, rx: 3 * symScale,
+            fill: "#ffffff", "fill-opacity": "0.92",
+            stroke: cad.stroke, "stroke-width": "1.1", "vector-effect": "non-scaling-stroke",
+          }));
+          const bTxt = svgEl("text", {
+            x: bx + 4 * symScale, y: by + fSz * 0.35, fill: cad.stroke,
+            "font-family": "monospace", "font-size": fSz, "font-weight": "700",
+          });
+          bTxt.textContent = lblStr;
+          vecLayer.appendChild(bTxt);
+        } else {
+          const rB = (prim.kind === "section_cut" ? 9.5 : 8.0) * symScale;
+          const fSz = 8.0 * symScale;
+          vecLayer.appendChild(svgEl("circle", {
+            cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
+            stroke: cad.stroke, "stroke-width": "1.15", "vector-effect": "non-scaling-stroke",
+          }));
+          const bTxt = svgEl("text", {
+            x: bx, y: by + fSz * 0.35, fill: cad.stroke,
+            "font-family": "monospace", "font-size": fSz, "font-weight": "700", "text-anchor": "middle",
+          });
+          bTxt.textContent = lblStr;
+          vecLayer.appendChild(bTxt);
+        }
       }
     });
 

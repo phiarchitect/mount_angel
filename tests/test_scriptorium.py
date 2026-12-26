@@ -414,7 +414,13 @@ def test_scriptorium_viewer_bundle_and_3d_placements() -> None:
         "11-a11:EAST/A11",
         "12-a12:NORTH/A12",
         "13-a13:SEC_AA/A13",
-        "17-a17:1/A17",
+        "17-a17:1A/A17",
+        "17-a17:1B/A17",
+        "17-a17:1D/A17",
+        "17-a17:5A/A17",
+        "17-a17:5B/A17",
+        "18-a18:5A/A18",
+        "18-a18:5B/A18",
         "21-a21:27/A21",
         "27-a26:PLAN/A26",
         "28-a27:CANOPY_RCP/A27",
@@ -776,3 +782,82 @@ def test_steel_section_cad_helpers() -> None:
     rr = rot_rect_poly(0.0, 0.0, 2.0, 1.0, 45.0)
     assert len(rr) == 4
     assert abs(sum(p[0] for p in rr)) < 1e-3 and abs(sum(p[1] for p in rr)) < 1e-3
+
+
+def test_broken_wall_sections_spread_in_3d_and_break_line_svg() -> None:
+    """Break lines render with magenta zig-zags and split wall sections spread to true Z datums."""
+    sample = {
+        "sheet_id": "test-brk",
+        "width_px": 400,
+        "height_px": 200,
+        "details": [
+            {
+                "detail_id": "1A/TEST",
+                "view_type": "detail_section",
+                "bbox_px": [20, 20, 380, 180],
+                "scale_label": '1/2" = 1\'-0"',
+                "origin_px": [200.0, 100.0],
+                "px_per_ft_x": 20.0,
+                "px_per_ft_y": 20.0,
+            }
+        ],
+        "primitives": [
+            {
+                "id": "brk-1",
+                "detail_id": "1A/TEST",
+                "kind": "break_line",
+                "points_ft": [[-4.0, 0.0], [4.0, 0.0]],
+                "closed": False,
+            },
+            {
+                "id": "dat-1",
+                "detail_id": "1A/TEST",
+                "kind": "datum_line",
+                "points_ft": [[-4.0, 1.0], [4.0, 1.0]],
+                "closed": False,
+                "label": "L3 +128'-6\"",
+            },
+        ],
+    }
+    svg_xml = render_sheet_segmentation_svg(sample)
+    root = ET.fromstring(svg_xml)
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    brk_el = root.find(".//s:polyline[@id='brk-1']", ns)
+    assert brk_el is not None
+    assert brk_el.attrib["stroke"] == "#c026d3"
+    assert len(brk_el.attrib["points"].split()) == 6
+    assert "L3 +128'-6\"" in svg_xml
+
+    r17 = json.loads((SHEETS_DIR / "17-a17.json").read_text(encoding="utf-8"))
+    dets17 = {d["detail_id"]: d for d in r17["details"]}
+    prims17: dict[str, list[dict[str, object]]] = {}
+    for p in r17["primitives"]:
+        prims17.setdefault(str(p["detail_id"]), []).append(p)
+
+    for chain in (
+        ("1A/A17", "1B/A17", "1C/A17", "1D/A17"),
+        ("2A/A17", "2B/A17"),
+        ("3A/A17", "3B/A17"),
+        ("4A/A17", "4B/A17"),
+        ("5A/A17", "5B/A17"),
+    ):
+        zs = [dets17[did]["world_frame"]["origin_ft"][2] for did in chain]
+        assert all(zs[i] > zs[i + 1] for i in range(len(zs) - 1)), f"Non-decreasing Z for {chain}: {zs}"
+        for did in chain:
+            kinds = {str(p["kind"]) for p in prims17.get(did, [])}
+            assert "datum_line" in kinds, f"{did} missing datum_line"
+            assert "break_line" in kinds, f"{did} missing break_line"
+
+    assert math.isclose(dets17["1A/A17"]["world_frame"]["origin_ft"][2], 11.3333, abs_tol=0.01)
+    assert math.isclose(dets17["1B/A17"]["world_frame"]["origin_ft"][2], 0.0, abs_tol=0.01)
+    assert math.isclose(dets17["1D/A17"]["world_frame"]["origin_ft"][2], -28.5, abs_tol=0.01)
+    assert math.isclose(dets17["5A/A17"]["world_frame"]["origin_ft"][2], 17.3333, abs_tol=0.01)
+    assert math.isclose(dets17["5B/A17"]["world_frame"]["origin_ft"][2], 1.3333, abs_tol=0.01)
+
+    r18 = json.loads((SHEETS_DIR / "18-a18.json").read_text(encoding="utf-8"))
+    dets18 = {d["detail_id"]: d for d in r18["details"]}
+    for did in ("1/A18", "2/A18", "3/A18"):
+        assert math.isclose(dets18[did]["world_frame"]["origin_ft"][2], AaltoGeometry.Z_LOBBY_FT, abs_tol=0.01)
+    o5a = dets18["5A/A18"]["world_frame"]["origin_ft"]
+    o5b = dets18["5B/A18"]["world_frame"]["origin_ft"]
+    assert math.hypot(o5a[0] - o5b[0], o5a[1] - o5b[1]) > 10.0

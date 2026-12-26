@@ -65,8 +65,8 @@ Audit & Extraction Summary
 --------------------------
 
 - **Sheets Captured & Validated:** 47 / 47 (zero schema errors)
-- **Segmented Detail Viewports:** 327 (126 calibrated)
-- **Constructive Vector Primitives:** 2916
+- **Segmented Detail Viewports:** 336 (141 calibrated)
+- **Constructive Vector Primitives:** 3001
 - **Verbatim Ink WorkFacts:** 294
 - **SI Exported fabrica Parameters:** 91
 - **AaltoGeometry Numeric Binding Checks:** 75 checked — **71 exact** (≤ 0.125 in), **4 within tolerance** (≤ 2.5 in sheathing/cap offsets), **0 discrepancy**
@@ -133,7 +133,7 @@ Batch 1: Master Plans & Structural Framing (18 Sheets)
    .. figure:: /_static/scriptorium/proofs/07-a7_proof.png
       :alt: Sheet 07-a7 — ROOF PLAN & DETAILS (12 viewports, 6 facts)
 
-      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **160 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
+      ``07-a7`` — ROOF PLAN & DETAILS · **12 viewports** (1 calibrated) · **166 vectors** · **6 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/07-a7>`
 
    .. figure:: /_static/scriptorium/proofs/08-a8_proof.png
       :alt: Sheet 08-a8 — REFLECTED CEILING PLAN LEVEL #1 (2 viewports, 5 facts)
@@ -245,14 +245,14 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/17-a17_proof.png
-      :alt: Sheet 17-a17 — TYPICAL WALL SECTIONS (6 viewports, 5 facts)
+      :alt: Sheet 17-a17 — TYPICAL WALL SECTIONS (13 viewports, 5 facts)
 
-      ``17-a17`` — TYPICAL WALL SECTIONS · **6 viewports** (1 calibrated) · **62 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/17-a17>`
+      ``17-a17`` — TYPICAL WALL SECTIONS · **13 viewports** (13 calibrated) · **100 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/17-a17>`
 
    .. figure:: /_static/scriptorium/proofs/18-a18_proof.png
-      :alt: Sheet 18-a18 — WALL SECTIONS & SKYLIGHT DETAILS (7 viewports, 11 facts)
+      :alt: Sheet 18-a18 — WALL SECTIONS & SKYLIGHT DETAILS (9 viewports, 11 facts)
 
-      ``18-a18`` — WALL SECTIONS & SKYLIGHT DETAILS · **7 viewports** (1 calibrated) · **65 vectors** · **11 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/18-a18>`
+      ``18-a18`` — WALL SECTIONS & SKYLIGHT DETAILS · **9 viewports** (4 calibrated) · **84 vectors** · **11 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/18-a18>`
 
 .. container:: ma-pair-grid
 
@@ -276,14 +276,14 @@ Batch 3: Architectural Details & Schedules (12 Sheets)
    .. figure:: /_static/scriptorium/proofs/22-a22_proof.png
       :alt: Sheet 22-a22 — STAIRS NO. 1 & 2 (7 viewports, 5 facts)
 
-      ``22-a22`` — STAIRS NO. 1 & 2 · **7 viewports** (1 calibrated) · **36 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/22-a22>`
+      ``22-a22`` — STAIRS NO. 1 & 2 · **7 viewports** (1 calibrated) · **37 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/22-a22>`
 
 .. container:: ma-pair-grid
 
    .. figure:: /_static/scriptorium/proofs/23-a23_proof.png
       :alt: Sheet 23-a23 — STAIRS NO. 3, 4, 5 & ELEVATOR (6 viewports, 5 facts)
 
-      ``23-a23`` — STAIRS NO. 3, 4, 5 & ELEVATOR · **6 viewports** (0 calibrated) · **32 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/23-a23>`
+      ``23-a23`` — STAIRS NO. 3, 4, 5 & ELEVATOR · **6 viewports** (0 calibrated) · **37 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/23-a23>`
 
    .. figure:: /_static/scriptorium/proofs/24-a24_proof.png
       :alt: Sheet 24-a24 — MILLWORK DETAILS (5 viewports, 5 facts)
@@ -310,7 +310,7 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    .. figure:: /_static/scriptorium/proofs/37-s6_proof.png
       :alt: Sheet 37-s6 — FOUNDATION DETAILS (8 viewports, 5 facts)
 
-      ``37-s6`` — FOUNDATION DETAILS · **8 viewports** (0 calibrated) · **10 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/37-s6>`
+      ``37-s6`` — FOUNDATION DETAILS · **8 viewports** (0 calibrated) · **13 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/37-s6>`
 
    .. figure:: /_static/scriptorium/proofs/38-s7_proof.png
       :alt: Sheet 38-s7 — LEVEL TWO FRAMING DETAILS (9 viewports, 5 facts)
@@ -370,12 +370,12 @@ Batch 4: Structural Details & Site Structures (13 Sheets)
    .. figure:: /_static/scriptorium/proofs/47-s16_proof.png
       :alt: Sheet 47-s16 — STRUCTURAL STEEL DETAILS - I (5 viewports, 5 facts)
 
-      ``47-s16`` — STRUCTURAL STEEL DETAILS - I · **5 viewports** (0 calibrated) · **67 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/47-s16>`
+      ``47-s16`` — STRUCTURAL STEEL DETAILS - I · **5 viewports** (0 calibrated) · **73 vectors** · **5 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/47-s16>`
 
    .. figure:: /_static/scriptorium/proofs/48-s17_proof.png
       :alt: Sheet 48-s17 — STRUCTURAL STEEL DETAILS - II (7 viewports, 8 facts)
 
-      ``48-s17`` — STRUCTURAL STEEL DETAILS - II · **7 viewports** (7 calibrated) · **41 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/48-s17>`
+      ``48-s17`` — STRUCTURAL STEEL DETAILS - II · **7 viewports** (7 calibrated) · **48 vectors** · **8 facts** · :doc:`Inspect 4× Detail Cards → <scriptorium/48-s17>`
 
 .. figure:: /_static/scriptorium/proofs/49-s18_proof.png
    :alt: Sheet 49-s18 — SITE STRUCTURES (12 viewports, 9 facts)

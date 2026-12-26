@@ -410,41 +410,90 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
     canopy_col_sw = (x_can_sw + 0.8, y_can_s + 0.8)
 
     wave3_specs: dict[tuple[str, str], dict[str, Any]] = {
-        # 17-a17 Wall Sections
-        ("17-a17", "1/A17"): {
+        # 17-a17 Split Wall Sections (each segment anchored to its true architectural Z elevation)
+        ("17-a17", "1A/A17"): {
+            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), round(g.Z_FAN_CEIL_FT, 4)],
+            "u_axis": _radial_u(mid_bc_deg, inward=False),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
+            "placement_note": "North Wall Roof Eave, 24WF68 & L3 Clerestory 1A/A17 @ EL. +139'-10\" (Z=+11.33')",
+        },
+        ("17-a17", "1B/A17"): {
             "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), 0.0],
             "u_axis": _radial_u(mid_bc_deg, inward=False),
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
-            "placement_note": "3-Story North Wall Section 1/A17 on Bay B-C centerline",
+            "placement_note": "North Wall Continuous Level 3 & Level 2 Story 1B/A17 @ EL. +128'-6\" (Z=0.0')",
         },
-        ("17-a17", "2/A17"): {
+        ("17-a17", "1C/A17"): {
+            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), -21.0],
+            "u_axis": _radial_u(mid_bc_deg, inward=False),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
+            "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0')",
+        },
+        ("17-a17", "1D/A17"): {
+            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), round(g.Z_L1_FT, 4)],
+            "u_axis": _radial_u(mid_bc_deg, inward=False),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
+            "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5')",
+        },
+        ("17-a17", "2A/A17"): {
             "origin_ft": [round(g.X_LOUNGE_E, 4), 12.0, 0.0],
             "u_axis": [1.0, 0.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "y", "pos_m": round(12.0 * 0.3048, 3), "flip": False},
-            "placement_note": "East Wall Section 2/A17 @ Periodical Lounge & Seminar",
+            "placement_note": "East Wall Roof->L3->L2 Continuous 2A/A17 @ EL. +128'-6\" (Z=0.0')",
         },
-        ("17-a17", "3/A17"): {
-            "origin_ft": [-108.0, 0.0, 0.0],
+        ("17-a17", "2B/A17"): {
+            "origin_ft": [round(g.X_LOUNGE_E, 4), 12.0, -19.0],
+            "u_axis": [1.0, 0.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "y", "pos_m": round(12.0 * 0.3048, 3), "flip": False},
+            "placement_note": "East Wall Spread Footing 2B/A17 @ T.O. FTG (Z=-19.0')",
+        },
+        ("17-a17", "3A/A17"): {
+            "origin_ft": [-108.0, 0.0, round(g.Z_LOBBY_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(-108.0 * 0.3048, 3), "flip": False},
-            "placement_note": "West Wing North Wall Section 3/A17 (Receiving/Bindery/Reproduction)",
+            "placement_note": "West Wing Wall Roof->Lobby->L2 Continuous 3A/A17 @ EL. +129'-10\" (Z=+1.33')",
         },
-        ("17-a17", "4/A17"): {
-            "origin_ft": [-72.0, round(y_g2, 4), 0.0],
+        ("17-a17", "3B/A17"): {
+            "origin_ft": [-108.0, 0.0, -19.0],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-108.0 * 0.3048, 3), "flip": False},
+            "placement_note": "West Wing Wall Spread Footing 3B/A17 @ T.O. FTG (Z=-19.0')",
+        },
+        ("17-a17", "4A/A17"): {
+            "origin_ft": [-72.0, round(y_g2, 4), round(g.Z_LOBBY_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(-72.0 * 0.3048, 3), "flip": False},
-            "placement_note": "South Office Wall Section 4/A17 along Grid 2",
+            "placement_note": "South Office Wall Roof->Lobby Continuous 4A/A17 @ EL. +129'-10\" (Z=+1.33')",
         },
-        ("17-a17", "5/A17"): {
-            "origin_ft": [42.0, round(g.GRID_Y["1"], 4), 0.0],
+        ("17-a17", "4B/A17"): {
+            "origin_ft": [-72.0, round(y_g2, 4), -3.5],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(-72.0 * 0.3048, 3), "flip": False},
+            "placement_note": "South Office Wall Footing 4B/A17 @ T.O. FTG (Z=-3.5')",
+        },
+        ("17-a17", "5A/A17"): {
+            "origin_ft": [42.0, round(g.GRID_Y["1"], 4), 17.3333],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(42.0 * 0.3048, 3), "flip": False},
-            "placement_note": "Rare Book / Meeting Room Wall Section 5/A17 along Grid 1",
+            "placement_note": "Rare Book / Meeting Room High Clerestory & Roof 5A/A17 @ EL. +145'-10\" (Z=+17.33')",
+        },
+        ("17-a17", "5B/A17"): {
+            "origin_ft": [42.0, round(g.GRID_Y["1"], 4), round(g.Z_LOBBY_FT, 4)],
+            "u_axis": [0.0, 1.0, 0.0],
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "x", "pos_m": round(42.0 * 0.3048, 3), "flip": False},
+            "placement_note": "Rare Book / Meeting Room Lobby Floor Slab 5B/A17 @ EL. +129'-10\" (Z=+1.33')",
         },
         ("17-a17", "PILASTER/A17"): {
             "origin_ft": [round(g.PT_A[0], 4), round(g.PT_A[1], 4), 4.5],
@@ -453,34 +502,48 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "section_cut": None,
             "placement_note": "Flared Brick & Concrete Exterior Pilaster Plan Detail @ West Prow",
         },
-        # 18-a18 South Wall & Skylight Sections
+        # 18-a18 South Wall & Skylight Sections (1..3 anchored to Lobby EL. +129'-10"; 5A/5B spread across skylight opening)
         ("18-a18", "3/A18"): {
-            "origin_ft": [-10.0, round(y_g2, 4), 0.0],
+            "origin_ft": [-10.0, round(y_g2, 4), round(g.Z_LOBBY_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(-10.0 * 0.3048, 3), "flip": False},
-            "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2",
+            "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2 @ EL. +129'-10\"",
         },
         ("18-a18", "2/A18"): {
-            "origin_ft": [-3.0, round(y_g2, 4), 0.0],
+            "origin_ft": [-3.0, round(y_g2, 4), round(g.Z_LOBBY_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(-3.0 * 0.3048, 3), "flip": False},
-            "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2",
+            "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2 @ EL. +129'-10\"",
         },
         ("18-a18", "1/A18"): {
-            "origin_ft": [-42.0, round(y_g2, 4), 0.0],
+            "origin_ft": [-42.0, round(y_g2, 4), round(g.Z_LOBBY_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "x", "pos_m": round(-42.0 * 0.3048, 3), "flip": False},
-            "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2",
+            "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2 @ EL. +129'-10\"",
         },
-        ("18-a18", "5/A18"): {
+        ("18-a18", "5A/A18"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_OUTER, g.RAY_B_DEG, g.Z_FAN_CEIL_FT),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_B_DEG, 2), "flip": False},
+            "placement_note": "Skylight Well Outer Cheek Wall & Curb 5A/A18 @ R=41'-2\" on Ray B",
+        },
+        ("18-a18", "5B/A18"): {
             "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_INNER, g.RAY_B_DEG, g.Z_FAN_CEIL_FT),
             "u_axis": _radial_u(g.RAY_B_DEG),
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "radial", "radialDeg": round(g.RAY_B_DEG, 2), "flip": False},
-            "placement_note": "Skylight Well Column & 24WF68 Header Section 5/A18 on Ray B",
+            "placement_note": "Skylight Inner 24WF68 Header & Column 5B/A18 @ R=28'-10\" on Ray B",
+        },
+        ("18-a18", "5C/A18"): {
+            "origin_ft": _radial_pt(g.WP3A, g.R_SCOOP_INNER, g.RAY_B_DEG, g.Z_HEADER_BEAM_BOT_FT + 1.0),
+            "u_axis": _radial_u(g.RAY_B_DEG),
+            "v_axis": [0.0, 0.0, 1.0],
+            "section_cut": None,
+            "placement_note": "Enlarged 24WF68 Plaster Encasement Detail 5C/A18 @ Header Beam",
         },
         ("18-a18", "6/A18"): {
             "origin_ft": [round(g.PT_E[0], 4), round(g.PT_E[1], 4), 16.0],
@@ -717,11 +780,11 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "placement_note": "Elevator Pit Plan & Waterproof Sump E/S6 @ Hoistway Base",
         },
         ("37-s6", "RET_WALL/S6"): {
-            "origin_ft": [12.0, 83.0, -21.0],
+            "origin_ft": [12.0, 83.0, round(g.Z_L2_FT, 4)],
             "u_axis": [0.0, 1.0, 0.0],
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": None,
-            "placement_note": "Cantilever Retaining Wall Section @ North L1 Foundation",
+            "placement_note": "Cantilever Retaining Wall Section @ North L2->L3 (EL. +114'-6\" -> +128'-6\")",
         },
         # Additional 21-a21 Window Details across North, East, South, and West Facades
         ("21-a21", "2/A21"): {"origin_ft": _radial_pt(g.WP3, 88.5, g.RAY_B_DEG, 11.0), "u_axis": _radial_u(g.RAY_B_DEG, inward=True), "v_axis": [0.0, 0.0, 1.0], "section_cut": None, "placement_note": "North L3 Window Jamb Detail 2/A21 on Ray B"},

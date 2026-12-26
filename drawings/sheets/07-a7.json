@@ -4640,7 +4640,29 @@
       "label": null
     },
     {
-      "id": "a7d11-001-roof-t-beam",
+      "id": "a7d11-001-dat-steel-deck",
+      "detail_id": "11/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -0.284,
+          -0.494
+        ],
+        [
+          1.333,
+          -0.494
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "11/A7 Steel Roof Deck Datum",
+      "label": "STEEL DECK"
+    },
+    {
+      "id": "a7d11-002-roof-t-beam",
       "detail_id": "11/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -4686,7 +4708,7 @@
       "label": null
     },
     {
-      "id": "a7d11-002-metal-deck",
+      "id": "a7d11-003-metal-deck",
       "detail_id": "11/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -4716,7 +4738,7 @@
       "label": null
     },
     {
-      "id": "a7d11-003-lt-wt-fill",
+      "id": "a7d11-004-lt-wt-fill",
       "detail_id": "11/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -4746,7 +4768,7 @@
       "label": null
     },
     {
-      "id": "a7d11-004-curb-cant",
+      "id": "a7d11-005-curb-cant",
       "detail_id": "11/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -4772,7 +4794,7 @@
       "label": null
     },
     {
-      "id": "a7d11-005-curb-wall",
+      "id": "a7d11-006-curb-wall",
       "detail_id": "11/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -4802,7 +4824,7 @@
       "label": null
     },
     {
-      "id": "a7d11-006-well-plaster",
+      "id": "a7d11-007-well-plaster",
       "detail_id": "11/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -4832,7 +4854,7 @@
       "label": null
     },
     {
-      "id": "a7d11-007-dome-arc",
+      "id": "a7d11-008-dome-arc",
       "detail_id": "11/A7",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -5004,7 +5026,51 @@
       "label": null
     },
     {
-      "id": "a7d1-001-d1a-i-beam-wf",
+      "id": "a7d1-001-dat-deck",
+      "detail_id": "1/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -1.21,
+          -0.148
+        ],
+        [
+          2.469,
+          -0.148
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A7 Roof Deck EL. +144'-10\"",
+      "label": "DECK +144'-10\""
+    },
+    {
+      "id": "a7d1-002-dat-1a-deck",
+      "detail_id": "1/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.272,
+          -3.259
+        ],
+        [
+          2.0,
+          -3.259
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1A/A7 Steel Roof Deck Datum",
+      "label": "1A DECK"
+    },
+    {
+      "id": "a7d1-003-d1a-i-beam-wf",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5066,7 +5132,7 @@
       "label": null
     },
     {
-      "id": "a7d1-002-d1a-brick",
+      "id": "a7d1-004-d1a-brick",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5096,7 +5162,7 @@
       "label": null
     },
     {
-      "id": "a7d1-003-d1a-roof-deck",
+      "id": "a7d1-005-d1a-roof-deck",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5126,7 +5192,7 @@
       "label": null
     },
     {
-      "id": "a7d1-004-d1a-cant",
+      "id": "a7d1-006-d1a-cant",
       "detail_id": "1/A7",
       "kind": "roof_profile",
       "points_ft": [
@@ -5148,7 +5214,7 @@
       "label": null
     },
     {
-      "id": "a7d1-005-d1a-coping",
+      "id": "a7d1-007-d1a-coping",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5178,7 +5244,7 @@
       "label": null
     },
     {
-      "id": "a7d1-006-d1a-soffit",
+      "id": "a7d1-008-d1a-soffit",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5208,7 +5274,7 @@
       "label": null
     },
     {
-      "id": "a7d1-007-d1-ext-fascia",
+      "id": "a7d1-009-d1-ext-fascia",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5238,7 +5304,7 @@
       "label": null
     },
     {
-      "id": "a7d1-008-d1-fiberglass",
+      "id": "a7d1-010-d1-fiberglass",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5268,7 +5334,7 @@
       "label": null
     },
     {
-      "id": "a7d1-009-d1-conc-parapet",
+      "id": "a7d1-011-d1-conc-parapet",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5298,7 +5364,7 @@
       "label": null
     },
     {
-      "id": "a7d1-010-d1-rigid-insul",
+      "id": "a7d1-012-d1-rigid-insul",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5328,7 +5394,7 @@
       "label": null
     },
     {
-      "id": "a7d1-011-d1-fiber-cant",
+      "id": "a7d1-013-d1-fiber-cant",
       "detail_id": "1/A7",
       "kind": "roof_profile",
       "points_ft": [
@@ -5350,7 +5416,7 @@
       "label": null
     },
     {
-      "id": "a7d1-012-d1-ltwt-conc",
+      "id": "a7d1-014-d1-ltwt-conc",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5380,7 +5446,7 @@
       "label": null
     },
     {
-      "id": "a7d1-013-d1-metal-deck",
+      "id": "a7d1-015-d1-metal-deck",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5410,7 +5476,7 @@
       "label": null
     },
     {
-      "id": "a7d1-014-d1-steel-plate",
+      "id": "a7d1-016-d1-steel-plate",
       "detail_id": "1/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5440,7 +5506,7 @@
       "label": null
     },
     {
-      "id": "a7d1-015-d1-wood-block",
+      "id": "a7d1-017-d1-wood-block",
       "detail_id": "1/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5470,7 +5536,7 @@
       "label": null
     },
     {
-      "id": "a7d1-016-d1-soffit",
+      "id": "a7d1-018-d1-soffit",
       "detail_id": "1/A7",
       "kind": "millwork_outline",
       "points_ft": [
@@ -5496,7 +5562,29 @@
       "label": null
     },
     {
-      "id": "a7d2-001-d3-hero-i-beam-wf",
+      "id": "a7d2-001-dat-roof-deck",
+      "detail_id": "2/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -0.247,
+          -3.111
+        ],
+        [
+          2.346,
+          -3.111
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2/A7 Metal Roof Deck Datum",
+      "label": "ROOF DECK"
+    },
+    {
+      "id": "a7d2-002-d3-hero-i-beam-wf",
       "detail_id": "2/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5558,7 +5646,7 @@
       "label": null
     },
     {
-      "id": "a7d2-002-d3-coping",
+      "id": "a7d2-003-d3-coping",
       "detail_id": "2/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5588,7 +5676,7 @@
       "label": null
     },
     {
-      "id": "a7d2-003-d3-plywood-fascia",
+      "id": "a7d2-004-d3-plywood-fascia",
       "detail_id": "2/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5618,7 +5706,7 @@
       "label": null
     },
     {
-      "id": "a7d2-004-d3-alum-flash",
+      "id": "a7d2-005-d3-alum-flash",
       "detail_id": "2/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5648,7 +5736,7 @@
       "label": null
     },
     {
-      "id": "a7d2-005-d3-fiberglass",
+      "id": "a7d2-006-d3-fiberglass",
       "detail_id": "2/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5678,7 +5766,7 @@
       "label": null
     },
     {
-      "id": "a7d2-006-d3-cant",
+      "id": "a7d2-007-d3-cant",
       "detail_id": "2/A7",
       "kind": "roof_profile",
       "points_ft": [
@@ -5700,7 +5788,7 @@
       "label": null
     },
     {
-      "id": "a7d2-007-d3-roof-deck",
+      "id": "a7d2-008-d3-roof-deck",
       "detail_id": "2/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5730,7 +5818,7 @@
       "label": null
     },
     {
-      "id": "a7d2-008-d3-window-head",
+      "id": "a7d2-009-d3-window-head",
       "detail_id": "2/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5760,7 +5848,7 @@
       "label": null
     },
     {
-      "id": "a7d2-009-d2-brick-veneer",
+      "id": "a7d2-010-d2-brick-veneer",
       "detail_id": "2/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5790,7 +5878,7 @@
       "label": null
     },
     {
-      "id": "a7d2-010-d2-conc-parapet",
+      "id": "a7d2-011-d2-conc-parapet",
       "detail_id": "2/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5820,7 +5908,7 @@
       "label": null
     },
     {
-      "id": "a7d2-011-d2-counterflash",
+      "id": "a7d2-012-d2-counterflash",
       "detail_id": "2/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5850,7 +5938,29 @@
       "label": null
     },
     {
-      "id": "a7d13-001-washer-para",
+      "id": "a7d13-001-dat-roof",
+      "detail_id": "13/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.074,
+          0.642
+        ],
+        [
+          1.481,
+          0.642
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "13/A7 Roof Line EL. +145'",
+      "label": "ROOF +145'"
+    },
+    {
+      "id": "a7d13-002-washer-para",
       "detail_id": "13/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5880,7 +5990,7 @@
       "label": null
     },
     {
-      "id": "a7d13-002-washer-fill",
+      "id": "a7d13-003-washer-fill",
       "detail_id": "13/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5910,7 +6020,7 @@
       "label": null
     },
     {
-      "id": "a7d13-003-washer-boardwalk",
+      "id": "a7d13-004-washer-boardwalk",
       "detail_id": "13/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -5940,7 +6050,7 @@
       "label": null
     },
     {
-      "id": "a7d13-004-washer-anchor-post",
+      "id": "a7d13-005-washer-anchor-post",
       "detail_id": "13/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -5970,7 +6080,7 @@
       "label": null
     },
     {
-      "id": "a7d13-005-deta-steel-chan",
+      "id": "a7d13-006-deta-steel-chan",
       "detail_id": "13/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -6000,7 +6110,29 @@
       "label": null
     },
     {
-      "id": "a7deave-001-eave-wood-frame",
+      "id": "a7deave-001-dat-soffit",
+      "detail_id": "COPPER_EAVE/A7",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -0.741,
+          -1.877
+        ],
+        [
+          2.568,
+          -1.877
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "COPPER_EAVE/A7 Eave Soffit Datum",
+      "label": "EAVE SOFFIT"
+    },
+    {
+      "id": "a7deave-002-eave-wood-frame",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -6030,7 +6162,7 @@
       "label": null
     },
     {
-      "id": "a7deave-002-eave-steel-plate",
+      "id": "a7deave-003-eave-steel-plate",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_member",
       "points_ft": [
@@ -6060,7 +6192,7 @@
       "label": null
     },
     {
-      "id": "a7deave-003-eave-slope-deck",
+      "id": "a7deave-004-eave-slope-deck",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -6090,7 +6222,7 @@
       "label": null
     },
     {
-      "id": "a7deave-004-eave-cant-fill",
+      "id": "a7deave-005-eave-cant-fill",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -6124,7 +6256,7 @@
       "label": null
     },
     {
-      "id": "a7deave-005-eave-ceiling-frame",
+      "id": "a7deave-006-eave-ceiling-frame",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_wall",
       "points_ft": [
@@ -6154,7 +6286,7 @@
       "label": null
     },
     {
-      "id": "a7deave-006-eave-beam-flange",
+      "id": "a7deave-007-eave-beam-flange",
       "detail_id": "COPPER_EAVE/A7",
       "kind": "structural_member",
       "points_ft": [

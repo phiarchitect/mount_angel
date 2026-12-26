@@ -41,7 +41,7 @@
         "origin_ft": [
           -10.0,
           -51.6667,
-          0.0
+          1.3333
         ],
         "u_axis": [
           0.0,
@@ -58,7 +58,7 @@
           "pos_m": -3.048,
           "flip": false
         },
-        "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2"
+        "placement_note": "South Wall @ Lobby Section 3/A18 along Grid 2 @ EL. +129'-10\""
       }
     },
     {
@@ -94,7 +94,7 @@
         "origin_ft": [
           -3.0,
           -51.6667,
-          0.0
+          1.3333
         ],
         "u_axis": [
           0.0,
@@ -111,7 +111,7 @@
           "pos_m": -0.914,
           "flip": false
         },
-        "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2"
+        "placement_note": "South Wall @ Entrance Vestibule Section 2/A18 along Grid 2 @ EL. +129'-10\""
       }
     },
     {
@@ -147,7 +147,7 @@
         "origin_ft": [
           -42.0,
           -51.6667,
-          0.0
+          1.3333
         ],
         "u_axis": [
           0.0,
@@ -164,7 +164,7 @@
           "pos_m": -12.802,
           "flip": false
         },
-        "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2"
+        "placement_note": "South Wall @ Corridor & Conical Skylight 1/A18 along Grid 2 @ EL. +129'-10\""
       }
     },
     {
@@ -266,29 +266,88 @@
       }
     },
     {
-      "detail_id": "5/A18",
-      "callout_number": "5",
-      "title": "Skylight Section (Typical Well Wall / Column)",
+      "detail_id": "5A/A18",
+      "callout_number": "5A",
+      "title": "Skylight Well Left Cheek Wall & Curb",
       "view_type": "detail_section",
       "bbox_px": [
         302,
         372,
-        485,
-        698
+        404,
+        635
       ],
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 20.25,
       "px_per_ft_y": 20.25,
-      "scale_source": "predicted_from_sheet_dpi",
+      "scale_source": "calibrated",
       "origin_px": [
         342.0,
-        528.0
+        593.0
       ],
       "rot_deg": 0.0,
       "anchor": {
-        "plane": "radial_section",
-        "subject": "Skylight Ceiling Trim & 18WF Header Column Alignment"
+        "plane": "vertical_detail",
+        "subject": "Skylight Well Left Cheek Wall & Roof Curb",
+        "break_group": "5/A18",
+        "segment": "outer_cheek_wall",
+        "datum_el": "EL. +139'-10\""
+      },
+      "parent_refs": [
+        "18-a18:4/A18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -28.4854,
+          31.4716,
+          11.3333
+        ],
+        "u_axis": [
+          -0.731119,
+          0.68225,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": {
+          "mode": "radial",
+          "radialDeg": 136.98,
+          "flip": false
+        },
+        "placement_note": "Skylight Well Outer Cheek Wall & Curb 5A/A18 @ R=41'-2\" on Ray B"
+      }
+    },
+    {
+      "detail_id": "5B/A18",
+      "callout_number": "5B",
+      "title": "Skylight 24WF68 Header & Fireproofed Column",
+      "view_type": "detail_section",
+      "bbox_px": [
+        406,
+        372,
+        485,
+        635
+      ],
+      "scale_label": "3/4\" = 1'-0\"",
+      "scale_ratio": 16.0,
+      "px_per_ft_x": 20.25,
+      "px_per_ft_y": 20.25,
+      "scale_source": "calibrated",
+      "origin_px": [
+        428.0,
+        593.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "24WF68 Header Beam & Encased Column",
+        "break_group": "5/A18",
+        "segment": "inner_24wf68_header",
+        "datum_el": "EL. +139'-10\""
       },
       "parent_refs": [
         "18-a18:4/A18"
@@ -315,7 +374,59 @@
           "radialDeg": 136.98,
           "flip": false
         },
-        "placement_note": "Skylight Well Column & 24WF68 Header Section 5/A18 on Ray B"
+        "placement_note": "Skylight Inner 24WF68 Header & Column 5B/A18 @ R=28'-10\" on Ray B"
+      }
+    },
+    {
+      "detail_id": "5C/A18",
+      "callout_number": "5C",
+      "title": "Enlarged 24WF68 Plaster Encasement Detail",
+      "view_type": "detail_section",
+      "bbox_px": [
+        302,
+        637,
+        485,
+        698
+      ],
+      "scale_label": "1-1/2\" = 1'-0\"",
+      "scale_ratio": 8.0,
+      "px_per_ft_x": 40.5,
+      "px_per_ft_y": 40.5,
+      "scale_source": "calibrated",
+      "origin_px": [
+        371.0,
+        661.0
+      ],
+      "rot_deg": 0.0,
+      "anchor": {
+        "plane": "vertical_detail",
+        "subject": "Enlarged 24WF68 Lath & Plaster Furring Casing",
+        "break_group": "5/A18",
+        "segment": "enlarged_24wf68_casing",
+        "datum_el": "EL. +143'-9\""
+      },
+      "parent_refs": [
+        "18-a18:5B/A18"
+      ],
+      "status": "traced",
+      "world_frame": {
+        "origin_ft": [
+          -19.4682,
+          23.0572,
+          14.1667
+        ],
+        "u_axis": [
+          -0.731119,
+          0.68225,
+          0.0
+        ],
+        "v_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "section_cut": null,
+        "placement_note": "Enlarged 24WF68 Plaster Encasement Detail 5C/A18 @ Header Beam"
       }
     },
     {
@@ -377,7 +488,73 @@
   ],
   "primitives": [
     {
-      "id": "a18d3-001-grade-beam",
+      "id": "a18d3-001-dat-deck",
+      "detail_id": "3/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.269,
+          11.587
+        ],
+        [
+          5.24,
+          11.587
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3/A18 Roof Deck EL. +141'-10\"",
+      "label": "DECK +141'-10\""
+    },
+    {
+      "id": "a18d3-002-dat-ceil",
+      "detail_id": "3/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.269,
+          9.087
+        ],
+        [
+          5.24,
+          9.087
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3/A18 Ceiling Soffit EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d3-003-dat-lobby",
+      "detail_id": "3/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.269,
+          0.0
+        ],
+        [
+          5.24,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "3/A18 Lobby Floor EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a18d3-004-grade-beam",
       "detail_id": "3/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -407,7 +584,7 @@
       "label": null
     },
     {
-      "id": "a18d3-002-grade-haunch",
+      "id": "a18d3-005-grade-haunch",
       "detail_id": "3/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -433,7 +610,7 @@
       "label": null
     },
     {
-      "id": "a18d3-003-lobby-slab",
+      "id": "a18d3-006-lobby-slab",
       "detail_id": "3/A18",
       "kind": "structural_slab",
       "points_ft": [
@@ -463,7 +640,7 @@
       "label": null
     },
     {
-      "id": "a18d3-004-sill-brick",
+      "id": "a18d3-007-sill-brick",
       "detail_id": "3/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -493,7 +670,7 @@
       "label": null
     },
     {
-      "id": "a18d3-005-head-brick",
+      "id": "a18d3-008-head-brick",
       "detail_id": "3/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -523,7 +700,7 @@
       "label": null
     },
     {
-      "id": "a18d3-006-roof-deck",
+      "id": "a18d3-009-roof-deck",
       "detail_id": "3/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -553,7 +730,7 @@
       "label": null
     },
     {
-      "id": "a18d3-007-curtain-glz",
+      "id": "a18d3-010-curtain-glz",
       "detail_id": "3/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -583,7 +760,73 @@
       "label": null
     },
     {
-      "id": "a18d2-001-grade-beam",
+      "id": "a18d2-001-dat-deck",
+      "detail_id": "2/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          11.587
+        ],
+        [
+          11.154,
+          11.587
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2/A18 Roof Deck EL. +141'-10\"",
+      "label": "DECK +141'-10\""
+    },
+    {
+      "id": "a18d2-002-dat-ceil",
+      "detail_id": "2/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          9.087
+        ],
+        [
+          11.154,
+          9.087
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2/A18 Ceiling Soffit EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d2-003-dat-lobby",
+      "detail_id": "2/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          0.0
+        ],
+        [
+          11.154,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "2/A18 Lobby Floor EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a18d2-004-grade-beam",
       "detail_id": "2/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -613,7 +856,7 @@
       "label": null
     },
     {
-      "id": "a18d2-002-lobby-slab",
+      "id": "a18d2-005-lobby-slab",
       "detail_id": "2/A18",
       "kind": "structural_slab",
       "points_ft": [
@@ -643,7 +886,7 @@
       "label": null
     },
     {
-      "id": "a18d2-003-head-brick",
+      "id": "a18d2-006-head-brick",
       "detail_id": "2/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -673,7 +916,7 @@
       "label": null
     },
     {
-      "id": "a18d2-004-roof-deck",
+      "id": "a18d2-007-roof-deck",
       "detail_id": "2/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -703,7 +946,7 @@
       "label": null
     },
     {
-      "id": "a18d2-005-curtain-glz",
+      "id": "a18d2-008-curtain-glz",
       "detail_id": "2/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -733,7 +976,7 @@
       "label": null
     },
     {
-      "id": "a18d2-006-vest-mullion",
+      "id": "a18d2-009-vest-mullion",
       "detail_id": "2/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -763,7 +1006,7 @@
       "label": null
     },
     {
-      "id": "a18d2-007-transom",
+      "id": "a18d2-010-transom",
       "detail_id": "2/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -785,7 +1028,73 @@
       "label": null
     },
     {
-      "id": "a18d1-001-grade-beam",
+      "id": "a18d1-001-dat-deck",
+      "detail_id": "1/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          11.587
+        ],
+        [
+          8.51,
+          11.587
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A18 Roof Deck EL. +141'-10\"",
+      "label": "DECK +141'-10\""
+    },
+    {
+      "id": "a18d1-002-dat-ceil",
+      "detail_id": "1/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          9.087
+        ],
+        [
+          8.51,
+          9.087
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A18 Ceiling Soffit EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d1-003-dat-lobby",
+      "detail_id": "1/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.51,
+          0.0
+        ],
+        [
+          8.51,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "1/A18 Lobby Floor EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "a18d1-004-grade-beam",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -815,7 +1124,7 @@
       "label": null
     },
     {
-      "id": "a18d1-002-grade-haunch",
+      "id": "a18d1-005-grade-haunch",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -841,7 +1150,7 @@
       "label": null
     },
     {
-      "id": "a18d1-003-lobby-slab",
+      "id": "a18d1-006-lobby-slab",
       "detail_id": "1/A18",
       "kind": "structural_slab",
       "points_ft": [
@@ -871,7 +1180,7 @@
       "label": null
     },
     {
-      "id": "a18d1-004-head-brick",
+      "id": "a18d1-007-head-brick",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -901,7 +1210,7 @@
       "label": null
     },
     {
-      "id": "a18d1-005-roof-deck-l",
+      "id": "a18d1-008-roof-deck-l",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -931,7 +1240,7 @@
       "label": null
     },
     {
-      "id": "a18d1-006-roof-deck-r",
+      "id": "a18d1-009-roof-deck-r",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -961,7 +1270,7 @@
       "label": null
     },
     {
-      "id": "a18d1-007-curtain-glz",
+      "id": "a18d1-010-curtain-glz",
       "detail_id": "1/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -991,7 +1300,7 @@
       "label": null
     },
     {
-      "id": "a18d1-008-sky-wf-l",
+      "id": "a18d1-011-sky-wf-l",
       "detail_id": "1/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1053,7 +1362,7 @@
       "label": null
     },
     {
-      "id": "a18d1-009-sky-wf-r",
+      "id": "a18d1-012-sky-wf-r",
       "detail_id": "1/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1115,7 +1424,7 @@
       "label": null
     },
     {
-      "id": "a18d1-010-sky-well-l",
+      "id": "a18d1-013-sky-well-l",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1145,7 +1454,7 @@
       "label": null
     },
     {
-      "id": "a18d1-011-sky-well-r",
+      "id": "a18d1-014-sky-well-r",
       "detail_id": "1/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1175,7 +1484,73 @@
       "label": null
     },
     {
-      "id": "a18d4-001-ceiling-opening",
+      "id": "a18d4-001-dat-ridge",
+      "detail_id": "4/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -7.308,
+          7.933
+        ],
+        [
+          17.212,
+          7.933
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4/A18 Bottom of L4x3 EL. +148'-2\"",
+      "label": "L4x3 +148'-2\""
+    },
+    {
+      "id": "a18d4-002-dat-wf",
+      "detail_id": "4/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -7.308,
+          3.365
+        ],
+        [
+          15.529,
+          3.365
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4/A18 Top of WF Steel EL. +143'-9\"",
+      "label": "WF +143'-9\""
+    },
+    {
+      "id": "a18d4-003-dat-ceil",
+      "detail_id": "4/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -7.308,
+          -0.144
+        ],
+        [
+          15.529,
+          -0.144
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "4/A18 Plaster Ceiling EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d4-004-ceiling-opening",
       "detail_id": "4/A18",
       "kind": "opening_span",
       "points_ft": [
@@ -1197,7 +1572,7 @@
       "label": null
     },
     {
-      "id": "a18d4-002-beam-gutter-wf",
+      "id": "a18d4-005-beam-gutter-wf",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1259,7 +1634,7 @@
       "label": null
     },
     {
-      "id": "a18d4-003-beam-24wf68",
+      "id": "a18d4-006-beam-24wf68",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1321,7 +1696,7 @@
       "label": null
     },
     {
-      "id": "a18d4-004-beam-16wf36",
+      "id": "a18d4-007-beam-16wf36",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1383,7 +1758,7 @@
       "label": null
     },
     {
-      "id": "a18d4-005-beam-12wf27",
+      "id": "a18d4-008-beam-12wf27",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1445,7 +1820,7 @@
       "label": null
     },
     {
-      "id": "a18d4-006-beam-north-16wf36",
+      "id": "a18d4-009-beam-north-16wf36",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1507,7 +1882,7 @@
       "label": null
     },
     {
-      "id": "a18d4-007-plaster-vault-inner",
+      "id": "a18d4-010-plaster-vault-inner",
       "detail_id": "4/A18",
       "kind": "roof_profile",
       "points_ft": [
@@ -1553,7 +1928,7 @@
       "label": null
     },
     {
-      "id": "a18d4-008-plaster-cove-shell",
+      "id": "a18d4-011-plaster-cove-shell",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1631,7 +2006,7 @@
       "label": null
     },
     {
-      "id": "a18d4-009-metal-deck-south",
+      "id": "a18d4-012-metal-deck-south",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1661,7 +2036,7 @@
       "label": null
     },
     {
-      "id": "a18d4-010-south-step-curb",
+      "id": "a18d4-013-south-step-curb",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1691,7 +2066,7 @@
       "label": null
     },
     {
-      "id": "a18d4-011-skylight-glazing",
+      "id": "a18d4-014-skylight-glazing",
       "detail_id": "4/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -1713,7 +2088,7 @@
       "label": null
     },
     {
-      "id": "a18d4-012-skylight-glazing-in",
+      "id": "a18d4-015-skylight-glazing-in",
       "detail_id": "4/A18",
       "kind": "curtain_glazing",
       "points_ft": [
@@ -1739,7 +2114,7 @@
       "label": null
     },
     {
-      "id": "a18d4-013-glazing-sill-curb",
+      "id": "a18d4-016-glazing-sill-curb",
       "detail_id": "4/A18",
       "kind": "structural_member",
       "points_ft": [
@@ -1769,7 +2144,7 @@
       "label": null
     },
     {
-      "id": "a18d4-014-v-baffle-return",
+      "id": "a18d4-017-v-baffle-return",
       "detail_id": "4/A18",
       "kind": "roof_profile",
       "points_ft": [
@@ -1795,7 +2170,7 @@
       "label": null
     },
     {
-      "id": "a18d4-015-north-fan-deck",
+      "id": "a18d4-018-north-fan-deck",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1825,7 +2200,7 @@
       "label": null
     },
     {
-      "id": "a18d4-016-left-parapet",
+      "id": "a18d4-019-left-parapet",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1855,7 +2230,7 @@
       "label": null
     },
     {
-      "id": "a18d4-017-left-roof-shelf",
+      "id": "a18d4-020-left-roof-shelf",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1885,7 +2260,7 @@
       "label": null
     },
     {
-      "id": "a18d4-018-gutter-floor",
+      "id": "a18d4-021-gutter-floor",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1915,7 +2290,7 @@
       "label": null
     },
     {
-      "id": "a18d4-019-ceil-soffit-l",
+      "id": "a18d4-022-ceil-soffit-l",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1945,7 +2320,7 @@
       "label": null
     },
     {
-      "id": "a18d4-020-ceil-cove-lip",
+      "id": "a18d4-023-ceil-cove-lip",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -1975,7 +2350,7 @@
       "label": null
     },
     {
-      "id": "a18d4-021-ceil-drop-l",
+      "id": "a18d4-024-ceil-drop-l",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -2005,7 +2380,7 @@
       "label": null
     },
     {
-      "id": "a18d4-022-ceil-soffit-r",
+      "id": "a18d4-025-ceil-soffit-r",
       "detail_id": "4/A18",
       "kind": "structural_wall",
       "points_ft": [
@@ -2035,25 +2410,91 @@
       "label": null
     },
     {
-      "id": "a18d5-001-well-wall",
-      "detail_id": "5/A18",
+      "id": "a18d5a-001-dat-deck",
+      "detail_id": "5A/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -1.778,
+          4.148
+        ],
+        [
+          2.765,
+          4.148
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A18 Roof Deck EL. +143'-9\"",
+      "label": "DECK +143'-9\""
+    },
+    {
+      "id": "a18d5a-002-dat-ceil",
+      "detail_id": "5A/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -1.778,
+          0.0
+        ],
+        [
+          2.765,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A18 Ceiling Soffit EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d5a-003-brk-right",
+      "detail_id": "5A/A18",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          2.963,
+          10.519
+        ],
+        [
+          2.963,
+          -1.086
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5A/A18 Vertical Break Line across Opening",
+      "label": null
+    },
+    {
+      "id": "a18d5a-004-well-wall",
+      "detail_id": "5A/A18",
       "kind": "structural_wall",
       "points_ft": [
         [
           0.247,
-          -3.309
+          -0.099
         ],
         [
           0.642,
-          -3.309
+          -0.099
         ],
         [
           0.642,
-          4.198
+          7.407
         ],
         [
           0.247,
-          4.198
+          7.407
         ]
       ],
       "closed": true,
@@ -2065,25 +2506,25 @@
       "label": null
     },
     {
-      "id": "a18d5-002-well-roof-curb",
-      "detail_id": "5/A18",
+      "id": "a18d5a-005-well-roof-curb",
+      "detail_id": "5A/A18",
       "kind": "structural_wall",
       "points_ft": [
         [
           -1.728,
-          0.543
+          3.753
         ],
         [
           0.346,
-          0.543
+          3.753
         ],
         [
           0.346,
-          0.938
+          4.148
         ],
         [
           -1.728,
-          0.938
+          4.148
         ]
       ],
       "closed": true,
@@ -2095,17 +2536,17 @@
       "label": null
     },
     {
-      "id": "a18d5-003-well-ceil-line",
-      "detail_id": "5/A18",
+      "id": "a18d5a-006-well-ceil-line",
+      "detail_id": "5A/A18",
       "kind": "roof_profile",
       "points_ft": [
         [
           -1.728,
-          -3.21
+          0.0
         ],
         [
           0.642,
-          -3.21
+          0.0
         ]
       ],
       "closed": false,
@@ -2117,57 +2558,57 @@
       "label": null
     },
     {
-      "id": "a18d5-004-left-wf-ibeam",
-      "detail_id": "5/A18",
+      "id": "a18d5a-007-left-wf-ibeam",
+      "detail_id": "5A/A18",
       "kind": "structural_member",
       "points_ft": [
         [
           -0.593,
-          -0.741
+          2.469
         ],
         [
           0.296,
-          -0.741
+          2.469
         ],
         [
           0.296,
-          -0.593
+          2.617
         ],
         [
           -0.074,
-          -0.593
+          2.617
         ],
         [
           -0.074,
-          0.395
+          3.605
         ],
         [
           0.296,
-          0.395
+          3.605
         ],
         [
           0.296,
-          0.543
+          3.753
         ],
         [
           -0.593,
-          0.543
+          3.753
         ],
         [
           -0.593,
-          0.395
+          3.605
         ],
         [
           -0.222,
-          0.395
+          3.605
         ],
         [
           -0.222,
-          -0.593
+          2.617
         ],
         [
           -0.593,
-          -0.593
+          2.617
         ]
       ],
       "closed": true,
@@ -2179,57 +2620,123 @@
       "label": null
     },
     {
-      "id": "a18d5-005-hdr-24wf68-ibeam",
-      "detail_id": "5/A18",
+      "id": "a18d5b-001-brk-left",
+      "detail_id": "5B/A18",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -0.988,
+          10.519
+        ],
+        [
+          -0.988,
+          -1.086
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5B/A18 Vertical Break Line across Opening",
+      "label": null
+    },
+    {
+      "id": "a18d5b-002-dat-24wf",
+      "detail_id": "5B/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -0.889,
+          4.148
+        ],
+        [
+          2.568,
+          4.148
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5B/A18 24WF68 Top EL. +143'-9\"",
+      "label": "24WF +143'-9\""
+    },
+    {
+      "id": "a18d5b-003-dat-ceil",
+      "detail_id": "5B/A18",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -0.889,
+          0.0
+        ],
+        [
+          2.568,
+          0.0
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5B/A18 Ceiling Soffit EL. +139'-10\"",
+      "label": "CEIL +139'-10\""
+    },
+    {
+      "id": "a18d5b-004-hdr-24wf68-ibeam",
+      "detail_id": "5B/A18",
       "kind": "structural_member",
       "points_ft": [
         [
-          3.753,
-          -1.63
+          -0.494,
+          1.58
         ],
         [
-          4.741,
-          -1.63
+          0.494,
+          1.58
         ],
         [
-          4.741,
-          -1.457
+          0.494,
+          1.753
         ],
         [
-          4.333,
-          -1.457
+          0.086,
+          1.753
         ],
         [
-          4.333,
-          0.765
+          0.086,
+          3.975
         ],
         [
-          4.741,
-          0.765
+          0.494,
+          3.975
         ],
         [
-          4.741,
-          0.938
+          0.494,
+          4.148
         ],
         [
-          3.753,
-          0.938
+          -0.494,
+          4.148
         ],
         [
-          3.753,
-          0.765
+          -0.494,
+          3.975
         ],
         [
-          4.16,
-          0.765
+          -0.086,
+          3.975
         ],
         [
-          4.16,
-          -1.457
+          -0.086,
+          1.753
         ],
         [
-          3.753,
-          -1.457
+          -0.494,
+          1.753
         ]
       ],
       "closed": true,
@@ -2241,25 +2748,25 @@
       "label": null
     },
     {
-      "id": "a18d5-006-hdr-casing",
-      "detail_id": "5/A18",
+      "id": "a18d5b-005-hdr-casing",
+      "detail_id": "5B/A18",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          3.654,
-          -1.926
+          -0.593,
+          1.284
         ],
         [
-          4.889,
-          -1.926
+          0.642,
+          1.284
         ],
         [
-          4.889,
-          1.235
+          0.642,
+          4.444
         ],
         [
-          3.654,
-          1.235
+          -0.593,
+          4.444
         ]
       ],
       "closed": true,
@@ -2271,17 +2778,17 @@
       "label": null
     },
     {
-      "id": "a18d5-007-col-edge-l",
-      "detail_id": "5/A18",
+      "id": "a18d5b-006-col-edge-l",
+      "detail_id": "5B/A18",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          3.407,
-          4.198
+          -0.84,
+          7.407
         ],
         [
-          3.407,
-          -4.79
+          -0.84,
+          -1.58
         ]
       ],
       "closed": false,
@@ -2293,17 +2800,17 @@
       "label": null
     },
     {
-      "id": "a18d5-008-col-edge-r",
-      "detail_id": "5/A18",
+      "id": "a18d5b-007-col-edge-r",
+      "detail_id": "5B/A18",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          4.889,
-          4.198
+          0.642,
+          7.407
         ],
         [
-          4.889,
-          -4.79
+          0.642,
+          -1.58
         ]
       ],
       "closed": false,
@@ -2315,57 +2822,79 @@
       "label": null
     },
     {
-      "id": "a18d5-009-enlarged-24wf68",
-      "detail_id": "5/A18",
+      "id": "a18d5c-001-brk-web",
+      "detail_id": "5C/A18",
+      "kind": "break_line",
+      "points_ft": [
+        [
+          -1.506,
+          -0.346
+        ],
+        [
+          1.704,
+          -0.346
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "5C/A18 Horizontal Break across 24WF68 Web",
+      "label": null
+    },
+    {
+      "id": "a18d5c-002-enlarged-24wf68",
+      "detail_id": "5C/A18",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.593,
-          -8.346
+          -1.012,
+          -0.889
         ],
         [
-          3.457,
-          -8.346
+          1.012,
+          -0.889
         ],
         [
-          3.457,
-          -8.099
+          1.012,
+          -0.765
         ],
         [
-          1.556,
-          -8.099
+          0.062,
+          -0.765
         ],
         [
-          1.556,
-          -6.815
+          0.062,
+          -0.123
         ],
         [
-          3.457,
-          -6.815
+          1.012,
+          -0.123
         ],
         [
-          3.457,
-          -6.568
+          1.012,
+          0.0
         ],
         [
-          -0.593,
-          -6.568
+          -1.012,
+          0.0
         ],
         [
-          -0.593,
-          -6.815
+          -1.012,
+          -0.123
         ],
         [
-          1.309,
-          -6.815
+          -0.062,
+          -0.123
         ],
         [
-          1.309,
-          -8.099
+          -0.062,
+          -0.765
         ],
         [
-          -0.593,
-          -8.099
+          -1.012,
+          -0.765
         ]
       ],
       "closed": true,
@@ -2377,25 +2906,25 @@
       "label": null
     },
     {
-      "id": "a18d5-010-enlarged-casing",
-      "detail_id": "5/A18",
+      "id": "a18d5c-003-enlarged-casing",
+      "detail_id": "5C/A18",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          -1.037,
-          -8.346
+          -1.235,
+          -0.889
         ],
         [
-          4.198,
-          -8.346
+          1.383,
+          -0.889
         ],
         [
-          4.198,
-          -6.173
+          1.383,
+          0.198
         ],
         [
-          -1.037,
-          -6.173
+          -1.235,
+          0.198
         ]
       ],
       "closed": true,

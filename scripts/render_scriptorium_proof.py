@@ -148,19 +148,49 @@ def render_sheet_artifacts(sheet_path: Path) -> tuple[Path, Path]:
             alpha = round(float(st["fill_opacity"]) * 255)
             draw.polygon(pts, fill=((*f_rgb, alpha) if alpha > 0 else None), outline=(*s_rgb, 240), width=w)
         else:
+            render_pts = list(pts)
+            if kind == "break_line" and len(render_pts) == 2:
+                (x0, y0), (x1, y1) = render_pts
+                dx, dy = x1 - x0, y1 - y0
+                seg_len = math.hypot(dx, dy)
+                if seg_len >= 18.0:
+                    ux, uy = dx / seg_len, dy / seg_len
+                    nx, ny = -uy, ux
+                    mx, my = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+                    jog, amp = 6.0, 5.5
+                    render_pts = [
+                        (x0, y0),
+                        (mx - ux * jog, my - uy * jog),
+                        (mx - ux * (jog * 0.35) + nx * amp, my - uy * (jog * 0.35) + ny * amp),
+                        (mx + ux * (jog * 0.35) - nx * amp, my + uy * (jog * 0.35) - ny * amp),
+                        (mx + ux * jog, my + uy * jog),
+                        (x1, y1),
+                    ]
             if prim.get("closed"):
-                pts.append(pts[0])
+                render_pts.append(render_pts[0])
             if st["dasharray"]:
-                _draw_dashed_polyline(draw, pts, (*s_rgb, 230), width=w)
+                _draw_dashed_polyline(draw, render_pts, (*s_rgb, 230), width=w)
             else:
-                draw.line(pts, fill=(*s_rgb, 235), width=w)
+                draw.line(render_pts, fill=(*s_rgb, 235), width=w)
 
         if prim.get("label") and st["bubble"]:
             bx, by = pts[0]
-            r_b = 10 if kind == "section_cut" else 9
-            draw.ellipse((bx - r_b, by - r_b, bx + r_b, by + r_b), fill=(255, 255, 255, 235), outline=(*s_rgb, 245), width=2)
             lbl_s = str(prim["label"])
-            draw.text((bx - 3 * len(lbl_s), by - 5), lbl_s, fill=(*s_rgb, 255))
+            if kind == "datum_line" and len(lbl_s) > 3:
+                pill_w = max(28, 6 * len(lbl_s) + 10)
+                pill_h = 14
+                draw.rounded_rectangle(
+                    (bx, by - pill_h * 0.5, bx + pill_w, by + pill_h * 0.5),
+                    radius=3,
+                    fill=(255, 255, 255, 238),
+                    outline=(*s_rgb, 245),
+                    width=1,
+                )
+                draw.text((bx + 5, by - 5), lbl_s, fill=(*s_rgb, 255))
+            else:
+                r_b = 10 if kind == "section_cut" else 9
+                draw.ellipse((bx - r_b, by - r_b, bx + r_b, by + r_b), fill=(255, 255, 255, 235), outline=(*s_rgb, 245), width=2)
+                draw.text((bx - 3 * len(lbl_s), by - 5), lbl_s, fill=(*s_rgb, 255))
 
     Image.alpha_composite(base, overlay).convert("RGB").save(proof_path)
     return svg_path, proof_path

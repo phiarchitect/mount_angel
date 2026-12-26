@@ -294,8 +294,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR1_SECT/A22 L3",
-      "label": null
+      "notes": "STAIR1_SECT/A22 L3 +128'-6\"",
+      "label": "L3 +128'-6\""
     },
     {
       "id": "a22s1-002-dat-l2",
@@ -316,8 +316,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR1_SECT/A22 L2",
-      "label": null
+      "notes": "STAIR1_SECT/A22 L2 +114'-6\"",
+      "label": "L2 +114'-6\""
     },
     {
       "id": "a22s1-003-dat-l1",
@@ -338,8 +338,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR1_SECT/A22 L1",
-      "label": null
+      "notes": "STAIR1_SECT/A22 L1 +100'-0\"",
+      "label": "L1 +100'-0\""
     },
     {
       "id": "a22s1-004-wall-w",
@@ -666,11 +666,33 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR2_SECT/A22 L3",
-      "label": null
+      "notes": "STAIR2_SECT/A22 L3 +128'-6\"",
+      "label": "L3 +128'-6\""
     },
     {
-      "id": "a22s2-002-dat-l2",
+      "id": "a22s2-002-dat-read",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -11.965,
+          -5.613
+        ],
+        [
+          35.303,
+          -5.613
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "STAIR2_SECT/A22 READ +123'-2\"",
+      "label": "READ +123'-2\""
+    },
+    {
+      "id": "a22s2-003-dat-l2",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
@@ -688,11 +710,11 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR2_SECT/A22 L2",
-      "label": null
+      "notes": "STAIR2_SECT/A22 L2 +114'-6\"",
+      "label": "L2 +114'-6\""
     },
     {
-      "id": "a22s2-003-dat-l1",
+      "id": "a22s2-004-dat-l1",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
@@ -710,11 +732,11 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-ANNO-DAT",
-      "notes": "STAIR2_SECT/A22 L1",
-      "label": null
+      "notes": "STAIR2_SECT/A22 L1 +100'-0\"",
+      "label": "L1 +100'-0\""
     },
     {
-      "id": "a22s2-004-wall-w",
+      "id": "a22s2-005-wall-w",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
@@ -744,7 +766,7 @@
       "label": null
     },
     {
-      "id": "a22s2-005-wall-mid-r",
+      "id": "a22s2-006-wall-mid-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
@@ -774,7 +796,7 @@
       "label": null
     },
     {
-      "id": "a22s2-006-wall-low-r",
+      "id": "a22s2-007-wall-low-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
@@ -804,7 +826,7 @@
       "label": null
     },
     {
-      "id": "a22s2-007-land-l3-l",
+      "id": "a22s2-008-land-l3-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
@@ -834,7 +856,7 @@
       "label": null
     },
     {
-      "id": "a22s2-008-land-mid",
+      "id": "a22s2-009-land-mid",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
@@ -864,7 +886,7 @@
       "label": null
     },
     {
-      "id": "a22s2-009-land-l2-l",
+      "id": "a22s2-010-land-l2-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
@@ -894,7 +916,7 @@
       "label": null
     },
     {
-      "id": "a22s2-010-land-l2-r",
+      "id": "a22s2-011-land-l2-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
@@ -924,7 +946,7 @@
       "label": null
     },
     {
-      "id": "a22s2-011-land-low",
+      "id": "a22s2-012-land-low",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
@@ -954,7 +976,7 @@
       "label": null
     },
     {
-      "id": "a22s2-012-flight-top",
+      "id": "a22s2-013-flight-top",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
@@ -976,7 +998,7 @@
       "label": null
     },
     {
-      "id": "a22s2-013-flight-lower",
+      "id": "a22s2-014-flight-lower",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
@@ -998,7 +1020,7 @@
       "label": null
     },
     {
-      "id": "a22s2-014-secc-wall-l",
+      "id": "a22s2-015-secc-wall-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
@@ -1028,7 +1050,7 @@
       "label": null
     },
     {
-      "id": "a22s2-015-secc-wall-r",
+      "id": "a22s2-016-secc-wall-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
@@ -1058,7 +1080,7 @@
       "label": null
     },
     {
-      "id": "a22s2-016-secc-slab-l2",
+      "id": "a22s2-017-secc-slab-l2",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [

@@ -47,7 +47,7 @@ def _classify_artifact_category(sheet_id: str, detail_id: str, view_type: str) -
         return "h_columns"
     if sheet_id in {"11-a11", "12-a12", "14-a14", "15-a15", "16-a16"} and view_type in {"elevation", "detail_elevation"}:
         return "elevations"
-    if sheet_id == "13-a13" or (sheet_id == "17-a17" and detail_id != "PILASTER/A17") or (sheet_id == "18-a18" and detail_id in {"1/A18", "2/A18", "3/A18", "4/A18", "5/A18"}):
+    if sheet_id == "13-a13" or (sheet_id == "17-a17" and detail_id != "PILASTER/A17") or (sheet_id == "18-a18" and not detail_id.startswith(("6/", "7/"))):
         return "sections"
     if sheet_id in {"02-a2", "03-a3", "04-a4", "05-a5", "06-a6", "07-a7"} and detail_id.startswith("PLAN/"):
         return "plans"

@@ -1459,7 +1459,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "Ceiling Datum Line EL. +139'-10\" (Z=+11'-4\") across 12'-4\" skylight opening"
+      "notes": "Ceiling Datum Line EL. +139'-10\" (Z=+11'-4\") across 12'-4\" skylight opening",
+      "label": "CEIL +139'-10\""
     },
     {
       "id": "V-S17-F-CROSS-WF",
@@ -1896,6 +1897,160 @@
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "5_Structural_Frame",
       "notes": "Detail A sloped brace"
+    },
+    {
+      "id": "s17-dat-a",
+      "detail_id": "A/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.63,
+          0.79
+        ],
+        [
+          1.679,
+          0.79
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "A/S17 Top of Steel EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "s17-dat-b",
+      "detail_id": "B/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -7.704,
+          1.185
+        ],
+        [
+          3.654,
+          1.185
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "B/S17 Top of Steel EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "s17-dat-c",
+      "detail_id": "C/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.963,
+          1.185
+        ],
+        [
+          2.667,
+          1.185
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "C/S17 Top of Steel EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "s17-dat-e",
+      "detail_id": "E_E1/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.667,
+          0.79
+        ],
+        [
+          11.654,
+          0.79
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "E_E1/S17 Top of WF EL. +143'-9\"",
+      "label": "EL. +143'-9\""
+    },
+    {
+      "id": "s17-dat-d-wf",
+      "detail_id": "D/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -10.577,
+          3.942
+        ],
+        [
+          19.231,
+          3.942
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "D/S17 Top of WF Steel EL. +143'-9\"",
+      "label": "T.O. WF +143'-9\""
+    },
+    {
+      "id": "s17-dat-f",
+      "detail_id": "F/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.815,
+          1.185
+        ],
+        [
+          11.753,
+          1.185
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "F/S17 Top of 24WF EL. +143'-9\"",
+      "label": "EL. +143'-9\""
+    },
+    {
+      "id": "s17-dat-g",
+      "detail_id": "G/S17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.716,
+          0.099
+        ],
+        [
+          11.852,
+          0.099
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "G/S17 Top of 24WF EL. +143'-9\"",
+      "label": "EL. +143'-9\""
     }
   ],
   "facts": [

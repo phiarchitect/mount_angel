@@ -222,7 +222,29 @@
   ],
   "primitives": [
     {
-      "id": "s16a-001-a1-elev-deck",
+      "id": "s16a-001-dat-towf",
+      "detail_id": "ROOF_DECK_A/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.383,
+          0.148
+        ],
+        [
+          12.099,
+          0.148
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "ROOF_DECK_A/S16 Top of WF EL. +143'-9\"",
+      "label": "T.O. WF +143'-9\""
+    },
+    {
+      "id": "s16a-002-a1-elev-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -252,7 +274,7 @@
       "label": null
     },
     {
-      "id": "s16a-002-a1-wf-ibeam",
+      "id": "s16a-003-a1-wf-ibeam",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -314,7 +336,7 @@
       "label": null
     },
     {
-      "id": "s16a-003-a1-sect-deck",
+      "id": "s16a-004-a1-sect-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -344,7 +366,7 @@
       "label": null
     },
     {
-      "id": "s16a-004-a2-closure-deck",
+      "id": "s16a-005-a2-closure-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -374,7 +396,7 @@
       "label": null
     },
     {
-      "id": "s16a-005-a4-deck",
+      "id": "s16a-006-a4-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -404,7 +426,7 @@
       "label": null
     },
     {
-      "id": "s16a-006-a4-wall",
+      "id": "s16a-007-a4-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -434,7 +456,7 @@
       "label": null
     },
     {
-      "id": "s16a-007-a5-c1-deck",
+      "id": "s16a-008-a5-c1-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -464,7 +486,7 @@
       "label": null
     },
     {
-      "id": "s16a-008-a5-c1-wall",
+      "id": "s16a-009-a5-c1-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -494,7 +516,7 @@
       "label": null
     },
     {
-      "id": "s16a-009-a5-c2-deck",
+      "id": "s16a-010-a5-c2-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -524,7 +546,7 @@
       "label": null
     },
     {
-      "id": "s16a-010-a5-c2-wall",
+      "id": "s16a-011-a5-c2-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -554,7 +576,7 @@
       "label": null
     },
     {
-      "id": "s16a-011-a8-wf-lower",
+      "id": "s16a-012-a8-wf-lower",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -600,7 +622,7 @@
       "label": null
     },
     {
-      "id": "s16a-012-a3-wall",
+      "id": "s16a-013-a3-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -630,7 +652,7 @@
       "label": null
     },
     {
-      "id": "s16a-013-a3-deck",
+      "id": "s16a-014-a3-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -660,7 +682,7 @@
       "label": null
     },
     {
-      "id": "s16a-014-a5w-wall",
+      "id": "s16a-015-a5w-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -690,7 +712,7 @@
       "label": null
     },
     {
-      "id": "s16a-015-a5w-deck",
+      "id": "s16a-016-a5w-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -720,7 +742,7 @@
       "label": null
     },
     {
-      "id": "s16a-016-a6-wall",
+      "id": "s16a-017-a6-wall",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -750,7 +772,7 @@
       "label": null
     },
     {
-      "id": "s16a-017-a6-deck",
+      "id": "s16a-018-a6-deck",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -780,7 +802,7 @@
       "label": null
     },
     {
-      "id": "s16a-018-a7-plan-open",
+      "id": "s16a-019-a7-plan-open",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "window_opening",
       "points_ft": [
@@ -810,7 +832,7 @@
       "label": null
     },
     {
-      "id": "s16a-019-a7-xx-i-l",
+      "id": "s16a-020-a7-xx-i-l",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -872,7 +894,7 @@
       "label": null
     },
     {
-      "id": "s16a-020-a7-xx-i-r",
+      "id": "s16a-021-a7-xx-i-r",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -934,7 +956,7 @@
       "label": null
     },
     {
-      "id": "s16a-021-a7-dety-i",
+      "id": "s16a-022-a7-dety-i",
       "detail_id": "ROOF_DECK_A/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -996,7 +1018,29 @@
       "label": null
     },
     {
-      "id": "s16bc-001-b-plan-wall",
+      "id": "s16bc-001-dat-el",
+      "detail_id": "B_B1_C/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.123,
+          1.975
+        ],
+        [
+          14.42,
+          1.975
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "B_B1_C/S16 Top of 24WF68 EL. +143'-9\"",
+      "label": "EL. +143'-9\""
+    },
+    {
+      "id": "s16bc-002-b-plan-wall",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1026,7 +1070,7 @@
       "label": null
     },
     {
-      "id": "s16bc-002-b-plan-stub",
+      "id": "s16bc-003-b-plan-stub",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1056,7 +1100,7 @@
       "label": null
     },
     {
-      "id": "s16bc-003-b-plan-wf",
+      "id": "s16bc-004-b-plan-wf",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1086,7 +1130,7 @@
       "label": null
     },
     {
-      "id": "s16bc-004-b-elev-wall",
+      "id": "s16bc-005-b-elev-wall",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1116,7 +1160,7 @@
       "label": null
     },
     {
-      "id": "s16bc-005-b-elev-wf",
+      "id": "s16bc-006-b-elev-wf",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1146,7 +1190,7 @@
       "label": null
     },
     {
-      "id": "s16bc-006-c-plan-wf",
+      "id": "s16bc-007-c-plan-wf",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1176,7 +1220,7 @@
       "label": null
     },
     {
-      "id": "s16bc-007-c-elev-pocket",
+      "id": "s16bc-008-c-elev-pocket",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1214,7 +1258,7 @@
       "label": null
     },
     {
-      "id": "s16bc-008-c-elev-wf",
+      "id": "s16bc-009-c-elev-wf",
       "detail_id": "B_B1_C/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1244,7 +1288,29 @@
       "label": null
     },
     {
-      "id": "s16d-001-d-sect-24wf",
+      "id": "s16d-001-dat-el",
+      "detail_id": "D_S16/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.914,
+          3.21
+        ],
+        [
+          14.074,
+          3.21
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "D_S16/S16 Top of 24WF68 EL. +143'-9\"",
+      "label": "EL. +143'-9\""
+    },
+    {
+      "id": "s16d-002-d-sect-24wf",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1274,7 +1340,7 @@
       "label": null
     },
     {
-      "id": "s16d-002-d-sect-16wf-i",
+      "id": "s16d-003-d-sect-16wf-i",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1336,7 +1402,7 @@
       "label": null
     },
     {
-      "id": "s16d-003-d-sect-col",
+      "id": "s16d-004-d-sect-col",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1366,7 +1432,7 @@
       "label": null
     },
     {
-      "id": "s16d-004-d-elev-24wf-i",
+      "id": "s16d-005-d-elev-24wf-i",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1428,7 +1494,7 @@
       "label": null
     },
     {
-      "id": "s16d-005-d-elev-16wf",
+      "id": "s16d-006-d-elev-16wf",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1458,7 +1524,7 @@
       "label": null
     },
     {
-      "id": "s16d-006-d-elev-col-l",
+      "id": "s16d-007-d-elev-col-l",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1488,7 +1554,7 @@
       "label": null
     },
     {
-      "id": "s16d-007-d-elev-col-r",
+      "id": "s16d-008-d-elev-col-r",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1518,7 +1584,7 @@
       "label": null
     },
     {
-      "id": "s16d-008-d1-sect-24wf-i",
+      "id": "s16d-009-d1-sect-24wf-i",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1580,7 +1646,7 @@
       "label": null
     },
     {
-      "id": "s16d-009-d1-sect-col",
+      "id": "s16d-010-d1-sect-col",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1610,7 +1676,7 @@
       "label": null
     },
     {
-      "id": "s16d-010-d1-elev-24wf",
+      "id": "s16d-011-d1-elev-24wf",
       "detail_id": "D_S16/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1640,7 +1706,7 @@
       "label": null
     },
     {
-      "id": "s16d-011-d1-elev-col",
+      "id": "s16d-012-d1-elev-col",
       "detail_id": "D_S16/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1670,7 +1736,29 @@
       "label": null
     },
     {
-      "id": "s16ek-001-e-plan-wall1",
+      "id": "s16ek-001-dat-el",
+      "detail_id": "E_TO_K1/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.481,
+          1.926
+        ],
+        [
+          30.272,
+          1.926
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "E_TO_K1/S16 Top of WF EL. +143'-9\"",
+      "label": "EL. +143'-9\""
+    },
+    {
+      "id": "s16ek-002-e-plan-wall1",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1700,7 +1788,7 @@
       "label": null
     },
     {
-      "id": "s16ek-002-e-plan-wall2",
+      "id": "s16ek-003-e-plan-wall2",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1730,7 +1818,7 @@
       "label": null
     },
     {
-      "id": "s16ek-003-e-elev-wall",
+      "id": "s16ek-004-e-elev-wall",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -1760,7 +1848,7 @@
       "label": null
     },
     {
-      "id": "s16ek-004-e-elev-wf",
+      "id": "s16ek-005-e-elev-wf",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1790,7 +1878,7 @@
       "label": null
     },
     {
-      "id": "s16ek-005-g-wf-i",
+      "id": "s16ek-006-g-wf-i",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1852,7 +1940,7 @@
       "label": null
     },
     {
-      "id": "s16ek-006-g-wf-l",
+      "id": "s16ek-007-g-wf-l",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1882,7 +1970,7 @@
       "label": null
     },
     {
-      "id": "s16ek-007-g-wf-r",
+      "id": "s16ek-008-g-wf-r",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1912,7 +2000,7 @@
       "label": null
     },
     {
-      "id": "s16ek-008-h-24wf-i",
+      "id": "s16ek-009-h-24wf-i",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -1974,7 +2062,7 @@
       "label": null
     },
     {
-      "id": "s16ek-009-h-wf-low",
+      "id": "s16ek-010-h-wf-low",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2004,7 +2092,7 @@
       "label": null
     },
     {
-      "id": "s16ek-010-j-wall",
+      "id": "s16ek-011-j-wall",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -2034,7 +2122,7 @@
       "label": null
     },
     {
-      "id": "s16ek-011-j-wf-elev",
+      "id": "s16ek-012-j-wf-elev",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2064,7 +2152,7 @@
       "label": null
     },
     {
-      "id": "s16ek-012-j-wf-sect-i",
+      "id": "s16ek-013-j-wf-sect-i",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2126,7 +2214,7 @@
       "label": null
     },
     {
-      "id": "s16ek-013-k-wall",
+      "id": "s16ek-014-k-wall",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -2156,7 +2244,7 @@
       "label": null
     },
     {
-      "id": "s16ek-014-k-wf",
+      "id": "s16ek-015-k-wf",
       "detail_id": "E_TO_K1/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2186,7 +2274,51 @@
       "label": null
     },
     {
-      "id": "s16lp-001-l-wall",
+      "id": "s16lp-001-dat-el",
+      "detail_id": "L_TO_P/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -18.222,
+          1.58
+        ],
+        [
+          18.074,
+          1.58
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "L_TO_P/S16 Top of South Wing Steel EL. +141'-10\"",
+      "label": "EL. +141'-10\""
+    },
+    {
+      "id": "s16lp-002-dat-lobby",
+      "detail_id": "L_TO_P/S16",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          18.815,
+          -0.79
+        ],
+        [
+          24.0,
+          -0.79
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-DAT",
+      "notes": "L_TO_P/S16 Lobby Floor Slab EL. +129'-10\"",
+      "label": "LOBBY +129'-10\""
+    },
+    {
+      "id": "s16lp-003-l-wall",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_wall",
       "points_ft": [
@@ -2216,7 +2348,7 @@
       "label": null
     },
     {
-      "id": "s16lp-002-l-16wf36",
+      "id": "s16lp-004-l-16wf36",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2246,7 +2378,7 @@
       "label": null
     },
     {
-      "id": "s16lp-003-m-wf-i",
+      "id": "s16lp-005-m-wf-i",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2308,7 +2440,7 @@
       "label": null
     },
     {
-      "id": "s16lp-004-m-18wf45",
+      "id": "s16lp-006-m-18wf45",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2338,7 +2470,7 @@
       "label": null
     },
     {
-      "id": "s16lp-005-n-18wf45-i",
+      "id": "s16lp-007-n-18wf45-i",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2400,7 +2532,7 @@
       "label": null
     },
     {
-      "id": "s16lp-006-n-pipe-col",
+      "id": "s16lp-008-n-pipe-col",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2430,7 +2562,7 @@
       "label": null
     },
     {
-      "id": "s16lp-007-o-elev-wf",
+      "id": "s16lp-009-o-elev-wf",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2460,7 +2592,7 @@
       "label": null
     },
     {
-      "id": "s16lp-008-o-elev-col",
+      "id": "s16lp-010-o-elev-col",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2490,7 +2622,7 @@
       "label": null
     },
     {
-      "id": "s16lp-009-o-xx-wf-i",
+      "id": "s16lp-011-o-xx-wf-i",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2552,7 +2684,7 @@
       "label": null
     },
     {
-      "id": "s16lp-010-o-xx-col",
+      "id": "s16lp-012-o-xx-col",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2582,7 +2714,7 @@
       "label": null
     },
     {
-      "id": "s16lp-011-p-pipe-col",
+      "id": "s16lp-013-p-pipe-col",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2612,7 +2744,7 @@
       "label": null
     },
     {
-      "id": "s16lp-012-p-baseplate",
+      "id": "s16lp-014-p-baseplate",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_member",
       "points_ft": [
@@ -2642,7 +2774,7 @@
       "label": null
     },
     {
-      "id": "s16lp-013-p-slab",
+      "id": "s16lp-015-p-slab",
       "detail_id": "L_TO_P/S16",
       "kind": "structural_slab",
       "points_ft": [
