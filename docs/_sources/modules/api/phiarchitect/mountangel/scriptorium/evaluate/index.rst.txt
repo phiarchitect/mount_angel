@@ -1,0 +1,71 @@
+phiarchitect.mountangel.scriptorium.evaluate
+============================================
+
+.. py:module:: phiarchitect.mountangel.scriptorium.evaluate
+
+.. autoapi-nested-parse::
+
+   6-Pillar Self-Evaluation Engine for Scriptorium semantic vector capture.
+
+   Evaluates all 47 Mount Angel Abbey Library archival drawing sheets using pure
+   ``PIL`` + ``numpy`` (no OpenCV/SciPy dependency):
+
+   1. Ink-to-Vector Precision (per-primitive & per-detail Chamfer ink distance).
+   2. Rigid Shift Detector (coarse-to-fine translational offset search).
+   3. Ink-Coverage Recall (fraction of dark ink explained by nearby vectors).
+   4. Crop & Scale Hygiene (bbox overhangs, non-plan sibling overlaps, scale drift).
+   5. Cross-Sheet Datum & Calibration Integration (WP RMS & elevation datum hits).
+   6. Severity-Ranked Triage Queue (fix_now, auto_shift, collisions, ask_user).
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.evaluate.ANNOTATION_KINDS
+   phiarchitect.mountangel.scriptorium.evaluate.HORIZONTAL_PLAN_SHEETS
+   phiarchitect.mountangel.scriptorium.evaluate.CORE_SHEETS
+   phiarchitect.mountangel.scriptorium.evaluate.EXTENDED_CORE_SHEETS
+   phiarchitect.mountangel.scriptorium.evaluate.OVERHANG_THRESHOLD_PX
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   phiarchitect.mountangel.scriptorium.evaluate.compute_ink_distance_map
+   phiarchitect.mountangel.scriptorium.evaluate.evaluate_all_sheets
+
+
+Module Contents
+---------------
+
+.. py:data:: ANNOTATION_KINDS
+   :type:  frozenset[str]
+
+.. py:data:: HORIZONTAL_PLAN_SHEETS
+   :type:  frozenset[str]
+
+.. py:data:: CORE_SHEETS
+   :type:  frozenset[str]
+
+.. py:data:: EXTENDED_CORE_SHEETS
+   :type:  frozenset[str]
+
+.. py:data:: OVERHANG_THRESHOLD_PX
+   :value: 6.0
+
+
+.. py:function:: compute_ink_distance_map(gray: numpy.ndarray, delta: float = 28.0) -> tuple[numpy.ndarray, numpy.ndarray]
+
+   Compute binary ink mask and 2-pass Chamfer distance transform (px).
+
+
+.. py:function:: evaluate_all_sheets(repo_root: pathlib.Path, sheet_filter: str | None = None) -> dict[str, Any]
+
+   Run the 6-pillar self-evaluation across all 47 sheets (or one sheet).
+
+

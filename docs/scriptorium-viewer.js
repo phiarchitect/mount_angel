@@ -43,7 +43,7 @@
       id: "guidelines",
       label: "Guidelines & Grids",
       color: "#0284c7",
-      kinds: ["grid_line", "datum_line", "regulating_ray", "construction_arc"],
+      kinds: ["grid_line", "datum_line", "break_line", "regulating_ray", "construction_arc"],
     },
     {
       id: "wps",
@@ -160,6 +160,7 @@
     traceSyncMode: "checking",
     traceSyncMsg: "Checking repo link...",
     showAllSheetTraces: false,
+    showFlaggedOnly: false,
     pendingAdviceContext: null,
   };
 
@@ -885,6 +886,9 @@
   function resolvePrimCadStyle(prim, matStyles) {
     const kind = prim.kind || "";
     const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : null;
+    if (kind === "datum_line" && prim.ingetrazo_layer === "L-ANNO-FOC") {
+      return { stroke: "#0d9488", fill: "#0d9488", widthMul: 1.0, dash: "8,3,2,3", fillOp: 0, bubble: true };
+    }
     if (kind === "grid_line" || kind === "datum_line") {
       return { stroke: "#0284c7", fill: "#0284c7", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: true };
     }
@@ -896,6 +900,9 @@
     }
     if (kind === "overhead_line") {
       return { stroke: "#6366f1", fill: "#6366f1", widthMul: 0.95, dash: "4,3", fillOp: 0, bubble: false };
+    }
+    if (kind === "break_line") {
+      return { stroke: "#c026d3", fill: "#c026d3", widthMul: 1.05, dash: "5,3", fillOp: 0, bubble: false };
     }
     if (kind === "section_cut") {
       return { stroke: "#dc2626", fill: "#dc2626", widthMul: 1.45, dash: "8,4,2,4", fillOp: 0, bubble: true };
@@ -977,12 +984,14 @@
         const nAddr = sTraces.filter((t) => t.status === "addressed").length;
         const nOpen = sTraces.length - nAddr;
 
+        const nFlag = Number(s.eval_flagged_count || 0);
         btn.innerHTML = `
           <div class="sv-sheet-row1">
             <span class="sv-sheet-id">${statusDot}${s.sheet_id}</span>
             <span class="sv-badges">
               ${nAddr > 0 ? `<span class="sv-tag sv-tag-rl-check" title="Addressed redlines ready to confirm">✓${nAddr}</span>` : ""}
               ${nOpen > 0 ? `<span class="sv-tag sv-tag-rl-open" title="Open redlines">!${nOpen}</span>` : ""}
+              ${nFlag > 0 ? `<span class="sv-tag" style="color:#fbbf24;border-color:#92400e;" title="${nFlag} flagged ink-distance vector(s)">&#9888;${nFlag}</span>` : ""}
               <span class="sv-tag ${s.classification === "atomic" ? "sv-tag-atomic" : ""}">${(s.details || []).length}d</span>
               ${nVec > 0 ? `<span class="sv-tag">${nVec}v</span>` : ""}
               ${has3d ? `<span class="sv-tag sv-tag-3d">3D</span>` : ""}
@@ -1218,7 +1227,32 @@
       }
 
       if (pts.length < 2) return;
-      const ptsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+      let renderPts = pts;
+      if (prim.kind === "break_line" && pts.length === 2) {
+        const [[x0, y0], [x1, y1]] = pts;
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const segLen = Math.hypot(dx, dy);
+        if (segLen >= 18 * symScale) {
+          const ux = dx / segLen;
+          const uy = dy / segLen;
+          const nx = -uy;
+          const ny = ux;
+          const mx = 0.5 * (x0 + x1);
+          const my = 0.5 * (y0 + y1);
+          const jog = 6.0 * symScale;
+          const amp = 5.5 * symScale;
+          renderPts = [
+            [x0, y0],
+            [mx - ux * jog, my - uy * jog],
+            [mx - ux * (jog * 0.35) + nx * amp, my - uy * (jog * 0.35) + ny * amp],
+            [mx + ux * (jog * 0.35) - nx * amp, my + uy * (jog * 0.35) - ny * amp],
+            [mx + ux * jog, my + uy * jog],
+            [x1, y1],
+          ];
+        }
+      }
+      const ptsAttr = renderPts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
       const hasFill = Boolean(prim.closed && state.showFills && cad.fillOp > 0);
       const shapeAttrs = {
         points: ptsAttr,
@@ -1250,18 +1284,36 @@
 
       if (prim.label && cad.bubble) {
         const [bx, by] = pts[0];
-        const rB = (prim.kind === "section_cut" ? 9.5 : 8.0) * symScale;
-        const fSz = 8.0 * symScale;
-        vecLayer.appendChild(svgEl("circle", {
-          cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
-          stroke: cad.stroke, "stroke-width": "1.15", "vector-effect": "non-scaling-stroke",
-        }));
-        const bTxt = svgEl("text", {
-          x: bx, y: by + fSz * 0.35, fill: cad.stroke,
-          "font-family": "monospace", "font-size": fSz, "font-weight": "700", "text-anchor": "middle",
-        });
-        bTxt.textContent = prim.label;
-        vecLayer.appendChild(bTxt);
+        const lblStr = String(prim.label);
+        if (prim.kind === "datum_line" && lblStr.length > 3) {
+          const fSz = 7.0 * symScale;
+          const pillW = Math.max(22 * symScale, lblStr.length * fSz * 0.62 + 8 * symScale);
+          const pillH = 11.5 * symScale;
+          vecLayer.appendChild(svgEl("rect", {
+            x: bx, y: by - pillH * 0.5, width: pillW, height: pillH, rx: 3 * symScale,
+            fill: "#ffffff", "fill-opacity": "0.92",
+            stroke: cad.stroke, "stroke-width": "1.1", "vector-effect": "non-scaling-stroke",
+          }));
+          const bTxt = svgEl("text", {
+            x: bx + 4 * symScale, y: by + fSz * 0.35, fill: cad.stroke,
+            "font-family": "monospace", "font-size": fSz, "font-weight": "700",
+          });
+          bTxt.textContent = lblStr;
+          vecLayer.appendChild(bTxt);
+        } else {
+          const rB = (prim.kind === "section_cut" ? 9.5 : 8.0) * symScale;
+          const fSz = 8.0 * symScale;
+          vecLayer.appendChild(svgEl("circle", {
+            cx: bx, cy: by, r: rB, fill: "#ffffff", "fill-opacity": "0.92",
+            stroke: cad.stroke, "stroke-width": "1.15", "vector-effect": "non-scaling-stroke",
+          }));
+          const bTxt = svgEl("text", {
+            x: bx, y: by + fSz * 0.35, fill: cad.stroke,
+            "font-family": "monospace", "font-size": fSz, "font-weight": "700", "text-anchor": "middle",
+          });
+          bTxt.textContent = lblStr;
+          vecLayer.appendChild(bTxt);
+        }
       }
     });
 
@@ -1281,7 +1333,24 @@
       });
     }
 
-    const scopeTxt = focusDet ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})` : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)`;
+    const rmsDet = focusDet && focusDet.calibration_rms_px != null
+      ? focusDet
+      : getPrimaryPlanDetail(sheet);
+    const rmsSuffix = rmsDet && rmsDet.calibration_rms_px != null
+      ? ` · RMS ${Number(rmsDet.calibration_rms_px).toFixed(2)} px`
+      : "";
+    const inkMean = focusDet && focusDet.eval_mean_ink_px != null
+      ? focusDet.eval_mean_ink_px
+      : sheet.eval_mean_ink_px;
+    const inkHit = focusDet && focusDet.eval_hit2_pct != null
+      ? focusDet.eval_hit2_pct
+      : sheet.eval_hit2_pct;
+    const inkSuffix = inkMean != null
+      ? ` · Ink ${Number(inkMean).toFixed(2)} px${inkHit != null ? ` (${Math.round(Number(inkHit))}%)` : ""}`
+      : "";
+    const scopeTxt = focusDet
+      ? `${sheet.sheet_id} · ${focusDet.detail_id} (${focusDet.scale_label})${rmsSuffix}${inkSuffix}`
+      : `${sheet.sheet_id} · Full Sheet (${(sheet.details || []).length} details)${rmsSuffix}${inkSuffix}`;
     document.getElementById("activeScopeBadge").textContent = scopeTxt;
 
     renderUserTracesLayer();
@@ -1744,10 +1813,30 @@
     // 1. Vectors Tab
     const vBox = document.getElementById("tabVectors");
     vBox.innerHTML = "";
-    if (prims.length === 0) {
-      vBox.innerHTML = `<div class="sv-card"><div class="sv-card-meta">No vector primitives traced yet for this selection. Check grouped detail scope or start Stage 2 trace.</div></div>`;
+    const nFlaggedInScope = prims.filter((p) => p.eval_flag === "miss" || p.eval_flag === "warn").length;
+    if (prims.length > 0) {
+      const bar = document.createElement("div");
+      bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:4px 2px 8px;font-size:11px;color:#94a3b8;";
+      bar.innerHTML = `
+        <label class="sv-chk" style="margin:0;cursor:pointer;">
+          <input type="checkbox" id="toggleFlaggedOnly" ${state.showFlaggedOnly ? "checked" : ""} />
+          Flagged only (${nFlaggedInScope})
+        </label>
+        <span>${sheet.eval_mean_ink_px != null ? `Avg ink ${Number(sheet.eval_mean_ink_px).toFixed(2)}px` : ""}</span>
+      `;
+      bar.querySelector("#toggleFlaggedOnly").addEventListener("change", (ev) => {
+        state.showFlaggedOnly = Boolean(ev.target.checked);
+        renderInspector(sheet);
+      });
+      vBox.appendChild(bar);
+    }
+    const visiblePrims = state.showFlaggedOnly
+      ? prims.filter((p) => p.eval_flag === "miss" || p.eval_flag === "warn")
+      : prims;
+    if (visiblePrims.length === 0) {
+      vBox.insertAdjacentHTML("beforeend", `<div class="sv-card"><div class="sv-card-meta">${state.showFlaggedOnly ? "No flagged vectors in this scope." : "No vector primitives traced yet for this selection. Check grouped detail scope or start Stage 2 trace."}</div></div>`);
     } else {
-      prims.forEach((p) => {
+      visiblePrims.forEach((p) => {
         const xs = p.points_ft.map((pt) => pt[0]);
         const ys = p.points_ft.map((pt) => pt[1]);
         const wFt = (Math.max(...xs) - Math.min(...xs)).toFixed(2);
@@ -1755,6 +1844,9 @@
         const st = styles[p.fabrica_material_id];
         const swCol = st ? st.fill : "#e11d48";
         const lbl = st ? st.label : p.kind;
+        const flagBadge = p.eval_flag
+          ? `<span class="sv-tag" style="color:${p.eval_flag === "miss" ? "#fb7185" : "#fbbf24"};border-color:${p.eval_flag === "miss" ? "#9f1239" : "#92400e"};" title="Mean ink distance ${Number(p.eval_ink_px || 0).toFixed(2)} px (${p.eval_hit2_pct || 0}% hit@2px)">&#9888; ${Number(p.eval_ink_px || 0).toFixed(1)}px</span>`
+          : "";
         const card = document.createElement("div");
         card.className = `sv-card ${p.id === state.selectedPrimId ? "is-highlighted" : ""}`;
         card.dataset.primId = p.id;
@@ -1762,6 +1854,7 @@
           <div class="sv-card-hdr">
             <span class="sv-card-id">${p.id}</span>
             <span class="sv-badges">
+              ${flagBadge}
               <span class="sv-swatch" style="background:${swCol};"></span>
               <span class="sv-tag">${lbl}</span>
               <span class="sv-tag">${p.closed ? "Poly" : "Line"}</span>

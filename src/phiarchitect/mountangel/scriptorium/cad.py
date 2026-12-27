@@ -12,6 +12,7 @@ MAT_GLASS = "glass_architectural"
 MAT_GYPSUM = "clt_plywood_laminated"
 MAT_CASEWORK = "timber_douglas_fir"
 MAT_WOOD_STRUCT = "timber_douglas_fir"
+MAT_INSUL = "insulation_xps_rigid"
 
 
 def _r(val: float) -> float:
@@ -68,6 +69,108 @@ def circle_poly(cx: float, cy: float, r_ft: float, n: int = 18) -> list[list[flo
         a = 2.0 * math.pi * i / n
         pts.append([_r(cx + r_ft * math.cos(a)), _r(cy + r_ft * math.sin(a))])
     return pts
+
+
+def i_beam_poly(
+    cx: float,
+    y_bot: float,
+    y_top: float,
+    bf: float,
+    tf: float,
+    tw: float,
+) -> list[list[float]]:
+    """Return 12-vertex CCW wide-flange I-beam (``WF``) cross-section polygon."""
+    hw = 0.5 * tw
+    hf = 0.5 * bf
+    return _pts_r([
+        (cx - hf, y_bot),
+        (cx + hf, y_bot),
+        (cx + hf, y_bot + tf),
+        (cx + hw, y_bot + tf),
+        (cx + hw, y_top - tf),
+        (cx + hf, y_top - tf),
+        (cx + hf, y_top),
+        (cx - hf, y_top),
+        (cx - hf, y_top - tf),
+        (cx - hw, y_top - tf),
+        (cx - hw, y_bot + tf),
+        (cx - hf, y_bot + tf),
+    ])
+
+
+def t_beam_poly(
+    cx: float,
+    y_bot: float,
+    y_top: float,
+    bf: float,
+    tf: float,
+    tw: float,
+) -> list[list[float]]:
+    """Return 8-vertex CCW steel T-section cross-section polygon (flange on top)."""
+    hw = 0.5 * tw
+    hf = 0.5 * bf
+    return _pts_r([
+        (cx - hw, y_bot),
+        (cx + hw, y_bot),
+        (cx + hw, y_top - tf),
+        (cx + hf, y_top - tf),
+        (cx + hf, y_top),
+        (cx - hf, y_top),
+        (cx - hf, y_top - tf),
+        (cx - hw, y_top - tf),
+    ])
+
+
+def channel_poly(
+    x0: float,
+    y_bot: float,
+    y_top: float,
+    bf: float,
+    tf: float,
+    tw: float,
+    *,
+    open_right: bool = True,
+) -> list[list[float]]:
+    """Return 8-vertex CCW steel C-channel cross-section polygon."""
+    if open_right:
+        return _pts_r([
+            (x0, y_bot),
+            (x0 + bf, y_bot),
+            (x0 + bf, y_bot + tf),
+            (x0 + tw, y_bot + tf),
+            (x0 + tw, y_top - tf),
+            (x0 + bf, y_top - tf),
+            (x0 + bf, y_top),
+            (x0, y_top),
+        ])
+    return _pts_r([
+        (x0 - bf, y_bot),
+        (x0, y_bot),
+        (x0, y_top),
+        (x0 - bf, y_top),
+        (x0 - bf, y_top - tf),
+        (x0 - tw, y_top - tf),
+        (x0 - tw, y_bot + tf),
+        (x0 - bf, y_bot + tf),
+    ])
+
+
+def rot_rect_poly(
+    cx: float,
+    cy: float,
+    width: float,
+    height: float,
+    angle_deg: float,
+) -> list[list[float]]:
+    """Return 4-vertex rotated rectangle polygon centered at ``(cx, cy)``."""
+    hw, hh = 0.5 * width, 0.5 * height
+    rad = math.radians(angle_deg)
+    c_r, s_r = math.cos(rad), math.sin(rad)
+    corners = [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)]
+    return _pts_r([
+        (cx + lx * c_r - ly * s_r, cy + lx * s_r + ly * c_r)
+        for lx, ly in corners
+    ])
 
 
 def _clip_ray_to_box(

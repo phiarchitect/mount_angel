@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T19:22:10.485Z",
+  "updated_at": "2026-12-24T17:56:44.627Z",
   "resolved_history": [
     {
       "id": "ut-09-a9-mxtcy4z5",
@@ -199,7 +199,7 @@
       "sheet_id": "29-f1",
       "detail_id": "PLAN/F1",
       "status": "addressed",
-      "resolution_note": "Applied Position shift Δpx (-1.24, +2.95) -> origin_px [615.26, 418.15] on PLAN/F1.",
+      "resolution_note": "Applied Position shift \u0394px (-1.24, +2.95) -> origin_px [615.26, 418.15] on PLAN/F1.",
       "kind": "position",
       "label": "Redline position #1",
       "comment": "",
@@ -250,7 +250,7 @@
       "sheet_id": "30-f2",
       "detail_id": "PLAN/F2",
       "status": "addressed",
-      "resolution_note": "Applied Position shift Δpx (+2.84, +3.29) -> origin_px [619.34, 418.49] on PLAN/F2.",
+      "resolution_note": "Applied Position shift \u0394px (+2.84, +3.29) -> origin_px [619.34, 418.49] on PLAN/F2.",
       "kind": "position",
       "label": "Redline position #1",
       "comment": "",
@@ -301,7 +301,7 @@
       "sheet_id": "31-f3",
       "detail_id": "PLAN/F3",
       "status": "addressed",
-      "resolution_note": "Applied Position shift Δpx (+1.02, +10.22) -> origin_px [616.02, 424.22] on PLAN/F3.",
+      "resolution_note": "Applied Position shift \u0394px (+1.02, +10.22) -> origin_px [616.02, 424.22] on PLAN/F3.",
       "kind": "position",
       "label": "Redline position #1",
       "comment": "",
@@ -344,6 +344,57 @@
         "suggested_origin_px": [
           616.02,
           424.22
+        ]
+      }
+    },
+    {
+      "id": "ut-07-a7-my1v4jhv",
+      "sheet_id": "07-a7",
+      "detail_id": "PLAN/A7",
+      "status": "addressed",
+      "resolution_note": "Shifted PLAN/A7 origin_px [622.58, 419.22] -> [619.27, 418.18] (Δpx -3.31, -1.04) and anchored 8 landmarks including WP3/WP3A (0.037 px RMS).",
+      "kind": "position",
+      "label": "Redline position #1",
+      "comment": "working point neds to move to the left first",
+      "note": "",
+      "target_prim_id": null,
+      "points_px": [
+        [
+          622.57,
+          419.44
+        ],
+        [
+          619.29,
+          418.39
+        ]
+      ],
+      "created_at": "2026-12-24T17:55:55.699Z",
+      "metrics": {
+        "detail_id": "PLAN/A7",
+        "delta_px": [
+          -3.28,
+          -1.05
+        ],
+        "dist_px": 3.44,
+        "points_ft": [
+          [
+            -0.003,
+            -0.0653
+          ],
+          [
+            -0.9746,
+            0.2463
+          ]
+        ],
+        "delta_ft": [
+          -0.9716,
+          0.3116
+        ],
+        "dist_ft": 1.0203,
+        "angle_deg": 162.22,
+        "suggested_origin_px": [
+          619.3,
+          418.17
         ]
       }
     }

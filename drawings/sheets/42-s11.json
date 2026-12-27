@@ -149,12 +149,12 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.0,
-          0.0
+          -4.741,
+          -1.185
         ],
         [
-          272.0,
-          0.0
+          267.259,
+          -1.185
         ]
       ],
       "closed": false,
@@ -171,12 +171,12 @@
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.0,
-          13.0
+          -4.741,
+          11.852
         ],
         [
-          272.0,
-          13.0
+          267.259,
+          11.852
         ]
       ],
       "closed": false,
@@ -188,25 +188,55 @@
       "label": null
     },
     {
-      "id": "s11-af-003-wall-a-south",
+      "id": "s11-af-003-wa-top",
       "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
+      "kind": "structural_member",
       "points_ft": [
         [
-          0.0,
-          -9.0
+          -1.185,
+          10.074
         ],
         [
-          67.5,
-          -9.0
+          62.815,
+          10.074
         ],
         [
-          67.5,
-          13.0
+          62.815,
+          12.444
         ],
         [
-          0.0,
-          13.0
+          -1.185,
+          12.444
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall A Top Concrete Beam",
+      "label": null
+    },
+    {
+      "id": "s11-af-004-wa-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          -1.185,
+          -1.778
+        ],
+        [
+          62.815,
+          -1.778
+        ],
+        [
+          62.815,
+          -0.593
+        ],
+        [
+          -1.185,
+          -0.593
         ]
       ],
       "closed": true,
@@ -214,179 +244,29 @@
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall A: South Wall & Main Entrance Elevation",
+      "notes": "Wall A L3 Slab",
       "label": null
     },
     {
-      "id": "s11-af-004-wall-b-wlobby",
-      "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          75.5,
-          -9.0
-        ],
-        [
-          104.0,
-          -9.0
-        ],
-        [
-          104.0,
-          13.0
-        ],
-        [
-          75.5,
-          13.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall B: West Lobby Wall Elevation",
-      "label": null
-    },
-    {
-      "id": "s11-af-005-wall-c-elobby",
-      "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          116.5,
-          -9.0
-        ],
-        [
-          154.0,
-          -9.0
-        ],
-        [
-          154.0,
-          13.0
-        ],
-        [
-          116.5,
-          13.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall C: East Lobby Wall Elevation",
-      "label": null
-    },
-    {
-      "id": "s11-af-006-wall-d-rare",
-      "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          164.0,
-          -9.0
-        ],
-        [
-          208.5,
-          -9.0
-        ],
-        [
-          208.5,
-          13.0
-        ],
-        [
-          164.0,
-          13.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall D: South Wall @ Rare Book Room Elevation",
-      "label": null
-    },
-    {
-      "id": "s11-af-007-wall-e-entry",
-      "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          217.5,
-          -9.0
-        ],
-        [
-          232.0,
-          -9.0
-        ],
-        [
-          232.0,
-          13.0
-        ],
-        [
-          217.5,
-          13.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall E: East Entry Wall Elevation",
-      "label": null
-    },
-    {
-      "id": "s11-af-008-wall-f-vault",
-      "detail_id": "WALLS_A_TO_F/S11",
-      "kind": "structural_wall",
-      "points_ft": [
-        [
-          246.5,
-          -9.0
-        ],
-        [
-          259.0,
-          -9.0
-        ],
-        [
-          259.0,
-          13.0
-        ],
-        [
-          246.5,
-          13.0
-        ]
-      ],
-      "closed": true,
-      "thickness_in": 12.0,
-      "material_id": null,
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "L-WALL-CONC",
-      "notes": "Wall F: West Vault Wall Elevation",
-      "label": null
-    },
-    {
-      "id": "s11-af-009-wall-a-ent-open",
+      "id": "s11-af-005-wa-glz",
       "detail_id": "WALLS_A_TO_F/S11",
       "kind": "window_opening",
       "points_ft": [
         [
-          2.0,
-          0.0
+          -0.593,
+          2.963
         ],
         [
-          32.0,
-          0.0
+          33.778,
+          2.963
         ],
         [
-          32.0,
-          9.5
+          33.778,
+          9.481
         ],
         [
-          2.0,
-          9.5
+          -0.593,
+          9.481
         ]
       ],
       "closed": true,
@@ -394,7 +274,667 @@
       "material_id": null,
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "L-GLAZ-CURTAIN",
-      "notes": "South Main Entrance Canopy Opening",
+      "notes": "Wall A Entrance Glazing Opening",
+      "label": null
+    },
+    {
+      "id": "s11-af-006-wa-grade",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          -1.185,
+          -5.333
+        ],
+        [
+          62.815,
+          -5.333
+        ],
+        [
+          62.815,
+          -1.778
+        ],
+        [
+          -1.185,
+          -1.778
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall A Grade Beam",
+      "label": null
+    },
+    {
+      "id": "s11-af-007-wa-pier-w",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          -1.185,
+          -5.333
+        ],
+        [
+          0.593,
+          -5.333
+        ],
+        [
+          0.593,
+          12.444
+        ],
+        [
+          -1.185,
+          12.444
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall A West End Pier",
+      "label": null
+    },
+    {
+      "id": "s11-af-008-wa-pier-e",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "column_rect",
+      "points_ft": [
+        [
+          61.63,
+          -5.333
+        ],
+        [
+          63.407,
+          -5.333
+        ],
+        [
+          63.407,
+          12.444
+        ],
+        [
+          61.63,
+          12.444
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall A East End Pier",
+      "label": null
+    },
+    {
+      "id": "s11-af-009-wb-l",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          75.852,
+          -4.741
+        ],
+        [
+          77.63,
+          -4.741
+        ],
+        [
+          77.63,
+          13.63
+        ],
+        [
+          75.852,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall B Left Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-010-wb-r",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          104.296,
+          -4.741
+        ],
+        [
+          106.074,
+          -4.741
+        ],
+        [
+          106.074,
+          13.63
+        ],
+        [
+          104.296,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall B Right Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-011-wb-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          75.852,
+          -1.778
+        ],
+        [
+          106.074,
+          -1.778
+        ],
+        [
+          106.074,
+          -0.593
+        ],
+        [
+          75.852,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall B L3 Slab",
+      "label": null
+    },
+    {
+      "id": "s11-af-012-wc-l",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          117.926,
+          -4.148
+        ],
+        [
+          119.704,
+          -4.148
+        ],
+        [
+          119.704,
+          11.852
+        ],
+        [
+          117.926,
+          11.852
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall C Left Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-013-wc-r",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          154.667,
+          -4.148
+        ],
+        [
+          156.444,
+          -4.148
+        ],
+        [
+          156.444,
+          13.63
+        ],
+        [
+          154.667,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall C Right Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-014-wc-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          117.926,
+          -1.778
+        ],
+        [
+          155.852,
+          -1.778
+        ],
+        [
+          155.852,
+          -0.593
+        ],
+        [
+          117.926,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall C L3 Slab",
+      "label": null
+    },
+    {
+      "id": "s11-af-015-wc-door",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "window_opening",
+      "points_ft": [
+        [
+          136.889,
+          -0.593
+        ],
+        [
+          143.407,
+          -0.593
+        ],
+        [
+          143.407,
+          7.111
+        ],
+        [
+          136.889,
+          7.111
+        ]
+      ],
+      "closed": true,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-ARCH-DOOR",
+      "notes": "Wall C Door Opening",
+      "label": null
+    },
+    {
+      "id": "s11-af-016-wd-l",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          169.481,
+          -4.148
+        ],
+        [
+          171.259,
+          -4.148
+        ],
+        [
+          171.259,
+          11.852
+        ],
+        [
+          169.481,
+          11.852
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall D Left Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-017-wd-r",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          209.185,
+          -4.148
+        ],
+        [
+          210.963,
+          -4.148
+        ],
+        [
+          210.963,
+          13.63
+        ],
+        [
+          209.185,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall D Right Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-018-wd-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          169.481,
+          -1.778
+        ],
+        [
+          210.37,
+          -1.778
+        ],
+        [
+          210.37,
+          -0.593
+        ],
+        [
+          169.481,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall D L3 Slab",
+      "label": null
+    },
+    {
+      "id": "s11-af-019-wd-grade",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          169.481,
+          -5.333
+        ],
+        [
+          210.37,
+          -5.333
+        ],
+        [
+          210.37,
+          -4.148
+        ],
+        [
+          169.481,
+          -4.148
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall D Grade Beam",
+      "label": null
+    },
+    {
+      "id": "s11-af-020-we-l",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          222.222,
+          -5.333
+        ],
+        [
+          224.0,
+          -5.333
+        ],
+        [
+          224.0,
+          13.63
+        ],
+        [
+          222.222,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall E Left Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-021-we-r",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          234.074,
+          -4.148
+        ],
+        [
+          235.852,
+          -4.148
+        ],
+        [
+          235.852,
+          13.63
+        ],
+        [
+          234.074,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall E Right Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-022-we-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          222.222,
+          -1.778
+        ],
+        [
+          235.852,
+          -1.778
+        ],
+        [
+          235.852,
+          -0.593
+        ],
+        [
+          222.222,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall E L3 Slab",
+      "label": null
+    },
+    {
+      "id": "s11-af-023-wf-l",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          250.074,
+          -4.148
+        ],
+        [
+          251.852,
+          -4.148
+        ],
+        [
+          251.852,
+          13.63
+        ],
+        [
+          250.074,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F Left Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-024-wf-r",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          261.926,
+          -4.148
+        ],
+        [
+          263.704,
+          -4.148
+        ],
+        [
+          263.704,
+          13.63
+        ],
+        [
+          261.926,
+          13.63
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F Right Wall",
+      "label": null
+    },
+    {
+      "id": "s11-af-025-wf-top",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          250.074,
+          11.259
+        ],
+        [
+          263.111,
+          11.259
+        ],
+        [
+          263.111,
+          13.037
+        ],
+        [
+          250.074,
+          13.037
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 14.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F Top Beam",
+      "label": null
+    },
+    {
+      "id": "s11-af-026-wf-mid",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          250.074,
+          6.519
+        ],
+        [
+          263.111,
+          6.519
+        ],
+        [
+          263.111,
+          7.704
+        ],
+        [
+          250.074,
+          7.704
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F Mid Beam",
+      "label": null
+    },
+    {
+      "id": "s11-af-027-wf-l3",
+      "detail_id": "WALLS_A_TO_F/S11",
+      "kind": "structural_slab",
+      "points_ft": [
+        [
+          250.074,
+          -1.778
+        ],
+        [
+          263.111,
+          -1.778
+        ],
+        [
+          263.111,
+          -0.593
+        ],
+        [
+          250.074,
+          -0.593
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 12.0,
+      "material_id": null,
+      "fabrica_material_id": "concrete_board_formed",
+      "ingetrazo_layer": "L-WALL-CONC",
+      "notes": "Wall F L3 Slab",
       "label": null
     }
   ],

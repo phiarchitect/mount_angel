@@ -558,7 +558,7 @@
       const [sr, sg, sb] = parseHex01(prim.stroke);
       const [fr, fg, fb] = parseHex01(prim.fill);
 
-      if (prim.closed && pts.length >= 3 && prim.kind !== "datum_line") {
+      if (prim.closed && pts.length >= 3 && prim.kind !== "datum_line" && prim.kind !== "break_line") {
         const tris = triangulatePlanar3D(pts, uAxis, vAxis);
         for (const [i0, i1, i2] of tris) {
           for (const q of [pts[i0], pts[i1], pts[i2]]) {
@@ -570,9 +570,31 @@
         }
       }
 
-      const segCount = prim.closed ? pts.length : pts.length - 1;
+      let renderPts = pts;
+      if (prim.kind === "break_line" && pts.length === 2) {
+        const a = pts[0], b = pts[1];
+        const dVec = vecSub(b, a);
+        const segLen = Math.hypot(dVec[0], dVec[1], dVec[2]);
+        if (segLen >= 0.4) {
+          const dir = [dVec[0] / segLen, dVec[1] / segLen, dVec[2] / segLen];
+          const perp = vecNorm(vecCross(nrm, dir));
+          const mid = [0.5 * (a[0] + b[0]), 0.5 * (a[1] + b[1]), 0.5 * (a[2] + b[2])];
+          const jog = Math.min(0.28, segLen * 0.08);
+          const amp = jog * 0.85;
+          renderPts = [
+            a,
+            [mid[0] - dir[0] * jog, mid[1] - dir[1] * jog, mid[2] - dir[2] * jog],
+            [mid[0] - dir[0] * jog * 0.35 + perp[0] * amp, mid[1] - dir[1] * jog * 0.35 + perp[1] * amp, mid[2] - dir[2] * jog * 0.35 + perp[2] * amp],
+            [mid[0] + dir[0] * jog * 0.35 - perp[0] * amp, mid[1] + dir[1] * jog * 0.35 - perp[1] * amp, mid[2] + dir[2] * jog * 0.35 - perp[2] * amp],
+            [mid[0] + dir[0] * jog, mid[1] + dir[1] * jog, mid[2] + dir[2] * jog],
+            b,
+          ];
+        }
+      }
+
+      const segCount = prim.closed ? renderPts.length : renderPts.length - 1;
       for (let i = 0; i < segCount; i++) {
-        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const a = renderPts[i], b = renderPts[(i + 1) % renderPts.length];
         lineArr.push(
           a[0] + nrm[0] * offL, a[1] + nrm[1] * offL, a[2] + nrm[2] * offL, sr, sg, sb, lineAlpha,
           b[0] + nrm[0] * offL, b[1] + nrm[1] * offL, b[2] + nrm[2] * offL, sr, sg, sb, lineAlpha

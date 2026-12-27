@@ -21,6 +21,7 @@ Attributes
    phiarchitect.mountangel.scriptorium.cad.MAT_GYPSUM
    phiarchitect.mountangel.scriptorium.cad.MAT_CASEWORK
    phiarchitect.mountangel.scriptorium.cad.MAT_WOOD_STRUCT
+   phiarchitect.mountangel.scriptorium.cad.MAT_INSUL
 
 
 Classes
@@ -39,6 +40,10 @@ Functions
    phiarchitect.mountangel.scriptorium.cad.rect_poly
    phiarchitect.mountangel.scriptorium.cad.thick_wall_poly
    phiarchitect.mountangel.scriptorium.cad.circle_poly
+   phiarchitect.mountangel.scriptorium.cad.i_beam_poly
+   phiarchitect.mountangel.scriptorium.cad.t_beam_poly
+   phiarchitect.mountangel.scriptorium.cad.channel_poly
+   phiarchitect.mountangel.scriptorium.cad.rot_rect_poly
    phiarchitect.mountangel.scriptorium.cad.fit_wp_calibration
 
 
@@ -73,6 +78,10 @@ Module Contents
    :value: 'timber_douglas_fir'
 
 
+.. py:data:: MAT_INSUL
+   :value: 'insulation_xps_rigid'
+
+
 .. py:function:: rect_poly(x0: float, y0: float, x1: float, y1: float) -> list[list[float]]
 
    Return rounded counter-clockwise rectangle vertices in feet.
@@ -88,6 +97,26 @@ Module Contents
 .. py:function:: circle_poly(cx: float, cy: float, r_ft: float, n: int = 18) -> list[list[float]]
 
    Return rounded N-gon approximation of a circle of radius ``r_ft`` centered at ``(cx, cy)``.
+
+
+.. py:function:: i_beam_poly(cx: float, y_bot: float, y_top: float, bf: float, tf: float, tw: float) -> list[list[float]]
+
+   Return 12-vertex CCW wide-flange I-beam (``WF``) cross-section polygon.
+
+
+.. py:function:: t_beam_poly(cx: float, y_bot: float, y_top: float, bf: float, tf: float, tw: float) -> list[list[float]]
+
+   Return 8-vertex CCW steel T-section cross-section polygon (flange on top).
+
+
+.. py:function:: channel_poly(x0: float, y_bot: float, y_top: float, bf: float, tf: float, tw: float, *, open_right: bool = True) -> list[list[float]]
+
+   Return 8-vertex CCW steel C-channel cross-section polygon.
+
+
+.. py:function:: rot_rect_poly(cx: float, cy: float, width: float, height: float, angle_deg: float) -> list[list[float]]
+
+   Return 4-vertex rotated rectangle polygon centered at ``(cx, cy)``.
 
 
 .. py:class:: TraceBuilder(prefix: str, detail_id: str)

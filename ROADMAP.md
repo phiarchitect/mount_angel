@@ -96,7 +96,7 @@ An interactive patron and catalog integration linking Library of Congress call n
 ## Project 5 — Architectural Scriptorium: Repeatable Reconstruction Methodology
 
 > [!NOTE]
-> **Stages 1–2 Completed (`v2.3.0`–`v2.4.0`)**: Shipped 47-sheet semantic vector capture (`327` artifacts, `2,639` deduplicated typed vectors, `294` WorkFacts, `90` plumb checks with `0` failures), live 2D `Level Layers ▾` discipline overlays, `05-a5` entrance funnel + `27-a26` 5-WP Control Counter, `10-a10` RCP coffers/coves, 2D Redlining Workbench (`scriptorium-viewer.html`), 3D Artifact Space (`scriptorium-3d.html`, `155` planes), and `128` scan-locked bookcase centerlines (`BOOKCASE_CENTERLINES`).
+> **Stages 1–2 Completed (`v2.3.0`–`v2.5.0`)**: Shipped 47-sheet semantic vector capture (`336` artifacts, `3,025` typed vectors, `294` WorkFacts, `85` plumb checks & `37` 3D Z-datum + `24` `L-ANNO-FOC` cross-plane checks with `0` failures, `hallucinations` cut `70 → 46`), `break_line` splitting of tall wall/skylight sections (`17-a17`, `18-a18`), live 2D `Level Layers ▾` discipline overlays, `05-a5` entrance funnel + `27-a26` 5-WP Control Counter, `10-a10` RCP coffers/coves, 2D Redlining Workbench (`scriptorium-viewer.html`), 3D Artifact Space (`scriptorium-3d.html`, `165` planes), and `128` scan-locked bookcase centerlines (`BOOKCASE_CENTERLINES`).
 
 Formalizes the Mount Angel lessons into a repeatable 5-phase workflow—mirroring our Digital Scriptorium `Ink-to-Vector` book pipeline—to reconstruct any historical or contemporary building as a living, physically verified 3D work rather than a blind outer shell:
 

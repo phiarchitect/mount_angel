@@ -3732,7 +3732,8 @@
       "material_id": null,
       "fabrica_material_id": "steel_a36",
       "ingetrazo_layer": "6_Roof_Skylights",
-      "notes": "24WF68 Girder Roof Pocket Bearing Datum (T.O. WF EL. +143'-9 3/8\")"
+      "notes": "24WF68 Girder Roof Pocket Bearing Datum (T.O. WF EL. +143'-9 3/8\")",
+      "label": "T.O. WF +143'-9\""
     },
     {
       "id": "V-S14-F-L3",
@@ -3753,7 +3754,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 3 Datum (EL. +128'-6\", Z = 0'-0\")"
+      "notes": "H-Column Section F Level 3 Datum (EL. +128'-6\", Z = 0'-0\")",
+      "label": "L3 +128'-6\""
     },
     {
       "id": "V-S14-F-L2",
@@ -3774,7 +3776,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 2 Datum (EL. +114'-6\", Z = -14'-0\")"
+      "notes": "H-Column Section F Level 2 Datum (EL. +114'-6\", Z = -14'-0\")",
+      "label": "L2 +114'-6\""
     },
     {
       "id": "V-S14-F-L1",
@@ -3795,7 +3798,8 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"
+      "notes": "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")",
+      "label": "L1 +100'-0\""
     },
     {
       "id": "V-S14-F-FOOTING",
@@ -3816,7 +3820,30 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "0_Regulating_Grid",
-      "notes": "H-Column Top of Footing Datum (Z = -44'-0\")"
+      "notes": "H-Column Top of Footing Datum (Z = -44'-0\")",
+      "label": "FOOTING -44'"
+    },
+    {
+      "id": "V-S14-F-FOC",
+      "detail_id": "F/S14",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          -44.0
+        ],
+        [
+          0.0,
+          16.6
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "H-Column Outer Concrete Web Face Reference Axis (u = 0.0)",
+      "label": "F.O.C. WEB"
     },
     {
       "id": "s14f-001-web-upper",

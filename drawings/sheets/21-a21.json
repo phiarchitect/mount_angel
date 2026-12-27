@@ -1462,8 +1462,8 @@
       "px_per_ft_y": 81.0,
       "scale_source": "calibrated",
       "origin_px": [
-        84.0,
-        354.0
+        92.0,
+        363.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -1512,8 +1512,8 @@
       "px_per_ft_y": 324.0,
       "scale_source": "calibrated",
       "origin_px": [
-        102.0,
-        485.0
+        114.0,
+        477.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -5212,122 +5212,6 @@
       "notes": "Bindery glazing"
     },
     {
-      "id": "V-A21-30-SOFFIT",
-      "detail_id": "30/A21",
-      "kind": "assembly_zone",
-      "points_ft": [
-        [
-          -0.642,
-          -0.0617
-        ],
-        [
-          -0.0988,
-          -0.0617
-        ],
-        [
-          -0.0988,
-          0.0864
-        ],
-        [
-          -0.642,
-          0.0864
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": "SOFFIT",
-      "fabrica_material_id": "concrete_board_formed",
-      "ingetrazo_layer": "4_Envelope_Shell",
-      "notes": "Lounge corner concrete/plaster return"
-    },
-    {
-      "id": "V-A21-30-ALUM",
-      "detail_id": "30/A21",
-      "kind": "structural_member",
-      "points_ft": [
-        [
-          -0.0988,
-          -0.1111
-        ],
-        [
-          0.1235,
-          -0.1111
-        ],
-        [
-          0.1235,
-          0.1111
-        ],
-        [
-          -0.0988,
-          0.1111
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": "ALUM",
-      "fabrica_material_id": "steel_a36",
-      "ingetrazo_layer": "4_Envelope_Shell",
-      "notes": "90 deg corner aluminum tube mullion"
-    },
-    {
-      "id": "V-A21-30-WOOD",
-      "detail_id": "30/A21",
-      "kind": "assembly_zone",
-      "points_ft": [
-        [
-          0.0988,
-          -0.2593
-        ],
-        [
-          0.5185,
-          -0.2593
-        ],
-        [
-          0.5185,
-          -0.037
-        ],
-        [
-          0.0988,
-          -0.037
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": "WOOD",
-      "fabrica_material_id": "timber_douglas_fir",
-      "ingetrazo_layer": "4_Envelope_Shell",
-      "notes": "Wood sun-screen corner return"
-    },
-    {
-      "id": "V-A21-30-GLASS",
-      "detail_id": "30/A21",
-      "kind": "assembly_zone",
-      "points_ft": [
-        [
-          -0.0247,
-          -0.6543
-        ],
-        [
-          0.0247,
-          -0.6543
-        ],
-        [
-          0.0247,
-          -0.1111
-        ],
-        [
-          -0.0247,
-          -0.1111
-        ]
-      ],
-      "closed": true,
-      "thickness_in": null,
-      "material_id": "GLASS",
-      "fabrica_material_id": "glass_architectural",
-      "ingetrazo_layer": "4_Envelope_Shell",
-      "notes": "Lounge corner glass"
-    },
-    {
       "id": "V-A21-31-CONC",
       "detail_id": "31/A21",
       "kind": "assembly_zone",
@@ -5674,6 +5558,130 @@
       "fabrica_material_id": "glass_architectural",
       "ingetrazo_layer": "4_Envelope_Shell",
       "notes": "Full-scale 1/4\" plate glass pocket & snap stop"
+    },
+    {
+      "id": "V-A21-30-ALUM",
+      "detail_id": "30/A21",
+      "kind": "structural_member",
+      "points_ft": [
+        [
+          0.247,
+          -0.086
+        ],
+        [
+          0.42,
+          -0.086
+        ],
+        [
+          0.42,
+          0.086
+        ],
+        [
+          0.247,
+          0.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.0,
+      "material_id": null,
+      "fabrica_material_id": "steel_a36",
+      "ingetrazo_layer": "5_Structural_Frame",
+      "notes": "Square corner aluminum/steel tube"
+    },
+    {
+      "id": "V-A21-30-SOFFIT",
+      "detail_id": "30/A21",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          -0.543,
+          -0.086
+        ],
+        [
+          0.247,
+          -0.086
+        ],
+        [
+          0.247,
+          0.086
+        ],
+        [
+          -0.543,
+          0.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Horizontal left glass & transom"
+    },
+    {
+      "id": "V-A21-30-GLASS",
+      "detail_id": "30/A21",
+      "kind": "curtain_glazing",
+      "points_ft": [
+        [
+          0.259,
+          -0.704
+        ],
+        [
+          0.42,
+          -0.704
+        ],
+        [
+          0.42,
+          -0.086
+        ],
+        [
+          0.259,
+          -0.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 2.0,
+      "material_id": null,
+      "fabrica_material_id": "glass_architectural",
+      "ingetrazo_layer": "L-SECT-GLAZ",
+      "notes": "Vertical bottom jamb & glazing"
+    },
+    {
+      "id": "V-A21-30-WOOD",
+      "detail_id": "30/A21",
+      "kind": "millwork_outline",
+      "points_ft": [
+        [
+          -0.543,
+          0.321
+        ],
+        [
+          0.667,
+          0.321
+        ],
+        [
+          0.667,
+          -0.704
+        ],
+        [
+          0.42,
+          -0.704
+        ],
+        [
+          0.42,
+          0.086
+        ],
+        [
+          -0.543,
+          0.086
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 3.0,
+      "material_id": null,
+      "fabrica_material_id": "timber_douglas_fir",
+      "ingetrazo_layer": "L-CASEWORK",
+      "notes": "Outer L-return wood/plaster frame"
     }
   ],
   "facts": [

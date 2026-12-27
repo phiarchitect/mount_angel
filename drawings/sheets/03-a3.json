@@ -22,13 +22,13 @@
       "scale_label": "1/8\" = 1'-0\"",
       "scale_ratio": 96.0,
       "px_per_ft_x": 3.362,
-      "px_per_ft_y": 3.345,
+      "px_per_ft_y": 3.3499,
       "scale_source": "calibrated",
       "origin_px": [
-        619.8,
-        420.8
+        619.38,
+        420.83
       ],
-      "rot_deg": 0.35,
+      "rot_deg": 0.3321,
       "anchor": {
         "plane": "XY",
         "elevation_ft": -28.5,
@@ -3758,20 +3758,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
+          -0.56,
           0.0
         ],
         [
-          3.0,
+          1.74,
           0.0
         ],
         [
-          3.0,
-          5.2
+          1.48,
+          1.96
         ],
         [
-          0.0,
-          5.2
+          -0.56,
+          1.96
         ]
       ],
       "closed": true,
@@ -3788,20 +3788,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          4.1,
-          0.0
+          4.07,
+          0.07
         ],
         [
-          7.6,
-          0.0
+          6.56,
+          0.07
         ],
         [
-          7.0,
-          4.4
+          6.15,
+          3.41
         ],
         [
-          4.1,
-          4.4
+          4.07,
+          3.41
         ]
       ],
       "closed": true,
@@ -3818,28 +3818,28 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          8.5,
-          0.0
+          7.96,
+          0.07
         ],
         [
-          14.4,
-          0.0
+          12.85,
+          0.07
         ],
         [
-          14.4,
-          2.2
+          12.85,
+          1.67
         ],
         [
-          12.8,
-          2.2
+          11.59,
+          1.67
         ],
         [
-          12.2,
-          4.4
+          11.3,
+          4.07
         ],
         [
-          8.5,
-          4.4
+          7.96,
+          4.07
         ]
       ],
       "closed": true,
@@ -3856,20 +3856,20 @@
       "kind": "structural_wall",
       "points_ft": [
         [
-          14.8,
-          0.0
+          13.7,
+          0.07
         ],
         [
-          16.9,
-          0.0
+          15.74,
+          0.07
         ],
         [
-          16.9,
-          3.8
+          15.74,
+          2.44
         ],
         [
-          14.8,
-          3.8
+          13.7,
+          2.44
         ]
       ],
       "closed": true,
@@ -3881,25 +3881,55 @@
       "label": null
     },
     {
-      "id": "a3w-001-paver-band",
+      "id": "a3w-001-brick-col-pier",
       "detail_id": "WALL_DET/A3",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.0,
-          0.4
+          -0.59,
+          -0.3
         ],
         [
-          2.3,
-          0.4
+          0.11,
+          -0.3
         ],
         [
-          2.3,
-          3.0
+          0.11,
+          2.04
         ],
         [
-          0.0,
-          3.0
+          -0.59,
+          2.04
+        ]
+      ],
+      "closed": true,
+      "thickness_in": 8.0,
+      "material_id": null,
+      "fabrica_material_id": "brick_fired_clay",
+      "ingetrazo_layer": "L-WALL-BRICK",
+      "notes": "Split-brick exterior pier & column pocket",
+      "label": null
+    },
+    {
+      "id": "a3w-002-paver-band",
+      "detail_id": "WALL_DET/A3",
+      "kind": "structural_wall",
+      "points_ft": [
+        [
+          0.11,
+          0.56
+        ],
+        [
+          1.48,
+          0.56
+        ],
+        [
+          1.48,
+          1.22
+        ],
+        [
+          0.11,
+          1.22
         ]
       ],
       "closed": true,
@@ -3911,89 +3941,89 @@
       "label": null
     },
     {
-      "id": "a3w-002-l1-col-base",
+      "id": "a3w-003-l1-col-base",
       "detail_id": "WALL_DET/A3",
       "kind": "column_round",
       "points_ft": [
         [
-          0.81,
-          1.63
+          -0.11,
+          0.89
         ],
         [
-          0.788,
-          1.753
+          -0.119,
+          0.941
         ],
         [
-          0.726,
-          1.861
+          -0.145,
+          0.986
         ],
         [
-          0.63,
-          1.942
+          -0.185,
+          1.02
         ],
         [
-          0.513,
-          1.985
+          -0.234,
+          1.038
         ],
         [
-          0.387,
-          1.985
+          -0.286,
+          1.038
         ],
         [
-          0.27,
-          1.942
+          -0.335,
+          1.02
         ],
         [
-          0.174,
-          1.861
+          -0.375,
+          0.986
         ],
         [
-          0.112,
-          1.753
+          -0.401,
+          0.941
         ],
         [
-          0.09,
-          1.63
+          -0.41,
+          0.89
         ],
         [
-          0.112,
-          1.507
+          -0.401,
+          0.839
         ],
         [
-          0.174,
-          1.399
+          -0.375,
+          0.794
         ],
         [
-          0.27,
-          1.318
+          -0.335,
+          0.76
         ],
         [
-          0.387,
-          1.275
+          -0.286,
+          0.742
         ],
         [
-          0.513,
-          1.275
+          -0.234,
+          0.742
         ],
         [
-          0.63,
-          1.318
+          -0.185,
+          0.76
         ],
         [
-          0.726,
-          1.399
+          -0.145,
+          0.794
         ],
         [
-          0.788,
-          1.507
+          -0.119,
+          0.839
         ]
       ],
       "closed": true,
-      "thickness_in": 9.0,
+      "thickness_in": 4.0,
       "material_id": null,
       "fabrica_material_id": "concrete_board_formed",
       "ingetrazo_layer": "L-STR-COL",
-      "notes": "8.5\" dia concrete column plan section",
+      "notes": "Circular column cutout inside brick pier",
       "label": null
     }
   ],

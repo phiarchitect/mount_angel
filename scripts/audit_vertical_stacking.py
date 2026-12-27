@@ -364,23 +364,22 @@ def compute_stack_checks(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     ):
         check_xy_group("rcp_l3_overhead", suf, {"05-a5": (f"-{suf}",), "10-a10": (f"-{suf}",)})
 
-    for suf in (
-        "ovhd-well-31",
-        "ovhd-well-44",
-        "ovhd-girder-b",
-        "ovhd-girder-c",
-        "ovhd-girder-d",
-    ):
-        check_xy_group("rcp_l2_overhead", suf, {"04-a4": (f"-{suf}",), "09-a9": (f"-{suf}",)})
+    # Cross-RCP coordination: L1 drum soffit (08-a8) aligns with L2 mezzanine well edge (09-a9),
+    # and L1 overhead radial girders (03-a3) align with L2 RCP radial girders (09-a9) without
+    # duplicating overhead curves on the primary Level 2 construction plan (04-a4).
+    check_xy_group(
+        "rcp_l1_l2_overhead",
+        "well-31-drum-soffit",
+        {"08-a8": ("-l1-drum-soffit",), "09-a9": ("-ovhd-well-31",)},
+    )
+    for suf in ("ovhd-girder-b", "ovhd-girder-c", "ovhd-girder-d"):
+        check_xy_group("rcp_l1_l2_overhead", suf, {"03-a3": (f"-{suf}",), "09-a9": (f"-{suf}",)})
 
-    for suf in (
-        "l1-above-west",
+    check_xy_group(
+        "rcp_l1_overhead",
         "l1-above-south",
-        "ovhd-girder-b",
-        "ovhd-girder-c",
-        "ovhd-girder-d",
-    ):
-        check_xy_group("rcp_l1_overhead", suf, {"03-a3": (f"-{suf}",), "08-a8": (f"-{suf}",)})
+        {"03-a3": ("-l1-above-south",), "08-a8": ("-l1-above-south",)},
+    )
 
     failures = [c for c in checks if c["status"] != "ok"]
     drifts = [float(c["max_drift_ft"]) for c in checks if c["max_drift_ft"] is not None]
