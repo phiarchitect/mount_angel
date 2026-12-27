@@ -886,6 +886,9 @@
   function resolvePrimCadStyle(prim, matStyles) {
     const kind = prim.kind || "";
     const matKey = prim.fabrica_material_id && matStyles[prim.fabrica_material_id] ? prim.fabrica_material_id : null;
+    if (kind === "datum_line" && prim.ingetrazo_layer === "L-ANNO-FOC") {
+      return { stroke: "#0d9488", fill: "#0d9488", widthMul: 1.0, dash: "8,3,2,3", fillOp: 0, bubble: true };
+    }
     if (kind === "grid_line" || kind === "datum_line") {
       return { stroke: "#0284c7", fill: "#0284c7", widthMul: 0.9, dash: "5,4", fillOp: 0, bubble: true };
     }

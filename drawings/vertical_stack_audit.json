@@ -1,5 +1,5 @@
 {
-  "check_count": 90,
+  "check_count": 85,
   "failure_count": 0,
   "max_drift_ft": 0.00042,
   "failures": [],
@@ -1950,45 +1950,28 @@
       "status": "ok"
     },
     {
-      "group": "rcp_l2_overhead",
-      "item": "ovhd-well-31",
+      "group": "rcp_l1_l2_overhead",
+      "item": "well-31-drum-soffit",
       "mode": "xy",
       "centroids_ft": {
-        "04-a4": [
-          1.6125,
-          25.8531
+        "08-a8": [
+          1.6124,
+          28.3248
         ],
         "09-a9": [
-          1.6125,
-          25.8531
+          1.6124,
+          28.3248
         ]
       },
       "max_drift_ft": 0.0,
       "status": "ok"
     },
     {
-      "group": "rcp_l2_overhead",
-      "item": "ovhd-well-44",
-      "mode": "xy",
-      "centroids_ft": {
-        "04-a4": [
-          1.6124,
-          34.4403
-        ],
-        "09-a9": [
-          1.6124,
-          34.4403
-        ]
-      },
-      "max_drift_ft": 0.0,
-      "status": "ok"
-    },
-    {
-      "group": "rcp_l2_overhead",
+      "group": "rcp_l1_l2_overhead",
       "item": "ovhd-girder-b",
       "mode": "xy",
       "centroids_ft": {
-        "04-a4": [
+        "03-a3": [
           -42.014,
           39.2055
         ],
@@ -2001,11 +1984,11 @@
       "status": "ok"
     },
     {
-      "group": "rcp_l2_overhead",
+      "group": "rcp_l1_l2_overhead",
       "item": "ovhd-girder-c",
       "mode": "xy",
       "centroids_ft": {
-        "04-a4": [
+        "03-a3": [
           -9.766,
           59.2035
         ],
@@ -2018,34 +2001,17 @@
       "status": "ok"
     },
     {
-      "group": "rcp_l2_overhead",
+      "group": "rcp_l1_l2_overhead",
       "item": "ovhd-girder-d",
       "mode": "xy",
       "centroids_ft": {
-        "04-a4": [
+        "03-a3": [
           27.894,
           58.572
         ],
         "09-a9": [
           27.894,
           58.572
-        ]
-      },
-      "max_drift_ft": 0.0,
-      "status": "ok"
-    },
-    {
-      "group": "rcp_l1_overhead",
-      "item": "l1-above-west",
-      "mode": "xy",
-      "centroids_ft": {
-        "03-a3": [
-          -106.7168,
-          -15.15
-        ],
-        "08-a8": [
-          -106.7168,
-          -15.15
         ]
       },
       "max_drift_ft": 0.0,
@@ -2063,57 +2029,6 @@
         "08-a8": [
           -2.0415,
           -21.8
-        ]
-      },
-      "max_drift_ft": 0.0,
-      "status": "ok"
-    },
-    {
-      "group": "rcp_l1_overhead",
-      "item": "ovhd-girder-b",
-      "mode": "xy",
-      "centroids_ft": {
-        "03-a3": [
-          -42.014,
-          39.2055
-        ],
-        "08-a8": [
-          -42.014,
-          39.2055
-        ]
-      },
-      "max_drift_ft": 0.0,
-      "status": "ok"
-    },
-    {
-      "group": "rcp_l1_overhead",
-      "item": "ovhd-girder-c",
-      "mode": "xy",
-      "centroids_ft": {
-        "03-a3": [
-          -9.766,
-          59.2035
-        ],
-        "08-a8": [
-          -9.766,
-          59.2035
-        ]
-      },
-      "max_drift_ft": 0.0,
-      "status": "ok"
-    },
-    {
-      "group": "rcp_l1_overhead",
-      "item": "ovhd-girder-d",
-      "mode": "xy",
-      "centroids_ft": {
-        "03-a3": [
-          27.894,
-          58.572
-        ],
-        "08-a8": [
-          27.894,
-          58.572
         ]
       },
       "max_drift_ft": 0.0,

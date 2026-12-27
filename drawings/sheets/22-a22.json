@@ -25,8 +25,8 @@
       "px_per_ft_y": 6.77,
       "scale_source": "calibrated",
       "origin_px": [
-        339.0,
-        15.0
+        256.0,
+        24.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -211,8 +211,8 @@
       "px_per_ft_y": 6.77,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        195.0,
-        408.0
+        126.0,
+        414.0
       ],
       "rot_deg": 0.0,
       "anchor": {
@@ -276,17 +276,39 @@
   ],
   "primitives": [
     {
-      "id": "a22s1-001-dat-l3",
+      "id": "a22s1-001-foc",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -20.532,
-          -1.329
+          0.0,
+          0.0
         ],
         [
-          11.965,
-          -1.329
+          0.0,
+          -28.065
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "STAIR1_SECT/A22 West Concrete Cheek Wall F.O.C. (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a22s1-002-dat-l3",
+      "detail_id": "STAIR1_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -8.272,
+          0.0
+        ],
+        [
+          24.225,
+          0.0
         ]
       ],
       "closed": false,
@@ -298,17 +320,17 @@
       "label": "L3 +128'-6\""
     },
     {
-      "id": "a22s1-002-dat-l2",
+      "id": "a22s1-003-dat-l2",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -20.532,
-          -15.214
+          -8.272,
+          -13.885
         ],
         [
-          11.965,
-          -15.214
+          24.225,
+          -13.885
         ]
       ],
       "closed": false,
@@ -320,17 +342,17 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "a22s1-003-dat-l1",
+      "id": "a22s1-004-dat-l1",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -20.532,
-          -29.099
+          -8.272,
+          -27.77
         ],
         [
-          11.965,
-          -29.099
+          24.225,
+          -27.77
         ]
       ],
       "closed": false,
@@ -342,25 +364,25 @@
       "label": "L1 +100'-0\""
     },
     {
-      "id": "a22s1-004-wall-w",
+      "id": "a22s1-005-wall-w",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -12.26,
-          -29.394
+          0.0,
+          -28.065
         ],
         [
-          -11.078,
-          -29.394
+          1.182,
+          -28.065
         ],
         [
-          -11.078,
-          -6.352
+          1.182,
+          -5.022
         ],
         [
-          -12.26,
-          -6.352
+          0.0,
+          -5.022
         ]
       ],
       "closed": true,
@@ -372,25 +394,25 @@
       "label": null
     },
     {
-      "id": "a22s1-005-parapet-w",
+      "id": "a22s1-006-parapet-w",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -20.532,
-          -6.352
+          -8.272,
+          -5.022
         ],
         [
-          -19.645,
-          -6.352
+          -7.386,
+          -5.022
         ],
         [
-          -19.645,
-          -1.329
+          -7.386,
+          0.0
         ],
         [
-          -20.532,
-          -1.329
+          -8.272,
+          0.0
         ]
       ],
       "closed": true,
@@ -402,25 +424,25 @@
       "label": null
     },
     {
-      "id": "a22s1-006-slab-top-l",
+      "id": "a22s1-007-slab-top-l",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -20.532,
-          -6.352
+          -8.272,
+          -5.022
         ],
         [
-          -6.352,
-          -6.352
+          5.908,
+          -5.022
         ],
         [
-          -6.352,
-          -5.761
+          5.908,
+          -4.431
         ],
         [
-          -20.532,
-          -5.761
+          -8.272,
+          -4.431
         ]
       ],
       "closed": true,
@@ -432,25 +454,25 @@
       "label": null
     },
     {
-      "id": "a22s1-007-wall-e",
+      "id": "a22s1-008-wall-e",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          8.419,
-          -29.394
+          20.679,
+          -28.065
         ],
         [
-          9.601,
-          -29.394
+          21.861,
+          -28.065
         ],
         [
-          9.601,
-          -1.329
+          21.861,
+          0.0
         ],
         [
-          8.419,
-          -1.329
+          20.679,
+          0.0
         ]
       ],
       "closed": true,
@@ -462,25 +484,25 @@
       "label": null
     },
     {
-      "id": "a22s1-008-land-l3-top",
+      "id": "a22s1-009-land-l3-top",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          3.102,
-          -1.92
+          15.362,
+          -0.591
         ],
         [
-          11.669,
-          -1.92
+          23.929,
+          -0.591
         ],
         [
-          11.669,
-          -1.329
+          23.929,
+          0.0
         ],
         [
-          3.102,
-          -1.329
+          15.362,
+          0.0
         ]
       ],
       "closed": true,
@@ -492,25 +514,25 @@
       "label": null
     },
     {
-      "id": "a22s1-009-land-l2-l",
+      "id": "a22s1-010-land-l2-l",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -15.805,
-          -15.51
+          -3.545,
+          -14.18
         ],
         [
-          -11.078,
-          -15.51
+          1.182,
+          -14.18
         ],
         [
-          -11.078,
-          -14.919
+          1.182,
+          -13.589
         ],
         [
-          -15.805,
-          -14.919
+          -3.545,
+          -13.589
         ]
       ],
       "closed": true,
@@ -522,25 +544,25 @@
       "label": null
     },
     {
-      "id": "a22s1-010-land-l2-r",
+      "id": "a22s1-011-land-l2-r",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          5.17,
-          -15.51
+          17.43,
+          -14.18
         ],
         [
-          11.669,
-          -15.51
+          23.929,
+          -14.18
         ],
         [
-          11.669,
-          -14.919
+          23.929,
+          -13.589
         ],
         [
-          5.17,
-          -14.919
+          17.43,
+          -13.589
         ]
       ],
       "closed": true,
@@ -552,25 +574,25 @@
       "label": null
     },
     {
-      "id": "a22s1-011-land-mid",
+      "id": "a22s1-012-land-mid",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -11.669,
-          -22.895
+          0.591,
+          -21.566
         ],
         [
-          -6.352,
-          -22.895
+          5.908,
+          -21.566
         ],
         [
-          -6.352,
-          -22.304
+          5.908,
+          -20.975
         ],
         [
-          -11.669,
-          -22.304
+          0.591,
+          -20.975
         ]
       ],
       "closed": true,
@@ -582,17 +604,17 @@
       "label": null
     },
     {
-      "id": "a22s1-012-flight-upper",
+      "id": "a22s1-013-flight-upper",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          3.397,
-          -1.625
+          15.657,
+          -0.295
         ],
         [
-          -6.352,
-          -6.352
+          5.908,
+          -5.022
         ]
       ],
       "closed": false,
@@ -604,17 +626,17 @@
       "label": null
     },
     {
-      "id": "a22s1-013-flight-mid",
+      "id": "a22s1-014-flight-mid",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          5.465,
-          -15.214
+          17.725,
+          -13.885
         ],
         [
-          -6.647,
-          -22.6
+          5.613,
+          -21.27
         ]
       ],
       "closed": false,
@@ -626,17 +648,17 @@
       "label": null
     },
     {
-      "id": "a22s1-014-flight-lower",
+      "id": "a22s1-015-flight-lower",
       "detail_id": "STAIR1_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -6.647,
-          -22.6
+          5.613,
+          -21.27
         ],
         [
-          3.397,
-          -29.099
+          15.657,
+          -27.77
         ]
       ],
       "closed": false,
@@ -648,17 +670,39 @@
       "label": null
     },
     {
-      "id": "a22s2-001-dat-l3",
+      "id": "a22s2-001-foc",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -11.965,
-          -0.886
+          0.0,
+          0.295
         ],
         [
-          35.303,
-          -0.886
+          0.0,
+          -28.36
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "STAIR2_SECT/A22 West Concrete Wall F.O.C. (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a22s2-002-dat-l3",
+      "detail_id": "STAIR2_SECT/A22",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -1.773,
+          0.0
+        ],
+        [
+          45.495,
+          0.0
         ]
       ],
       "closed": false,
@@ -670,17 +714,17 @@
       "label": "L3 +128'-6\""
     },
     {
-      "id": "a22s2-002-dat-read",
+      "id": "a22s2-003-dat-read",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -11.965,
-          -5.613
+          -1.773,
+          -4.727
         ],
         [
-          35.303,
-          -5.613
+          45.495,
+          -4.727
         ]
       ],
       "closed": false,
@@ -692,17 +736,17 @@
       "label": "READ +123'-2\""
     },
     {
-      "id": "a22s2-003-dat-l2",
+      "id": "a22s2-004-dat-l2",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -11.965,
-          -15.362
+          -1.773,
+          -14.476
         ],
         [
-          35.303,
-          -15.362
+          45.495,
+          -14.476
         ]
       ],
       "closed": false,
@@ -714,17 +758,17 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "a22s2-004-dat-l1",
+      "id": "a22s2-005-dat-l1",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "datum_line",
       "points_ft": [
         [
-          -11.965,
-          -29.247
+          -1.773,
+          -28.36
         ],
         [
-          35.303,
-          -29.247
+          45.495,
+          -28.36
         ]
       ],
       "closed": false,
@@ -736,25 +780,25 @@
       "label": "L1 +100'-0\""
     },
     {
-      "id": "a22s2-005-wall-w",
+      "id": "a22s2-006-wall-w",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -10.192,
-          -29.247
+          0.0,
+          -28.36
         ],
         [
-          -9.01,
-          -29.247
+          1.182,
+          -28.36
         ],
         [
-          -9.01,
-          -0.591
+          1.182,
+          0.295
         ],
         [
-          -10.192,
-          -0.591
+          0.0,
+          0.295
         ]
       ],
       "closed": true,
@@ -766,25 +810,25 @@
       "label": null
     },
     {
-      "id": "a22s2-006-wall-mid-r",
+      "id": "a22s2-007-wall-mid-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          10.487,
-          -22.747
+          20.679,
+          -21.861
         ],
         [
-          11.669,
-          -22.747
+          21.861,
+          -21.861
         ],
         [
-          11.669,
-          -5.318
+          21.861,
+          -4.431
         ],
         [
-          10.487,
-          -5.318
+          20.679,
+          -4.431
         ]
       ],
       "closed": true,
@@ -796,25 +840,25 @@
       "label": null
     },
     {
-      "id": "a22s2-007-wall-low-r",
+      "id": "a22s2-008-wall-low-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          13.146,
-          -29.247
+          23.338,
+          -28.36
         ],
         [
-          14.032,
-          -29.247
+          24.225,
+          -28.36
         ],
         [
-          14.032,
-          -15.657
+          24.225,
+          -14.771
         ],
         [
-          13.146,
-          -15.657
+          23.338,
+          -14.771
         ]
       ],
       "closed": true,
@@ -826,25 +870,25 @@
       "label": null
     },
     {
-      "id": "a22s2-008-land-l3-l",
+      "id": "a22s2-009-land-l3-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -11.965,
-          -1.182
+          -1.773,
+          -0.295
         ],
         [
-          -3.397,
-          -1.182
+          6.795,
+          -0.295
         ],
         [
-          -3.397,
-          -0.591
+          6.795,
+          0.295
         ],
         [
-          -11.965,
-          -0.591
+          -1.773,
+          0.295
         ]
       ],
       "closed": true,
@@ -856,25 +900,25 @@
       "label": null
     },
     {
-      "id": "a22s2-009-land-mid",
+      "id": "a22s2-010-land-mid",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          6.056,
-          -5.908
+          16.248,
+          -5.022
         ],
         [
-          15.214,
-          -5.908
+          25.406,
+          -5.022
         ],
         [
-          15.214,
-          -5.318
+          25.406,
+          -4.431
         ],
         [
-          6.056,
-          -5.318
+          16.248,
+          -4.431
         ]
       ],
       "closed": true,
@@ -886,25 +930,25 @@
       "label": null
     },
     {
-      "id": "a22s2-010-land-l2-l",
+      "id": "a22s2-011-land-l2-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -11.965,
-          -15.657
+          -1.773,
+          -14.771
         ],
         [
-          -5.465,
-          -15.657
+          4.727,
+          -14.771
         ],
         [
-          -5.465,
-          -15.066
+          4.727,
+          -14.18
         ],
         [
-          -11.965,
-          -15.066
+          -1.773,
+          -14.18
         ]
       ],
       "closed": true,
@@ -916,25 +960,25 @@
       "label": null
     },
     {
-      "id": "a22s2-011-land-l2-r",
+      "id": "a22s2-012-land-l2-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          11.374,
-          -15.657
+          21.566,
+          -14.771
         ],
         [
-          15.214,
-          -15.657
+          25.406,
+          -14.771
         ],
         [
-          15.214,
-          -15.066
+          25.406,
+          -14.18
         ],
         [
-          11.374,
-          -15.066
+          21.566,
+          -14.18
         ]
       ],
       "closed": true,
@@ -946,25 +990,25 @@
       "label": null
     },
     {
-      "id": "a22s2-012-land-low",
+      "id": "a22s2-013-land-low",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          6.056,
-          -23.043
+          16.248,
+          -22.157
         ],
         [
-          13.737,
-          -23.043
+          23.929,
+          -22.157
         ],
         [
-          13.737,
-          -22.452
+          23.929,
+          -21.566
         ],
         [
-          6.056,
-          -22.452
+          16.248,
+          -21.566
         ]
       ],
       "closed": true,
@@ -976,17 +1020,17 @@
       "label": null
     },
     {
-      "id": "a22s2-013-flight-top",
+      "id": "a22s2-014-flight-top",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -3.397,
-          -0.886
+          6.795,
+          0.0
         ],
         [
-          6.352,
-          -5.613
+          16.544,
+          -4.727
         ]
       ],
       "closed": false,
@@ -998,17 +1042,17 @@
       "label": null
     },
     {
-      "id": "a22s2-014-flight-lower",
+      "id": "a22s2-015-flight-lower",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "stair_flight",
       "points_ft": [
         [
-          -5.465,
-          -15.362
+          4.727,
+          -14.476
         ],
         [
-          6.352,
-          -22.747
+          16.544,
+          -21.861
         ]
       ],
       "closed": false,
@@ -1020,25 +1064,25 @@
       "label": null
     },
     {
-      "id": "a22s2-015-secc-wall-l",
+      "id": "a22s2-016-secc-wall-l",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          28.508,
-          -29.247
+          38.7,
+          -28.36
         ],
         [
-          29.69,
-          -29.247
+          39.882,
+          -28.36
         ],
         [
-          29.69,
-          -5.318
+          39.882,
+          -4.431
         ],
         [
-          28.508,
-          -5.318
+          38.7,
+          -4.431
         ]
       ],
       "closed": true,
@@ -1050,25 +1094,25 @@
       "label": null
     },
     {
-      "id": "a22s2-016-secc-wall-r",
+      "id": "a22s2-017-secc-wall-r",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_wall",
       "points_ft": [
         [
-          33.53,
-          -22.747
+          43.722,
+          -21.861
         ],
         [
-          34.712,
-          -22.747
+          44.904,
+          -21.861
         ],
         [
-          34.712,
-          -0.886
+          44.904,
+          0.0
         ],
         [
-          33.53,
-          -0.886
+          43.722,
+          0.0
         ]
       ],
       "closed": true,
@@ -1080,25 +1124,25 @@
       "label": null
     },
     {
-      "id": "a22s2-017-secc-slab-l2",
+      "id": "a22s2-018-secc-slab-l2",
       "detail_id": "STAIR2_SECT/A22",
       "kind": "structural_slab",
       "points_ft": [
         [
-          18.759,
-          -15.657
+          28.951,
+          -14.771
         ],
         [
-          29.099,
-          -15.657
+          39.291,
+          -14.771
         ],
         [
-          29.099,
-          -15.066
+          39.291,
+          -14.18
         ],
         [
-          18.759,
-          -15.066
+          28.951,
+          -14.18
         ]
       ],
       "closed": true,

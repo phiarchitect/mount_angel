@@ -426,18 +426,18 @@ def build_world_frame_specs() -> dict[tuple[str, str], dict[str, Any]]:
             "placement_note": "North Wall Continuous Level 3 & Level 2 Story 1B/A17 @ EL. +128'-6\" (Z=0.0')",
         },
         ("17-a17", "1C/A17"): {
-            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), -21.0],
+            "origin_ft": _radial_pt(bc_mid_ft, -4.69, mid_bc_deg, -21.0),
             "u_axis": _radial_u(mid_bc_deg, inward=False),
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
-            "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0')",
+            "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0', L1 step-back -4.69')",
         },
         ("17-a17", "1D/A17"): {
-            "origin_ft": [round(bc_mid_ft[0], 4), round(bc_mid_ft[1], 4), round(g.Z_L1_FT, 4)],
+            "origin_ft": _radial_pt(bc_mid_ft, -4.69, mid_bc_deg, round(g.Z_L1_FT, 4)),
             "u_axis": _radial_u(mid_bc_deg, inward=False),
             "v_axis": [0.0, 0.0, 1.0],
             "section_cut": {"mode": "radial", "radialDeg": round(mid_bc_deg, 2), "flip": False},
-            "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5')",
+            "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5', L1 step-back -4.69')",
         },
         ("17-a17", "2A/A17"): {
             "origin_ft": [round(g.X_LOUNGE_E, 4), 12.0, 0.0],

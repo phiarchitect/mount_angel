@@ -25,7 +25,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        978.0,
+        985.0,
         85.0
       ],
       "rot_deg": 0.0,
@@ -83,7 +83,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        978.0,
+        985.0,
         207.0
       ],
       "rot_deg": 0.0,
@@ -141,7 +141,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        880.0,
+        892.0,
         618.0
       ],
       "rot_deg": 0.0,
@@ -159,8 +159,8 @@
       "status": "traced",
       "world_frame": {
         "origin_ft": [
-          -39.2066,
-          74.3504,
+          -36.9922,
+          70.2161,
           -21.0
         ],
         "u_axis": [
@@ -178,7 +178,7 @@
           "radialDeg": 118.17,
           "flip": false
         },
-        "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0')"
+        "placement_note": "North Wall L1 Clerestory Window Sill 1C/A17 @ EL. +107'-6\" (Z=-21.0', L1 step-back -4.69')"
       }
     },
     {
@@ -198,7 +198,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        880.0,
+        892.0,
         666.0
       ],
       "rot_deg": 0.0,
@@ -216,8 +216,8 @@
       "status": "traced",
       "world_frame": {
         "origin_ft": [
-          -39.2066,
-          74.3504,
+          -36.9922,
+          70.2161,
           -28.5
         ],
         "u_axis": [
@@ -235,7 +235,7 @@
           "radialDeg": 118.17,
           "flip": false
         },
-        "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5')"
+        "placement_note": "North Wall Level 1 Floor Slab & Grade Wall 1D/A17 @ EL. +100'-0\" (Z=-28.5', L1 step-back -4.69')"
       }
     },
     {
@@ -304,7 +304,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        702.0,
+        698.0,
         278.0
       ],
       "rot_deg": 0.0,
@@ -360,7 +360,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        690.0,
+        698.0,
         616.0
       ],
       "rot_deg": 0.0,
@@ -416,7 +416,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        486.0,
+        490.0,
         256.0
       ],
       "rot_deg": 0.0,
@@ -473,7 +473,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        486.0,
+        490.0,
         624.0
       ],
       "rot_deg": 0.0,
@@ -530,7 +530,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        232.0,
+        253.0,
         258.0
       ],
       "rot_deg": 0.0,
@@ -586,7 +586,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        232.0,
+        253.0,
         321.0
       ],
       "rot_deg": 0.0,
@@ -642,7 +642,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        180.0,
+        174.0,
         452.0
       ],
       "rot_deg": 0.0,
@@ -699,7 +699,7 @@
       "px_per_ft_y": 19.85,
       "scale_source": "calibrated",
       "origin_px": [
-        180.0,
+        174.0,
         665.0
       ],
       "rot_deg": 0.0,
@@ -742,16 +742,38 @@
   ],
   "primitives": [
     {
-      "id": "a17d1a-001-dat-coping",
+      "id": "a17d1a-001-foc",
       "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.32,
+          0.0,
           4.081
         ],
         [
-          2.872,
+          0.0,
+          -4.282
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "1A/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d1a-002-dat-coping",
+      "detail_id": "1A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -9.673,
+          4.081
+        ],
+        [
+          2.519,
           4.081
         ]
       ],
@@ -764,16 +786,16 @@
       "label": "EL. +146'-5 3/8\""
     },
     {
-      "id": "a17d1a-002-dat-24wf",
+      "id": "a17d1a-003-dat-24wf",
       "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           3.526
         ],
         [
-          2.872,
+          2.519,
           3.526
         ]
       ],
@@ -786,16 +808,16 @@
       "label": "EL. +143'-9 3/8\""
     },
     {
-      "id": "a17d1a-003-dat-ceil",
+      "id": "a17d1a-004-dat-ceil",
       "detail_id": "1A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           0.0
         ],
         [
-          2.872,
+          2.519,
           0.0
         ]
       ],
@@ -808,16 +830,16 @@
       "label": "EL. +139'-10\""
     },
     {
-      "id": "a17d1a-004-brk-bot",
+      "id": "a17d1a-005-brk-bot",
       "detail_id": "1A/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -9.673,
+          -10.025,
           -4.383
         ],
         [
-          1.864,
+          1.511,
           -4.383
         ]
       ],
@@ -830,56 +852,56 @@
       "label": null
     },
     {
-      "id": "a17d1a-005-l3-24wf68-ibeam",
+      "id": "a17d1a-006-l3-24wf68-ibeam",
       "detail_id": "1A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
-          -5.642,
+          -5.995,
           1.713
         ],
         [
-          -4.736,
+          -5.088,
           1.713
         ],
         [
-          -4.736,
+          -5.088,
           1.864
         ],
         [
-          -5.113,
+          -5.466,
           1.864
         ],
         [
-          -5.113,
+          -5.466,
           3.426
         ],
         [
-          -4.736,
+          -5.088,
           3.426
         ],
         [
-          -4.736,
+          -5.088,
           3.577
         ],
         [
-          -5.642,
+          -5.995,
           3.577
         ],
         [
-          -5.642,
+          -5.995,
           3.426
         ],
         [
-          -5.264,
+          -5.617,
           3.426
         ],
         [
-          -5.264,
+          -5.617,
           1.864
         ],
         [
-          -5.642,
+          -5.995,
           1.864
         ]
       ],
@@ -892,56 +914,56 @@
       "label": null
     },
     {
-      "id": "a17d1a-006-l3-eave-ibeam",
+      "id": "a17d1a-007-l3-eave-ibeam",
       "detail_id": "1A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
-          -0.605,
+          -0.957,
           3.476
         ],
         [
-          0.302,
+          -0.05,
           3.476
         ],
         [
-          0.302,
+          -0.05,
           3.627
         ],
         [
-          -0.076,
+          -0.428,
           3.627
         ],
         [
-          -0.076,
+          -0.428,
           4.081
         ],
         [
-          0.302,
+          -0.05,
           4.081
         ],
         [
-          0.302,
+          -0.05,
           4.232
         ],
         [
-          -0.605,
+          -0.957,
           4.232
         ],
         [
-          -0.605,
+          -0.957,
           4.081
         ],
         [
-          -0.227,
+          -0.579,
           4.081
         ],
         [
-          -0.227,
+          -0.579,
           3.627
         ],
         [
-          -0.605,
+          -0.957,
           3.627
         ]
       ],
@@ -954,16 +976,16 @@
       "label": null
     },
     {
-      "id": "a17d1a-007-l3-roof-deck",
+      "id": "a17d1a-008-l3-roof-deck",
       "detail_id": "1A/A17",
       "kind": "roof_profile",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           3.678
         ],
         [
-          -0.151,
+          -0.504,
           4.181
         ]
       ],
@@ -976,20 +998,20 @@
       "label": null
     },
     {
-      "id": "a17d1a-008-l3-ceil-soffit",
+      "id": "a17d1a-009-l3-ceil-soffit",
       "detail_id": "1A/A17",
       "kind": "roof_profile",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           -0.353
         ],
         [
-          -6.902,
+          -7.254,
           -0.353
         ],
         [
-          -0.453,
+          -0.806,
           3.476
         ]
       ],
@@ -1002,24 +1024,24 @@
       "label": null
     },
     {
-      "id": "a17d1a-009-l3-clerestory",
+      "id": "a17d1a-010-l3-clerestory",
       "detail_id": "1A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.05,
+          -0.302,
           -2.872
         ],
         [
-          0.554,
+          0.202,
           -2.872
         ],
         [
-          0.554,
+          0.202,
           3.476
         ],
         [
-          0.05,
+          -0.302,
           3.476
         ]
       ],
@@ -1032,24 +1054,24 @@
       "label": null
     },
     {
-      "id": "a17d1a-010-l3-sill-conc",
+      "id": "a17d1a-011-l3-sill-conc",
       "detail_id": "1A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.252,
+          -0.605,
           -4.181
         ],
         [
-          0.353,
+          0.0,
           -4.181
         ],
         [
-          0.353,
+          0.0,
           -2.872
         ],
         [
-          -0.252,
+          -0.605,
           -2.872
         ]
       ],
@@ -1062,24 +1084,24 @@
       "label": null
     },
     {
-      "id": "a17d1a-011-l3-sill-brick",
+      "id": "a17d1a-012-l3-sill-brick",
       "detail_id": "1A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.353,
+          0.0,
           -4.181
         ],
         [
-          0.756,
+          0.403,
           -4.181
         ],
         [
-          0.756,
+          0.403,
           -2.872
         ],
         [
-          0.353,
+          0.0,
           -2.872
         ]
       ],
@@ -1092,16 +1114,38 @@
       "label": null
     },
     {
-      "id": "a17d1b-001-brk-top",
+      "id": "a17d1b-001-foc",
+      "detail_id": "1B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          1.36
+        ],
+        [
+          0.0,
+          -18.287
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "1B/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d1b-002-brk-top",
       "detail_id": "1B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -9.673,
+          -10.025,
           1.461
         ],
         [
-          1.864,
+          1.511,
           1.461
         ]
       ],
@@ -1114,16 +1158,16 @@
       "label": null
     },
     {
-      "id": "a17d1b-002-dat-l3",
+      "id": "a17d1b-003-dat-l3",
       "detail_id": "1B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           0.0
         ],
         [
-          2.872,
+          2.519,
           0.0
         ]
       ],
@@ -1136,16 +1180,16 @@
       "label": "L3 +128'-6\""
     },
     {
-      "id": "a17d1b-003-dat-l2",
+      "id": "a17d1b-004-dat-l2",
       "detail_id": "1B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           -14.055
         ],
         [
-          2.872,
+          2.519,
           -14.055
         ]
       ],
@@ -1158,16 +1202,16 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "a17d1b-004-brk-bot",
+      "id": "a17d1b-005-brk-bot",
       "detail_id": "1B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -9.673,
+          -10.025,
           -18.388
         ],
         [
-          -3.426,
+          -3.778,
           -18.388
         ]
       ],
@@ -1180,24 +1224,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-005-l3-spandrel-conc",
+      "id": "a17d1b-006-l3-spandrel-conc",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.252,
+          -0.605,
           -3.375
         ],
         [
-          0.353,
+          0.0,
           -3.375
         ],
         [
-          0.353,
+          0.0,
           1.36
         ],
         [
-          -0.252,
+          -0.605,
           1.36
         ]
       ],
@@ -1210,24 +1254,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-006-l3-spandrel-brick",
+      "id": "a17d1b-007-l3-spandrel-brick",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.353,
+          0.0,
           -3.375
         ],
         [
-          0.756,
+          0.403,
           -3.375
         ],
         [
-          0.756,
+          0.403,
           1.36
         ],
         [
-          0.353,
+          0.0,
           1.36
         ]
       ],
@@ -1240,24 +1284,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-007-l3-slab",
+      "id": "a17d1b-008-l3-slab",
       "detail_id": "1B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           -0.504
         ],
         [
-          0.353,
+          0.0,
           -0.504
         ],
         [
-          0.353,
+          0.0,
           0.101
         ],
         [
-          -9.32,
+          -9.673,
           0.101
         ]
       ],
@@ -1270,24 +1314,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-008-l3-beam-drop",
+      "id": "a17d1b-009-l3-beam-drop",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.491,
+          -5.844,
           -3.073
         ],
         [
-          -4.484,
+          -4.836,
           -3.073
         ],
         [
-          -4.484,
+          -4.836,
           -0.504
         ],
         [
-          -5.491,
+          -5.844,
           -0.504
         ]
       ],
@@ -1300,24 +1344,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-009-l2-glazing",
+      "id": "a17d1b-010-l2-glazing",
       "detail_id": "1B/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.05,
+          -0.302,
           -10.932
         ],
         [
-          0.554,
+          0.202,
           -10.932
         ],
         [
-          0.554,
+          0.202,
           -3.375
         ],
         [
-          0.05,
+          -0.302,
           -3.375
         ]
       ],
@@ -1330,24 +1374,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-010-l2-sill-conc",
+      "id": "a17d1b-011-l2-sill-conc",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.252,
+          -0.605,
           -17.683
         ],
         [
-          0.353,
+          0.0,
           -17.683
         ],
         [
-          0.353,
+          0.0,
           -10.932
         ],
         [
-          -0.252,
+          -0.605,
           -10.932
         ]
       ],
@@ -1360,24 +1404,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-011-l2-sill-brick",
+      "id": "a17d1b-012-l2-sill-brick",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.353,
+          0.0,
           -17.683
         ],
         [
-          0.756,
+          0.403,
           -17.683
         ],
         [
-          0.756,
+          0.403,
           -10.932
         ],
         [
-          0.353,
+          0.0,
           -10.932
         ]
       ],
@@ -1390,24 +1434,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-012-l2-slab",
+      "id": "a17d1b-013-l2-slab",
       "detail_id": "1B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -9.32,
+          -9.673,
           -14.559
         ],
         [
-          -0.05,
+          -0.403,
           -14.559
         ],
         [
-          -0.05,
+          -0.403,
           -13.955
         ],
         [
-          -9.32,
+          -9.673,
           -13.955
         ]
       ],
@@ -1420,24 +1464,24 @@
       "label": null
     },
     {
-      "id": "a17d1b-013-l2-beam-drop",
+      "id": "a17d1b-014-l2-beam-drop",
       "detail_id": "1B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.29,
+          -5.642,
           -18.438
         ],
         [
-          -4.282,
+          -4.635,
           -18.438
         ],
         [
-          -4.282,
+          -4.635,
           -14.559
         ],
         [
-          -5.29,
+          -5.642,
           -14.559
         ]
       ],
@@ -1450,16 +1494,38 @@
       "label": null
     },
     {
-      "id": "a17d1c-001-brk-top",
+      "id": "a17d1c-001-foc",
+      "detail_id": "1C/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          1.008
+        ],
+        [
+          0.0,
+          -0.705
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "1C/A17 Vertical L1 Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C. L1"
+    },
+    {
+      "id": "a17d1c-002-brk-top",
       "detail_id": "1C/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -4.736,
+          -5.34,
           1.108
         ],
         [
-          1.31,
+          0.705,
           1.108
         ]
       ],
@@ -1472,16 +1538,16 @@
       "label": null
     },
     {
-      "id": "a17d1c-002-dat-sill",
+      "id": "a17d1c-003-dat-sill",
       "detail_id": "1C/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.736,
+          -5.34,
           0.0
         ],
         [
-          1.31,
+          0.705,
           0.0
         ]
       ],
@@ -1494,16 +1560,16 @@
       "label": "L1 SILL +107'-6\""
     },
     {
-      "id": "a17d1c-003-brk-bot",
+      "id": "a17d1c-004-brk-bot",
       "detail_id": "1C/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -4.736,
+          -5.34,
           -0.705
         ],
         [
-          1.31,
+          0.705,
           -0.705
         ]
       ],
@@ -1516,24 +1582,24 @@
       "label": null
     },
     {
-      "id": "a17d1c-004-l1-sill-glass",
+      "id": "a17d1c-005-l1-sill-glass",
       "detail_id": "1C/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.0,
+          -0.605,
           0.0
         ],
         [
-          0.403,
+          -0.202,
           0.0
         ],
         [
-          0.403,
+          -0.202,
           1.008
         ],
         [
-          0.0,
+          -0.605,
           1.008
         ]
       ],
@@ -1546,24 +1612,24 @@
       "label": null
     },
     {
-      "id": "a17d1c-005-l1-pier-mid",
+      "id": "a17d1c-006-l1-pier-mid",
       "detail_id": "1C/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.504,
+          -1.108,
           -0.705
         ],
         [
-          0.605,
+          0.0,
           -0.705
         ],
         [
-          0.605,
+          0.0,
           0.0
         ],
         [
-          -0.504,
+          -1.108,
           0.0
         ]
       ],
@@ -1576,16 +1642,38 @@
       "label": null
     },
     {
-      "id": "a17d1d-001-brk-top",
+      "id": "a17d1d-001-foc",
+      "detail_id": "1D/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          1.31
+        ],
+        [
+          0.0,
+          -1.511
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "1D/A17 Vertical L1 Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C. L1"
+    },
+    {
+      "id": "a17d1d-002-brk-top",
       "detail_id": "1D/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -4.736,
+          -5.34,
           1.411
         ],
         [
-          6.297,
+          5.693,
           1.411
         ]
       ],
@@ -1598,16 +1686,16 @@
       "label": null
     },
     {
-      "id": "a17d1d-002-dat-l1",
+      "id": "a17d1d-003-dat-l1",
       "detail_id": "1D/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.383,
+          -4.987,
           0.0
         ],
         [
-          7.809,
+          7.204,
           0.0
         ]
       ],
@@ -1620,24 +1708,24 @@
       "label": "L1 +100'-0\""
     },
     {
-      "id": "a17d1d-003-l1-pier-bot",
+      "id": "a17d1d-004-l1-pier-bot",
       "detail_id": "1D/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.504,
+          -1.108,
           -1.511
         ],
         [
-          0.705,
+          0.101,
           -1.511
         ],
         [
-          0.705,
+          0.101,
           1.31
         ],
         [
-          -0.504,
+          -1.108,
           1.31
         ]
       ],
@@ -1650,24 +1738,24 @@
       "label": null
     },
     {
-      "id": "a17d1d-004-l1-slab",
+      "id": "a17d1d-005-l1-slab",
       "detail_id": "1D/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -4.282,
+          -4.887,
           -0.605
         ],
         [
-          -0.302,
+          -0.907,
           -0.605
         ],
         [
-          -0.302,
+          -0.907,
           0.0
         ],
         [
-          -4.282,
+          -4.887,
           0.0
         ]
       ],
@@ -1680,16 +1768,38 @@
       "label": null
     },
     {
-      "id": "a17d2a-001-dat-roof",
+      "id": "a17d2a-001-foc",
       "detail_id": "2A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.247,
+          0.0,
+          13.804
+        ],
+        [
+          0.0,
+          -16.121
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "2A/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d2a-002-dat-roof",
+      "detail_id": "2A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.045,
           13.098
         ],
         [
-          2.317,
+          2.519,
           13.098
         ]
       ],
@@ -1702,16 +1812,16 @@
       "label": "EL. +141'-10\""
     },
     {
-      "id": "a17d2a-002-dat-ceil",
+      "id": "a17d2a-003-dat-ceil",
       "detail_id": "2A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.247,
+          -6.045,
           9.219
         ],
         [
-          2.317,
+          2.519,
           9.219
         ]
       ],
@@ -1724,16 +1834,16 @@
       "label": "EL. +137'-8\""
     },
     {
-      "id": "a17d2a-003-dat-l3",
+      "id": "a17d2a-004-dat-l3",
       "detail_id": "2A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.247,
+          -6.045,
           0.0
         ],
         [
-          2.317,
+          2.519,
           0.0
         ]
       ],
@@ -1746,16 +1856,16 @@
       "label": "L3 +128'-6\""
     },
     {
-      "id": "a17d2a-004-dat-l2",
+      "id": "a17d2a-005-dat-l2",
       "detail_id": "2A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.247,
+          -6.045,
           -14.005
         ],
         [
-          2.317,
+          2.519,
           -14.005
         ]
       ],
@@ -1768,16 +1878,16 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "a17d2a-005-brk-bot",
+      "id": "a17d2a-006-brk-bot",
       "detail_id": "2A/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -6.146,
+          -5.945,
           -16.171
         ],
         [
-          0.655,
+          0.856,
           -16.171
         ]
       ],
@@ -1790,24 +1900,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-006-parapet",
+      "id": "a17d2a-007-parapet",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.209,
+          -1.008,
           9.471
         ],
         [
-          -0.302,
+          -0.101,
           9.471
         ],
         [
-          -0.302,
+          -0.101,
           13.904
         ],
         [
-          -1.209,
+          -1.008,
           13.904
         ]
       ],
@@ -1820,24 +1930,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-007-roof-slab",
+      "id": "a17d2a-008-roof-slab",
       "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.945,
+          -5.743,
           13.098
         ],
         [
-          -1.209,
+          -1.008,
           13.098
         ],
         [
-          -1.209,
+          -1.008,
           13.501
         ],
         [
-          -5.945,
+          -5.743,
           13.501
         ]
       ],
@@ -1850,24 +1960,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-008-roof-ceil",
+      "id": "a17d2a-009-roof-ceil",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.945,
+          -5.743,
           8.967
         ],
         [
-          -1.209,
+          -1.008,
           8.967
         ],
         [
-          -1.209,
+          -1.008,
           9.27
         ],
         [
-          -5.945,
+          -5.743,
           9.27
         ]
       ],
@@ -1880,24 +1990,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-009-win-l3",
+      "id": "a17d2a-010-win-l3",
       "detail_id": "2A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.806,
+          -0.605,
           1.914
         ],
         [
-          -0.302,
+          -0.101,
           1.914
         ],
         [
-          -0.302,
+          -0.101,
           9.471
         ],
         [
-          -0.806,
+          -0.605,
           9.471
         ]
       ],
@@ -1910,24 +2020,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-010-l3-spandrel",
+      "id": "a17d2a-011-l3-spandrel",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.108,
+          -0.907,
           -5.139
         ],
         [
-          -0.302,
+          -0.101,
           -5.139
         ],
         [
-          -0.302,
+          -0.101,
           1.914
         ],
         [
-          -1.108,
+          -0.907,
           1.914
         ]
       ],
@@ -1940,24 +2050,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-011-l3-slab",
+      "id": "a17d2a-012-l3-slab",
       "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.945,
+          -5.743,
           -0.504
         ],
         [
-          -1.008,
+          -0.806,
           -0.504
         ],
         [
-          -1.008,
+          -0.806,
           0.0
         ],
         [
-          -5.945,
+          -5.743,
           0.0
         ]
       ],
@@ -1970,24 +2080,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-012-l3-drop-beam",
+      "id": "a17d2a-013-l3-drop-beam",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.239,
+          -5.038,
           -2.317
         ],
         [
-          -4.232,
+          -4.03,
           -2.317
         ],
         [
-          -4.232,
+          -4.03,
           -0.504
         ],
         [
-          -5.239,
+          -5.038,
           -0.504
         ]
       ],
@@ -2000,24 +2110,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-013-win-l2",
+      "id": "a17d2a-014-win-l2",
       "detail_id": "2A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.806,
+          -0.605,
           -10.378
         ],
         [
-          -0.302,
+          -0.101,
           -10.378
         ],
         [
-          -0.302,
+          -0.101,
           -5.139
         ],
         [
-          -0.806,
+          -0.605,
           -5.139
         ]
       ],
@@ -2030,24 +2140,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-014-l2-wall",
+      "id": "a17d2a-015-l2-wall",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.108,
+          -0.907,
           -16.121
         ],
         [
-          -0.202,
+          0.0,
           -16.121
         ],
         [
-          -0.202,
+          0.0,
           -10.378
         ],
         [
-          -1.108,
+          -0.907,
           -10.378
         ]
       ],
@@ -2060,20 +2170,20 @@
       "label": null
     },
     {
-      "id": "a17d2a-015-l2-haunch",
+      "id": "a17d2a-016-l2-haunch",
       "detail_id": "2A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -2.317,
+          -2.116,
           -14.71
         ],
         [
-          -1.108,
+          -0.907,
           -14.71
         ],
         [
-          -1.108,
+          -0.907,
           -15.919
         ]
       ],
@@ -2086,24 +2196,24 @@
       "label": null
     },
     {
-      "id": "a17d2a-016-l2-slab",
+      "id": "a17d2a-017-l2-slab",
       "detail_id": "2A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.945,
+          -5.743,
           -14.71
         ],
         [
-          -1.108,
+          -0.907,
           -14.71
         ],
         [
-          -1.108,
+          -0.907,
           -14.106
         ],
         [
-          -5.945,
+          -5.743,
           -14.106
         ]
       ],
@@ -2116,16 +2226,38 @@
       "label": null
     },
     {
-      "id": "a17d2b-001-brk-top",
+      "id": "a17d2b-001-foc",
+      "detail_id": "2B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          0.504
+        ],
+        [
+          0.0,
+          -1.511
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "2B/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d2b-002-brk-top",
       "detail_id": "2B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -5.542,
+          -5.945,
           0.554
         ],
         [
-          1.259,
+          0.856,
           0.554
         ]
       ],
@@ -2138,16 +2270,16 @@
       "label": null
     },
     {
-      "id": "a17d2b-002-dat-ftg",
+      "id": "a17d2b-003-dat-ftg",
       "detail_id": "2B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -5.542,
+          -5.945,
           0.0
         ],
         [
-          2.922,
+          2.519,
           0.0
         ]
       ],
@@ -2160,24 +2292,24 @@
       "label": "T.O. FTG"
     },
     {
-      "id": "a17d2b-003-stem-bot",
+      "id": "a17d2b-004-stem-bot",
       "detail_id": "2B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.302,
+          -0.705,
           0.0
         ],
         [
-          0.605,
+          0.202,
           0.0
         ],
         [
-          0.605,
+          0.202,
           0.504
         ],
         [
-          -0.302,
+          -0.705,
           0.504
         ]
       ],
@@ -2190,24 +2322,24 @@
       "label": null
     },
     {
-      "id": "a17d2b-004-footing",
+      "id": "a17d2b-005-footing",
       "detail_id": "2B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.31,
+          -1.713,
           -1.209
         ],
         [
-          1.814,
+          1.411,
           -1.209
         ],
         [
-          1.814,
+          1.411,
           0.0
         ],
         [
-          -1.31,
+          -1.713,
           0.0
         ]
       ],
@@ -2220,16 +2352,38 @@
       "label": null
     },
     {
-      "id": "a17d3a-001-dat-roof",
+      "id": "a17d3a-001-foc",
       "detail_id": "3A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.348,
+          0.0,
+          12.695
+        ],
+        [
+          0.0,
+          -17.733
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "3A/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d3a-002-dat-roof",
+      "detail_id": "3A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -6.549,
           11.99
         ],
         [
-          2.72,
+          2.519,
           11.99
         ]
       ],
@@ -2242,16 +2396,16 @@
       "label": "EL. +141'-10\""
     },
     {
-      "id": "a17d3a-002-dat-lobby",
+      "id": "a17d3a-003-dat-lobby",
       "detail_id": "3A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.348,
+          -6.549,
           0.0
         ],
         [
-          2.72,
+          2.519,
           0.0
         ]
       ],
@@ -2264,16 +2418,16 @@
       "label": "LOBBY +129'-10\""
     },
     {
-      "id": "a17d3a-003-dat-l2",
+      "id": "a17d3a-004-dat-l2",
       "detail_id": "3A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -6.348,
+          -6.549,
           -15.315
         ],
         [
-          2.72,
+          2.519,
           -15.315
         ]
       ],
@@ -2286,16 +2440,16 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "a17d3a-004-brk-bot",
+      "id": "a17d3a-005-brk-bot",
       "detail_id": "3A/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -5.945,
+          -6.146,
           -17.783
         ],
         [
-          0.453,
+          0.252,
           -17.783
         ]
       ],
@@ -2308,24 +2462,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-005-parapet",
+      "id": "a17d3a-006-parapet",
       "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.504,
+          -0.705,
           8.866
         ],
         [
-          0.202,
+          0.0,
           8.866
         ],
         [
-          0.202,
+          0.0,
           12.695
         ],
         [
-          -0.504,
+          -0.705,
           12.695
         ]
       ],
@@ -2338,24 +2492,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-006-roof-slab",
+      "id": "a17d3a-007-roof-slab",
       "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.239,
+          -5.441,
           12.091
         ],
         [
-          -0.504,
+          -0.705,
           12.091
         ],
         [
-          -0.504,
+          -0.705,
           12.494
         ],
         [
-          -5.239,
+          -5.441,
           12.494
         ]
       ],
@@ -2368,24 +2522,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-007-roof-soffit",
+      "id": "a17d3a-008-roof-soffit",
       "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -5.239,
+          -5.441,
           8.967
         ],
         [
-          -0.504,
+          -0.705,
           8.967
         ],
         [
-          -0.504,
+          -0.705,
           9.37
         ],
         [
-          -5.239,
+          -5.441,
           9.37
         ]
       ],
@@ -2398,24 +2552,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-008-win-l3",
+      "id": "a17d3a-009-win-l3",
       "detail_id": "3A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.101,
+          -0.302,
           3.023
         ],
         [
-          0.302,
+          0.101,
           3.023
         ],
         [
-          0.302,
+          0.101,
           8.866
         ],
         [
-          -0.101,
+          -0.302,
           8.866
         ]
       ],
@@ -2428,24 +2582,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-009-l3-spandrel",
+      "id": "a17d3a-010-l3-spandrel",
       "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.504,
+          -0.705,
           -5.743
         ],
         [
-          0.202,
+          0.0,
           -5.743
         ],
         [
-          0.202,
+          0.0,
           3.023
         ],
         [
-          -0.504,
+          -0.705,
           3.023
         ]
       ],
@@ -2458,24 +2612,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-010-l3-slab",
+      "id": "a17d3a-011-l3-slab",
       "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.239,
+          -5.441,
           -0.504
         ],
         [
-          -0.504,
+          -0.705,
           -0.504
         ],
         [
-          -0.504,
+          -0.705,
           0.0
         ],
         [
-          -5.239,
+          -5.441,
           0.0
         ]
       ],
@@ -2488,24 +2642,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-011-win-l2",
+      "id": "a17d3a-012-win-l2",
       "detail_id": "3A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.202,
+          -0.403,
           -9.27
         ],
         [
-          0.202,
+          0.0,
           -9.27
         ],
         [
-          0.202,
+          0.0,
           -5.743
         ],
         [
-          -0.202,
+          -0.403,
           -5.743
         ]
       ],
@@ -2518,24 +2672,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-012-l2-wall",
+      "id": "a17d3a-013-l2-wall",
       "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.504,
+          -0.705,
           -17.733
         ],
         [
-          0.202,
+          0.0,
           -17.733
         ],
         [
-          0.202,
+          0.0,
           -9.27
         ],
         [
-          -0.504,
+          -0.705,
           -9.27
         ]
       ],
@@ -2548,20 +2702,20 @@
       "label": null
     },
     {
-      "id": "a17d3a-013-l2-haunch",
+      "id": "a17d3a-014-l2-haunch",
       "detail_id": "3A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.612,
+          -1.814,
           -16.121
         ],
         [
-          -0.504,
+          -0.705,
           -16.121
         ],
         [
-          -0.504,
+          -0.705,
           -17.33
         ]
       ],
@@ -2574,24 +2728,24 @@
       "label": null
     },
     {
-      "id": "a17d3a-014-l2-slab",
+      "id": "a17d3a-015-l2-slab",
       "detail_id": "3A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -5.239,
+          -5.441,
           -16.121
         ],
         [
-          -0.504,
+          -0.705,
           -16.121
         ],
         [
-          -0.504,
+          -0.705,
           -15.516
         ],
         [
-          -5.239,
+          -5.441,
           -15.516
         ]
       ],
@@ -2604,16 +2758,38 @@
       "label": null
     },
     {
-      "id": "a17d3b-001-brk-top",
+      "id": "a17d3b-001-foc",
+      "detail_id": "3B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          0.403
+        ],
+        [
+          0.0,
+          -1.31
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "3B/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d3b-002-brk-top",
       "detail_id": "3B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -5.945,
+          -6.146,
           0.453
         ],
         [
-          0.453,
+          0.252,
           0.453
         ]
       ],
@@ -2626,16 +2802,16 @@
       "label": null
     },
     {
-      "id": "a17d3b-002-dat-ftg",
+      "id": "a17d3b-003-dat-ftg",
       "detail_id": "3B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -5.945,
+          -6.146,
           0.0
         ],
         [
-          2.72,
+          2.519,
           0.0
         ]
       ],
@@ -2648,24 +2824,24 @@
       "label": "T.O. FTG"
     },
     {
-      "id": "a17d3b-003-l2-pier",
+      "id": "a17d3b-004-l2-pier",
       "detail_id": "3B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.403,
+          -0.605,
           -0.101
         ],
         [
-          0.504,
+          0.302,
           -0.101
         ],
         [
-          0.504,
+          0.302,
           0.403
         ],
         [
-          -0.403,
+          -0.605,
           0.403
         ]
       ],
@@ -2678,24 +2854,24 @@
       "label": null
     },
     {
-      "id": "a17d3b-004-footing",
+      "id": "a17d3b-005-footing",
       "detail_id": "3B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.411,
+          -1.612,
           -1.31
         ],
         [
-          1.713,
+          1.511,
           -1.31
         ],
         [
-          1.713,
+          1.511,
           -0.101
         ],
         [
-          -1.411,
+          -1.612,
           -0.101
         ]
       ],
@@ -2708,16 +2884,38 @@
       "label": null
     },
     {
-      "id": "a17d4a-001-dat-roof",
+      "id": "a17d4a-001-foc",
       "detail_id": "4A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.131,
+          0.0,
+          12.796
+        ],
+        [
+          0.0,
+          -1.864
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "4A/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d4a-002-dat-roof",
+      "detail_id": "4A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -5.189,
           11.889
         ],
         [
-          3.929,
+          2.872,
           11.889
         ]
       ],
@@ -2730,16 +2928,16 @@
       "label": "EL. +141'-10\""
     },
     {
-      "id": "a17d4a-002-dat-ceil",
+      "id": "a17d4a-003-dat-ceil",
       "detail_id": "4A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.131,
+          -5.189,
           9.219
         ],
         [
-          3.929,
+          2.872,
           9.219
         ]
       ],
@@ -2752,16 +2950,16 @@
       "label": "CEIL +139'-1\""
     },
     {
-      "id": "a17d4a-003-dat-lobby",
+      "id": "a17d4a-004-dat-lobby",
       "detail_id": "4A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.131,
+          -5.189,
           0.0
         ],
         [
-          3.929,
+          2.872,
           0.0
         ]
       ],
@@ -2774,16 +2972,16 @@
       "label": "LOBBY +129'-10\""
     },
     {
-      "id": "a17d4a-004-brk-bot",
+      "id": "a17d4a-005-brk-bot",
       "detail_id": "4A/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -2.872,
+          -3.929,
           -1.914
         ],
         [
-          2.418,
+          1.36,
           -1.914
         ]
       ],
@@ -2796,24 +2994,24 @@
       "label": null
     },
     {
-      "id": "a17d4a-005-parapet",
+      "id": "a17d4a-006-parapet",
       "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.252,
+          -0.806,
           8.816
         ],
         [
-          1.058,
+          0.0,
           8.816
         ],
         [
-          1.058,
+          0.0,
           12.846
         ],
         [
-          0.252,
+          -0.806,
           12.846
         ]
       ],
@@ -2826,24 +3024,24 @@
       "label": null
     },
     {
-      "id": "a17d4a-006-roof-slab",
+      "id": "a17d4a-007-roof-slab",
       "detail_id": "4A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -2.469,
+          -3.526,
           12.242
         ],
         [
-          0.252,
+          -0.806,
           12.242
         ],
         [
-          0.252,
+          -0.806,
           12.645
         ],
         [
-          -2.469,
+          -3.526,
           12.645
         ]
       ],
@@ -2856,24 +3054,24 @@
       "label": null
     },
     {
-      "id": "a17d4a-007-win-office",
+      "id": "a17d4a-008-win-office",
       "detail_id": "4A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          0.554,
+          -0.504,
           3.073
         ],
         [
-          1.058,
+          0.0,
           3.073
         ],
         [
-          1.058,
+          0.0,
           8.816
         ],
         [
-          0.554,
+          -0.504,
           8.816
         ]
       ],
@@ -2886,24 +3084,24 @@
       "label": null
     },
     {
-      "id": "a17d4a-008-sill-wall",
+      "id": "a17d4a-009-sill-wall",
       "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.252,
+          -0.806,
           -0.151
         ],
         [
-          1.058,
+          0.0,
           -0.151
         ],
         [
-          1.058,
+          0.0,
           3.073
         ],
         [
-          0.252,
+          -0.806,
           3.073
         ]
       ],
@@ -2916,24 +3114,24 @@
       "label": null
     },
     {
-      "id": "a17d4a-009-slab-lobby",
+      "id": "a17d4a-010-slab-lobby",
       "detail_id": "4A/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -2.469,
+          -3.526,
           -0.756
         ],
         [
-          0.453,
+          -0.605,
           -0.756
         ],
         [
-          0.453,
+          -0.605,
           -0.151
         ],
         [
-          -2.469,
+          -3.526,
           -0.151
         ]
       ],
@@ -2946,20 +3144,20 @@
       "label": null
     },
     {
-      "id": "a17d4a-010-slab-haunch",
+      "id": "a17d4a-011-slab-haunch",
       "detail_id": "4A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.856,
+          -1.914,
           -0.756
         ],
         [
-          0.453,
+          -0.605,
           -0.756
         ],
         [
-          0.453,
+          -0.605,
           -1.864
         ]
       ],
@@ -2972,16 +3170,38 @@
       "label": null
     },
     {
-      "id": "a17d4b-001-brk-top",
+      "id": "a17d4b-001-foc",
+      "detail_id": "4B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          0.856
+        ],
+        [
+          0.0,
+          -1.31
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "4B/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d4b-002-brk-top",
       "detail_id": "4B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -2.872,
+          -3.929,
           0.957
         ],
         [
-          2.418,
+          1.36,
           0.957
         ]
       ],
@@ -2994,16 +3214,16 @@
       "label": null
     },
     {
-      "id": "a17d4b-002-dat-ftg",
+      "id": "a17d4b-003-dat-ftg",
       "detail_id": "4B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -2.872,
+          -3.929,
           0.0
         ],
         [
-          3.929,
+          2.872,
           0.0
         ]
       ],
@@ -3016,24 +3236,24 @@
       "label": "T.O. FTG"
     },
     {
-      "id": "a17d4b-003-stem-bot",
+      "id": "a17d4b-004-stem-bot",
       "detail_id": "4B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.151,
+          -0.907,
           0.0
         ],
         [
-          1.058,
+          0.0,
           0.0
         ],
         [
-          1.058,
+          0.0,
           0.856
         ],
         [
-          0.151,
+          -0.907,
           0.856
         ]
       ],
@@ -3046,24 +3266,24 @@
       "label": null
     },
     {
-      "id": "a17d4b-004-footing",
+      "id": "a17d4b-005-footing",
       "detail_id": "4B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.605,
+          -1.662,
           -1.31
         ],
         [
-          1.713,
+          0.655,
           -1.31
         ],
         [
-          1.713,
+          0.655,
           0.0
         ],
         [
-          -0.605,
+          -1.662,
           0.0
         ]
       ],
@@ -3076,16 +3296,38 @@
       "label": null
     },
     {
-      "id": "a17d5a-001-dat-coping",
+      "id": "a17d5a-001-foc",
       "detail_id": "5A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -3.275,
+          0.0,
           1.914
         ],
         [
-          6.297,
+          0.0,
+          -7.96
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "5A/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d5a-002-dat-coping",
+      "detail_id": "5A/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -2.972,
+          1.914
+        ],
+        [
+          6.599,
           1.914
         ]
       ],
@@ -3098,16 +3340,16 @@
       "label": "COPING +147'-9\""
     },
     {
-      "id": "a17d5a-002-dat-deck",
+      "id": "a17d5a-003-dat-deck",
       "detail_id": "5A/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -3.275,
+          -2.972,
           0.0
         ],
         [
-          6.297,
+          6.599,
           0.0
         ]
       ],
@@ -3120,16 +3362,16 @@
       "label": "DECK +145'-10\""
     },
     {
-      "id": "a17d5a-003-brk-bot",
+      "id": "a17d5a-004-brk-bot",
       "detail_id": "5A/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -1.008,
+          -0.705,
           -8.01
         ],
         [
-          6.045,
+          6.348,
           -8.01
         ]
       ],
@@ -3142,24 +3384,24 @@
       "label": null
     },
     {
-      "id": "a17d5a-004-aud-parapet",
+      "id": "a17d5a-005-aud-parapet",
       "detail_id": "5A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.403,
+          -0.101,
           0.504
         ],
         [
-          0.302,
+          0.605,
           0.504
         ],
         [
-          0.302,
+          0.605,
           1.612
         ],
         [
-          -0.403,
+          -0.101,
           1.612
         ]
       ],
@@ -3172,24 +3414,24 @@
       "label": null
     },
     {
-      "id": "a17d5a-005-aud-roof",
+      "id": "a17d5a-006-aud-roof",
       "detail_id": "5A/A17",
       "kind": "structural_member",
       "points_ft": [
         [
-          0.0,
+          0.302,
           -0.504
         ],
         [
-          5.743,
+          6.045,
           -0.504
         ],
         [
-          5.743,
+          6.045,
           0.101
         ],
         [
-          0.0,
+          0.302,
           0.101
         ]
       ],
@@ -3202,20 +3444,20 @@
       "label": null
     },
     {
-      "id": "a17d5a-006-aud-soffit",
+      "id": "a17d5a-007-aud-soffit",
       "detail_id": "5A/A17",
       "kind": "millwork_outline",
       "points_ft": [
         [
-          0.605,
+          0.907,
           -0.705
         ],
         [
-          4.736,
+          5.038,
           -3.325
         ],
         [
-          5.945,
+          6.247,
           -3.325
         ]
       ],
@@ -3228,24 +3470,24 @@
       "label": null
     },
     {
-      "id": "a17d5a-007-aud-win",
+      "id": "a17d5a-008-aud-win",
       "detail_id": "5A/A17",
       "kind": "curtain_glazing",
       "points_ft": [
         [
-          -0.403,
+          -0.101,
           -5.945
         ],
         [
-          0.0,
+          0.302,
           -5.945
         ],
         [
-          0.0,
+          0.302,
           -0.504
         ],
         [
-          -0.403,
+          -0.101,
           -0.504
         ]
       ],
@@ -3258,24 +3500,24 @@
       "label": null
     },
     {
-      "id": "a17d5a-008-aud-sill-wall",
+      "id": "a17d5a-009-aud-sill-wall",
       "detail_id": "5A/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.302,
+          0.0,
           -7.96
         ],
         [
-          0.403,
+          0.705,
           -7.96
         ],
         [
-          0.403,
+          0.705,
           -5.945
         ],
         [
-          -0.302,
+          0.0,
           -5.945
         ]
       ],
@@ -3288,16 +3530,38 @@
       "label": null
     },
     {
-      "id": "a17d5b-001-brk-top",
+      "id": "a17d5b-001-foc",
+      "detail_id": "5B/A17",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          0.0,
+          2.317
+        ],
+        [
+          0.0,
+          -1.562
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "5B/A17 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "a17d5b-002-brk-top",
       "detail_id": "5B/A17",
       "kind": "break_line",
       "points_ft": [
         [
-          -1.008,
+          -0.705,
           2.418
         ],
         [
-          6.045,
+          6.348,
           2.418
         ]
       ],
@@ -3310,16 +3574,16 @@
       "label": null
     },
     {
-      "id": "a17d5b-002-dat-lobby",
+      "id": "a17d5b-003-dat-lobby",
       "detail_id": "5B/A17",
       "kind": "datum_line",
       "points_ft": [
         [
-          -3.275,
+          -2.972,
           0.0
         ],
         [
-          5.844,
+          6.146,
           0.0
         ]
       ],
@@ -3332,24 +3596,24 @@
       "label": "LOBBY +129'-10\""
     },
     {
-      "id": "a17d5b-003-aud-base-low",
+      "id": "a17d5b-004-aud-base-low",
       "detail_id": "5B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.302,
+          0.0,
           -1.562
         ],
         [
-          0.403,
+          0.705,
           -1.562
         ],
         [
-          0.403,
+          0.705,
           2.317
         ],
         [
-          -0.302,
+          0.0,
           2.317
         ]
       ],
@@ -3362,24 +3626,24 @@
       "label": null
     },
     {
-      "id": "a17d5b-004-aud-slab",
+      "id": "a17d5b-005-aud-slab",
       "detail_id": "5B/A17",
       "kind": "structural_slab",
       "points_ft": [
         [
-          0.403,
+          0.705,
           -0.605
         ],
         [
-          5.844,
+          6.146,
           -0.605
         ],
         [
-          5.844,
+          6.146,
           0.0
         ],
         [
-          0.403,
+          0.705,
           0.0
         ]
       ],
@@ -3392,20 +3656,20 @@
       "label": null
     },
     {
-      "id": "a17d5b-005-aud-haunch",
+      "id": "a17d5b-006-aud-haunch",
       "detail_id": "5B/A17",
       "kind": "structural_wall",
       "points_ft": [
         [
-          0.403,
+          0.705,
           -0.605
         ],
         [
-          1.31,
+          1.612,
           -0.605
         ],
         [
-          0.403,
+          0.705,
           -1.511
         ]
       ],

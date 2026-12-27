@@ -861,3 +861,14 @@ def test_broken_wall_sections_spread_in_3d_and_break_line_svg() -> None:
     o5a = dets18["5A/A18"]["world_frame"]["origin_ft"]
     o5b = dets18["5B/A18"]["world_frame"]["origin_ft"]
     assert math.hypot(o5a[0] - o5b[0], o5a[1] - o5b[1]) > 10.0
+
+
+def test_3d_cross_plane_alignment_and_foc_datums() -> None:
+    """3D cross-plane alignment audit passes with 0 failures and >=22 F.O.C. concrete-face axes."""
+    audit_path = REPO_ROOT / "drawings" / "alignment_3d_audit.json"
+    assert audit_path.exists()
+    report = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert report["failures"] == 0, f"3D alignment failures: {report['failure_details']}"
+    assert report["foc_checked"] >= 22
+    assert report["max_foc_err_ft"] <= 0.05
+    assert report["max_z_err_ft"] <= 0.75

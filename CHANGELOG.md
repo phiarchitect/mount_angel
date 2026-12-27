@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.5.0] - 2026-12-26
+
+### Added
+- **Vertical Face-of-Concrete (`L-ANNO-FOC`) Alignment Axes & Locked Section Origins (`src/phiarchitect/mountangel/scriptorium/__init__.py`, `docsrc/_extra/scriptorium-viewer.js`, `scripts/trace_scriptorium_complete.py`, `scripts/trace_core_plans.py`)**:
+  - Added teal (`#0d9488`) dash-dot (`8,3,2,3`) `L-ANNO-FOC` vertical alignment axes and locked `origin_px = [x_foc, y_floor]` across wall, stair, elevator, retaining-wall, and skylight sections (`17-a17:1A..5B`, `18-a18:1..5B`, `07-a7:1..2/A7`, `22-a22`, `23-a23`, `37-s6:RET_WALL/S6`, `45-s14:F/S14`).
+  - Shifted `17-a17:1C/A17` and `1D/A17` inward `-4.69'` in `scripts/apply_world_frames.py` so their Level 1 `F.O.C.` axes land on the stepped-back Level 1 concrete perimeter wall.
+- **`break_line` & Labeled `datum_line` Support with Split Tall Wall Sections Spread in 3D (`df75b32`)**:
+  - Added magenta dashed zig-zag `break_line` annotations (`#c026d3`) and rounded pill `datum_line` labels (`#0284c7`) across 2D proofs, workbench viewer, and 3D Artifact Space.
+  - Split tall wall/skylight sections across archival break lines (`17-a17`: `1A..1D`, `2A..2B`, `3A..3B`, `4A..4B`, `5A..5B`; `18-a18`: `5A/A18`, `5B/A18`, `5C/A18`), anchored each sub-section at its true Z datum, and added labeled datums across `07-a7`, `22-a22`, `23-a23`, `37-s6`, `45-s14`, `47-s16`, and `48-s17`.
+- **Automated 3D Cross-Plane Alignment Audit (`scripts/audit_3d_alignment.py`, `tests/test_scriptorium.py`)**:
+  - Added `audit_3d_alignment.py` verifying `37` horizontal Z-datums (`max_err=0.73 ft`) and `24` vertical `L-ANNO-FOC` axes (`max_u_err=0.0 ft`) with `0` failures, locked by `test_3d_cross_plane_alignment_and_foc_datums()`.
+- **Self-Evaluation Diagnostics & WF/Channel Steel Refinement (`scripts/evaluate_scriptorium.py`)**:
+  - Automated ink-hit, shift-candidate, collision, and overhang audits across `47` sheets (`336` artifacts, `141` calibrated, `165` 3D planes, `3,025` typed primitives, `294` WorkFacts): `ALL mean_ink=1.13 px` (`hit@2px=84.0%`), `CORE mean_ink=1.09 px` (`hit@2px=85.0%`), `core_extreme=0`, `shift_cands=0`, `collisions=0`, `overhangs=0`.
+
+### Fixed
+- **Core Hallucination Cleanup (`70` → `46`, `-34%`) & Section Datum Accuracy**:
+  - Removed duplicated L2 overhead lines from `04-a4` (canonicalized on `09-a9`), trimmed `09-a9` arcs to `24°..156°`, replaced `08-a8` overhead placeholders with faceted L1 perimeter soffits, drum soffit (`R=31'-10"`), and radial ribs, replaced `10-a10`'s circular outer cove with 4 faceted perimeter soffits, inset `36-s5` Bay 3/4 eaves and rafters inward `1.8'`, cleaned `13-a13` section walls/canopy columns/glazing, and replaced `27-a26` Dutch door arcs with straight gate panels.
+  - Corrected `18-a18:1..3/A18` South Wing ceiling label to `CEIL +138'-11"` (`Z=+10.42'`), `23-a23:STAIR4/A23` `px_per_ft_y=6.95`, and `23-a23:ELEVATOR/A23` origin to `[868.0, 546.0]` (`px_per_ft_y=7.08`).
+  - Updated `scripts/audit_vertical_stacking.py` cross-RCP checks to match the deduplicated `03-a3` / `08-a8` / `09-a9` ownership (`85/85` checks, `0` failures, `max_drift_ft=0.00042`).
+  - Persisted `45-s14` labeled datums and `V-S14-F-FOC` axis directly inside `trace_core_plans.py:build_45_s14`.
+
+---
+
 ## [2.4.0] - 2026-12-23
 
 ### Added

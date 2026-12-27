@@ -252,7 +252,7 @@ def build_13_a13(record: dict[str, Any]) -> None:
     tbb.wall_poly("bb-l1-stair-slab", rect_poly(65.5, -29.3, 80.5, -28.5), "Level 1 Service Core / Stair #4 base slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
 
     # Roof slabs & Rare Book Terrace
-    tbb.wall_poly("bb-roof-aud", rect_poly(-62.4, 18.2, -19.2, 19.3), "Rare Book Vault & Roof Terrace high roof", mat=MAT_CONC, kind="structural_slab", thick_in=13.0)
+    tbb.wall_poly("bb-roof-aud", rect_poly(-62.4, 17.0, -19.2, 18.0), "Rare Book Vault & Roof Terrace high roof", mat=MAT_CONC, kind="structural_slab", thick_in=12.0)
     tbb.wall_poly("bb-roof-aud-low", rect_poly(-62.4, 12.2, -25.0, 13.0), "Rare Book Vault ceiling concrete slab", mat=MAT_CONC, kind="structural_slab", thick_in=9.5)
     tbb.wall_poly("bb-roof-main", rect_poly(-14.0, 13.0, 129.4, 14.0), "Main South Wing flat roof steel & concrete deck", mat=MAT_STEEL, kind="structural_member", thick_in=12.0)
 
@@ -268,12 +268,12 @@ def build_13_a13(record: dict[str, Any]) -> None:
     ):
         tbb.wall_poly(slug, rect_poly(u0, z0, u1, z1), f"Section B-B vertical wall {slug}", mat=mat, thick_in=12.0)
 
-    # 5 real inked exterior/wall foundation piers below L2 mechanical level
-    for k, ux in enumerate((-61.8, -48.5, -34.0, -19.2, 128.8), start=1):
+    # 4 real inked exterior/wall foundation piers below L2 mechanical level
+    for k, ux in enumerate((-61.8, -48.5, -34.0, 128.8), start=1):
         tbb.wall_poly(f"bb-pier-{k}", rect_poly(ux - 0.75, -26.0, ux + 0.75, -14.7), f"Section B-B Sub-basement concrete caisson #{k}", mat=MAT_CONC, thick_in=18.0)
 
     # Lobby glazing & interior doors
-    _add_elevation_window_band(tbb, "bb-lobby-glz", -14.0, 32.0, 1.33, 11.8, 7, notes="Lobby interior/entry glazing bays")
+    _add_elevation_window_band(tbb, "bb-lobby-glz", -14.0, 20.0, 1.33, 11.8, 5, notes="Lobby interior/entry glazing bays")
     # 6 Conical dome skylights visible along B-B roof (pixel-locked to printed roof curbs)
     for k, su in enumerate((-4.7, 11.3, 59.0, 76.7, 94.3, 112.0), start=1):
         tbb.add(f"bb-skylight-{k}", "window_opening", _pts_r([(su - 2.0, 12.6), (su - 1.4, 16.2), (su + 1.4, 16.2), (su + 2.0, 12.6)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Conical Roof Skylight #{k}")
@@ -298,18 +298,18 @@ def build_13_a13(record: dict[str, Any]) -> None:
         ("aa-wall-ret-wp3", -1.0, 0.0, -31.0, 1.33, MAT_CONC),
         ("aa-wall-core-well", 26.0, 27.0, -32.0, -5.33, MAT_CONC),
         ("aa-wall-north-l1", 79.8, 80.8, -44.0, -14.0, MAT_CONC),
-        ("aa-wall-north-l23", 83.6, 84.6, -14.8, 17.95, MAT_BRICK),
+        ("aa-wall-north-l23", 85.8, 86.8, -14.8, 17.95, MAT_BRICK),
     ):
         tba.wall_poly(slug, rect_poly(u0, z0, u1, z1), f"Section A-A Vertical Wall {slug}", mat=mat, thick_in=12.0)
 
     # South Entry Canopy profile (u = -68.2 .. -52.5)
     tba.wall_poly("aa-canopy-deck", rect_poly(-68.2, 10.2, -52.5, 11.1), "South Entry Canopy Roof Deck (+10'-10\")", mat=MAT_WOOD_STRUCT, thick_in=10.0)
-    tba.wall_poly("aa-canopy-col-s", rect_poly(-67.2, 0.0, -66.5, 10.2), "South Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
-    tba.wall_poly("aa-canopy-col-n", rect_poly(-54.8, 0.0, -54.1, 10.2), "Entry Canopy North 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tba.wall_poly("aa-canopy-col-s", rect_poly(-68.2, 0.0, -67.5, 10.2), "South Entry Canopy 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
+    tba.wall_poly("aa-canopy-col-n", rect_poly(-53.6, 0.0, -52.9, 10.2), "Entry Canopy North 5\" Pipe Column", mat=MAT_STEEL, kind="structural_member", thick_in=6.0)
 
     # North Reading Room Ceiling + Iconic Parabolic Daylight Scoop Vault + Sloped Wire-Glass Skylight + South Roof
     tba.wall_poly("aa-roof-south", rect_poly(-52.5, 13.0, 25.0, 14.0), "South Wing Roof Framing & Slab", mat=MAT_STEEL, kind="structural_member", thick_in=12.0)
-    tba.add("aa-ceiling-fan", "roof_profile", _pts_r([(44.0, 11.33), (78.0, 11.33), (84.0, 14.2)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Level 3 Fan Ceiling & Sloped North Eave Soffit")
+    tba.add("aa-ceiling-fan", "roof_profile", _pts_r([(44.0, 11.33), (78.0, 11.33), (86.0, 14.2)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Level 3 Fan Ceiling & Sloped North Eave Soffit")
     tba.add("aa-roof-north-slope", "roof_profile", _pts_r([(42.5, 14.8), (84.6, 15.2)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-ROOF", notes="North Fan Sloped Copper Roof & Parapet")
     # Parabolic lath-and-plaster acoustic cove from u=27 (ceiling) curving smoothly up to u=32.5, z=20.25 (scoop ridge)
     cove_pts = [(27.0 + 5.5 * (1.0 - math.cos(t)), 11.33 + 8.92 * math.sin(t)) for t in [i * (math.pi * 0.5) / 14 for i in range(15)]]
@@ -320,8 +320,8 @@ def build_13_a13(record: dict[str, Any]) -> None:
     for k, su in enumerate((-37.0, -25.0, 3.5), start=1):
         tba.add(f"aa-skylight-{k}", "window_opening", _pts_r([(su - 1.8, 12.6), (su - 1.2, 15.2), (su + 1.2, 15.2), (su + 1.8, 12.6)]), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-ROOF-SKY", notes=f"Lobby/Core Conical Skylight #{k}")
     tba.add("aa-control-desk", "millwork_outline", rect_poly(-2.5, 1.33, 14.0, 4.4), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="Main Level 3 Control Counter Section")
-    _add_elevation_window_band(tba, "aa-north-win-l3", 83.6, 84.6, 4.5, 11.2, 1, notes="North L3 Clerestory Window Cut")
-    _add_elevation_window_band(tba, "aa-north-win-l2", 83.6, 84.6, -10.5, -4.0, 1, notes="North L2 Window Cut")
+    _add_elevation_window_band(tba, "aa-north-win-l3", 85.8, 86.8, 4.5, 11.2, 1, notes="North L3 Clerestory Window Cut")
+    _add_elevation_window_band(tba, "aa-north-win-l2", 85.8, 86.8, -10.5, -4.0, 1, notes="North L2 Window Cut")
     _add_elevation_window_band(tba, "aa-north-win-l1", 79.8, 80.8, -22.5, -18.0, 1, notes="North L1 Clerestory Window Cut")
     tba.add("aa-grade-profile", "datum_line", _pts_r([(-70.0, -0.5), (-46.0, -1.0), (-22.0, -14.5), (1.0, -29.2), (45.0, -32.5), (80.5, -31.0), (110.0, -39.0)]), ingetrazo_layer="L-SITE-GRADE", notes="Existing / Finish Hillside Excavation & Grade Profile")
 
@@ -550,25 +550,25 @@ def build_17_a17(record: dict[str, Any]) -> None:
     new_dets = [
         _seg_det(
             "1A/A17", "1A", "North Wall Roof Eave, 24WF68 & L3 Clerestory",
-            [780, 0, 1068, 174], [978.0, 85.0], 19.85,
+            [780, 0, 1068, 174], [985.0, 85.0], 19.85,
             ["05-a5:PLAN/A5", "12-a12:NORTH/A12", "48-s17"],
             break_group="1/A17", segment="roof_l3_clerestory", datum_el="EL. +139'-10\"",
         ),
         _seg_det(
             "1B/A17", "1B", "North Wall Continuous Level 3 & Level 2 Story (14'-0\")",
-            [780, 176, 1068, 574], [978.0, 207.0], 19.85,
+            [780, 176, 1068, 574], [985.0, 207.0], 19.85,
             ["05-a5:PLAN/A5", "04-a4:PLAN/A4", "12-a12:NORTH/A12"],
             break_group="1/A17", segment="l3_to_l2_continuous", datum_el="EL. +128'-6\"",
         ),
         _seg_det(
             "1C/A17", "1C", "North Wall Level 1 Clerestory Window Sill",
-            [780, 594, 910, 634], [880.0, 618.0], 19.85,
+            [780, 594, 910, 634], [892.0, 618.0], 19.85,
             ["03-a3:PLAN/A3", "12-a12:NORTH/A12"],
             break_group="1/A17", segment="l1_clerestory_sill", datum_el="EL. +107'-6\"",
         ),
         _seg_det(
             "1D/A17", "1D", "North Wall Level 1 Floor Slab & Grade Wall",
-            [780, 636, 1068, 698], [880.0, 666.0], 19.85,
+            [780, 636, 1068, 698], [892.0, 666.0], 19.85,
             ["03-a3:PLAN/A3", "12-a12:NORTH/A12"],
             break_group="1/A17", segment="l1_slab_base", datum_el="EL. +100'-0\"",
         ),
@@ -581,49 +581,49 @@ def build_17_a17(record: dict[str, Any]) -> None:
         ),
         _seg_det(
             "2A/A17", "2A", "East Wall Roof -> Level 3 -> Level 2 Continuous",
-            [562, 0, 778, 601], [702.0, 278.0], 19.85,
+            [562, 0, 778, 601], [698.0, 278.0], 19.85,
             ["11-a11:EAST/A11"],
             break_group="2/A17", segment="roof_l3_l2_continuous", datum_el="EL. +128'-6\"",
         ),
         _seg_det(
             "2B/A17", "2B", "East Wall Spread Footing",
-            [562, 603, 778, 698], [690.0, 616.0], 19.85,
+            [562, 603, 778, 698], [698.0, 616.0], 19.85,
             ["11-a11:EAST/A11"],
             break_group="2/A17", segment="footing_base", datum_el="T.O. FTG",
         ),
         _seg_det(
             "3A/A17", "3A", "West Wing Wall Roof -> Lobby -> Level 2 Continuous",
-            [328, 0, 560, 611], [486.0, 256.0], 19.85,
+            [328, 0, 560, 611], [490.0, 256.0], 19.85,
             ["11-a11:WEST/A11", "12-a12:SOUTH/A12"],
             break_group="3/A17", segment="roof_lobby_l2_continuous", datum_el="EL. +129'-10\"",
         ),
         _seg_det(
             "3B/A17", "3B", "West Wing Wall Spread Footing",
-            [328, 613, 560, 698], [486.0, 624.0], 19.85,
+            [328, 613, 560, 698], [490.0, 624.0], 19.85,
             ["11-a11:WEST/A11", "12-a12:SOUTH/A12"],
             break_group="3/A17", segment="footing_base", datum_el="T.O. FTG",
         ),
         _seg_det(
             "4A/A17", "4A", "South Office Wall Roof -> Lobby Floor Continuous",
-            [60, 0, 324, 298], [232.0, 258.0], 19.85,
+            [60, 0, 324, 298], [253.0, 258.0], 19.85,
             ["12-a12:SOUTH/A12"],
             break_group="4/A17", segment="roof_to_lobby", datum_el="EL. +129'-10\"",
         ),
         _seg_det(
             "4B/A17", "4B", "South Office Wall Footing",
-            [60, 300, 324, 376], [232.0, 321.0], 19.85,
+            [60, 300, 324, 376], [253.0, 321.0], 19.85,
             ["12-a12:SOUTH/A12"],
             break_group="4/A17", segment="footing_base", datum_el="T.O. FTG",
         ),
         _seg_det(
             "5A/A17", "5A", "Rare Book & Meeting Room High Clerestory & Roof Parapet",
-            [60, 400, 324, 613], [180.0, 452.0], 19.85,
+            [60, 400, 324, 613], [174.0, 452.0], 19.85,
             ["13-a13:SEC_BB/A13", "36-s5:PLAN/S5"],
             break_group="5/A17", segment="roof_clerestory", datum_el="EL. +145'-10\"",
         ),
         _seg_det(
             "5B/A17", "5B", "Rare Book & Meeting Room Lobby Floor Slab & Base Wall",
-            [60, 615, 324, 698], [180.0, 665.0], 19.85,
+            [60, 615, 324, 698], [174.0, 665.0], 19.85,
             ["13-a13:SEC_BB/A13", "05-a5:PLAN/A5"],
             break_group="5/A17", segment="lobby_slab_base", datum_el="EL. +129'-10\"",
         ),
@@ -646,9 +646,10 @@ def build_17_a17(record: dict[str, Any]) -> None:
 
     items: list[dict[str, Any]] = []
 
-    # 1A/A17 — North Wall Roof Eave, 24WF68 & L3 Clerestory (origin on EL. +139'-10" y=85)
-    ox, oy, sc = 978.0, 85.0, 19.85
+    # 1A/A17 — North Wall Roof Eave, 24WF68 & L3 Clerestory (F.O.C. x=985, EL. +139'-10" y=85)
+    ox, oy, sc = 985.0, 85.0, 19.85
     tb1a = TraceBuilder("a17d1a", "1A/A17")
+    tb1a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(985, 4), (985, 170)]), ingetrazo_layer="L-ANNO-FOC", notes="1A/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb1a.add("dat-coping", "datum_line", _px_poly(ox, oy, sc, [(793, 4), (1035, 4)]), ingetrazo_layer="L-ANNO-DAT", notes="1A/A17 Parapet Coping EL. +146'-5 3/8\"", label="EL. +146'-5 3/8\"")
     tb1a.add("dat-24wf", "datum_line", _px_poly(ox, oy, sc, [(793, 15), (1035, 15)]), ingetrazo_layer="L-ANNO-DAT", notes="1A/A17 Top of 24WF68 Girder EL. +143'-9 3/8\"", label="EL. +143'-9 3/8\"")
     tb1a.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(793, 85), (1035, 85)]), ingetrazo_layer="L-ANNO-DAT", notes="1A/A17 L3 Ceiling Soffit EL. +139'-10\"", label="EL. +139'-10\"")
@@ -662,9 +663,10 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb1a.wall_poly("l3-sill-brick", _px_rect(ox, oy, sc, 985, 142, 993, 168), "L3 Sill Exterior Brick Veneer", mat=MAT_BRICK, thick_in=4.8)
     items.extend(tb1a.items)
 
-    # 1B/A17 — North Wall Continuous L3 -> L2 Story (origin on LEVEL #3 EL. +128'-6" y=207)
-    ox, oy, sc = 978.0, 207.0, 19.85
+    # 1B/A17 — North Wall Continuous L3 -> L2 Story (F.O.C. x=985, LEVEL #3 EL. +128'-6" y=207)
+    ox, oy, sc = 985.0, 207.0, 19.85
     tb1b = TraceBuilder("a17d1b", "1B/A17")
+    tb1b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(985, 180), (985, 570)]), ingetrazo_layer="L-ANNO-FOC", notes="1B/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb1b.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(786, 178), (1015, 178)]), ingetrazo_layer="L-ANNO-DAT", notes="1B/A17 Upper Break Line below L3 Sill")
     tb1b.add("dat-l3", "datum_line", _px_poly(ox, oy, sc, [(793, 207), (1035, 207)]), ingetrazo_layer="L-ANNO-DAT", notes="1B/A17 Level #3 Slab EL. +128'-6\"", label="L3 +128'-6\"")
     tb1b.add("dat-l2", "datum_line", _px_poly(ox, oy, sc, [(793, 486), (1035, 486)]), ingetrazo_layer="L-ANNO-DAT", notes="1B/A17 Level #2 Slab EL. +114'-6\"", label="L2 +114'-6\"")
@@ -680,9 +682,10 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb1b.wall_poly("l2-beam-drop", _px_rect(ox, oy, sc, 873, 496, 893, 573), "L2 Concrete Girder Drop", mat=MAT_CONC, thick_in=12.0)
     items.extend(tb1b.items)
 
-    # 1C/A17 — North Wall L1 Clerestory Window Sill (origin on EL. +107'-6" y=618)
-    ox, oy, sc = 880.0, 618.0, 19.85
+    # 1C/A17 — North Wall L1 Clerestory Window Sill (F.O.C. L1 x=892, EL. +107'-6" y=618)
+    ox, oy, sc = 892.0, 618.0, 19.85
     tb1c = TraceBuilder("a17d1c", "1C/A17")
+    tb1c.add("foc", "datum_line", _px_poly(ox, oy, sc, [(892, 598), (892, 632)]), ingetrazo_layer="L-ANNO-FOC", notes="1C/A17 Vertical L1 Face of Concrete Alignment Axis (u=0)", label="F.O.C. L1")
     tb1c.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(786, 596), (906, 596)]), ingetrazo_layer="L-ANNO-DAT", notes="1C/A17 Upper Break Line across L1 Glazing")
     tb1c.add("dat-sill", "datum_line", _px_poly(ox, oy, sc, [(786, 618), (906, 618)]), ingetrazo_layer="L-ANNO-DAT", notes="1C/A17 L1 Clerestory Sill EL. +107'-6\"", label="L1 SILL +107'-6\"")
     tb1c.add("brk-bot", "break_line", _px_poly(ox, oy, sc, [(786, 632), (906, 632)]), ingetrazo_layer="L-ANNO-DAT", notes="1C/A17 Lower Break Line across L1 Concrete Wall")
@@ -690,18 +693,20 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb1c.wall_poly("l1-pier-mid", _px_rect(ox, oy, sc, 870, 618, 892, 632), "L1 Lower Concrete Pier Upper", mat=MAT_CONC, thick_in=12.0)
     items.extend(tb1c.items)
 
-    # 1D/A17 — North Wall L1 Floor Slab & Grade Wall (origin on LEVEL #1 EL. +100'-0" y=666)
-    ox, oy, sc = 880.0, 666.0, 19.85
+    # 1D/A17 — North Wall L1 Floor Slab & Grade Wall (F.O.C. L1 x=892, LEVEL #1 EL. +100'-0" y=666)
+    ox, oy, sc = 892.0, 666.0, 19.85
     tb1d = TraceBuilder("a17d1d", "1D/A17")
+    tb1d.add("foc", "datum_line", _px_poly(ox, oy, sc, [(892, 640), (892, 696)]), ingetrazo_layer="L-ANNO-FOC", notes="1D/A17 Vertical L1 Face of Concrete Alignment Axis (u=0)", label="F.O.C. L1")
     tb1d.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(786, 638), (1005, 638)]), ingetrazo_layer="L-ANNO-DAT", notes="1D/A17 Upper Break Line below L1 Sill")
     tb1d.add("dat-l1", "datum_line", _px_poly(ox, oy, sc, [(793, 666), (1035, 666)]), ingetrazo_layer="L-ANNO-DAT", notes="1D/A17 Level #1 Slab EL. +100'-0\"", label="L1 +100'-0\"")
     tb1d.wall_poly("l1-pier-bot", _px_rect(ox, oy, sc, 870, 640, 894, 696), "L1 Pier & Footing Base", mat=MAT_CONC, thick_in=13.0)
     tb1d.wall_poly("l1-slab", _px_rect(ox, oy, sc, 795, 666, 874, 678), "L1 Floor Slab", mat=MAT_CONC, kind="structural_slab", thick_in=7.2)
     items.extend(tb1d.items)
 
-    # 2A/A17 — East Wall Roof -> L3 -> L2 Continuous (origin on LEVEL #3 EL. +128'-6" y=278)
-    ox, oy, sc = 702.0, 278.0, 19.85
+    # 2A/A17 — East Wall Roof -> L3 -> L2 Continuous (F.O.C. x=698, LEVEL #3 EL. +128'-6" y=278)
+    ox, oy, sc = 698.0, 278.0, 19.85
     tb2a = TraceBuilder("a17d2a", "2A/A17")
+    tb2a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(698, 4), (698, 598)]), ingetrazo_layer="L-ANNO-FOC", notes="2A/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb2a.add("dat-roof", "datum_line", _px_poly(ox, oy, sc, [(578, 18), (748, 18)]), ingetrazo_layer="L-ANNO-DAT", notes="2A/A17 Roof Deck EL. +141'-10\"", label="EL. +141'-10\"")
     tb2a.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(578, 95), (748, 95)]), ingetrazo_layer="L-ANNO-DAT", notes="2A/A17 Ceiling Soffit EL. +137'-8\"", label="EL. +137'-8\"")
     tb2a.add("dat-l3", "datum_line", _px_poly(ox, oy, sc, [(578, 278), (748, 278)]), ingetrazo_layer="L-ANNO-DAT", notes="2A/A17 Level #3 Slab EL. +128'-6\"", label="L3 +128'-6\"")
@@ -720,18 +725,20 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb2a.wall_poly("l2-slab", _px_rect(ox, oy, sc, 584, 558, 680, 570), "Seminar L2 Concrete Slab", mat=MAT_CONC, kind="structural_slab", thick_in=7.2)
     items.extend(tb2a.items)
 
-    # 2B/A17 — East Wall Spread Footing (origin on T.O. FTG y=616)
-    ox, oy, sc = 690.0, 616.0, 19.85
+    # 2B/A17 — East Wall Spread Footing (F.O.C. x=698, T.O. FTG y=616)
+    ox, oy, sc = 698.0, 616.0, 19.85
     tb2b = TraceBuilder("a17d2b", "2B/A17")
+    tb2b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(698, 606), (698, 646)]), ingetrazo_layer="L-ANNO-FOC", notes="2B/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb2b.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(580, 605), (715, 605)]), ingetrazo_layer="L-ANNO-DAT", notes="2B/A17 Upper Break Line below L2 Haunch")
     tb2b.add("dat-ftg", "datum_line", _px_poly(ox, oy, sc, [(580, 616), (748, 616)]), ingetrazo_layer="L-ANNO-DAT", notes="2B/A17 Top of Footing Datum", label="T.O. FTG")
     tb2b.wall_poly("stem-bot", _px_rect(ox, oy, sc, 684, 606, 702, 616), "East Wall Footing Stem", mat=MAT_CONC, thick_in=11.0)
     tb2b.wall_poly("footing", _px_rect(ox, oy, sc, 664, 616, 726, 640), "East Wall Concrete Spread Footing", mat=MAT_CONC, thick_in=14.5)
     items.extend(tb2b.items)
 
-    # 3A/A17 — West Wing Roof -> Lobby -> L2 Continuous (origin on LOBBY EL. +129'-10" y=256)
-    ox, oy, sc = 486.0, 256.0, 19.85
+    # 3A/A17 — West Wing Roof -> Lobby -> L2 Continuous (F.O.C. x=490, LOBBY EL. +129'-10" y=256)
+    ox, oy, sc = 490.0, 256.0, 19.85
     tb3a = TraceBuilder("a17d3a", "3A/A17")
+    tb3a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(490, 4), (490, 608)]), ingetrazo_layer="L-ANNO-FOC", notes="3A/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb3a.add("dat-roof", "datum_line", _px_poly(ox, oy, sc, [(360, 18), (540, 18)]), ingetrazo_layer="L-ANNO-DAT", notes="3A/A17 Roof Deck EL. +141'-10\"", label="EL. +141'-10\"")
     tb3a.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(360, 256), (540, 256)]), ingetrazo_layer="L-ANNO-DAT", notes="3A/A17 Lobby Level EL. +129'-10\"", label="LOBBY +129'-10\"")
     tb3a.add("dat-l2", "datum_line", _px_poly(ox, oy, sc, [(360, 560), (540, 560)]), ingetrazo_layer="L-ANNO-DAT", notes="3A/A17 Level #2 Slab EL. +114'-6\"", label="L2 +114'-6\"")
@@ -748,18 +755,20 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb3a.wall_poly("l2-slab", _px_rect(ox, oy, sc, 382, 564, 476, 576), "Receiving / Bindery L2 Concrete Slab", mat=MAT_CONC, kind="structural_slab", thick_in=7.2)
     items.extend(tb3a.items)
 
-    # 3B/A17 — West Wing Spread Footing (origin on T.O. FTG y=624)
-    ox, oy, sc = 486.0, 624.0, 19.85
+    # 3B/A17 — West Wing Spread Footing (F.O.C. x=490, T.O. FTG y=624)
+    ox, oy, sc = 490.0, 624.0, 19.85
     tb3b = TraceBuilder("a17d3b", "3B/A17")
+    tb3b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(490, 616), (490, 650)]), ingetrazo_layer="L-ANNO-FOC", notes="3B/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb3b.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(368, 615), (495, 615)]), ingetrazo_layer="L-ANNO-DAT", notes="3B/A17 Upper Break Line below L2 Haunch")
     tb3b.add("dat-ftg", "datum_line", _px_poly(ox, oy, sc, [(368, 624), (540, 624)]), ingetrazo_layer="L-ANNO-DAT", notes="3B/A17 Top of Footing Datum", label="T.O. FTG")
     tb3b.wall_poly("l2-pier", _px_rect(ox, oy, sc, 478, 616, 496, 626), "West Wing Foundation Pier Neck", mat=MAT_CONC, thick_in=12.0)
     tb3b.wall_poly("footing", _px_rect(ox, oy, sc, 458, 626, 520, 650), "West Wing Foundation Footing", mat=MAT_CONC, thick_in=14.5)
     items.extend(tb3b.items)
 
-    # 4A/A17 — South Office Wall Roof -> Lobby Floor Continuous (origin on LOBBY EL. +129'-10" y=258)
-    ox, oy, sc = 232.0, 258.0, 19.85
+    # 4A/A17 — South Office Wall Roof -> Lobby Floor Continuous (F.O.C. x=253, LOBBY EL. +129'-10" y=258)
+    ox, oy, sc = 253.0, 258.0, 19.85
     tb4a = TraceBuilder("a17d4a", "4A/A17")
+    tb4a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(253, 4), (253, 295)]), ingetrazo_layer="L-ANNO-FOC", notes="4A/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb4a.add("dat-roof", "datum_line", _px_poly(ox, oy, sc, [(150, 22), (310, 22)]), ingetrazo_layer="L-ANNO-DAT", notes="4A/A17 Roof Deck EL. +141'-10\"", label="EL. +141'-10\"")
     tb4a.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(150, 75), (310, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="4A/A17 Ceiling EL. +139'-1\"", label="CEIL +139'-1\"")
     tb4a.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(150, 258), (310, 258)]), ingetrazo_layer="L-ANNO-DAT", notes="4A/A17 Lobby Level EL. +129'-10\"", label="LOBBY +129'-10\"")
@@ -772,18 +781,20 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb4a.wall_poly("slab-haunch", _px_poly(ox, oy, sc, [(215, 273), (241, 273), (241, 295)]), "South Office Slab Concrete Haunch", mat=MAT_CONC, thick_in=12.0)
     items.extend(tb4a.items)
 
-    # 4B/A17 — South Office Wall Footing (origin on T.O. FTG y=321)
-    ox, oy, sc = 232.0, 321.0, 19.85
+    # 4B/A17 — South Office Wall Footing (F.O.C. x=253, T.O. FTG y=321)
+    ox, oy, sc = 253.0, 321.0, 19.85
     tb4b = TraceBuilder("a17d4b", "4B/A17")
+    tb4b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(253, 304), (253, 347)]), ingetrazo_layer="L-ANNO-FOC", notes="4B/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb4b.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(175, 302), (280, 302)]), ingetrazo_layer="L-ANNO-DAT", notes="4B/A17 Upper Break Line below Grade Wall")
     tb4b.add("dat-ftg", "datum_line", _px_poly(ox, oy, sc, [(175, 321), (310, 321)]), ingetrazo_layer="L-ANNO-DAT", notes="4B/A17 Top of Footing Datum", label="T.O. FTG")
     tb4b.wall_poly("stem-bot", _px_rect(ox, oy, sc, 235, 304, 253, 321), "South Office Grade Beam Stem", mat=MAT_CONC, thick_in=12.0)
     tb4b.wall_poly("footing", _px_rect(ox, oy, sc, 220, 321, 266, 347), "Grade Beam & Pier @ South Office Wall", mat=MAT_CONC, thick_in=12.0)
     items.extend(tb4b.items)
 
-    # 5A/A17 — Rare Book & Meeting Room High Clerestory & Roof Parapet (origin on DECK EL. +145'-10" y=452)
-    ox, oy, sc = 180.0, 452.0, 19.85
+    # 5A/A17 — Rare Book & Meeting Room High Clerestory & Roof Parapet (F.O.C. x=174, DECK EL. +145'-10" y=452)
+    ox, oy, sc = 174.0, 452.0, 19.85
     tb5a = TraceBuilder("a17d5a", "5A/A17")
+    tb5a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(174, 414), (174, 610)]), ingetrazo_layer="L-ANNO-FOC", notes="5A/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb5a.add("dat-coping", "datum_line", _px_poly(ox, oy, sc, [(115, 414), (305, 414)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A17 Parapet Coping EL. +147'-9\"", label="COPING +147'-9\"")
     tb5a.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(115, 452), (305, 452)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A17 Bottom of Decking EL. +145'-10\"", label="DECK +145'-10\"")
     tb5a.add("brk-bot", "break_line", _px_poly(ox, oy, sc, [(160, 611), (300, 611)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A17 Lower Break Line across Base Wall")
@@ -794,9 +805,10 @@ def build_17_a17(record: dict[str, Any]) -> None:
     tb5a.wall_poly("aud-sill-wall", _px_rect(ox, oy, sc, 174, 570, 188, 610), "Rare Book Concrete & Brick Sill Wall", mat=MAT_CONC, thick_in=8.5)
     items.extend(tb5a.items)
 
-    # 5B/A17 — Rare Book & Meeting Room Lobby Floor Slab & Base Wall (origin on LOBBY EL. +129'-10" y=665)
-    ox, oy, sc = 180.0, 665.0, 19.85
+    # 5B/A17 — Rare Book & Meeting Room Lobby Floor Slab & Base Wall (F.O.C. x=174, LOBBY EL. +129'-10" y=665)
+    ox, oy, sc = 174.0, 665.0, 19.85
     tb5b = TraceBuilder("a17d5b", "5B/A17")
+    tb5b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(174, 619), (174, 696)]), ingetrazo_layer="L-ANNO-FOC", notes="5B/A17 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb5b.add("brk-top", "break_line", _px_poly(ox, oy, sc, [(160, 617), (300, 617)]), ingetrazo_layer="L-ANNO-DAT", notes="5B/A17 Upper Break Line above Lobby Slab")
     tb5b.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(115, 665), (296, 665)]), ingetrazo_layer="L-ANNO-DAT", notes="5B/A17 Lobby Level EL. +129'-10\"", label="LOBBY +129'-10\"")
     tb5b.wall_poly("aud-base-low", _px_rect(ox, oy, sc, 174, 619, 188, 696), "Rare Book Concrete & Brick Base Wall", mat=MAT_CONC, thick_in=8.5)
@@ -842,9 +854,9 @@ def build_18_a18(record: dict[str, Any]) -> None:
         return t_beam_poly(cx, y_bot, y_top, bf_px / sc, tf_px / sc, tw_px / sc)
 
     cals = {
-        "3/A18": ([223.0, 264.0], 20.8, [115, 0, 342, 336]),
-        "2/A18": ([468.0, 264.0], 20.8, [356, 0, 712, 336]),
-        "1/A18": ([818.0, 264.0], 20.8, [725, 0, 1030, 336]),
+        "3/A18": ([212.0, 264.0], 20.8, [115, 0, 342, 336]),
+        "2/A18": ([452.0, 264.0], 20.8, [356, 0, 712, 336]),
+        "1/A18": ([794.0, 264.0], 20.8, [725, 0, 1030, 336]),
         "6/A18": ([120.0, 376.0], 40.5, [60, 338, 300, 560]),
         "7/A18": ([120.0, 626.0], 40.5, [60, 562, 295, 698]),
         "4/A18": ([682.0, 585.0], 20.8, [488, 352, 1068, 698]),
@@ -861,7 +873,7 @@ def build_18_a18(record: dict[str, Any]) -> None:
 
     det_5a = _make_atomic_detail(
         "5A/A18", "5A", "Skylight Well Left Cheek Wall & Curb",
-        [302, 372, 404, 635], [342.0, 593.0], 20.25, ["18-a18:4/A18"],
+        [302, 372, 404, 635], [347.0, 593.0], 20.25, ["18-a18:4/A18"],
         view_type="detail_section", scale_label='3/4" = 1\'-0"', scale_ratio=16.0,
         subject="Skylight Well Left Cheek Wall & Roof Curb",
     )
@@ -892,11 +904,12 @@ def build_18_a18(record: dict[str, Any]) -> None:
 
     items: list[dict[str, Any]] = []
 
-    # 3/A18 — South Wall @ Lobby (x=223, floor y=264)
-    ox, oy, sc = 223.0, 264.0, 20.8
+    # 3/A18 — South Wall @ Lobby (F.O.C. x=212, floor y=264)
+    ox, oy, sc = 212.0, 264.0, 20.8
     tb3 = TraceBuilder("a18d3", "3/A18")
+    tb3.add("foc", "datum_line", _px_poly(ox, oy, sc, [(212, 4), (212, 320)]), ingetrazo_layer="L-ANNO-FOC", notes="3/A18 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb3.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(155, 23), (332, 23)]), ingetrazo_layer="L-ANNO-DAT", notes="3/A18 Roof Deck EL. +141'-10\"", label="DECK +141'-10\"")
-    tb3.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(155, 75), (332, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="3/A18 Ceiling Soffit EL. +139'-10\"", label="CEIL +139'-10\"")
+    tb3.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(155, 75), (332, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="3/A18 South Wing Ceiling Soffit EL. +138'-11\"", label="CEIL +138'-11\"")
     tb3.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(155, 264), (332, 264)]), ingetrazo_layer="L-ANNO-DAT", notes="3/A18 Lobby Floor EL. +129'-10\"", label="LOBBY +129'-10\"")
     tb3.wall_poly("grade-beam", _px_rect(ox, oy, sc, 212, 264, 240, 314), "South Wall Concrete Grade Beam", mat=MAT_CONC, thick_in=16.0)
     tb3.wall_poly("grade-haunch", _px_poly(ox, oy, sc, [(240, 276), (260, 276), (240, 296)]), "South Wall Grade Beam Haunch", mat=MAT_CONC, thick_in=12.0)
@@ -907,11 +920,12 @@ def build_18_a18(record: dict[str, Any]) -> None:
     tb3.add("curtain-glz", "curtain_glazing", _px_rect(ox, oy, sc, 222, 80, 232, 240), closed=True, fabrica_material_id=MAT_GLASS, ingetrazo_layer="L-SECT-GLAZ", notes="3/A18 Lobby Curtain Glazing")
     items.extend(tb3.items)
 
-    # 2/A18 — South Wall @ Vestibule & Lobby (x=468, floor y=264)
-    ox, oy, sc = 468.0, 264.0, 20.8
+    # 2/A18 — South Wall @ Vestibule & Lobby (F.O.C. x=452, floor y=264)
+    ox, oy, sc = 452.0, 264.0, 20.8
     tb2 = TraceBuilder("a18d2", "2/A18")
+    tb2.add("foc", "datum_line", _px_poly(ox, oy, sc, [(452, 4), (452, 320)]), ingetrazo_layer="L-ANNO-FOC", notes="2/A18 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb2.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(395, 23), (700, 23)]), ingetrazo_layer="L-ANNO-DAT", notes="2/A18 Roof Deck EL. +141'-10\"", label="DECK +141'-10\"")
-    tb2.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(395, 75), (700, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="2/A18 Ceiling Soffit EL. +139'-10\"", label="CEIL +139'-10\"")
+    tb2.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(395, 75), (700, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="2/A18 South Wing Ceiling Soffit EL. +138'-11\"", label="CEIL +138'-11\"")
     tb2.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(395, 264), (700, 264)]), ingetrazo_layer="L-ANNO-DAT", notes="2/A18 Lobby Floor EL. +129'-10\"", label="LOBBY +129'-10\"")
     tb2.wall_poly("grade-beam", _px_rect(ox, oy, sc, 452, 264, 476, 316), "South Wall Concrete Grade Beam", mat=MAT_CONC, thick_in=14.0)
     tb2.wall_poly("lobby-slab", _px_rect(ox, oy, sc, 476, 264, 700, 276), "Vestibule & Lobby Floor Slab (+1'-4\")", mat=MAT_CONC, kind="structural_slab", thick_in=7.5)
@@ -922,11 +936,12 @@ def build_18_a18(record: dict[str, Any]) -> None:
     tb2.add("transom", "curtain_glazing", _px_poly(ox, oy, sc, [(464, 120), (590, 120)]), fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-SECT-GLAZ", notes="Entrance Door Transom Bar")
     items.extend(tb2.items)
 
-    # 1/A18 — South Wall @ Corridor (x=818, floor y=264)
-    ox, oy, sc = 818.0, 264.0, 20.8
+    # 1/A18 — South Wall @ Corridor (F.O.C. x=794, floor y=264)
+    ox, oy, sc = 794.0, 264.0, 20.8
     tb1 = TraceBuilder("a18d1", "1/A18")
+    tb1.add("foc", "datum_line", _px_poly(ox, oy, sc, [(794, 4), (794, 320)]), ingetrazo_layer="L-ANNO-FOC", notes="1/A18 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb1.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(745, 23), (995, 23)]), ingetrazo_layer="L-ANNO-DAT", notes="1/A18 Roof Deck EL. +141'-10\"", label="DECK +141'-10\"")
-    tb1.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(745, 75), (995, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="1/A18 Ceiling Soffit EL. +139'-10\"", label="CEIL +139'-10\"")
+    tb1.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(745, 75), (995, 75)]), ingetrazo_layer="L-ANNO-DAT", notes="1/A18 South Wing Ceiling Soffit EL. +138'-11\"", label="CEIL +138'-11\"")
     tb1.add("dat-lobby", "datum_line", _px_poly(ox, oy, sc, [(745, 264), (995, 264)]), ingetrazo_layer="L-ANNO-DAT", notes="1/A18 Lobby Floor EL. +129'-10\"", label="LOBBY +129'-10\"")
     tb1.wall_poly("grade-beam", _px_rect(ox, oy, sc, 794, 264, 822, 316), "South Wall Concrete Grade Beam", mat=MAT_CONC, thick_in=16.0)
     tb1.wall_poly("grade-haunch", _px_poly(ox, oy, sc, [(822, 276), (846, 276), (822, 296)]), "Corridor Grade Beam Haunch", mat=MAT_CONC, thick_in=12.0)
@@ -944,6 +959,7 @@ def build_18_a18(record: dict[str, Any]) -> None:
     # 4/A18 — High-Detail Parabolic North Daylight Scoop Architectural Section (polished +3,+1 px)
     ox, oy, sc = 682.0, 585.0, 20.8
     tb4 = TraceBuilder("a18d4", "4/A18")
+    tb4.add("foc", "datum_line", _px_poly(ox, oy, sc, [(682, 380), (682, 615)]), ingetrazo_layer="L-ANNO-FOC", notes="4/A18 Daylight Scoop Inner Reference Axis R=28'-10\" (u=0)", label="R=28'-10\"")
     tb4.add("dat-ridge", "datum_line", _px_poly(ox, oy, sc, [(530, 420), (1040, 420)]), ingetrazo_layer="L-ANNO-DAT", notes="4/A18 Bottom of L4x3 EL. +148'-2\"", label="L4x3 +148'-2\"")
     tb4.add("dat-wf", "datum_line", _px_poly(ox, oy, sc, [(530, 515), (1005, 515)]), ingetrazo_layer="L-ANNO-DAT", notes="4/A18 Top of WF Steel EL. +143'-9\"", label="WF +143'-9\"")
     tb4.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(530, 588), (1005, 588)]), ingetrazo_layer="L-ANNO-DAT", notes="4/A18 Plaster Ceiling EL. +139'-10\"", label="CEIL +139'-10\"")
@@ -978,9 +994,10 @@ def build_18_a18(record: dict[str, Any]) -> None:
     tb4.wall_poly("ceil-soffit-r", _px_rect(ox, oy, sc, 951, 587, 995, 593), "Right North Level 3 Plaster Ceiling Soffit", mat=MAT_GYPSUM, thick_in=3.5)
     items.extend(tb4.items)
 
-    # 5A/A18 — Skylight Well Left Cheek Wall & Curb (origin on CEIL +139'-10" y=593)
-    ox, oy, sc = 342.0, 593.0, 20.25
+    # 5A/A18 — Skylight Well Left Cheek Wall & Curb (F.O.C. WELL x=347, CEIL +139'-10" y=593)
+    ox, oy, sc = 347.0, 593.0, 20.25
     tb5a = TraceBuilder("a18d5a", "5A/A18")
+    tb5a.add("foc", "datum_line", _px_poly(ox, oy, sc, [(347, 410), (347, 615)]), ingetrazo_layer="L-ANNO-FOC", notes="5A/A18 Vertical Well Face of Concrete Axis (u=0)", label="F.O.C. WELL")
     tb5a.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(306, 509), (398, 509)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A18 Roof Deck EL. +143'-9\"", label="DECK +143'-9\"")
     tb5a.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(306, 593), (398, 593)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A18 Ceiling Soffit EL. +139'-10\"", label="CEIL +139'-10\"")
     tb5a.add("brk-right", "break_line", _px_poly(ox, oy, sc, [(402, 380), (402, 615)]), ingetrazo_layer="L-ANNO-DAT", notes="5A/A18 Vertical Break Line across Opening")
@@ -993,6 +1010,7 @@ def build_18_a18(record: dict[str, Any]) -> None:
     # 5B/A18 — Skylight 24WF68 Header & Fireproofed Column (origin on CEIL +139'-10" y=593)
     ox, oy, sc = 428.0, 593.0, 20.25
     tb5b = TraceBuilder("a18d5b", "5B/A18")
+    tb5b.add("foc", "datum_line", _px_poly(ox, oy, sc, [(428, 410), (428, 625)]), ingetrazo_layer="L-ANNO-FOC", notes="5B/A18 24WF68 Centerline Axis (u=0)", label="CL 24WF")
     tb5b.add("brk-left", "break_line", _px_poly(ox, oy, sc, [(408, 380), (408, 615)]), ingetrazo_layer="L-ANNO-DAT", notes="5B/A18 Vertical Break Line across Opening")
     tb5b.add("dat-24wf", "datum_line", _px_poly(ox, oy, sc, [(410, 509), (480, 509)]), ingetrazo_layer="L-ANNO-DAT", notes="5B/A18 24WF68 Top EL. +143'-9\"", label="24WF +143'-9\"")
     tb5b.add("dat-ceil", "datum_line", _px_poly(ox, oy, sc, [(410, 593), (480, 593)]), ingetrazo_layer="L-ANNO-DAT", notes="5B/A18 Ceiling Soffit EL. +139'-10\"", label="CEIL +139'-10\"")
@@ -1049,11 +1067,11 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
         "10/A7": ([246.0, 74.0], 81.0),
         "11/A7": ([408.0, 82.0], 81.0),
         "12/A7": ([766.0, 50.0], 81.0),
-        "1/A7": ([964.0, 90.0], 40.5),
+        "1/A7": ([968.0, 96.0], 40.5),
         "8/A7": ([196.0, 260.0], 81.0),
         "13/A7": ([180.0, 396.0], 40.5),
         "14/A7": ([840.0, 312.0], 81.0),
-        "2/A7": ([970.0, 440.0], 40.5),
+        "2/A7": ([988.0, 566.0], 40.5),
         "COPPER_EAVE/A7": ([108.0, 580.0], 40.5),
         "MISC_ROOF/A7": ([760.0, 674.0], 40.5),
     }
@@ -1125,9 +1143,10 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
     tb12.wall_poly("copper-scupper", _px_poly(ox, oy, sc, [(712, 42), (717, 26), (804, 26), (804, 42)]), "24 Ga. Copper Overflow Scupper Liner", mat=MAT_STEEL, kind="structural_member", thick_in=2.0)
     det_items.extend(tb12.items)
 
-    # 1/A7 Parapet Wall Section & Detail 1A Steel Wide-Flange I-Beam (inside [820, 0, 1068, 305])
-    ox, oy, sc = 964.0, 90.0, 40.5
+    # 1/A7 Parapet Wall Section & Detail 1A Steel Wide-Flange I-Beam (F.O.C. x=968, DECK y=96)
+    ox, oy, sc = 968.0, 96.0, 40.5
     tb1 = TraceBuilder("a7d1", "1/A7")
+    tb1.add("foc", "datum_line", _px_poly(ox, oy, sc, [(968, 4), (968, 150)]), ingetrazo_layer="L-ANNO-FOC", notes="1/A7 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb1.add("dat-deck", "datum_line", _px_poly(ox, oy, sc, [(915, 96), (1064, 96)]), ingetrazo_layer="L-ANNO-DAT", notes="1/A7 Roof Deck EL. +144'-10\"", label="DECK +144'-10\"")
     tb1.add("dat-1a-deck", "datum_line", _px_poly(ox, oy, sc, [(975, 222), (1045, 222)]), ingetrazo_layer="L-ANNO-DAT", notes="1A/A7 Steel Roof Deck Datum", label="1A DECK")
     # Detail 1A (lower) — Steel WF I-Beam
@@ -1152,9 +1171,10 @@ def build_07_a7_details(record: dict[str, Any]) -> None:
     tb1.add("d1-soffit", "millwork_outline", _px_poly(ox, oy, sc, [(932, 140), (1000, 140), (1024, 158)]), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-SECT-CEIL", notes="Sloped Lath & Plaster Soffit")
     det_items.extend(tb1.items)
 
-    # 2/A7 Parapet Detail & HERO Wide-Flange Steel I-Beam (inside [864, 310, 1068, 698])
-    ox, oy, sc = 970.0, 440.0, 40.5
+    # 2/A7 Parapet Detail & HERO Wide-Flange Steel I-Beam (F.O.C. x=988, DECK y=566)
+    ox, oy, sc = 988.0, 566.0, 40.5
     tb2 = TraceBuilder("a7d2", "2/A7")
+    tb2.add("foc", "datum_line", _px_poly(ox, oy, sc, [(988, 314), (988, 680)]), ingetrazo_layer="L-ANNO-FOC", notes="2/A7 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
     tb2.add("dat-roof-deck", "datum_line", _px_poly(ox, oy, sc, [(960, 566), (1065, 566)]), ingetrazo_layer="L-ANNO-DAT", notes="2/A7 Metal Roof Deck Datum", label="ROOF DECK")
     # Detail 3 (lower) — HERO Wide-Flange Steel I-Beam (WF)
     _i3_cx, _i3_top = _px(ox, oy, sc, 1024.0, 508.0)
@@ -1409,8 +1429,8 @@ def build_27_a26(record: dict[str, Any]) -> None:
     north_clipped = [[p[0], min(p[1], round(281.5 / 13.83, 4))] for p in cc["north_poly"]]
     tbp.add("counter-north", "millwork_outline", north_clipped, closed=True, thickness_in=23.0, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="5-WP Control Counter North Sweeping Crown & East Lobe (clipped at scan top y=0)")
     tbp.add("counter-rail", "millwork_outline", cc["rail_arc"], closed=False, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-CASEWORK", notes="Bronze 2-tier nose railing (R=5'-0 1/2\")")
-    tbp.add("dutch-door-w", "millwork_outline", cc["west_door_arc"], closed=False, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="West Dutch door swing arc")
-    tbp.add("dutch-door-e", "millwork_outline", cc["east_door_arc"], closed=False, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="East Dutch door swing arc")
+    tbp.add("dutch-door-w", "millwork_outline", _px_rect(441.0, 281.5, 13.83, 344, 72, 362, 84), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="West Dutch door gate panel")
+    tbp.add("dutch-door-e", "millwork_outline", _px_rect(441.0, 281.5, 13.83, 572, 72, 598, 84), closed=True, fabrica_material_id=MAT_CASEWORK, ingetrazo_layer="L-CASEWORK", notes="East Dutch door gate panel")
     for s_idx, s_pts in enumerate(cc["step_lines"], start=1):
         tbp.add(f"step-tread-{s_idx}", "stair_flight", s_pts, closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes=f"2 Treads @ 1'-0\" floor transition to WP #3 (#{s_idx})")
 
@@ -1495,7 +1515,7 @@ def build_22_a22(record: dict[str, Any]) -> None:
         did = det["detail_id"]
         if did == "STAIR1_SECT/A22":
             det["bbox_px"] = [162, 0, 446, 228]
-            det["origin_px"] = [339.0, 15.0]
+            det["origin_px"] = [256.0, 24.0]
             det["px_per_ft_x"] = 6.77
             det["px_per_ft_y"] = 6.77
             det["status"] = "traced"
@@ -1504,7 +1524,7 @@ def build_22_a22(record: dict[str, Any]) -> None:
         elif did == "5_6/A22":
             det["bbox_px"] = [255, 229, 515, 354]
         elif did == "STAIR2_SECT/A22":
-            det["origin_px"] = [195.0, 408.0]
+            det["origin_px"] = [126.0, 414.0]
             det["px_per_ft_x"] = 6.77
             det["px_per_ft_y"] = 6.77
             det["status"] = "traced"
@@ -1516,9 +1536,10 @@ def build_22_a22(record: dict[str, Any]) -> None:
 
     items: list[dict[str, Any]] = []
 
-    # STAIR1_SECT/A22 (ox=339, oy=15, sc=6.77, bbox=[162, 0, 446, 228])
-    ox, oy, sc = 339.0, 15.0, 6.77
+    # STAIR1_SECT/A22 (F.O.C. x=256, L3 y=24, sc=6.77, bbox=[162, 0, 446, 228])
+    ox, oy, sc = 256.0, 24.0, 6.77
     tbs1 = TraceBuilder("a22s1", "STAIR1_SECT/A22")
+    tbs1.add("foc", "datum_line", _px_poly(ox, oy, sc, [(256, 24), (256, 214)]), ingetrazo_layer="L-ANNO-FOC", notes="STAIR1_SECT/A22 West Concrete Cheek Wall F.O.C. (u=0)", label="F.O.C.")
     for y_dat, lbl, pill in ((24, "L3", "L3 +128'-6\""), (118, "L2", "L2 +114'-6\""), (212, "L1", "L1 +100'-0\"")):
         tbs1.add(f"dat-{lbl.lower()}", "datum_line", _px_poly(ox, oy, sc, [(200, y_dat), (420, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"STAIR1_SECT/A22 {pill}", label=pill)
     tbs1.wall_poly("wall-w", _px_rect(ox, oy, sc, 256, 58, 264, 214), "Stair 1 West Concrete Cheek Wall", mat=MAT_CONC, thick_in=14.0)
@@ -1534,9 +1555,10 @@ def build_22_a22(record: dict[str, Any]) -> None:
     tbs1.add("flight-lower", "stair_flight", _px_poly(ox, oy, sc, [(294, 168), (362, 212)]), closed=False, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Stair 1 Lower Flight")
     items.extend(tbs1.items)
 
-    # STAIR2_SECT/A22 (ox=195, oy=408, sc=6.77, bbox=[48, 355, 446, 698])
-    ox, oy, sc = 195.0, 408.0, 6.77
+    # STAIR2_SECT/A22 (F.O.C. x=126, L3 y=414, sc=6.77, bbox=[48, 355, 446, 698])
+    ox, oy, sc = 126.0, 414.0, 6.77
     tbs2 = TraceBuilder("a22s2", "STAIR2_SECT/A22")
+    tbs2.add("foc", "datum_line", _px_poly(ox, oy, sc, [(126, 412), (126, 606)]), ingetrazo_layer="L-ANNO-FOC", notes="STAIR2_SECT/A22 West Concrete Wall F.O.C. (u=0)", label="F.O.C.")
     for y_dat, lbl, pill in ((414, "L3", "L3 +128'-6\""), (446, "READ", "READ +123'-2\""), (512, "L2", "L2 +114'-6\""), (606, "L1", "L1 +100'-0\"")):
         tbs2.add(f"dat-{lbl.lower()}", "datum_line", _px_poly(ox, oy, sc, [(114, y_dat), (434, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"STAIR2_SECT/A22 {pill}", label=pill)
     tbs2.wall_poly("wall-w", _px_rect(ox, oy, sc, 126, 412, 134, 606), "Stair 2 Section B Left Wall", mat=MAT_CONC, thick_in=14.0)
@@ -1569,74 +1591,76 @@ def build_22_a22(record: dict[str, Any]) -> None:
 
 def build_23_a23(record: dict[str, Any]) -> None:
     """Trace Service Core Stair #4 Elevation & Elevator Hoistway Pit Section (23-a23) pixel-locked."""
-    def _px(ox: float, oy: float, sc: float, x: float, y: float) -> tuple[float, float]:
-        return ((x - ox) / sc, (oy - y) / sc)
+    def _px(ox: float, oy: float, scx: float, scy: float, x: float, y: float) -> tuple[float, float]:
+        return ((x - ox) / scx, (oy - y) / scy)
 
-    def _px_rect(ox: float, oy: float, sc: float, x0: float, y0: float, x1: float, y1: float) -> list[list[float]]:
-        u0, v1 = _px(ox, oy, sc, x0, y0)
-        u1, v0 = _px(ox, oy, sc, x1, y1)
+    def _px_rect(ox: float, oy: float, scx: float, scy: float, x0: float, y0: float, x1: float, y1: float) -> list[list[float]]:
+        u0, v1 = _px(ox, oy, scx, scy, x0, y0)
+        u1, v0 = _px(ox, oy, scx, scy, x1, y1)
         return rect_poly(u0, v0, u1, v1)
 
-    def _px_poly(ox: float, oy: float, sc: float, pts: list[tuple[float, float]]) -> list[list[float]]:
-        return _pts_r([_px(ox, oy, sc, x, y) for x, y in pts])
+    def _px_poly(ox: float, oy: float, scx: float, scy: float, pts: list[tuple[float, float]]) -> list[list[float]]:
+        return _pts_r([_px(ox, oy, scx, scy, x, y) for x, y in pts])
 
     for det in record["details"]:
         did = det["detail_id"]
         if did == "STAIR4/A23":
-            det["origin_px"] = [415.0, 255.0]
+            det["origin_px"] = [344.0, 262.0]
             det["px_per_ft_x"] = 6.75
-            det["px_per_ft_y"] = 6.75
+            det["px_per_ft_y"] = 6.95
             det["status"] = "traced"
         elif did == "ELEVATOR/A23":
-            det["origin_px"] = [775.0, 480.0]
+            det["origin_px"] = [868.0, 546.0]
             det["px_per_ft_x"] = 6.75
-            det["px_per_ft_y"] = 6.75
+            det["px_per_ft_y"] = 7.08
             det["status"] = "traced"
 
-    # STAIR4/A23 (ox=415, oy=255, sc=6.75, bbox=[262, 0, 535, 512])
-    ox, oy, sc = 415.0, 255.0, 6.75
+    # STAIR4/A23 (F.O.C. x=344, L3 y=262, scx=6.75, scy=6.95, bbox=[262, 0, 535, 512])
+    ox, oy, scx, scy = 344.0, 262.0, 6.75, 6.95
     tb4 = TraceBuilder("a23s4", "STAIR4/A23")
+    tb4.add("foc", "datum_line", _px_poly(ox, oy, scx, scy, [(344, 262), (344, 460)]), ingetrazo_layer="L-ANNO-FOC", notes="STAIR4/A23 West Core Concrete Wall F.O.C. (u=0)", label="F.O.C.")
     for y_dat, lbl, pill in ((262, "L3", "L3 +128'-6\""), (362, "L2", "L2 +114'-6\""), (460, "L1", "L1 +100'-0\"")):
-        tb4.add(f"dat-{lbl.lower()}", "datum_line", _px_poly(ox, oy, sc, [(310, y_dat), (520, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Stair 4 {pill}", label=pill)
-    tb4.wall_poly("core-w", _px_rect(ox, oy, sc, 344, 268, 352, 460), "Service Core Concrete Wall West", mat=MAT_CONC, thick_in=14.0)
-    tb4.wall_poly("core-e", _px_rect(ox, oy, sc, 496, 260, 504, 460), "Service Core Concrete Wall East", mat=MAT_CONC, thick_in=14.0)
-    tb4.wall_poly("mech-w", _px_rect(ox, oy, sc, 388, 400, 396, 460), "Lower-Left Mechanical Core Wall", mat=MAT_CONC, thick_in=14.0)
-    tb4.wall_poly("mech-top", _px_rect(ox, oy, sc, 352, 400, 396, 404), "Mechanical Core Top Slab", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.wall_poly("upper-curb", _px_rect(ox, oy, sc, 344, 268, 384, 272), "Stair 4 Upper Entry Curb", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.wall_poly("upper-para", _px_rect(ox, oy, sc, 380, 248, 384, 272), "Stair 4 Upper Parapet Wall", mat=MAT_CONC, thick_in=7.0)
-    tb4.wall_poly("land-l3-r", _px_rect(ox, oy, sc, 486, 260, 512, 264), "Stair 4 L3 Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.wall_poly("land-mid", _px_rect(ox, oy, sc, 352, 320, 386, 324), "Stair 4 Mid Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.wall_poly("land-l2-r", _px_rect(ox, oy, sc, 450, 360, 516, 364), "Stair 4 L2 Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.wall_poly("land-low-r", _px_rect(ox, oy, sc, 460, 444, 500, 448), "Stair 4 Lower Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
-    tb4.add("s4-flights", "stair_flight", _px_poly(ox, oy, sc, [(488, 262), (386, 322), (452, 362), (394, 402), (460, 446), (434, 460)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Stair #4 Multi-Level Switchback Flights")
+        tb4.add(f"dat-{lbl.lower()}", "datum_line", _px_poly(ox, oy, scx, scy, [(310, y_dat), (520, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Stair 4 {pill}", label=pill)
+    tb4.wall_poly("core-w", _px_rect(ox, oy, scx, scy, 344, 268, 352, 460), "Service Core Concrete Wall West", mat=MAT_CONC, thick_in=14.0)
+    tb4.wall_poly("core-e", _px_rect(ox, oy, scx, scy, 496, 260, 504, 460), "Service Core Concrete Wall East", mat=MAT_CONC, thick_in=14.0)
+    tb4.wall_poly("mech-w", _px_rect(ox, oy, scx, scy, 388, 400, 396, 460), "Lower-Left Mechanical Core Wall", mat=MAT_CONC, thick_in=14.0)
+    tb4.wall_poly("mech-top", _px_rect(ox, oy, scx, scy, 352, 400, 396, 404), "Mechanical Core Top Slab", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.wall_poly("upper-curb", _px_rect(ox, oy, scx, scy, 344, 268, 384, 272), "Stair 4 Upper Entry Curb", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.wall_poly("upper-para", _px_rect(ox, oy, scx, scy, 380, 248, 384, 272), "Stair 4 Upper Parapet Wall", mat=MAT_CONC, thick_in=7.0)
+    tb4.wall_poly("land-l3-r", _px_rect(ox, oy, scx, scy, 486, 260, 512, 264), "Stair 4 L3 Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.wall_poly("land-mid", _px_rect(ox, oy, scx, scy, 352, 320, 386, 324), "Stair 4 Mid Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.wall_poly("land-l2-r", _px_rect(ox, oy, scx, scy, 450, 360, 516, 364), "Stair 4 L2 Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.wall_poly("land-low-r", _px_rect(ox, oy, scx, scy, 460, 444, 500, 448), "Stair 4 Lower Right Landing", mat=MAT_CONC, kind="structural_slab", thick_in=7.0)
+    tb4.add("s4-flights", "stair_flight", _px_poly(ox, oy, scx, scy, [(488, 262), (386, 322), (452, 362), (394, 402), (460, 446), (434, 460)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Stair #4 Multi-Level Switchback Flights")
 
-    # ELEVATOR/A23 (ox=775, oy=480, sc=6.75, bbox=[666, 265, 916, 698])
-    ox, oy, sc = 775.0, 480.0, 6.75
+    # ELEVATOR/A23 (F.O.C. x=868, L2 y=546, scx=6.75, scy=7.08, bbox=[666, 265, 916, 698])
+    ox, oy, scx, scy = 868.0, 546.0, 6.75, 7.08
     tbe = TraceBuilder("a23el", "ELEVATOR/A23")
+    tbe.add("foc", "datum_line", _px_poly(ox, oy, scx, scy, [(868, 356), (868, 676)]), ingetrazo_layer="L-ANNO-FOC", notes="ELEVATOR/A23 West Hoistway Concrete Wall F.O.C. (u=0)", label="F.O.C.")
     # Plan Level 3
-    tbe.wall_poly("p3-top", _px_rect(ox, oy, sc, 760, 376, 812, 382), "Elevator Plan L3 North Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p3-l", _px_rect(ox, oy, sc, 774, 382, 780, 434), "Elevator Plan L3 West Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p3-r", _px_rect(ox, oy, sc, 806, 382, 812, 434), "Elevator Plan L3 East Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p3-bot", _px_rect(ox, oy, sc, 774, 430, 812, 436), "Elevator Plan L3 South Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p3-top", _px_rect(ox, oy, scx, scy, 760, 376, 812, 382), "Elevator Plan L3 North Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p3-l", _px_rect(ox, oy, scx, scy, 774, 382, 780, 434), "Elevator Plan L3 West Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p3-r", _px_rect(ox, oy, scx, scy, 806, 382, 812, 434), "Elevator Plan L3 East Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p3-bot", _px_rect(ox, oy, scx, scy, 774, 430, 812, 436), "Elevator Plan L3 South Wall", mat=MAT_CONC, thick_in=10.5)
     # Plan Level 2
-    tbe.wall_poly("p2-top", _px_rect(ox, oy, sc, 760, 486, 812, 492), "Elevator Plan L2 North Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p2-l", _px_rect(ox, oy, sc, 774, 492, 780, 546), "Elevator Plan L2 West Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p2-r", _px_rect(ox, oy, sc, 806, 492, 812, 546), "Elevator Plan L2 East Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p2-bot", _px_rect(ox, oy, sc, 774, 540, 812, 548), "Elevator Plan L2 South Wall", mat=MAT_CONC, thick_in=14.0)
+    tbe.wall_poly("p2-top", _px_rect(ox, oy, scx, scy, 760, 486, 812, 492), "Elevator Plan L2 North Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p2-l", _px_rect(ox, oy, scx, scy, 774, 492, 780, 546), "Elevator Plan L2 West Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p2-r", _px_rect(ox, oy, scx, scy, 806, 492, 812, 546), "Elevator Plan L2 East Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p2-bot", _px_rect(ox, oy, scx, scy, 774, 540, 812, 548), "Elevator Plan L2 South Wall", mat=MAT_CONC, thick_in=14.0)
     # Plan Level 1
-    tbe.wall_poly("p1-top", _px_rect(ox, oy, sc, 768, 600, 812, 606), "Elevator Plan L1 North Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p1-l", _px_rect(ox, oy, sc, 768, 606, 776, 664), "Elevator Plan L1 West Wall", mat=MAT_CONC, thick_in=14.0)
-    tbe.wall_poly("p1-r", _px_rect(ox, oy, sc, 806, 606, 812, 664), "Elevator Plan L1 East Wall", mat=MAT_CONC, thick_in=10.5)
-    tbe.wall_poly("p1-bot", _px_rect(ox, oy, sc, 768, 658, 812, 664), "Elevator Plan L1 South Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p1-top", _px_rect(ox, oy, scx, scy, 768, 600, 812, 606), "Elevator Plan L1 North Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p1-l", _px_rect(ox, oy, scx, scy, 768, 606, 776, 664), "Elevator Plan L1 West Wall", mat=MAT_CONC, thick_in=14.0)
+    tbe.wall_poly("p1-r", _px_rect(ox, oy, scx, scy, 806, 606, 812, 664), "Elevator Plan L1 East Wall", mat=MAT_CONC, thick_in=10.5)
+    tbe.wall_poly("p1-bot", _px_rect(ox, oy, scx, scy, 768, 658, 812, 664), "Elevator Plan L1 South Wall", mat=MAT_CONC, thick_in=10.5)
     # Hoistway Section (right)
     for y_dat, slug, pill in ((356, "roof", "ROOF +143'"), (444, "l3", "L3 +128'-6\""), (546, "l2", "L2 +114'-6\""), (646, "l1", "L1 +100'-0\""), (674, "pit", "PIT")):
-        tbe.add(f"dat-{slug}", "datum_line", _px_poly(ox, oy, sc, [(845, y_dat), (914, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Elevator Hoistway {pill}", label=pill)
-    tbe.wall_poly("shaft-w", _px_rect(ox, oy, sc, 868, 356, 876, 676), "Elevator Concrete Hoistway Wall West", mat=MAT_CONC, thick_in=14.0)
-    tbe.wall_poly("shaft-e", _px_rect(ox, oy, sc, 906, 356, 914, 676), "Elevator Concrete Hoistway Wall East", mat=MAT_CONC, thick_in=14.0)
-    tbe.wall_poly("shaft-roof", _px_rect(ox, oy, sc, 852, 354, 914, 360), "Elevator Hoistway Roof Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
-    tbe.wall_poly("stub-l3", _px_rect(ox, oy, sc, 850, 442, 870, 448), "Elevator L3 Floor Stub Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
-    tbe.wall_poly("stub-l2", _px_rect(ox, oy, sc, 850, 544, 870, 550), "Elevator L2 Floor Stub Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
-    tbe.wall_poly("pit-slab", _px_rect(ox, oy, sc, 868, 670, 914, 678), "Elevator Deep Sump Pit Slab", mat=MAT_CONC, kind="structural_slab", thick_in=14.0)
+        tbe.add(f"dat-{slug}", "datum_line", _px_poly(ox, oy, scx, scy, [(845, y_dat), (914, y_dat)]), ingetrazo_layer="L-ANNO-DAT", notes=f"Elevator Hoistway {pill}", label=pill)
+    tbe.wall_poly("shaft-w", _px_rect(ox, oy, scx, scy, 868, 356, 876, 676), "Elevator Concrete Hoistway Wall West", mat=MAT_CONC, thick_in=14.0)
+    tbe.wall_poly("shaft-e", _px_rect(ox, oy, scx, scy, 906, 356, 914, 676), "Elevator Concrete Hoistway Wall East", mat=MAT_CONC, thick_in=14.0)
+    tbe.wall_poly("shaft-roof", _px_rect(ox, oy, scx, scy, 852, 354, 914, 360), "Elevator Hoistway Roof Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
+    tbe.wall_poly("stub-l3", _px_rect(ox, oy, scx, scy, 850, 442, 870, 448), "Elevator L3 Floor Stub Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
+    tbe.wall_poly("stub-l2", _px_rect(ox, oy, scx, scy, 850, 544, 870, 550), "Elevator L2 Floor Stub Slab", mat=MAT_CONC, kind="structural_slab", thick_in=10.5)
+    tbe.wall_poly("pit-slab", _px_rect(ox, oy, scx, scy, 868, 670, 914, 678), "Elevator Deep Sump Pit Slab", mat=MAT_CONC, kind="structural_slab", thick_in=14.0)
 
     record["primitives"] = tb4.items + tbe.items
 
@@ -1740,9 +1764,9 @@ def build_37_s6(record: dict[str, Any]) -> None:
             det["px_per_ft_y"] = 6.75
             det["status"] = "traced"
         elif did == "RET_WALL/S6":
-            det["origin_px"] = [342.0, 664.0]
+            det["origin_px"] = [330.0, 664.0]
             det["px_per_ft_x"] = 13.5
-            det["px_per_ft_y"] = 11.8
+            det["px_per_ft_y"] = 10.86
             det["status"] = "traced"
 
     # C/S6 — Straight drilled concrete caisson pier & grade beam cap
@@ -1760,13 +1784,14 @@ def build_37_s6(record: dict[str, Any]) -> None:
     tbe.wall_poly("pit-s", rect_poly(-4.2, -5.0, 4.2, -4.0), "Elevator Pit South Wall", mat=MAT_CONC, thick_in=12.0)
     tbe.wall_poly("pit-n", rect_poly(-4.2, 4.0, 4.2, 5.0), "Elevator Pit North Wall", mat=MAT_CONC, thick_in=12.0)
 
-    # RET_WALL/S6 — Retaining wall section pixel-locked to printed scan ink (origin on L2 y=664)
+    # RET_WALL/S6 — Retaining wall section pixel-locked to printed scan ink (F.O.C. x=330, L2 y=664, sy=10.86 -> L3 exact Z=0.00')
     tbr = TraceBuilder("s6ret", "RET_WALL/S6")
-    tbr.add("dat-l3", "datum_line", _pts_r([_px(342.0, 664.0, 13.5, 11.8, 285, 512), _px(342.0, 664.0, 13.5, 11.8, 520, 512)]), ingetrazo_layer="L-ANNO-DAT", notes="RET_WALL/S6 Level #3 Slab EL. +128'-6\"", label="L3 +128'-6\"")
-    tbr.add("dat-l2", "datum_line", _pts_r([_px(342.0, 664.0, 13.5, 11.8, 285, 664), _px(342.0, 664.0, 13.5, 11.8, 520, 664)]), ingetrazo_layer="L-ANNO-DAT", notes="RET_WALL/S6 Level #2 Slab EL. +114'-6\"", label="L2 +114'-6\"")
-    tbr.wall_poly("ret-head", _px_rect(342.0, 664.0, 13.5, 11.8, 316, 512, 364, 524), "Retaining Wall Top Slab T-Head", mat=MAT_CONC, kind="structural_slab", thick_in=12.2)
-    tbr.wall_poly("ret-stem", _px_rect(342.0, 664.0, 13.5, 11.8, 330, 524, 344, 664), "Cantilever Concrete Retaining Wall Stem", mat=MAT_CONC, thick_in=12.4)
-    tbr.wall_poly("ret-foot", _px_rect(342.0, 664.0, 13.5, 11.8, 328, 664, 352, 692), "Retaining Wall Bottom Grade-Beam Footing", mat=MAT_CONC, thick_in=21.3)
+    tbr.add("foc", "datum_line", _pts_r([_px(330.0, 664.0, 13.5, 10.86, 330, 505), _px(330.0, 664.0, 13.5, 10.86, 330, 692)]), ingetrazo_layer="L-ANNO-FOC", notes="RET_WALL/S6 Vertical Face of Concrete Alignment Axis (u=0)", label="F.O.C.")
+    tbr.add("dat-l3", "datum_line", _pts_r([_px(330.0, 664.0, 13.5, 10.86, 285, 512), _px(330.0, 664.0, 13.5, 10.86, 520, 512)]), ingetrazo_layer="L-ANNO-DAT", notes="RET_WALL/S6 Level #3 Slab EL. +128'-6\"", label="L3 +128'-6\"")
+    tbr.add("dat-l2", "datum_line", _pts_r([_px(330.0, 664.0, 13.5, 10.86, 285, 664), _px(330.0, 664.0, 13.5, 10.86, 520, 664)]), ingetrazo_layer="L-ANNO-DAT", notes="RET_WALL/S6 Level #2 Slab EL. +114'-6\"", label="L2 +114'-6\"")
+    tbr.wall_poly("ret-head", _px_rect(330.0, 664.0, 13.5, 10.86, 316, 512, 364, 524), "Retaining Wall Top Slab T-Head", mat=MAT_CONC, kind="structural_slab", thick_in=12.2)
+    tbr.wall_poly("ret-stem", _px_rect(330.0, 664.0, 13.5, 10.86, 330, 524, 344, 664), "Cantilever Concrete Retaining Wall Stem", mat=MAT_CONC, thick_in=12.4)
+    tbr.wall_poly("ret-foot", _px_rect(330.0, 664.0, 13.5, 10.86, 328, 664, 352, 692), "Retaining Wall Bottom Grade-Beam Footing", mat=MAT_CONC, thick_in=21.3)
 
     record["primitives"] = tbc.items + tbe.items + tbr.items
 

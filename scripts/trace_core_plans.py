@@ -311,9 +311,9 @@ def _add_l3_overhead(tb: TraceBuilder, *, include_drum: bool = False) -> None:
 
 def _add_l2_overhead(tb: TraceBuilder) -> None:
     """Emit Level 2 Overhead / RCP elements shared identically by 04-a4 and 09-a9."""
-    tb.add("ovhd-well-31", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_WELL_L2_WALL, 12.0, 168.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead R=31'-10\" Mezzanine Parapet Edge (A4 <-> A9)")
-    tb.add("ovhd-well-44", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_MEZZ_OPENING, 12.0, 168.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead R=44'-0\" Open to Level 3 Floor Above (A4 <-> A9)")
-    tb.add("ovhd-slope-47", "overhead_line", _pts_r(arc_pts(G.WP3A, 47.5, 14.0, 166.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead Sloped Soffit Crease R=47'-6\" (A4 <-> A9)")
+    tb.add("ovhd-well-31", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_WELL_L2_WALL, 24.0, 156.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead R=31'-10\" Mezzanine Parapet Edge (A4 <-> A9)")
+    tb.add("ovhd-well-44", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_MEZZ_OPENING, 24.0, 156.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead R=44'-0\" Open to Level 3 Floor Above (A4 <-> A9)")
+    tb.add("ovhd-slope-47", "overhead_line", _pts_r(arc_pts(G.WP3A, 47.5, 24.0, 156.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Overhead Sloped Soffit Crease R=47'-6\" (A4 <-> A9)")
     for letter, deg, col_key, r_end in (
         ("b", G.RAY_B_DEG, "Well_1_WNW", 82.0),
         ("c", G.RAY_C_DEG, "Well_2_NNW", 85.0),
@@ -928,7 +928,6 @@ def build_04_a4(record: dict[str, Any]) -> None:
     # 6. Well Atrium Curves + Coordinated Overhead RCP + Plumb Switchback Stairs #2 (West & East) & SE Stair #3
     tb.add("well-parapet-arc", "construction_arc", _pts_r(arc_pts(G.WP3A, 22.0, 5.0, 178.0, steps=36)), ingetrazo_layer="L-WELL-ARC", notes="Level 2 Central Well Inner Atrium Curve")
     tb.add("well-enclosure-arc", "interior_partition", _pts_r(arc_pts(G.WP3A, 22.8, 5.0, 178.0, steps=36)), fabrica_material_id=MAT_GYPSUM, ingetrazo_layer="L-WALL-INT", notes="Level 2 Outer Well Atrium Wall")
-    _add_l2_overhead(tb)
     _add_switchback_stairs(tb, stair_mat=MAT_CONC, include_walls=True, note_prefix="Level 2 Plumb: ")
     tb.add("stair-5", "stair_flight", _pts_r(get_well_stairs_ft()[4]), closed=True, fabrica_material_id=MAT_CONC, ingetrazo_layer="L-STAIR", notes="Level 2 SE Stair #3")
     for t_idx, seg in enumerate(_stair_treads((st["x_w"] + 0.4, -4.0), 0.0, -1.0, 14.0, st["x_mid"] - st["x_w"] - 0.8, 0.0, 11) + _stair_treads((st["x_mid"] + 0.4, -4.0), 0.0, -1.0, 14.0, st["x_e"] - st["x_mid"] - 0.8, 0.0, 11), start=1):
@@ -1105,9 +1104,15 @@ def build_10_a10(record: dict[str, Any]) -> None:
     for l_idx, gy in enumerate([-22.0, -27.5, -33.0, -38.5, -44.5], start=1):
         tb.add(f"lobby-coffer-y-{l_idx:02d}", "overhead_line", _pts_r([(-34.0, gy), (15.0, gy)]), fabrica_material_id=MAT_CONC, ingetrazo_layer="L-CLNG-LIGHT", notes="Main Lobby ceiling coffer/lighting grid (E-W)")
 
-    # Radial Reading Room acoustic / lighting ceiling coves (R = 46'-6" & R = 78'-6")
-    tb.add("clng-cove-inner", "overhead_line", _pts_r(arc_pts(G.WP3A, 46.5, 18.0, 166.0, steps=44)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes="Reading Room inner acoustic/lighting ceiling cove R=46'-6\"")
-    tb.add("clng-cove-outer", "overhead_line", _pts_r(arc_pts(G.WP3A, 78.5, 28.0, 162.0, steps=44)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes="Reading Room outer perimeter lighting cove R=78'-6\"")
+    # Radial Reading Room inner acoustic/lighting cove + 4 faceted perimeter soffit segments (inset 6.0')
+    tb.add("clng-cove-inner", "overhead_line", _pts_r(arc_pts(G.WP3A, 46.5, 24.0, 156.0, steps=44)), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes="Reading Room inner acoustic/lighting ceiling cove R=46'-6\"")
+    for b_idx, (bp0, bp1) in enumerate(get_faceted_curtain_bays_ft(), start=1):
+        bdx, bdy = bp1[0] - bp0[0], bp1[1] - bp0[1]
+        blen = math.hypot(bdx, bdy)
+        bnx, bny = bdy / blen, -bdx / blen
+        q0 = (bp0[0] + 6.0 * bnx, bp0[1] + 6.0 * bny)
+        q1 = (bp1[0] + 6.0 * bnx, bp1[1] + 6.0 * bny)
+        tb.add(f"clng-soffit-b{b_idx}", "overhead_line", _pts_r([q0, q1]), fabrica_material_id=MAT_WOOD_STRUCT, ingetrazo_layer="L-CLNG-LIGHT", notes=f"Reading Room Bay #{b_idx} faceted perimeter ceiling soffit (6' inset)")
     record["primitives"] = tb.items
 
 
@@ -1143,7 +1148,21 @@ def build_08_a8(record: dict[str, Any]) -> None:
 
     tb = TraceBuilder("a8", "PLAN/A8")
     _add_shared_rays_and_wps(tb, xmin=-135.0, ymin=-32.0, xmax=105.0, ymax=105.0, emit_wps=True)
-    _add_l1_overhead(tb)
+    V = VERTICAL_STACK
+    st = V["stair14"]
+    tb.add("l1-above-south", "overhead_line", _pts_r([(st["x_e"], V["y_grid4_wall"]), (V["x_aud_e"], V["y_grid4_wall"])]), ingetrazo_layer="L-CLNG-OVHD", notes="Extent of Level 2 Mechanical Wall Above (Grid 4, A3 <-> A8)")
+    l1_bays, _ = _l1_north_bay_segments()
+    for b_idx, (bp0, bp1) in enumerate(l1_bays, start=1):
+        tb.add(f"l1-soffit-b{b_idx}", "overhead_line", _pts_r([bp0, bp1]), ingetrazo_layer="L-CLNG-OVHD", notes=f"Level 1 Bay #{b_idx} perimeter ceiling soffit chord")
+    tb.add("l1-drum-soffit", "overhead_line", _pts_r(arc_pts(G.WP3A, G.R_WELL_L2_WALL, 24.0, 156.0, steps=40)), ingetrazo_layer="L-CLNG-OVHD", notes="Level 1 inner drum soffit ring R=31'-10\"")
+    for letter, deg, r_end in (
+        ("b", G.RAY_B_DEG, 82.0),
+        ("c", G.RAY_C_DEG, 85.0),
+        ("d", G.RAY_D_DEG, 94.0),
+    ):
+        p0 = polar_pt(G.WP3A, 32.0, deg)
+        p1 = polar_pt(G.WP3, r_end, deg)
+        tb.add(f"ovhd-rib-{letter}", "overhead_line", _pts_r([p0, p1]), ingetrazo_layer="L-CLNG-OVHD", notes=f"Level 1 RCP radial concrete rib along Ray {letter.upper()}")
     record["primitives"] = tb.items
 
 
@@ -1478,6 +1497,13 @@ def build_45_s14(record: dict[str, Any]) -> None:
         ("V-S14-F-L1", -28.5, None, "0_Regulating_Grid", "H-Column Section F Level 1 Datum (EL. +100'-0\", Z = -28'-6\")"),
         ("V-S14-F-FOOTING", -44.0, None, "0_Regulating_Grid", "H-Column Top of Footing Datum (Z = -44'-0\")"),
     ]
+    _s14_lbls = {
+        "V-S14-F-ROOF": "T.O. WF +143'-9\"",
+        "V-S14-F-L3": "L3 +128'-6\"",
+        "V-S14-F-L2": "L2 +114'-6\"",
+        "V-S14-F-L1": "L1 +100'-0\"",
+        "V-S14-F-FOOTING": "FOOTING -44'",
+    }
     for fid, z_v, mat_id, layer_name, note in datum_specs:
         new_prims.append(
             {
@@ -1491,8 +1517,24 @@ def build_45_s14(record: dict[str, Any]) -> None:
                 "fabrica_material_id": mat_id,
                 "ingetrazo_layer": layer_name,
                 "notes": note,
+                "label": _s14_lbls.get(fid),
             }
         )
+    new_prims.append(
+        {
+            "id": "V-S14-F-FOC",
+            "detail_id": "F/S14",
+            "kind": "datum_line",
+            "points_ft": [[0.0, -44.0], [0.0, 16.6]],
+            "closed": False,
+            "thickness_in": None,
+            "material_id": None,
+            "fabrica_material_id": None,
+            "ingetrazo_layer": "L-ANNO-FOC",
+            "notes": "H-Column Outer Concrete Web Face Reference Axis (u = 0.0)",
+            "label": "F.O.C. WEB",
+        }
+    )
     new_prims.extend(tb_f.items)
 
     # Rebind facts cleanly to atomic detail IDs
@@ -2239,10 +2281,13 @@ def build_36_s5(record: dict[str, Any]) -> None:
     ]
     for idx, ((k0, k1), bay, offs) in enumerate(zip(bay_pairs, get_faceted_curtain_bays_ft(), purlin_offsets), start=1):
         p0, p1 = bay
-        tb.add(f"eave-21wf96-{idx}", "structural_member", thick_wall_poly(p0, p1, 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Perimeter 21WF96 Edge Beam Bay #{idx}")
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         bay_len = math.hypot(dx, dy)
         nx, ny = dy / bay_len, -dx / bay_len
+        eave_inset = 1.8 if idx in (3, 4) else 0.0
+        ep0 = (p0[0] + eave_inset * nx, p0[1] + eave_inset * ny)
+        ep1 = (p1[0] + eave_inset * nx, p1[1] + eave_inset * ny)
+        tb.add(f"eave-21wf96-{idx}", "structural_member", thick_wall_poly(ep0, ep1, 0.72), closed=True, thickness_in=8.6, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes=f"Perimeter 21WF96 Edge Beam Bay #{idx}")
         r0_a, r0_b = well_nodes[k0], ray_outer_targets[k0]
         r1_a, r1_b = well_nodes[k1], ray_outer_targets[k1]
         len0_sq = (r0_b[0] - r0_a[0]) ** 2 + (r0_b[1] - r0_a[1]) ** 2
@@ -2262,9 +2307,10 @@ def build_36_s5(record: dict[str, Any]) -> None:
                     eave_in_0, eave_in_1 = ix0, ix1
         if eave_in_0 is not None and eave_in_1 is not None:
             n_out = 5 if idx in (1, 2) else 6
+            rafter_len = offs[0] - eave_inset
             for r_i in range(1, n_out):
                 rs = _lerp_pt(eave_in_0, eave_in_1, r_i / float(n_out))
-                re = (rs[0] - offs[0] * nx, rs[1] - offs[0] * ny)
+                re = (rs[0] - rafter_len * nx, rs[1] - rafter_len * ny)
                 tb.add(f"rafter-8wf17-b{idx}-{r_i}", "structural_member", thick_wall_poly(rs, re, 0.42), closed=True, thickness_in=5.0, fabrica_material_id=MAT_STEEL, ingetrazo_layer="L-STR-STEEL", notes="Cantilevered 8WF17 North Eave Rafter")
 
     # Daylight scoop radial 8WF17 rafters & concentric steel curb arcs

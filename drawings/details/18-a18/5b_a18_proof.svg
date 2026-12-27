@@ -44,21 +44,24 @@
   <line x1="122.0" y1="920.0" x2="150.0" y2="920.0" stroke="#f59e0b" stroke-width="2" />
   <line x1="136.0" y1="906.0" x2="136.0" y2="934.0" stroke="#f59e0b" stroke-width="2" />
   <g id="layer-datum">
-    <polyline id="a18d5b-001-brk-left" points="56.0,68.0 56.0,530.5 49.1,535.3 62.8,540.6 56.0,545.5 56.0,1008.0" fill="none" fill-opacity="0" stroke="#c026d3" stroke-width="1.69" stroke-opacity="0.92" stroke-dasharray="6,3" />
-    <polyline id="a18d5b-002-dat-24wf" points="64.0,584.0 344.0,584.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.50" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a18d5b-001-foc" points="136.0,188.0 136.0,1048.0" fill="none" fill-opacity="0" stroke="#0d9488" stroke-width="1.69" stroke-opacity="0.92" stroke-dasharray="8,3,2,3" />
+    <rect x="136.0" y="180.2" width="50.7" height="15.6" rx="3.8" fill="#ffffff" fill-opacity="0.92" stroke="#0d9488" stroke-width="1.50" />
+    <text x="141.0" y="191.3" fill="#0d9488" font-family="monospace" font-size="9.4" font-weight="700">CL 24WF</text>
+    <polyline id="a18d5b-002-brk-left" points="56.0,68.0 56.0,530.5 49.1,535.3 62.8,540.6 56.0,545.5 56.0,1008.0" fill="none" fill-opacity="0" stroke="#c026d3" stroke-width="1.69" stroke-opacity="0.92" stroke-dasharray="6,3" />
+    <polyline id="a18d5b-003-dat-24wf" points="64.0,584.0 344.0,584.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.50" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="64.0" y="576.2" width="85.6" height="15.6" rx="3.8" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.50" />
     <text x="69.0" y="587.3" fill="#0284c7" font-family="monospace" font-size="9.4" font-weight="700">24WF +143'-9"</text>
-    <polyline id="a18d5b-003-dat-ceil" points="64.0,920.0 344.0,920.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.50" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a18d5b-004-dat-ceil" points="64.0,920.0 344.0,920.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.50" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="64.0" y="912.2" width="91.4" height="15.6" rx="3.8" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.50" />
     <text x="69.0" y="923.3" fill="#0284c7" font-family="monospace" font-size="9.4" font-weight="700">CEIL +139'-10"</text>
   </g>
   <g id="layer-steel_a36">
-    <polygon id="a18d5b-004-hdr-24wf68-ibeam" points="96.0,792.0 176.0,792.0 176.0,778.0 143.0,778.0 143.0,598.0 176.0,598.0 176.0,584.0 96.0,584.0 96.0,598.0 129.0,598.0 129.0,778.0 96.0,778.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a18d5b-005-hdr-24wf68-ibeam" points="96.0,792.0 176.0,792.0 176.0,778.0 143.0,778.0 143.0,598.0 176.0,598.0 176.0,584.0 96.0,584.0 96.0,598.0 129.0,598.0 129.0,778.0 96.0,778.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.75" stroke-opacity="0.92" />
   </g>
   <g id="layer-clt_plywood_laminated">
-    <polygon id="a18d5b-005-hdr-casing" points="88.0,816.0 188.0,816.0 188.0,560.0 88.0,560.0" fill="#facc15" fill-opacity="0.20" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
-    <polyline id="a18d5b-006-col-edge-l" points="68.0,320.0 68.0,1048.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
-    <polyline id="a18d5b-007-col-edge-r" points="188.0,320.0 188.0,1048.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
+    <polygon id="a18d5b-006-hdr-casing" points="88.0,816.0 188.0,816.0 188.0,560.0 88.0,560.0" fill="#facc15" fill-opacity="0.20" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
+    <polyline id="a18d5b-007-col-edge-l" points="68.0,320.0 68.0,1048.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
+    <polyline id="a18d5b-008-col-edge-r" points="188.0,320.0 188.0,1048.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.75" stroke-opacity="0.92" />
   </g>
   <g id="material-legend">
     <rect x="48.0" y="1116" width="12" height="12" fill="#fb7185" fill-opacity="0.55" stroke="#be123c" stroke-width="1.5" rx="2" />

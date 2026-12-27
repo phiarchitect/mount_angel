@@ -231,10 +231,10 @@
       "scale_label": "3/4\" = 1'-0\"",
       "scale_ratio": 16.0,
       "px_per_ft_x": 13.5,
-      "px_per_ft_y": 11.8,
+      "px_per_ft_y": 10.86,
       "scale_source": "predicted_from_sheet_dpi",
       "origin_px": [
-        342.0,
+        330.0,
         664.0
       ],
       "rot_deg": 0.0,
@@ -570,17 +570,39 @@
       "label": null
     },
     {
-      "id": "s6ret-001-dat-l3",
+      "id": "s6ret-001-foc",
       "detail_id": "RET_WALL/S6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.222,
-          12.881
+          0.0,
+          14.641
         ],
         [
-          13.185,
-          12.881
+          0.0,
+          -2.578
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-ANNO-FOC",
+      "notes": "RET_WALL/S6 Vertical Face of Concrete Alignment Axis (u=0)",
+      "label": "F.O.C."
+    },
+    {
+      "id": "s6ret-002-dat-l3",
+      "detail_id": "RET_WALL/S6",
+      "kind": "datum_line",
+      "points_ft": [
+        [
+          -3.333,
+          13.996
+        ],
+        [
+          14.074,
+          13.996
         ]
       ],
       "closed": false,
@@ -592,16 +614,16 @@
       "label": "L3 +128'-6\""
     },
     {
-      "id": "s6ret-002-dat-l2",
+      "id": "s6ret-003-dat-l2",
       "detail_id": "RET_WALL/S6",
       "kind": "datum_line",
       "points_ft": [
         [
-          -4.222,
+          -3.333,
           0.0
         ],
         [
-          13.185,
+          14.074,
           0.0
         ]
       ],
@@ -614,25 +636,25 @@
       "label": "L2 +114'-6\""
     },
     {
-      "id": "s6ret-003-ret-head",
+      "id": "s6ret-004-ret-head",
       "detail_id": "RET_WALL/S6",
       "kind": "structural_slab",
       "points_ft": [
         [
-          -1.926,
-          11.864
+          -1.037,
+          12.891
         ],
         [
-          1.63,
-          11.864
+          2.519,
+          12.891
         ],
         [
-          1.63,
-          12.881
+          2.519,
+          13.996
         ],
         [
-          -1.926,
-          12.881
+          -1.037,
+          13.996
         ]
       ],
       "closed": true,
@@ -644,25 +666,25 @@
       "label": null
     },
     {
-      "id": "s6ret-004-ret-stem",
+      "id": "s6ret-005-ret-stem",
       "detail_id": "RET_WALL/S6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -0.889,
+          0.0,
           0.0
         ],
         [
-          0.148,
+          1.037,
           0.0
         ],
         [
-          0.148,
-          11.864
+          1.037,
+          12.891
         ],
         [
-          -0.889,
-          11.864
+          0.0,
+          12.891
         ]
       ],
       "closed": true,
@@ -674,24 +696,24 @@
       "label": null
     },
     {
-      "id": "s6ret-005-ret-foot",
+      "id": "s6ret-006-ret-foot",
       "detail_id": "RET_WALL/S6",
       "kind": "structural_wall",
       "points_ft": [
         [
-          -1.037,
-          -2.373
+          -0.148,
+          -2.578
         ],
         [
-          0.741,
-          -2.373
+          1.63,
+          -2.578
         ],
         [
-          0.741,
+          1.63,
           0.0
         ],
         [
-          -1.037,
+          -0.148,
           0.0
         ]
       ],

@@ -34,9 +34,9 @@
     <rect id="bbox-1/A7" x="864" y="0" width="204" height="305" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="864" y="0" width="157" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="870" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">1/A7 · 1-1/2" = 1'-0"</text>
-    <circle cx="964.0" cy="90.0" r="4" fill="#f59e0b" />
-    <line x1="954.0" y1="90.0" x2="974.0" y2="90.0" stroke="#f59e0b" stroke-width="1.5" />
-    <line x1="964.0" y1="80.0" x2="964.0" y2="100.0" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="968.0" cy="96.0" r="4" fill="#f59e0b" />
+    <line x1="958.0" y1="96.0" x2="978.0" y2="96.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="968.0" y1="86.0" x2="968.0" y2="106.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-8/A7" x="50" y="168" width="172" height="177" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="50" y="150" width="129" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="56" y="163" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">8/A7 · 3" = 1'-0"</text>
@@ -58,9 +58,9 @@
     <rect id="bbox-2/A7" x="864" y="310" width="204" height="388" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="864" y="292" width="157" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="870" y="305" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">2/A7 · 1-1/2" = 1'-0"</text>
-    <circle cx="970.0" cy="440.0" r="4" fill="#f59e0b" />
-    <line x1="960.0" y1="440.0" x2="980.0" y2="440.0" stroke="#f59e0b" stroke-width="1.5" />
-    <line x1="970.0" y1="430.0" x2="970.0" y2="450.0" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="988.0" cy="566.0" r="4" fill="#f59e0b" />
+    <line x1="978.0" y1="566.0" x2="998.0" y2="566.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="988.0" y1="556.0" x2="988.0" y2="576.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-COPPER_EAVE/A7" x="50" y="518" width="194" height="180" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="50" y="500" width="227" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="56" y="513" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">COPPER_EAVE/A7 · 1-1/2" = 1'-0"</text>
@@ -279,42 +279,48 @@
     <polygon id="a7d12-003-conc-top" points="754.0,26.0 804.0,26.0 804.0,2.0 754.0,2.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
     <polygon id="a7d12-004-conc-bot" points="754.0,98.0 804.0,98.0 804.0,48.0 754.0,48.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
     <polygon id="a7d12-005-copper-scupper" points="712.0,42.0 717.0,26.0 804.0,26.0 804.0,42.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polyline id="a7d1-001-dat-deck" points="915.0,96.0 1064.0,96.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="915.0" y="89.7" width="73.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polyline id="a7d1-001-foc" points="968.0,4.0 968.0,150.0" fill="none" fill-opacity="0" stroke="#0d9488" stroke-width="1.35" stroke-opacity="0.92" stroke-dasharray="8,3,2,3" />
+    <rect x="968.0" y="-2.3" width="35.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0d9488" stroke-width="1.20" />
+    <text x="972.0" y="6.6" fill="#0d9488" font-family="monospace" font-size="7.5" font-weight="700">F.O.C.</text>
+    <polyline id="a7d1-002-dat-deck" points="915.0,96.0 1064.0,96.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="915.0" y="89.8" width="73.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="919.0" y="98.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">DECK +144'-10"</text>
-    <polyline id="a7d1-002-dat-1a-deck" points="975.0,222.0 1045.0,222.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a7d1-003-dat-1a-deck" points="975.0,222.0 1045.0,222.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="975.0" y="215.7" width="40.5" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="979.0" y="224.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">1A DECK</text>
-    <polygon id="a7d1-003-d1a-i-beam-wf" points="992.0,262.0 1008.0,262.0 1008.0,259.0 1001.5,259.0 1001.5,225.0 1008.0,225.0 1008.0,222.0 992.0,222.0 992.0,225.0 998.5,225.0 998.5,259.0 992.0,259.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-004-d1a-brick" points="982.0,262.0 992.0,262.0 992.0,184.0 982.0,184.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d1-005-d1a-roof-deck" points="992.0,222.0 1040.0,222.0 1040.0,217.0 992.0,217.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polyline id="a7d1-006-d1a-cant" points="1008.0,205.0 1018.0,217.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-007-d1a-coping" points="980.0,186.0 1010.0,186.0 1010.0,180.0 980.0,180.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-008-d1a-soffit" points="1008.0,234.0 1040.0,234.0 1040.0,224.0 1008.0,224.0" fill="#facc15" fill-opacity="0.28" stroke="#a16207" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d1-009-d1-ext-fascia" points="921.0,136.0 928.0,136.0 928.0,2.0 921.0,2.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-010-d1-fiberglass" points="940.0,118.0 968.0,118.0 968.0,12.0 940.0,12.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d1-011-d1-conc-parapet" points="968.0,118.0 978.0,118.0 978.0,2.0 968.0,2.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d1-012-d1-rigid-insul" points="978.0,74.0 1000.0,74.0 1000.0,12.0 978.0,12.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
-    <polyline id="a7d1-013-d1-fiber-cant" points="1000.0,48.0 1025.0,73.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-014-d1-ltwt-conc" points="1000.0,85.0 1064.0,85.0 1064.0,74.0 1000.0,74.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d1-015-d1-metal-deck" points="1000.0,96.0 1064.0,96.0 1064.0,85.0 1000.0,85.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-016-d1-steel-plate" points="940.0,126.0 1001.0,126.0 1001.0,119.0 940.0,119.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d1-017-d1-wood-block" points="940.0,138.0 972.0,138.0 972.0,126.0 940.0,126.0" fill="#d97706" fill-opacity="0.28" stroke="#78350f" stroke-width="2.00" stroke-opacity="0.92" />
-    <polyline id="a7d1-018-d1-soffit" points="932.0,140.0 1000.0,140.0 1024.0,158.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.40" stroke-opacity="0.92" />
-    <polyline id="a7d2-001-dat-roof-deck" points="960.0,566.0 1065.0,566.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="960.0" y="559.7" width="49.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polygon id="a7d1-004-d1a-i-beam-wf" points="992.0,262.0 1008.0,262.0 1008.0,259.0 1001.5,259.0 1001.5,225.0 1008.0,225.0 1008.0,222.0 992.0,222.0 992.0,225.0 998.5,225.0 998.5,259.0 992.0,259.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-005-d1a-brick" points="982.0,262.0 992.0,262.0 992.0,184.0 982.0,184.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d1-006-d1a-roof-deck" points="992.0,222.0 1040.0,222.0 1040.0,217.0 992.0,217.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polyline id="a7d1-007-d1a-cant" points="1008.0,205.0 1018.0,217.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-008-d1a-coping" points="980.0,186.0 1010.0,186.0 1010.0,180.0 980.0,180.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-009-d1a-soffit" points="1008.0,234.0 1040.0,234.0 1040.0,224.0 1008.0,224.0" fill="#facc15" fill-opacity="0.28" stroke="#a16207" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d1-010-d1-ext-fascia" points="921.0,136.0 928.0,136.0 928.0,2.0 921.0,2.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-011-d1-fiberglass" points="940.0,118.0 968.0,118.0 968.0,12.0 940.0,12.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d1-012-d1-conc-parapet" points="968.0,118.0 978.0,118.0 978.0,2.0 968.0,2.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d1-013-d1-rigid-insul" points="978.0,74.0 1000.0,74.0 1000.0,12.0 978.0,12.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a7d1-014-d1-fiber-cant" points="1000.0,48.0 1025.0,73.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-015-d1-ltwt-conc" points="1000.0,85.0 1064.0,85.0 1064.0,74.0 1000.0,74.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d1-016-d1-metal-deck" points="1000.0,96.0 1064.0,96.0 1064.0,85.0 1000.0,85.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-017-d1-steel-plate" points="940.0,126.0 1001.0,126.0 1001.0,119.0 940.0,119.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d1-018-d1-wood-block" points="940.0,138.0 972.0,138.0 972.0,126.0 940.0,126.0" fill="#d97706" fill-opacity="0.28" stroke="#78350f" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a7d1-019-d1-soffit" points="932.0,140.0 1000.0,140.0 1024.0,158.0" fill="none" fill-opacity="0" stroke="#a16207" stroke-width="1.40" stroke-opacity="0.92" />
+    <polyline id="a7d2-001-foc" points="988.0,314.0 988.0,680.0" fill="none" fill-opacity="0" stroke="#0d9488" stroke-width="1.35" stroke-opacity="0.92" stroke-dasharray="8,3,2,3" />
+    <rect x="988.0" y="307.8" width="35.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0d9488" stroke-width="1.20" />
+    <text x="992.0" y="316.6" fill="#0d9488" font-family="monospace" font-size="7.5" font-weight="700">F.O.C.</text>
+    <polyline id="a7d2-002-dat-roof-deck" points="960.0,566.0 1065.0,566.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="960.0" y="559.8" width="49.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="964.0" y="568.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">ROOF DECK</text>
-    <polygon id="a7d2-002-d3-hero-i-beam-wf" points="1000.0,614.0 1048.0,614.0 1048.0,609.0 1026.5,609.0 1026.5,513.0 1048.0,513.0 1048.0,508.0 1000.0,508.0 1000.0,513.0 1021.5,513.0 1021.5,609.0 1000.0,609.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d2-003-d3-coping" points="991.0,436.0 1048.0,436.0 1048.0,430.0 991.0,430.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d2-004-d3-plywood-fascia" points="963.0,682.0 982.0,682.0 982.0,430.0 963.0,430.0" fill="#d97706" fill-opacity="0.28" stroke="#78350f" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d2-005-d3-alum-flash" points="992.0,626.0 999.0,626.0 999.0,434.0 992.0,434.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d2-006-d3-fiberglass" points="1000.0,609.0 1021.0,609.0 1021.0,513.0 1000.0,513.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
-    <polyline id="a7d2-007-d3-cant" points="1048.0,512.0 1065.0,532.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d2-008-d3-roof-deck" points="1026.0,580.0 1065.0,580.0 1065.0,566.0 1026.0,566.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a7d2-009-d3-window-head" points="996.0,674.0 1065.0,674.0 1065.0,624.0 996.0,624.0" fill="#facc15" fill-opacity="0.28" stroke="#a16207" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d2-010-d2-brick-veneer" points="954.0,382.0 978.0,382.0 978.0,314.0 954.0,314.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d2-011-d2-conc-parapet" points="988.0,382.0 1045.0,382.0 1045.0,314.0 988.0,314.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a7d2-012-d2-counterflash" points="1044.0,382.0 1049.0,382.0 1049.0,314.0 1044.0,314.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-003-d3-hero-i-beam-wf" points="1000.0,614.0 1048.0,614.0 1048.0,609.0 1026.5,609.0 1026.5,513.0 1048.0,513.0 1048.0,508.0 1000.0,508.0 1000.0,513.0 1021.5,513.0 1021.5,609.0 1000.0,609.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-004-d3-coping" points="991.0,436.0 1048.0,436.0 1048.0,430.0 991.0,430.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-005-d3-plywood-fascia" points="963.0,682.0 982.0,682.0 982.0,430.0 963.0,430.0" fill="#d97706" fill-opacity="0.28" stroke="#78350f" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d2-006-d3-alum-flash" points="992.0,626.0 999.0,626.0 999.0,434.0 992.0,434.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-007-d3-fiberglass" points="1000.0,609.0 1021.0,609.0 1021.0,513.0 1000.0,513.0" fill="#e879f9" fill-opacity="0.28" stroke="#c026d3" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a7d2-008-d3-cant" points="1048.0,512.0 1065.0,532.0" fill="none" fill-opacity="0" stroke="#78350f" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-009-d3-roof-deck" points="1026.0,580.0 1065.0,580.0 1065.0,566.0 1026.0,566.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a7d2-010-d3-window-head" points="996.0,674.0 1065.0,674.0 1065.0,624.0 996.0,624.0" fill="#facc15" fill-opacity="0.28" stroke="#a16207" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d2-011-d2-brick-veneer" points="954.0,382.0 978.0,382.0 978.0,314.0 954.0,314.0" fill="#f59e0b" fill-opacity="0.28" stroke="#b45309" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d2-012-d2-conc-parapet" points="988.0,382.0 1045.0,382.0 1045.0,314.0 988.0,314.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a7d2-013-d2-counterflash" points="1044.0,382.0 1049.0,382.0 1049.0,314.0 1044.0,314.0" fill="#fb7185" fill-opacity="0.20" stroke="#be123c" stroke-width="1.40" stroke-opacity="0.92" />
     <polyline id="a7d13-001-dat-roof" points="96.0,370.0 240.0,370.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="96.0" y="363.7" width="54.5" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="100.0" y="372.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">ROOF +145'</text>

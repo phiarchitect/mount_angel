@@ -7,18 +7,18 @@
     <rect id="bbox-STAIR4/A23" x="262" y="0" width="273" height="515" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="2" />
     <rect x="262" y="0" width="185" height="18" fill="#dc2626" fill-opacity="0.9" rx="3" />
     <text x="268" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR4/A23 · 1/4" = 1'-0"</text>
-    <circle cx="415.0" cy="255.0" r="4" fill="#f59e0b" />
-    <line x1="405.0" y1="255.0" x2="425.0" y2="255.0" stroke="#f59e0b" stroke-width="1.5" />
-    <line x1="415.0" y1="245.0" x2="415.0" y2="265.0" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="344.0" cy="262.0" r="4" fill="#f59e0b" />
+    <line x1="334.0" y1="262.0" x2="354.0" y2="262.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="344.0" y1="252.0" x2="344.0" y2="272.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-STAIR5/A23" x="538" y="0" width="374" height="265" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="2" />
     <rect x="538" y="0" width="185" height="18" fill="#dc2626" fill-opacity="0.9" rx="3" />
     <text x="544" y="13" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR5/A23 · 1/4" = 1'-0"</text>
     <rect id="bbox-ELEVATOR/A23" x="665" y="268" width="250" height="430" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="665" y="250" width="199" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="671" y="263" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">ELEVATOR/A23 · 1/4" = 1'-0"</text>
-    <circle cx="775.0" cy="480.0" r="4" fill="#f59e0b" />
-    <line x1="765.0" y1="480.0" x2="785.0" y2="480.0" stroke="#f59e0b" stroke-width="1.5" />
-    <line x1="775.0" y1="470.0" x2="775.0" y2="490.0" stroke="#f59e0b" stroke-width="1.5" />
+    <circle cx="868.0" cy="546.0" r="4" fill="#f59e0b" />
+    <line x1="858.0" y1="546.0" x2="878.0" y2="546.0" stroke="#f59e0b" stroke-width="1.5" />
+    <line x1="868.0" y1="536.0" x2="868.0" y2="556.0" stroke="#f59e0b" stroke-width="1.5" />
     <rect id="bbox-STAIR_DETS/A23" x="345" y="518" width="317" height="180" fill="#ea580c" fill-opacity="0.08" stroke="#ea580c" stroke-width="2" />
     <rect x="345" y="500" width="227" height="18" fill="#ea580c" fill-opacity="0.9" rx="3" />
     <text x="351" y="513" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">STAIR_DETS/A23 · 1-1/2" = 1'-0"</text>
@@ -27,58 +27,64 @@
     <text x="922" y="263" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700">1_TO_5/A23 · 1-1/2" = 1'-0"</text>
   </g>
   <g id="semantic-primitives">
-    <polyline id="a23s4-001-dat-l3" points="310.0,262.0 520.0,262.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="310.0" y="255.7" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polyline id="a23s4-001-foc" points="344.0,262.0 344.0,460.0" fill="none" fill-opacity="0" stroke="#0d9488" stroke-width="1.35" stroke-opacity="0.92" stroke-dasharray="8,3,2,3" />
+    <rect x="344.0" y="255.8" width="35.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0d9488" stroke-width="1.20" />
+    <text x="348.0" y="264.6" fill="#0d9488" font-family="monospace" font-size="7.5" font-weight="700">F.O.C.</text>
+    <polyline id="a23s4-002-dat-l3" points="310.0,262.0 520.0,262.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="310.0" y="255.8" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="314.0" y="264.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L3 +128'-6"</text>
-    <polyline id="a23s4-002-dat-l2" points="310.0,362.0 520.0,362.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="310.0" y="355.8" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polyline id="a23s4-003-dat-l2" points="310.0,362.0 520.0,362.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="310.0" y="355.7" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="314.0" y="364.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L2 +114'-6"</text>
-    <polyline id="a23s4-003-dat-l1" points="310.0,460.0 520.0,460.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23s4-004-dat-l1" points="310.0,460.0 520.0,460.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="310.0" y="453.7" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="314.0" y="462.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L1 +100'-0"</text>
-    <polygon id="a23s4-004-core-w" points="344.0,460.0 352.0,460.0 352.0,268.0 344.0,268.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23s4-005-core-e" points="496.0,460.0 504.0,460.0 504.0,260.0 496.0,260.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23s4-006-mech-w" points="388.0,460.0 396.0,460.0 396.0,400.0 388.0,400.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23s4-007-mech-top" points="352.0,404.0 396.0,404.0 396.0,400.0 352.0,400.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23s4-008-upper-curb" points="344.0,272.0 384.0,272.0 384.0,268.0 344.0,268.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23s4-009-upper-para" points="380.0,272.0 384.0,272.0 384.0,248.0 380.0,248.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23s4-010-land-l3-r" points="486.0,264.0 512.0,264.0 512.0,260.0 486.0,260.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23s4-011-land-mid" points="352.0,324.0 386.0,324.0 386.0,320.0 352.0,320.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23s4-012-land-l2-r" points="450.0,364.0 516.0,364.0 516.0,360.0 450.0,360.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23s4-013-land-low-r" points="460.0,448.0 500.0,448.0 500.0,444.0 460.0,444.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polyline id="a23s4-014-s4-flights" points="488.0,262.0 386.0,322.0 452.0,362.0 394.0,402.0 460.0,446.0 434.0,460.0" fill="none" fill-opacity="0" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23el-001-p3-top" points="760.0,382.0 812.0,382.0 812.0,376.0 760.0,376.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-002-p3-l" points="774.0,434.0 780.0,434.0 780.0,382.0 774.0,382.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-003-p3-r" points="806.0,434.0 812.0,434.0 812.0,382.0 806.0,382.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-004-p3-bot" points="774.0,436.0 812.0,436.0 812.0,430.0 774.0,430.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-005-p2-top" points="760.0,492.0 812.0,492.0 812.0,486.0 760.0,486.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-006-p2-l" points="774.0,546.0 780.0,546.0 780.0,492.0 774.0,492.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-007-p2-r" points="806.0,546.0 812.0,546.0 812.0,492.0 806.0,492.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-008-p2-bot" points="774.0,548.0 812.0,548.0 812.0,540.0 774.0,540.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-009-p1-top" points="768.0,606.0 812.0,606.0 812.0,600.0 768.0,600.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-010-p1-l" points="768.0,664.0 776.0,664.0 776.0,606.0 768.0,606.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-011-p1-r" points="806.0,664.0 812.0,664.0 812.0,606.0 806.0,606.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-012-p1-bot" points="768.0,664.0 812.0,664.0 812.0,658.0 768.0,658.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polyline id="a23el-013-dat-roof" points="845.0,356.0 914.0,356.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polygon id="a23s4-005-core-w" points="344.0,460.0 352.0,460.0 352.0,268.0 344.0,268.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23s4-006-core-e" points="496.0,460.0 504.0,460.0 504.0,260.0 496.0,260.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23s4-007-mech-w" points="388.0,460.0 396.0,460.0 396.0,400.0 388.0,400.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23s4-008-mech-top" points="352.0,404.0 396.0,404.0 396.0,400.0 352.0,400.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23s4-009-upper-curb" points="344.0,272.0 384.0,272.0 384.0,268.0 344.0,268.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23s4-010-upper-para" points="380.0,272.0 384.0,272.0 384.0,248.0 380.0,248.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23s4-011-land-l3-r" points="486.0,264.0 512.0,264.0 512.0,260.0 486.0,260.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23s4-012-land-mid" points="352.0,324.0 386.0,324.0 386.0,320.0 352.0,320.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23s4-013-land-l2-r" points="450.0,364.0 516.0,364.0 516.0,360.0 450.0,360.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23s4-014-land-low-r" points="460.0,448.0 500.0,448.0 500.0,444.0 460.0,444.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polyline id="a23s4-015-s4-flights" points="488.0,262.0 386.0,322.0 452.0,362.0 394.0,402.0 460.0,446.0 434.0,460.0" fill="none" fill-opacity="0" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polyline id="a23el-001-foc" points="868.0,356.0 868.0,676.0" fill="none" fill-opacity="0" stroke="#0d9488" stroke-width="1.35" stroke-opacity="0.92" stroke-dasharray="8,3,2,3" />
+    <rect x="868.0" y="349.8" width="35.9" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0d9488" stroke-width="1.20" />
+    <text x="872.0" y="358.6" fill="#0d9488" font-family="monospace" font-size="7.5" font-weight="700">F.O.C.</text>
+    <polygon id="a23el-002-p3-top" points="760.0,382.0 812.0,382.0 812.0,376.0 760.0,376.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-003-p3-l" points="774.0,434.0 780.0,434.0 780.0,382.0 774.0,382.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-004-p3-r" points="806.0,434.0 812.0,434.0 812.0,382.0 806.0,382.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-005-p3-bot" points="774.0,436.0 812.0,436.0 812.0,430.0 774.0,430.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-006-p2-top" points="760.0,492.0 812.0,492.0 812.0,486.0 760.0,486.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-007-p2-l" points="774.0,546.0 780.0,546.0 780.0,492.0 774.0,492.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-008-p2-r" points="806.0,546.0 812.0,546.0 812.0,492.0 806.0,492.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-009-p2-bot" points="774.0,548.0 812.0,548.0 812.0,540.0 774.0,540.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-010-p1-top" points="768.0,606.0 812.0,606.0 812.0,600.0 768.0,600.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-011-p1-l" points="768.0,664.0 776.0,664.0 776.0,606.0 768.0,606.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-012-p1-r" points="806.0,664.0 812.0,664.0 812.0,606.0 806.0,606.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-013-p1-bot" points="768.0,664.0 812.0,664.0 812.0,658.0 768.0,658.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polyline id="a23el-014-dat-roof" points="845.0,356.0 914.0,356.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="845.0" y="349.8" width="54.5" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="849.0" y="358.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">ROOF +143'</text>
-    <polyline id="a23el-014-dat-l3" points="845.0,444.0 914.0,444.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="845.0" y="437.8" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polyline id="a23el-015-dat-l3" points="845.0,444.0 914.0,444.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="845.0" y="437.7" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="849.0" y="446.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L3 +128'-6"</text>
-    <polyline id="a23el-015-dat-l2" points="845.0,546.0 914.0,546.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23el-016-dat-l2" points="845.0,546.0 914.0,546.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <rect x="845.0" y="539.8" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="849.0" y="548.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L2 +114'-6"</text>
-    <polyline id="a23el-016-dat-l1" points="845.0,646.0 914.0,646.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
-    <rect x="845.0" y="639.8" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
+    <polyline id="a23el-017-dat-l1" points="845.0,646.0 914.0,646.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <rect x="845.0" y="639.7" width="59.1" height="12.5" rx="3.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.20" />
     <text x="849.0" y="648.6" fill="#0284c7" font-family="monospace" font-size="7.5" font-weight="700">L1 +100'-0"</text>
-    <polyline id="a23el-017-dat-pit" points="845.0,674.0 914.0,674.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
+    <polyline id="a23el-018-dat-pit" points="845.0,674.0 914.0,674.0" fill="none" fill-opacity="0" stroke="#0284c7" stroke-width="1.20" stroke-opacity="0.92" stroke-dasharray="6,4" />
     <circle cx="845.0" cy="674.0" r="9.0" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="1.60" />
     <text x="845.0" y="677.2" fill="#0284c7" font-family="monospace" font-size="9.0" font-weight="700" text-anchor="middle">PIT</text>
-    <polygon id="a23el-018-shaft-w" points="868.0,676.0 876.0,676.0 876.0,356.0 868.0,356.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-019-shaft-e" points="906.0,676.0 914.0,676.0 914.0,356.0 906.0,356.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
-    <polygon id="a23el-020-shaft-roof" points="852.0,360.0 914.0,360.0 914.0,354.0 852.0,354.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23el-021-stub-l3" points="850.0,448.0 870.0,448.0 870.0,442.0 850.0,442.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23el-022-stub-l2" points="850.0,550.0 870.0,550.0 870.0,544.0 850.0,544.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
-    <polygon id="a23el-023-pit-slab" points="868.0,678.0 914.0,678.0 914.0,670.0 868.0,670.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23el-019-shaft-w" points="868.0,676.0 876.0,676.0 876.0,356.0 868.0,356.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-020-shaft-e" points="906.0,676.0 914.0,676.0 914.0,356.0 906.0,356.0" fill="#3b82f6" fill-opacity="0.28" stroke="#1d4ed8" stroke-width="2.00" stroke-opacity="0.92" />
+    <polygon id="a23el-021-shaft-roof" points="852.0,360.0 914.0,360.0 914.0,354.0 852.0,354.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23el-022-stub-l3" points="850.0,448.0 870.0,448.0 870.0,442.0 850.0,442.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23el-023-stub-l2" points="850.0,550.0 870.0,550.0 870.0,544.0 850.0,544.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
+    <polygon id="a23el-024-pit-slab" points="868.0,678.0 914.0,678.0 914.0,670.0 868.0,670.0" fill="#3b82f6" fill-opacity="0.20" stroke="#1d4ed8" stroke-width="1.40" stroke-opacity="0.92" />
   </g>
 </svg>

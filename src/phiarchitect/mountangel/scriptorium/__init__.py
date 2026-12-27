@@ -552,6 +552,15 @@ def resolve_primitive_style(prim: dict[str, Any]) -> dict[str, Any]:
     kind = str(prim.get("kind") or "")
     mat_id = str(prim.get("fabrica_material_id") or "")
     mat_style = FABRICA_MATERIAL_STYLES.get(mat_id)
+    if kind == "datum_line" and prim.get("ingetrazo_layer") == "L-ANNO-FOC":
+        return {
+            "stroke": "#0d9488",
+            "fill": "#0d9488",
+            "stroke_width": 1.35,
+            "dasharray": "8,3,2,3",
+            "fill_opacity": 0.0,
+            "bubble": True,
+        }
     if kind in {"grid_line", "datum_line"}:
         return {
             "stroke": "#0284c7",

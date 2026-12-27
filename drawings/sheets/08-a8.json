@@ -309,37 +309,7 @@
       "label": "WP8"
     },
     {
-      "id": "a8-012-l1-above-west",
-      "detail_id": "PLAN/A8",
-      "kind": "overhead_line",
-      "points_ft": [
-        [
-          -87.2,
-          0.4
-        ],
-        [
-          -129.417,
-          0.4
-        ],
-        [
-          -129.417,
-          -30.7
-        ],
-        [
-          -80.833,
-          -30.7
-        ]
-      ],
-      "closed": false,
-      "thickness_in": null,
-      "material_id": null,
-      "fabrica_material_id": null,
-      "ingetrazo_layer": "L-CLNG-OVHD",
-      "notes": "Extent of Level 2 West Wing Above (A3 <-> A8)",
-      "label": null
-    },
-    {
-      "id": "a8-013-l1-above-south",
+      "id": "a8-012-l1-above-south",
       "detail_id": "PLAN/A8",
       "kind": "overhead_line",
       "points_ft": [
@@ -361,13 +331,279 @@
       "label": null
     },
     {
-      "id": "a8-014-ovhd-girder-b",
+      "id": "a8-013-l1-soffit-b1",
       "detail_id": "PLAN/A8",
       "kind": "overhead_line",
       "points_ft": [
         [
-          -24.076,
-          22.467
+          -84.202,
+          10.533
+        ],
+        [
+          -61.418,
+          51.271
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Level 1 Bay #1 perimeter ceiling soffit chord",
+      "label": null
+    },
+    {
+      "id": "a8-014-l1-soffit-b2",
+      "detail_id": "PLAN/A8",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -55.284,
+          57.845
+        ],
+        [
+          -18.004,
+          81.479
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Level 1 Bay #2 perimeter ceiling soffit chord",
+      "label": null
+    },
+    {
+      "id": "a8-015-l1-soffit-b3",
+      "detail_id": "PLAN/A8",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -9.041,
+          82.958
+        ],
+        [
+          35.236,
+          84.132
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Level 1 Bay #3 perimeter ceiling soffit chord",
+      "label": null
+    },
+    {
+      "id": "a8-016-l1-soffit-b4",
+      "detail_id": "PLAN/A8",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          44.279,
+          81.775
+        ],
+        [
+          94.919,
+          68.575
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Level 1 Bay #4 perimeter ceiling soffit chord",
+      "label": null
+    },
+    {
+      "id": "a8-017-l1-drum-soffit",
+      "detail_id": "PLAN/A8",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          30.694,
+          16.333
+        ],
+        [
+          29.9,
+          17.986
+        ],
+        [
+          29.013,
+          19.59
+        ],
+        [
+          28.034,
+          21.141
+        ],
+        [
+          26.969,
+          22.632
+        ],
+        [
+          25.819,
+          24.06
+        ],
+        [
+          24.588,
+          25.419
+        ],
+        [
+          23.282,
+          26.705
+        ],
+        [
+          21.904,
+          27.914
+        ],
+        [
+          20.458,
+          29.041
+        ],
+        [
+          18.95,
+          30.083
+        ],
+        [
+          17.384,
+          31.037
+        ],
+        [
+          15.767,
+          31.899
+        ],
+        [
+          14.102,
+          32.667
+        ],
+        [
+          12.396,
+          33.337
+        ],
+        [
+          10.654,
+          33.908
+        ],
+        [
+          8.882,
+          34.378
+        ],
+        [
+          7.085,
+          34.745
+        ],
+        [
+          5.271,
+          35.008
+        ],
+        [
+          3.445,
+          35.166
+        ],
+        [
+          1.612,
+          35.219
+        ],
+        [
+          -0.22,
+          35.166
+        ],
+        [
+          -2.046,
+          35.008
+        ],
+        [
+          -3.861,
+          34.745
+        ],
+        [
+          -5.657,
+          34.378
+        ],
+        [
+          -7.429,
+          33.908
+        ],
+        [
+          -9.171,
+          33.337
+        ],
+        [
+          -10.877,
+          32.667
+        ],
+        [
+          -12.542,
+          31.899
+        ],
+        [
+          -14.16,
+          31.037
+        ],
+        [
+          -15.725,
+          30.083
+        ],
+        [
+          -17.233,
+          29.041
+        ],
+        [
+          -18.679,
+          27.914
+        ],
+        [
+          -20.057,
+          26.705
+        ],
+        [
+          -21.364,
+          25.419
+        ],
+        [
+          -22.594,
+          24.06
+        ],
+        [
+          -23.744,
+          22.632
+        ],
+        [
+          -24.81,
+          21.141
+        ],
+        [
+          -25.788,
+          19.59
+        ],
+        [
+          -26.675,
+          17.986
+        ],
+        [
+          -27.469,
+          16.333
+        ]
+      ],
+      "closed": false,
+      "thickness_in": null,
+      "material_id": null,
+      "fabrica_material_id": null,
+      "ingetrazo_layer": "L-CLNG-OVHD",
+      "notes": "Level 1 inner drum soffit ring R=31'-10\"",
+      "label": null
+    },
+    {
+      "id": "a8-018-ovhd-rib-b",
+      "detail_id": "PLAN/A8",
+      "kind": "overhead_line",
+      "points_ft": [
+        [
+          -21.783,
+          25.218
         ],
         [
           -59.952,
@@ -379,17 +615,17 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-CLNG-OVHD",
-      "notes": "Overhead Radial Concrete Rib/Girder along Ray B (A3 <-> A8)",
+      "notes": "Level 1 RCP radial concrete rib along Ray B",
       "label": null
     },
     {
-      "id": "a8-015-ovhd-girder-c",
+      "id": "a8-019-ovhd-rib-c",
       "detail_id": "PLAN/A8",
       "kind": "overhead_line",
       "points_ft": [
         [
-          -5.698,
-          34.54
+          -3.596,
+          34.959
         ],
         [
           -13.834,
@@ -401,11 +637,11 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-CLNG-OVHD",
-      "notes": "Overhead Radial Concrete Rib/Girder along Ray C (A3 <-> A8)",
+      "notes": "Level 1 RCP radial concrete rib along Ray C",
       "label": null
     },
     {
-      "id": "a8-016-ovhd-girder-d",
+      "id": "a8-020-ovhd-rib-d",
       "detail_id": "PLAN/A8",
       "kind": "overhead_line",
       "points_ft": [
@@ -423,7 +659,7 @@
       "material_id": null,
       "fabrica_material_id": null,
       "ingetrazo_layer": "L-CLNG-OVHD",
-      "notes": "Overhead Radial Concrete Rib/Girder along Ray D (A3 <-> A8)",
+      "notes": "Level 1 RCP radial concrete rib along Ray D",
       "label": null
     }
   ],
